@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>The Meridian Files</title>
+<style>
+  :root {
+    --amber: #ffb547;
+    --red: #ff4d4d;
+    --green: #5fd38a;
+    --cyan: #6fe3ff;
+    --panel: rgba(10, 14, 26, 0.92);
+    --line: rgba(255, 181, 71, 0.35);
+    --text: #e8e6df;
+    --muted: #9aa0ae;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #05070d;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #view { position: fixed; inset: 0; touch-action: none; }
+  #view canvas { display: block; }
+  .hidden { display: none !important; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* ---------- HUD ---------- */
+  #hud-left {
+    position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px;
+    max-width: min(440px, calc(100vw - 190px));
+    pointer-events: none; text-shadow: 0 1px 3px #000;
+  }
+  #floorName { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--amber); margin-bottom: 3px; }
+  #objective { font-weight: 600; font-size: 15px; line-height: 1.3; }
+  #alert, #evidence { margin-top: 5px; font-size: 13px; color: var(--muted); }
+  #alert b { color: var(--green); }
+  #alert b.l1 { color: #e8d35a; }
+  #alert b.l2 { color: var(--amber); }
+  #alert b.l3 { color: var(--red); }
+  #evidence b { color: var(--cyan); }
+
+  #hud-right {
+    position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px;
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end;
+    max-width: 260px;
+  }
+  .chip {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 11px; font-size: 13px; white-space: nowrap;
+  }
+  #modelBadge.ready { border-color: rgba(95, 211, 138, 0.6); color: var(--green); }
+  #modelBadge.offline { border-color: rgba(255, 77, 77, 0.5); color: #ff9a9a; }
+  .chip.btn:hover { border-color: var(--amber); }
+
+  #prompt {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 10px);
+    background: var(--panel); border: 1px solid var(--amber); color: var(--amber);
+    border-radius: 12px; padding: 12px 18px; font-size: 16px; font-weight: 600;
+    box-shadow: 0 0 18px rgba(255, 181, 71, 0.25); max-width: 92vw;
+  }
+  #prompt.photo { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 18px rgba(111, 227, 255, 0.25); }
+  #prompt.blocked { border-color: #777; color: #bbb; box-shadow: none; }
+  #prompt .key {
+    display: inline-block; border: 1px solid currentColor; border-radius: 5px;
+    padding: 0 6px; margin-right: 8px; font-size: 13px;
+  }
+  body.touch #prompt .key { display: none; }
+
+  #toast {
+    position: fixed; top: 24%; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.78); border: 1px solid var(--amber); color: #ffe6c0;
+    padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 17px;
+    text-align: center; max-width: 90vw; pointer-events: none;
+  }
+  #toast.bad { border-color: var(--red); color: #ffd0d0; }
+  #toast.cam { border-color: var(--cyan); color: #d4f6ff; }
+
+  #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+  #fade {
+    position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.6s;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center;
+  }
+  #fade.on { opacity: 1; pointer-events: auto; }
+  #fadeTitle { font-size: 30px; font-weight: 800; color: var(--amber); letter-spacing: 1px; }
+  #fadeSub { margin-top: 8px; color: var(--muted); font-size: 15px; max-width: 80vw; }
+
+  .tag {
+    position: fixed; transform: translate(-50%, -100%); pointer-events: none;
+    font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+    background: rgba(0,0,0,0.6); color: #dfe6ff; white-space: nowrap;
+  }
+
+  /* ---------- Joystick ---------- */
+  #joy {
+    position: fixed; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+    border-radius: 50%; border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.06); pointer-events: none;
+  }
+  #joyKnob {
+    position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px;
+    border-radius: 50%; background: rgba(255, 181, 71, 0.55);
+  }
+
+  /* ---------- Dialogue ---------- */
+  #dialog {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(720px, calc(100vw - 20px));
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    max-height: 62vh; overflow-y: auto;
+  }
+  #dHead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  #dSpeaker { font-weight: 700; color: var(--amber); font-size: 16px; }
+  #dSpeaker.you { color: #8fd0ff; }
+  #dTags { font-size: 12px; color: var(--muted); }
+  #dText { margin-top: 8px; font-size: 17px; line-height: 1.45; min-height: 2.9em; }
+  #dTimer { height: 4px; margin-top: 10px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  #dTimer div { height: 100%; width: 100%; background: var(--amber); }
+  #dOpts { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .opt {
+    text-align: left; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 11px 12px; font-size: 16px; line-height: 1.3;
+  }
+  .opt:hover, .opt:focus { border-color: var(--amber); background: rgba(255, 181, 71, 0.1); outline: none; }
+  .opt .k { display: inline-block; min-width: 22px; color: var(--amber); font-weight: 700; margin-right: 6px; }
+  #dHint { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: right; }
+
+  /* ---------- Modal ---------- */
+  #modalWrap {
+    position: fixed; inset: 0; background: rgba(2, 4, 10, 0.72);
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  #modal {
+    width: min(660px, 100%); max-height: calc(100vh - 28px); overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px 20px 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    -webkit-user-select: text; user-select: text;
+  }
+  #modal.wide { width: min(860px, 100%); }
+  #modal h1 { margin: 0 0 4px; font-size: 28px; color: var(--amber); letter-spacing: 0.5px; }
+  #modal h2 { margin: 16px 0 6px; font-size: 16px; color: var(--amber); }
+  #modal p { line-height: 1.5; margin: 8px 0; }
+  #modal .sub { color: var(--muted); margin-top: 0; }
+  #modal .paper {
+    background: #efe7d2; color: #2a2418; border-radius: 6px; padding: 14px 16px;
+    font-family: "Courier New", ui-monospace, monospace; font-size: 15px; line-height: 1.55;
+    white-space: pre-wrap; box-shadow: inset 0 0 30px rgba(120, 90, 40, 0.25);
+  }
+  #modal .badge {
+    background: linear-gradient(#f6f8fb, #dfe6ee); color: #1b2533; border-radius: 10px; padding: 14px 16px;
+    font-size: 15px; line-height: 1.6; border-top: 10px solid #2d6fd6; max-width: 360px;
+  }
+  #modal .badge.hz { border-top-color: #d8b820; }
+  #modal .badge b { font-size: 18px; }
+  #modal .radio {
+    background: #0d1a12; color: #8ff0b0; border: 1px solid #1f4a2c; border-radius: 6px;
+    padding: 14px 16px; font-family: ui-monospace, monospace; font-size: 14.5px; line-height: 1.6;
+    white-space: pre-wrap;
+  }
+  #modal .board {
+    background: #fafafa; color: #1a3a8a; border: 6px solid #b8bcc4; border-radius: 4px; padding: 14px 16px;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive; font-size: 17px; line-height: 1.6; white-space: pre-wrap;
+  }
+  #modal ul { padding-left: 20px; margin: 6px 0; line-height: 1.55; }
+  #modal .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; justify-content: flex-end; }
+  .mbtn {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 11px 18px; font-size: 16px;
+  }
+  .mbtn.primary { background: var(--amber); color: #1b1305; border-color: var(--amber); font-weight: 700; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
+  .stat { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 8px 10px; }
+  .stat .n { font-size: 20px; font-weight: 700; }
+  .stat .l { font-size: 12px; color: var(--muted); }
+  .entry { border-left: 3px solid var(--green); padding: 6px 10px; margin: 8px 0; background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; font-size: 14.5px; line-height: 1.45; }
+  .entry.bad { border-left-color: var(--red); }
+  .entry small { color: var(--muted); display: block; margin-top: 3px; }
+  .floorhead { margin: 14px 0 4px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .controls { font-size: 14px; color: var(--muted); }
+  .kbd { border: 1px solid #555; border-radius: 4px; padding: 0 5px; font-size: 12px; color: var(--text); }
+  details summary { cursor: pointer; color: var(--amber); font-weight: 600; margin-top: 14px; }
+
+  /* ---------- Newspaper ---------- */
+  .news {
+    background: #f3eddd; color: #1d1a14; border-radius: 4px; padding: 18px 20px 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    box-shadow: inset 0 0 60px rgba(120, 95, 50, 0.25);
+  }
+  .news .mast {
+    text-align: center; font-family: "Old English Text MT", "UnifrakturMaguntia", "Times New Roman", serif;
+    font-size: 40px; line-height: 1; border-bottom: 3px double #1d1a14; padding-bottom: 6px;
+  }
+  .news .dateline { display: flex; justify-content: space-between; font-size: 12px; border-bottom: 1px solid #1d1a14; padding: 4px 0; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+  .news h3 { font-size: 40px; line-height: 1.02; margin: 6px 0 6px; text-align: center; letter-spacing: -0.5px; text-transform: uppercase; }
+  .news .deck { text-align: center; font-style: italic; font-size: 17px; margin: 0 0 12px; }
+  .news figure { margin: 0 0 10px; }
+  .news figure img { width: 100%; max-height: 420px; object-fit: cover; display: block; filter: grayscale(1) contrast(1.25) brightness(1.1) sepia(0.15); border: 1px solid #1d1a14; }
+  .news figcaption { font-size: 12.5px; font-style: italic; margin-top: 4px; }
+  .news .byline { font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin: 8px 0; }
+  .news .cols { column-count: 2; column-gap: 22px; font-size: 15px; line-height: 1.5; text-align: justify; }
+  .news .cols p { margin: 0 0 10px; }
+  .news .cols p:first-child::first-letter { float: left; font-size: 46px; line-height: 0.9; padding: 4px 6px 0 0; font-weight: bold; }
+  .news .strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; border-top: 1px solid #1d1a14; padding-top: 10px; }
+  .news .strip img { width: 100%; display: block; filter: grayscale(1) contrast(1.2) sepia(0.15); border: 1px solid #1d1a14; }
+  .news .strip div { font-size: 11.5px; font-style: italic; line-height: 1.3; }
+  .news .missing { border: 1px dashed #8a8270; color: #8a8270; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; font-size: 11px; text-align: center; padding: 4px; }
+
+  /* ---------- Brain panel ---------- */
+  #brain {
+    position: fixed; right: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 44px);
+    width: min(380px, calc(100vw - 20px)); max-height: 46vh; overflow-y: auto;
+    background: rgba(6, 10, 20, 0.94); border: 1px solid rgba(143, 208, 255, 0.4); border-radius: 12px;
+    padding: 10px 12px; font-size: 12.5px; line-height: 1.4;
+    -webkit-user-select: text; user-select: text;
+  }
+  #brain h3 { margin: 4px 0 6px; font-size: 13px; color: #8fd0ff; }
+  #brain .muted { color: var(--muted); }
+  #brain .bar { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+  #brain .bar .s { width: 38px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  #brain .bar .b { height: 6px; background: #8fd0ff; border-radius: 3px; opacity: 0.5; flex: none; }
+  #brain .bar .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #brain .bar.on .b { opacity: 1; background: var(--amber); }
+  #brain .bar.on .t { color: var(--amber); font-weight: 600; }
+  #brain .bar.truth .t { color: var(--green); }
+  #brain .bar.truth .b { background: var(--green); opacity: 1; }
+
+  @media (max-width: 600px) {
+    #objective { font-size: 13.5px; }
+    #dText { font-size: 15.5px; }
+    .opt { font-size: 15px; padding: 10px 11px; }
+    #modal h1 { font-size: 24px; }
+    #brain { max-height: 38vh; }
+    .news { padding: 12px; }
+    .news .mast { font-size: 28px; }
+    .news h3 { font-size: 27px; }
+    .news .cols { column-count: 1; }
+    #hud-left { max-width: calc(100vw - 128px); }
+    #hud-right { flex-direction: column; align-items: flex-end; max-width: 120px; }
+    .chip { font-size: 12px; padding: 5px 9px; }
+  }
+</style>
+</head>
+<body>
+<div id="view"></div>
+
+<div id="hud-left" class="hidden">
+  <div id="floorName"></div>
+  <div id="objective"></div>
+  <div id="alert">Tower alert: <b>Calm</b></div>
+  <div id="evidence"></div>
+</div>
+<div id="hud-right">
+  <span id="modelBadge" class="chip">MiniLM: loading…</span>
+  <button id="notesBtn" class="chip btn hidden" title="Notes">📋 Notes</button>
+  <button id="brainBtn" class="chip btn hidden" title="Guard's brain">🧠 Brain</button>
+</div>
+
+<div id="brain" class="hidden"></div>
+<button id="prompt" class="hidden"><span class="key">E</span><span id="promptText"></span></button>
+<div id="toast" class="hidden"></div>
+<div id="joy" class="hidden"><div id="joyKnob"></div></div>
+
+<div id="dialog" class="hidden">
+  <div id="dHead"><span id="dSpeaker"></span><span id="dTags"></span></div>
+  <div id="dText"></div>
+  <div id="dTimer" class="hidden"><div></div></div>
+  <div id="dOpts"></div>
+  <div id="dHint">tap to continue</div>
+</div>
+
+<div id="flash"></div>
+<div id="fade"><div id="fadeTitle"></div><div id="fadeSub"></div></div>
+<div id="modalWrap" class="hidden"><div id="modal"></div></div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const TRANSFORMERS_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
+const MODEL_ID = 'Xenova/all-MiniLM-L6-v2';
+const PAPER = 'The Evening Lantern';
+const TOTAL_EVIDENCE = 9;
+
+/* =====================================================================
+   Helpers
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// Seeded random numbers so a tower can be replayed with ?seed=12345
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const params = new URLSearchParams(location.search);
+const SEED = parseInt(params.get('seed'), 10) || (10000 + Math.floor(Math.random() * 89999));
+const START_FLOOR = clamp(parseInt(params.get('floor'), 10) || 0, 0, 3); // for testing: ?floor=2
+const worldRng = mulberry32(SEED);
+const wPick = arr => arr[Math.floor(worldRng() * arr.length)];
+const rPick = arr => arr[Math.floor(Math.random() * arr.length)];
+function shuffle(arr, rnd = Math.random) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* =====================================================================
+   The guard's brain: MiniLM sentence embeddings (with a fallback)
+   MiniLM turns a sentence into 384 numbers. Sentences that mean similar
+   things end up with similar numbers, so we compare them with a dot
+   product (cosine similarity, since the vectors are normalised).
+   ===================================================================== */
+const Brain = {
+  status: 'loading',   // loading | ready | offline
+  progress: 0,
+  extractor: null,
+  cache: new Map(),
+  queue: Promise.resolve(),
+  files: {},
+
+  async init() {
+    try {
+      const T = await import(TRANSFORMERS_URL);
+      T.env.allowLocalModels = false;
+      this.extractor = await T.pipeline('feature-extraction', MODEL_ID, {
+        dtype: 'q8',
+        progress_callback: p => {
+          if (p.status === 'progress' && p.file) {
+            this.files[p.file] = { loaded: p.loaded || 0, total: p.total || 0 };
+            let loaded = 0, total = 0;
+            for (const f of Object.values(this.files)) { loaded += f.loaded; total += f.total; }
+            this.progress = total ? Math.round(100 * loaded / total) : 0;
+            updateModelBadge();
+          }
+        }
+      });
+      await this.extractor(['hello'], { pooling: 'mean', normalize: true });
+      this.status = 'ready';
+    } catch (err) {
+      console.warn('MiniLM failed to load, using fallback', err);
+      this.status = 'offline';
+    }
+    updateModelBadge();
+    if (this.status === 'ready') this.warmUp();
+  },
+
+  get ready() { return this.status === 'ready'; },
+
+  // Embed a list of sentences, one batch at a time, remembering results.
+  embed(texts) {
+    const job = this.queue.then(async () => {
+      const missing = [...new Set(texts.filter(t => !this.cache.has(t)))];
+      for (let i = 0; i < missing.length; i += 24) {
+        const batch = missing.slice(i, i + 24);
+        const out = await this.extractor(batch, { pooling: 'mean', normalize: true });
+        const rows = out.tolist();
+        batch.forEach((t, k) => this.cache.set(t, rows[k]));
+      }
+      return texts.map(t => this.cache.get(t));
+    });
+    this.queue = job.catch(() => {});
+    return job;
+  },
+
+  async similarities(base, texts) {
+    if (this.ready) {
+      try {
+        const vecs = await this.embed([base, ...texts]);
+        const b = vecs[0];
+        return { scores: vecs.slice(1).map(v => dot(b, v)), method: 'MiniLM' };
+      } catch (err) {
+        console.warn('MiniLM error, falling back', err);
+      }
+    }
+    return { scores: texts.map(t => trigramSim(base, t)), method: 'letter-overlap fallback' };
+  },
+
+  // Pre-compute everything, current floor first, in small chunks so a
+  // conversation never has to wait long behind the warm-up.
+  async warmUp() {
+    const order = [G.floor, 0, 1, 2].filter((v, i, a) => v < 3 && a.indexOf(v) === i);
+    for (const f of order) {
+      const texts = [];
+      (floorGuards[f] || []).forEach(g => texts.push(g.profile));
+      FLOOR_DEFS[f].facts.forEach(fact => {
+        texts.push(fact.topic, fact.answer(W[fact.key]));
+        candidates[fact.key].forEach(v => texts.push(fact.answer(v)));
+      });
+      for (let i = 0; i < texts.length; i += 24) {
+        try { await this.embed(texts.slice(i, i + 24)); } catch (e) { return; }
+      }
+    }
+  }
+};
+
+function dot(a, b) { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+function trigrams(s) {
+  s = ' ' + s.toLowerCase() + ' ';
+  const m = new Map();
+  for (let i = 0; i < s.length - 2; i++) { const g = s.slice(i, i + 3); m.set(g, (m.get(g) || 0) + 1); }
+  return m;
+}
+function trigramSim(a, b) {
+  const A = trigrams(a), B = trigrams(b);
+  let d = 0, na = 0, nb = 0;
+  for (const [k, v] of A) { na += v * v; if (B.has(k)) d += v * B.get(k); }
+  for (const v of B.values()) nb += v * v;
+  return d / (Math.sqrt(na * nb) || 1);
+}
+function updateModelBadge() {
+  const el = $('modelBadge');
+  el.classList.remove('ready', 'offline');
+  const short = window.innerWidth < 600;
+  if (Brain.status === 'loading') el.textContent = short ? `MiniLM ${Brain.progress}%` : `MiniLM: loading ${Brain.progress}%`;
+  else if (Brain.status === 'ready') { el.textContent = short ? 'MiniLM ✓' : 'MiniLM: ready ✓'; el.classList.add('ready'); }
+  else { el.textContent = short ? 'MiniLM ✗' : 'MiniLM: offline (fallback)'; el.classList.add('offline'); }
+}
+
+/* =====================================================================
+   World content
+   ===================================================================== */
+const REPORTERS = ['Kit Lane', 'Rae Whitlock', 'Jo Marlowe', 'Sid Okonkwo', 'Ash Penrose', 'Lou Castellan'];
+// Ground floor: you're a courier
+const FIRST = ['Sam', 'Alex', 'Jordan', 'Casey', 'Robin', 'Morgan', 'Taylor', 'Jamie'];
+const LAST = ['Rivera', 'Pike', 'Hartley', 'Novak', 'Bishop', 'Quinn', 'Mercer', 'Rivers'];
+const COMPANIES = ['Brightline Couriers', 'Swift Parcel Co.', 'Redline Logistics', 'Northgate Express',
+  'Bluebird Freight', 'Metro Dispatch', 'Keystone Couriers', 'Apex Delivery', 'Brightway Couriers', 'Northline Express'];
+const ITEMS = ['sealed lab samples', 'a replacement server drive', 'signed legal contracts', 'a cooled medical case',
+  'blank keycards for security', 'architectural drawings', 'a box of backup tapes', 'sealed blood samples',
+  'a replacement laptop drive', 'unsigned legal contracts'];
+const CONTACTS = ['Dr. Hale', 'Dr. Okafor', 'Ms. Lindqvist', 'Mr. Tanaka', 'Dr. Moreau', 'Ms. Abbott', 'Mr. Castellano', 'Dr. Hall'];
+const DEPTS = ['Research', 'Legal', 'Facilities', 'Archives', 'IT Security', 'Medical', 'Finance'];
+const BADGES = ['orange', 'green', 'blue', 'red', 'yellow', 'purple', 'white', 'grey', 'amber', 'teal'];
+const SUPERVISORS = ['Sergeant Brooks', 'Sergeant Vance', 'Sergeant Mbeki', 'Sergeant Kowal', 'Sergeant Price',
+  'Sergeant Ito', 'Sergeant Ferris', 'Sergeant Lund', 'Sergeant Brookes', 'Sergeant Vaughn'];
+const CODEWORDS = ['Nightjar', 'Nighthawk', 'Nightshade', 'Copperfield', 'Copperhead', 'Bluebird', 'Bluebell',
+  'Kestrel', 'Driftwood', 'Marigold', 'Ironbark', 'Lantern', 'Kingfisher', 'Firefly'];
+// Research floor: you're a scientist
+const DR_FIRST = ['Elena', 'Marcus', 'Priya', 'Tomas', 'Ingrid', 'Felix', 'Noor', 'Viktor'];
+const DR_LAST = ['Voss', 'Vass', 'Lindgren', 'Lindqvist', 'Achebe', 'Sato', 'Morrow', 'Marlow'];
+const SCI_DEPTS = ['Comparative Biology', 'Comparative Anatomy', 'Materials Analysis', 'Signal Research', 'Signal Processing',
+  'Applied Genetics', 'Exotic Pathology', 'Atmospheric Studies', 'Cellular Biology', 'Structural Analysis'];
+const PROJECTS = ['Halcyon', 'Halberd', 'Tidewater', 'Tidemark', 'Greyfield', 'Greystone', 'Starling', 'Stargazer',
+  'Basilisk', 'Bastion', 'Lodestar', 'Longbow'];
+const DIRECTORS = ['Professor Aldane', 'Professor Alden', 'Professor Marsh', 'Professor Marchetti', 'Professor Kim',
+  'Professor Kimura', 'Professor Oduya', 'Professor Ostrowski', 'Professor Wren', 'Professor Renn'];
+const CLEARANCES = ['Violet', 'Indigo', 'Crimson', 'Scarlet', 'Cobalt', 'Azure', 'Onyx', 'Obsidian', 'Silver', 'Slate'];
+// Containment level: you're a hazmat technician
+const TECH_FIRST = ['Dana', 'Eli', 'Mira', 'Owen', 'Sasha', 'Theo', 'Yusuf', 'Ines'];
+const TECH_LAST = ['Calder', 'Calloway', 'Brandt', 'Ferreira', 'Holt', 'Holtz', 'Lowe', 'Strand'];
+const TEAMS = ['Decon Team B', 'Decon Team D', 'Decon Team 4', 'Containment Team B', 'Containment Team 3',
+  'Hazmat Crew 2', 'Hazmat Crew 7', 'Recovery Team B', 'Recovery Team 9', 'Sterile Team A'];
+const SPECIMENS = ['K-7', 'K-1', 'X-7', 'KX-7', 'K-17', 'H-7', 'Q-7', 'K-9', 'M-3', 'Z-12'];
+const ORIGINS = ['Dunmore Ridge', 'Dunmere Ridge', 'Dunmore Flats', 'Blackwater Ridge', 'Blackwater Lake', 'Corran Peak',
+  'Hollow Creek', 'Hollowmere', 'Sable Point', 'Saltmarsh Point'];
+const MAJORS = ['Major Harrow', 'Major Harlow', 'Major Thorne', 'Major Thane', 'Major Castell', 'Major Castillo',
+  'Major Kessler', 'Major Kessel', 'Major Ines', 'Major Innes'];
+const PASSWORDS = ['Sundial', 'Sunfish', 'Moonstone', 'Moonbeam', 'Starfall', 'Stardust', 'Ironclad', 'Ironside',
+  'Wolfsbane', 'Wolfhound', 'Blackthorn', 'Blackbird'];
+const GUARD_NAMES = ['Okoye', 'Brennan', 'Kowalski', 'Haddad', 'Petrov', 'Marsh', 'Delgado', 'Nakamura', 'Fitch', 'Albright',
+  'Szabo', 'Mensah', 'Reyes', 'Lindholm', 'Abara', 'Keane', 'Volkov', 'Pryce', 'Dumont', 'Okafor-Reid'];
+
+function fmtTime(mins) {
+  mins = ((mins % 1440) + 1440) % 1440;
+  return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+}
+
+// The run's true facts. Your cover stories have to match these.
+const W = {};
+W.reporter = wPick(REPORTERS);
+W.first = wPick(FIRST); W.last = wPick(LAST.slice(0, 7)); W.name = `${W.first} ${W.last}`;
+W.company = wPick(COMPANIES);
+W.item = wPick(ITEMS);
+W.contactName = wPick(CONTACTS); W.dept = wPick(DEPTS); W.contact = `${W.contactName} in ${W.dept}`;
+W.floor = String(9 + Math.floor(worldRng() * 40));
+W.hour = 19 + Math.floor(worldRng() * 4); W.minute = wPick([0, 15, 30, 45]); W.time = fmtTime(W.hour * 60 + W.minute);
+W.badge = wPick(BADGES);
+W.supervisor = wPick(SUPERVISORS);
+W.codeword = wPick(CODEWORDS);
+W.drFirst = wPick(DR_FIRST); W.drLast = wPick(DR_LAST); W.drName = `Dr. ${W.drFirst} ${W.drLast}`;
+W.drDept = wPick(SCI_DEPTS);
+W.lab = String(2 + Math.floor(worldRng() * 28));
+W.project = wPick(PROJECTS);
+W.director = wPick(DIRECTORS);
+W.clearance = wPick(CLEARANCES);
+W.techFirst = wPick(TECH_FIRST); W.techLast = wPick(TECH_LAST); W.techName = `${W.techFirst} ${W.techLast}`;
+W.team = wPick(TEAMS);
+W.specimen = wPick(SPECIMENS);
+W.cell = String(1 + Math.floor(worldRng() * 19));
+W.decon = String(2 + Math.floor(worldRng() * 17));
+W.origin = wPick(ORIGINS);
+W.major = wPick(MAJORS);
+W.password = wPick(PASSWORDS);
+W.containFloor = String(Math.max(+W.floor + 20, 70) + Math.floor(worldRng() * 9));
+
+// Where each fact can be learned. "own" sources are your own papers.
+const SOURCES = {
+  dossier: { text: 'your cover dossier', own: true },
+  clipboard: { text: 'the delivery manifest on the clipboard by the cars' },
+  notice: { text: 'the notice board by the fence' },
+  radio: { text: "the smoking guard's radio chatter" },
+  badge: { text: 'the ID badge on your lab coat', own: true },
+  whiteboard: { text: 'the whiteboard in the lab' },
+  chatter: { text: 'the scientists gossiping at the coffee machine' },
+  pass: { text: 'the pass on your hazmat suit', own: true },
+  log: { text: 'the containment log on the console' },
+  radio2: { text: "the soldier's radio by the crates" },
+};
+
+/* ---------- Questions, per floor ----------
+   `topic` is what MiniLM compares against the guard's personality and
+   backstory to choose which question that guard asks. */
+const FACTS_GROUND = [
+  { key: 'name', label: 'Name', source: 'dossier',
+    topic: 'Checking identity: names, ID cards, faces, spotting fake identification.',
+    asks: ['What name is on your ID?', 'Full name, please. As it is on your ID.'],
+    answer: v => `It's ${v}. Says so on my ID.`,
+    reason: (g, t, v) => `${g} read your ID: it says ${t}, not ${v}.` },
+  { key: 'company', label: 'Company', source: 'dossier',
+    topic: 'Courier companies, delivery firms, drivers and uniforms.',
+    asks: ['Which courier company are you with?', 'Who do you drive for?'],
+    answer: v => `I'm with ${v.replace(/\.$/, '')}.`,
+    reason: (g, t, v) => `${g} knows the ${t} uniform. You claimed ${v}.` },
+  { key: 'item', label: 'Delivering', source: 'dossier',
+    topic: 'Packages and parcels, what is inside the box, contraband and smuggling.',
+    asks: ['What exactly is in the package?', "What's in the box?"],
+    answer: v => `I'm dropping off ${v}.`,
+    reason: (g, t, v) => `${g} checked the label: it's ${t}, not ${v}.` },
+  { key: 'contact', label: 'Recipient', source: 'clipboard',
+    topic: 'People who work in the building, employees, departments and office gossip.',
+    asks: ['Who are you here to see?', 'Who is expecting this delivery?'],
+    answer: v => `${v}. They're expecting me.`,
+    reason: (g, t, v) => `${g} knows the staff list: it's ${t}. You said ${v}.` },
+  { key: 'floor', label: 'Floor', source: 'clipboard',
+    topic: 'The building layout: floors, lifts and where offices are.',
+    asks: ['Which floor are you headed to?', 'What floor is that office on?'],
+    answer: v => `Floor ${v}.`,
+    reason: (g, t, v) => `${g} knows that office is on floor ${t}, not ${v}.` },
+  { key: 'time', label: 'Booked slot', source: 'clipboard',
+    topic: 'Schedules, timetables, punctuality, booked time slots and lateness.',
+    asks: ['What time was this drop booked for?', "You're on the schedule for when, exactly?"],
+    answer: v => `It was booked for ${v}.`,
+    reason: (g, t, v) => `${g} had the slot down as ${t}. You said ${v}.` },
+  { key: 'badge', label: 'Visitor badges', source: 'notice',
+    topic: 'Visitor passes, badges, sign-in paperwork and procedure.',
+    asks: ['What colour visitor badge were you told to collect?', 'Which badge colour are visitors on tonight?'],
+    answer: v => `A ${v} visitor badge.`,
+    reason: (g, t, v) => `${g} knows tonight's visitor badges are ${t}, not ${v}.` },
+  { key: 'supervisor', label: 'Duty supervisor', source: 'notice',
+    topic: 'Chain of command, military rank and who is in charge of the shift.',
+    asks: ['Who is the duty supervisor tonight?', "Who's running the shift? Give me a name."],
+    answer: v => `${v} is on duty tonight.`,
+    reason: (g, t, v) => `${g} reports to ${t}. You named ${v}.` },
+  { key: 'codeword', label: 'Gate word', source: 'radio',
+    topic: 'Security passwords, codewords, protocols and bulletins.',
+    asks: ["What's tonight's gate word?", 'Password. The current one.'],
+    answer: v => `The word is ${v}.`,
+    reason: (g, t, v) => `${g} knew tonight's word was ${t}. You said ${v}.` },
+];
+const FACTS_RESEARCH = [
+  { key: 'drName', label: 'Name', source: 'badge',
+    topic: 'Checking identity: names on staff badges, recognising colleagues, spotting impostors.',
+    asks: ["Your name, doctor? I don't think we've met.", 'Name, please. As it is on your badge.'],
+    answer: v => `${v}. It's on my badge.`,
+    reason: (g, t, v) => `${g} read your badge: ${t}. You said ${v}.` },
+  { key: 'drDept', label: 'Department', source: 'badge',
+    topic: 'Scientific departments, academic fields and research disciplines.',
+    asks: ['Which department are you in?', "What's your field, doctor?"],
+    answer: v => `I'm in ${v}.`,
+    reason: (g, t, v) => `${g} checked the staff list: ${W.drName} is in ${t}, not ${v}.` },
+  { key: 'lab', label: 'Lab', source: 'badge',
+    topic: 'Room numbers, lab assignments and the floor plan of the research wing.',
+    asks: ['Which lab are you assigned to?', 'Where are you working tonight? Which lab?'],
+    answer: v => `Lab ${v}.`,
+    reason: (g, t, v) => `${g} runs the room bookings: you're in Lab ${t}, not Lab ${v}.` },
+  { key: 'project', label: 'Project', source: 'whiteboard',
+    topic: 'Secret research projects, codenames and classified programmes.',
+    asks: ['Which project are you on?', "What's the project codename?"],
+    answer: v => `Project ${v}.`,
+    reason: (g, t, v) => `${g} knows this floor works on Project ${t}. You said Project ${v}.` },
+  { key: 'director', label: 'Research director', source: 'whiteboard',
+    topic: 'Senior scientists, who leads the research, academic bosses and hierarchy.',
+    asks: ["Who's your research director?", 'Who signs off on your work?'],
+    answer: v => `${v} signs off on everything.`,
+    reason: (g, t, v) => `${g} reports to ${t}. You named ${v}.` },
+  { key: 'clearance', label: 'Clearance colour', source: 'chatter',
+    topic: 'Security clearance levels, access colours and restricted areas.',
+    asks: ["What's your clearance colour?", 'Clearance level. Now.'],
+    answer: v => `${v} clearance.`,
+    reason: (g, t, v) => `${g} knew the wing moved to ${t} clearance tonight. You said ${v}.` },
+];
+const FACTS_CONTAIN = [
+  { key: 'techName', label: 'Name', source: 'pass',
+    topic: 'Identity checks: names on passes, faces behind visors, impostors in hazmat suits.',
+    asks: ["Name? I can't see your face through that visor.", 'Read me the name on your pass.'],
+    answer: v => `${v}. It's on my pass.`,
+    reason: (g, t, v) => `${g} read your pass: ${t}. You said ${v}.` },
+  { key: 'team', label: 'Crew', source: 'pass',
+    topic: 'Work crews, shift rotas, team rosters and who works with whom.',
+    asks: ['Which crew are you on?', 'What team are you with tonight?'],
+    answer: v => `I'm on ${v}.`,
+    reason: (g, t, v) => `${g} has the rota: ${W.techName} is on ${t}, not ${v}.` },
+  { key: 'specimen', label: 'Specimen', source: 'log',
+    topic: 'The creature in containment: specimen designations, subject numbers and what is being held.',
+    asks: ["What's the specimen's designation?", 'Which specimen are you here to service?'],
+    answer: v => `Specimen ${v}.`,
+    reason: (g, t, v) => `${g} guards Specimen ${t}. You said ${v}.` },
+  { key: 'cell', label: 'Cell', source: 'log',
+    topic: 'Cell blocks, cell numbers and where each creature is held.',
+    asks: ['Which cell are you heading to?', 'What cell is it in?'],
+    answer: v => `Cell ${v}.`,
+    reason: (g, t, v) => `${g} knows it's in Cell ${t}, not Cell ${v}.` },
+  { key: 'decon', label: 'Decon cycle', source: 'log',
+    topic: 'Decontamination procedure: cleaning cycles, contamination, hazmat safety steps.',
+    asks: ['Which decon cycle did you run?', 'What decontamination cycle is required tonight?'],
+    answer: v => `Decon cycle ${v}.`,
+    reason: (g, t, v) => `${g} knew tonight's decon was cycle ${t}. You said ${v}.` },
+  { key: 'origin', label: 'Recovered from', source: 'log',
+    topic: 'Where the specimen came from: crash sites, recovery operations and landing locations.',
+    asks: ['Where was the specimen recovered?', 'Where did it come down?'],
+    answer: v => `It came down at ${v}.`,
+    reason: (g, t, v) => `${g} was on the recovery at ${t}. You said ${v}.` },
+  { key: 'major', label: 'Duty officer', source: 'radio2',
+    topic: 'Military command, officers, chain of command and who gives the orders.',
+    asks: ["Who's the duty officer on this level?", 'Who are you reporting to tonight?'],
+    answer: v => `${v} is duty officer.`,
+    reason: (g, t, v) => `${g} takes orders from ${t}. You named ${v}.` },
+  { key: 'password', label: 'Door word', source: 'radio2',
+    topic: 'Passwords, challenge words and access codes for sealed doors.',
+    asks: ['Challenge word?', "What's tonight's door word?"],
+    answer: v => `The word is ${v}.`,
+    reason: (g, t, v) => `${g} knew the door word was ${t}. You said ${v}.` },
+];
+
+// Wrong values for each fact. MiniLM ranks these by how close they are
+// to the truth, and harder guards get the closest ones.
+function makeCandidates() {
+  const c = {};
+  const others = (pool, truth) => pool.filter(v => v !== truth);
+  const sharedNames = (firsts, lasts, f0, l0, prefix = '') => {
+    const out = [];
+    firsts.forEach(f => lasts.forEach(l => { if ((f === f0) !== (l === l0)) out.push(`${prefix}${f} ${l}`); }));
+    const strangers = shuffle(firsts.flatMap(f => lasts.map(l => [f, l])).filter(([f, l]) => f !== f0 && l !== l0), worldRng)
+      .slice(0, 4).map(([f, l]) => `${prefix}${f} ${l}`);
+    return [...out, ...strangers];
+  };
+  const numbers = (n, min, max) => {
+    const s = new Set();
+    const rev = parseInt(String(n).split('').reverse().join(''), 10);
+    [rev, n + 1, n - 1, n + 2, n - 2, n + 10, n - 10, n * 2,
+      min + Math.floor(worldRng() * (max - min)), min + Math.floor(worldRng() * (max - min)), min + Math.floor(worldRng() * (max - min))]
+      .forEach(x => { if (x >= min && x <= max && x !== n) s.add(String(x)); });
+    return [...s];
+  };
+
+  c.name = sharedNames(FIRST, LAST, W.first, W.last);
+  c.company = others(COMPANIES, W.company);
+  c.item = others(ITEMS, W.item);
+  const contacts = new Set();
+  DEPTS.forEach(d => { if (d !== W.dept) contacts.add(`${W.contactName} in ${d}`); });
+  CONTACTS.forEach(n => { if (n !== W.contactName) contacts.add(`${n} in ${W.dept}`); });
+  for (let i = 0; i < 4; i++) contacts.add(`${wPick(CONTACTS.filter(x => x !== W.contactName))} in ${wPick(DEPTS.filter(x => x !== W.dept))}`);
+  c.contact = [...contacts];
+  c.floor = numbers(+W.floor, 2, 60);
+  const t = W.hour * 60 + W.minute;
+  const times = new Set();
+  [-120, -60, -30, -15, 15, 30, 60, 120].forEach(d => times.add(fmtTime(t + d)));
+  times.add(`${W.hour - 12}:${String(W.minute).padStart(2, '0')}`);
+  if (W.minute !== 0) times.add(`${W.hour}:${String(W.minute).padStart(2, '0').split('').reverse().join('')}`);
+  times.delete(W.time);
+  c.time = [...times];
+  c.badge = others(BADGES, W.badge);
+  c.supervisor = others(SUPERVISORS, W.supervisor);
+  c.codeword = others(CODEWORDS, W.codeword);
+
+  c.drName = sharedNames(DR_FIRST, DR_LAST, W.drFirst, W.drLast, 'Dr. ');
+  c.drDept = others(SCI_DEPTS, W.drDept);
+  c.lab = numbers(+W.lab, 1, 40);
+  c.project = others(PROJECTS, W.project);
+  c.director = others(DIRECTORS, W.director);
+  c.clearance = others(CLEARANCES, W.clearance);
+
+  c.techName = sharedNames(TECH_FIRST, TECH_LAST, W.techFirst, W.techLast);
+  c.team = others(TEAMS, W.team);
+  c.specimen = others(SPECIMENS, W.specimen);
+  c.cell = numbers(+W.cell, 1, 30);
+  c.decon = numbers(+W.decon, 1, 30);
+  c.origin = others(ORIGINS, W.origin);
+  c.major = others(MAJORS, W.major);
+  c.password = others(PASSWORDS, W.password);
+  return c;
+}
+const candidates = makeCandidates();
+
+/* ---------- Guards ---------- */
+const TRAITS = {
+  aggressive: { desc: 'Short-tempered and confrontational', reaction: 'arrest', voice: 'gruff', diff: 0.05, patience: 11, hint: 'Short fuse on that one. Get an answer wrong and you get arrested on the spot.' },
+  brave:      { desc: 'Fearless and never backs down', reaction: 'arrest', voice: 'gruff', diff: 0, patience: 13, hint: 'Never backs down. One wrong answer and the cuffs come out.' },
+  nervous:    { desc: 'Jumpy and anxious, always close to panic', reaction: 'run', voice: 'nervous', diff: 0, patience: 14, hint: 'Jumpy as anything. Always got one eye on the alarm button.' },
+  cautious:   { desc: 'Careful and double-checks everything', reaction: 'followup', voice: 'nervous', diff: 0.1, patience: 15, hint: 'Checks everything twice. Fumble an answer and you get a harder one.' },
+  paranoid:   { desc: 'Paranoid and suspicious of everyone', reaction: 'followup', voice: 'formal', diff: 0.15, patience: 14, hint: 'Proper paranoid. Thinks everyone is a spy and asks the nasty follow-ups.' },
+  lazy:       { desc: 'Lazy and just wants an easy shift', reaction: 'second', voice: 'bored', diff: -0.15, patience: 16, hint: 'Half asleep most nights. Barely listens to what you say.' },
+  chatty:     { desc: 'Chatty and loves gossip and small talk', reaction: 'second', voice: 'bored', diff: -0.1, patience: 16, hint: "Won't stop talking about everyone's business. Easily distracted." },
+};
+
+const BACK_GROUND = [
+  'Ex-army. Still stands to attention for officers, lives by the chain of command and always knows who is in charge of the shift.',
+  'Former nightclub bouncer who has seen every fake ID going and checks names and faces twice.',
+  "The building's biggest gossip. Knows every employee by name, which department they work in and who they're feuding with.",
+  'Spent ten years driving vans for a delivery firm and loves talking shop about courier companies and their uniforms.',
+  'Retired railway conductor, obsessed with timetables and punctuality. Cannot stand anyone being late or early.',
+  'Memorises every security bulletin, password and protocol change the moment it is posted.',
+  'Once caught a smuggler with a fake parcel and has wanted to know what is inside every package ever since.',
+  'Used to work for the architects who designed the tower and knows the building floor by floor.',
+  'Transferred from the visitor management office. A stickler for passes, badges and sign-in paperwork.',
+  'Former schoolteacher who quizzes everyone like a pop test and loves catching people out on small details.',
+];
+const BACK_RESEARCH = [
+  'A postdoc who has worked here for years and knows every scientist on the floor by face and name.',
+  'Has degrees in three different sciences and loves arguing about which academic discipline is best.',
+  'Runs the room booking system and knows exactly which lab is assigned to whom.',
+  'Obsessed with secret projects and codenames, and keeps a private list of every classified programme.',
+  'Ambitious climber who name-drops senior professors and always knows who leads the research.',
+  'Former military police, transferred here to enforce clearance levels and restricted-area access.',
+  'Night-shift lab assistant who just wants to finish an experiment and go home.',
+  'Was in the room when something escaped from a sample tank last year and still has nightmares about it.',
+];
+const BACK_CONTAIN = [
+  'Spent years at a border checkpoint comparing faces and names to passes.',
+  'Writes the shift rotas and knows every crew and team by heart.',
+  'Has stood outside the specimen chamber for months and is quietly fascinated by the creature inside.',
+  'Survived a contamination scare and is fanatical about decontamination cycles and hazmat procedure.',
+  'Career soldier who worships the officers and the chain of command.',
+  'Signals specialist who changes the door passwords every night and tests everyone on them.',
+  'Was on the recovery team that pulled the thing out of the wreckage, and talks about the crash site constantly.',
+  'Conscript counting the days until discharge, bored out of their mind.',
+];
+
+const FLOOR_DEFS = [
+  { id: 'ground', label: 'Ground floor', facts: FACTS_GROUND, backstories: BACK_GROUND, needsDisguise: false,
+    slots: [
+      { rank: 'Private', abbr: 'Pvt.', questions: 1, base: 0.2, look: 'security', shirt: 0x3b4a5a, band: 0x8a8f99 },
+      { rank: 'Corporal', abbr: 'Cpl.', questions: 2, base: 0.4, look: 'security', shirt: 0x24324f, band: 0xc0c4cc },
+      { rank: 'Lieutenant', abbr: 'Lt.', questions: 2, base: 0.6, look: 'security', shirt: 0x2e3a28, band: 0xd8a830 },
+    ] },
+  { id: 'research', label: `Floor ${W.floor} · Research`, facts: FACTS_RESEARCH, backstories: BACK_RESEARCH, needsDisguise: true,
+    slots: [
+      { rank: 'Lab manager', abbr: 'Dr.', questions: 2, base: 0.5, look: 'scientist' },
+      { rank: 'Sergeant', abbr: 'Sgt.', questions: 2, base: 0.65, look: 'security', shirt: 0x1f2a3f, band: 0xd0d0d0 },
+    ] },
+  { id: 'containment', label: `Floor ${W.containFloor} · Restricted`, facts: FACTS_CONTAIN, backstories: BACK_CONTAIN, needsDisguise: true,
+    slots: [
+      { rank: 'Technician', abbr: 'Tech', questions: 1, base: 0.6, look: 'hazmat' },
+      { rank: 'Specialist', abbr: 'Spc.', questions: 2, base: 0.75, look: 'soldier' },
+      { rank: 'General', abbr: 'Gen.', questions: 3, base: 0.9, look: 'general', allowed: ['aggressive', 'brave', 'paranoid', 'cautious'] },
+    ] },
+  { id: 'chamber', label: 'Top floor · The chamber', facts: [], backstories: [], needsDisguise: false, slots: [] },
+];
+FLOOR_DEFS.forEach((d, i) => { d.build = [buildGround, buildResearch, buildContainment, buildChamber][i]; });
+
+const namePool = shuffle(GUARD_NAMES, worldRng);
+let nameIdx = 0;
+const floorGuards = FLOOR_DEFS.map((def, f) => {
+  const traitOrder = shuffle(Object.keys(TRAITS), worldRng);
+  const stories = shuffle(def.backstories, worldRng);
+  const used = [];
+  return def.slots.map((slot, i) => {
+    const primary = traitOrder.find(t => !used.includes(t) && (!slot.allowed || slot.allowed.includes(t)));
+    used.push(primary);
+    const secondary = shuffle(Object.keys(TRAITS).filter(t => t !== primary && TRAITS[t].reaction !== TRAITS[primary].reaction), worldRng)[0];
+    const surname = namePool[nameIdx++];
+    return {
+      floor: f, slot: i, ...slot, surname, primary, secondary, backstory: stories[i],
+      title: `${slot.abbr} ${surname}`,
+      fullTitle: slot.abbr === 'Dr.' ? `Dr. ${surname}` : `${slot.rank} ${surname}`,
+      // What MiniLM reads. Rank and name are left out on purpose: in testing,
+      // a military rank word pulled every officer towards chain-of-command questions.
+      profile: `${TRAITS[primary].desc}, and ${TRAITS[secondary].desc.toLowerCase()}. ${stories[i]}`,
+      voice: TRAITS[primary].voice,
+      patience: TRAITS[primary].patience,
+      skin: rPick([0xc99372, 0x8d5a3b, 0xe0b090, 0x6b4428, 0xd9a37e]),
+      usedSecond: false, usedFollow: false, state: 'idle',
+    };
+  });
+});
+
+const VOICES = {
+  gruff: {
+    greet: ['Stop right there.', "Oi. That's close enough.", 'Hold it. Who are you?'],
+    wrap: q => q, next: ['Not done yet.', 'Another thing.'],
+    accept: ['Fine. Move along. Quickly.', "Go on, then. Don't loiter."],
+    heat: "Radio's been buzzing about trouble tonight, so don't test me.",
+  },
+  nervous: {
+    greet: ['Oh! Um, hello. Sorry, I have to check everyone.', 'Hi, hang on, I need to ask you something first.'],
+    wrap: q => `Um... ${q}`, next: ['Sorry, just one more...', 'And, um, also...'],
+    accept: ["Oh good. Okay. That's right. Go on through.", "Right, yes, that's fine. Phew."],
+    heat: "People on the radio keep saying something's wrong tonight...",
+  },
+  bored: {
+    greet: ['*yawn* Evening.', 'Another one. Right then.', 'Oh. Hello. I suppose I have to ask.'],
+    wrap: q => q, next: ['Also, uh...', 'Oh, and...'],
+    accept: ["Yeah, that's fine. Off you go.", 'Sure. Whatever. Go on.'],
+    heat: 'Radio says I have to be "extra vigilant" now. Ugh.',
+  },
+  formal: {
+    greet: ['Good evening. Remain where you are, please.', 'Halt. Identity verification is required.'],
+    wrap: q => `Procedure requires that I ask: ${q.charAt(0).toLowerCase() + q.slice(1)}`,
+    next: ['A further question.', 'I must also confirm one more detail.'],
+    accept: ['Your account is consistent. Proceed.', 'Verified. You may pass.'],
+    heat: 'Be advised: irregularities have been reported tonight.',
+  },
+};
+const REACTION_LINES = {
+  arrest: ['Wrong answer. Hands where I can see them!', "Nice try. You're not going anywhere. On the ground!"],
+  run: ["That's... that's NOT right! ALARM!", 'No, no, no, that is wrong! I have to raise the alarm!'],
+  second: ["Eh? Sorry, wasn't listening. Say that again?", 'Hang on, I zoned out. What did you say?'],
+  followup: ["Hm. That doesn't match what I've got. Let me ask you something else.", 'Interesting. Then answer me this.'],
+  radio: ["That's it. Control, I have an intruder. Lock it down.", "Two strikes. Control, we've got an impostor. Send backup."],
+};
+
+/* =====================================================================
+   Three.js: renderer, camera, shared helpers
+   ===================================================================== */
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+view.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a0f1e);
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 500);
+camera.position.set(0, 6, 50);
+const hemi = new THREE.HemisphereLight(0x6a7fb0, 0x1a1a22, 0.55);
+scene.add(hemi);
+
+const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...extra });
+const glow = (color, intensity = 1) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity });
+
+let currentRoot = null;   // everything belonging to the current floor
+let floorCtx = null;      // what the floor's builder returned
+
+const colliders = [];
+function addCollider(minX, maxX, minZ, maxZ) {
+  const c = { minX, maxX, minZ, maxZ, enabled: true };
+  colliders.push(c);
+  return c;
+}
+// Box with its base at y. (w, h, d) = width (x), height (y), depth (z)
+function addBox(w, h, d, x, y, z, material, { collide = false, cast = true, receive = true, parent = null } = {}) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  m.position.set(x, y + h / 2, z);
+  m.castShadow = cast; m.receiveShadow = receive;
+  (parent || currentRoot).add(m);
+  const col = collide ? addCollider(x - w / 2, x + w / 2, z - d / 2, z + d / 2) : null;
+  return { mesh: m, col };
+}
+function addMesh(geo, material, x, y, z, parent = null) {
+  const m = new THREE.Mesh(geo, material);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  (parent || currentRoot).add(m);
+  return m;
+}
+function addLight(light, x, y, z) { light.position.set(x, y, z); currentRoot.add(light); return light; }
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function decal(tex, w, h, x, y, z, rotY = 0, flat = false) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  m.position.set(x, y, z);
+  if (flat) m.rotation.x = -Math.PI / 2; else m.rotation.y = rotY;
+  currentRoot.add(m);
+  return m;
+}
+function disposeTree(obj) {
+  obj.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) {
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      ms.forEach(m => { if (m.map) m.map.dispose(); if (m.emissiveMap) m.emissiveMap.dispose(); m.dispose(); });
+    }
+  });
+}
+function windowTexture(litChance, cols = 8, rows = 32) {
+  const t = canvasTex(cols * 16, rows * 16, (x) => {
+    x.fillStyle = '#000'; x.fillRect(0, 0, cols * 16, rows * 16);
+    for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+      if (Math.random() < litChance) {
+        x.globalAlpha = 0.35 + Math.random() * 0.65;
+        x.fillStyle = Math.random() < 0.8 ? '#ffd98a' : '#9fd0ff';
+        x.fillRect(k * 16 + 3, r * 16 + 4, 10, 9);
+      }
+    }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+const hazardTex = () => {
+  const t = canvasTex(128, 32, (x) => {
+    x.fillStyle = '#e8c020'; x.fillRect(0, 0, 128, 32);
+    x.fillStyle = '#111';
+    for (let i = -32; i < 160; i += 32) { x.beginPath(); x.moveTo(i, 32); x.lineTo(i + 16, 32); x.lineTo(i + 48, 0); x.lineTo(i + 32, 0); x.fill(); }
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  return t;
+};
+let markers = [];
+function marker(x, y, z, color) {
+  const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.28), new THREE.MeshBasicMaterial({ color }));
+  m.position.set(x, y, z); currentRoot.add(m);
+  markers.push(m);
+  return m;
+}
+const INTEL_COLOR = 0xffd060, EVIDENCE_COLOR = 0x6fe3ff;
+
+/* ---------- People ---------- */
+function makePerson(o, parent) {
+  const { shirt, pants = 0x22252c, skin = 0xc99372, cap = null, band = null, parcel = false, coat = false, helmet = null, medals = false } = o;
+  const root = new THREE.Group();
+  const hipY = 0.85;
+  const legGeo = new THREE.BoxGeometry(0.22, 0.85, 0.26); legGeo.translate(0, -0.425, 0);
+  const legL = new THREE.Mesh(legGeo, mat(pants)); legL.position.set(-0.14, hipY, 0);
+  const legR = new THREE.Mesh(legGeo, legL.material); legR.position.set(0.14, hipY, 0);
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.78, 0.36), mat(shirt));
+  torso.position.y = hipY + 0.39;
+  const armGeo = new THREE.BoxGeometry(0.17, 0.72, 0.2); armGeo.translate(0, -0.34, 0);
+  const armL = new THREE.Mesh(armGeo, torso.material); armL.position.set(-0.41, hipY + 0.74, 0);
+  const armR = new THREE.Mesh(armGeo, torso.material); armR.position.set(0.41, hipY + 0.74, 0);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 12), mat(skin));
+  head.position.y = hipY + 1.04;
+  root.add(legL, legR, torso, armL, armR, head);
+  if (coat) {
+    const skirt = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.5, 0.4), torso.material);
+    skirt.position.y = hipY - 0.2; root.add(skirt);
+    const tag = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.16, 0.02), mat(0x2d6fd6));
+    tag.position.set(0.15, hipY + 0.55, 0.19); root.add(tag);
+  }
+  if (cap) {
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.13, 16), mat(cap));
+    c.position.y = 0.14; head.add(c);
+    const brim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.18), mat(cap));
+    brim.position.set(0, 0.09, 0.22); head.add(brim);
+    if (band) {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.235, 0.235, 0.04, 16), mat(band, { metalness: 0.6 }));
+      b.position.y = 0.1; head.add(b);
+    }
+  }
+  if (helmet === 'hazmat') {
+    const hood = new THREE.Mesh(new THREE.SphereGeometry(0.33, 16, 12), new THREE.MeshStandardMaterial({ color: 0xbfe8ff, transparent: true, opacity: 0.35, roughness: 0.1, metalness: 0.3 }));
+    head.add(hood);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.12, 16), mat(shirt));
+    collar.position.y = -0.24; head.add(collar);
+  } else if (helmet === 'military') {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x3a4520));
+    h.position.y = 0.04; head.add(h);
+  }
+  if (medals) {
+    [[-0.18, 0xd8a830], [-0.08, 0xc03030], [0.02, 0x3060c0]].forEach(([mx, mc]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.05, 0.02), mat(mc, { metalness: 0.5 }));
+      m.position.set(mx, hipY + 0.6, 0.19); root.add(m);
+    });
+  }
+  if (parcel) {
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.36, 0.38), mat(0xa57a48));
+    box.position.set(0, hipY + 0.32, 0.42); root.add(box);
+    const tape = new THREE.Mesh(new THREE.BoxGeometry(0.51, 0.06, 0.39), mat(0xd8c8a0));
+    tape.position.copy(box.position); tape.position.y += 0.08; root.add(tape);
+    armL.rotation.x = armR.rotation.x = -1.1;
+  }
+  root.traverse(m => { if (m.isMesh) m.castShadow = true; });
+  (parent || currentRoot).add(root);
+  return { root, legL, legR, armL, armR, head, torso, phase: 0, carrying: parcel };
+}
+function animateWalk(p, speed, dt) {
+  if (speed > 0.1) {
+    p.phase += speed * dt * 2.2;
+    const s = Math.sin(p.phase) * 0.7;
+    p.legL.rotation.x = s; p.legR.rotation.x = -s;
+    if (!p.carrying) { p.armL.rotation.x = -s * 0.8; p.armR.rotation.x = s * 0.8; }
+  } else {
+    p.legL.rotation.x *= 0.8; p.legR.rotation.x *= 0.8;
+    if (!p.carrying) { p.armL.rotation.x *= 0.8; p.armR.rotation.x *= 0.8; }
+  }
+}
+function lookFor(g) {
+  const base = { skin: g.skin };
+  if (g.look === 'security') return { ...base, shirt: g.shirt, pants: 0x1a1d24, cap: 0x15171c, band: g.band };
+  if (g.look === 'scientist') return { ...base, shirt: 0xededed, pants: 0x3a3f4a, coat: true };
+  if (g.look === 'hazmat') return { ...base, shirt: 0xd8b820, pants: 0xd8b820, helmet: 'hazmat' };
+  if (g.look === 'soldier') return { ...base, shirt: 0x4a5a2a, pants: 0x3a4522, helmet: 'military' };
+  return { ...base, shirt: 0x2f3a24, pants: 0x2a3020, cap: 0x2a3020, band: 0xd8a830, medals: true };
+}
+
+// Player and disguises
+const OUTFITS = {
+  courier: { shirt: 0xe0782a, pants: 0x2a2f3a, cap: 0x1f2a44, parcel: true, skin: 0xd9a37e },
+  labcoat: { shirt: 0xf2f2f2, pants: 0x2a2f3a, coat: true, skin: 0xd9a37e },
+  hazmat: { shirt: 0xd8b820, pants: 0xd8b820, helmet: 'hazmat', skin: 0xd9a37e },
+};
+const ARRIVAL_OUTFIT = ['courier', 'courier', 'labcoat', 'hazmat'];
+const DISGUISE_OUTFIT = [null, 'labcoat', 'hazmat', null];
+let player = null;
+let playerOutfit = null;
+function setOutfit(kind) {
+  if (playerOutfit === kind && player) return;
+  const pos = player ? player.root.position.clone() : new THREE.Vector3();
+  const rot = player ? player.root.rotation.y : Math.PI;
+  if (player) { scene.remove(player.root); disposeTree(player.root); }
+  player = makePerson(OUTFITS[kind], scene);
+  player.root.position.copy(pos); player.root.rotation.y = rot;
+  playerOutfit = kind;
+}
+const PLAYER_RADIUS = 0.4;
+
+function spawnGuard(g, x, z, rotY = 0) {
+  g.person = makePerson(lookFor(g), currentRoot);
+  g.person.root.position.set(x, 0, z);
+  g.person.root.rotation.y = rotY;
+  g.state = 'idle';
+  if (g.tag) g.tag.remove();
+  g.tag = document.createElement('div'); g.tag.className = 'tag hidden'; g.tag.textContent = g.title;
+  document.body.appendChild(g.tag);
+}
+function alarmPanel(x, z, onWall) {
+  if (!onWall) addBox(0.12, 1.4, 0.12, x, 0, z, mat(0x444444));
+  const box = addBox(0.5, 0.5, 0.25, x, onWall ? 1.3 : 1.4, z, new THREE.MeshStandardMaterial({ color: 0xcc1111, emissive: 0xaa0000, emissiveIntensity: 0.8 }), { cast: false }).mesh;
+  return { x, z, mesh: box };
+}
+// Sliding double door across a gap at (x, z), 3 m wide.
+function makeDoor(x, z, material, h = 3) {
+  const l = addBox(1.5, h, 0.14, x - 0.75, 0, z, material, { cast: false }).mesh;
+  const r = addBox(1.5, h, 0.14, x + 0.75, 0, z, material, { cast: false }).mesh;
+  const col = addCollider(x - 1.5, x + 1.5, z - 0.2, z + 0.2);
+  return { l, r, col, x, open: false };
+}
+function openDoor(d) { d.open = true; d.col.enabled = false; }
+function updateDoor(d, dt) {
+  const o = d.open ? 1.45 : 0, k = Math.min(1, dt * 3.5);
+  d.l.position.x += (d.x - 0.75 - o - d.l.position.x) * k;
+  d.r.position.x += (d.x + 0.75 + o - d.r.position.x) * k;
+}
+
+/* =====================================================================
+   Floor 0: the ground floor (car park, gate, lobby)
+   ===================================================================== */
+function buildGround() {
+  const guards = floorGuards[0];
+  scene.background = new THREE.Color(0x0a0f1e);
+  scene.fog = new THREE.Fog(0x0a0f1e, 35, 150);
+  hemi.intensity = 0.55;
+  const moon = addLight(new THREE.DirectionalLight(0xaabbee, 0.7), -30, 50, 40);
+  moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024);
+  Object.assign(moon.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 140 });
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat(0x1b1d22));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; currentRoot.add(ground);
+  const compound = new THREE.Mesh(new THREE.PlaneGeometry(68, 48), mat(0x2a2c31));
+  compound.rotation.x = -Math.PI / 2; compound.position.set(0, 0.01, -4); compound.receiveShadow = true; currentRoot.add(compound);
+  const path = new THREE.Mesh(new THREE.PlaneGeometry(4, 23), mat(0x4a4740));
+  path.rotation.x = -Math.PI / 2; path.position.set(0, 0.02, 8.5); path.receiveShadow = true; currentRoot.add(path);
+  const lineMat = new THREE.MeshBasicMaterial({ color: 0x8a8a7a });
+  for (let i = -5; i <= 5; i++) {
+    if (i === 0) continue;
+    for (const zc of [30, 38]) {
+      const l = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 5), lineMat);
+      l.rotation.x = -Math.PI / 2; l.position.set(i * 3.6 + (i > 0 ? 1.4 : -1.4), 0.02, zc); currentRoot.add(l);
+    }
+  }
+  // Stars, moon, skyline
+  {
+    const g = new THREE.BufferGeometry(), pts = [];
+    for (let i = 0; i < 700; i++) {
+      const th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * 0.45;
+      pts.push(300 * Math.sin(ph) * Math.cos(th), 300 * Math.cos(ph) + 20, 300 * Math.sin(ph) * Math.sin(th));
+    }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    currentRoot.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.2, sizeAttenuation: false, fog: false })));
+    const moonBall = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), new THREE.MeshBasicMaterial({ color: 0xe8ecff, fog: false }));
+    moonBall.position.set(-120, 140, -220); currentRoot.add(moonBall);
+    const skyTex = windowTexture(0.18);
+    for (let i = 0; i < 34; i++) {
+      const a = (i / 34) * Math.PI * 2 + Math.random() * 0.1, r = 130 + Math.random() * 50;
+      const h = 20 + Math.random() * 70, w = 10 + Math.random() * 14;
+      const t = skyTex.clone(); t.needsUpdate = true; t.repeat.set(w / 10, h / 25);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w),
+        new THREE.MeshStandardMaterial({ color: 0x0c111c, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.55 }));
+      m.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r - 10); currentRoot.add(m);
+    }
+  }
+  // Fence (z = 20) with a gap for the gate (x -2.5..2.5)
+  {
+    const postMat = mat(0x5a5f66, { metalness: 0.5 });
+    const meshMat = new THREE.MeshStandardMaterial({ color: 0x8a9099, transparent: true, opacity: 0.18, side: THREE.DoubleSide });
+    for (const [a, b] of [[-34, -2.5], [2.5, 34]]) {
+      const len = b - a, cx = (a + b) / 2;
+      const net = new THREE.Mesh(new THREE.PlaneGeometry(len, 2.6), meshMat);
+      net.position.set(cx, 1.3, 20); currentRoot.add(net);
+      addBox(len, 0.08, 0.08, cx, 2.55, 20, postMat, { cast: false });
+      addBox(len, 0.08, 0.08, cx, 1.2, 20, postMat, { cast: false });
+      for (let x = a; x <= b + 0.01; x += 3) addBox(0.12, 2.7, 0.12, x, 0, 20, postMat);
+      addCollider(a, b, 19.8, 20.2);
+    }
+  }
+  addBox(3, 2.8, 3, 4.6, 0, 18.2, mat(0x6b6458), { collide: true });
+  addBox(3.3, 0.2, 3.3, 4.6, 2.8, 18.2, mat(0x3a3530));
+  { const g = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.0), glow(0xffc870, 0.9)); g.position.set(4.6, 1.7, 19.71); currentRoot.add(g); }
+  addLight(new THREE.PointLight(0xffc870, 18, 14, 1.8), 3.5, 3.2, 21);
+  const gateArmPivot = new THREE.Group();
+  gateArmPivot.position.set(2.6, 1.0, 20.5); currentRoot.add(gateArmPivot);
+  addBox(0.4, 1.0, 0.4, 2.6, 0, 20.5, mat(0x333333));
+  { const arm = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.14, 0.14), mat(0xd9d9d9)); arm.position.x = -2.6; arm.castShadow = true; gateArmPivot.add(arm);
+    for (let i = 0; i < 4; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.15, 0.15), mat(0xcc2222)); s.position.x = -0.6 - i * 1.3; gateArmPivot.add(s); } }
+  const gateCollider = addCollider(-2.5, 2.5, 20.3, 20.7);
+  // Lamps
+  const lamp = (x, z, withLight) => {
+    addBox(0.15, 5, 0.15, x, 0, z, mat(0x444a50, { metalness: 0.4 }));
+    addBox(0.7, 0.18, 0.4, x, 5, z, glow(0xffe2a0, 1.2), { cast: false });
+    if (withLight) addLight(new THREE.PointLight(0xffd99a, 40, 22, 1.6), x, 4.8, z);
+    addCollider(x - 0.15, x + 0.15, z - 0.15, z + 0.15);
+  };
+  lamp(-7, 40, true); lamp(8, 27, true); lamp(-4, 12, false); lamp(4, 4, false);
+  // Cars
+  const car = (x, z, color, turned = false) => {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.75, 4.2), mat(color, { metalness: 0.5, roughness: 0.4 })); body.position.y = 0.65; body.castShadow = true; g.add(body);
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.6, 2.1), mat(0x1a2030, { metalness: 0.6, roughness: 0.2 })); cab.position.set(0, 1.3, -0.2); cab.castShadow = true; g.add(cab);
+    const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.3, 14);
+    for (const [wx, wz] of [[-0.95, 1.3], [0.95, 1.3], [-0.95, -1.3], [0.95, -1.3]]) { const w = new THREE.Mesh(wheelGeo, mat(0x111111)); w.rotation.z = Math.PI / 2; w.position.set(wx, 0.36, wz); g.add(w); }
+    g.position.set(x, 0, z); if (turned) g.rotation.y = Math.PI / 2; currentRoot.add(g);
+    const hw = turned ? 2.1 : 0.95, hd = turned ? 0.95 : 2.1;
+    addCollider(x - hw, x + hw, z - hd, z + hd);
+  };
+  car(-9, 30, 0x7a1f1f); car(9, 30, 0xb0b4ba); car(-16, 38, 0x1f3f7a); car(16, 38, 0x2f5a3a);
+  car(-23, 30, 0x5a5a5a); car(22, 31, 0x8a6a2a); car(-24, 45, 0x303540, true);
+  // Evidence: unmarked black van with a dish on the roof
+  addBox(2.3, 2.3, 5.2, 26, 0.3, 43, mat(0x2a2d34, { metalness: 0.5, roughness: 0.35 }), { collide: true });
+  addBox(2.1, 0.7, 0.05, 26, 1.6, 40.38, mat(0x101318, { metalness: 0.8, roughness: 0.1 }), { cast: false });
+  addLight(new THREE.PointLight(0xffd99a, 22, 12, 1.6), 23, 4, 39);
+  lamp(23, 38.5, false);
+  { const dish = addMesh(new THREE.SphereGeometry(0.7, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2.5), mat(0xb0b4ba, { side: THREE.DoubleSide }), 26, 3.1, 42.2); dish.rotation.x = -0.6;
+    addBox(0.08, 1.4, 0.08, 25.3, 2.6, 44.5, mat(0x888888)); }
+  for (const [wx, wz] of [[24.9, 41.3], [27.1, 41.3], [24.9, 44.7], [27.1, 44.7]]) { const w = addMesh(new THREE.CylinderGeometry(0.4, 0.4, 0.3, 14), mat(0x111111), wx, 0.4, wz); w.rotation.z = Math.PI / 2; }
+  // Planters
+  for (const z of [16, 10, 4]) for (const x of [-4.5, 4.5]) {
+    addBox(1.4, 0.6, 1.4, x, 0, z, mat(0x55504a), { collide: true });
+    addMesh(new THREE.SphereGeometry(0.75, 10, 8), mat(0x1f3a26), x, 1.05, z);
+  }
+  // Evidence: glowing green puddle with a scorched ring
+  decal(canvasTex(128, 128, (x) => {
+    const g = x.createRadialGradient(64, 64, 10, 64, 64, 62);
+    g.addColorStop(0, 'rgba(120,255,120,0.95)'); g.addColorStop(0.45, 'rgba(60,200,80,0.8)'); g.addColorStop(0.62, 'rgba(10,10,10,0.9)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  }), 2.6, 2.6, -8, 0.03, 8, 0, true);
+  addLight(new THREE.PointLight(0x60ff70, 6, 5, 2), -8, 0.6, 8);
+
+  // The tower: lobby x -12..12, z -27..-3, ceiling at y 6, door gap x -2..2
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x88aacc, transparent: true, opacity: 0.16, metalness: 0.8, roughness: 0.1, side: THREE.DoubleSide });
+  const lobbyFloor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), mat(0x8c8a84, { roughness: 0.35 }));
+  lobbyFloor.rotation.x = -Math.PI / 2; lobbyFloor.position.set(0, 0.03, -15); lobbyFloor.receiveShadow = true; currentRoot.add(lobbyFloor);
+  const glassWall = (w, x, z, alongX) => {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, 6), glassMat); p.position.set(x, 3, z);
+    if (!alongX) p.rotation.y = Math.PI / 2;
+    currentRoot.add(p);
+    if (alongX) addCollider(x - w / 2, x + w / 2, z - 0.15, z + 0.15); else addCollider(x - 0.15, x + 0.15, z - w / 2, z + w / 2);
+  };
+  glassWall(10, -7, -3, true); glassWall(10, 7, -3, true); glassWall(24, -12, -15, false); glassWall(24, 12, -15, false);
+  const marble = mat(0x2a2a30, { roughness: 0.4 });
+  addBox(10.5, 6, 0.3, -6.75, 0, -27, marble, { collide: true });
+  addBox(10.5, 6, 0.3, 6.75, 0, -27, marble, { collide: true });
+  addBox(3, 2.6, 0.3, 0, 3.4, -27, marble);
+  for (const [x, z] of [[-12, -3], [12, -3], [-12, -27], [12, -27], [-2.2, -3], [2.2, -3]]) addBox(0.6, 6, 0.6, x, 0, z, mat(0x3a3d44), { collide: true });
+  {
+    const tex = windowTexture(0.32); tex.repeat.set(3, 5);
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(24.6, 84, 24.6), new THREE.MeshStandardMaterial({ color: 0x141b28, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.9, roughness: 0.6 }));
+    upper.position.set(0, 48, -15); upper.castShadow = true; currentRoot.add(upper);
+    const tex2 = windowTexture(0.25); tex2.repeat.set(2, 1.5);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(16, 18, 16), new THREE.MeshStandardMaterial({ color: 0x141b28, emissive: 0xffffff, emissiveMap: tex2, emissiveIntensity: 0.9 }));
+    top.position.set(0, 99, -15); currentRoot.add(top);
+    addBox(0.4, 14, 0.4, 0, 108, -15, mat(0x666666));
+    decal(canvasTex(512, 96, (x) => {
+      x.fillStyle = '#0b0f18'; x.fillRect(0, 0, 512, 96);
+      x.fillStyle = '#ffb547'; x.font = 'bold 54px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('MERIDIAN TOWER', 256, 50);
+    }), 9, 1.7, 0, 7.4, -2.65);
+  }
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.6, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff2020, fog: false }));
+  beacon.position.set(0, 115.5, -15); currentRoot.add(beacon);
+  const lobbyLights = [];
+  for (const z of [-9, -21]) {
+    lobbyLights.push(addLight(new THREE.PointLight(0xf2f0ff, 30, 20, 1.5), 0, 5.4, z));
+    addBox(6, 0.05, 1.2, 0, 5.92, z, glow(0xffffff), { cast: false });
+  }
+  const doorL = addBox(2, 3, 0.1, -1, 0, -3, glassMat, { cast: false }).mesh;
+  const doorR = addBox(2, 3, 0.1, 1, 0, -3, glassMat, { cast: false }).mesh;
+  addBox(4, 1.1, 1.6, 7, 0, -10.5, mat(0x6b4a2f, { roughness: 0.5 }), { collide: true });
+  addBox(4.2, 0.08, 1.8, 7, 1.1, -10.5, mat(0x222222, { roughness: 0.2 }));
+  addBox(10.5, 1.2, 0.4, -6.75, 0, -13, mat(0x3a3d44), { collide: true });
+  addBox(10.5, 1.2, 0.4, 6.75, 0, -13, mat(0x3a3d44), { collide: true });
+  const gateGlassMat = new THREE.MeshStandardMaterial({ color: 0xff5a5a, transparent: true, opacity: 0.35, emissive: 0x551111 });
+  const lobbyGateL = addBox(1.5, 1.4, 0.08, -0.75, 0, -13, gateGlassMat, { cast: false }).mesh;
+  const lobbyGateR = addBox(1.5, 1.4, 0.08, 0.75, 0, -13, gateGlassMat, { cast: false }).mesh;
+  const lobbyGateCollider = addCollider(-1.5, 1.5, -13.2, -12.8);
+  // Evidence: biohazard crate by the desk
+  addBox(1.3, 1.1, 1.3, 7.2, 0, -7.2, mat(0x5a4a30), { collide: true });
+  decal(canvasTex(256, 200, (x) => {
+    x.fillStyle = '#5a4a30'; x.fillRect(0, 0, 256, 200);
+    x.fillStyle = '#e8c020'; x.font = 'bold 34px system-ui'; x.textAlign = 'center';
+    x.fillText('BIOHAZARD', 128, 70); x.font = 'bold 22px system-ui'; x.fillText('DO NOT X-RAY', 128, 110);
+    x.fillText('KEEP BELOW -80°C', 128, 145);
+  }), 1.2, 0.95, 7.2, 0.6, -6.53);
+  // Rope line and lift
+  const brass = mat(0xc8a040, { metalness: 0.8, roughness: 0.3 });
+  for (const x of [-11, -8, -5, -2, -1.1, 1.1, 2, 5, 8, 11]) addBox(0.12, 1.0, 0.12, x, 0, -21, brass);
+  const ropeMat = mat(0x8a1a2a);
+  for (const [a, b] of [[-11, -1.1], [1.1, 11]]) { addBox(b - a, 0.06, 0.06, (a + b) / 2, 0.85, -21, ropeMat, { cast: false }); addCollider(a, b, -21.2, -20.8); }
+  const gapRope = addBox(2.2, 0.06, 0.06, 0, 0.85, -21, ropeMat, { cast: false }).mesh;
+  const ropeCollider = addCollider(-1.1, 1.1, -21.2, -20.8);
+  const liftWallMat = new THREE.MeshStandardMaterial({ color: 0xd8cfbf, emissive: 0x6a5a40, emissiveIntensity: 0.5, side: THREE.DoubleSide });
+  addMesh(new THREE.PlaneGeometry(3.2, 3), liftWallMat, 0, 1.5, -29.75);
+  addBox(0.1, 3, 2.8, -1.65, 0, -28.4, liftWallMat, { cast: false });
+  addBox(0.1, 3, 2.8, 1.65, 0, -28.4, liftWallMat, { cast: false });
+  addBox(3.4, 0.1, 2.8, 0, 3, -28.4, liftWallMat, { cast: false });
+  addCollider(-1.8, -1.5, -29.8, -27); addCollider(1.5, 1.8, -29.8, -27);
+  const liftDoor = makeDoor(0, -26.75, mat(0x9aa3ad, { metalness: 0.9, roughness: 0.25 }));
+  addBox(3.6, 0.3, 0.2, 0, 3, -26.75, brass);
+
+  // People and intel
+  const smoker = makePerson({ shirt: 0x3b4a5a, pants: 0x1a1d24, cap: 0x15171c });
+  smoker.root.position.set(-19.5, 0, 33.5); smoker.root.rotation.y = Math.PI * 0.75; smoker.armR.rotation.x = -2.2;
+  const cigarette = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.12), new THREE.MeshBasicMaterial({ color: 0xff6a20 }));
+  cigarette.position.set(0.05, -0.05, 0.22); smoker.head.add(cigarette);
+  addBox(0.35, 0.03, 0.48, 9, 1.03, 31.6, mat(0x6a4a2a), { cast: false });
+  addBox(0.3, 0.01, 0.4, 9, 1.06, 31.6, new THREE.MeshBasicMaterial({ color: 0xf2f2e8 }), { cast: false });
+  addBox(0.1, 1.2, 0.1, -7.2, 0, 21.2, mat(0x3a2a1a)); addBox(0.1, 1.2, 0.1, -4.8, 0, 21.2, mat(0x3a2a1a));
+  addBox(2.6, 1.5, 0.12, -6, 1.2, 21.2, mat(0x5a3d22));
+  addBox(2.3, 1.2, 0.02, -6, 1.35, 21.27, new THREE.MeshBasicMaterial({ color: 0xd8cfb8 }), { cast: false });
+  addCollider(-7.3, -4.7, 21.1, 21.3);
+
+  spawnGuard(guards[0], 1.2, 22.2);
+  spawnGuard(guards[1], 2.6, -11.6);
+  spawnGuard(guards[2], 0, -19.8);
+  const officer = guards[2];
+
+  return {
+    spawn: { x: 0, z: 43, rotY: Math.PI },
+    camera: 'ground',
+    bounds: { minX: -33.5, maxX: 33.5, minZ: -29.4, maxZ: 48 },
+    npcs: [smoker],
+    alarmLights: lobbyLights,
+    checkpoints: [
+      { guard: guards[0], panel: alarmPanel(12, 23.2, false), aside: new THREE.Vector3(2.8, 0, 23), objective: 'Talk your way past the gate guard.',
+        onPass: () => { gateCollider.enabled = false; } },
+      { guard: guards[1], panel: alarmPanel(-11.7, -8, true), aside: new THREE.Vector3(3.6, 0, -12.2), objective: 'Get past the lobby security desk.',
+        onPass: () => { lobbyGateCollider.enabled = false; gateGlassMat.color.set(0x5aff8a); gateGlassMat.emissive.set(0x115522); } },
+      { guard: guards[2], panel: alarmPanel(11.7, -17, true), aside: new THREE.Vector3(2.4, 0, -19.6), objective: 'Get past the officer guarding the lift.',
+        onPass: () => { ropeCollider.enabled = false; gapRope.visible = false; openDoor(liftDoor); } },
+    ],
+    clues: [
+      { source: 'clipboard', label: 'Read the clipboard', pos: new THREE.Vector3(9, 0, 32.6), radius: 2.4, marker: marker(9, 2.2, 31.6, INTEL_COLOR),
+        html: () => `<h2>Delivery manifest</h2><div class="paper">MERIDIAN TOWER: NIGHT DELIVERIES
+
+Courier:     ${esc(W.company)}
+Recipient:   ${esc(W.contactName)}, ${esc(W.dept)}
+Floor:       ${esc(W.floor)}
+Booked slot: ${esc(W.time)}
+Contents:    ${esc(W.item)}</div><p class="sub">Someone left this on the car bonnet. Lucky.</p>` },
+      { source: 'notice', label: 'Read the notice board', pos: new THREE.Vector3(-6, 0, 22.4), radius: 2.4, marker: marker(-6, 2.2, 21.2, INTEL_COLOR),
+        html: () => `<h2>Notice board</h2><div class="paper">NIGHT SHIFT NOTICES
+
+Visitor badges tonight: ${esc(W.badge.toUpperCase())}
+Duty supervisor: ${esc(W.supervisor)}
+
+All visitors must state their business at the gate.
+Couriers wait at the desk for an escort.</div>` },
+      { source: 'radio', label: 'Eavesdrop on the radio', pos: new THREE.Vector3(-19.5, 0, 33.5), radius: 3.0, marker: marker(-19.5, 2.7, 33.5, INTEL_COLOR),
+        hint: officer,
+        html: () => `<h2>Radio chatter</h2><div class="radio">*crackle*
+"...copy that, control. Gate word changed to ${esc(W.codeword.toUpperCase())} at nine. Pass it along."
+*static*
+"And heads up, ${esc(officer.fullTitle)} is on the lift tonight. ${esc(TRAITS[officer.primary].hint)}"
+*crackle* "...and keep that van out of sight. Nobody's meant to see the van."</div>
+<p class="sub">The guard hasn't noticed you. He flicks ash and turns the volume down.</p>` },
+    ],
+    evidence: [
+      { id: 'van', label: 'Photograph the black van', caption: 'An unmarked van with a satellite dish, parked out of sight of the street.', pos: new THREE.Vector3(26, 0, 39.6), radius: 2.6, target: new THREE.Vector3(26, 1.6, 43), marker: marker(26, 4.2, 43, EVIDENCE_COLOR) },
+      { id: 'puddle', label: 'Photograph the glowing puddle', caption: 'A glowing green residue inside the compound, ringed with scorch marks.', pos: new THREE.Vector3(-8, 0, 10.2), radius: 2.6, target: new THREE.Vector3(-8, 0, 8), marker: marker(-8, 1.8, 8, EVIDENCE_COLOR) },
+      { id: 'crate', label: 'Photograph the biohazard crate', caption: 'A crate in the lobby: "BIOHAZARD. DO NOT X-RAY. KEEP BELOW -80°C."', pos: new THREE.Vector3(7.2, 0, -5.2), radius: 2.2, target: new THREE.Vector3(7.2, 0.7, -7.2), marker: marker(7.2, 2.0, -7.2, EVIDENCE_COLOR) },
+    ],
+    exit: { label: 'Step into the lift', test: p => liftDoor.open && p.z < -24 && Math.abs(p.x) < 2.2, walkTo: new THREE.Vector3(0, 0, -28.4), door: liftDoor },
+    update(dt, t) {
+      const armTarget = floorCtx.checkpoints[0].passed ? Math.PI / 2.1 : 0;
+      gateArmPivot.rotation.z += (armTarget - gateArmPivot.rotation.z) * Math.min(1, dt * 3);
+      const gOpen = floorCtx.checkpoints[1].passed ? 1.4 : 0;
+      lobbyGateL.position.x += (-0.75 - gOpen - lobbyGateL.position.x) * Math.min(1, dt * 4);
+      lobbyGateR.position.x += (0.75 + gOpen - lobbyGateR.position.x) * Math.min(1, dt * 4);
+      const p = player.root.position;
+      const near = Math.hypot(p.x, p.z + 3) < 4.5 ? 1.9 : 0;
+      doorL.position.x += (-1 - near - doorL.position.x) * Math.min(1, dt * 5);
+      doorR.position.x += (1 + near - doorR.position.x) * Math.min(1, dt * 5);
+      updateDoor(liftDoor, dt);
+      beacon.visible = Math.sin(t * 3) > 0;
+      cigarette.material.color.setHSL(0.06, 1, 0.45 + Math.sin(t * 1.7) * 0.15);
+    },
+  };
+}
+
+/* =====================================================================
+   Upper floors share one shape: a 24 m wide hall from the arrival lift
+   (south, z 15) to the exit (north, z -30), split by two glass security
+   walls at z 0 and z -14, each with a guarded door.
+   ===================================================================== */
+function buildShell(t) {
+  scene.background = new THREE.Color(t.bg);
+  scene.fog = new THREE.Fog(t.bg, 28, 85);
+  hemi.intensity = t.hemi;
+  const sun = addLight(new THREE.DirectionalLight(t.light, 0.35), 6, 30, 10);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 80 });
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(24, 46), mat(t.floor, { roughness: 0.5,
+    map: (() => { const tx = canvasTex(256, 256, (x) => { x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256); x.strokeStyle = 'rgba(0,0,0,0.18)'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256); }); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(12, 23); return tx; })() }));
+  fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, -7.5); fl.receiveShadow = true; currentRoot.add(fl);
+  const wallMat = mat(t.wall);
+  addBox(0.4, 4, 46, -12.2, 0, -7.5, wallMat, { collide: true });
+  addBox(0.4, 4, 46, 12.2, 0, -7.5, wallMat, { collide: true });
+  addBox(10.9, 4, 0.4, -6.95, 0, -30.2, wallMat, { collide: true });
+  addBox(10.9, 4, 0.4, 6.95, 0, -30.2, wallMat, { collide: true });
+  addBox(3, 0.8, 0.4, 0, 3.2, -30.2, wallMat);
+  // Glass walls: the south (arrival) wall and the two security walls
+  const glass = new THREE.MeshStandardMaterial({ color: t.glass, transparent: true, opacity: 0.2, metalness: 0.6, roughness: 0.1, side: THREE.DoubleSide });
+  const frame = mat(t.trim, { metalness: 0.5 });
+  const glassWall = (z, h) => {
+    for (const [a, b] of [[-12, -1.5], [1.5, 12]]) {
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(b - a, h), glass); p.position.set((a + b) / 2, h / 2, z); currentRoot.add(p);
+      addBox(b - a, 0.12, 0.16, (a + b) / 2, h - 0.12, z, frame, { cast: false });
+      addBox(b - a, 0.3, 0.2, (a + b) / 2, 0, z, frame, { cast: false });
+      for (let x = a; x <= b + 0.01; x += (b - a) / 3) addBox(0.12, h, 0.16, x, 0, z, frame, { cast: false });
+      addCollider(a, b, z - 0.2, z + 0.2);
+    }
+    addBox(3, 0.3, 0.2, 0, h - 0.3, z, frame, { cast: false });
+  };
+  // The south wall is cut away (like a diorama) so it never blocks the camera
+  addBox(24.4, 0.5, 0.3, 0, 0, 15.2, frame, { collide: true, cast: false });
+  glassWall(0, 3.2);
+  glassWall(-14, 3.2);
+  const doorMat = new THREE.MeshStandardMaterial({ color: t.door, transparent: true, opacity: 0.55, emissive: t.door, emissiveIntensity: 0.25 });
+  const door1 = makeDoor(0, 0, doorMat);
+  const door2 = makeDoor(0, -14, doorMat);
+  const lights = [
+    addLight(new THREE.PointLight(t.light, 26, 18, 1.4), 0, 3.6, 8),
+    addLight(new THREE.PointLight(t.light, 26, 18, 1.4), 0, 3.6, -7),
+    addLight(new THREE.PointLight(t.light, 26, 18, 1.4), 0, 3.6, -21),
+  ];
+  return { door1, door2, lights };
+}
+const bench = (x, z, w, d, color) => {
+  addBox(w, 0.95, d, x, 0, z, mat(color, { roughness: 0.5 }), { collide: true });
+  addBox(w + 0.1, 0.06, d + 0.1, x, 0.95, z, mat(0x2a2d33, { roughness: 0.3 }), { cast: false });
+};
+const monitor = (x, z, rotY = 0) => {
+  const m = addBox(0.7, 0.45, 0.05, x, 1.15, z, glow(0x5aa8ff, 0.7), { cast: false }).mesh;
+  m.rotation.y = rotY;
+};
+
+/* =====================================================================
+   Floor 1: research labs
+   ===================================================================== */
+function buildResearch() {
+  const guards = floorGuards[1];
+  const s = buildShell({ bg: 0x10141c, hemi: 0.7, floor: 0xb8bcc4, wall: 0xdfe3ea, glass: 0x9fd0ff, trim: 0x7a8494, door: 0x5aa8ff, light: 0xeef4ff });
+  // Exit lift (north)
+  const liftDoor = makeDoor(0, -30.1, mat(0x9aa3ad, { metalness: 0.9, roughness: 0.25 }));
+  addBox(3.4, 3, 0.1, 0, 0, -32.6, glow(0xd8cfbf, 0.4), { cast: false });
+  addBox(0.1, 3, 2.4, -1.7, 0, -31.4, mat(0xd8cfbf)); addBox(0.1, 3, 2.4, 1.7, 0, -31.4, mat(0xd8cfbf));
+  // Section A: lockers (left), coffee corner (right)
+  for (let z = 5.5; z <= 13; z += 0.9) addBox(0.6, 2.1, 0.85, -11.6, 0, z, mat(z > 8.5 && z < 9.6 ? 0x6a8ab0 : 0x8a95a5, { metalness: 0.4 }), { collide: true });
+  addBox(2.2, 0.45, 0.6, -9.3, 0, 9, mat(0x6b4a2f));
+  decal(canvasTex(256, 64, (x) => { x.fillStyle = '#1b2533'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#fff'; x.font = 'bold 30px system-ui'; x.textAlign = 'center'; x.fillText('STAFF LOCKERS', 128, 42); }), 2.6, 0.65, -11.95, 2.6, 9.2, Math.PI / 2);
+  addBox(0.6, 1.6, 0.6, 11.5, 0, 10, mat(0x333333), { collide: true });
+  addBox(0.4, 0.3, 0.05, 11.5, 1.2, 9.68, glow(0xff9a40, 0.6), { cast: false });
+  addBox(1.4, 0.75, 1.4, 8.6, 0, 12.6, mat(0x6b4a2f), { collide: true });
+  const sci1 = makePerson({ shirt: 0xededed, pants: 0x3a3f4a, coat: true, skin: 0x8d5a3b }); sci1.root.position.set(9.6, 0, 9.4); sci1.root.rotation.y = Math.PI * 0.7;
+  const sci2 = makePerson({ shirt: 0xededed, pants: 0x30353f, coat: true, skin: 0xe0b090 }); sci2.root.position.set(8.4, 0, 8.3); sci2.root.rotation.y = -Math.PI * 0.3;
+  // Evidence: X-ray lightbox on the right wall
+  decal(canvasTex(256, 320, (x) => {
+    x.fillStyle = '#0d1a24'; x.fillRect(0, 0, 256, 320);
+    x.strokeStyle = 'rgba(210,240,255,0.9)'; x.lineWidth = 6; x.lineCap = 'round';
+    x.beginPath(); x.ellipse(128, 70, 52, 62, 0, 0, Math.PI * 2); x.stroke();
+    x.beginPath(); x.ellipse(105, 75, 16, 10, -0.3, 0, Math.PI * 2); x.ellipse(151, 75, 16, 10, 0.3, 0, Math.PI * 2); x.stroke();
+    x.beginPath(); x.moveTo(128, 132); x.lineTo(128, 240); x.stroke();
+    for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(128, 150 + i * 16); x.quadraticCurveTo(90, 155 + i * 16, 80, 170 + i * 16); x.moveTo(128, 150 + i * 16); x.quadraticCurveTo(166, 155 + i * 16, 176, 170 + i * 16); x.stroke(); }
+    x.beginPath(); x.moveTo(110, 140); x.lineTo(40, 230); x.lineTo(30, 300); x.moveTo(40, 230); x.lineTo(55, 305); x.moveTo(40, 230); x.lineTo(15, 290); x.stroke();
+    x.fillStyle = 'rgba(210,240,255,0.7)'; x.font = '14px monospace'; x.fillText('SUBJECT K / LAT.', 130, 305);
+  }), 1.4, 1.75, 11.95, 1.9, 4.5, -Math.PI / 2);
+  addBox(0.08, 2, 1.6, 12.0, 0.9, 4.5, glow(0xbfe8ff, 0.25), { cast: false });
+  // Reception desk for the lab manager
+  bench(5.6, 2.2, 3, 1, 0x6b4a2f); monitor(5, 2.2, Math.PI);
+  // Section B: lab benches, whiteboard, specimen jar
+  bench(-7.5, -5, 4, 1.2, 0xd8dde4); bench(-7.5, -9.5, 4, 1.2, 0xd8dde4); bench(8, -5, 2, 4, 0xd8dde4); bench(8, -10.5, 2, 3, 0xd8dde4);
+  monitor(-8.5, -5.4); monitor(-6.5, -9.9); monitor(8.3, -11);
+  addBox(0.1, 1.6, 3.4, -11.95, 0.9, -7, mat(0xffffff), { cast: false });
+  decal(canvasTex(340, 160, (x) => {
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 340, 160); x.fillStyle = '#1a3a8a'; x.font = 'bold 26px "Comic Sans MS", cursive';
+    x.fillText(`PROJECT ${W.project.toUpperCase()}`, 14, 40); x.font = '20px "Comic Sans MS", cursive';
+    x.fillText('Phase 3: subject stable (ish)', 14, 78); x.fillText(`Sign-off: ${W.director}`, 14, 112); x.fillStyle = '#c02020'; x.fillText('DO NOT ERASE!!', 14, 146);
+  }), 3.3, 1.55, -11.88, 1.7, -7, Math.PI / 2);
+  // Jar with a hand in it, on the right bench
+  addMesh(new THREE.CylinderGeometry(0.28, 0.28, 0.7, 16), new THREE.MeshStandardMaterial({ color: 0x90ff90, transparent: true, opacity: 0.45, emissive: 0x30a030, emissiveIntensity: 0.6 }), 7.3, 1.36, -5.6);
+  {
+    const hand = new THREE.Group(); hand.position.set(7.3, 1.3, -5.6); currentRoot.add(hand);
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 0.05), mat(0x8a9a8a)); hand.add(palm);
+    [-0.04, 0, 0.04].forEach((fx, i) => { const f = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.24, 0.022), mat(0x8a9a8a)); f.position.set(fx, 0.16, 0); f.rotation.z = (i - 1) * 0.15; hand.add(f); });
+  }
+  addLight(new THREE.PointLight(0x70ff70, 4, 4, 2), 7.3, 1.8, -5.6);
+  // Section C: restricted lab, spill with three-toed prints
+  bench(-8, -20, 3, 1.2, 0xd8dde4); bench(8.5, -25, 3, 1.2, 0xd8dde4);
+  for (const x of [6, 8.5, 11]) {
+    addBox(1.6, 2.4, 1.6, x, 0, -18.5, new THREE.MeshStandardMaterial({ color: 0x9aa3ad, transparent: true, opacity: 0.25 }), { collide: true, cast: false });
+  }
+  decal(canvasTex(256, 256, (x) => {
+    x.fillStyle = 'rgba(90,230,110,0.55)'; x.beginPath(); x.ellipse(90, 110, 80, 50, 0.4, 0, Math.PI * 2); x.fill();
+    x.fillStyle = 'rgba(60,200,90,0.85)';
+    [[150, 150], [190, 200], [215, 245]].forEach(([fx, fy], i) => {
+      x.save(); x.translate(fx, fy); x.rotate(0.6 + i * 0.05);
+      x.beginPath(); x.ellipse(0, 0, 10, 16, 0, 0, Math.PI * 2); x.fill();
+      [-12, 0, 12].forEach(tx => { x.beginPath(); x.ellipse(tx, -22, 4, 10, tx * 0.03, 0, Math.PI * 2); x.fill(); });
+      x.restore();
+    });
+  }), 4, 4, -5, 0.03, -22.5, 0, true);
+  addLight(new THREE.PointLight(0x60ff70, 5, 6, 2), -5, 0.8, -22.5);
+
+  spawnGuard(guards[0], 1.8, 1.6);
+  spawnGuard(guards[1], 1.8, -12.4);
+  const sgt = guards[1];
+  return {
+    spawn: { x: 0, z: 12.8, rotY: Math.PI },
+    camera: 'interior',
+    bounds: { minX: -11.6, maxX: 11.6, minZ: -29.6, maxZ: 14.4 },
+    npcs: [sci1, sci2],
+    alarmLights: s.lights,
+    disguise: { label: 'Search the staff lockers', pos: new THREE.Vector3(-10.4, 0, 9), radius: 2.2, marker: marker(-11.3, 2.7, 9, INTEL_COLOR), outfit: 'labcoat',
+      html: () => `<h2>A lab coat in an unlocked locker</h2><p>You stuff the parcel in the locker and pull on the coat. The ID badge is still clipped to the pocket.</p>
+        <div class="badge"><b>${esc(W.drName)}</b><br>${esc(W.drDept)}<br>Lab ${esc(W.lab)}<br><small>MERIDIAN RESEARCH · STAFF</small></div>
+        <p class="sub">You are now ${esc(W.drName)}. Don't let anyone here catch you in a courier jacket.</p>` },
+    checkpoints: [
+      { guard: guards[0], panel: alarmPanel(11.7, 1.0, true), aside: new THREE.Vector3(4, 0, 1.2), objective: 'Get past the lab manager at reception.',
+        onPass: () => openDoor(s.door1) },
+      { guard: guards[1], panel: alarmPanel(-11.7, -12.5, true), aside: new THREE.Vector3(4, 0, -12.6), objective: 'Get past the sergeant on the restricted wing.',
+        onPass: () => { openDoor(s.door2); openDoor(liftDoor); } },
+    ],
+    clues: [
+      { source: 'whiteboard', label: 'Read the whiteboard', pos: new THREE.Vector3(-10.2, 0, -7), radius: 2.2, marker: marker(-11.3, 2.9, -7, INTEL_COLOR),
+        html: () => `<h2>Whiteboard</h2><div class="board">PROJECT ${esc(W.project.toUpperCase())}
+Phase 3: subject stable (ish)
+Sign-off: ${esc(W.director)}
+DO NOT ERASE!!</div>` },
+      { source: 'chatter', label: 'Listen to the scientists', pos: new THREE.Vector3(8.2, 0, 10.2), radius: 2.6, marker: marker(9, 2.7, 8.9, INTEL_COLOR), hint: sgt,
+        html: () => `<h2>Coffee machine gossip</h2><div class="radio">"...they've bumped the restricted wing to ${esc(W.clearance.toUpperCase())} clearance. After Tuesday."
+"After what happened to the cleaner? Can't say I blame them."
+"And watch ${esc(sgt.fullTitle)} on the wing door. ${esc(TRAITS[sgt.primary].hint)}"
+"Is it true it has... fingers?"
+"Shh."</div>` },
+    ],
+    evidence: [
+      { id: 'xray', label: 'Photograph the X-ray', caption: 'An X-ray on a lab lightbox. The skull is the wrong shape and the hand has three fingers.', pos: new THREE.Vector3(9.8, 0, 4.5), radius: 2.2, target: new THREE.Vector3(12, 1.9, 4.5), marker: marker(11.3, 3.3, 4.5, EVIDENCE_COLOR) },
+      { id: 'jar', label: 'Photograph the specimen jar', caption: 'A specimen jar holding a grey, three-fingered hand.', pos: new THREE.Vector3(5.6, 0, -5.6), radius: 2.0, target: new THREE.Vector3(7.3, 1.35, -5.6), marker: marker(7.3, 2.3, -5.6, EVIDENCE_COLOR) },
+      { id: 'prints', label: 'Photograph the footprints', caption: 'Glowing three-toed footprints leading out of a spill in the restricted lab.', pos: new THREE.Vector3(-3.4, 0, -20.4), radius: 2.4, target: new THREE.Vector3(-4.6, 0, -22.6), marker: marker(-5, 1.6, -22.5, EVIDENCE_COLOR) },
+    ],
+    exit: { label: 'Take the lift up', test: p => liftDoor.open && p.z < -27.6 && Math.abs(p.x) < 2.2, walkTo: new THREE.Vector3(0, 0, -31.6), door: liftDoor },
+    update(dt) { updateDoor(s.door1, dt); updateDoor(s.door2, dt); updateDoor(liftDoor, dt); },
+  };
+}
+
+/* =====================================================================
+   Floor 2: the restricted containment level
+   ===================================================================== */
+function buildContainment() {
+  const guards = floorGuards[2];
+  const s = buildShell({ bg: 0x0c0a0a, hemi: 0.45, floor: 0x5a5d62, wall: 0x4a4d52, glass: 0xffb080, trim: 0x3a3d42, door: 0xe8c020, light: 0xffd2a0 });
+  const hz = hazardTex(); hz.repeat.set(6, 1);
+  for (const z of [0, -14]) { const band = decal(hz, 24, 0.8, 0, 0.02, z + 0.7, 0, true); band.material.transparent = false; }
+  // Blast door (north) to the chamber
+  const blastMat = mat(0x6a6d72, { metalness: 0.8, roughness: 0.35, map: hz.clone() });
+  blastMat.map.repeat.set(1, 1); blastMat.map.needsUpdate = true;
+  const blast = makeDoor(0, -30.1, blastMat, 3.2);
+  addBox(3.6, 0.5, 0.5, 0, 3.2, -30.1, mat(0x2a2d33));
+  addLight(new THREE.PointLight(0xff3020, 10, 8, 1.8), 0, 3.6, -28);
+  // Section A: hazmat lockers (left), soldier with radio by crates (right)
+  for (let z = 5.5; z <= 13; z += 1.1) addBox(0.6, 2.2, 1.0, -11.6, 0, z, mat(z > 8.5 && z < 9.8 ? 0xb89820 : 0x5a5d62, { metalness: 0.5 }), { collide: true });
+  for (const z of [6.5, 11.5]) addBox(0.5, 1.6, 0.7, -10.9, 0.3, z, mat(0xd8b820));
+  for (const [x, z, h] of [[10.6, 12.6, 1.2], [10.6, 11.2, 1.2], [9.2, 12.6, 1.2], [10.6, 12, 1.2]]) addBox(1.2, h, 1.2, x, x === 10.6 && z === 12 ? 1.2 : 0, z, mat(0x4a5a2a), { collide: true });
+  const soldier = makePerson({ shirt: 0x4a5a2a, pants: 0x3a4522, helmet: 'military', skin: 0x8d5a3b });
+  soldier.root.position.set(9.2, 0, 10.4); soldier.root.rotation.y = -Math.PI * 0.8; soldier.armR.rotation.x = -1.6;
+  // Evidence: claw marks on a steel wall plate
+  decal(canvasTex(256, 256, (x) => {
+    x.fillStyle = '#5c6066'; x.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 4; i++) {
+      x.strokeStyle = '#1a1a1a'; x.lineWidth = 12; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(60 + i * 40, 30 + i * 6); x.quadraticCurveTo(90 + i * 40, 130, 70 + i * 42, 230 - i * 8); x.stroke();
+      x.strokeStyle = '#b8bcc4'; x.lineWidth = 3;
+      x.beginPath(); x.moveTo(64 + i * 40, 30 + i * 6); x.quadraticCurveTo(94 + i * 40, 130, 74 + i * 42, 230 - i * 8); x.stroke();
+    }
+  }), 1.8, 1.8, 11.95, 1.6, 3.6, -Math.PI / 2);
+  // Decon arch at door 1
+  addBox(0.4, 3.2, 0.6, -2, 0, 0.8, mat(0x3a3d42)); addBox(0.4, 3.2, 0.6, 2, 0, 0.8, mat(0x3a3d42));
+  addBox(1.2, 0.9, 0.8, 4.6, 0, 1.8, mat(0x3a3d42), { collide: true }); monitor(4.6, 1.8, Math.PI);
+  // Section B: console with the containment log, an empty cell with bent bars
+  bench(-8.6, -5.8, 3, 1, 0x3a3d42); monitor(-9, -6.2); monitor(-7.8, -6.2);
+  addBox(0.3, 0.02, 0.4, -8, 0.99, -5.6, new THREE.MeshBasicMaterial({ color: 0xf2f2e8 }), { cast: false });
+  addBox(3.4, 0.2, 3, -10, 0, -11, mat(0x2a2d33), { cast: false });
+  addBox(3.4, 0.2, 3, -10, 3, -11, mat(0x2a2d33), { cast: false });
+  addCollider(-11.7, -8.3, -12.5, -9.5);
+  for (let i = 0; i < 7; i++) {
+    const bar = addMesh(new THREE.CylinderGeometry(0.05, 0.05, 2.8, 6), mat(0x9aa3ad, { metalness: 0.8 }), -11.5 + i * 0.5, 1.6, -9.5);
+    if (i === 3 || i === 4) { bar.rotation.z = (i === 3 ? 0.5 : -0.5); bar.position.x += (i === 3 ? -0.35 : 0.35); }
+  }
+  // Section C: tanks of green fluid (right)
+  const tanks = [];
+  for (const [x, z] of [[8.5, -18.6], [10.6, -21.8], [8.5, -25]]) {
+    addMesh(new THREE.CylinderGeometry(0.9, 0.9, 2.8, 20), new THREE.MeshStandardMaterial({ color: 0x60ff80, transparent: true, opacity: 0.4, emissive: 0x20a040, emissiveIntensity: 0.7 }), x, 1.6, z);
+    addMesh(new THREE.CylinderGeometry(1, 1, 0.3, 20), mat(0x3a3d42, { metalness: 0.6 }), x, 0.15, z);
+    addMesh(new THREE.CylinderGeometry(1, 1, 0.3, 20), mat(0x3a3d42, { metalness: 0.6 }), x, 3.1, z);
+    const blob = addMesh(new THREE.SphereGeometry(0.35, 12, 10), mat(0x2a4030), x, 1.6, z); blob.scale.set(1, 1.6, 0.8); tanks.push(blob);
+    addCollider(x - 1, x + 1, z - 1, z + 1);
+  }
+  addLight(new THREE.PointLight(0x50ff70, 14, 10, 1.8), 9, 2.5, -21.8);
+  s.lights.forEach(l => l.color.set(0xffc890));
+
+  spawnGuard(guards[0], 1.8, 1.8);
+  spawnGuard(guards[1], 1.8, -12.4);
+  spawnGuard(guards[2], 1.8, -27.6);
+  const general = guards[2];
+  return {
+    spawn: { x: 0, z: 12.8, rotY: Math.PI },
+    camera: 'interior',
+    bounds: { minX: -11.6, maxX: 11.6, minZ: -29.6, maxZ: 14.4 },
+    npcs: [soldier],
+    alarmLights: s.lights,
+    disguise: { label: 'Search the hazmat lockers', pos: new THREE.Vector3(-10.4, 0, 9.1), radius: 2.2, marker: marker(-11.3, 2.8, 9.1, INTEL_COLOR), outfit: 'hazmat',
+      html: () => `<h2>A hazmat suit, just your size</h2><p>You hang the lab coat on the hook and zip yourself into the suit. Through the visor, nobody will see your face. The pass is clipped to the chest.</p>
+        <div class="badge hz"><b>${esc(W.techName)}</b><br>Hazmat Technician<br>${esc(W.team)}<br><small>LEVEL ${esc(W.containFloor)} · CONTAINMENT</small></div>
+        <p class="sub">You are now technician ${esc(W.techName)}.</p>` },
+    checkpoints: [
+      { guard: guards[0], panel: alarmPanel(11.7, 6.5, true), aside: new THREE.Vector3(3.6, 0, 3.2), objective: 'Get through the decontamination checkpoint.',
+        onPass: () => openDoor(s.door1) },
+      { guard: guards[1], panel: alarmPanel(11.7, -9, true), aside: new THREE.Vector3(4, 0, -12.6), objective: 'Get past the soldier on the inner door.',
+        onPass: () => openDoor(s.door2) },
+      { guard: guards[2], panel: alarmPanel(-11.7, -24, true), aside: new THREE.Vector3(4.2, 0, -27), objective: `Bluff ${general.fullTitle} at the blast door.`,
+        onPass: () => openDoor(blast) },
+    ],
+    clues: [
+      { source: 'log', label: 'Read the containment log', pos: new THREE.Vector3(-8.2, 0, -4.2), radius: 2.2, marker: marker(-8, 2.2, -5.6, INTEL_COLOR),
+        html: () => `<h2>Containment log</h2><div class="paper">CONTAINMENT LOG · LEVEL ${esc(W.containFloor)}
+
+Specimen:        ${esc(W.specimen)}
+Held in:         Cell ${esc(W.cell)}
+Recovered from:  ${esc(W.origin)}
+Required decon:  Cycle ${esc(W.decon)}
+
+Notes: subject restless tonight.
+DO NOT make eye contact.</div>` },
+      { source: 'radio2', label: "Listen to the soldier's radio", pos: new THREE.Vector3(8.2, 0, 9.2), radius: 2.6, marker: marker(9.2, 2.8, 10.4, INTEL_COLOR), hint: general,
+        html: () => `<h2>Radio chatter</h2><div class="radio">*crackle*
+"All posts: door word tonight is ${esc(W.password.toUpperCase())}. ${esc(W.major)} is duty officer, report to them."
+*static*
+"Chamber is on lockdown. ${esc(general.fullTitle)} is on the blast door personally. ${esc(TRAITS[general.primary].hint)}"
+*crackle* "...it's been humming again. Can anyone else hear the humming?"</div>` },
+    ],
+    evidence: [
+      { id: 'claws', label: 'Photograph the claw marks', caption: 'Deep gouges torn into a steel wall plate on the restricted level.', pos: new THREE.Vector3(9.8, 0, 3.6), radius: 2.2, target: new THREE.Vector3(12, 1.6, 3.6), marker: marker(11.3, 3.1, 3.6, EVIDENCE_COLOR) },
+      { id: 'cell', label: 'Photograph the empty cell', caption: 'An empty holding cell. The bars have been bent apart from the inside.', pos: new THREE.Vector3(-7.4, 0, -7.6), radius: 2.2, target: new THREE.Vector3(-10, 1.4, -10.5), marker: marker(-10, 3.6, -9.6, EVIDENCE_COLOR) },
+      { id: 'tanks', label: 'Photograph the tanks', caption: 'Tanks of glowing fluid, each with something dark floating inside.', pos: new THREE.Vector3(5.6, 0, -20.8), radius: 2.4, target: new THREE.Vector3(9.5, 1.6, -21.8), marker: marker(9, 3.8, -21.8, EVIDENCE_COLOR) },
+    ],
+    exit: { label: 'Step through the blast door', test: p => blast.open && p.z < -27.6 && Math.abs(p.x) < 2.2, walkTo: new THREE.Vector3(0, 0, -31.4), door: null },
+    update(dt, t) {
+      updateDoor(s.door1, dt); updateDoor(s.door2, dt); updateDoor(blast, dt);
+      tanks.forEach((b, i) => { b.position.y = 1.6 + Math.sin(t * 0.8 + i * 2) * 0.15; b.rotation.y += dt * 0.2; });
+    },
+  };
+}
+
+/* =====================================================================
+   Floor 3: the chamber, and the specimen
+   ===================================================================== */
+let alien = null;
+function makeAlien() {
+  const g = new THREE.Group();
+  const skin = new THREE.MeshStandardMaterial({ color: 0x9aaa9c, roughness: 0.5, emissive: 0x1a2a1c, emissiveIntensity: 0.6 });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), skin); body.scale.set(1, 1.6, 0.75); g.add(body);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.25, 8), skin); neck.position.y = 0.55; g.add(neck);
+  const head = new THREE.Group(); head.position.y = 0.95; g.add(head);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 16), skin); skull.scale.set(1, 1.2, 1); head.add(skull);
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.05, metalness: 0.4 });
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), eyeMat);
+    eye.scale.set(1.5, 0.75, 0.5); eye.position.set(s * 0.15, -0.02, 0.3); eye.rotation.z = s * -0.45; head.add(eye);
+  }
+  const limb = (x, y, len, rz) => {
+    const a = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, len, 8), skin);
+    a.geometry.translate(0, -len / 2, 0); a.position.set(x, y, 0); a.rotation.z = rz; g.add(a); return a;
+  };
+  const armL = limb(-0.26, 0.3, 0.85, -0.25), armR = limb(0.26, 0.3, 0.85, 0.25);
+  limb(-0.12, -0.4, 0.8, -0.05); limb(0.12, -0.4, 0.8, 0.05);
+  for (const s of [-1, 1]) for (let i = -1; i <= 1; i++) {
+    const f = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.18, 6), skin);
+    f.geometry.translate(0, -0.09, 0); f.position.set(i * 0.025, -0.85, 0); f.rotation.z = i * 0.25;
+    (s < 0 ? armL : armR).add(f);
+  }
+  return { group: g, head, armR };
+}
+function buildChamber() {
+  scene.background = new THREE.Color(0x020406);
+  scene.fog = new THREE.Fog(0x020406, 18, 50);
+  hemi.intensity = 0.3;
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(12, 40), mat(0x1c2024, { metalness: 0.4, roughness: 0.6 }));
+  fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, -4); fl.receiveShadow = true; currentRoot.add(fl);
+  // Ring of wall panels
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    if (Math.abs(Math.sin(a)) < 0.2 && Math.cos(a) > 0) continue; // gap at the entrance (south)
+    const x = Math.sin(a) * 11.5, z = -4 + Math.cos(a) * 11.5;
+    const w = addBox(4.6, 5, 0.4, x, 0, z, mat(0x2a2e33, { metalness: 0.5 }));
+    w.mesh.rotation.y = a;
+    const strip = addBox(3, 0.15, 0.1, x * 0.98, 3.6, -4 + (z + 4) * 0.98, glow(0x40ff80, 0.7), { cast: false });
+    strip.mesh.rotation.y = a;
+  }
+  // Blast door behind you
+  addBox(4, 3.4, 0.5, 0, 0, 7.8, mat(0x6a6d72, { metalness: 0.8 }));
+  // The tank
+  addMesh(new THREE.CylinderGeometry(2.4, 2.6, 0.6, 32), mat(0x3a3d42, { metalness: 0.7 }), 0, 0.3, -5);
+  addMesh(new THREE.CylinderGeometry(2.4, 2.4, 0.5, 32), mat(0x3a3d42, { metalness: 0.7 }), 0, 5.6, -5);
+  addMesh(new THREE.CylinderGeometry(2.2, 2.2, 4.8, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0x80ffa0, transparent: true, opacity: 0.28, emissive: 0x30c060, emissiveIntensity: 0.5, side: THREE.DoubleSide, depthWrite: false }), 0, 3, -5);
+  addCollider(-2.5, 2.5, -7.5, -2.5);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + 0.3;
+    const c = addBox(1.4, 1, 0.8, Math.sin(a) * 6.5, 0, -5 + Math.cos(a) * 6.5, mat(0x2a2e33), { collide: false });
+    c.mesh.rotation.y = a;
+    addBox(0.9, 0.5, 0.05, Math.sin(a) * 6.3, 1.1, -5 + Math.cos(a) * 6.3, glow(0x40ff80, 0.5), { cast: false }).mesh.rotation.y = a;
+  }
+  alien = makeAlien();
+  alien.group.position.set(0, 2.6, -5);
+  alien.group.rotation.y = Math.PI; // facing away at first
+  currentRoot.add(alien.group);
+  const tankLight = addLight(new THREE.PointLight(0x50ff80, 40, 16, 1.5), 0, 3.5, -5);
+  addLight(new THREE.PointLight(0x4060ff, 8, 14, 1.8), 0, 4, 5);
+  const bubbles = [];
+  for (let i = 0; i < 18; i++) bubbles.push(addMesh(new THREE.SphereGeometry(0.04 + Math.random() * 0.04, 6, 4), new THREE.MeshBasicMaterial({ color: 0xc8ffd8, transparent: true, opacity: 0.6 }), (Math.random() - 0.5) * 3, Math.random() * 5, -5 + (Math.random() - 0.5) * 3));
+  return {
+    spawn: { x: 0, z: 6, rotY: Math.PI },
+    camera: 'interior',
+    bounds: { minX: -10, maxX: 10, minZ: -14, maxZ: 6.8 },
+    circle: { x: 0, z: -4, r: 10.4 },
+    npcs: [],
+    alarmLights: [tankLight],
+    checkpoints: [], clues: [], evidence: [],
+    finale: { label: 'Photograph the specimen', centre: new THREE.Vector3(0, 0, -5), radius: 5 },
+    update(dt, t) {
+      alien.group.position.y = 2.6 + Math.sin(t * 0.9) * 0.12;
+      if (alien.awake) {
+        let d = 0 - alien.group.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+        alien.group.rotation.y += d * Math.min(1, dt * 2);
+        alien.armR.rotation.x += (-1.3 - alien.armR.rotation.x) * Math.min(1, dt * 2);
+        alien.group.position.z += (-3.2 - alien.group.position.z) * Math.min(1, dt * 1.5);
+      } else {
+        alien.group.rotation.y += dt * 0.15;
+      }
+      bubbles.forEach(b => { b.position.y += dt * 0.6; if (b.position.y > 5.2) b.position.y = 0.6; });
+    },
+  };
+}
+
+/* =====================================================================
+   Game state
+   ===================================================================== */
+const G = {
+  state: 'title', // title | explore | paused | dialogue | chase | cutscene | ended
+  floor: 0, heat: 0, mistakes: 0, tackles: 0,
+  log: [], asked: new Set(), found: new Set(), photos: [],
+  disguised: true, cpIndex: 0, chase: null, alarm: false,
+  startTime: 0, snapshot: null, outcome: null,
+};
+window.TOWER = { G, W, floorGuards, FLOOR_DEFS, Brain, candidates, SEED, get player() { return player; }, get floor() { return floorCtx; }, goFloor: i => loadFloor(i) };
+
+function currentGuards() { return floorCtx ? floorCtx.checkpoints.map(c => c.guard) : []; }
+
+function loadFloor(idx) {
+  if (floorCtx) currentGuards().forEach(g => { if (g.tag) { g.tag.remove(); g.tag = null; } });
+  if (currentRoot) { scene.remove(currentRoot); disposeTree(currentRoot); }
+  colliders.length = 0;
+  markers = [];
+  currentRoot = new THREE.Group(); scene.add(currentRoot);
+  G.floor = idx; G.asked = new Set(); G.found = new Set(); G.cpIndex = 0; G.chase = null; G.alarm = false;
+  G.disguised = !FLOOR_DEFS[idx].needsDisguise;
+  (floorGuards[idx] || []).forEach(g => { g.usedSecond = false; g.usedFollow = false; g.state = 'idle'; });
+  G.snapshot = { heat: G.heat, mistakes: G.mistakes, tackles: G.tackles, logLen: G.log.length, photos: G.photos.length };
+  setOutfit(ARRIVAL_OUTFIT[idx]);
+  floorCtx = FLOOR_DEFS[idx].build();
+  floorCtx.checkpoints.forEach(cp => { cp.passed = false; });
+  player.root.position.set(floorCtx.spawn.x, 0, floorCtx.spawn.z);
+  player.root.rotation.set(0, floorCtx.spawn.rotY, 0);
+  snapCamera();
+  $('floorName').textContent = FLOOR_DEFS[idx].label;
+  updateHUD();
+}
+
+function retryFloor() {
+  const s = G.snapshot;
+  G.heat = s.heat; G.mistakes = s.mistakes; G.tackles = s.tackles;
+  G.log.length = s.logLen; G.photos.length = s.photos;
+  scene.background = new THREE.Color(0x000000);
+  loadFloor(G.floor);
+  G.state = 'explore';
+  toast('Second attempt. Same guards, same facts.', 2400);
+}
+
+/* =====================================================================
+   UI: modal, toast, HUD, notes
+   ===================================================================== */
+let modalResolve = null;
+function showModal(html, buttons = [{ label: 'OK', primary: true }], wide = false) {
+  return new Promise(res => {
+    const m = $('modal');
+    m.classList.toggle('wide', wide);
+    m.innerHTML = html + '<div class="row"></div>';
+    const row = m.querySelector('.row');
+    buttons.forEach((b, i) => {
+      const el = document.createElement('button');
+      el.className = 'mbtn' + (b.primary ? ' primary' : '');
+      el.textContent = b.label;
+      el.onclick = () => { closeModal(); res(i); };
+      row.appendChild(el);
+    });
+    $('modalWrap').classList.remove('hidden');
+    m.scrollTop = 0;
+    modalResolve = () => { closeModal(); res(buttons.findIndex(b => b.primary)); };
+    const prim = row.querySelector('.primary');
+    if (prim) setTimeout(() => { prim.focus({ preventScroll: true }); m.scrollTop = 0; }, 50);
+  });
+}
+function closeModal() { $('modalWrap').classList.add('hidden'); modalResolve = null; }
+const modalOpen = () => !$('modalWrap').classList.contains('hidden');
+
+let toastTimer = null;
+function toast(text, ms = 2600, kind = '') {
+  const t = $('toast'); t.textContent = text; t.className = kind; t.classList.remove('hidden');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), ms);
+}
+
+const ALERT_NAMES = ['Calm', 'Uneasy', 'Suspicious', 'On alert'];
+function updateHUD() {
+  if (!floorCtx) return;
+  let obj;
+  const intelTotal = floorCtx.clues.length;
+  const intel = floorCtx.clues.filter(c => G.found.has(c.source)).length;
+  if (floorCtx.finale) obj = 'Photograph the specimen.';
+  else if (!G.disguised) obj = `Find a disguise before anyone sees you. Intel found: ${intel}/${intelTotal}.`;
+  else if (G.floor === 0 && G.cpIndex === 0) obj = `Scout the car park for intel (${intel}/${intelTotal}), then talk your way past the gate.`;
+  else if (G.cpIndex < floorCtx.checkpoints.length) obj = floorCtx.checkpoints[G.cpIndex].objective + (intel < intelTotal ? ` Intel found: ${intel}/${intelTotal}.` : '');
+  else obj = floorCtx.exit ? `${floorCtx.exit.label}.` : '';
+  $('objective').textContent = obj;
+  const lvl = Math.min(G.heat, 3);
+  $('alert').innerHTML = `Tower alert: <b class="l${lvl}">${ALERT_NAMES[lvl]}</b>`;
+  const ev = G.photos.filter(p => p.id !== 'alien').length;
+  $('evidence').innerHTML = `📷 Evidence: <b>${ev}/${TOTAL_EVIDENCE}</b>`;
+}
+
+function notesHTML() {
+  const def = FLOOR_DEFS[G.floor];
+  let h = `<h1>Notes</h1><p class="sub">${esc(W.reporter)}, ${esc(PAPER)} · ${esc(def.label)}</p>`;
+  if (!G.disguised) {
+    h += `<h2>Your cover</h2><p class="sub">You're still dressed for the floor below. Find a disguise on this floor.</p>`;
+  } else if (def.facts.length) {
+    const own = def.facts.filter(f => SOURCES[f.source].own);
+    h += `<h2>Your cover</h2><ul>${own.map(f => `<li>${esc(f.label)}: <b>${esc(W[f.key])}</b></li>`).join('')}`;
+    if (G.floor === 0) h += `<li>Delivering to: <b>${esc(W.contactName)}</b></li>`;
+    h += '</ul>';
+  }
+  const intel = def.facts.filter(f => !SOURCES[f.source].own && G.found.has(f.source));
+  h += `<h2>Intel found on this floor</h2>`;
+  if (!intel.length) h += '<p class="sub">Nothing yet. Look for the yellow markers.</p>';
+  else h += `<ul>${intel.map(f => `<li>${esc(f.label)}: <b>${esc(W[f.key])}</b></li>`).join('')}</ul>`;
+  floorCtx.clues.filter(c => c.hint && G.found.has(c.source)).forEach(c => {
+    h += `<ul><li>${esc(c.hint.fullTitle)}: ${esc(TRAITS[c.hint.primary].desc.toLowerCase())}</li></ul>`;
+  });
+  h += `<h2>Evidence</h2><p>${G.photos.filter(p => p.id !== 'alien').length} of ${TOTAL_EVIDENCE} photos taken. Blue markers show things worth photographing. Don't let a guard you haven't got past see you do it.</p>`;
+  h += '<p class="sub">You can\'t check these notes while someone is questioning you.</p>';
+  return h;
+}
+
+/* =====================================================================
+   Brain panel
+   ===================================================================== */
+let lastBrain = null;
+function renderBrain() {
+  const el = $('brain');
+  const status = Brain.status === 'ready' ? 'all-MiniLM-L6-v2 is running in this browser.'
+    : Brain.status === 'loading' ? `MiniLM is still loading (${Brain.progress}%). Until it's ready, a simple letter-overlap comparison stands in.`
+    : 'MiniLM could not load, so a simple letter-overlap comparison stands in.';
+  let h = `<h3>🧠 Guard's brain</h3><div class="muted">${esc(status)}</div>`;
+  if (!lastBrain) { el.innerHTML = h + '<p class="muted">Talk to a guard to see how MiniLM picks the question and the wrong answers.</p>'; return; }
+  const b = lastBrain;
+  h += `<h3>${esc(b.guard.fullTitle)}</h3><div class="muted">Profile MiniLM reads: "${esc(b.guard.profile)}"</div>`;
+  if (b.q) {
+    h += `<h3>Question choice <span class="muted">(${esc(b.q.method)})</span></h3>`;
+    if (b.q.method === 'random') h += '<div class="muted">The model wasn\'t ready, so this question was picked at random.</div>';
+    const max = Math.max(...b.q.ranking.map(r => r.score || 0), 0.01);
+    b.q.ranking.forEach(r => { h += bar(r.score, max, `${r.key}: ${r.topic}`, r.key === b.q.chosen ? 'on' : ''); });
+  }
+  if (b.d) {
+    h += `<h3>Wrong answers <span class="muted">(${esc(b.d.method)}, difficulty ${b.d.difficulty.toFixed(2)})</span></h3>`;
+    h += '<div class="muted">Each wrong answer is scored by how close it is in meaning to the truth (green). Harder guards get the closest ones (amber).</div>';
+    h += bar(1, 1, b.d.truth, 'truth');
+    const max = Math.max(...b.d.ranked.map(r => r.score), 0.01);
+    b.d.ranked.forEach(r => { h += bar(r.score, max, r.text, b.d.chosen.includes(r.text) ? 'on' : ''); });
+  }
+  el.innerHTML = h;
+}
+function bar(score, max, text, cls) {
+  const w = score == null ? 0 : Math.max(2, Math.round(70 * Math.max(0, score) / max));
+  return `<div class="bar ${cls}"><span class="s">${score == null ? '–' : score.toFixed(2)}</span><span class="b" style="width:${w}px"></span><span class="t" title="${esc(text)}">${esc(text)}</span></div>`;
+}
+
+/* =====================================================================
+   Dialogue
+   ===================================================================== */
+const dlg = { onTap: null, choose: null };
+function openDialog(g) {
+  $('dialog').classList.remove('hidden');
+  $('dTags').textContent = `${g.rank} · ${g.primary}, ${g.secondary}`;
+  $('prompt').classList.add('hidden');
+  $('notesBtn').classList.add('hidden');
+}
+function closeDialog() {
+  $('dialog').classList.add('hidden');
+  $('notesBtn').classList.remove('hidden');
+  dlg.onTap = null; dlg.choose = null;
+}
+$('dialog').addEventListener('click', e => { if (!e.target.closest('.opt') && dlg.onTap) dlg.onTap(); });
+
+function say(speaker, text, { you = false, hold = null } = {}) {
+  return new Promise(res => {
+    $('dOpts').innerHTML = '';
+    $('dTimer').classList.add('hidden');
+    $('dSpeaker').textContent = speaker;
+    $('dSpeaker').classList.toggle('you', you);
+    $('dHint').classList.remove('hidden');
+    const out = $('dText');
+    out.textContent = '';
+    const readMs = hold == null ? 900 + text.length * 28 : hold;
+    let i = 0, ended = false, holdTimer = null;
+    const done = () => { if (ended) return; ended = true; clearTimeout(holdTimer); dlg.onTap = null; res(); };
+    const finish = () => {
+      clearInterval(typer);
+      out.textContent = text;
+      if (readMs === 0) { done(); return; }
+      dlg.onTap = done;
+      holdTimer = setTimeout(done, readMs);
+    };
+    const typer = setInterval(() => {
+      i += 2; out.textContent = text.slice(0, i);
+      if (i % 6 === 0 && !you) blip();
+      if (i >= text.length) finish();
+    }, 22);
+    dlg.onTap = finish;
+  });
+}
+function presentOptions(options, seconds) {
+  return new Promise(res => {
+    const box = $('dOpts');
+    box.innerHTML = '';
+    $('dHint').classList.add('hidden');
+    let finished = false, raf = 0;
+    const finish = o => {
+      if (finished) return; finished = true;
+      cancelAnimationFrame(raf); dlg.choose = null;
+      box.innerHTML = ''; $('dTimer').classList.add('hidden');
+      res(o);
+    };
+    options.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = `<span class="k">${i + 1}</span>${esc(o.text)}`;
+      b.onclick = () => { beep(520, 0.05); finish(o); };
+      box.appendChild(b);
+    });
+    dlg.choose = idx => { if (options[idx]) { beep(520, 0.05); finish(options[idx]); } };
+    const timer = $('dTimer'); timer.classList.remove('hidden');
+    const fill = timer.firstElementChild;
+    const t0 = performance.now();
+    const tick = () => {
+      const left = 1 - (performance.now() - t0) / (seconds * 1000);
+      fill.style.width = `${Math.max(0, left) * 100}%`;
+      fill.style.background = left < 0.3 ? 'var(--red)' : 'var(--amber)';
+      if (left <= 0) { finish(null); return; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  });
+}
+
+// MiniLM step 1: pick the question that best fits this guard's personality.
+async function chooseQuestion(g) {
+  const facts = FLOOR_DEFS[G.floor].facts;
+  let remaining = facts.filter(f => !G.asked.has(f.key));
+  if (!remaining.length) { G.asked.clear(); remaining = facts.slice(); }
+  let ranking, method;
+  if (Brain.ready) {
+    const sims = await Brain.similarities(g.profile, remaining.map(f => f.topic));
+    method = sims.method;
+    ranking = remaining.map((f, i) => ({ key: f.key, topic: f.topic, score: sims.scores[i] })).sort((a, b) => b.score - a.score);
+  }
+  if (!ranking || method !== 'MiniLM') {
+    method = 'random';
+    ranking = shuffle(remaining).map(f => ({ key: f.key, topic: f.topic, score: null }));
+  }
+  const chosen = ranking[0];
+  G.asked.add(chosen.key);
+  return { key: chosen.key, info: { ranking, method, chosen: chosen.key, score: chosen.score } };
+}
+// MiniLM step 2: rank wrong answers by closeness to the truth, then pick
+// two from the part of the list that matches the difficulty.
+function pickDecoys(ranked, difficulty) {
+  const n = ranked.length;
+  const centre = Math.round((1 - difficulty) * (n - 2));
+  const lo = clamp(centre - 1, 0, n - 1), hi = clamp(centre + 2, 0, n - 1);
+  return shuffle(ranked.slice(lo, hi + 1)).slice(0, 2);
+}
+function difficultyFor(g, extra = 0) {
+  return clamp(g.base + G.heat * 0.12 + TRAITS[g.primary].diff + extra, 0, 1);
+}
+
+async function askQuestion(g, qInfo, difficulty, retryOptions = null) {
+  const fact = FLOOR_DEFS[G.floor].facts.find(f => f.key === qInfo.key);
+  const truthText = fact.answer(W[fact.key]);
+  let options;
+  if (retryOptions) {
+    options = retryOptions;
+  } else {
+    const vals = candidates[fact.key];
+    const texts = vals.map(v => fact.answer(v));
+    const sims = await Brain.similarities(truthText, texts);
+    const ranked = vals.map((v, i) => ({ value: v, text: texts[i], score: sims.scores[i] })).sort((a, b) => b.score - a.score);
+    const chosen = pickDecoys(ranked, difficulty);
+    options = shuffle([
+      { text: truthText, value: W[fact.key], correct: true },
+      ...chosen.map(c => ({ text: c.text, value: c.value, correct: false })),
+    ]);
+    lastBrain = { guard: g, q: qInfo.info, d: { method: sims.method, difficulty, truth: truthText, ranked, chosen: chosen.map(c => c.text) } };
+    renderBrain();
+  }
+  const question = VOICES[g.voice].wrap(rPick(fact.asks));
+  await say(g.title, question, { hold: 0 });
+  const choice = await presentOptions(options, g.patience);
+  await say('You', choice ? choice.text : '...', { you: true, hold: 700 });
+  const correct = !!(choice && choice.correct);
+  G.log.push({
+    floor: G.floor, guard: g.title, question, said: choice ? choice.text : '(said nothing)', correct,
+    reason: correct ? null : (choice ? fact.reason(g.title, W[fact.key], choice.value) : `${g.title} got tired of waiting for an answer.`),
+    qMethod: qInfo.info.method, qScore: qInfo.info.score, topic: fact.topic, difficulty, source: fact.source, retry: !!retryOptions,
+  });
+  if (!correct) { G.mistakes++; G.heat++; updateHUD(); beep(160, 0.25, 'sawtooth', 0.05); }
+  else beep(880, 0.08, 'triangle', 0.04);
+  return { correct, choice, options };
+}
+
+async function talkTo(cp) {
+  const g = cp.guard, V = VOICES[g.voice];
+  G.state = 'dialogue';
+  g.state = 'talking';
+  openDialog(g);
+  const pp = player.root.position, gp = g.person.root.position;
+  player.root.rotation.y = Math.atan2(gp.x - pp.x, gp.z - pp.z);
+  await say(g.title, rPick(V.greet) + (G.heat > 0 ? ' ' + V.heat : ''));
+  for (let qi = 0; qi < g.questions; qi++) {
+    if (qi > 0) await say(g.title, rPick(V.next), { hold: 900 });
+    const q = await chooseQuestion(g);
+    const diff = difficultyFor(g);
+    let r = await askQuestion(g, q, diff);
+    if (r.correct) continue;
+    const reaction = TRAITS[g.primary].reaction;
+    if (reaction === 'arrest') {
+      await say(g.title, rPick(REACTION_LINES.arrest));
+      return caught(`${g.title} drew on you the moment your story slipped.`);
+    }
+    if (reaction === 'run') {
+      await say(g.title, rPick(REACTION_LINES.run), { hold: 600 });
+      closeDialog();
+      return startChase(cp);
+    }
+    if (reaction === 'second' && !g.usedSecond) {
+      g.usedSecond = true;
+      await say(g.title, rPick(REACTION_LINES.second));
+      r = await askQuestion(g, q, diff, r.options.filter(o => o !== r.choice));
+      if (r.correct) continue;
+    } else if (reaction === 'followup' && !g.usedFollow) {
+      g.usedFollow = true;
+      await say(g.title, rPick(REACTION_LINES.followup));
+      r = await askQuestion(g, await chooseQuestion(g), difficultyFor(g, 0.2));
+      if (r.correct) continue;
+    }
+    await say(g.title, rPick(REACTION_LINES.radio));
+    return caught(`${g.title} radioed it in and the floor locked down.`);
+  }
+  await say(g.title, rPick(V.accept));
+  closeDialog();
+  passCheckpoint(cp, 'talked');
+}
+
+/* =====================================================================
+   Checkpoints, photos, chase, floors, win and lose
+   ===================================================================== */
+function passCheckpoint(cp, how) {
+  cp.passed = true; cp.how = how;
+  if (cp.guard.state !== 'down') cp.guard.state = 'stepped';
+  cp.onPass();
+  G.cpIndex = Math.max(G.cpIndex, floorCtx.checkpoints.indexOf(cp) + 1);
+  G.state = 'explore';
+  updateHUD();
+  beep(660, 0.08, 'triangle', 0.04); setTimeout(() => beep(990, 0.12, 'triangle', 0.04), 90);
+  toast(how === 'tackled' ? `${cp.guard.title} is out of the picture. Keep moving.` : "You're through.", 2000);
+}
+
+function startChase(cp) {
+  G.state = 'chase';
+  cp.guard.state = 'running';
+  G.chase = { cp, delay: 0.55 };
+  toast(`${cp.guard.title} is bolting for the alarm! Catch up to tackle.`, 2400, 'bad');
+  siren(0.6);
+}
+function updateChase(dt) {
+  const ch = G.chase; if (!ch) return;
+  const g = ch.cp.guard, gp = g.person.root.position;
+  if (ch.delay > 0) { ch.delay -= dt; return; }
+  const to = new THREE.Vector3(ch.cp.panel.x - gp.x, 0, ch.cp.panel.z - gp.z);
+  const speed = 4.8;
+  if (to.length() > 0.7) {
+    to.normalize();
+    gp.addScaledVector(to, speed * dt);
+    g.person.root.rotation.y = Math.atan2(to.x, to.z);
+    animateWalk(g.person, speed * 1.3, dt);
+  } else {
+    G.chase = null;
+    caught(`${g.title} hit the alarm before you could stop them.`);
+    return;
+  }
+  const pp = player.root.position;
+  if (Math.hypot(pp.x - gp.x, pp.z - gp.z) < 1.25) {
+    G.chase = null;
+    g.state = 'down';
+    g.person.root.rotation.x = -Math.PI / 2;
+    g.person.root.position.y = 0.2;
+    G.tackles++;
+    beep(120, 0.2, 'square', 0.06);
+    G.log.push({ floor: G.floor, guard: g.title, tackle: true });
+    passCheckpoint(ch.cp, 'tackled');
+  }
+}
+
+// Render a photo from the player's eye line towards a target.
+const photoCam = new THREE.PerspectiveCamera(50, 1.5, 0.1, 300);
+function snapPhoto(target, back = 1.5, height = 1.75) {
+  const p = player.root.position;
+  const dir = new THREE.Vector3(target.x - p.x, 0, target.z - p.z).normalize();
+  photoCam.position.set(p.x - dir.x * back, height, p.z - dir.z * back);
+  photoCam.aspect = renderer.domElement.width / renderer.domElement.height;
+  photoCam.updateProjectionMatrix();
+  photoCam.lookAt(target);
+  // Hide yourself and the floating markers so they don't spoil the shot
+  player.root.visible = false;
+  const shown = markers.filter(m => m.visible);
+  shown.forEach(m => { m.visible = false; });
+  renderer.render(scene, photoCam);
+  const src = renderer.domElement;
+  const c = document.createElement('canvas'); c.width = 480; c.height = 320;
+  let sw = src.width, sh = sw / 1.5;
+  if (sh > src.height) { sh = src.height; sw = sh * 1.5; }
+  c.getContext('2d').drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, 480, 320);
+  player.root.visible = true;
+  shown.forEach(m => { m.visible = true; });
+  renderer.render(scene, camera);
+  return c.toDataURL('image/jpeg', 0.82);
+}
+function flash() {
+  const f = $('flash');
+  f.style.transition = 'none'; f.style.opacity = 0.9;
+  requestAnimationFrame(() => { f.style.transition = 'opacity 0.5s'; f.style.opacity = 0; });
+  beep(1800, 0.03, 'square', 0.03); setTimeout(() => beep(900, 0.05, 'square', 0.03), 40);
+}
+function takePhoto(ev) {
+  if (G.photos.some(p => p.id === ev.id)) return;
+  const url = snapPhoto(ev.target);
+  flash();
+  G.photos.push({ id: ev.id, caption: ev.caption, url, floor: G.floor });
+  ev.marker.visible = false;
+  // Did a guard you haven't got past see you?
+  const pp = player.root.position;
+  const witness = currentGuards().find(g => g.state === 'idle' && g.person &&
+    Math.hypot(g.person.root.position.x - pp.x, g.person.root.position.z - pp.z) < 7);
+  if (witness) {
+    G.heat++;
+    toast(`${witness.title}: "Hey! Did you just take a photo?" Tower alert rises.`, 3000, 'bad');
+    G.log.push({ floor: G.floor, guard: witness.title, witness: true });
+  } else {
+    toast(`Evidence ${G.photos.filter(p => p.id !== 'alien').length}/${TOTAL_EVIDENCE}: ${ev.caption}`, 2800, 'cam');
+  }
+  updateHUD();
+}
+
+async function putOnDisguise(d) {
+  G.state = 'paused';
+  G.disguised = true;
+  d.marker.visible = false;
+  setOutfit(d.outfit);
+  updateHUD();
+  await showModal(d.html(), [{ label: 'Get to work', primary: true }]);
+  if (G.state === 'paused') G.state = 'explore';
+}
+
+async function useExit() {
+  const ex = floorCtx.exit;
+  G.state = 'cutscene';
+  $('prompt').classList.add('hidden');
+  const p = player.root.position, start = p.clone(), t0 = performance.now();
+  await new Promise(res => {
+    const step = () => {
+      const t = Math.min(1, (performance.now() - t0) / 900);
+      p.lerpVectors(start, ex.walkTo, t);
+      player.root.rotation.y = Math.PI;
+      animateWalk(player, 4, 1 / 60);
+      if (t < 1) requestAnimationFrame(step); else res();
+    };
+    step();
+  });
+  player.root.rotation.y = 0;
+  if (ex.door) { ex.door.open = false; }
+  beep(780, 0.15, 'sine', 0.05); setTimeout(() => beep(1170, 0.25, 'sine', 0.05), 160);
+  await sleep(900);
+  const next = G.floor + 1;
+  const subs = [
+    '',
+    `You ride up to floor ${W.floor}. The lift smells of disinfectant. Ditch the courier jacket and find something that fits in here.`,
+    `The lift needs ${W.clearance} clearance to go any higher. Somebody's badge works. Up to floor ${W.containFloor}, where the walls turn to concrete.`,
+    'The blast door grinds shut behind you. Something in the dark is humming.',
+  ];
+  await transitionTo(next, FLOOR_DEFS[next].label, subs[next]);
+}
+
+async function transitionTo(idx, title, sub) {
+  G.state = 'cutscene';
+  $('fadeTitle').textContent = title;
+  $('fadeSub').textContent = sub;
+  $('fade').classList.add('on');
+  await sleep(700);
+  loadFloor(idx);
+  if (Brain.ready) Brain.warmUp();
+  await sleep(Math.max(1600, sub.length * 35));
+  $('fade').classList.remove('on');
+  G.state = 'explore';
+  updateHUD();
+}
+
+async function caught(why) {
+  if (G.state === 'ended') return;
+  G.state = 'ended';
+  G.outcome = { win: false, why };
+  closeDialog();
+  $('prompt').classList.add('hidden');
+  siren(2.6);
+  G.alarm = true;
+  toast('CAUGHT', 2600, 'bad');
+  await sleep(2600);
+  showCaught(why);
+}
+
+async function finale() {
+  G.state = 'cutscene';
+  $('prompt').classList.add('hidden');
+  const target = alien.group.position.clone(); target.y += 0.6;
+  const url = snapPhoto(target, 2.5, 2.4);
+  flash();
+  G.photos.push({ id: 'alien', caption: `The specimen known as ${W.specimen}, photographed inside its tank.`, url, floor: 3 });
+  alien.awake = true;
+  await sleep(700);
+  toast('It turns. It looks straight at you. It presses one hand to the glass.', 3200, 'cam');
+  await sleep(1600);
+  // A second shot, now that it's looking at you
+  const url2 = snapPhoto(new THREE.Vector3(alien.group.position.x, alien.group.position.y + 0.5, alien.group.position.z), 2.5, 2.4);
+  flash();
+  G.photos[G.photos.length - 1].url = url2;
+  await sleep(2200);
+  $('fadeTitle').textContent = 'Got it.';
+  $('fadeSub').textContent = 'You walk out the way you came in, as calmly as you can. Nobody stops you. By morning, it\'s on every news stand in the city.';
+  $('fade').classList.add('on');
+  await sleep(3200);
+  G.state = 'ended';
+  G.outcome = { win: true };
+  showFrontPage();
+  $('fade').classList.remove('on');
+}
+
+/* ---------- Debrief and endings ---------- */
+function debriefHTML(onlyFloor = null) {
+  const entries = G.log.filter(e => onlyFloor == null || e.floor === onlyFloor);
+  if (!entries.length) return '<p class="sub">Nobody asked you anything.</p>';
+  let h = '', lastFloor = -1;
+  entries.forEach(e => {
+    if (e.floor !== lastFloor && onlyFloor == null) { h += `<div class="floorhead">${esc(FLOOR_DEFS[e.floor].label)}</div>`; lastFloor = e.floor; }
+    if (e.tackle) { h += `<div class="entry bad">You tackled <b>${esc(e.guard)}</b> before they reached the alarm.</div>`; return; }
+    if (e.witness) { h += `<div class="entry bad"><b>${esc(e.guard)}</b> caught you taking a photo. The tower got more suspicious.</div>`; return; }
+    h += `<div class="entry ${e.correct ? '' : 'bad'}"><b>${esc(e.guard)}</b>: "${esc(e.question)}"<br>You: "${esc(e.said)}"<br>`;
+    h += e.correct ? '✔ Believed you.' : `✘ ${esc(e.reason)}`;
+    const src = SOURCES[e.source];
+    if (!e.correct && src.own) h += ` <i>(This was in ${esc(src.text)}.)</i>`;
+    else if (!e.correct && !G.found.has(e.source)) h += ` <i>(Tip: this was in ${esc(src.text)}.)</i>`;
+    if (!e.retry) {
+      const why = e.qMethod === 'MiniLM'
+        ? `MiniLM matched this guard's profile to "${e.topic}" (score ${e.qScore.toFixed(2)}).`
+        : 'Question picked at random (model not ready).';
+      h += `<small>${esc(why)} Difficulty ${e.difficulty.toFixed(2)}.</small>`;
+    }
+    h += '</div>';
+  });
+  return h;
+}
+function guardsHTML(floors) {
+  return `<ul>${floors.flatMap(f => floorGuards[f]).map(g => `<li><b>${esc(g.fullTitle)}</b>: ${esc(g.primary)}, ${esc(g.secondary)}. ${esc(g.backstory)}</li>`).join('')}</ul>`;
+}
+
+function showCaught(why) {
+  const def = FLOOR_DEFS[G.floor];
+  let h = `<h1>Caught.</h1><p class="sub">${esc(why)}</p>`;
+  h += `<p>Security drags you to a windowless room on ${esc(def.label.toLowerCase())}. Luckily, in this business there's always another way in.</p>`;
+  h += `<h2>Debrief: ${esc(def.label)}</h2>` + debriefHTML(G.floor);
+  h += `<h2>Who you were up against on this floor</h2>` + guardsHTML([G.floor]);
+  h += `<p class="sub">Tower #${SEED}</p>`;
+  showModal(h, [{ label: 'New tower' }, { label: 'Retry this floor', primary: true }]).then(i => {
+    if (i === 1) retryFloor();
+    else { const url = new URL(location.href); url.searchParams.delete('seed'); url.searchParams.delete('floor'); location.href = url.toString(); }
+  });
+}
+
+function showFrontPage() {
+  const shots = G.photos.filter(p => p.id !== 'alien');
+  const alienShot = G.photos.find(p => p.id === 'alien');
+  const n = shots.length;
+  let head, deck;
+  if (n >= 8) { head = 'Aliens among us'; deck = 'Undercover reporter exposes the creature hidden inside Meridian Tower, with photographs from every floor.'; }
+  else if (n >= 5) { head = 'The thing in Meridian Tower'; deck = 'Exclusive photographs reveal a secret laboratory, and its occupant.'; }
+  else if (n >= 2) { head = 'What is Meridian hiding?'; deck = 'A single extraordinary photograph raises disturbing questions.'; }
+  else { head = 'Blurry photo sparks alien rumours'; deck = 'Experts unconvinced. Tower owners decline to comment.'; }
+  const answered = G.log.filter(e => !e.tackle && !e.witness);
+  const fooled = new Set(answered.filter(e => e.correct).map(e => e.guard)).size;
+  const secs = Math.round((performance.now() - G.startTime) / 1000);
+  const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  const date = new Date().toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  const paras = [];
+  paras.push(`Late last night, a reporter for this newspaper walked into Meridian Tower carrying nothing but a parcel and a borrowed name. Posing first as ${W.name} of ${W.company}, then as ${W.drName} of ${W.drDept}, and finally as hazmat technician ${W.techName}, our reporter talked past ${fooled} guards and climbed to a sealed chamber near the top of the building.`);
+  paras.push(`Inside a tank of glowing fluid was the creature staff call Specimen ${W.specimen}. According to internal logs seen by this newspaper, it was recovered from ${W.origin} and is studied on floor ${W.floor} under the codename Project ${W.project}.`);
+  if (n) paras.push(`Photographs taken on the way up show ${shots.map(s => s.caption.charAt(0).toLowerCase() + s.caption.slice(1).replace(/\.$/, '')).join('; ')}.`);
+  if (G.mistakes === 0 && !G.tackles) paras.push('Not one guard saw through the story.');
+  else paras.push(`The cover story nearly fell apart ${G.mistakes} time${G.mistakes === 1 ? '' : 's'}${G.tackles ? `, and ${G.tackles === 1 ? 'one guard' : G.tackles + ' guards'} had to be "persuaded" to stay away from an alarm button` : ''}.`);
+  paras.push(`A spokesperson for Meridian Tower said the building "houses nothing unusual". ${W.director} did not respond to requests for comment. ${floorGuards[2][2].fullTitle} could not be reached.`);
+
+  let h = `<div class="news">
+    <div class="mast">${esc(PAPER)}</div>
+    <div class="dateline"><span>${esc(date)}</span><span>Late edition</span><span>Tower #${SEED}</span></div>
+    <h3>${esc(head)}</h3>
+    <p class="deck">${esc(deck)}</p>
+    <figure><img src="${alienShot.url}" alt="The specimen"><figcaption>${esc(alienShot.caption)} Photo: ${esc(W.reporter)}.</figcaption></figure>
+    <div class="byline">By ${esc(W.reporter)}, undercover</div>
+    <div class="cols">${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    <div class="strip">`;
+  const all = ['van', 'puddle', 'crate', 'xray', 'jar', 'prints', 'claws', 'cell', 'tanks'];
+  all.forEach(id => {
+    const s = shots.find(p => p.id === id);
+    h += s ? `<div><img src="${s.url}" alt="">${esc(s.caption)}</div>` : '<div><div class="missing">Photo not taken</div></div>';
+  });
+  h += `</div></div>`;
+  h += `<div class="stats">
+    <div class="stat"><div class="n">${time}</div><div class="l">Time</div></div>
+    <div class="stat"><div class="n">${n}/${TOTAL_EVIDENCE}</div><div class="l">Evidence photos</div></div>
+    <div class="stat"><div class="n">${answered.filter(e => e.correct).length}/${answered.length}</div><div class="l">Answers believed</div></div>
+    <div class="stat"><div class="n">${ALERT_NAMES[Math.min(G.heat, 3)]}</div><div class="l">Tower alert</div></div>
+  </div>`;
+  h += `<details><summary>Debrief: the guards' side of the story</summary>${debriefHTML()}<h2>Who you were up against</h2>${guardsHTML([0, 1, 2])}</details>`;
+  showModal(h, [{ label: 'Replay this tower' }, { label: 'New tower', primary: true }], true).then(i => {
+    const url = new URL(location.href);
+    url.searchParams.delete('floor');
+    if (i === 0) url.searchParams.set('seed', SEED); else url.searchParams.delete('seed');
+    location.href = url.toString();
+  });
+}
+
+/* =====================================================================
+   Audio
+   ===================================================================== */
+let actx = null;
+function initAudio() {
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { actx = null; }
+}
+function beep(freq = 660, dur = 0.08, type = 'square', vol = 0.035) {
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = freq;
+  const t = actx.currentTime;
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(actx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function blip() { beep(300 + Math.random() * 120, 0.03, 'square', 0.012); }
+function siren(seconds) {
+  if (!actx) return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sawtooth';
+  const t = actx.currentTime;
+  for (let i = 0; i < seconds * 2; i++) {
+    o.frequency.setValueAtTime(600, t + i * 0.5);
+    o.frequency.linearRampToValueAtTime(950, t + i * 0.5 + 0.25);
+    o.frequency.linearRampToValueAtTime(600, t + i * 0.5 + 0.5);
+  }
+  g.gain.setValueAtTime(0.03, t);
+  g.gain.setValueAtTime(0.03, t + seconds - 0.1);
+  g.gain.linearRampToValueAtTime(0, t + seconds);
+  o.connect(g).connect(actx.destination);
+  o.start(t); o.stop(t + seconds);
+}
+
+/* =====================================================================
+   Input
+   ===================================================================== */
+const keys = {};
+const joy = { active: false, id: null, ox: 0, oy: 0, x: 0, y: 0 };
+let currentAction = null;
+
+window.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (modalOpen()) {
+    if ((k === 'escape' || k === 'enter') && modalResolve && G.state === 'paused') { e.preventDefault(); modalResolve(); }
+    return;
+  }
+  if (G.state === 'dialogue') {
+    if (['1', '2', '3'].includes(k) && dlg.choose) { e.preventDefault(); dlg.choose(parseInt(k, 10) - 1); return; }
+    if ((k === ' ' || k === 'enter' || k === 'e') && dlg.onTap && !dlg.choose) { e.preventDefault(); dlg.onTap(); }
+    return;
+  }
+  keys[k] = true;
+  if ((k === 'e' || k === ' ' || k === 'enter') && currentAction && G.state === 'explore') { e.preventDefault(); currentAction.run(); }
+  if (k === 'n' && G.state === 'explore') openNotes();
+  if (k === 'b' && G.state !== 'title') toggleBrain();
+});
+window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+view.addEventListener('touchstart', e => {
+  document.body.classList.add('touch');
+  for (const t of e.changedTouches) {
+    if (!joy.active) {
+      joy.active = true; joy.id = t.identifier;
+      joy.ox = t.clientX; joy.oy = t.clientY; joy.x = 0; joy.y = 0;
+      const j = $('joy'); j.style.left = `${t.clientX}px`; j.style.top = `${t.clientY}px`; j.classList.remove('hidden');
+      $('joyKnob').style.transform = 'translate(0px, 0px)';
+    }
+  }
+  e.preventDefault();
+}, { passive: false });
+view.addEventListener('touchmove', e => {
+  for (const t of e.changedTouches) {
+    if (t.identifier !== joy.id) continue;
+    let dx = t.clientX - joy.ox, dy = t.clientY - joy.oy;
+    const len = Math.hypot(dx, dy), max = 50;
+    if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+    joy.x = dx / max; joy.y = dy / max;
+    $('joyKnob').style.transform = `translate(${dx}px, ${dy}px)`;
+  }
+  e.preventDefault();
+}, { passive: false });
+const endTouch = e => {
+  for (const t of e.changedTouches) {
+    if (t.identifier === joy.id) { joy.active = false; joy.id = null; joy.x = joy.y = 0; $('joy').classList.add('hidden'); }
+  }
+};
+view.addEventListener('touchend', endTouch);
+view.addEventListener('touchcancel', endTouch);
+
+$('prompt').addEventListener('click', () => { if (currentAction && G.state === 'explore') currentAction.run(); });
+$('notesBtn').addEventListener('click', () => { if (G.state === 'explore') openNotes(); });
+$('brainBtn').addEventListener('click', toggleBrain);
+$('modalWrap').addEventListener('click', e => { if (e.target === $('modalWrap') && modalResolve && G.state === 'paused') modalResolve(); });
+
+function toggleBrain() { $('brain').classList.toggle('hidden'); renderBrain(); }
+async function openNotes() {
+  G.state = 'paused';
+  await showModal(notesHTML(), [{ label: 'Close', primary: true }]);
+  if (G.state === 'paused') G.state = 'explore';
+}
+async function readClue(c) {
+  G.state = 'paused';
+  if (c.source.startsWith('radio')) beep(200, 0.15, 'sawtooth', 0.02);
+  const first = !G.found.has(c.source);
+  G.found.add(c.source);
+  c.marker.visible = false;
+  updateHUD();
+  await showModal(c.html() + (first ? '<p class="sub">Added to your notes (📋). You won\'t be able to check them while someone is questioning you.</p>' : ''), [{ label: 'Got it', primary: true }]);
+  if (G.state === 'paused') G.state = 'explore';
+}
+
+/* =====================================================================
+   Main loop
+   ===================================================================== */
+const clock = new THREE.Clock();
+const camPos = new THREE.Vector3(0, 6, 52);
+const camLook = new THREE.Vector3(0, 1, 40);
+const tmpV = new THREE.Vector3();
+
+function movePlayer(dt) {
+  let mx = 0, mz = 0;
+  if (keys['w'] || keys['arrowup']) mz -= 1;
+  if (keys['s'] || keys['arrowdown']) mz += 1;
+  if (keys['a'] || keys['arrowleft']) mx -= 1;
+  if (keys['d'] || keys['arrowright']) mx += 1;
+  if (joy.active) { mx += joy.x; mz += joy.y; }
+  let len = Math.hypot(mx, mz);
+  if (len > 1) { mx /= len; mz /= len; len = 1; }
+  const p = player.root.position;
+  if (len > 0.05) {
+    p.x += mx * 6.2 * dt;
+    p.z += mz * 6.2 * dt;
+    let d = Math.atan2(mx, mz) - player.root.rotation.y;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    player.root.rotation.y += d * Math.min(1, dt * 12);
+  }
+  for (const c of colliders) {
+    if (!c.enabled) continue;
+    const cx = clamp(p.x, c.minX, c.maxX), cz = clamp(p.z, c.minZ, c.maxZ);
+    const dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz;
+    if (d2 < PLAYER_RADIUS * PLAYER_RADIUS) {
+      if (d2 > 1e-6) {
+        const d = Math.sqrt(d2), push = PLAYER_RADIUS - d;
+        p.x += dx / d * push; p.z += dz / d * push;
+      } else {
+        const opts = [[c.minX - PLAYER_RADIUS - p.x, 0], [c.maxX + PLAYER_RADIUS - p.x, 0], [0, c.minZ - PLAYER_RADIUS - p.z], [0, c.maxZ + PLAYER_RADIUS - p.z]];
+        opts.sort((a, b) => Math.abs(a[0] + a[1]) - Math.abs(b[0] + b[1]));
+        p.x += opts[0][0]; p.z += opts[0][1];
+      }
+    }
+  }
+  const people = [...floorCtx.npcs, ...currentGuards().filter(g => g.state !== 'down' && g.state !== 'running').map(g => g.person)];
+  for (const o of people) {
+    const op = o.root.position;
+    const dx = p.x - op.x, dz = p.z - op.z, d = Math.hypot(dx, dz), min = PLAYER_RADIUS + 0.4;
+    if (d < min && d > 1e-6) { p.x += dx / d * (min - d); p.z += dz / d * (min - d); }
+  }
+  const b = floorCtx.bounds;
+  p.x = clamp(p.x, b.minX, b.maxX);
+  p.z = clamp(p.z, b.minZ, b.maxZ);
+  const ring = floorCtx.circle;
+  if (ring) {
+    const dx = p.x - ring.x, dz = p.z - ring.z, d = Math.hypot(dx, dz);
+    if (d > ring.r) { p.x = ring.x + dx / d * ring.r; p.z = ring.z + dz / d * ring.r; }
+  }
+  animateWalk(player, 6.2 * len, dt);
+}
+
+function findAction() {
+  if (G.state !== 'explore') return null;
+  const p = player.root.position;
+  let best = null, bestD = Infinity;
+  const consider = (d, radius, label, run, kind = '') => { if (d < radius && d < bestD) { bestD = d; best = { label, run, kind }; } };
+  const dist = v => Math.hypot(p.x - v.x, p.z - v.z);
+  floorCtx.clues.forEach(c => consider(dist(c.pos), c.radius, c.label, () => readClue(c)));
+  floorCtx.evidence.forEach(ev => { if (!G.photos.some(ph => ph.id === ev.id)) consider(dist(ev.pos), ev.radius, `📷 ${ev.label}`, () => takePhoto(ev), 'photo'); });
+  if (floorCtx.disguise && !G.disguised) consider(dist(floorCtx.disguise.pos), floorCtx.disguise.radius, floorCtx.disguise.label, () => putOnDisguise(floorCtx.disguise));
+  floorCtx.checkpoints.forEach((cp, i) => {
+    if (cp.passed || i !== G.cpIndex) return;
+    const d = dist(cp.guard.person.root.position);
+    if (!G.disguised) consider(d, 3.4, 'Find a disguise first', () => toast("Walking up to them dressed like that? Find a disguise first.", 2400, 'bad'), 'blocked');
+    else consider(d, 3.4, `Talk to ${cp.guard.title}`, () => talkTo(cp));
+  });
+  if (floorCtx.exit && floorCtx.exit.test(p)) consider(0, 1, floorCtx.exit.label, () => useExit());
+  if (floorCtx.finale && dist(floorCtx.finale.centre) < floorCtx.finale.radius) consider(0, 1, `📷 ${floorCtx.finale.label}`, () => finale(), 'photo');
+  return best;
+}
+
+function updateGuards(dt, t) {
+  const pp = player.root.position;
+  floorCtx.checkpoints.forEach(cp => {
+    const g = cp.guard, root = g.person.root;
+    if (g.state === 'idle' || g.state === 'talking') {
+      const dx = pp.x - root.position.x, dz = pp.z - root.position.z;
+      if (Math.hypot(dx, dz) < 12) {
+        let d = Math.atan2(dx, dz) - root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+        root.rotation.y += d * Math.min(1, dt * 4);
+      }
+      g.person.torso.position.y = 0.85 + 0.39 + Math.sin(t * 2 + g.slot) * 0.008;
+    } else if (g.state === 'stepped') {
+      const to = cp.aside.clone().sub(root.position); to.y = 0;
+      if (to.length() > 0.1) { to.normalize(); root.position.addScaledVector(to, 2 * dt); animateWalk(g.person, 2, dt); root.rotation.y = Math.atan2(to.x, to.z); }
+      else animateWalk(g.person, 0, dt);
+    }
+    const d = Math.hypot(pp.x - root.position.x, pp.z - root.position.z);
+    if (g.tag && d < 11 && G.state !== 'title' && g.state !== 'down') {
+      tmpV.copy(root.position); tmpV.y = 2.35; tmpV.project(camera);
+      if (tmpV.z < 1) {
+        g.tag.style.left = `${(tmpV.x * 0.5 + 0.5) * window.innerWidth}px`;
+        g.tag.style.top = `${(-tmpV.y * 0.5 + 0.5) * window.innerHeight}px`;
+        g.tag.classList.remove('hidden');
+      } else g.tag.classList.add('hidden');
+    } else if (g.tag) g.tag.classList.add('hidden');
+  });
+}
+
+function desiredCamera() {
+  const p = player.root.position;
+  const portrait = window.innerWidth < window.innerHeight;
+  if (G.state === 'dialogue') {
+    const gp = floorCtx.checkpoints[G.cpIndex].guard.person.root.position;
+    const away = p.clone().sub(gp); away.y = 0; away.normalize();
+    const side = new THREE.Vector3(-away.z, 0, away.x);
+    // Over the shoulder, far enough to the side that your own head doesn't block the guard
+    const pos = portrait
+      ? p.clone().addScaledVector(away, 3.6).addScaledVector(side, 1.4)
+      : p.clone().addScaledVector(away, 2.4).addScaledVector(side, 2.3);
+    pos.y = portrait ? 2.9 : 2.4;
+    const look = gp.clone().addScaledVector(side, -0.3); look.y = portrait ? 1.0 : 1.5;
+    return [pos, look];
+  }
+  if (G.state === 'title') {
+    const t = performance.now() / 1000;
+    return [new THREE.Vector3(Math.sin(t * 0.08) * 30, 14, 52 + Math.cos(t * 0.08) * 6), new THREE.Vector3(0, 18, -10)];
+  }
+  if (floorCtx.camera === 'ground') {
+    const inside = p.z < -2.5;
+    const dist = inside ? 6.4 : (portrait ? 10 : 8.5), height = inside ? 4.3 : (portrait ? 7 : 5.5);
+    return [new THREE.Vector3(p.x, height, p.z + dist), new THREE.Vector3(p.x, 1.2, p.z - 3)];
+  }
+  // Upper floors have no ceiling: look down from higher up.
+  const dist = portrait ? 9 : 7.5, height = portrait ? 10 : 8;
+  return [new THREE.Vector3(p.x * 0.85, height, p.z + dist), new THREE.Vector3(p.x, 0.8, p.z - 2.5)];
+}
+function updateCamera(dt) {
+  const [pos, look] = desiredCamera();
+  const k = 1 - Math.pow(0.002, dt);
+  camPos.lerp(pos, k); camLook.lerp(look, k);
+  camera.position.copy(camPos); camera.lookAt(camLook);
+}
+function snapCamera() {
+  const [pos, look] = desiredCamera();
+  camPos.copy(pos); camLook.copy(look);
+  camera.position.copy(camPos); camera.lookAt(camLook);
+}
+
+function updateWorld(dt, t) {
+  floorCtx.update(dt, t);
+  floorCtx.clues.forEach(c => { c.marker.rotation.y += dt * 2; });
+  floorCtx.evidence.forEach(e => { e.marker.rotation.y -= dt * 2; e.marker.scale.setScalar(1 + Math.sin(t * 4) * 0.1); });
+  if (floorCtx.disguise) floorCtx.disguise.marker.rotation.y += dt * 2;
+  floorCtx.checkpoints.forEach(cp => { cp.panel.mesh.material.emissiveIntensity = (G.chase && G.chase.cp === cp) || G.alarm ? 0.6 + Math.sin(t * 14) * 0.6 : 0.8; });
+  if (G.alarm) {
+    const on = Math.sin(t * 8) > 0;
+    floorCtx.alarmLights.forEach(l => l.color.set(on ? 0xff2020 : 0x330000));
+    scene.background.setRGB(on ? 0.18 : 0.04, 0.02, 0.04);
+  }
+}
+
+function loop() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+  if (G.state === 'explore' || G.state === 'chase') movePlayer(dt);
+  else if (G.state !== 'cutscene') animateWalk(player, 0, dt);
+  if (G.state === 'chase') updateChase(dt);
+  updateGuards(dt, t);
+  updateWorld(dt, t);
+  updateCamera(dt);
+  currentAction = findAction();
+  const pr = $('prompt');
+  if (currentAction && !modalOpen()) {
+    $('promptText').textContent = currentAction.label;
+    pr.className = currentAction.kind;
+  } else pr.className = 'hidden';
+  if (!$('brain').classList.contains('hidden') && Brain.status === 'loading' && Math.random() < 0.05) renderBrain();
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/* =====================================================================
+   Start
+   ===================================================================== */
+async function start() {
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');
+  updateModelBadge();
+  loadFloor(0);
+  G.state = 'title';
+  Brain.init();
+  loop();
+  const touch = document.body.classList.contains('touch');
+  const controls = touch
+    ? 'Drag anywhere on the screen to walk. Tap the yellow button to talk, read or take a photo.'
+    : 'Move: <span class="kbd">WASD</span> or arrow keys · Interact / photo: <span class="kbd">E</span> · Answer: <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> · Notes: <span class="kbd">N</span> · Brain panel: <span class="kbd">B</span>';
+  await showModal(`
+    <h1>The Meridian Files</h1>
+    <p class="sub">An undercover story. Tower #${SEED}</p>
+    <p>You're <b>${esc(W.reporter)}</b>, a reporter for <i>${esc(PAPER)}</i>. A source swears Meridian Tower is hiding something that didn't come from this planet. Your editor wants proof by morning.</p>
+    <p>Tonight you're posing as <b>${esc(W.name)}</b>, a courier for <b>${esc(W.company)}</b>, delivering <b>${esc(W.item)}</b> to <b>${esc(W.contactName)}</b>. That gets you through the front door. Higher up, you'll need new disguises, and every floor's guards are harder to fool.</p>
+    <ul>
+      <li><b>Yellow markers</b> are intel: notes, boards, gossip. They make the questions answerable. You can't check notes while someone is questioning you.</li>
+      <li><b>Blue markers</b> are evidence. Photograph them for the front page, but not in front of a guard you haven't got past.</li>
+      <li>Each guard's personality decides what they ask, and what they do if you slip up.</li>
+    </ul>
+    <p class="controls">${controls}</p>
+    <p class="controls">The 🧠 button shows what the in-browser MiniLM model is thinking: which question it picked for each guard and how close the wrong answers are to the truth.</p>
+  `, [{ label: 'Start', primary: true }]);
+  initAudio();
+  if (START_FLOOR > 0) loadFloor(START_FLOOR);
+  G.state = 'explore';
+  G.startTime = performance.now();
+  $('hud-left').classList.remove('hidden');
+  $('notesBtn').classList.remove('hidden');
+  $('brainBtn').classList.remove('hidden');
+  updateHUD();
+}
+start();
+</script>
+</body>
+</html>
