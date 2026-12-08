@@ -363,6 +363,8 @@ const PAPER = 'The Evening Lantern';
 const TUNE = {
   // Answers
   answerRight: -8,        // a true fact calms the guard
+  chamberAngryAt: 30,     // below this, nobody downstairs is angry enough to come looking
+  chamberStartMin: 40, chamberStartMax: 72, chamberRight: -16, chamberWrong: 26,
   answerWrong: 28,        // a wrong fact (scaled up a little by difficulty)
   contradiction: 25,      // saying something different from what you told this floor before
   // Bluff
@@ -2855,7 +2857,9 @@ const CHAMBER = {
   wait: ['(Say nothing. Let the creature do the talking.)', '(Hold their gaze.)'],
   leave: ['...'],
   excuse: [],
-  rank: { need: 'chamber', text: () => `${guardByPost('general', 2).title} signed me in. Go and ask if you like.` },
+  rank: { need: 'chamber', text: () => G.finder && G.finder.post === 'general'
+    ? `${W.director} sent me. Personally. Shall we ring and wake them?`
+    : `${guardByPost('general', 2).title} signed me in. Go and ask if you like.` },
   jargon: { need: 'chamber', text: () => `Specimen ${W.specimen} is due a cycle ${W.decon} purge. I'm here to log the readings.` },
 };
 COVER.push(CHAMBER);
@@ -2884,6 +2888,22 @@ POOL.push(...parseLines({
     "Give me one reason not to hit that alarm. Prove you're meant to be here.|demanding proof, about to raise the alarm",
     "If you're cleared for this room, you'll know things. So. Let's see.|testing, suspicious, demanding proof",
   ],
+  'any creature win any': [
+    "*glances at the tank* ...Yeah. I know. I talk to it, sometimes. When nobody's here.|softening, admitting sympathy for the creature",
+    "It is, isn't it. Frightened. Nobody upstairs wants to hear that.|quiet, sympathetic, unsettled",
+    "*long pause* ...Nine months it's been in there. Nine.|sad, conflicted, opening up",
+  ],
+  'any creature fence any': [
+    "Don't. Don't make this about it.|uncomfortable, deflecting",
+    "Not my job to have feelings about it.|stiff, guarded",
+  ],
+  'any creature fail any': [
+    "Nice try. It's a specimen. Not a pet.|cold, dismissive, unmoved",
+    "Don't you dare try that on me.|angry, rejecting manipulation",
+  ],
+  'any creature again any': [
+    "Stop talking about it like it's a person.|irritated, repetitive",
+  ],
   'any chamber release any': [
     "...Fine. Go. Walk, don't run. And I never saw you.|grudging, letting them go, wants no trouble",
     "Get out of here. Before I change my mind.|tired, letting them go",
@@ -2893,7 +2913,12 @@ POOL.push(...parseLines({
 Object.assign(SIT, {
   'found angry': 'The guard has found the visitor inside the secret chamber, where they should never be.',
   'found setup': 'The guard demands that the visitor prove they are allowed in the chamber.',
+  'found sleepysetup': 'The sleepy guard politely asks the visitor to prove they are allowed in the chamber.',
   'chamber release': 'The guard has decided to let the visitor walk out of the chamber.',
+  'creature win': 'The visitor talked about the creature with sympathy, and the guard softened.',
+  'creature fence': 'The visitor talked about the creature, and the guard did not want to discuss it.',
+  'creature fail': 'The visitor tried to use the creature to win sympathy, and the guard was not having it.',
+  'creature again': 'The visitor keeps talking about the creature, and the guard is irritated.',
 });
 
 // The sleepy night watch, for when nobody downstairs is angry enough
@@ -2908,6 +2933,10 @@ const CHAMBER_VARIANTS = {
       'found sleepy any': [
         "*yawns* Oh. Hello. You're not supposed to be in here. ...Are you? I've been asleep.|sleepy, confused, gentle",
         "Mm? Who's... sorry. I must have nodded off. Who let you in?|drowsy, polite, puzzled",
+      ],
+      'found sleepysetup any': [
+        "Only, nobody tells me anything. If you're meant to be here, you'll know the drill. Humour me?|apologetic, gently checking, does not want a fuss",
+        "I'll have to ask you a few things. Sorry. It's the rules, and I'd hate to get it wrong.|polite, nervous about getting it wrong, gentle",
       ],
     },
   }],
@@ -3082,6 +3111,7 @@ async function refreshFits() {
 
 // The questions guards on a floor can ask
 function floorFacts(f) {
+  if (f === 3) return GUARD_FACTS.filter(x => x.finale);
   return [FACTS_GROUND, FACTS_RESEARCH, FACTS_CONTAIN][f] || [];
 }
 
@@ -4338,18 +4368,141 @@ DO NOT make eye contact.</div><p class="sub">The procedure codes give you someth
 }
 
 /* =====================================================================
+   The chamber: a round room, a tank, and the specimen
+   ===================================================================== */
+function makeAlien() {
+  const g = new THREE.Group();
+  const skin = new THREE.MeshStandardMaterial({ color: 0x9aaa9c, roughness: 0.5, emissive: 0x1a2a1c, emissiveIntensity: 0.6 });
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), skin); body.scale.set(1, 1.6, 0.75); g.add(body);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.25, 8), skin); neck.position.y = 0.55; g.add(neck);
+  const head = new THREE.Group(); head.position.y = 0.95; g.add(head);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 16), skin); skull.scale.set(1, 1.2, 1); head.add(skull);
+  const eyeMat = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.05, metalness: 0.4 });
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), eyeMat);
+    eye.scale.set(1.5, 0.75, 0.5); eye.position.set(s * 0.15, -0.02, 0.3); eye.rotation.z = s * -0.45; head.add(eye);
+  }
+  const limb = (x, y, len, rz) => {
+    const a = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, len, 8), skin);
+    a.geometry.translate(0, -len / 2, 0); a.position.set(x, y, 0); a.rotation.z = rz; g.add(a); return a;
+  };
+  const armL = limb(-0.26, 0.3, 0.85, -0.25), armR = limb(0.26, 0.3, 0.85, 0.25);
+  limb(-0.12, -0.4, 0.8, -0.05); limb(0.12, -0.4, 0.8, 0.05);
+  for (const s of [-1, 1]) for (let i = -1; i <= 1; i++) {
+    const f = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.18, 6), skin);
+    f.geometry.translate(0, -0.09, 0); f.position.set(i * 0.025, -0.85, 0); f.rotation.z = i * 0.25;
+    (s < 0 ? armL : armR).add(f);
+  }
+  return { group: g, head, armR, armL, skin };
+}
+
+function buildChamber() {
+  scene.background = new THREE.Color(0x020406);
+  hemi.intensity = 0.3;
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(12, 40), mat(0x1c2024, { metalness: 0.4, roughness: 0.6 }));
+  fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, -4); fl.receiveShadow = true; currentRoot.add(fl);
+  // A ring of wall panels, open at the south like a diorama
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    if (Math.cos(a) > 0.55) continue;
+    const x = Math.sin(a) * 11.5, z = -4 + Math.cos(a) * 11.5;
+    const w = addBox(4.6, 5, 0.4, x, 0, z, mat(0x2a2e33, { metalness: 0.5 }));
+    w.mesh.rotation.y = a;
+    const strip = addBox(3, 0.15, 0.1, x * 0.98, 3.6, -4 + (z + 4) * 0.98, glow(0x40ff80, 0.7), { cast: false });
+    strip.mesh.rotation.y = a;
+  }
+  // An alarm panel by the way you came in (the room is open to the south, like a diorama)
+  const panel = alarmPanel(3.4, 6.8, false);
+  decal(hazardTex(), 4, 0.6, 0, 0.02, 7.2, 0, true);
+  // The tank
+  addMesh(new THREE.CylinderGeometry(2.4, 2.6, 0.6, 32), mat(0x3a3d42, { metalness: 0.7 }), 0, 0.3, -5);
+  addMesh(new THREE.CylinderGeometry(2.4, 2.4, 0.5, 32), mat(0x3a3d42, { metalness: 0.7 }), 0, 5.6, -5);
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x80ffa0, transparent: true, opacity: 0.28, emissive: 0x30c060, emissiveIntensity: 0.5, side: THREE.DoubleSide, depthWrite: false });
+  addMesh(new THREE.CylinderGeometry(2.2, 2.2, 4.8, 32, 1, true), glassMat, 0, 3, -5);
+  addCollider(-2.5, 2.5, -7.5, -2.5);
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 + 0.3;
+    const c = addBox(1.4, 1, 0.8, Math.sin(a) * 6.5, 0, -5 + Math.cos(a) * 6.5, mat(0x2a2e33));
+    c.mesh.rotation.y = a;
+    addBox(0.9, 0.5, 0.05, Math.sin(a) * 6.3, 1.1, -5 + Math.cos(a) * 6.3, glow(0x40ff80, 0.5), { cast: false }).mesh.rotation.y = a;
+  }
+  // The night-watch chair, with a blanket
+  addBox(0.6, 0.45, 0.6, -5.2, 0, 2.6, mat(0x3a3f4a));
+  addBox(0.6, 0.6, 0.1, -5.2, 0.45, 2.9, mat(0x3a3f4a));
+  addBox(0.5, 0.05, 0.4, -5.2, 0.47, 2.55, mat(0x6a5a8a), { cast: false });
+
+  const alien = makeAlien();
+  alien.group.position.set(0, 2.6, -5);
+  alien.group.rotation.y = Math.PI; // facing away at first
+  currentRoot.add(alien.group);
+  const tankLight = addLight(new THREE.PointLight(0x50ff80, 40, 16, 1.5), 0, 3.5, -5);
+  addLight(new THREE.PointLight(0x4060ff, 8, 14, 1.8), 0, 4, 5);
+  const bubbles = [];
+  for (let i = 0; i < 18; i++) bubbles.push(addMesh(new THREE.SphereGeometry(0.04 + Math.random() * 0.04, 6, 4), new THREE.MeshBasicMaterial({ color: 0xc8ffd8, transparent: true, opacity: 0.6 }), (Math.random() - 0.5) * 3, Math.random() * 5, -5 + (Math.random() - 0.5) * 3));
+
+  // How the creature reacts: 'good', 'bad', 'tap', 'hum'
+  let mood = null, moodT = 0;
+  const GREEN = new THREE.Color(0x50ff80), RED = new THREE.Color(0xff4040), BLUE = new THREE.Color(0x60c0ff);
+  const finder = pickFinder();
+  const finderPost = { guard: finder, panel, aside: null, passed: false };
+  if (!('homePost' in finder)) finder.homePost = finder.postRef || null; // keep their own checkpoint for the debrief
+  finder.postRef = finderPost;
+  // The sleepy night watch dozes by the chair; anyone else arrives later
+  if (finder === sleepyGuard) spawnGuard(finder, -5.6, 3.5, Math.PI * 0.75);
+  else { spawnGuard(finder, 1.6, 7.6, Math.PI); finder.person.root.visible = false; }
+  finder.state = 'hidden';
+
+  return {
+    spawn: { x: 0, z: 5.6, rotY: Math.PI },
+    camera: 'interior',
+    bounds: { minX: -10, maxX: 10, minZ: -14, maxZ: 6.8 },
+    npcs: [],
+    alarmLights: [tankLight],
+    guards: [finder], posts: { finder: finderPost }, looks: [], clues: [], evidence: [],
+    finder, alien, photographed: false,
+    finale: { label: '📷 Photograph the specimen', pos: new THREE.Vector3(0, 0, -1.6), radius: 2.6 },
+    react(kind) { mood = kind; moodT = kind === 'hum' ? 3.5 : 2.2; },
+    update(dt, t) {
+      alien.group.position.y = 2.6 + Math.sin(t * 0.9) * 0.12;
+      if (alien.awake) {
+        // Face whoever is talking, or you
+        const pp = player.root.position;
+        let want = Math.atan2(pp.x - alien.group.position.x, pp.z - alien.group.position.z);
+        let d = want - alien.group.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+        alien.group.rotation.y += d * Math.min(1, dt * 2);
+        alien.group.position.z += (-3.4 - alien.group.position.z) * Math.min(1, dt * 1.5);
+        const armTarget = mood === 'tap' ? -1.5 + Math.sin(t * 9) * 0.15 : mood === 'bad' ? -1.7 : -1.2;
+        alien.armR.rotation.x += (armTarget - alien.armR.rotation.x) * Math.min(1, dt * 4);
+      } else {
+        alien.group.rotation.y += dt * 0.15;
+      }
+      if (moodT > 0) {
+        moodT -= dt;
+        const c = mood === 'bad' ? RED : mood === 'hum' ? BLUE : GREEN;
+        const pulse = mood === 'hum' ? 0.6 + Math.sin(t * 3) * 0.4 : mood === 'bad' ? (Math.sin(t * 20) > 0 ? 1 : 0.3) : 0.8 + Math.sin(t * 6) * 0.2;
+        tankLight.color.copy(c); tankLight.intensity = 40 * (0.6 + pulse);
+        glassMat.emissive.copy(c); alien.skin.emissiveIntensity = 0.6 + pulse;
+        if (mood === 'hum') alien.head.rotation.z = Math.sin(t * 2) * 0.12;
+        if (moodT <= 0) { mood = null; tankLight.color.copy(GREEN); tankLight.intensity = 40; glassMat.emissive.set(0x30c060); alien.skin.emissiveIntensity = 0.6; alien.head.rotation.z = 0; }
+      }
+      bubbles.forEach(b => { b.position.y += dt * 0.6; if (b.position.y > 5.2) b.position.y = 0.6; });
+    },
+  };
+}
+
+/* =====================================================================
    Game state
    ===================================================================== */
 const TOTAL_EVIDENCE = 12;
 const FLOOR_LABELS = ['Ground floor', `Floor ${W.floor}: Research`, `Floor ${W.containFloor}: Containment`, 'The chamber'];
-const BUILDERS = [buildGround, buildResearch, buildContainment];
-const POST_LABELS = { smoker: 'On a smoking break', gate: 'Front gate', desk: 'Lobby desk', lift: 'Lift',
+const BUILDERS = [buildGround, buildResearch, buildContainment, buildChamber];
+const POST_LABELS = { sleepy: 'Night watch in the chamber', smoker: 'On a smoking break', gate: 'Front gate', desk: 'Lobby desk', lift: 'Lift',
   coffee: 'At the coffee machine', labmgr: 'Lab reception', sergeant: 'Restricted wing',
   cleaner: 'Night cleaner', tech: 'Decontamination', specialist: 'Inner door', general: 'Blast door' };
 // What the player is wearing on arrival, and once they've raided the lockers
 const ARRIVAL_DISGUISE = ['courier', 'courier', 'labcoat'];
 const FLOOR_DISGUISE = ['courier', 'labcoat', 'hazmat'];
-const DISGUISE_WORDS = { courier: 'courier', labcoat: 'lab coat', hazmat: 'hazmat suit' };
+const DISGUISE_WORDS = { courier: 'courier', labcoat: 'lab coat', hazmat: 'hazmat suit', reporter: 'reporter' };
 const SUS_WORDS = ['Relaxed', 'Wary', 'Suspicious', 'Alarmed'];
 const susBand = s => s < TUNE.followUpAt ? 0 : s < TUNE.hardAt ? 1 : s < TUNE.alarmAt ? 2 : 3;
 
@@ -4409,8 +4562,8 @@ function loadFloor(idx) {
   if (G.nextFloorRadio && idx > 0) { G.radio = G.nextFloorRadio; G.nextFloorRadio = null; }
   (floorGuards[idx] || []).forEach(g => { g.cv = newCv(g); g.state = 'idle'; });
   // Upstairs you arrive in yesterday's disguise and have to find a new one
-  G.disguised = idx === 0;
-  G.disguise = ARRIVAL_DISGUISE[idx];
+  G.disguised = idx === 0 || idx === 3;
+  G.disguise = ARRIVAL_DISGUISE[idx] || 'reporter';
   if (G.upgrade !== null && G.upgrade < idx) G.upgrade = null;
   G.snapshot = {
     logLen: G.log.length, photos: G.photos.length, tackles: G.tackles, upgrade: G.upgrade,
@@ -4433,7 +4586,7 @@ function outfitNow() {
   if (!G.disguised) return f === 1 ? 'courier' : 'labcoat';
   if (f === 1) return G.upgrade === 1 ? 'labcoatBadge' : 'labcoat';
   if (f === 2) return (G.upgrade === 2 ? 'hazmatTagged' : 'hazmat') + (G.hoodDown ? 'Open' : '');
-  return 'plain';
+  return 'hazmatOpen';
 }
 function putOnDisguise() {
   G.disguised = true;
@@ -4521,6 +4674,8 @@ function updateHUD() {
     else if (!P.specialist.passed) obj = esc2 || 'Get past the soldier on the inner door.';
     else if (!P.general.passed) obj = esc2 || 'Get past the general at the blast door.';
     else obj = 'Step through the blast door.';
+  } else if (G.floor === 3) {
+    obj = floorCtx.photographed ? 'Talk your way out.' : 'Photograph the specimen.';
   }
   $('objective').textContent = obj;
   const k = knownFacts();
@@ -4549,6 +4704,9 @@ function notesHTML() {
   } else if (G.floor === 1) {
     h += `<h2>Your cover</h2><ul><li>Name: <b>${esc(W.drName)}</b></li><li>Department: <b>${esc(W.drDept)}</b></li><li>Lab: <b>${esc(W.lab)}</b></li>
       ${G.upgrade === 1 ? '<li>Wearing: <b>a proper staff badge</b></li>' : ''}</ul>`;
+  } else if (G.floor === 3) {
+    h += `<h2>Your cover</h2><p class="sub">Gone. Whoever finds you will want proof you belong in here: things only the staff know.</p><ul>
+      ${GUARD_FACTS.filter(f => f.finale).map(f => `<li>${esc(f.label)}: <b>${G.known.has(f.key) ? esc(W[f.key]) : '?'}</b></li>`).join('')}</ul>`;
   } else if (G.floor === 2) {
     h += `<h2>Your cover</h2><ul><li>Name: <b>${esc(W.techName)}</b></li><li>Crew: <b>${esc(W.team)}</b></li>
       <li>Hood: <b>${G.hoodDown ? 'down. They can see your face.' : 'up. Your face is hidden.'}</b></li>
@@ -5002,14 +5160,15 @@ async function doRapport(g, o) {
     noteMove(g, 'rapport', 'fail', null, 'A personality trap: this line always backfires on this guard.');
     return logMove(g, 'rapport', o.text, 'fail');
   }
+  const re = G.floor === 3 ? 'creature' : 'rapport';
   if (o.again) {
-    await guardSays(g, 'rapport', 'again'); applyEffect(g, { sus: 4 });
+    await guardSays(g, re, 'again'); applyEffect(g, { sus: 4 });
     noteMove(g, 'rapport', 'again', null, 'You\'ve used up your small talk with this guard.');
     return logMove(g, 'rapport', o.text, 'again');
   }
   const f = fitFor(g, 'rapport');
   noteMove(g, 'rapport', f.out, f);
-  await guardSays(g, 'rapport', f.out);
+  await guardSays(g, re, f.out);
   if (f.out === 'win') applyEffect(g, { sus: TUNE.rapportWin, trust: cv.trust < 2 ? 1 : 0, mood: 1 });
   else if (f.out === 'fence') applyEffect(g, { sus: TUNE.rapportFence });
   else { applyEffect(g, { sus: TUNE.rapportFail, mood: -1 }); cv.probeLocked = true; }
@@ -5133,6 +5292,7 @@ async function doTailored(g, t) {
   await guardLine(g, e.says);
   applyEffect(g, e.effect || {});
   if (e.effectNote) personNote(g, fill(e.effectNote, g), 'said');
+  if (e.creature && floorCtx.react) floorCtx.react(e.creature);
   if (e.unlock) {
     G.unlocks.add(e.unlock);
     const lore = fill(e.effectNote || '', g);
@@ -5181,6 +5341,7 @@ async function nextQuestion(g) {
     if (hardKey) return { key: hardKey, hard: true, kind: 'agendaHard' };
     return { key: await chooseKey(g), kind: 'agenda' };
   }
+  if (G.floor === 3) return { pass: true };
   if (cv.sus < TUNE.followUpAt) return { pass: true };
   if (cv.sus < TUNE.hardAt) {
     if (!cv.extras.follow) { cv.extras.follow = true; return { key: await chooseKey(g), kind: 'follow', intro: 'follow' }; }
@@ -5199,10 +5360,16 @@ async function prepareQuestion(g, next) {
   const ranked = vals.map((v, i) => ({ value: v, text: texts[i], score: sims.scores[i] })).sort((a, b) => b.score - a.score);
   const difficulty = next.hard ? 1 : clamp(g.base + cv.sus / 100 * 0.3, 0, 1);
   const decoy = ranked[Math.round((1 - difficulty) * (ranked.length - 1))];
-  const options = shuffle([
+  const opts = [
     { move: 'answer', text: truth, value: W[fact.key], correct: true },
     { move: 'answer', text: decoy.text, value: decoy.value, correct: false },
-  ]);
+  ];
+  // In the chamber, three to choose from: guessing shouldn't be easy
+  if (G.floor === 3) {
+    const second = ranked.find(r => r !== decoy && r.value !== W[fact.key]);
+    if (second) opts.push({ move: 'answer', text: second.text, value: second.value, correct: false });
+  }
+  const options = shuffle(opts);
   if (!cv.asked.includes(fact.key)) cv.asked.push(fact.key);
   brainFor(g).d = { method: sims.method, difficulty, truth, ranked, chosen: decoy.text };
   const asked = fill(rPick(fact.asks), g);
@@ -5225,7 +5392,7 @@ async function questionTurn(g) {
   q.asks++;
   const dodge = dodgeOption(g, q);
   const opts = dodge ? [...q.options, dodge] : q.options.slice();
-  const choice = await presentOptions(opts, g.patience, { walk: true });
+  const choice = await presentOptions(opts, g.patience, { walk: G.floor !== 3 });
   if (choice === 'walk') return walkAway(g);
   cv.turns++;
   await patienceTick(g);
@@ -5272,13 +5439,15 @@ async function resolveAnswer(g, q, choice) {
   } else if (choice.correct) {
     out = 'right';
     noteMove(g, 'answer', 'right');
+    if (G.floor === 3 && floorCtx.react) floorCtx.react('good');
     await guardSays(g, 'answer', 'right');
-    applyEffect(g, { sus: TUNE.answerRight });
+    applyEffect(g, { sus: G.floor === 3 ? TUNE.chamberRight : TUNE.answerRight });
   } else {
     out = 'wrong';
     noteMove(g, 'answer', 'wrong', null, `The truth was "${W[q.key]}".`);
+    if (G.floor === 3 && floorCtx.react) floorCtx.react('bad');
     await guardSays(g, 'answer', 'wrong');
-    applyEffect(g, { sus: Math.round(TUNE.answerWrong * (1 + 0.3 * g.base)), mood: -1 });
+    applyEffect(g, { sus: Math.round((G.floor === 3 ? TUNE.chamberWrong : TUNE.answerWrong) * (1 + 0.3 * g.base)), mood: -1 });
   }
   if (out !== 'right' && out !== 'checking' && escortHere(g)) {
     await say(G.escort.title, rPick(['*winces*', 'Er...', '*shifts uncomfortably*']), { hold: 700 });
@@ -5359,7 +5528,7 @@ async function patienceTick(g) {
 async function openingTurn(g, mode) {
   const cv = g.cv;
   const opts = openingOptions(g, mode);
-  const choice = await presentOptions(opts, null, { walk: mode === 'open' });
+  const choice = await presentOptions(opts, null, { walk: mode === 'open' && G.floor !== 3 });
   if (choice === 'walk') return walkAway(g);
   cv.turns++;
   if (choice.kind === 'leave') {
@@ -5507,7 +5676,10 @@ async function converse(g, { witness = false } = {}) {
     updateMeters(g);
     await guardSays(g, 'open', 'return');
   } else if (!fresh) await guardSays(g, 'open', 'return');
-  else await guardSays(g, 'open', 'fresh');
+  else if (G.floor === 3) {
+    await guardSays(g, 'found', g === sleepyGuard ? 'sleepy' : 'angry');
+    await guardSays(g, 'found', g === sleepyGuard ? 'sleepysetup' : 'setup');
+  } else await guardSays(g, 'open', 'fresh');
 
   // The general wants to see your face. A hood only hides you until then.
   const hoodUp = G.floor === 2 && G.disguised && !G.hoodDown;
@@ -5542,8 +5714,20 @@ async function converse(g, { witness = false } = {}) {
     }
   }
 
-  const result = await conversationLoop(g, witness);
+  let result;
+  try { result = await conversationLoop(g, witness); }
+  catch (e) {
+    // Never leave the player stuck mid-conversation
+    console.error('Conversation error:', e);
+    toast('(Something went wrong in that conversation. Sorry! Carry on.)', 3000, 'bad');
+    result = 'leave';
+  }
   if (result === 'caught' || result === 'chase' || G.state === 'ended') return;
+  if (result === 'free') {
+    closeDialog(); G.convo = null; g.state = 'idle';
+    chamberWin('talked');
+    return;
+  }
   endConversation(g, result);
 }
 
@@ -5607,6 +5791,12 @@ async function conversationLoop(g, witness) {
       }
       continue;
     }
+    if (phase === 'pass' && G.floor === 3) {
+      cv.done = true;
+      await guardSays(g, 'chamber', 'release');
+      logMove(g, 'leave', '', 'let you go');
+      return 'free';
+    }
     if (phase === 'pass') {
       // Nobody waves you through with a radio check still out
       if (cv.checks.length) {
@@ -5659,6 +5849,37 @@ function passPost(post, how) {
   beep(660, 0.08, 'triangle', 0.04); setTimeout(() => beep(990, 0.12, 'triangle', 0.04), 90);
   toast(how === 'tackled' ? `${g.title} is out of the picture. Keep moving.` : "You're through.", 2000);
   if (G.escort && post.guard.post === G.escort.escortTo) endEscort();
+  if (G.floor === 3 && how === 'tackled') setTimeout(() => chamberWin('tackled'), 900);
+}
+
+/* =====================================================================
+   The chamber: who finds you
+   ===================================================================== */
+// The guard you left most suspicious, or the sleepy night watch
+function pickFinder() {
+  if (!G.finder) {
+    const cands = floorGuards.slice(0, 3).flat()
+      .filter(g => g.kind === 'check' && g.cv && g.cv.met && g.state !== 'down')
+      .sort((a, b) => b.cv.sus - a.cv.sus || b.floor - a.floor);
+    const top = cands[0];
+    G.finder = top && top.cv.sus >= TUNE.chamberAngryAt ? top : sleepyGuard;
+    G.finderSus = top ? top.cv.sus : 0;
+  }
+  setupFinder(G.finder);
+  return G.finder;
+}
+function setupFinder(g) {
+  const angry = g !== sleepyGuard;
+  if (!g.homeCv) g.homeCv = g.cv; // how things stood on their own floor, for the debrief
+  Object.assign(g, {
+    kind: 'check', agendaQ: 0, agendaHard: GUARD_FACTS.filter(f => f.finale).map(f => f.key),
+    intel: [], tells: [], overheard: [], tip: null, nodes: {}, tailored: chamberTailored(g),
+    rapportTexts: null, bluffTexts: null, oneBluff: true, radioCheck: false, escortTo: null, trap: false, breakTurns: 0,
+  });
+  g.cv = newCv(g);
+  g.cv.sus = angry ? clamp(TUNE.chamberStartMin + Math.round(G.finderSus * 0.4), TUNE.chamberStartMin, TUNE.chamberStartMax) : g.startSus;
+  G.found.add('chamber');
+  if (G.photos.filter(p => p.id !== 'alien').length >= 6) G.unlocks.add('chamber:evidence');
 }
 
 function startEscort(g) {
@@ -5874,7 +6095,7 @@ async function useExit() {
   if (!G.nextFloorRadio && G.radio) G.nextFloorRadio = G.radio;
   G.radio = null;
   if (G.escort) endEscort();
-  if (from < 2) {
+  if (from < 3) {
     loadFloor(from + 1);
     $('fade').classList.remove('on');
     await showArrival(from + 1);
@@ -5882,10 +6103,6 @@ async function useExit() {
     updateHUD();
     return;
   }
-  G.state = 'ended';
-  G.outcome = { win: true, floor: from };
-  showProgressCard(from);
-  $('fade').classList.remove('on');
 }
 
 // What's new when you step out of the lift
@@ -5899,6 +6116,17 @@ async function showArrival(f) {
       <p class="look"><b>Editor's note:</b> "Scientists test each other. If one mentions a machine you've never heard of, it might not exist. The booking sheet lists the real kit. And you'll want the director's name before you start dropping it."</p>
       <p class="sub">Two personalities to get past: whoever is minding reception, and a sergeant on the restricted wing. One of the pair by the coffee machine might be glad of the company.</p>`,
       [{ label: 'Step out', primary: true }]);
+  } else if (f === 3) {
+    const finale = GUARD_FACTS.filter(x => x.finale);
+    const have = finale.filter(x => G.known.has(x.key)).length;
+    await showModal(`<h1>The chamber</h1>
+      <p class="sub">Cold air, green light, and something in a tank that is very much awake.</p>
+      <p>This is it. <b>Get the photo.</b> Then someone will come, and your cover won't save you in here: you'll have to talk your way out.</p>
+      <p>Whoever finds you will want proof you belong. Three things only the staff ever say out loud:</p>
+      <ul>${finale.map(x => `<li>${esc(x.label)}: <b>${G.known.has(x.key) ? esc(W[x.key]) : 'you never found out'}</b></li>`).join('')}</ul>
+      <p class="look"><b>Editor's note:</b> "${have === 3 ? 'You got all three. Remarkable. Stay calm and you\'ll walk out of there.' : have ? 'You\'ve got some of it. Guess the rest well, and use anything you learned about that creature.' : 'You never got them talking, did you? Anything you know about the creature might be your only card.'}"</p>
+      <p class="sub">There's no walking away from this conversation.</p>`,
+      [{ label: 'Go in', primary: true }]);
   } else {
     await showModal(`<h1>${esc(FLOOR_LABELS[2])}</h1>
       <p class="sub">Concrete, hazard stripes and a hum you feel in your teeth.</p>
@@ -5929,7 +6157,7 @@ async function caught(why) {
 }
 
 /* ---------- Debrief ---------- */
-const GOOD_OUTS = ['win', 'right', 'give', 'calm', 'scripted', 'tackled', 'confirmed', 'spotted'];
+const GOOD_OUTS = ['win', 'right', 'give', 'calm', 'scripted', 'tackled', 'confirmed', 'spotted', 'let you go'];
 const BAD_OUTS = ['fail', 'wrong', 'contra', 'over', 'hot', 'twice', 'hesitate', 'again', 'impatient', 'seen', 'sent away', 'radioed a warning', 'last warning', 'denied', 'fell'];
 const OUT_WORDS = {
   win: 'worked', fence: 'shrugged off', fail: 'backfired', right: 'believed', wrong: 'wrong', contra: 'contradicted yourself',
@@ -5967,46 +6195,172 @@ function debriefHTML(onlyFloor = null) {
   return h;
 }
 function peopleHTML(floor) {
-  return (floorGuards[floor] || []).map(g => `<div class="person"><div class="who">${esc(g.title)} <span class="post">· ${esc(POST_LABELS[g.post] || '')}</span></div>
+  const list = floor === 3 ? (G.finder ? [G.finder] : []) : (floorGuards[floor] || []);
+  return list.map(g => { const cv = floor < 3 && g.homeCv ? g.homeCv : g.cv; return `<div class="person"><div class="who">${esc(g.title)} <span class="post">· ${esc(POST_LABELS[g.post] || '')}</span></div>
     <div><b>${esc(g.label)}</b> (${esc(g.traits.join(', '))}). ${esc(g.backstory)}</div>
-    ${g.cv && g.cv.met ? `<div class="sub">Ended at: suspicion ${g.cv.sus}, trust ${g.cv.trust}.</div>` : '<div class="sub">You never spoke.</div>'}</div>`).join('');
+    ${cv && cv.met ? `<div class="sub">Ended at: suspicion ${cv.sus}, trust ${cv.trust}.</div>` : '<div class="sub">You never spoke.</div>'}</div>`; }).join('');
 }
 
 function showCaught(why) {
   let h = `<h1>Caught.</h1><p class="sub">${esc(why)}</p>`;
-  h += `<p>Security walks you to a windowless room off the ${esc(FLOOR_LABELS[G.floor].toLowerCase())}. In this business, there's always another way in.</p>`;
+  h += G.floor === 3
+    ? `<p>Security drags you out of the chamber. Behind you, the creature presses its hand to the glass. You'll get another go at this.</p>`
+    : `<p>Security walks you to a windowless room off the ${esc(FLOOR_LABELS[G.floor].toLowerCase())}. In this business, there's always another way in.</p>`;
   h += `<h2>Who you were up against</h2>${peopleHTML(G.floor)}`;
   h += `<h2>Debrief</h2>${debriefHTML(G.floor)}`;
   h += `<p class="sub">Tower #${SEED}</p>`;
-  showModal(h, [{ label: 'New tower' }, { label: 'Retry this floor', primary: true }]).then(i => {
+  showModal(h, [{ label: 'New tower' }, { label: G.floor === 3 ? 'Try the chamber again' : 'Retry this floor', primary: true }]).then(i => {
     if (i === 1) retryFloor();
     else { const url = new URL(location.href); url.searchParams.delete('seed'); url.searchParams.delete('v'); location.href = url.toString(); }
   });
 }
 
-// Shown when the build runs out of floors (until the chamber is ready)
-function showProgressCard(lastFloor) {
+/* =====================================================================
+   The chamber: the photo, the finder, the way out
+   ===================================================================== */
+async function photographSpecimen() {
+  const ctx = floorCtx, alien = ctx.alien;
+  G.state = 'cutscene';
+  $('prompt').classList.add('hidden');
+  const target = alien.group.position.clone(); target.y += 0.6;
+  let url = snapPhoto(target, 2.5, 2.4);
+  flash();
+  G.photos.push({ id: 'alien', caption: `The specimen known as ${W.specimen}, photographed inside its tank.`, url, floor: 3 });
+  ctx.photographed = true;
+  alien.awake = true;
+  updateHUD();
+  await sleep(600);
+  toast('It turns. It looks straight at you. It presses one hand to the glass.', 3200, 'cam');
+  await sleep(1500);
+  url = snapPhoto(new THREE.Vector3(alien.group.position.x, alien.group.position.y + 0.5, alien.group.position.z), 2.5, 2.4);
+  flash();
+  G.photos[G.photos.length - 1].url = url;
+  await sleep(900);
+  // Step back from the glass
+  const pp = player.root.position;
+  await walkPlayerTo(new THREE.Vector3(0, 0, 1.4));
+  // Footsteps behind you
+  const g = ctx.finder;
+  beep(160, 0.12, 'square', 0.04); setTimeout(() => beep(160, 0.12, 'square', 0.04), 450);
+  toast(g === sleepyGuard ? 'Behind you, a chair creaks. Somebody yawns.' : 'The blast door hisses. Footsteps. Someone came looking for you.', 2600, 'bad');
+  g.person.root.visible = true;
+  g.state = 'idle';
+  // They stand beside the tank, so you can see the creature over their shoulder
+  const stand = new THREE.Vector3(g === sleepyGuard ? -1.9 : 1.9, 0, -0.5);
+  await new Promise(res => {
+    const start = performance.now();
+    let last = start;
+    const step = () => {
+      const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
+      // On a very slow device, don't keep the player waiting: after 5 seconds they simply arrive
+      if (now - start > 5000) { g.person.root.position.set(stand.x, 0, stand.z); animateWalk(g.person, 0, dt); return res(); }
+      if (walkGuardTo(g, stand, 3.4, dt)) return res();
+      requestAnimationFrame(step);
+    };
+    step();
+  });
+  player.root.rotation.y = Math.atan2(g.person.root.position.x - pp.x, g.person.root.position.z - pp.z);
+  await sleep(300);
+  G.state = 'explore';
+  converse(g);
+}
+
+function walkPlayerTo(target) {
+  return new Promise(res => {
+    const start = performance.now();
+    let last = start;
+    const p = player.root.position;
+    const step = () => {
+      const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const to = new THREE.Vector3(target.x - p.x, 0, target.z - p.z), d = to.length();
+      if (now - start > 4000) { p.set(target.x, p.y, target.z); animateWalk(player, 0, dt); return res(); }
+      if (d < 0.08) { animateWalk(player, 0, dt); return res(); }
+      to.normalize();
+      p.addScaledVector(to, Math.min(d, 3.2 * dt));
+      player.root.rotation.y = Math.atan2(-to.x, -to.z); // backing away, still facing the tank
+      animateWalk(player, 3.2, dt);
+      requestAnimationFrame(step);
+    };
+    step();
+  });
+}
+
+async function chamberWin(how) {
+  G.state = 'cutscene';
+  $('prompt').classList.add('hidden');
+  await sleep(600);
+  $('fadeTitle').textContent = 'Got it.';
+  $('fadeSub').textContent = how === 'tackled'
+    ? 'You leave them groaning on the floor and walk out the way you came in, as calmly as you can. By morning, it\'s on every news stand in the city.'
+    : 'You walk out the way you came in, as calmly as you can. Nobody stops you. By morning, it\'s on every news stand in the city.';
+  $('fade').classList.add('on');
+  await sleep(3400);
+  G.state = 'ended';
+  G.outcome = { win: true, how };
+  showFrontPage(how);
+  $('fade').classList.remove('on');
+}
+
+const EVIDENCE_ORDER = ['van', 'vanInside', 'puddle', 'crate', 'xray', 'jar', 'coldstore', 'prints', 'claws', 'cell', 'hull', 'tanks'];
+function showFrontPage(how) {
   const shots = G.photos.filter(p => p.id !== 'alien');
+  const alienShot = G.photos.find(p => p.id === 'alien');
+  const n = shots.length;
+  let head, deck;
+  if (n >= 10) { head = 'Aliens among us'; deck = 'Undercover reporter exposes the creature hidden inside Meridian Tower, with photographs from every floor.'; }
+  else if (n >= 6) { head = 'The thing in Meridian Tower'; deck = 'Exclusive photographs reveal a secret laboratory, and its occupant.'; }
+  else if (n >= 2) { head = 'What is Meridian hiding?'; deck = 'One extraordinary photograph raises disturbing questions.'; }
+  else { head = 'Blurry photo sparks alien rumours'; deck = 'Experts unconvinced. Tower owners decline to comment.'; }
+  const checks = floorGuards.slice(0, 3).flat().filter(g => ['gate', 'desk', 'lift', 'labmgr', 'sergeant', 'tech', 'specialist', 'general'].includes(g.post));
+  const home = g => ('homePost' in g ? g.homePost : g.postRef);
+  const talked = checks.filter(g => home(g) && home(g).passed && home(g).how === 'talked').length;
   const secs = Math.round((performance.now() - G.startTime) / 1000);
   const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
-  const checks = floorGuards.slice(0, lastFloor + 1).flat().filter(g => g.kind === 'check');
-  const passedTalking = checks.filter(g => g.postRef && g.postRef.passed && g.postRef.how === 'talked').length;
-  const secrets = GUARD_FACTS.filter(f => G.known.has(f.key)).length + (G.known.has('doorCode') ? 1 : 0);
-  let h = `<h1>${esc(FLOOR_LABELS[lastFloor])}: through.</h1>
-    <p class="sub">The blast door grinds shut behind you. In the dark, something very large turns its head.</p>
-    <p>That's as far as this build goes: the chamber, and your front page, are next. Every guard on every floor has three or four personalities, so a new tower plays differently.</p>
-    <div class="stats">
-      <div class="stat"><div class="n">${time}</div><div class="l">Time</div></div>
-      <div class="stat"><div class="n">${shots.length}/${TOTAL_EVIDENCE}</div><div class="l">Photos</div></div>
-      <div class="stat"><div class="n">${passedTalking}/${checks.length}</div><div class="l">Talked past</div></div>
-      <div class="stat"><div class="n">${secrets}</div><div class="l">Secrets learned</div></div>
-    </div>`;
-  if (shots.length) h += `<div class="news"><div class="strip">${shots.map(s => `<div><img src="${s.url}" alt="">${esc(s.caption)}</div>`).join('')}</div></div>`;
-  for (let f = 0; f <= lastFloor; f++) {
-    h += `<h2>${esc(FLOOR_LABELS[f])}</h2>${peopleHTML(f)}`;
-    h += `<details><summary>Debrief: every move, and how it landed</summary>${debriefHTML(f)}</details>`;
-  }
-  h += `<p class="sub">Tower #${SEED}</p>`;
+  const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const finder = G.finder;
+  const k = key => G.known.has(key);
+
+  const paras = [];
+  paras.push(`Late last night, a reporter for this newspaper walked into Meridian Tower carrying nothing but a parcel and a borrowed name. Posing first as ${W.name} of ${W.company}, then as ${W.drName} of ${W.drDept}, and finally as hazmat technician ${W.techName}, our reporter talked past ${talked} checkpoint${talked === 1 ? '' : 's'} and reached a sealed chamber near the top of the building.`);
+  paras.push(`Inside a tank of glowing fluid was the creature staff call Specimen ${W.specimen}. According to internal logs seen by this newspaper, it was recovered from ${W.origin} and is studied on floor ${W.floor} under the codename Project ${W.project}.`);
+  const inside = [];
+  if (k('signer')) inside.push(`the van that brought it in was signed for by ${W.signer}`);
+  if (k('dirFirst')) inside.push(`the project answers to ${W.director}, known to insiders simply as "${W.dirFirst}"`);
+  if (k('override')) inside.push(`the chamber can be sealed with a spoken override, "${W.override}"`);
+  if (inside.length) paras.push(`Staff who spoke to this newspaper confirmed that ${inside.join('; ')}.`);
+  if (G.lore.length) paras.push(`Those who work closest to it say it is no animal. "${G.lore[0].replace(/\.$/, '')}," one told us.`);
+  if (n) paras.push(`Photographs taken on the way up show ${shots.map(s => s.caption.charAt(0).toLowerCase() + s.caption.slice(1).replace(/\.$/, '')).join('; ')}.`);
+  paras.push(how === 'tackled'
+    ? `Our reporter was confronted inside the chamber by ${finder.title}, and left in something of a hurry.`
+    : finder === sleepyGuard
+      ? `Our reporter was discovered by a drowsy night-watch scientist, who was persuaded it was all perfectly normal.`
+      : `Our reporter was confronted inside the chamber by ${finder.title}, who was eventually persuaded to look the other way.`);
+  paras.push(`A spokesperson for Meridian Tower said the building "houses nothing unusual". ${W.director} did not respond to requests for comment.`);
+
+  let h = `<div class="news">
+    <div class="mast">${esc(PAPER)}</div>
+    <div class="dateline"><span>${esc(date)}</span><span>Late edition</span><span>Tower #${SEED}</span></div>
+    <h3>${esc(head)}</h3>
+    <p class="deck">${esc(deck)}</p>
+    ${alienShot ? `<figure><img src="${alienShot.url}" alt="The specimen"><figcaption>${esc(alienShot.caption)} Photo: ${esc(W.reporter)}.</figcaption></figure>` : ''}
+    <div class="byline">By ${esc(W.reporter)}, undercover</div>
+    <div class="cols">${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    <div class="strip">`;
+  EVIDENCE_ORDER.forEach(id => {
+    const s = shots.find(p => p.id === id);
+    h += s ? `<div><img src="${s.url}" alt="">${esc(s.caption)}</div>` : '<div><div class="missing">Photo not taken</div></div>';
+  });
+  h += `</div></div>`;
+  const secrets = GUARD_FACTS.filter(f => G.known.has(f.key)).length;
+  h += `<div class="stats">
+    <div class="stat"><div class="n">${time}</div><div class="l">Time</div></div>
+    <div class="stat"><div class="n">${n}/${TOTAL_EVIDENCE}</div><div class="l">Evidence photos</div></div>
+    <div class="stat"><div class="n">${talked}/${checks.length}</div><div class="l">Talked past</div></div>
+    <div class="stat"><div class="n">${secrets}/${GUARD_FACTS.length}</div><div class="l">Secrets learned</div></div>
+  </div>`;
+  h += `<details><summary>Debrief: the guards' side of the story</summary>`;
+  for (let f = 0; f <= 2; f++) h += `<h2>${esc(FLOOR_LABELS[f])}</h2>${peopleHTML(f)}${debriefHTML(f)}`;
+  h += `<h2>The chamber</h2>${debriefHTML(3)}</details>`;
   showModal(h, [{ label: 'Replay this tower' }, { label: 'New tower', primary: true }], true).then(i => {
     const url = new URL(location.href);
     url.searchParams.delete('v');
@@ -6161,7 +6515,7 @@ function movePlayer(dt) {
       }
     }
   }
-  const people = [...floorCtx.npcs, ...currentGuards().filter(g => !['down', 'running', 'escort', 'returning'].includes(g.state)).map(g => g.person)];
+  const people = [...floorCtx.npcs, ...currentGuards().filter(g => !['down', 'running', 'escort', 'returning', 'hidden'].includes(g.state)).map(g => g.person)];
   for (const o of people) {
     const op = o.root.position;
     const dx = p.x - op.x, dz = p.z - op.z, d = Math.hypot(dx, dz), min = PLAYER_RADIUS + 0.4;
@@ -6186,10 +6540,11 @@ function findAction() {
     if (l.kind === 'cardReader' && floorCtx.sideRoom.open) return;
     consider(dist(l.pos), l.radius, l.label, () => examine(l), 'look');
   });
+  if (floorCtx.finale && !floorCtx.photographed) consider(dist(floorCtx.finale.pos), floorCtx.finale.radius, floorCtx.finale.label, () => photographSpecimen(), 'photo');
   if (floorCtx.disguise && !G.disguised) consider(dist(floorCtx.disguise.pos), floorCtx.disguise.radius, floorCtx.disguise.label, () => wearDisguise(), 'look');
   floorCtx.evidence.forEach(ev => { if (evidenceAvailable(ev)) consider(dist(ev.pos), ev.radius, `📷 ${ev.label}`, () => takePhoto(ev), 'photo'); });
   currentGuards().forEach(g => {
-    if (['down', 'running', 'escort', 'returning'].includes(g.state)) return;
+    if (['down', 'running', 'escort', 'returning', 'hidden'].includes(g.state)) return;
     const d = dist(g.person.root.position);
     if (g.cv.closed) consider(d, 3.0, `${g.title} won't talk to you`, () => toast(`${g.title} turns away.`, 1800, 'bad'), 'blocked');
     else consider(d, 3.0, `Talk to ${g.title}`, () => converse(g));
@@ -6245,7 +6600,7 @@ function updateGuards(dt, t) {
     }
     if (g.state !== 'down' && g.state !== 'running') animatePose(g, t, dt);
     const d = Math.hypot(pp.x - root.position.x, pp.z - root.position.z);
-    if (g.tag && d < 11 && G.state !== 'title' && G.state !== 'dialogue' && g.state !== 'down') {
+    if (g.tag && d < 11 && G.state !== 'title' && G.state !== 'dialogue' && g.state !== 'down' && g.state !== 'hidden') {
       tmpV.copy(root.position); tmpV.y = 2.35; tmpV.project(camera);
       if (tmpV.z < 1) {
         g.tag.style.left = `${(tmpV.x * 0.5 + 0.5) * window.innerWidth}px`;
