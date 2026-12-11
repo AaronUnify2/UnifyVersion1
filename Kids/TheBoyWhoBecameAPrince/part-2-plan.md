@@ -4,12 +4,9 @@ Working notes so the plan isn't lost while Part One is being edited.
 
 ## Where things stand
 
-- **Done and live:** the cover, the Spring chapter page, pages 1–18, the Summer chapter page and pages 19–30 (Phase 3).
-- **Phase 4 (next):**
-  - the Autumn chapter page, pages 31–43 and the end page;
-  - Part Two added to the contents page (`index.html`), and Part One's "Next: Part Two" linked;
-  - a final read-through on the tablet.
-- **Not in the contents page yet.** Part Two stays out of `index.html` until it's finished.
+- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn chapter pages, pages 1–43 and the end page (Phase 4 finished the Autumn chapter page, pages 31–43 and the end page).
+- **On the contents page:** Part Two is linked from `index.html` (43 pages), and Part One's last page links to it.
+- **Still to do:** Aaron's final read-through on the tablet, and any changes that come from it.
 
 ## Rules every page follows
 
@@ -77,29 +74,42 @@ Pieces already built that come back:
 - They look a little worrying: stern and busy, with a foreman in a tall black hat and carts hauling the logs away.
 - No clue yet about who they are in Parts Three and Four: they're just woodcutters for now.
 
-## Phase 4, in brief
+## Phase 4, page by page
 
-Taken from the design agreed at the start of Part Two:
+Revised from the design agreed at the start of Part Two, and decided with Aaron:
 
-| Page | Picture |
-|---|---|
-| 31 | Harvest carts streaming through the city gate (the portcullis winch) |
-| 32 | A dark grain store with two glowing eyes |
-| 33 | Boots hauling his bulging bag up the palace steps |
-| 34 | Everyone craning in |
-| 35 | Rat tails spilling out of the bag, shocked faces |
-| 36 | The big funny pause |
-| 37 | Boots explains, with an inset of rats nibbling the sacks |
-| 38 | The king's smile breaking through |
-| 39 | Bakers staggering under an enormous loaf (the windmill as the second picture) |
-| 40 | The lords and ladies heading home, each with a cat |
-| 41 | The tower view with the mountain half bare |
-| 42 | The king serious in his library, the princess listening |
-| 43 | The map with a route north to the farm |
-| End | Boots and the young man under the tree at dusk, the royal coach far off on the road, and the plan with every step ticked |
+- **The rats** are silly, round and pink-eared, never hurt. They aren't shown after page 37.
+- **The suspense pages (33–36)** get small second pictures that give nothing away before page 35.
+- **Part Three** has no title yet: the end page keeps "Next: Part Three", and the contents page keeps "coming soon".
+- **Boots's plan** appears on page 1, page 30 and the end page, where turkey, carp and rats are ticked and the crown glows as "next". The young man isn't a prince yet.
+- **The throne-room pages (33–38)** each use a different view so six palace pages in a row don't look alike.
 
-- **The rats** stay alive and silly.
-- **The pauses:** pages 33–36 are suspense pages, so keep them clean and let the page turn do the work.
+| Page | Picture | Taps | Second picture |
+|---|---|---|---|
+| Autumn chapter page | Same frame as Spring and Summer: a golden wheat field, reapers, sheaves, a cart, falling leaves, Boots | Leaves fall; the cart rolls | — |
+| 31 | Harvest carts streaming through the city gate under the portcullis, towards the grain store and its sack hoist | The portcullis winds up; carts roll; a sack is hoisted | **Field to Store:** sheaf, threshing, sack, hoist |
+| 32 | A dark grain store at night, moonlight through a grate, two glowing eyes | The eyes blink; something squeaks | **The Store from Above:** rat holes marked, Boots's rounds dotted, the nights in tally marks |
+| 33 | Looking up the grand palace steps at Boots hauling his huge bulging bag | The bag wriggles | **The Heaviest Bag Yet:** a balance, Boots on one side, the bag winning |
+| 34 | Looking up from inside the bag at a ring of faces leaning in | They lean closer still | **What Could It Be?** Each lord's and lady's guess, every one a "?" |
+| 35 | Rat tails spilling out of the bag, shocked faces all round | Tails wiggle; a rat peeks out: "squeak!" | **A Rat, Measured:** whiskers, pink ears, a tail as long as its body |
+| 36 | The same view, everyone frozen, Boots beaming | Everyone blinks at once | **How Long Was the Pause?** An hourglass: tick… tock… |
+| 37 | Boots explains, with a round inset of rats nibbling the sacks | Grain trickles out | **How Rats Eat Grain:** a sack, a hole, a pile lost each year |
+| 38 | Close-up of the king's smile breaking through, the princess cheering | His smile grows; she cheers | **Grain for Everyone:** the store full, sacks counted for each winter month |
+| 39 | Bakers staggering under an enormous loaf | Steam rises; the bakers wobble | **Grain to Bread:** windmill gears, flour, dough, oven |
+| 40 | The lords and ladies heading home at dusk, each carrying a cat | Each cat meows its own way | **A Cat for Every Hat:** each noble, their hat and their cat |
+| 41 | The tower view at dusk, the mountain's lower half bare, the king frowning | The telescope shows stumps; the lamp climbs the tower | **The Mountain, Then and Now:** page 19's view beside today's |
+| 42 | Page 30's library: the king serious and pointing north, the princess listening | He points; she nods | **The King's Map of the North,** ending in a "?" |
+| 43 | The princess lighting up; the map with a route north past the farm | A tiny royal coach trundles north | **The Royal Coach:** wheels, springs and lamps, drawn like a machine |
+| End | Dusk at the farm: Boots and the young man under the tree, the coach far off on the road | The coach lamps twinkle | **Boots's Plan:** turkey ✓, carp ✓, rats ✓, and the crown glowing next |
+
+**Paper:**
+- **Harvest pages:** a border of wheat sheaves.
+- **The grain store:** dark paper, with cat eyes in the corners.
+
+**Also in Phase 4:**
+- On the contents page, Part Two becomes a link, showing "43 pages".
+- On Part One's last page, "Next: Part Two" becomes a link.
+- Aaron does a final read-through on the tablet.
 
 ## Keeping Part One and Part Two in step
 
