@@ -242,12 +242,15 @@
   .belt { animation: belt 1s linear infinite; }
   @keyframes belt { to { stroke-dashoffset: var(--dash); } }
   /* a clock that ticks once for every swing of its pendulum */
-  .tickhand { transform-box: fill-box; transform-origin: 50% 88%; animation: spin 96s steps(60) infinite; }
-  .tickwheel { transform-box: fill-box; transform-origin: center; animation: spin 48s steps(30) infinite; }
-  .tick { animation: tickOn 3.2s linear infinite; }
-  .tock { animation: tockOn 3.2s linear infinite; }
-  @keyframes tickOn { 0%, 44% { opacity: .12; } 50%, 78% { opacity: 1; } 88%, 100% { opacity: .12; } }
-  @keyframes tockOn { 0%, 28% { opacity: 1; } 38%, 94% { opacity: .12; } 100% { opacity: 1; } }
+  .swing.sec { animation-duration: 1s; animation-direction: alternate-reverse; }
+  .pend { transform-box: view-box; animation: pend 1s ease-in-out infinite alternate; }
+  @keyframes pend { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } }
+  .tickhand { transform-box: fill-box; transform-origin: 50% 88%; animation: spin 60s steps(60) infinite; }
+  .tickwheel { transform-box: fill-box; transform-origin: center; animation: spin 30s steps(30) infinite; }
+  .tick { animation: tickOn 2s linear infinite; }
+  .tock { animation: tockOn 2s linear infinite; }
+  @keyframes tickOn { 0%, 12% { opacity: 1; } 30%, 88% { opacity: .12; } 100% { opacity: 1; } }
+  @keyframes tockOn { 0%, 38% { opacity: .12; } 50%, 62% { opacity: 1; } 80%, 100% { opacity: .12; } }
   /* counting turns: lights that come on one after another */
   .count { animation: 9s linear infinite; }
   @keyframes c1 { 0%, 8% { opacity: 1; } 9%, 32.6% { opacity: .2; } 33.4%, 100% { opacity: 1; } }
@@ -775,7 +778,9 @@ const CANOPY = {
   fresh: { d: '#4b7631', m: '#79a948', l: '#c0dd86', tick: '#3a5d25' },
   spring: { d: '#456f2e', m: '#6fa246', l: '#b6d97c', tick: '#355a24', blossom: true },
   autumn: { d: '#963d1a', m: '#cf6a27', l: '#f1ad45', tick: '#6e2c12' },
-  sick: { d: '#6f6a2e', m: '#a39a45', l: '#d2c77a', tick: '#544f22' }
+  sick: { d: '#6f6a2e', m: '#a39a45', l: '#d2c77a', tick: '#544f22' },
+  night: { d: '#1c2c30', m: '#263c3e', l: '#34504c', tick: '#142024' },
+  shade: { d: '#23452a', m: '#3a6634', l: '#6a9a4c', tick: '#1a3520' }
 };
 
 // A tree trunk that forks into two big branches at the top.
@@ -1706,6 +1711,220 @@ function pawPrints(x1, y1, x2, y2, n, size, col = '#a0612e') {
 }
 
 
+/* =====================================================================
+   THE FARM · drawn once, so it looks the same on every page.
+   From left to right: the river, and the sawmill with its own grove of
+   trees; the windmill on the hill behind; the orchard, set back in the
+   middle; and the farmhouse with its fence, its two big old trees, its
+   four pines, its well and its woodpile. The road runs off to the right,
+   all the way to town.
+   season: 'winter' | 'thaw' | 'spring' | 'summer' | 'autumn' | 'dusk' | 'night'
+   ===================================================================== */
+
+// How the farm looks in each season and light.
+const FARM_LOOK = {
+  winter: { tree: 'bare', snow: true, ground: '#eef3fa', edge: '#9fb0cc', ridge: '#d0d9ea', ridgeEdge: '#8f9fc0', far: '#b3c0dc', farEdge: '#7f8fb3', fields: ['#e3eaf5', '#dbe3f0', '#e8eef7'] },
+  thaw: { tree: 'bare', ground: '#a9c07a', edge: '#6f8f4e', ridge: '#bccb9a', ridgeEdge: '#7d9a60', far: '#c9d3b0', farEdge: '#8a9a72', fields: ['#b9a27a', '#a8946c', '#c2b088'] },
+  spring: { tree: 'fresh', orchard: 'spring', ground: '#9cc466', edge: '#6f8f4e', ridge: '#b3cd8f', ridgeEdge: '#7d9a60', far: '#c6dba6', farEdge: '#8aa46c', fields: ['#c9d98f', '#a9c46e', '#d9cf8a', '#9cbf62', '#c2d47e'] },
+  summer: { tree: 'summer', orchard: 'apples', ground: '#97bd62', edge: '#6f8f4e', ridge: '#b3cd8f', ridgeEdge: '#7d9a60', far: '#c6dba6', farEdge: '#8aa46c', fields: ['#e0cc72', '#c9d98f', '#d6be5e', '#a9c46e', '#e6d68a'] },
+  autumn: { tree: 'autumn', orchard: 'apples', ground: '#adb862', edge: '#7a8a4a', ridge: '#c8c88e', ridgeEdge: '#8a8a5a', far: '#d6d2a6', farEdge: '#9a9670', fields: ['#d8b860', '#c9a24e', '#bfa868', '#ccb070'] },
+  dusk: { tree: 'summer', orchard: 'apples', ground: '#8fb058', edge: '#6a8a48', ridge: '#b8cf8a', ridgeEdge: '#7d9a60', far: '#d2d6a0', farEdge: '#9aa07a', fields: ['#d8c470', '#c4cf86', '#d0b860', '#a8c070'] },
+  night: { tree: 'night', orchard: 'night', ground: '#3f5a7e', edge: '#2a3e5c', ridge: '#4b6690', ridgeEdge: '#34496c', far: '#55709a', farEdge: '#3e5578', fields: ['#46628c', '#4d6a94', '#425e86'] }
+};
+
+// One of the farm's big trees: bare in winter and at the thaw, leafy the rest of the year.
+function farmTree(x, gy, h, seed, look) {
+  if (look.tree === 'bare') return bareTree(x, gy, h, seed, !!look.snow);
+  return leafyTree(x, gy, h * .86, seed, look.tree);
+}
+
+// The farmhouse and everything that belongs with it. Origin is the middle of
+// the front wall at ground level, as for farmhouse().
+//   o.season  how it looks (see FARM_LOOK)
+//   o.lit     lamps lit in the windows (dusk and night)
+//   o.house   a different drawing of the house itself (e.g. one you can tap)
+//   o.path    false to leave out the path from the door
+//   o.well    a different drawing of the well (e.g. one you can tap)
+function farmstead(o = {}) {
+  const look = FARM_LOOK[o.season || 'summer'];
+  const snow = !!look.snow, bare = look.tree === 'bare';
+  const pines = fir(-300, -19, 240, snow) + fir(-228, -32, 190, snow) + fir(240, -29, 220, snow) + fir(310, -14, 265, snow);
+  const trees = farmTree(-450, 6, 600, bare ? 5 : 53, look) + farmTree(450, 11, 640, bare ? 9 : 52, look);
+  // bare branches cross in front of the pines; leafy crowns sit behind them
+  let s = bare ? pines + trees : trees + pines;
+  s += o.house || farmhouse({ snow, night: o.lit });
+  if (o.path !== false) s += pth('M-28 2 C-52 56 -120 120 -162 206 L-52 206 C-20 126 18 58 28 2Z', snow ? '#e3eaf5' : look.tree === 'night' ? '#6a7690' : '#d8c08c', 0, 'none');
+  s += woodpile(240, 12, snow);
+  s += o.well || g('translate(-350,44) scale(.5)', well({ plain: true, snow }));
+  s += fence(-570, 96, -290, snow) + fence(290, 96, 570, snow);
+  return s;
+}
+
+// The sawmill with the grove of trees it is cut from, close behind and to the
+// right of it, and its shelter of sawn boards. Origin as for sawmill().
+//   o.season  how it looks;  o.mill  a different drawing of the mill itself
+function millSite(o = {}) {
+  const look = FARM_LOOK[o.season || 'summer'];
+  let s = '';
+  for (const [x, gy, h, seed] of [[-60, -40, 360, 41], [600, -24, 330, 44], [400, -30, 400, 42], [520, 6, 340, 43], [300, 4, 300, 45]]) s += farmTree(x, gy, h, seed, look);
+  s += o.mill || sawmill();
+  s += shelter(380, 14, 150, 96);
+  if (look.snow) s += pth('M34 -266 L268 -266 L318 -186 Q150 -200 -14 -186Z', '#f6f8fc', 1.8, '#9fb0cc') + pth('M350 -138 Q455 -166 560 -138 Q455 -150 350 -138Z', '#f6f8fc', 1.5, '#9fb0cc');
+  s += logPile(560, 30, 16, 3);
+  return s;
+}
+
+// One fruit tree of the orchard.
+function fruitTree(x, gy, h, seed, season) {
+  if (season === 'winter' || season === 'thaw') return bareTree(x, gy, h * 1.1, seed, season === 'winter');
+  if (season === 'apples') return appleTree(x, gy, h, seed);
+  return leafyTree(x, gy, h, seed, season === 'night' ? 'night' : season === 'spring' ? 'spring' : 'summer');
+}
+
+// The farm brother's orchard: three rows of fruit trees. Origin at the front middle.
+function orchard(season = 'summer', h = 130) {
+  let s = '';
+  for (let row = 2; row >= 0; row--) {
+    for (let i = 0; i < 5; i++) s += fruitTree(-210 + i * 104 + row * 34, -row * 38, h - row * 10, 80 + row * 7 + i, season);
+  }
+  return s;
+}
+
+// An apple tree, its leaves dotted with red apples.
+function appleTree(x, gy, h, seed) {
+  const r = rng(seed);
+  let s = leafyTree(x, gy, h, seed, 'summer');
+  for (let i = 0; i < Math.round(h / 22); i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r());
+    const ax = x + Math.cos(a) * h * .38 * d, ay = gy - h * .66 + Math.sin(a) * h * .28 * d;
+    s += circ(ax, ay, h * .018 + 2, '#c8392f', 1, SEPIA) + circ(ax - 1.5, ay - 1.5, h * .006 + .6, 'rgba(255,255,255,.6)', 0, 'none');
+  }
+  return s;
+}
+
+// A river as a band along a centre line of [x, y, width] points.
+function riverBand(pts, fill = 'url(#water)', sw = 2.5, stroke = SEPIA) {
+  const left = [], right = [];
+  pts.forEach(([x, y, w], i) => {
+    const [ax, ay] = pts[Math.max(0, i - 1)], [bx, by] = pts[Math.min(pts.length - 1, i + 1)];
+    const d = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / d, ny = (bx - ax) / d;
+    left.push([x + nx * w / 2, y + ny * w / 2]);
+    right.unshift([x - nx * w / 2, y - ny * w / 2]);
+  });
+  return pth(smooth(left) + ' L' + smooth(right).slice(1) + 'Z', fill, sw, stroke);
+}
+
+// Where everything stands, in the picture's own coordinates when the whole
+// farm is seen from the meadow in front of it (see farmView).
+const FARM = {
+  mill: [120, 520, .5],        // the sawmill's corner, and its size
+  windmill: [600, 372, .5],    // on top of the hill behind
+  orchard: [760, 474, .62],    // set back in the middle
+  house: [1060, 500, .42],     // the farmhouse's front door
+  town: [1900, 404, 1.1],      // far off along the road
+  river: [[-520, 432, 8], [-300, 446, 16], [-100, 470, 28], [40, 506, 42], [104, 556, 58], [70, 612, 80], [-40, 676, 110], [-240, 770, 160]],
+  road: 'M990 586 C1120 602 1280 598 1420 566 C1560 534 1700 470 1880 410'
+};
+
+// The whole farm, as seen from the meadow in front of it. Draw your own sky
+// first and your own foreground afterwards; wrap it in a transform to look
+// at a different part of it, or from further away.
+//   o.season   how it looks (see FARM_LOOK)
+//   o.lit      lamps lit in the farmhouse
+//   o.house, o.well, o.mill   different drawings of those, e.g. ones you can tap
+//   o.noHouse, o.noMill        leave those out (when the page draws them large itself)
+//   o.orchardTap               attributes that make the orchard tappable, e.g. { 'data-tap': 'blossom' }
+//   o.noTaps                   nothing in the view can be tapped (e.g. seen through a window)
+function farmView(o = {}) {
+  const season = o.season || 'summer', look = FARM_LOOK[season];
+  let s = '';
+  // the far hills, and the hill the windmill stands on
+  s += pth('M-1600 380 C-900 360 -400 392 0 372 C300 358 420 330 600 326 C780 322 880 352 1100 356 C1400 362 1700 344 2000 352 C2400 362 2700 350 2900 356 L2900 1500 L-1600 1500Z', look.far, 2, look.farEdge);
+  s += pth('M-1600 432 C-900 416 -300 440 120 420 C320 410 470 372 600 370 C760 368 860 404 1040 408 C1300 414 1600 396 1900 404 C2300 414 2600 400 2900 410 L2900 1500 L-1600 1500Z', look.ridge, 2, look.ridgeEdge);
+  // fields on the hillside beside the windmill
+  look.fields.forEach((c, i) => {
+    const x = 660 + i * 92;
+    s += pth(`M${x} ${374 + i * 3} L${x + 92} ${377 + i * 3} L${x + 104} 414 L${x + 8} 410Z`, c, 1.2, SEPIA, { opacity: .9 });
+    for (let k = 1; k < 5; k++) s += ln(x + k * 18, 375 + i * 3, x + 6 + k * 20, 411, SEPIA, .7, { opacity: .35 });
+  });
+  s += windmill(FARM.windmill[0], FARM.windmill[1], FARM.windmill[2]);
+  // the town, far off, where the road ends
+  s += farTown(FARM.town[0], FARM.town[1], FARM.town[2]);
+  // the ground the farm stands on
+  s += pth('M-1600 470 C-800 456 -100 484 300 474 C700 464 1000 492 1400 480 C1900 466 2400 482 2900 474 L2900 1500 L-1600 1500Z', look.ground, 2.5, look.edge);
+  // the orchard, set back in the middle
+  s += g(`translate(${FARM.orchard[0]},${FARM.orchard[1]}) scale(${FARM.orchard[2]})`, orchard(look.orchard || (look.snow ? 'winter' : 'thaw')), o.orchardTap || {});
+  // the river, running down past the sawmill's wheel towards us
+  s += riverBand(FARM.river, look.tree === 'night' ? '#2c4466' : 'url(#water)');
+  if (look.snow) s += riverBand(FARM.river.map(([x, y, w]) => [x, y, w * .55]), 'rgba(240,246,252,.55)', 0, 'none');
+  // the road to town
+  s += pth(FARM.road, 'none', 16, look.snow ? '#dfe6f1' : look.tree === 'night' ? '#6a7690' : '#d8c08c', { opacity: .9 });
+  if (!o.noMill) s += g(`translate(${FARM.mill[0]},${FARM.mill[1]}) scale(${FARM.mill[2]})`, millSite({ season, mill: o.mill }));
+  if (!o.noHouse) s += g(`translate(${FARM.house[0]},${FARM.house[1]}) scale(${FARM.house[2]})`, farmstead({ season, lit: o.lit, house: o.house, well: o.well }));
+  // seen only through a window or far away: nothing in it answers a tap
+  if (o.noTaps) s = s.replace(/data-tap=/g, 'data-notap=');
+  return s;
+}
+
+// The shady grove round the boy's own tree: older trees stand close about it,
+// darker in each other's shade, with a gap where the farm shows between them.
+// trees: [x, groundY, height, seed] for each one. Draw the page's sky, the far
+// farm and the meadow first, then this, then his tree and everyone in front.
+function shadyGrove(trees, season = 'shade') {
+  const back = trees.slice().sort((a, b) => a[1] - b[1]);
+  let s = '';
+  for (const [x, gy, h] of back) s += ell(x, gy + 4, h * .42, h * .045, 'rgba(30,50,20,.22)', 0, 'none');
+  for (const [x, gy, h, seed] of back) s += leafyTree(x, gy, h, seed, season);
+  return s;
+}
+
+// The trees of the shady grove round his tree, on the pages under it.
+const GROVE = [[-130, 578, 640, 272], [60, 596, 700, 271], [1080, 556, 420, 275], [1230, 574, 640, 274]];
+
+// A stone well with a little thatched roof, a winding handle and a bucket on
+// a rope. Origin at the foot of the well, in the middle.
+//   o.plain  the bucket simply hangs (for a small well in the distance)
+//   o.snow   snow on the roof
+function well(o = {}) {
+  let s = ell(0, 6, 96, 14, 'rgba(40,60,20,.25)', 0, 'none');
+  // posts, and the drum the rope winds round
+  s += timber(-60, -196, 12, 130, '#8a6038') + timber(48, -196, 12, 130, '#8a6038');
+  // the opening, dark inside
+  s += ell(0, -80, 66, 18, '#2e2117', 2.4, SEPIA) + ell(0, -76, 52, 11, '#3d5566', 0, 'none', { opacity: .7 });
+  // the bucket on its rope: the rope seems to come off the drum
+  const pail = pth('M-15 -112 L15 -112 L12 -88 L-12 -88Z', '#a07040', 1.8, SEPIA) + ln(-14, -106, 14, -106, '#5a5f66', 2.2) + ln(-13, -94, 13, -94, '#5a5f66', 2.2) +
+    pth('M-15 -112 Q0 -126 15 -112', 'none', 1.6, SEPIA);
+  if (o.plain) s += ln(0, -152, 0, -112, '#c9a46a', 3.2) + pail;
+  else s += `<clipPath id="wellRope"><rect x="-40" y="-160" width="80" height="170"/></clipPath><g clip-path="url(#wellRope)"><g class="bucket">${ln(0, -260, 0, -112, '#c9a46a', 3.2) + pail}</g></g>`;
+  // the front of the wall, in stones
+  const front = 'M-66 -80 L-66 -6 Q0 12 66 -6 L66 -80 Q0 -62 -66 -80Z';
+  s += pth(front, '#cfc1a2', 2.4, SEPIA);
+  const r = rng(77);
+  for (let row = 0; row < 4; row++) {
+    const y = -74 + row * 18;
+    let x = -64 + (row % 2) * 10;
+    while (x < 62) {
+      const w = 18 + r() * 14;
+      s += rct(x + 1.5, y + (Math.abs(x) / 66) * (row === 3 ? -2 : 0), Math.min(w, 64 - x) - 3, 14, 'none', 1.1, '#a8987a', { rx: 4 });
+      x += w;
+    }
+  }
+  s += hatchFill('M20 -78 L66 -80 L66 -6 Q44 4 20 6Z', 'hatch', .5);
+  s += pth('M-68 -82 Q0 -60 68 -82', 'none', 4, '#b9a98a');
+  // drum, handle and roof
+  s += rct(-48, -170, 96, 18, '#b0844f', 2, SEPIA) + hatchFill('M-48 -161 h96 v9 h-96Z', 'hatch', .7);
+  for (let k = 0; k < 5; k++) s += ln(-40 + k * 20, -170, -40 + k * 20, -152, SEPIA, 1, { opacity: .6 });
+  const handle = `${circ(0, 0, 30, 'none', 0, 'none')}${limb('M0 0 L26 0', 6, '#6d777e')}${rct(22, -4, 14, 8, '#8a6038', 1.6, SEPIA, { rx: 3 })}${circ(0, 0, 5, '#6d777e', 1.6, SEPIA)}`;
+  s += g('translate(66,-161)', o.plain ? handle : `<g class="crank">${handle}</g>`);
+  s += pth('M-90 -186 L0 -244 L90 -186 L80 -176 L0 -228 L-80 -176Z', '#c9a04b', 2.4, SEPIA);
+  for (let k = 1; k < 9; k++) {
+    const t = k / 9;
+    s += ln(-88 + t * 88, -186 - t * 58, -80 + t * 80, -176 - t * 52, '#a17a2e', 1.2) + ln(88 - t * 88, -186 - t * 58, 80 - t * 80, -176 - t * 52, '#a17a2e', 1.2);
+  }
+  if (o.snow) s += pth('M-94 -186 L0 -250 L94 -186 L84 -182 Q0 -226 -84 -182Z', '#f6f8fc', 1.6, '#9fb0cc');
+  return s;
+}
+
 
 /* ---------- from Part One: things used on many pages ---------- */
 
@@ -1911,10 +2130,10 @@ function underTree(rock = true) {
   let s = rct(0, 0, 1200, 800, 'url(#skyGold)', 0, 'none');
   s += circ(1000, 360, 200, 'url(#sunGlow)', 0, 'none');
   s += cloud(660, 120, 170) + cloud(1060, 90, 130);
-  s += hill(470, 26, 27, '#b8cf8a', '#7d9a60', 2);
-  s += g('translate(1030,470) scale(.24)', farmhouse({}));
-  s += g('translate(150,472) scale(.22)', sawmill());
+  // the farm, far off through a gap in the grove
+  s += g('translate(480,280) scale(.4)', farmView({ season: 'dusk' }));
   s += pth('M-10 560 C300 540 820 556 1210 544 L1210 810 L-10 810Z', '#8fbb58', 2.5);
+  s += shadyGrove(GROVE);
   s += hisTree(330, 650, 660, 'summer');
   if (rock) {
     s += pth('M690 700 C690 672 730 656 820 654 C910 652 950 672 950 700Z', '#9a9a8a', 3);
@@ -2037,14 +2256,32 @@ function hen(x, gy, s, flip, col = '#f4efe2') {
   return g(`translate(${f(x)},${f(gy - 8 * s)}) scale(${flip ? -s : s},${s})`, b);
 }
 
+// A dairy cow, side on, with her head turned to look at us. Origin at her
+// feet, in the middle; she faces left unless flipped.
 function cow(x, gy, sc, flip) {
-  const body = rct(-60, -80, 120, 50, '#fbf8f0', 2.5, INK, { rx: 22 }) +
-    pth('M-30 -78 Q-10 -60 -32 -44 Q-48 -54 -40 -76Z M18 -72 Q40 -66 30 -46 Q14 -52 18 -72Z', '#6b4a2e', 0, 'none') +
-    rct(-50, -40, 12, 40, '#fbf8f0', 2) + rct(-30, -40, 12, 40, '#fbf8f0', 2) + rct(24, -40, 12, 40, '#fbf8f0', 2) + rct(42, -40, 12, 40, '#fbf8f0', 2) +
-    pth('M58 -70 Q74 -60 72 -40', 'none', 3) +
-    ell(-72, -76, 20, 17, '#fbf8f0', 2.5) + ell(-82, -66, 12, 9, '#e9b3a6', 2) + circ(-74, -82, 2.5, INK, 0, 'none') +
-    pth('M-64 -90 l8 -10 M-80 -92 l-6 -10', 'none', 3, '#c9b48a');
-  return g(`translate(${x},${gy}) scale(${flip ? -sc : sc},${sc})`, body);
+  const W = '#fbf8f0', P = '#f0b4a8', B = '#6b4a2e';
+  const leg = (lx, far) => rct(lx, -42, 12, 38, far ? '#e6dfd0' : W, 2.2) + rct(lx - .5, -6, 13, 7, '#4a3524', 1.6, INK, { rx: 2 });
+  let s = ell(0, 2, 70, 6, 'rgba(40,60,20,.22)', 0, 'none');
+  // the far legs, a little in shadow, then the body with its patches
+  s += leg(-40, true) + leg(32, true);
+  s += rct(-62, -84, 124, 54, W, 2.5, INK, { rx: 24 });
+  s += pth('M-28 -82 Q-6 -64 -30 -46 Q-50 -56 -42 -80Z M16 -78 Q42 -72 34 -48 Q12 -54 16 -78Z M44 -84 Q58 -80 60 -66 Q50 -70 44 -84Z', B, 0, 'none');
+  // the udder, pink, between the back legs
+  s += ell(22, -32, 15, 9, P, 2, INK) + pth('M14 -25 l-1 7 M22 -24 l0 8 M30 -25 l1 7', 'none', 3.2, INK) + pth('M14 -25 l-1 7 M22 -24 l0 8 M30 -25 l1 7', 'none', 1.6, P);
+  // the near legs and the tail with its tuft
+  s += leg(-52, false) + leg(42, false);
+  s += pth('M60 -74 Q76 -64 72 -34', 'none', 3, INK) + pth('M72 -38 Q66 -26 72 -22 Q80 -26 74 -38Z', B, 1.4, INK);
+  // her head, turned to us: ears, little horns, two eyes and a pink nose
+  const hx = -74, hy = -78;
+  s += g(`translate(${hx - 21},${hy - 6}) rotate(-24)`, ell(0, 0, 13, 7, W, 2.2) + ell(1, 0, 8, 4, P, 0, 'none'));
+  s += g(`translate(${hx + 21},${hy - 6}) rotate(24)`, ell(0, 0, 13, 7, W, 2.2) + ell(-1, 0, 8, 4, P, 0, 'none'));
+  s += pth(`M${hx - 10} ${hy - 18} Q${hx - 16} ${hy - 30} ${hx - 8} ${hy - 32}`, 'none', 4.4, INK) + pth(`M${hx - 10} ${hy - 18} Q${hx - 16} ${hy - 30} ${hx - 8} ${hy - 32}`, 'none', 2.4, '#efe4c8');
+  s += pth(`M${hx + 10} ${hy - 18} Q${hx + 16} ${hy - 30} ${hx + 8} ${hy - 32}`, 'none', 4.4, INK) + pth(`M${hx + 10} ${hy - 18} Q${hx + 16} ${hy - 30} ${hx + 8} ${hy - 32}`, 'none', 2.4, '#efe4c8');
+  s += pth(`M${hx - 16} ${hy - 16} Q${hx} ${hy - 24} ${hx + 16} ${hy - 16} Q${hx + 20} ${hy + 6} ${hx + 13} ${hy + 18} L${hx - 13} ${hy + 18} Q${hx - 20} ${hy + 6} ${hx - 16} ${hy - 16}Z`, W, 2.4);
+  s += pth(`M${hx + 2} ${hy - 20} Q${hx + 16} ${hy - 18} ${hx + 16} ${hy - 4} Q${hx + 8} ${hy - 2} ${hx + 2} ${hy - 20}Z`, B, 0, 'none');
+  s += ell(hx, hy + 16, 15, 10, P, 2.2) + circ(hx - 6, hy + 16, 2.4, '#8a4a40', 0, 'none') + circ(hx + 6, hy + 16, 2.4, '#8a4a40', 0, 'none');
+  for (const ex of [hx - 7, hx + 7]) s += circ(ex, hy - 4, 3.6, INK, 0, 'none') + circ(ex + 1, hy - 5.2, 1.2, '#fff', 0, 'none');
+  return g(`translate(${x},${gy}) scale(${flip ? -sc : sc},${sc})`, s);
 }
 
 function tapWindmill(c) {
@@ -3301,21 +3538,19 @@ function sunFace() {
 }
 
 // Spring: blossom on the trees, lambs in the meadow, the farm busy again,
-// and far down the lane, Boots trotting off to market on his own.
+// and far down the road, Boots trotting off to market on his own.
 function sceneSpring() {
   let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none');
   s += cloud(420, 150, 130) + cloud(800, 120, 110);
-  s += hill(440, 22, 61, '#b3cd8f', '#7d9a60', 2);
-  s += windmill(900, 436, .5);
-  s += g('translate(240,468) scale(.22)', sawmill({}));
-  s += pth('M-10 520 C300 500 900 516 1210 500 L1210 810 L-10 810Z', '#97c063', 2.5);
-  // the lane from the farm gate, away over the hills
-  s += pth('M640 610 C760 580 860 540 960 500 C1000 484 1030 474 1060 468', 'none', 34, '#e3cf9e', { opacity: .9 });
-  s += g('translate(760,560) scale(.36)', farmhouse({}));
-  s += g('translate(858,538) scale(.56)', bootsCat('walk'));
-  s += leafyTree(1030, 668, 200, 5, 'spring');
-  s += hisTree(320, 712, 520, 'spring');
-  s += meadow(61, 160, 1040, 600, 770, 70, '#5f8a3a', ['#ffffff', '#f3d34a', '#e8708a']);
+  // the whole farm in spring (see farmView), seen from beside his tree
+  s += g('translate(-8,131) scale(.857)', farmView({ season: 'spring' }));
+  // Boots, far off on the road to market
+  s += g('translate(960,647) scale(.5)', bootsCat('walk'));
+  s += pth('M-10 676 C300 664 900 680 1210 668 L1210 810 L-10 810Z', '#97c063', 2.5);
+  // his tree, in its grove
+  s += shadyGrove([[60, 690, 600, 276]], 'shade');
+  s += hisTree(240, 712, 520, 'spring');
+  s += meadow(61, 160, 1040, 640, 770, 70, '#5f8a3a', ['#ffffff', '#f3d34a', '#e8708a']);
   // the young man waving goodbye
   const man = arms => person(BOY_OLDER, { arms: { L: 'down', R: arms }, face: { eyes: 'open', mouth: 'grin' } });
   s += `<g data-tap="waveman" data-px="440" data-py="470">${g('translate(440,716) scale(.95)', `<g class="waveA">${man('wave')}</g><g class="waveB">${man('up')}</g>`)}</g>`;
