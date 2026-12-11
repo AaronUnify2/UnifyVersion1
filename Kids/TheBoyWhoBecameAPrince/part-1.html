@@ -143,6 +143,8 @@
   .bob { transform-box: fill-box; transform-origin: center; animation: bob 3.2s ease-in-out infinite alternate; }
   @keyframes bob { from { transform: translateY(0) rotate(-26deg); } to { transform: translateY(-14px) rotate(-18deg); } }
   .spin.rev { animation-direction: reverse; }
+  .creak { transform-box: fill-box; transform-origin: center; animation: creak 2.6s ease-in-out infinite; }
+  @keyframes creak { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(5deg); } 42% { transform: rotate(2deg); } 58% { transform: rotate(5deg); } }
   .flap { transform-box: fill-box; transform-origin: center; animation: flap .45s ease-in-out infinite alternate; }
   @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.3); } }
   .flicker { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.3s ease-in-out infinite alternate; }
@@ -161,7 +163,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .page { transition: none; }
-    .spin, .fall, .drift, .bob, .twinkle, .flicker, .swing, .flap { animation: none !important; }
+    .spin, .fall, .drift, .bob, .twinkle, .flicker, .swing, .flap, .creak { animation: none !important; }
     .puff, .leaf, .dust { animation: none !important; opacity: 0; }
   }
 </style>
@@ -663,6 +665,10 @@ function arrow(x1, y1, x2, y2, sw = 2) {
 function note(x, y, text, size = 16, anchor = 'start', rot = 0) {
   return `<text x="${f(x)}" y="${f(y)}" font-family="${HAND}" font-style="italic" font-size="${size}" fill="${SEPIA}" text-anchor="${anchor}"${rot ? ` transform="rotate(${rot} ${f(x)} ${f(y)})"` : ''}>${text}</text>`;
 }
+// A note with a pale halo, to read clearly over busy drawing.
+function haloNote(x, y, text, size, rot = 0) {
+  return note(x, y, text, size, 'start', rot).replace('<text ', '<text paint-order="stroke" stroke="#f7edd3" stroke-width="7" stroke-linejoin="round" ');
+}
 // A numbered part, circled.
 function tag(x, y, n, r = 9) {
   return circ(x, y, r, '#f7edd3', 1.2, SEPIA) + `<text x="${f(x)}" y="${f(y + r * .4)}" font-family="${HAND}" font-size="${f(r * 1.2)}" fill="${SEPIA}" text-anchor="middle">${n}</text>`;
@@ -737,13 +743,14 @@ function sawBlade(R) {
 }
 
 // A wooden cog with peg teeth.
-function cog(R, teeth, colour = WOOD) {
+function cog(R, teeth, colour = WOOD, missing = -1) {
   let s = '';
-  for (let i = 0; i < teeth; i++) s += g(`rotate(${f(i * 360 / teeth)})`, rct(R - 3, -4, 10, 8, colour, 1.5, SEPIA, { rx: 2 }));
+  for (let i = 0; i < teeth; i++) if (i !== missing) s += g(`rotate(${f(i * 360 / teeth)})`, rct(R - 3, -4, 10, 8, colour, 1.5, SEPIA, { rx: 2 }));
   s += circ(0, 0, R, colour, 2, SEPIA);
   s += hatchFill(arcBand(R * .3, R, -.6, 2.5), 'hatch', .7);
   s += circ(0, 0, R * .62, 'none', 1.1, SEPIA);
   for (let i = 0; i < 4; i++) s += g(`rotate(${i * 90 + 45})`, ln(R * .3, 0, R * .62, 0, SEPIA, 1.1));
+  if (missing >= 0) s += g(`rotate(${f(missing * 360 / teeth)})`, pth(`M${f(R + 1)} -3 L${f(R * .74)} 2 L${f(R * .62)} -4`, 'none', 1.6, INK) + pth(`M${f(R - 2)} -4 h7 M${f(R - 2)} 4 h5`, 'none', 1.4, INK));
   return s + circ(0, 0, R * .3, colour, 1.5, SEPIA) + rct(-R * .12, -R * .12, R * .24, R * .24, '#3a2617', 0, 'none');
 }
 
@@ -1087,6 +1094,7 @@ function person(sp, o = {}) {
     else if (pose === 'gesture') { e = [sx + side * H * .11, sy + H * .07]; h = [sx + side * H * .24, sy - H * .02]; }
     else if (pose === 'fork') { e = [sx + side * H * .07, sy + H * .14]; h = [sx + side * H * .1, sy + H * .1]; }
     else if (pose === 'pushL') { e = [sx - H * .09, sy + H * .1]; h = [-shW * .86 - H * .2, sy + H * .12]; }
+    else if (pose === 'scratch') { e = [sx + side * H * .15, sy - H * .05]; h = [side * r * .55, headCY - r * 1.02]; }
     else if (pose === 'up') { e = [sx + side * H * .06, sy - H * .13]; h = [sx + side * H * .09, sy - H * .32]; }
     else if (pose === 'carry') { e = [sx + side * H * .1, sy + H * .14]; h = [side * H * .2, sy + H * .24]; }
     else if (pose === 'hold') { e = [sx + side * H * .03, sy + H * .17]; h = [side * H * .065, sy + H * .2]; }
@@ -1796,7 +1804,11 @@ function sceneP7() {
 /* ---------- Page 8 ---------- */
 
 // Inside the sawmill: the wheel turns the great cog, the great cog turns the little one, the belt turns the saw.
-function sceneP8() {
+function sceneP8() { return millInterior({}); }
+function sceneP20() { return millInterior({ stalled: true }); }
+
+function millInterior(o) {
+  const turn = cls => o.stalled ? (cls.includes('fast') ? '' : 'creak' + (cls.includes('rev') ? ' rev' : '')) : cls;
   let s = rct(0, 0, 1200, 800, '#6e4c2e', 0, 'none');
   for (let x = 0; x < 1200; x += 38) s += ln(x, 0, x, 650, SEPIA, 1.4, { opacity: .6 });
   s += hatchFill('M0 0 H1200 V650 H0Z', 'hatch2', .2);
@@ -1814,10 +1826,11 @@ function sceneP8() {
     circ(90, 108, 28, 'none', 1.4, SEPIA) + circ(150, 108, 12, 'none', 1.4, SEPIA) + arcArrow(90, 108, 34, -150, -90, 1.4) + arcArrow(150, 108, 18, 30, -60, 1.4) +
     note(220, 116, '1 turn : 3 turns', 16, 'middle') + waxSeal(145, 4, 8));
   // the opening onto the river, and the great wheel outside
-  s += rct(0, 60, 330, 600, 'url(#skyDay)', 2.5, SEPIA) + pth('M0 520 C100 500 200 520 330 505 L330 660 L0 660Z', '#9cc06c', 2, SEPIA);
+  s += rct(0, 60, 330, 600, 'url(#skyDay)', 2.5, SEPIA) + pth('M0 520 C100 500 200 520 330 505 L330 660 L0 660Z', o.stalled ? '#c2b56c' : '#9cc06c', 2, SEPIA);
+  if (o.stalled) s += leafyTree(250, 540, 260, 201, 'autumn');
   s += rct(0, 640, 390, 160, 'url(#water)', 2.5, SEPIA);
   for (const w of [[30, 690], [150, 720], [260, 700], [80, 760], [220, 770]]) s += pth(`M${w[0]} ${w[1]} q15 -9 30 0 t30 0`, 'none', 2.5, '#d9ecf7');
-  s += g('translate(120,430)', `<g class="spin">${waterWheel(220)}</g>` + wheelMarks(220));
+  s += g('translate(120,430)', `<g class="${turn('spin')}">${waterWheel(220)}</g>` + wheelMarks(220));
   s += pth('M30 660 q20 -16 40 0 q20 -16 40 0 q20 -16 40 0 q20 -16 40 0 q20 -16 40 0', 'none', 4, '#f3fafd');
   s += timber(330, 40, 30, 620);
   // the floor
@@ -1827,14 +1840,15 @@ function sceneP8() {
   s += rct(120, 422, 368, 16, '#9a7146', 1.8, SEPIA) + rct(120, 430, 368, 8, 'url(#hatch)', 0, 'none', { opacity: .85 });
   s += timber(322, 404, 46, 52) + peg(330, 412) + peg(360, 448);
   s += pth('M622 406 L800 418 M622 454 L800 462', 'none', 4, SEPIA);
-  s += g('translate(480,430)', `<g class="spin">${cog(100, 28)}</g>`) + dashCircle(480, 430, 120) + arcArrow(480, 430, 132, -150, -95, 2.4);
-  s += g('translate(620,430)', `<g class="spin mid rev">${cog(36, 10)}</g>`) + dashCircle(620, 430, 50) + arcArrow(620, 430, 58, -30, -110, 2.2);
+  s += g('translate(480,430)', `<g class="${turn('spin')}">${cog(100, 28)}</g>`) + dashCircle(480, 430, 120) + arcArrow(480, 430, 132, -150, -95, 2.4);
+  s += g('translate(620,430)', `<g class="${turn('spin mid rev')}">${cog(36, 10, WOOD, o.stalled ? 7 : -1)}</g>`) + dashCircle(620, 430, 50) + arcArrow(620, 430, 58, -30, -110, 2.2);
   s += timber(470, 530, 20, 120) + timber(610, 468, 20, 182);
   // the saw bench
   s += timber(690, 456, 220, 184) + hatchFill('M690 456 h220 v184 h-220Z', 'hatch2', .3);
-  s += g('translate(800,440)', `<g class="spin fast rev">${sawBlade(120)}</g>`) + dashCircle(800, 440, 136) + arcArrow(800, 440, 146, 210, 150, 2.4);
+  s += g('translate(800,440)', `<g class="${turn('spin fast rev')}">${sawBlade(120)}</g>`) + dashCircle(800, 440, 136) + arcArrow(800, 440, 146, 210, 150, 2.4);
   // the sawyer, pushing a log into the blade
-  s += g('translate(1118,652)', person(SAWYER, { arms: { L: 'pushL', R: 'pushL' }, face: { mouth: 'grin' } }));
+  s += g(o.stalled ? 'translate(1104,652)' : 'translate(1118,652)', o.stalled ? person(SAWYER, { arms: { L: 'scratch', R: 'hip' }, tilt: -6, face: { brows: 'puzzled', mouth: 'puzzled' } })
+    : person(SAWYER, { arms: { L: 'pushL', R: 'pushL' }, face: { mouth: 'grin' } }));
   s += timber(640, 440, 560, 18);
   s += rct(650, 424, 130, 16, '#e6c48e', 1.8, SEPIA) + hatchFill('M650 432 h130 v8 h-130Z', 'hatchFine', .6);
   s += rct(906, 372, 140, 68, '#8b5e34', 2.4, SEPIA, { rx: 24 }) + hatchFill('M910 410 h132 v26 h-132Z', 'hatch', .75);
@@ -1843,13 +1857,26 @@ function sceneP8() {
   s += ell(906, 406, 14, 34, '#e6c48e', 2, SEPIA) + ell(906, 406, 7, 18, 'none', 1, SEPIA) + ln(900, 380, 920, 380, SEPIA, 1);
   // sawdust flying from the blade
   const r = rng(8);
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < (o.stalled ? 0 : 22); i++) {
     const dx = -40 - r() * 200, dy = -60 - r() * 150, d = (r() * 1.6).toFixed(2);
     s += circ(900, 396, 2 + r() * 3, i % 3 ? '#f1d9a6' : '#e3c08a', .6, SEPIA, { class: 'dust', style: `--dx:${f(dx)}px;--dy:${f(dy)}px;animation-delay:-${d}s` });
   }
   s += pth('M680 650 Q720 610 770 650Z', '#e6c890', 1.8, SEPIA) + pth('M1110 650 Q1150 622 1190 650Z', '#e6c890', 1.8, SEPIA);
   // the parts, numbered
   s += tag(120, 160, 1, 14) + tag(390, 330, 2, 14) + tag(640, 360, 3, 14) + tag(720, 488, 4, 14) + tag(700, 300, 5, 14);
+  if (o.stalled) {
+    // what has gone wrong, marked up like a page from a notebook
+    s += circ(620, 430, 64, 'none', 3, '#a52a2a', { 'stroke-dasharray': '9 7' });
+    s += g('translate(520,560) rotate(-3)', parchment(196, 64, 21) + note(98, 40, 'a tooth is broken!', 22, 'middle'));
+    s += pth('M590 560 Q590 520 604 494', 'none', 1.8, '#a52a2a') + arrowHead(604, 494, -1.1, 9, 1.8);
+    s += rct(600, 690, 14, 9, WOOD, 1.5, SEPIA, { rx: 2, transform: 'rotate(24 607 694)' });
+    s += haloNote(40, 200, 'creak…', 36, -12) + haloNote(130, 620, 'creak…', 30, 8);
+    for (let i = 0; i < 8; i++) {
+      const x = 40 + r() * 260, y = 80 + r() * 260;
+      s += g(`translate(${f(x)},${f(y)})`, `<g class="leaf" style="animation-delay:${f(-r() * 9)}s">${pth('M0 -9 C7 -6 8 4 0 9 C-8 4 -7 -6 0 -9Z M0 -9 L0 11', ['#d0662a', '#e9a23c', '#a84a1e'][i % 3], 1.4)}</g>`);
+    }
+    for (let i = 0; i < 6; i++) s += g(`translate(${f(420 + r() * 700)},${f(668 + r() * 110)}) rotate(${f(r() * 360)})`, pth('M0 -6 C5 -4 6 3 0 6 C-6 3 -5 -4 0 -6Z', ['#d0662a', '#e9a23c', '#a84a1e'][i % 3], 1));
+  }
   return s;
 }
 
@@ -2314,16 +2341,16 @@ function wagonSign() {
 }
 
 // A market stall with a striped awning.
-function stall(x, gy, w, c1, c2, goods) {
+function stall(x, gy, w, c1, c2, goods, lift = 0) {
   let s = '';
-  for (const px of [x - w / 2, x + w / 2]) s += timber(px - 5, gy - 170, 10, 170, '#8a6038');
+  for (const px of [x - w / 2, x + w / 2]) s += timber(px - 5, gy - 170 - lift, 10, 170 + lift, '#8a6038');
   s += goods || '';
   s += rct(x - w / 2 - 6, gy - 64, w + 12, 12, '#b0844f', 2, SEPIA) + pth(`M${x - w / 2 - 6} ${gy - 52} L${x + w / 2 + 6} ${gy - 52} L${x + w / 2} ${gy - 10} L${x - w / 2} ${gy - 10}Z`, '#e8dcc0', 1.6, SEPIA);
   const n = 8, sw = (w + 40) / n;
   for (let i = 0; i < n; i++) {
     const x0 = x - w / 2 - 20 + i * sw;
-    s += pth(`M${f(x0 + 10)} ${gy - 200} L${f(x0 + sw + 10)} ${gy - 200} L${f(x0 + sw)} ${gy - 160} L${f(x0)} ${gy - 160}Z`, i % 2 ? c2 : c1, 1.4, SEPIA);
-    s += pth(`M${f(x0)} ${gy - 160} Q${f(x0 + sw / 2)} ${gy - 144} ${f(x0 + sw)} ${gy - 160}Z`, i % 2 ? c2 : c1, 1.4, SEPIA);
+    s += pth(`M${f(x0 + 10)} ${gy - 200 - lift} L${f(x0 + sw + 10)} ${gy - 200 - lift} L${f(x0 + sw)} ${gy - 160 - lift} L${f(x0)} ${gy - 160 - lift}Z`, i % 2 ? c2 : c1, 1.4, SEPIA);
+    s += pth(`M${f(x0)} ${gy - 160 - lift} Q${f(x0 + sw / 2)} ${gy - 144 - lift} ${f(x0 + sw)} ${gy - 160 - lift}Z`, i % 2 ? c2 : c1, 1.4, SEPIA);
   }
   return s;
 }
@@ -2397,6 +2424,277 @@ function sceneP15() {
   s += g('translate(400,790) scale(1.2)', person(BOY, { arms: { L: 'down', R: 'gesture' }, tilt: 8, face: { eyes: 'wide', mouth: 'O' } }));
   s += circ(400 + 72.1 * 1.2, 790 - 146 * 1.2, 7, 'url(#steel)', 1.6, INK);
   s += g('translate(250,792) scale(1.5)', bootsCat('sit', { eyes: 'bright', tilt: 8 }));
+  return s;
+}
+
+/* ---------- Pages 16 to 18: reading ---------- */
+
+// The boy sitting with his back against a tree trunk, legs out, reading.
+// Facing right; ground at y = 0, his back at about x = -34. cat: draw Boots curled on his legs.
+function boyLean(cat) {
+  const sp = BOY;
+  let s = '';
+  for (const dy of [-6, 0]) {
+    s += limb(`M0 ${-14 + dy} L54 ${-14 + dy}`, 20, sp.pants);
+    s += limb(`M54 ${-14 + dy} L102 ${-11 + dy}`, 15, sp.socks);
+    s += ell(110, -18 + dy, 8, 13, sp.shoes, 2.5);
+  }
+  s += pth('M-20 -8 Q-30 -40 -36 -72 Q-16 -84 4 -80 Q14 -44 22 -12 Q0 -2 -20 -8Z', sp.vest, 2.5);
+  s += pth('M-20 -78 L-8 -60 L-2 -80', 'none', 2, sp.shirt);
+  for (let i = 0; i < 3; i++) s += circ(-4 + i * 3, -54 + i * 13, 2.2, GOLD, 1);
+  if (cat) s += g('translate(58,-14) scale(1.25)', bootsCat('curl'));
+  s += limb('M-18 -74 L6 -44 L44 -72', 12, sp.shirt);
+  s += g('translate(42,-84) rotate(-8)', openBook(24));
+  s += limb('M-8 -72 L16 -40 L36 -66', 12, sp.shirt);
+  s += circ(36, -66, 7.5, sp.skin, 2.2) + circ(48, -74, 7.5, sp.skin, 2.2);
+  s += g('rotate(14 -10 -84)', head(sp, -8, -106, sp.headR, { eyes: 'down', mouth: 'smile' }));
+  return s;
+}
+
+// A closed book seen from the front, centred at (0,0).
+function closedBook(w, h, col) {
+  return rct(-w / 2, -h / 2, w, h, col, 2, SEPIA, { rx: 2 }) + rct(w / 2 - 6, -h / 2 + 3, 4, h - 6, '#f4ecd6', 0, 'none') +
+    rct(-w / 2, -h / 2, 7, h, 'rgba(0,0,0,.22)', 0, 'none') + rct(-w / 4, -h * .22, w / 2, h * .16, GOLD, 1, SEPIA);
+}
+
+// A distant market town on the skyline.
+function farTown(x, gy, sc) {
+  let s = '';
+  const roofs = [[-90, 30, 22], [-56, 26, 30], [-20, 34, 24], [28, 30, 28], [64, 26, 22]];
+  for (const [dx, w, h] of roofs) s += rct(x + dx * sc, gy - h * sc, w * sc, h * sc, '#e8dcc0', 1.2, SEPIA) + pth(`M${f(x + dx * sc - 3)} ${f(gy - h * sc)} L${f(x + (dx + w / 2) * sc)} ${f(gy - (h + 16) * sc)} L${f(x + (dx + w) * sc + 3)} ${f(gy - h * sc)}Z`, '#c9634a', 1.2, SEPIA);
+  s += rct(x - 8 * sc, gy - 70 * sc, 16 * sc, 70 * sc, '#d8d0bc', 1.2, SEPIA) + pth(`M${f(x - 10 * sc)} ${f(gy - 70 * sc)} L${x} ${f(gy - 110 * sc)} L${f(x + 10 * sc)} ${f(gy - 70 * sc)}Z`, '#8a8a8a', 1.2, SEPIA);
+  return s;
+}
+
+// Page 16: the boy reads his first book under his tree, with Boots curled on his legs.
+function sceneP16() {
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none');
+  s += cloud(980, 110, 160);
+  s += hill(440, 26, 161, '#b3cd8f', '#7d9a60', 2);
+  s += farTown(1030, 452, 1.1);
+  s += pth('M-10 480 C300 466 800 480 1210 470 L1210 810 L-10 810Z', '#9cc466', 2.5, SEPIA);
+  s += pth('M1210 520 C1100 530 1000 470 960 470 L1000 470 C1060 490 1130 500 1210 498Z', '#d8c08c', 0, 'none');
+  s += meadow(162, 0, 1200, 500, 800, 100, '#5f8a3a', ['#ffffff', '#f3d34a', '#e8708a']);
+  s += ell(560, 716, 380, 46, 'rgba(40,60,20,.22)', 0, 'none');
+  s += leafyTree(470, 700, 660, 19, 'summer');
+  // the first sparks of an idea, rising from the page
+  s += pth('M672 556 C690 520 680 470 720 440 C760 410 820 400 860 380', 'none', 4, GOLD, { 'stroke-dasharray': '2 13' });
+  s += g('translate(760,500) scale(.8)', `<g class="drift">${study('gears', 30)}</g>`);
+  s += g('translate(930,360) scale(.8)', `<g class="drift" style="animation-delay:-3s">${study('pulley', 31)}</g>`);
+  s += g('translate(560,706) scale(1.7)', boyLean(true));
+  return s;
+}
+
+// A parchment calendar: a different book each week.
+function weekStudy() {
+  let s = parchment(300, 176, 17);
+  s += note(150, 34, 'each week, a new book', 22, 'middle');
+  const cols = ['#8e2f2a', '#4f7d3a', '#b8862f', '#2b4a8b'];
+  ['I', 'II', 'III', 'IV'].forEach((w, i) => {
+    const x = 48 + i * 68;
+    s += note(x, 70, w, 18, 'middle') + g(`translate(${x},112)`, closedBook(34, 46, cols[i]));
+    if (i < 3) s += arrow(x + 22, 112, x + 44, 112, 1.3);
+  });
+  s += circ(252, 112, 34, 'none', 1.6, SEPIA, { 'stroke-dasharray': '6 5' });
+  s += note(150, 162, 'eggs sold, book swapped', 15, 'middle');
+  return s;
+}
+
+// Page 17: at the wagon, the boy swaps last week's book for a new one.
+function sceneP17() {
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none');
+  const houses = [[-30, 150, 200, '#c9634a'], [120, 130, 230, '#8a5f36'], [250, 150, 190, '#a0614a'], [400, 140, 220, '#c9634a'], [540, 130, 240, '#8a5f36'], [670, 150, 200, '#a0614a'], [820, 140, 220, '#c9634a'], [960, 150, 200, '#8a5f36'], [1100, 140, 230, '#a0614a']];
+  for (const h of houses) s += townhouse(h[0], 470, h[1], h[2], h[3]);
+  s += pth('M-10 466 L1210 466 L1210 810 L-10 810Z', '#d6c49c', 2.5, SEPIA);
+  const r = rng(171);
+  for (let i = 0; i < 240; i++) {
+    const y = 476 + Math.pow(r(), 1.3) * 330, k = .5 + (y - 466) / 340;
+    s += ell(r() * 1200, y, 9 * k, 4.5 * k, 'none', 1, '#a8916a', { opacity: .55 });
+  }
+  s += bunting(-10, 80, 300, 200, 610, 110, 12, 1) + bunting(590, 110, 900, 200, 1210, 80, 12, 3);
+  s += g('translate(36,30) rotate(-2)', weekStudy());
+  // the wagon and the merchant
+  s += g('translate(1010,700)', bookWagon() + wagonSign());
+  s += g('translate(860,636)', spokedWheel(64, 12)) + g('translate(1160,636)', spokedWheel(64, 12));
+  s += g('translate(790,730)', person(MERCHANT, { arms: { L: 'gesture', R: 'hip' }, face: { mouth: 'grin', specs: true } }));
+  // the boy's little cart of eggs and fruit
+  const load = basket(-120, -150, 90, 40, 'eggs', 172) + basket(-20, -150, 90, 40, 'apples', 173) + basket(80, -150, 80, 40, 'eggs', 174);
+  s += g('translate(170,770) scale(.62)', handcart(load, true));
+  s += g('translate(330,792) scale(1.4)', bootsCat('sit', { eyes: 'up', tilt: 8 }));
+  s += g('translate(450,790) scale(1.3)', person(BOY, { arms: { L: 'down', R: 'gesture' }, tilt: 6, face: { mouth: 'grin' } }));
+  // the swap
+  s += g('translate(548,596) rotate(-14)', closedBook(38, 50, '#8e2f2a'));
+  s += g('translate(682,478) rotate(10)', closedBook(38, 50, '#2b4a8b'));
+  s += pth('M562 556 Q586 470 650 462', 'none', 2.4, SEPIA) + arrowHead(650, 462, -.15, 10, 2.4);
+  s += pth('M690 514 Q676 600 584 610', 'none', 2.4, SEPIA) + arrowHead(584, 610, 3.0, 10, 2.4);
+  return s;
+}
+
+// Page 18: two little scenes, reading at his market stall and reading under his tree.
+function sceneP18() {
+  let s = rct(0, 0, 1200, 800, '#efe2c2', 0, 'none');
+  const W = 560, H = 752;
+  // at the market
+  let a = rct(0, 0, W, H, 'url(#skyDay)', 0, 'none');
+  for (const h of [[-20, 120, 170, '#c9634a'], [100, 110, 200, '#8a5f36'], [210, 130, 160, '#a0614a'], [340, 110, 190, '#c9634a'], [450, 130, 170, '#8a5f36']]) a += townhouse(h[0], 340, h[1], h[2], h[3]);
+  a += rct(0, 336, W, H - 336, '#d6c49c', 2, SEPIA);
+  const r = rng(181);
+  for (let i = 0; i < 90; i++) a += ell(r() * W, 350 + r() * 390, 8, 4, 'none', 1, '#a8916a', { opacity: .55 });
+  a += bunting(-10, 60, 280, 150, 570, 60, 10, 2);
+  const goods = g('translate(200,530) scale(1.2)', boySit('read', false)) +
+    basket(330, 496, 70, 30, 'eggs', 182) + basket(410, 496, 60, 28, 'eggs', 183) + basket(470, 498, 44, 24, 'apples', 184);
+  a += stall(300, 560, 360, '#2b4a8b', '#f4ecd6', goods, 70);
+  a += g('translate(470,700) scale(.9)', person(TOWNWIFE, { arms: { L: 'gesture', R: 'hold' }, face: { mouth: 'smile' } }));
+  a += circ(382, 500, 6, 'url(#steel)', 1.4, INK);
+  a += g('translate(170,720) scale(1.2)', bootsCat('sit', { eyes: 'smug' }));
+  a += ribbon(W / 2, H - 30, 230, 'at the market', 22);
+  // at home, under his tree
+  let b = rct(0, 0, W, H, 'url(#skyDay)', 0, 'none') + hill(360, 20, 185, '#b3cd8f', '#7d9a60', 2);
+  b += g('translate(440,390) scale(.36)', farmhouse({}));
+  b += pth(`M0 400 C200 390 400 404 ${W} 394 L${W} ${H} L0 ${H}Z`, '#9cc466', 2, SEPIA);
+  b += meadow(186, 0, W, 420, H, 60, '#5f8a3a', ['#ffffff', '#f3d34a', '#e8708a']);
+  b += ell(240, 640, 240, 30, 'rgba(40,60,20,.22)', 0, 'none');
+  b += leafyTree(170, 630, 600, 19, 'summer');
+  b += g('translate(222,636) scale(1.3)', boyLean(false));
+  b += g('translate(440,646) scale(1.5)', bootsCat('read'));
+  b += ribbon(W / 2, H - 30, 230, 'at home', 22);
+  s += panel('p18a', 24, 24, W, H, 60, a) + panel('p18b', 616, 24, W, H, 60, b);
+  s += circ(600, 400, 9, '#9e2b2f', 1.4, INK) + circ(600, 400, 3.5, GOLD, 0, 'none');
+  return s;
+}
+
+/* ---------- Page 21: a brand-new gear ---------- */
+
+function shaving(x, y, sc, rot) {
+  return g(`translate(${f(x)},${f(y)}) rotate(${f(rot)}) scale(${f(sc)})`, pth('M0 0 C10 -10 22 -2 18 8 C14 16 2 12 4 4 C6 -2 12 0 12 4', 'none', 3, '#f1d9a6') + pth('M0 0 C10 -10 22 -2 18 8 C14 16 2 12 4 4 C6 -2 12 0 12 4', 'none', 1, SEPIA));
+}
+
+function mallet(x, gy, rot) {
+  return g(`translate(${x},${gy}) rotate(${rot})`, limb('M0 0 L70 0', 8, '#b0844f') + rct(66, -16, 30, 32, '#9a6c3e', 2, SEPIA, { rx: 4 }) + hatchFill('M66 4 h30 v12 h-30Z', 'hatch', .7));
+}
+function chisel(x, gy, rot) {
+  return g(`translate(${x},${gy}) rotate(${rot})`, limb('M0 0 L36 0', 10, '#b0844f') + pth('M36 -4 L76 -3 L82 0 L76 3 L36 4Z', 'url(#steel)', 1.4, SEPIA));
+}
+
+// Notebook sheet: how the new cog was laid out.
+function cogStudy() {
+  let s = parchment(320, 210, 22);
+  const cx = 96, cy = 112, R = 62;
+  s += dashCircle(cx, cy, R + 10) + circ(cx, cy, R, 'none', 1.4, SEPIA) + circ(cx, cy, R * .3, 'none', 1.2, SEPIA) + centreMark(cx, cy, R + 18);
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5;
+    s += ln(cx + Math.cos(a) * R * .3, cy + Math.sin(a) * R * .3, cx + Math.cos(a) * (R + 10), cy + Math.sin(a) * (R + 10), SEPIA, .9, { opacity: .6, 'stroke-dasharray': '4 3' });
+    s += g(`translate(${cx},${cy}) rotate(${i * 36})`, rct(R - 2, -6, 12, 12, 'none', 1.3, SEPIA, { rx: 2 }));
+  }
+  s += arcArrow(cx, cy, R + 22, -72, -36, 1.4);
+  // the dividers that stepped it out
+  s += pth('M236 46 L214 168 M236 46 L262 166', 'none', 2.4, SEPIA) + circ(236, 46, 6, '#c9b48a', 1.4, SEPIA) + pth('M222 120 Q238 112 254 120', 'none', 1.2, SEPIA);
+  s += note(236, 190, 'ten teeth, all alike', 17, 'middle');
+  s += note(96, 24, 'measure twice, cut once', 17, 'middle');
+  return s;
+}
+
+// Page 21: the boy fits his freshly carved cog; Boots peers over the bench.
+function sceneP21() {
+  let s = rct(0, 0, 1200, 800, '#6e4c2e', 0, 'none');
+  for (let x = 0; x < 1200; x += 38) s += ln(x, 0, x, 650, SEPIA, 1.4, { opacity: .6 });
+  s += hatchFill('M0 0 H1200 V650 H0Z', 'hatch2', .2);
+  s += rct(960, 80, 160, 130, '#e9d3a0', 2.5, SEPIA) + ln(1040, 80, 1040, 210, '#6e4c2e', 6) + ln(960, 145, 1120, 145, '#6e4c2e', 6);
+  s += pth('M962 210 L1118 210 L1150 650 L780 650Z', 'rgba(255,230,170,.16)', 0, 'none');
+  s += pth('M0 650 L1200 650 L1200 800 L0 800Z', '#a87a4a', 2.5, SEPIA);
+  for (let i = 0; i < 13; i++) s += ln(i * 100, 650, -40 + i * 110, 800, SEPIA, 1.1, { opacity: .6 });
+  // the great cog on its shaft from the wheel
+  s += rct(0, 392, 300, 16, '#9a7146', 1.8, SEPIA) + rct(0, 400, 300, 8, 'url(#hatch)', 0, 'none', { opacity: .85 });
+  s += timber(110, 360, 50, 70) + peg(120, 370) + peg(150, 420);
+  s += g('translate(300,400)', cog(120, 30)) + dashCircle(300, 400, 142) + timber(288, 520, 24, 130);
+  // where the new cog goes: its axle, and a ghost of it in place
+  const gx = 486, gy = 400;
+  s += timber(gx - 12, 452, 24, 198) + rct(gx - 9, gy - 9, 18, 18, '#3a2617', 1.4, SEPIA);
+  s += circ(gx, gy, 58, 'rgba(241,217,166,.18)', 3, '#f1d9a6', { 'stroke-dasharray': '10 7' }) + ln(gx - 74, gy, gx + 74, gy, '#f1d9a6', 1.4, { 'stroke-dasharray': '14 4 2 4' }) + ln(gx, gy - 74, gx, gy + 74, '#f1d9a6', 1.4, { 'stroke-dasharray': '14 4 2 4' });
+  s += haloNote(gx - 22, gy - 84, 'here', 24);
+  // the shaft on to the saw
+  s += rct(gx, 392, 714, 16, '#9a7146', 1.8, SEPIA) + rct(gx, 400, 714, 8, 'url(#hatch)', 0, 'none', { opacity: .85 });
+  s += g('translate(1180,400)', sawBlade(110));
+  // the workbench, the book and Boots
+  s += timber(760, 540, 420, 22, '#9a6c3e') + timber(790, 562, 22, 88) + timber(1130, 562, 22, 88);
+  s += g('translate(880,524) rotate(-4)', openBook(46, '#2b4a8b'));
+  s += g('translate(870,504)', cog(16, 8, '#e9d3a0')) + ln(840, 512, 900, 512, SEPIA, .8);
+  s += g('translate(985,540) scale(2.1)', bootsCat('peek'));
+  s += chisel(1090, 530, -8);
+  s += g('translate(600,40) rotate(1.5)', cogStudy() + waxSeal(300, 6, 9));
+  // the old broken cog, tools and shavings on the floor
+  s += g('translate(176,720) rotate(20)', cog(40, 10, '#b8925e', 3)) + rct(250, 752, 14, 9, '#b8925e', 1.5, SEPIA, { rx: 2, transform: 'rotate(-30 257 756)' });
+  s += mallet(760, 724, -12) + chisel(920, 760, 6);
+  const r = rng(211);
+  for (let i = 0; i < 16; i++) s += shaving(360 + r() * 520, 680 + r() * 100, .8 + r() * .5, r() * 360);
+  // the boy on a crate, sliding the new cog onto its axle
+  s += crate(650, 652, 150, 80);
+  const fresh = g('scale(.667)', cog(54, 10, '#ecd6a4'));
+  s += g('translate(650,572) scale(1.5)', person(BOY, { arms: { L: 'carry', R: 'carry' }, face: { eyes: 'open', mouth: 'grin' }, between: g('translate(0,-87)', fresh) }));
+  s += arrow(584, 432, 552, 420, 2.6);
+  for (let i = 0; i < 4; i++) s += star4(670 + [30, -60, 50, -30][i], 520 + [-40, -10, 20, 40][i] - 90, 7, '#fffbea', { class: 'twinkle', style: `animation-delay:${f(i * .5)}s` });
+  return s;
+}
+
+/* ---------- Page 22: ropes and pulleys ---------- */
+
+// A pulley block with two sheaves side by side. Centre at (x, y).
+function pulleyBlock(x, y) {
+  let s = rct(x - 40, y - 26, 80, 52, '#b0844f', 2.2, SEPIA, { rx: 18 }) + hatchFill(`M${x + 6} ${y - 26} h34 v52 h-34Z`, 'hatch', .6);
+  for (const dx of [-15, 15]) s += circ(x + dx, y, 15, WOOD, 1.6, SEPIA) + peg(x + dx, y, 3) + circ(x + dx, y, 11, 'none', 1, SEPIA, { opacity: .6 });
+  return s;
+}
+
+function feather(x, y, sc, rot) {
+  let s = pth('M0 -40 C14 -26 16 10 2 40 C-12 14 -14 -22 0 -40Z', '#fbfaf4', 1.6, SEPIA) + ln(0, -36, 1, 50, SEPIA, 1.4);
+  for (let i = 0; i < 6; i++) s += ln(0, -24 + i * 10, (i % 2 ? 10 : -10), -30 + i * 10, SEPIA, .8, { opacity: .6 });
+  return g(`translate(${x},${y}) rotate(${rot}) scale(${sc})`, `<g class="drift">${s}</g>`);
+}
+
+// Page 22: a log rises on the boy's rope-and-pulley rig while his brother grins.
+function sceneP22() {
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none');
+  s += cloud(1000, 90, 150) + cloud(180, 70, 120);
+  s += hill(440, 26, 221, '#c9c78a', '#8a8a50', 2);
+  s += leafyTree(1110, 560, 400, 222, 'autumn') + leafyTree(980, 520, 220, 223, 'autumn');
+  s += pth('M-10 470 C80 466 160 476 220 492 C240 500 236 512 200 518 C140 530 60 534 -10 536Z', 'url(#water)', 2.5, SEPIA);
+  s += g('translate(-60,500) scale(.5)', sawmill());
+  s += pth('M-10 520 C300 506 800 520 1210 508 L1210 810 L-10 810Z', '#b9c27a', 2.5, SEPIA);
+  s += meadow(224, 0, 1200, 540, 800, 80, '#6f7d31', ['#f3d34a', '#e9a23c']);
+  // the gantry
+  s += timber(290, 140, 24, 600, '#8a6038') + timber(806, 140, 24, 600, '#8a6038');
+  s += timber(270, 124, 580, 28, '#9a6c3e');
+  s += g('translate(314,152) rotate(-45)', timber(-6, -4, 12, 80)) + g('translate(806,152) rotate(45)', timber(-6, -4, 12, 80));
+  s += peg(302, 138) + peg(818, 138) + peg(560, 138);
+  // the ghost of the log where it lay, and the log lifted
+  s += rct(340, 664, 440, 76, 'none', 2, SEPIA, { rx: 36, 'stroke-dasharray': '9 7', opacity: .7 });
+  s += ln(470, 452, 430, 540, SEPIA, 3) + ln(650, 452, 690, 540, SEPIA, 3);
+  s += rct(340, 520, 440, 76, '#8b5e34', 2.5, SEPIA, { rx: 36 }) + hatchFill('M346 566 h428 v26 h-428Z', 'hatch', .75);
+  s += pth('M380 540 C430 534 500 546 560 538 C620 532 700 546 740 540 M400 574 C460 568 540 580 620 572 C680 566 720 576 760 570', 'none', 1.4, SEPIA, { opacity: .7 });
+  s += ell(774, 558, 14, 36, '#dcae6e', 2, SEPIA) + ell(774, 558, 7, 17, 'none', 1, SEPIA);
+  for (const x of [430, 690]) s += ell(x, 558, 9, 40, 'none', 3, '#7a5a3a');
+  // the blocks and the four ropes
+  s += ln(560, 152, 560, 178, SEPIA, 4);
+  for (const x of [529, 551, 569, 591]) s += ln(x, 200, x, 404, '#c9a46a', 4) + ln(x, 200, x, 404, SEPIA, 1, { opacity: .5 });
+  s += pulleyBlock(560, 200) + pulleyBlock(560, 404);
+  s += pth('M560 430 L560 446 Q560 458 548 456', 'none', 5, '#5a5f66');
+  [529, 551, 569, 591].forEach((x, i) => s += tag(x, i % 2 ? 330 : 270, i + 1, 11));
+  s += note(470, 290, 'four ropes', 22, 'end') + note(470, 316, 'share the weight', 22, 'end');
+  s += arrow(560, 660, 560, 604, 3) + note(576, 646, 'lift heavy', 22);
+  // the rope runs down to the boy, who pulls it with one hand
+  s += pth('M591 200 L833 600', 'none', 4, '#c9a46a') + pth('M833 600 C850 660 858 720 880 760', 'none', 4, '#c9a46a');
+  s += ell(892, 770, 30, 9, 'none', 4, '#c9a46a') + ell(892, 764, 24, 7, 'none', 4, '#c9a46a');
+  s += arrow(700, 410, 740, 476, 2.2) + note(686, 440, 'pull light', 22, 'end');
+  s += g('translate(930,790) scale(1.35)', person(BOY, { arms: { L: 'gesture', R: 'hip' }, face: { mouth: 'grin' } }));
+  s += feather(470, 470, 1, -30);
+  // the sawmill brother, delighted
+  s += g('translate(150,770) scale(1.05)', person(SAWYER, { arms: { L: 'hip', R: 'hip' }, face: { mouth: 'grin' } }));
+  s += g('translate(1080,792) scale(1.6)', bootsCat('sit', { eyes: 'up', tilt: -10 }));
+  const r = rng(225);
+  for (let i = 0; i < 7; i++) {
+    const x = 860 + r() * 300, y = 240 + r() * 160;
+    s += g(`translate(${f(x)},${f(y)})`, `<g class="leaf" style="animation-delay:${f(-r() * 9)}s">${pth('M0 -9 C7 -6 8 4 0 9 C-8 4 -7 -6 0 -9Z M0 -9 L0 11', ['#d0662a', '#e9a23c', '#a84a1e'][i % 3], 1.4)}</g>`);
+  }
   return s;
 }
 
@@ -2636,19 +2934,19 @@ const PAGES = [
     note: 'The boy holding up a gleaming silver coin, Boots staring at it.' },
   { text: 'He took it to market, where a travelling merchant sold books from his wagon.', season: 'summer', margin: 'peek', art: sceneP15,
     note: 'A colourful merchant’s wagon piled high with books at a bustling market, the boy gazing up in wonder.' },
-  { text: 'The boy bought a book, sat down under a tree, and began to read.', season: 'summer', margin: 'smug',
+  { text: 'The boy bought a book, sat down under a tree, and began to read.', season: 'summer', margin: 'smug', art: sceneP16,
     note: 'The boy reading in the shade of a big tree, Boots curled up in his lap.' },
-  { text: 'Each week he took his brother’s eggs and fruit to market, and each week he swapped his book for a new one.', season: 'summer', margin: 'curl',
+  { text: 'Each week he took his brother’s eggs and fruit to market, and each week he swapped his book for a new one.', season: 'summer', margin: 'curl', art: sceneP17,
     note: 'The boy handing a book to the merchant and receiving another, his little produce cart beside him.' },
-  { text: 'He read while he sold the eggs, and he read under his tree at home.', season: 'summer', margin: 'read',
+  { text: 'He read while he sold the eggs, and he read under his tree at home.', season: 'summer', margin: 'read', art: sceneP18,
     note: 'Two little scenes side by side: reading at his market stall, and reading under his tree with Boots.' },
   { text: 'And as the seasons turned, the boy grew wiser and wiser.', season: 'autumn', margin: 'read', art: sceneP19,
     note: 'The same tree through summer and autumn, the boy a little older each time, with pages and remembered books drifting around him like a dream.' },
-  { text: 'One day, the water wheel creaked and the big saw slowed down.', season: 'autumn', margin: 'peek',
+  { text: 'One day, the water wheel creaked and the big saw slowed down.', season: 'autumn', margin: 'peek', art: sceneP20,
     note: 'The sawmill brother scratching his head beside the stalled blade and the creaking water wheel.' },
-  { text: 'The boy remembered his books, and carved a brand-new gear to make it spin again.', season: 'autumn', margin: 'smug',
+  { text: 'The boy remembered his books, and carved a brand-new gear to make it spin again.', season: 'autumn', margin: 'smug', art: sceneP21,
     note: 'The boy fitting a freshly carved wooden gear into the machinery, Boots peering in.' },
-  { text: 'Then he rigged up ropes and pulleys, so the heavy logs lifted as light as a feather.', season: 'autumn', margin: 'sit',
+  { text: 'Then he rigged up ropes and pulleys, so the heavy logs lifted as light as a feather.', season: 'autumn', margin: 'sit', art: sceneP22,
     note: 'A big log rising on a rope-and-pulley rig while the sawmill brother grins.' },
   { text: 'When an apple tree grew sick, the boy tucked a blanket of mulch around its roots.', season: 'autumn', margin: 'curl',
     note: 'The boy spreading mulch around the base of a droopy apple tree, with a small inset of the tree looking healthy again.' },
