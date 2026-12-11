@@ -373,7 +373,8 @@ const CANOPY = {
   summer: { d: '#2e5a2a', m: '#4a8636', l: '#8cbd55', tick: '#24461f' },
   fresh: { d: '#4b7631', m: '#79a948', l: '#c0dd86', tick: '#3a5d25' },
   spring: { d: '#456f2e', m: '#6fa246', l: '#b6d97c', tick: '#355a24', blossom: true },
-  autumn: { d: '#963d1a', m: '#cf6a27', l: '#f1ad45', tick: '#6e2c12' }
+  autumn: { d: '#963d1a', m: '#cf6a27', l: '#f1ad45', tick: '#6e2c12' },
+  sick: { d: '#6f6a2e', m: '#a39a45', l: '#d2c77a', tick: '#544f22' }
 };
 
 // A tree trunk that forks into two big branches at the top.
@@ -950,6 +951,7 @@ function face(cx, cy, r, e = {}) {
   for (const side of [-1, 1]) {
     const ex = cx + side * r * .36, ey = cy + r * .02;
     if (eyes === 'open') s += ell(ex, ey, r * .09, r * .12, INK, 0, 'none') + circ(ex + r * .03, ey - r * .04, r * .03, '#fff', 0, 'none');
+    else if (eyes === 'up') s += ell(ex, ey, r * .15, r * .17, '#fff', 1.2) + ell(ex + r * .03, ey - r * .07, r * .08, r * .1, INK, 0, 'none');
     else if (eyes === 'wide') s += ell(ex, ey, r * .16, r * .19, '#fff', 1.4) + circ(ex, ey + r * .02, r * .08, INK, 0, 'none');
     else if (eyes === 'down') s += pth(`M${f(ex - r * .13)} ${f(ey + r * .02)} Q${f(ex)} ${f(ey + r * .12)} ${f(ex + r * .13)} ${f(ey + r * .02)}`, 'none', Math.max(1.4, r * .07));
     else s += pth(`M${f(ex - r * .13)} ${f(ey)} Q${f(ex)} ${f(ey + r * .1)} ${f(ex + r * .13)} ${f(ey)}`, 'none', Math.max(1.4, r * .07));
@@ -1094,6 +1096,7 @@ function person(sp, o = {}) {
     else if (pose === 'gesture') { e = [sx + side * H * .11, sy + H * .07]; h = [sx + side * H * .24, sy - H * .02]; }
     else if (pose === 'fork') { e = [sx + side * H * .07, sy + H * .14]; h = [sx + side * H * .1, sy + H * .1]; }
     else if (pose === 'pushL') { e = [sx - H * .09, sy + H * .1]; h = [-shW * .86 - H * .2, sy + H * .12]; }
+    else if (pose === 'ear') { e = [sx + side * H * .14, sy + H * .04]; h = [side * r * 1.2, headCY + r * .15]; }
     else if (pose === 'scratch') { e = [sx + side * H * .15, sy - H * .05]; h = [side * r * .55, headCY - r * 1.02]; }
     else if (pose === 'up') { e = [sx + side * H * .06, sy - H * .13]; h = [sx + side * H * .09, sy - H * .32]; }
     else if (pose === 'carry') { e = [sx + side * H * .1, sy + H * .14]; h = [side * H * .2, sy + H * .24]; }
@@ -1132,7 +1135,7 @@ function boySit(mode, older) {
     s += limb(`M${knee[0]} ${knee[1]} L${foot[0]} ${foot[1]}`, 15, sp.socks);
     s += ell(foot[0] + 7, foot[1] + 1, 12, 7, sp.shoes, 2.5);
   }
-  const sx = mode === 'shock' ? -14 : -4, sy = mode === 'shock' ? -84 : -88;
+  const sx = mode !== 'read' ? -14 : -4, sy = mode !== 'read' ? -84 : -88;
   // neck and body
   s += rct(sx - 8, sy - 10, 16, 16, sp.skin, 2.5);
   s += pth(`M${sx - 26} ${sy + 6} Q${sx - 26} ${sy - 3} ${sx - 18} ${sy - 3} L${sx + 18} ${sy - 3} Q${sx + 26} ${sy - 3} ${sx + 26} ${sy + 6} L24 -8 Q2 0 -22 -8Z`, sp.vest, 2.5);
@@ -1142,6 +1145,8 @@ function boySit(mode, older) {
   if (mode === 'read') {
     arms = [[[sx - 22, sy + 8], [sx - 12, -42], [26, -62]], [[sx + 22, sy + 8], [40, -44], [64, -70]]];
     book = g('translate(45,-68) rotate(-8)', openBook(24));
+  } else if (mode === 'blink') {
+    arms = [[[sx - 22, sy + 6], [sx - 18, sy + 40], [10, -30]], [[sx + 22, sy + 6], [sx + 36, sy + 34], [24, -36]]];
   } else {
     arms = [[[sx - 22, sy + 6], [sx - 46, sy - 14], [sx - 54, sy - 44]], [[sx + 22, sy + 6], [sx + 48, sy - 12], [sx + 58, sy - 42]]];
   }
@@ -1153,7 +1158,7 @@ function boySit(mode, older) {
   }
   const r = sp.headR * hs;
   const hx = sx + (mode === 'read' ? 6 : -2), hy = sy - r * 1.02;
-  const expr = mode === 'read' ? { eyes: 'down', mouth: 'smile' } : { eyes: 'wide', brows: 'shock', mouth: 'O' };
+  const expr = mode === 'read' ? { eyes: 'down', mouth: 'smile' } : mode === 'blink' ? { eyes: 'closed', brows: 'puzzled', mouth: 'small' } : { eyes: 'wide', brows: 'shock', mouth: 'O' };
   const hd = head(sp, hx, hy, r, expr);
   s += mode === 'read' ? g(`rotate(10 ${hx} ${hy + r})`, hd) : g(`rotate(-8 ${hx} ${hy + r})`, hd);
   return older ? g('scale(1.26)', s) : s;
@@ -1243,6 +1248,12 @@ function bootsCat(pose, o = {}) {
     s += catHead(0, -20, 19, 'bright');
     s += ell(-13, -2, 7.5, 5, W, 1.6) + ell(13, -2, 7.5, 5, W, 1.6);
     s += pth('M-16 -4 l0 4 M-11 -5 l0 4 M10 -5 l0 4 M15 -4 l0 4', 'none', 1, INK);
+  } else if (pose === 'lick') {
+    s += sitBody();
+    s += ln(-9, -34, -9, -3, INK, 11) + ln(-9, -34, -9, -3, F, 7.5) + ln(-9, -14, -9, -3, W, 7.5) + ln(-11, -1, -11, -5, INK, 1) + ln(-7, -1, -7, -5, INK, 1);
+    s += g('rotate(-8 0 -56)', catHead(0, -74, 22, 'smug'));
+    s += pth('M1 -64 Q5 -58 9 -62', CAT.pink, 1.2);
+    s += limb('M12 -40 C22 -48 20 -58 12 -62', 8, F) + ell(11, -62, 7.5, 6.5, W, 1.6) + pth('M7 -66 l0 -3 M11 -67 l0 -3 M15 -66 l0 -3', 'none', 1, INK);
   } else if (pose === 'walk') {
     // trotting, side on, facing right
     s += limb('M-38 -50 C-58 -62 -62 -90 -50 -104 C-42 -112 -32 -106 -36 -98', 9, F) + pth('M-50 -66 L-58 -70 M-58 -86 L-50 -92', 'none', 2.4, D);
@@ -2056,7 +2067,7 @@ function sceneP11() {
 /* ---------- Page 12: a tree for a tree ---------- */
 
 // The boy kneeling, facing right, patting the soil round a sapling at x = 86.
-function boyKneel() {
+function boyKneel(spread) {
   const sp = BOY;
   let s = '';
   for (const dx of [8, 0]) {
@@ -2064,8 +2075,7 @@ function boyKneel() {
     s += limb(`M${-6 + dx} -46 L${16 + dx} -8`, 19, sp.pants) + circ(16 + dx, -9, 9.5, sp.pants, 2.5);
   }
   // far arm steadies the sapling
-  s += limb('M40 -80 L58 -50 L80 -36', 12, sp.shirt);
-  s += circ(80, -36, 7.5, sp.skin, 2.2);
+  s += spread ? limb('M40 -80 L66 -54 L90 -26', 12, sp.shirt) + circ(90, -26, 7.5, sp.skin, 2.2) : limb('M40 -80 L58 -50 L80 -36', 12, sp.shirt) + circ(80, -36, 7.5, sp.skin, 2.2);
   // body, leaning forward
   s += pth('M-16 -63 Q8 -86 38 -94 Q52 -86 58 -60 Q30 -40 4 -29 Q-16 -36 -16 -63Z', sp.vest, 2.5);
   s += pth('M40 -92 L50 -74 L56 -64', 'none', 2, sp.shirt);
@@ -2431,8 +2441,8 @@ function sceneP15() {
 
 // The boy sitting with his back against a tree trunk, legs out, reading.
 // Facing right; ground at y = 0, his back at about x = -34. cat: draw Boots curled on his legs.
-function boyLean(cat) {
-  const sp = BOY;
+function boyLean(cat, o = {}) {
+  const sp = BOY, hs = o.older ? .88 : 1;
   let s = '';
   for (const dy of [-6, 0]) {
     s += limb(`M0 ${-14 + dy} L54 ${-14 + dy}`, 20, sp.pants);
@@ -2443,12 +2453,21 @@ function boyLean(cat) {
   s += pth('M-20 -78 L-8 -60 L-2 -80', 'none', 2, sp.shirt);
   for (let i = 0; i < 3; i++) s += circ(-4 + i * 3, -54 + i * 13, 2.2, GOLD, 1);
   if (cat) s += g('translate(58,-14) scale(1.25)', bootsCat('curl'));
-  s += limb('M-18 -74 L6 -44 L44 -72', 12, sp.shirt);
-  s += g('translate(42,-84) rotate(-8)', openBook(24));
-  s += limb('M-8 -72 L16 -40 L36 -66', 12, sp.shirt);
-  s += circ(36, -66, 7.5, sp.skin, 2.2) + circ(48, -74, 7.5, sp.skin, 2.2);
-  s += g('rotate(14 -10 -84)', head(sp, -8, -106, sp.headR, { eyes: 'down', mouth: 'smile' }));
-  return s;
+  if (o.gaze) {
+    // the book shut on his lap, his head tipped back to the sky
+    s += g('translate(46,-30) rotate(-4)', closedBook(46, 18, '#2b4a8b'));
+    s += limb('M-18 -74 L-6 -42 L40 -34', 12, sp.shirt) + limb('M-8 -72 L6 -44 L54 -36', 12, sp.shirt);
+    s += circ(40, -34, 7.5, sp.skin, 2.2) + circ(54, -36, 7.5, sp.skin, 2.2);
+    s += g('rotate(-16 -10 -84)', head(sp, -8, -106 + (1 - hs) * 10, sp.headR * hs, { eyes: 'up', mouth: 'small' }));
+    s += pth('M20 -112 q10 -4 14 -12 M24 -102 q12 -2 18 -8', 'none', 1.6, SEPIA, { opacity: .6 });
+  } else {
+    s += limb('M-18 -74 L6 -44 L44 -72', 12, sp.shirt);
+    s += g('translate(42,-84) rotate(-8)', openBook(24));
+    s += limb('M-8 -72 L16 -40 L36 -66', 12, sp.shirt);
+    s += circ(36, -66, 7.5, sp.skin, 2.2) + circ(48, -74, 7.5, sp.skin, 2.2);
+    s += g('rotate(14 -10 -84)', head(sp, -8, -106, sp.headR, { eyes: 'down', mouth: 'smile' }));
+  }
+  return o.older ? g('scale(1.2)', s) : s;
 }
 
 // A closed book seen from the front, centred at (0,0).
@@ -2695,6 +2714,205 @@ function sceneP22() {
     const x = 860 + r() * 300, y = 240 + r() * 160;
     s += g(`translate(${f(x)},${f(y)})`, `<g class="leaf" style="animation-delay:${f(-r() * 9)}s">${pth('M0 -9 C7 -6 8 4 0 9 C-8 4 -7 -6 0 -9Z M0 -9 L0 11', ['#d0662a', '#e9a23c', '#a84a1e'][i % 3], 1.4)}</g>`);
   }
+  return s;
+}
+
+/* ---------- Page 23: a blanket of mulch ---------- */
+
+// A wheelbarrow facing left, heaped with mulch. Feet on the ground at gy.
+function wheelbarrow(x, gy) {
+  let s = ln(x + 40, gy - 52, x + 46, gy, SEPIA, 7) + ln(x + 40, gy - 52, x + 46, gy, '#8a6038', 4);
+  s += pth(`M${x + 50} ${gy - 70} L${x + 160} ${gy - 82}`, 'none', 8, SEPIA) + pth(`M${x + 50} ${gy - 70} L${x + 160} ${gy - 82}`, 'none', 5, '#b0844f');
+  s += pth(`M${x - 96} ${gy - 120} Q${x - 70} ${gy - 168} ${x - 30} ${gy - 150} Q${x - 4} ${gy - 186} ${x + 30} ${gy - 154} Q${x + 60} ${gy - 160} ${x + 74} ${gy - 120}Z`, '#6e4a2c', 2, SEPIA);
+  const r = rng(x);
+  for (let i = 0; i < 18; i++) {
+    const px = x - 80 + r() * 140, py = gy - 126 - r() * 30;
+    s += ln(px, py, px + 8 + r() * 8, py - 4 + r() * 8, i % 3 ? '#d9b25a' : '#c96a2a', 2);
+  }
+  s += pth(`M${x - 104} ${gy - 120} L${x + 80} ${gy - 120} L${x + 56} ${gy - 52} L${x - 74} ${gy - 52}Z`, '#7a8c6a', 2.2, SEPIA);
+  s += hatchFill(`M${x - 10} ${gy - 120} L${x + 80} ${gy - 120} L${x + 56} ${gy - 52} L${x - 10} ${gy - 52}Z`, 'hatch', .55);
+  s += ln(x - 108, gy - 120, x + 84, gy - 120, SEPIA, 4);
+  s += g(`translate(${x - 110},${gy - 34})`, spokedWheel(34, 8));
+  return s;
+}
+
+// Page 23: the boy tucks a blanket of mulch round a sickly apple tree.
+function sceneP23() {
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none');
+  s += cloud(560, 90, 160);
+  s += hill(440, 26, 231, '#c9c78a', '#8a8a50', 2);
+  for (let i = 0; i < 4; i++) s += appleTree(780 + i * 120, 500 + (i % 2) * 10, 130, 232 + i);
+  s += pth('M-10 500 C300 486 800 500 1210 488 L1210 810 L-10 810Z', '#b9c27a', 2.5, SEPIA);
+  s += meadow(233, 0, 1200, 520, 690, 60, '#6f7d31', ['#f3d34a', '#e9a23c']);
+  // the sickly tree, and what it has dropped
+  s += leafyTree(470, 690, 500, 234, 'sick');
+  const r = rng(235);
+  for (let i = 0; i < 16; i++) s += g(`translate(${f(260 + r() * 440)},${f(600 + r() * 80)}) rotate(${f(r() * 360)})`, pth('M0 -6 C5 -4 6 3 0 6 C-6 3 -5 -4 0 -6Z', ['#c9b84a', '#a39a45', '#b88a3a'][i % 3], 1));
+  for (const [x, y] of [[300, 672], [660, 668], [710, 690]]) s += circ(x, y, 9, '#8a6a3a', 1.4, SEPIA) + pth(`M${x - 4} ${y - 2} q4 3 8 0`, 'none', 1, SEPIA);
+  // cut away: the soil below, as in a study of roots
+  const cut = 'M270 700 L680 700 L676 716 L684 734 L672 752 L680 770 L670 790 L280 790 L272 772 L280 752 L266 734 L276 716Z';
+  s += pth(cut, '#9a6c44', 2, SEPIA) + pth(cut, 'url(#crossHatch)', 0, 'none', { opacity: .35 });
+  s += pth('M470 700 Q446 730 380 760 M470 700 Q456 750 430 786 M470 700 Q486 746 510 786 M470 700 Q500 730 580 756 M410 740 l-20 18 M540 742 l20 16 M380 760 l-30 6 M580 756 l30 10', 'none', 2.2, '#4a3220');
+  for (const x of [330, 400, 540, 620]) s += arrow(x, 704, x, 740, 2);
+  // the blanket of mulch
+  s += pth('M290 700 Q300 676 340 680 Q380 668 420 676 Q470 664 520 676 Q570 668 610 680 Q650 676 660 700Z', '#6e4a2c', 2, SEPIA);
+  for (let i = 0; i < 26; i++) {
+    const px = 300 + r() * 350, py = 678 + r() * 18;
+    s += ln(px, py, px + 8 + r() * 8, py - 4 + r() * 8, i % 3 ? '#d9b25a' : '#c96a2a', 2);
+  }
+  s += haloNote(40, 770, 'a blanket for the roots', 26);
+  s += pth('M250 762 Q262 762 280 752', 'none', 1.4, SEPIA);
+  // the boy, spreading it with his hands
+  s += g('translate(720,694) scale(-1.5,1.5)', boyKneel(true));
+  for (let i = 0; i < 6; i++) s += circ(580 + r() * 20, 664 + i * 5, 2.5, '#6e4a2c', 0, 'none');
+  // Boots, asleep on the warm mulch in the barrow
+  s += wheelbarrow(950, 760);
+  s += g('translate(940,640) scale(1.3)', bootsCat('curl'));
+  // the tree next autumn, in a roundel
+  const cx = 1010, cy = 200, R = 150;
+  const healthy = rct(cx - R, cy - R, R * 2, R * 2, 'url(#skyDay)', 0, 'none') +
+    pth(`M${cx - R} ${cy + 60} C${cx - 50} ${cy + 46} ${cx + 50} ${cy + 64} ${cx + R} ${cy + 50} L${cx + R} ${cy + R} L${cx - R} ${cy + R}Z`, '#9cc466', 1.6, SEPIA) +
+    appleTree(cx, cy + 120, 240, 236) + basket(cx + 90, cy + 128, 46, 22, 'apples', 237);
+  s += `<clipPath id="p23r"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#p23r)">${healthy}</g>`;
+  s += circ(cx, cy, R, 'none', 10, GOLD) + circ(cx, cy, R, 'none', 1.6, INK) + circ(cx, cy, R + 6, 'none', 1.2, INK);
+  s += ribbon(cx, cy + R + 6, 190, 'next autumn', 22);
+  s += pth('M650 330 C720 250 780 220 840 210', 'none', 2.4, SEPIA, { 'stroke-dasharray': '9 7' }) + arrowHead(840, 210, -.15, 11, 2.4);
+  return s;
+}
+
+/* ---------- Page 24: a happy pig ---------- */
+
+// A pig facing left. Feet on the ground at (0,0). happy: eyes closed and smiling.
+function pig(happy) {
+  const P = '#f2b3a6', D = '#d98a7c';
+  let s = '';
+  for (const [x, d] of [[60, 0], [-58, 0]]) s += rct(x - 11 + d, -40, 22, 40, D, 2, SEPIA, { rx: 6 }) + rct(x - 11 + d, -10, 22, 10, '#6b4a2e', 1.6, SEPIA, { rx: 3 });
+  s += pth('M118 -92 c14 -6 18 8 8 12 c-10 4 -14 -10 -2 -14 c10 -3 14 4 10 8', 'none', 3, D);
+  s += ell(0, -78, 124, 64, P, 2.5, SEPIA);
+  s += hatchFill('M-110 -60 Q0 -4 116 -60 Q110 -24 40 -16 Q-40 -12 -104 -40Z', 'hatch', .4);
+  s += pth('M-40 -120 q20 -10 44 -4 M20 -126 q20 -2 36 8', 'none', 1.4, D);
+  for (const [x, d] of [[80, 0], [-36, 0]]) s += rct(x - 12 + d, -40, 24, 40, P, 2, SEPIA, { rx: 6 }) + rct(x - 12 + d, -10, 24, 10, '#6b4a2e', 1.6, SEPIA, { rx: 3 });
+  // head
+  s += pth('M-118 -138 L-96 -116 L-138 -104Z', P, 2, SEPIA);
+  s += circ(-128, -92, 48, P, 2.5, SEPIA);
+  s += pth('M-150 -140 L-112 -120 L-160 -110Z', P, 2, SEPIA) + pth('M-150 -134 L-122 -120 L-154 -114Z', D, 0, 'none');
+  s += ell(-172, -80, 18, 22, '#eaa094', 2.2, SEPIA) + ell(-176, -86, 3, 5, SEPIA, 0, 'none') + ell(-170, -72, 3, 5, SEPIA, 0, 'none');
+  if (happy) s += pth('M-140 -104 q8 8 16 0 M-112 -106 q8 8 16 0', 'none', 2.4, INK) + pth('M-156 -56 Q-140 -44 -122 -54', 'none', 2.4, INK) + circ(-108, -78, 8, '#e88f7e', 0, 'none', { opacity: .5 });
+  else s += circ(-130, -102, 4, INK, 0, 'none') + circ(-106, -104, 4, INK, 0, 'none') + pth('M-154 -52 Q-140 -58 -124 -52', 'none', 2.4, INK);
+  return s;
+}
+
+function heart(x, y, sz, delay) {
+  return `<g class="twinkle" style="animation-delay:${delay}s">${pth(`M${x} ${y + sz * .8} C${x - sz * 1.4} ${y - sz * .2} ${x - sz * .6} ${y - sz * 1.2} ${x} ${y - sz * .3} C${x + sz * .6} ${y - sz * 1.2} ${x + sz * 1.4} ${y - sz * .2} ${x} ${y + sz * .8}Z`, '#e8708a', 1.4, SEPIA)}</g>`;
+}
+
+// Page 24: a pig who was feeling poorly is happy again, thanks to a trick from a book.
+function sceneP24() {
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none');
+  s += cloud(300, 90, 150) + cloud(760, 70, 170);
+  s += hill(420, 24, 241, '#c9c78a', '#8a8a50', 2);
+  s += leafyTree(1110, 500, 360, 242, 'autumn') + g('translate(820,470) scale(.38)', farmhouse({}));
+  s += pth('M-10 480 C300 466 800 480 1210 470 L1210 810 L-10 810Z', '#b9c27a', 2.5, SEPIA);
+  // the sty, and the farm brother leaning on the gate
+  s += rct(40, 470, 240, 120, '#b8b09a', 2.2, SEPIA) + hatchFill('M180 470 h100 v120 h-100Z', 'hatch2', .45);
+  s += rct(120, 520, 70, 70, '#4e3622', 2, SEPIA);
+  s += pth('M20 476 L80 410 L240 410 L300 476 Q160 490 20 476Z', '#c9a04b', 2.5, SEPIA);
+  for (let i = 1; i < 10; i++) s += ln(80 + i * 16, 414, 20 + i * 28, 474, '#a17a2e', 1.2);
+  s += g('translate(1010,606) scale(.8)', person(FARMER, { arms: { L: 'gesture', R: 'hip' }, face: { brows: 'shock', mouth: 'grin' } }));
+  s += fence(-20, 610, 1220, false);
+  s += g('translate(190,530) scale(1.25)', bootsCat('sit', { eyes: 'smug', tilt: 6 }));
+  s += meadow(243, 0, 1200, 620, 800, 60, '#6f7d31', ['#f3d34a', '#e9a23c']);
+  // trough of windfall apples
+  s += pth('M270 730 L410 730 L398 770 L282 770Z', '#9a6c3e', 2.2, SEPIA) + hatchFill('M340 730 L410 730 L398 770 L340 770Z', 'hatch', .6);
+  for (let i = 0; i < 6; i++) s += circ(292 + i * 21, 726, 9, i % 2 ? '#c8392f' : '#d9502c', 1.2, SEPIA);
+  // the happy pig, and the boy giving her a good scratch with a long brush
+  s += ell(600, 772, 170, 16, 'rgba(60,50,20,.22)', 0, 'none');
+  s += g('translate(600,770) scale(1.1)', pig(true));
+  s += heart(470, 560, 14, 0) + heart(520, 520, 10, -.8) + heart(430, 520, 9, -1.6);
+  s += pth('M796 614 L650 592', 'none', 8, SEPIA) + pth('M796 614 L650 592', 'none', 5, '#b0844f');
+  s += rct(600, 576, 60, 18, '#8a6038', 1.8, SEPIA, { rx: 4, transform: 'rotate(8 630 585)' });
+  for (let i = 0; i < 9; i++) s += ln(604 + i * 6.5, 594 + i * .9, 602 + i * 6.5, 606 + i * .9, '#5a3d27', 1.6);
+  s += pth('M640 560 q16 -8 30 0 M600 552 q14 -10 30 -4', 'none', 1.8, SEPIA, { opacity: .6 });
+  s += g('translate(880,792) scale(1.3)', person(BOY, { arms: { L: 'gesture', R: 'hip' }, face: { mouth: 'grin' } }));
+  // the book that told him how
+  s += g('translate(150,748) rotate(-6)', openBook(70, '#4f7d3a') + ell(36, 0, 18, 10, 'none', 1.4, SEPIA) + circ(16, -2, 7, 'none', 1.4, SEPIA) + arrow(52, -20, 40, -10, 1.2));
+  s += haloNote(60, 690, 'a pig loveth a good scratch', 24, -3);
+  return s;
+}
+
+/* ---------- Pages 25 to 29: under his tree ---------- */
+
+// The boy a few years on: taller, with a slightly smaller head for his height.
+const BOY_OLDER = Object.assign({}, BOY, { H: 236, headR: 23 });
+
+// The golden afternoon under his tree, as on page 27, with the rock where Boots sits.
+function underTree(rock = true) {
+  let s = rct(0, 0, 1200, 800, 'url(#skyGold)', 0, 'none');
+  s += circ(1000, 360, 200, 'url(#sunGlow)', 0, 'none');
+  s += cloud(660, 120, 170) + cloud(1060, 90, 130);
+  s += hill(470, 26, 27, '#b8cf8a', '#7d9a60', 2);
+  s += g('translate(1030,470) scale(.24)', farmhouse({}));
+  s += g('translate(150,472) scale(.22)', sawmill());
+  s += pth('M-10 560 C300 540 820 556 1210 544 L1210 810 L-10 810Z', '#8fbb58', 2.5);
+  s += leafyTree(330, 650, 660, 27, 'summer');
+  if (rock) {
+    s += pth('M690 700 C690 672 730 656 820 654 C910 652 950 672 950 700Z', '#9a9a8a', 3);
+    s += pth('M700 676 C740 662 790 668 830 660 C870 654 920 664 944 678 C900 672 860 676 820 678 C780 680 740 674 700 676Z', '#6a9a3c', 2);
+  }
+  s += meadow(27, 0, 1200, 640, 800, 80, '#4f7d31', ['#ffffff', '#f3d34a', '#e8708a']);
+  return s;
+}
+
+// Page 25: older now, he sighs under his tree, wishing for something of his own.
+function sceneP25() {
+  let s = underTree();
+  // the wish, drawn as an empty outline with a question in it
+  let w = parchment(250, 170, 25);
+  w += pth('M70 130 L70 80 L125 40 L180 80 L180 130Z', 'none', 2, SEPIA, { 'stroke-dasharray': '8 6' });
+  w += note(125, 122, '?', 50, 'middle') + note(125, 160, 'something of mine own?', 17, 'middle');
+  s += pth('M470 470 C520 420 520 380 560 340 C600 300 640 290 680 270', 'none', 4, GOLD, { 'stroke-dasharray': '2 13' });
+  s += g('translate(690,150) rotate(3)', `<g class="drift">${w}</g>`);
+  s += g('translate(400,684) scale(1.45)', boyLean(false, { older: true, gaze: true }));
+  s += g('translate(822,668) scale(2.45)', bootsCat('sit', { eyes: 'open', tilt: -10 }));
+  return s;
+}
+
+// Page 26: a voice! The boy looks everywhere but the right place.
+function sceneP26() {
+  let s = underTree();
+  s += g('translate(640,716) rotate(8)', openBook(40));
+  s += g('translate(470,742) scale(1.25)', person(BOY_OLDER, { arms: { L: 'ear', R: 'hip' }, tilt: -12, face: { brows: 'puzzled', mouth: 'puzzled' } }));
+  s += haloNote(400, 300, '?', 110) + haloNote(560, 360, '?', 60, 12);
+  s += g('translate(822,668) scale(2.45)', bootsCat('sit', { eyes: 'closed' }));
+  for (let i = 0; i < 3; i++) s += pth(`M${700 - i * 26} ${470 - i * 22} q-30 26 0 56`, 'none', 3, SEPIA, { opacity: .55 - i * .12 });
+  return s;
+}
+
+// Page 28: nose to nose, the boy's eyes as big as saucers.
+function sceneP28() {
+  let s = rct(0, 0, 1200, 800, 'url(#skyGold)', 0, 'none');
+  s += circ(620, 360, 420, 'url(#magic)', 0, 'none');
+  s += hill(560, 26, 28, '#b8cf8a', '#7d9a60', 2);
+  s += pth('M-10 660 C300 640 820 656 1210 644 L1210 810 L-10 810Z', '#8fbb58', 2.5);
+  s += trunk(80, 820, 46, 820) + canopy(60, -30, 330, 190, 27, 'summer');
+  const thin = svg => svg.replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${f(w <= 5 ? w * .45 : w)}"`);
+  s += g('translate(500,1440) scale(5)', thin(person(BOY_OLDER, { tilt: 12, face: { eyes: 'wide', brows: 'shock', mouth: 'O' } })));
+  s += g('translate(760,770) scale(5)', thin(bootsCat('sit', { eyes: 'bright', tilt: -12 })));
+  s += haloNote(280, 150, '!', 120, -10) + haloNote(370, 120, '!', 90, 6);
+  const sp = [[640, 300, 16], [610, 210, 10], [900, 150, 14], [1010, 300, 10], [200, 330, 12]];
+  sp.forEach((p, i) => s += star4(p[0], p[1], p[2], GOLD, { class: 'twinkle', style: `animation-delay:${f(i * .45)}s` }));
+  return s;
+}
+
+// Page 29: Boots licks his paw, terribly pleased with himself; the boy blinks.
+function sceneP29() {
+  let s = underTree();
+  s += g('translate(640,716) rotate(8)', openBook(40));
+  s += g('translate(436,680) scale(1.25)', boySit('blink', true));
+  s += pth('M362 494 l-14 -8 M360 510 l-16 0 M458 494 l14 -8 M460 510 l16 0', 'none', 2.4, SEPIA);
+  s += haloNote(268, 440, 'blink', 26, -8) + haloNote(470, 420, 'blink', 26, 6);
+  s += g('translate(822,668) scale(2.45)', bootsCat('lick'));
+  s += star4(866, 470, 10, GOLD, { class: 'twinkle' });
   return s;
 }
 
@@ -2948,19 +3166,19 @@ const PAGES = [
     note: 'The boy fitting a freshly carved wooden gear into the machinery, Boots peering in.' },
   { text: 'Then he rigged up ropes and pulleys, so the heavy logs lifted as light as a feather.', season: 'autumn', margin: 'sit', art: sceneP22,
     note: 'A big log rising on a rope-and-pulley rig while the sawmill brother grins.' },
-  { text: 'When an apple tree grew sick, the boy tucked a blanket of mulch around its roots.', season: 'autumn', margin: 'curl',
+  { text: 'When an apple tree grew sick, the boy tucked a blanket of mulch around its roots.', season: 'autumn', margin: 'curl', art: sceneP23,
     note: 'The boy spreading mulch around the base of a droopy apple tree, with a small inset of the tree looking healthy again.' },
-  { text: 'And when a pig felt poorly, the boy remembered a trick from his books, and soon she was happy again.', season: 'autumn', margin: 'smug',
+  { text: 'And when a pig felt poorly, the boy remembered a trick from his books, and soon she was happy again.', season: 'autumn', margin: 'smug', art: sceneP24,
     note: 'The boy beside a contented pig, an open book on the ground next to him.' },
-  { text: 'The boy grew taller and wiser, and one day under his tree he sighed, “I love helping my brothers, but I need something of my very own.”', season: 'summer', margin: 'smug',
+  { text: 'The boy grew taller and wiser, and one day under his tree he sighed, “I love helping my brothers, but I need something of my very own.”', season: 'summer', margin: 'smug', art: sceneP25,
     note: 'The boy, a little older now, under his tree staring up at the sky, a book in his lap and Boots nearby.' },
-  { text: '“I know just what you could do,” said a voice.', season: 'summer', margin: 'peek',
+  { text: '“I know just what you could do,” said a voice.', season: 'summer', margin: 'peek', art: sceneP26,
     note: 'The boy looking around, puzzled. Nobody else is in sight.' },
   { text: 'It was Boots, and Boots was talking!', season: 'summer', margin: 'prints', art: sceneP27,
     note: 'Boots sitting up proudly while the boy’s jaw drops and his book tumbles from his hands.' },
-  { text: '“Boots!” gasped the boy. “I didn’t know you could talk!”', season: 'summer', margin: 'none',
+  { text: '“Boots!” gasped the boy. “I didn’t know you could talk!”', season: 'summer', margin: 'none', art: sceneP28,
     note: 'The boy nose to nose with Boots, eyes huge.' },
-  { text: 'Boots licked his paw and said, “I could always talk; you just never asked me anything.”', season: 'summer', margin: 'none',
+  { text: 'Boots licked his paw and said, “I could always talk; you just never asked me anything.”', season: 'summer', margin: 'none', art: sceneP29,
     note: 'Boots looking very smug, licking a paw, while the boy blinks at him.' },
   { kind: 'end', season: 'summer', margin: 'sit', art: sceneEnd }
 ];
