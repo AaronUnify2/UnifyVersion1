@@ -206,6 +206,19 @@
       <stop offset=".5" stop-color="#b9c3cb"/>
       <stop offset="1" stop-color="#e3e8ec"/>
     </linearGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#5c3a1e" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#5c3a1e" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="hatchFine" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="3.5" stroke="#5c3a1e" stroke-width=".9"/>
+    </pattern>
+    <pattern id="crossHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#5c3a1e" stroke-width="1"/>
+      <line x1="0" y1="0" x2="6" y2="0" stroke="#5c3a1e" stroke-width="1"/>
+    </pattern>
     <radialGradient id="glowWarm">
       <stop offset="0" stop-color="#ffe9a8" stop-opacity="1"/>
       <stop offset=".45" stop-color="#ffc861" stop-opacity=".55"/>
@@ -579,18 +592,117 @@ function shelter(x, gy, w, h) {
   return s;
 }
 
+/* ---------- technical drawing: fairy tale meets Leonardo ----------
+   Machines and the boy's thoughts are drawn like pages from an
+   engineer's notebook: sepia ink, cross-hatched shadows (lit from the
+   top left), construction circles, arrows and handwritten notes. */
+
+const SEPIA = '#5c3a1e';
+const WOOD = '#d9b47c';
+const HAND = "'Apple Chancery','URW Chancery L',Z003,'Zapf Chancery','Palatino Linotype',Palatino,serif";
+
+// A ring between two radii.
+function annulus(r1, r2) {
+  return `M${f(r2)} 0 A${f(r2)} ${f(r2)} 0 1 0 ${f(-r2)} 0 A${f(r2)} ${f(r2)} 0 1 0 ${f(r2)} 0Z M${f(r1)} 0 A${f(r1)} ${f(r1)} 0 1 0 ${f(-r1)} 0 A${f(r1)} ${f(r1)} 0 1 0 ${f(r1)} 0Z`;
+}
+// Part of a ring, from angle a0 to a1 (radians, clockwise).
+function arcBand(r1, r2, a0, a1) {
+  const p = (r, a) => `${f(Math.cos(a) * r)} ${f(Math.sin(a) * r)}`;
+  const large = (a1 - a0) > Math.PI ? 1 : 0;
+  return `M${p(r2, a0)} A${f(r2)} ${f(r2)} 0 ${large} 1 ${p(r2, a1)} L${p(r1, a1)} A${f(r1)} ${f(r1)} 0 ${large} 0 ${p(r1, a0)}Z`;
+}
+// The lower-right half of a circle: the side in shadow.
+function halfDisc(cx, cy, r) {
+  const a = -Math.PI / 4, b = Math.PI * .75;
+  return `M${f(cx + r * Math.cos(a))} ${f(cy + r * Math.sin(a))} A${f(r)} ${f(r)} 0 0 1 ${f(cx + r * Math.cos(b))} ${f(cy + r * Math.sin(b))}Z`;
+}
+function hatchFill(d, pat = 'hatch', op = .6) {
+  return pth(d, `url(#${pat})`, 0, 'none', { opacity: op });
+}
+function dashCircle(cx, cy, r, sw = 1.3) {
+  return circ(cx, cy, r, 'none', sw, SEPIA, { 'stroke-dasharray': '7 6', opacity: .75 });
+}
+function centreMark(cx, cy, s) {
+  return ln(cx - s, cy, cx + s, cy, SEPIA, 1.1, { opacity: .7, 'stroke-dasharray': '14 4 2 4' }) +
+    ln(cx, cy - s, cx, cy + s, SEPIA, 1.1, { opacity: .7, 'stroke-dasharray': '14 4 2 4' });
+}
+function arrowHead(x, y, ang, h, sw) {
+  const back = ang + Math.PI;
+  return pth(`M${f(x + Math.cos(back + .45) * h)} ${f(y + Math.sin(back + .45) * h)} L${f(x)} ${f(y)} L${f(x + Math.cos(back - .45) * h)} ${f(y + Math.sin(back - .45) * h)}`, 'none', sw, SEPIA);
+}
+// A curved arrow round a centre, from angle a0 to a1 in degrees (a1 > a0 turns clockwise).
+function arcArrow(cx, cy, r, a0, a1, sw = 2) {
+  const rad = a => a * Math.PI / 180;
+  const x0 = cx + Math.cos(rad(a0)) * r, y0 = cy + Math.sin(rad(a0)) * r;
+  const x1 = cx + Math.cos(rad(a1)) * r, y1 = cy + Math.sin(rad(a1)) * r;
+  const sweep = a1 > a0 ? 1 : 0, large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  const tangent = rad(a1) + (sweep ? Math.PI / 2 : -Math.PI / 2);
+  return pth(`M${f(x0)} ${f(y0)} A${f(r)} ${f(r)} 0 ${large} ${sweep} ${f(x1)} ${f(y1)}`, 'none', sw, SEPIA) + arrowHead(x1, y1, tangent, sw * 4, sw);
+}
+function arrow(x1, y1, x2, y2, sw = 2) {
+  return pth(`M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}`, 'none', sw, SEPIA) + arrowHead(x2, y2, Math.atan2(y2 - y1, x2 - x1), sw * 4, sw);
+}
+// A handwritten note.
+function note(x, y, text, size = 16, anchor = 'start', rot = 0) {
+  return `<text x="${f(x)}" y="${f(y)}" font-family="${HAND}" font-style="italic" font-size="${size}" fill="${SEPIA}" text-anchor="${anchor}"${rot ? ` transform="rotate(${rot} ${f(x)} ${f(y)})"` : ''}>${text}</text>`;
+}
+// A numbered part, circled.
+function tag(x, y, n, r = 9) {
+  return circ(x, y, r, '#f7edd3', 1.2, SEPIA) + `<text x="${f(x)}" y="${f(y + r * .4)}" font-family="${HAND}" font-size="${f(r * 1.2)}" fill="${SEPIA}" text-anchor="middle">${n}</text>`;
+}
+// A measuring line with end ticks.
+function dimLine(x1, y1, x2, y2) {
+  const a = Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2, k = 5, c = Math.cos(a) * k, d = Math.sin(a) * k;
+  return ln(x1, y1, x2, y2, SEPIA, 1, { opacity: .85 }) + ln(x1 + c, y1 + d, x1 - c, y1 - d, SEPIA, 1.2) + ln(x2 + c, y2 + d, x2 - c, y2 - d, SEPIA, 1.2);
+}
+// A sheet of parchment with slightly ragged edges. Top-left at 0,0.
+function parchment(w, h, seed) {
+  const r = rng(seed), pts = [];
+  for (let i = 0; i <= 6; i++) pts.push([i / 6 * w, (r() - .5) * 5]);
+  for (let i = 1; i <= 3; i++) pts.push([w + (r() - .5) * 5, i / 4 * h]);
+  for (let i = 6; i >= 0; i--) pts.push([i / 6 * w, h + (r() - .5) * 5]);
+  for (let i = 3; i >= 1; i--) pts.push([(r() - .5) * 5, i / 4 * h]);
+  const d = 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join(' L') + 'Z';
+  return pth(d, 'rgba(60,35,15,.25)', 0, 'none', { transform: 'translate(5,6)' }) +
+    pth(d, '#f7edd3', 1.5, '#a8875a') +
+    ln(w * .63, 2, w * .61, h - 2, 'rgba(150,110,60,.22)', 1.2);
+}
+function waxSeal(x, y, r) {
+  return circ(x, y, r, '#a52a2a', 1.2, '#6b1a1a') + circ(x, y, r * .55, 'none', 1, '#d26a5a');
+}
+// A timber drawn with a hatched shadow on its lower or right side.
+function timber(x, y, w, h, colour = '#b0844f') {
+  let s = rct(x, y, w, h, colour, 2.2, SEPIA);
+  if (w < h) s += rct(x + w * .55, y, w * .45, h, 'url(#hatch)', 0, 'none', { opacity: .85 });
+  else s += rct(x, y + h * .55, w, h * .45, 'url(#hatch)', 0, 'none', { opacity: .85 });
+  return s;
+}
+function peg(x, y, r = 2.6) { return circ(x, y, r, '#3a2617', 0, 'none'); }
+
 function waterWheel(R) {
   let s = '';
-  s += circ(0, 0, R * .78, 'none', 12, INK) + circ(0, 0, R * .78, 'none', 7, '#7a5432');
-  for (let i = 0; i < 24; i++) s += g(`rotate(${i * 15})`, rct(R * .76, -3.5, R * .3, 7, '#9a6c3e', 1.8));
-  s += circ(0, 0, R * 1.04, 'none', 12, INK) + circ(0, 0, R * 1.04, 'none', 7, '#7a5432');
-  for (let i = 0; i < 8; i++) {
-    const a = i / 8 * Math.PI * 2;
-    s += limb(`M0 0 L${f(Math.cos(a) * (R - 6))} ${f(Math.sin(a) * (R - 6))}`, 7, '#8a5f36');
+  // buckets between the rims
+  for (let i = 0; i < 24; i++) {
+    s += g(`rotate(${i * 15})`, rct(R * .8, -4.5, R * .2, 9, WOOD, 1.6, SEPIA) + rct(R * .8, 0, R * .2, 4.5, 'url(#hatch)', 0, 'none', { opacity: .7 }));
   }
-  s += circ(0, 0, R * .36, 'none', 9, INK) + circ(0, 0, R * .36, 'none', 5, '#7a5432');
-  s += circ(0, 0, 15, '#4b3526', 3) + circ(0, 0, 5, '#2a1a10', 0, 'none');
+  // two rims, shaded on the lower right
+  for (const [a, b] of [[R * .74, R * .82], [R * .98, R * 1.08]]) {
+    s += pth(annulus(a, b), WOOD, 2, SEPIA, { 'fill-rule': 'evenodd' });
+    s += hatchFill(arcBand(a, b, -Math.PI * .2, Math.PI * .8), 'hatch', .8);
+  }
+  // spokes, pegged at each end
+  for (let i = 0; i < 8; i++) {
+    s += g(`rotate(${i * 45})`, rct(R * .14, -5, R * .62, 10, WOOD, 1.8, SEPIA) + rct(R * .14, 0, R * .62, 5, 'url(#hatch2)', 0, 'none', { opacity: .7 }) +
+      peg(R * .78, 0, 3) + peg(R * .21, 0, 2.4));
+  }
+  // hub with a square axle
+  s += circ(0, 0, R * .17, WOOD, 2, SEPIA) + hatchFill(arcBand(.1, R * .17, -Math.PI * .2, Math.PI * .8), 'hatch', .8) + rct(-6, -6, 12, 12, '#3a2617', 0, 'none');
   return s;
+}
+
+// The construction lines and turning arrow drawn around a wheel (they do not turn).
+function wheelMarks(R) {
+  return dashCircle(0, 0, R * 1.24) + centreMark(0, 0, R * 1.36) + arcArrow(0, 0, R * 1.24, -160, -70, 2.6);
 }
 
 function sawBlade(R) {
@@ -600,53 +712,172 @@ function sawBlade(R) {
     const a1 = i / teeth * Math.PI * 2, a2 = (i + .6) / teeth * Math.PI * 2;
     d += `${i ? 'L' : 'M'}${f(Math.cos(a1) * R * .9)} ${f(Math.sin(a1) * R * .9)} L${f(Math.cos(a2) * R)} ${f(Math.sin(a2) * R)} `;
   }
-  return pth(d + 'Z', 'url(#steel)', 2) + circ(0, 0, R * .6, 'none', 1.2, '#8b979f') +
-    circ(0, 0, R * .2, '#6d777e', 2) + ln(-R * .45, -R * .1, R * .3, -R * .35, '#fff', 2, { opacity: .7 });
+  return pth(d + 'Z', 'url(#steel)', 1.6, SEPIA) +
+    hatchFill(arcBand(R * .26, R * .86, .15, 1.9), 'hatchFine', .65) +
+    circ(0, 0, R * .62, 'none', 1, SEPIA, { opacity: .6 }) +
+    circ(0, 0, R * .22, '#c9b48a', 1.6, SEPIA) +
+    peg(R * .1, 0, 1.8) + peg(-R * .1, 0, 1.8) + peg(0, R * .1, 1.8) + peg(0, -R * .1, 1.8);
 }
 
-function cog(R, teeth, colour = '#8a5f36') {
+// A wooden cog with peg teeth.
+function cog(R, teeth, colour = WOOD) {
   let s = '';
-  for (let i = 0; i < teeth; i++) s += g(`rotate(${f(i * 360 / teeth)})`, rct(R - 3, -4, 9, 8, colour, 1.8));
-  return s + circ(0, 0, R, colour, 2.5) + circ(0, 0, R * .35, '#4b3526', 2);
+  for (let i = 0; i < teeth; i++) s += g(`rotate(${f(i * 360 / teeth)})`, rct(R - 3, -4, 10, 8, colour, 1.5, SEPIA, { rx: 2 }));
+  s += circ(0, 0, R, colour, 2, SEPIA);
+  s += hatchFill(arcBand(R * .3, R, -.6, 2.5), 'hatch', .7);
+  s += circ(0, 0, R * .62, 'none', 1.1, SEPIA);
+  for (let i = 0; i < 4; i++) s += g(`rotate(${i * 90 + 45})`, ln(R * .3, 0, R * .62, 0, SEPIA, 1.1));
+  return s + circ(0, 0, R * .3, colour, 1.5, SEPIA) + rct(-R * .12, -R * .12, R * .24, R * .24, '#3a2617', 0, 'none');
 }
 
 // The sawmill by the river. Origin is the bottom-left corner of the building.
+// marks: add construction lines and arrows (only where the mill is drawn large).
 function sawmill(o = {}) {
   let s = '';
-  // foundation, half in the water
-  s += rct(-24, -14, 336, 56, '#9c9a8a', 3);
-  for (let i = 0; i < 9; i++) s += ln(-24 + i * 38, -14, -24 + i * 38 + (i % 2 ? 6 : -6), 42, '#7d7b6d', 1.5);
-  s += ln(-24, 14, 312, 14, '#7d7b6d', 1.5);
+  // foundation stones, half in the water
+  s += rct(-24, -14, 336, 56, '#aaa796', 2.5, SEPIA) + hatchFill('M-24 14 L312 14 L312 42 L-24 42Z', 'hatch2', .55);
+  for (let i = 0; i < 9; i++) s += ln(-24 + i * 38, -14, -24 + i * 38 + (i % 2 ? 6 : -6), 42, SEPIA, 1.2, { opacity: .6 });
+  s += ln(-24, 14, 312, 14, SEPIA, 1.2, { opacity: .6 });
   // dark interior behind the open side
-  s += rct(125, -165, 178, 152, '#4e3622', 2.5);
-  // closed part
-  s += rct(0, -165, 126, 152, '#8a6038', 3);
-  for (let x = 14; x < 126; x += 14) s += ln(x, -163, x, -15, '#6e4a2a', 1.4);
-  s += rct(40, -130, 42, 34, '#2e1f14', 2.5) + ln(61, -130, 61, -96, '#8a6038', 3) + ln(40, -113, 82, -113, '#8a6038', 3);
-  // the drive: shaft, cog and belt to the saw
-  s += limb('M-48 -36 L126 -36', 8, '#5a3d27');
-  s += pth('M160 -126 L226 -70 M160 -94 L226 -50', 'none', 3, '#3a2617');
+  s += rct(125, -165, 178, 152, '#4e3622', 2.2, SEPIA) + hatchFill('M125 -165 h178 v152 h-178Z', 'hatch2', .3);
+  // the closed end, in planks, shadowed under the eaves
+  s += rct(0, -165, 126, 152, '#a07246', 2.5, SEPIA);
+  for (let x = 14; x < 126; x += 14) s += ln(x, -163, x, -15, SEPIA, 1.1, { opacity: .7 });
+  s += hatchFill('M0 -165 h126 v30 h-126Z', 'hatch', .7);
+  s += rct(40, -124, 42, 34, '#2e1f14', 2.2, SEPIA) + ln(61, -124, 61, -90, '#a07246', 3) + ln(40, -107, 82, -107, '#a07246', 3);
+  // the drive shaft, as a shaded cylinder, through a pegged bearing block
+  s += rct(-48, -41, 176, 10, '#9a7146', 1.8, SEPIA) + rct(-48, -36, 176, 5, 'url(#hatch)', 0, 'none', { opacity: .85 });
+  s += timber(-8, -54, 22, 36) + peg(3, -49) + peg(3, -23);
+  // the upright shaft and its cog, and the belt to the saw
+  s += rct(155, -110, 10, 76, '#9a7146', 1.8, SEPIA) + rct(160, -110, 5, 76, 'url(#hatch)', 0, 'none', { opacity: .85 });
+  s += pth('M160 -132 L226 -70 M160 -88 L226 -54', 'none', 3, SEPIA);
+  s += arrowHead(196, -104, Math.atan2(62, 66), 9, 2) + arrowHead(190, -73, Math.atan2(-34, -66) , 9, 2);
   s += g('translate(160,-110)', `<g class="spin mid">${cog(22, 12)}</g>`);
-  s += limb('M160 -110 L160 -36', 6, '#5a3d27');
   // the saw bench with its big round blade
   s += g('translate(226,-62)', `<g class="spin fast">${sawBlade(42)}</g>`);
-  s += rct(140, -62, 152, 11, '#a07444', 2.5) + rct(150, -51, 9, 38, '#7a5432', 2) + rct(274, -51, 9, 38, '#7a5432', 2);
-  s += rct(144, -73, 76, 11, '#e6c48e', 2);
-  s += rct(236, -88, 64, 26, '#8b5e34', 2.5, INK, { rx: 11 }) + ell(298, -75, 7, 13, '#dcae6e', 2);
-  s += pth('M250 -13 Q272 -38 296 -13Z', '#e6c890', 2);
-  for (const p of [[206, -82], [214, -92], [200, -96], [220, -78]]) s += circ(p[0], p[1], 2, '#f1d9a6', .8);
-  // posts on the open side
-  for (const x of [126, 214, 302]) s += rct(x - 7, -170, 14, 158, '#6b4a2e', 3);
-  // roof
-  s += pth('M-34 -156 L36 -268 L266 -268 L336 -156 Q150 -140 -34 -156Z', '#c9a04b', 3);
+  s += timber(140, -62, 152, 11) + timber(150, -51, 9, 38) + timber(274, -51, 9, 38);
+  s += rct(144, -73, 76, 11, '#e6c48e', 1.8, SEPIA) + hatchFill('M144 -67 h76 v5 h-76Z', 'hatchFine', .6);
+  s += rct(236, -88, 64, 26, '#8b5e34', 2.2, SEPIA, { rx: 11 }) + hatchFill('M240 -74 h56 v10 h-56Z', 'hatch', .7) + ell(298, -75, 7, 13, '#dcae6e', 1.8, SEPIA) + ell(298, -75, 3, 6, 'none', 1, SEPIA);
+  s += pth('M250 -13 Q272 -38 296 -13Z', '#e6c890', 1.8, SEPIA);
+  for (const p of [[206, -82], [214, -92], [200, -96], [220, -78]]) s += circ(p[0], p[1], 2, '#f1d9a6', .8, SEPIA);
+  // the frame: posts, a top beam and pegged braces
+  for (const x of [126, 214, 302]) s += timber(x - 7, -172, 14, 160);
+  s += timber(116, -182, 196, 12);
+  for (const [x, dir] of [[133, 1], [207, -1], [221, 1], [295, -1]]) {
+    s += pth(`M${x} -146 L${x + dir * 30} -170 L${x + dir * 40} -170 L${x} -134Z`, '#b0844f', 1.8, SEPIA);
+    s += peg(x + dir * 3, -140) + peg(x + dir * 33, -174 + 4);
+  }
+  for (const x of [126, 214, 302]) s += peg(x, -176) + peg(x - 3, -22) + peg(x + 3, -22);
+  // thatched roof
+  s += pth('M-34 -156 L36 -268 L266 -268 L336 -156 Q150 -140 -34 -156Z', '#c9a04b', 2.5, SEPIA);
   for (let i = 1; i < 18; i++) {
     const t = i / 18;
     s += ln(36 + t * 230, -264, -30 + t * 362, -152, '#a17a2e', 1.3);
   }
-  s += pth('M36 -268 L266 -268 L258 -256 L44 -256Z', '#a8822f', 2.5);
-  s += pth('M-36 -162 Q150 -144 338 -162 L336 -150 Q150 -132 -34 -150Z', '#b48a3a', 2.5);
+  s += hatchFill('M150 -268 L266 -268 L336 -156 Q240 -146 150 -150Z', 'hatch2', .35);
+  s += pth('M36 -268 L266 -268 L258 -256 L44 -256Z', '#a8822f', 2.2, SEPIA);
+  s += pth('M-36 -162 Q150 -144 338 -162 L336 -150 Q150 -132 -34 -150Z', '#b48a3a', 2.2, SEPIA);
   // the water wheel, on the river side
-  s += g('translate(-48,-36)', `<g class="spin">${waterWheel(100)}</g>`);
+  s += g('translate(-48,-36)', `<g class="spin">${waterWheel(100)}</g>` + (o.marks ? wheelMarks(100) : ''));
+  if (o.marks) {
+    s += dashCircle(226, -62, 54) + arcArrow(226, -62, 54, 200, 280, 2) + dashCircle(160, -110, 34);
+  }
+  return s;
+}
+
+// The pinned notebook page on page 4: how the mill works, step by step.
+function millStudy() {
+  let s = parchment(380, 262, 4);
+  s += note(190, 34, 'How the Mill worketh', 24, 'middle');
+  s += ln(110, 42, 270, 42, SEPIA, 1, { opacity: .6 });
+  // 1 the wheel, turned by the river
+  const wx = 92, wy = 150;
+  s += dashCircle(wx, wy, 62) + circ(wx, wy, 52, 'none', 2, SEPIA) + circ(wx, wy, 40, 'none', 1.4, SEPIA);
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    s += ln(wx, wy, wx + Math.cos(a) * 40, wy + Math.sin(a) * 40, SEPIA, 1.4);
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = i * Math.PI / 8;
+    s += ln(wx + Math.cos(a) * 40, wy + Math.sin(a) * 40, wx + Math.cos(a) * 52, wy + Math.sin(a) * 52, SEPIA, 1.4);
+  }
+  s += hatchFill(halfDisc(wx, wy, 52), 'hatch', .45);
+  s += arcArrow(wx, wy, 62, -150, -60, 2);
+  s += pth(`M28 222 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0`, 'none', 1.6, SEPIA) + pth(`M34 234 q12 -8 24 0 t24 0 t24 0 t24 0`, 'none', 1.4, SEPIA);
+  s += arrow(40, 210, 150, 210, 1.8) + note(92, 254, 'the river pusheth', 15, 'middle');
+  s += tag(wx - 48, wy - 52, 1);
+  // 2 the shaft
+  s += rct(wx, wy - 4, 130, 8, 'none', 1.6, SEPIA) + hatchFill(`M${wx} ${wy} h130 v4 h-130Z`, 'hatchFine', .8);
+  s += dimLine(wx + 56, wy + 20, wx + 130, wy + 20) + tag(wx + 92, wy + 34, 2);
+  // 3 the cog
+  const cx = 236, cy = 150;
+  s += g(`translate(${cx},${cy})`, cog(17, 10));
+  s += tag(cx + 24, cy + 30, 3);
+  // 4 the belt, 5 the saw
+  const sx = 322, sy = 104;
+  s += ln(cx, cy - 17, sx, sy - 10, SEPIA, 1.6) + ln(cx, cy + 17, sx, sy + 10, SEPIA, 1.6);
+  s += arrowHead(282, 125, Math.atan2(sy - 10 - cy + 17, sx - cx), 8, 1.6);
+  s += tag(282, 152, 4);
+  let teeth = '';
+  for (let i = 0; i < 20; i++) {
+    const a1 = i / 20 * Math.PI * 2, a2 = (i + .6) / 20 * Math.PI * 2;
+    teeth += `${i ? 'L' : 'M'}${f(sx + Math.cos(a1) * 27)} ${f(sy + Math.sin(a1) * 27)} L${f(sx + Math.cos(a2) * 32)} ${f(sy + Math.sin(a2) * 32)} `;
+  }
+  s += pth(teeth + 'Z', 'none', 1.5, SEPIA) + circ(sx, sy, 5, 'none', 1.4, SEPIA) + arcArrow(sx, sy, 40, 190, 280, 1.8);
+  s += tag(sx + 32, sy + 36, 5);
+  // the key
+  s += note(170, 202, '1 wheel · 2 shaft · 3 cog', 15) + note(170, 222, '4 belt · 5 saw', 15);
+  s += waxSeal(190, 6, 9);
+  return s;
+}
+
+// A loose study from the boy's books, used for his thoughts. Centred at 0,0.
+function study(kind, seed) {
+  let s = g('translate(-85,-62)', parchment(170, 124, seed));
+  const caption = t => note(0, 52, t, 15, 'middle');
+  if (kind === 'gears') {
+    s += g('translate(-26,-10)', cog(22, 12)) + dashCircle(-26, -10, 28) + g('translate(21,-10)', cog(13, 8)) + dashCircle(21, -10, 19);
+    s += arcArrow(-26, -10, 34, -160, -100, 1.6) + arcArrow(21, -10, 25, -20, -80, 1.6);
+    s += caption('one turneth another');
+  } else if (kind === 'pulley') {
+    s += timber(-58, -50, 116, 8);
+    s += ln(-14, -42, -14, -36, SEPIA, 1.4) + circ(-14, -28, 9, WOOD, 1.4, SEPIA) + peg(-14, -28, 2);
+    s += circ(-14, 4, 9, WOOD, 1.4, SEPIA) + peg(-14, 4, 2) + ln(-14, 13, -14, 18, SEPIA, 1.4);
+    s += rct(-30, 18, 32, 18, WOOD, 1.4, SEPIA) + hatchFill('M-30 27 h32 v9 h-32Z', 'hatch', .8);
+    s += ln(-23, -28, -23, 4, SEPIA, 1.3) + ln(-5, -28, -5, 4, SEPIA, 1.3) + pth('M-5 -28 Q-5 -40 6 -38 L36 18', 'none', 1.3, SEPIA);
+    s += arrow(44, 2, 44, 30, 1.6) + arrow(-42, 32, -42, 4, 1.6);
+    s += caption('pull light, lift heavy');
+  } else if (kind === 'roots') {
+    s += ln(-62, 0, 62, 0, SEPIA, 1.4);
+    s += timber(-4, -36, 8, 36) + circ(0, -44, 18, '#c7d9a0', 1.4, SEPIA) + hatchFill(halfDisc(0, -44, 18), 'hatch', .6);
+    s += pth('M-30 0 Q0 -10 30 0Z', '#b08758', 1.2, SEPIA) + hatchFill('M-30 0 Q0 -10 30 0Z', 'crossHatch', .8);
+    s += pth('M0 0 Q-8 14 -36 26 M0 0 Q-4 18 -14 34 M0 0 Q5 18 14 34 M0 0 Q10 14 38 24 M-20 16 l-8 10 M22 14 l10 8', 'none', 1.3, SEPIA);
+    s += arrow(-46, -26, -40, -6, 1.4) + arrow(46, -26, 40, -6, 1.4);
+    s += caption('feed the roots');
+  } else if (kind === 'sun') {
+    s += ln(-64, 26, 64, 26, SEPIA, 1.4);
+    s += pth('M-56 26 A58 58 0 0 1 56 26', 'none', 1.3, SEPIA, { 'stroke-dasharray': '4 4' });
+    for (let i = 0; i <= 4; i++) {
+      const a = Math.PI + i * Math.PI / 4, x = Math.cos(a) * 56, y = 26 + Math.sin(a) * 56;
+      s += circ(x, y, 5, i === 2 ? '#f0d47a' : 'none', 1.3, SEPIA);
+      for (let k = 0; k < 8; k++) s += ln(x + Math.cos(k * Math.PI / 4) * 7, y + Math.sin(k * Math.PI / 4) * 7, x + Math.cos(k * Math.PI / 4) * 10, y + Math.sin(k * Math.PI / 4) * 10, SEPIA, 1);
+    }
+    s += caption('the sun’s road');
+  } else if (kind === 'lever') {
+    s += pth('M18 22 L8 38 L28 38Z', WOOD, 1.4, SEPIA) + hatchFill('M18 22 L28 38 L18 38Z', 'hatch', .8);
+    s += g('rotate(-8 18 20)', rct(-62, 16, 124, 6, WOOD, 1.4, SEPIA));
+    s += rct(36, -6, 22, 18, WOOD, 1.4, SEPIA) + hatchFill('M36 3 h22 v9 h-22Z', 'hatch', .8);
+    s += arrow(-52, -20, -52, 8, 1.6);
+    s += dimLine(-60, 34, 16, 34) + dimLine(20, 34, 50, 34);
+    s += caption('a long arm lifteth much');
+  } else if (kind === 'seed') {
+    s += ln(-64, 20, 64, 20, SEPIA, 1.4);
+    s += ell(-46, 26, 6, 4, WOOD, 1.2, SEPIA);
+    s += pth('M0 20 Q-2 6 0 -2 M0 4 Q-8 -2 -12 2 Q-6 8 0 4 M0 -2 Q8 -8 12 -4 Q6 2 0 -2', '#c7d9a0', 1.2, SEPIA);
+    s += timber(43, -12, 6, 32) + circ(46, -22, 14, '#c7d9a0', 1.3, SEPIA);
+    s += arrow(-34, 8, -14, 8, 1.4) + arrow(14, 8, 28, 8, 1.4);
+    s += caption('in good time');
+  }
   return s;
 }
 
@@ -1001,7 +1232,7 @@ function sceneP1() {
 // Page 4: the sawmill by the river, given to the sawmill brother.
 function sceneP4() {
   let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none');
-  s += cloud(210, 110, 190) + cloud(800, 80, 250) + cloud(1090, 175, 150);
+  s += cloud(190, 110, 190) + cloud(560, 80, 220);
   s += hill(372, 40, 31, '#b3cd8f', '#7d9a60', 2);
   const r = rng(32);
   for (let i = 0; i < 22; i++) {
@@ -1018,7 +1249,8 @@ function sceneP4() {
     s += pth(`M${w[0]} ${w[1]} q${w[2] * .25} -10 ${w[2] * .5} 0 t${w[2] * .5} 0`, 'none', 2.5, '#d9ecf7');
   }
   // the mill and its wheel
-  s += g('translate(360,560) scale(1.15)', sawmill());
+  s += g('translate(360,560) scale(1.15)', sawmill({ marks: true }));
+  s += arrow(70, 556, 190, 590, 2.4) + arrow(110, 600, 210, 640, 2.4);
   s += pth('M228 640 q20 -18 40 0 q20 -18 40 0 q20 -18 40 0', 'none', 4, '#f3fafd') + pth('M240 656 q16 -12 32 0 q16 -12 32 0', 'none', 3, '#e1f0f8');
   // board shelters and logs
   s += shelter(740, 578, 180, 108) + shelter(955, 606, 220, 124);
@@ -1029,6 +1261,7 @@ function sceneP4() {
   // the sawmill brother, proud
   s += felledTree(900, 790, 330, 40) + stump(1170, 760, 22);
   s += g('translate(790,780) scale(1.08)', person(SAWYER, { arms: { L: 'hip', R: 'hip' }, face: { mouth: 'grin' } }));
+  s += g('translate(822,20) rotate(2) scale(.92)', millStudy());
   return s;
 }
 
@@ -1060,7 +1293,7 @@ function sceneP6() {
   s += g('translate(600,786) scale(1.18)', person(BOY, {
     arms: { L: 'hold', R: 'hold' }, tilt: -7,
     face: { brows: 'puzzled', mouth: 'puzzled' },
-    between: g('translate(2,-106)', bootsCat('held'))
+    between: g('translate(4,-104) scale(1.7)', bootsCat('held'))
   }));
   return s;
 }
@@ -1083,12 +1316,15 @@ function sceneP19() {
   s += hill(430, 34, 91, 'url(#hillSplit)', '#7d8a50', 2);
   s += pth('M-10 600 C300 584 900 596 1210 586 L1210 810 L-10 810Z', 'url(#groundSplit)', 2.5);
   // a gold dream-trail looping through the drifting pages
-  s += pth('M120 520 C160 300 330 180 470 150 C560 130 640 130 730 150 C880 190 1020 300 1080 520', 'none', 4, GOLD, { 'stroke-dasharray': '2 13' });
+  s += g('', dashCircle(600, 430, 380, 2) + circ(600, 430, 270, 'none', 1.4, SEPIA) + rct(220, 50, 760, 760, 'none', 1.4, SEPIA) +
+    [...Array(12).keys()].map(i => { const a = i * Math.PI / 6; return ln(600 + Math.cos(a) * 270, 430 + Math.sin(a) * 270, 600 + Math.cos(a) * 380, 430 + Math.sin(a) * 380, SEPIA, 1.2); }).join(''),
+    { opacity: .28 });
+  s += pth('M140 560 C110 400 200 200 330 120 C470 40 730 40 870 120 C1000 200 1090 400 1060 560', 'none', 4, GOLD, { 'stroke-dasharray': '2 13' });
   s += leafyTree(600, 660, 640, 19, 'summer', 'autumn');
   // drifting pages, each with a little picture of something he learned
-  const sheets = [[150, 430, 'gear'], [235, 280, 'pulley'], [370, 175, 'apple'], [830, 170, 'pig'], [965, 280, 'stars'], [1050, 430, 'wheel'], [90, 600, 'leaf'], [1110, 610, 'quill']];
+  const sheets = [[150, 300, 'gears', -6], [150, 500, 'lever', 4], [330, 110, 'sun', -3], [1050, 300, 'pulley', 5], [1050, 500, 'roots', -4], [870, 110, 'seed', 3]];
   sheets.forEach((p, i) => {
-    s += g(`translate(${p[0]},${p[1]})`, `<g class="drift" style="animation-delay:${-i * 1.3}s">${sheet(p[2], i)}</g>`);
+    s += g(`translate(${p[0]},${p[1]}) rotate(${p[3]}) scale(1.12)`, `<g class="drift" style="animation-delay:${-i * 1.3}s">${study(p[2], i + 10)}</g>`);
   });
   // falling autumn leaves on the right
   const r = rng(5);
@@ -1104,22 +1340,7 @@ function sceneP19() {
   // the younger boy on the summer side, the older boy on the autumn side
   s += g('translate(548,676) scale(-1.1,1.1)', boySit('read', false));
   s += g('translate(652,676) scale(1.1)', boySit('read', true));
-  s += g('translate(600,716) scale(.9)', bootsCat('curl'));
-  return s;
-}
-
-// A loose page from a book, with a tiny picture.
-function sheet(icon, i) {
-  let s = pth('M-34 -26 L34 -30 L36 26 L-32 30Z', '#fbf3dc', 2);
-  s += ln(-24, 18, 22, 16, '#9a7a55', 1.2) + ln(-24, 23, 14, 22, '#9a7a55', 1.2);
-  if (icon === 'gear') s += g('translate(0,-4)', cog(10, 8, '#c9962e'));
-  if (icon === 'pulley') s += circ(-6, -14, 7, '#c9962e', 1.6) + ln(-13, -14, -13, 8, INK, 1.4) + ln(1, -14, 1, 2, INK, 1.4) + rct(-4, 2, 10, 8, '#7a5230', 1.4);
-  if (icon === 'apple') s += circ(0, -2, 11, '#c8392f', 1.6) + pth('M0 -12 q6 -8 10 -4 q-4 6 -10 4Z', '#4a8636', 1.2);
-  if (icon === 'pig') s += ell(0, -2, 15, 10, '#f0a8a8', 1.6) + ell(-14, -4, 5, 4, '#e88f8f', 1.2) + rct(-8, 6, 4, 6, '#f0a8a8', 1) + rct(6, 6, 4, 6, '#f0a8a8', 1);
-  if (icon === 'stars') s += star4(-8, -8, 7) + star4(8, 2, 5) + star4(-2, 8, 4);
-  if (icon === 'wheel') s += circ(0, -2, 13, 'none', 2.5, '#7a5432') + ln(-13, -2, 13, -2, '#7a5432', 2) + ln(0, -15, 0, 11, '#7a5432', 2);
-  if (icon === 'leaf') s += pth('M-10 6 C-10 -10 6 -16 12 -14 C12 -4 4 8 -10 6Z M-10 6 L6 -8', '#6aa043', 1.4);
-  if (icon === 'quill') s += pth('M-12 10 C-4 -2 6 -12 14 -16 C10 -6 2 4 -12 10Z', '#fff', 1.4) + ln(-14, 12, 4, -6, INK, 1.2);
+  s += g('translate(604,736) scale(1.6)', bootsCat('curl'));
   return s;
 }
 
@@ -1134,19 +1355,19 @@ function sceneP27() {
   s += pth('M-10 560 C300 540 820 556 1210 544 L1210 810 L-10 810Z', '#8fbb58', 2.5);
   s += leafyTree(330, 650, 660, 27, 'summer');
   // the magic glow around Boots
-  s += circ(800, 560, 210, 'url(#magic)', 0, 'none');
-  s += pth('M690 690 C680 640 720 610 800 606 C880 604 920 640 912 690Z', '#9a9a8a', 3);
-  s += pth('M700 652 C740 630 780 640 820 628 C860 620 890 634 904 650 C880 642 840 646 800 650 C760 654 730 646 700 652Z', '#6a9a3c', 2);
+  s += circ(820, 500, 260, 'url(#magic)', 0, 'none');
+  s += pth('M690 700 C690 672 730 656 820 654 C910 652 950 672 950 700Z', '#9a9a8a', 3);
+  s += pth('M700 676 C740 662 790 668 830 660 C870 654 920 664 944 678 C900 672 860 676 820 678 C780 680 740 674 700 676Z', '#6a9a3c', 2);
   s += meadow(27, 0, 1200, 640, 800, 80, '#4f7d31', ['#ffffff', '#f3d34a', '#e8708a']);
   // the boy, astonished
   s += g('translate(436,680) scale(1.25)', boySit('shock', true));
   // the book tumbling through the air
   s += pth('M600 470 C620 420 650 400 690 396 M590 430 C602 390 630 366 668 360', 'none', 3, INK, { opacity: .5 });
-  s += g('translate(640,330)', `<g class="bob">${openBook(46)}</g>`);
-  s += g('translate(720,250) rotate(24)', pth('M-20 -14 L22 -16 L22 14 L-20 16Z', '#fbf3dc', 1.8) + ln(-12, -4, 14, -6, '#9a7a55', 1.2) + ln(-12, 4, 12, 3, '#9a7a55', 1.2));
+  s += g('translate(620,320)', `<g class="bob">${openBook(46)}</g>`);
+  s += g('translate(700,230) rotate(24)', pth('M-20 -14 L22 -16 L22 14 L-20 16Z', '#fbf3dc', 1.8) + ln(-12, -4, 14, -6, '#9a7a55', 1.2) + ln(-12, 4, 12, 3, '#9a7a55', 1.2));
   // Boots, sitting up very proudly
-  s += g('translate(806,640) scale(1.75)', bootsCat('sit', { eyes: 'bright' }));
-  const sp = [[700, 420, 12], [905, 455, 10], [745, 330, 8], [880, 360, 14], [940, 560, 8], [668, 540, 9]];
+  s += g('translate(822,668) scale(2.45)', bootsCat('sit', { eyes: 'bright' }));
+  const sp = [[690, 470, 12], [970, 470, 11], [740, 350, 9], [910, 330, 14], [1000, 610, 9], [660, 600, 10]];
   sp.forEach((p, i) => s += star4(p[0], p[1], p[2], GOLD, { class: 'twinkle', style: `animation-delay:${f(i * .4)}s` }));
   return s;
 }
@@ -1162,7 +1383,7 @@ function sceneCover() {
     const leaves = [[x0 + side * 70, cy - 70, -40], [x0 + side * 120, cy - 170, -20], [x0 + side * 200, cy - 225, 10], [x0 + side * 80, cy + 85, 200], [x0 + side * 140, cy + 180, 190], [x0 + side * 215, cy + 218, 170]];
     for (const l of leaves) s += g(`translate(${l[0]},${l[1]}) rotate(${side * l[2]}) scale(1.6)`, ivyLeaf());
   }
-  s += g(`translate(${cx - R - 150},${cy + 260})`, cog(30, 12, '#c9962e') + circ(0, 0, 10, '#2b4a8b', 2));
+  s += g(`translate(${cx - R - 150},${cy + 260})`, cog(30, 12, '#e3c47a') + dashCircle(0, 0, 40) + centreMark(0, 0, 48));
   s += g(`translate(${cx + R + 150},${cy + 262}) rotate(-8)`, openBook(36));
   // the roundel
   s += `<clipPath id="coverClip"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath>`;
@@ -1171,10 +1392,10 @@ function sceneCover() {
   inner += hill(520, 22, 41, '#b3cd8f', '#7d9a60', 2);
   inner += g('translate(830,560) scale(.32)', farmhouse({}));
   inner += pth('M-10 600 C300 584 900 596 1210 586 L1210 810 L-10 810Z', '#97bd62', 2.5);
-  inner += leafyTree(520, 680, 560, 33, 'spring');
+  inner += leafyTree(470, 680, 560, 33, 'spring');
   inner += meadow(41, 280, 920, 640, 780, 50, '#5f8a3a', ['#ffffff', '#f3d34a', '#e8708a']);
-  inner += g('translate(600,700) scale(1.1)', boySit('read', false));
-  inner += g('translate(752,712) scale(.9)', bootsCat('curl'));
+  inner += g('translate(530,690) scale(1.1)', boySit('read', false));
+  inner += g('translate(706,716) scale(1.4)', bootsCat('curl'));
   s += `<g clip-path="url(#coverClip)">${inner}</g>`;
   s += circ(cx, cy, R + 12, 'none', 24, GOLD) + circ(cx, cy, R, 'none', 2.5) + circ(cx, cy, R + 24, 'none', 2.5);
   for (let i = 0; i < 24; i++) {
@@ -1195,7 +1416,7 @@ function sceneEnd() {
   s += pth('M640 660 C760 640 860 590 980 560 C1060 542 1140 534 1210 530', 'none', 12, '#c9b48a', { opacity: .75 });
   s += pth('M-10 700 C200 620 420 600 600 610 C760 618 900 660 1210 720 L1210 810 L-10 810Z', '#2f4a2c', 2.5);
   s += meadow(78, 0, 1200, 680, 800, 40, '#1f3420', null);
-  s += g('translate(560,640) scale(2.1)', bootsCat('sit', { eyes: 'smug' }));
+  s += g('translate(560,650) scale(2.6)', bootsCat('sit', { eyes: 'smug' }));
   return s;
 }
 
@@ -1295,15 +1516,15 @@ function borderSVG(L, page) {
 // Boots, watching from the margin. He always knows a little more than he lets on.
 function marginBoots(L, page) {
   const pose = page.margin || 'sit';
-  const B = L.B, sc = B * 1.8 / 100;
-  const x = L.pw - L.inR - B * 1.3, y = L.ph - L.inR;
+  const B = L.B, sc = B * 2.6 / 100;
+  const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
   if (pose === 'none') return '';
   if (pose === 'prints') {
     return pawPrints(L.pw - L.inR - B * .4, L.ph - L.inR - B * .3, L.picx + L.picw - B * .5, L.picy + L.pich - B * .25, 6, B * .32);
   }
   if (pose === 'smug') return g(`translate(${f(x)},${f(y)}) scale(${f(sc)})`, bootsCat('sit', { eyes: 'smug' }));
-  if (pose === 'curl') return g(`translate(${f(x - B * .2)},${f(y)}) scale(${f(sc * 1.2)})`, bootsCat('curl'));
-  if (pose === 'peek') return g(`translate(${f(x)},${f(y)}) scale(${f(sc * 1.3)})`, bootsCat('peek'));
+  if (pose === 'curl') return g(`translate(${f(x - B * .4)},${f(y)}) scale(${f(sc * 1.15)})`, bootsCat('curl'));
+  if (pose === 'peek') return g(`translate(${f(x)},${f(y - B * .3)}) scale(${f(sc * 1.25)})`, bootsCat('peek'));
   if (pose === 'tail') return g(`translate(${f(x + B * .2)},${f(y)}) scale(${f(sc * 1.1)})`, bootsCat('tail'));
   return g(`translate(${f(x)},${f(y)}) scale(${f(sc)})`, bootsCat(pose));
 }
@@ -1422,8 +1643,8 @@ function computeLayout() {
     pw: picw + 2 * inR + 2 * pad, ph: stackH
   };
   stack.picx = inR + pad; stack.picy = inR + pad;
-  stack.wx = inR + pad + B * .8; stack.wy = stack.picy + pich + pad * .5;
-  stack.ww = stack.pw - 2 * stack.wx; stack.wh = stack.ph - inR - stack.wy - pad;
+  stack.wx = inR + pad + B * .6; stack.wy = stack.picy + pich + pad * .5;
+  stack.ww = stack.pw - stack.wx - (inR + pad + B * 2.4); stack.wh = stack.ph - inR - stack.wy - pad;
 
   // Spread: picture on the left, words on the right.
   let spich = ah - 2 * inR - 2 * pad, spicw = spich * 1.5;
@@ -1442,7 +1663,7 @@ function computeLayout() {
   };
   spread.picx = inR + pad; spread.picy = inR + pad;
   spread.wx = spread.picx + spicw + pad * 1.6; spread.wy = inR + pad;
-  spread.ww = textW - pad * .6; spread.wh = spich - B * 1.6;
+  spread.ww = textW - pad * .6; spread.wh = spich - B * 2.8;
 
   const L = (spread.picw * spread.pich > stack.picw * stack.pich * 1.05 && textW >= sfs * 8) ? spread : stack;
   L.left = (W - L.pw) / 2; L.top = (H - L.ph) / 2;
