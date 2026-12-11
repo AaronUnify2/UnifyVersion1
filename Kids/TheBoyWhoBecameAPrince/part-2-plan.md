@@ -1,0 +1,107 @@
+# The Boy Who Became a Prince — Part Two, what's left
+
+Working notes so the plan isn't lost while Part One is being edited.
+
+## Where things stand
+
+- **Done and live:** the cover, the Spring chapter page and pages 1–18.
+- **Phase 3 (next):** pages 19–20 (the end of Spring), the Summer chapter page and pages 21–30.
+- **Phase 4 (after):**
+  - the Autumn chapter page, pages 31–43 and the end page;
+  - Part Two added to the contents page (`index.html`), and Part One's "Next: Part Two" linked;
+  - a final read-through on the tablet.
+- **Not in the contents page yet.** Part Two stays out of `index.html` until it's finished.
+
+## Rules every page follows
+
+- **Every page has:**
+  - a main picture;
+  - a second picture in the technical-drawing style, with labels at size 22–25;
+  - things to tap;
+  - a crowned robin standing on something, never floating.
+- **Boots:**
+  - walks upright in his boots, with the big drawstring bag, when he's out in the kingdom;
+  - sits like a cat at home under the tree.
+- **The princess** is a young woman of about the young man's age.
+- **Taps:** none inside the second pictures. Small things get a bigger invisible area so a finger can find them.
+- **Text:** silent, swipe to turn, no "Can you find…" prompts, and Aaron's words exactly as written.
+- **Checks before each phase goes live:**
+  - a close-up review of every picture and second picture;
+  - every tap tested;
+  - all pages turned with no errors;
+  - landscape tablet, portrait tablet and phone;
+  - reduced motion;
+  - the bookmark.
+
+## Phase 3, page by page
+
+Pieces already built that come back:
+
+- **The tower view** (`towerView`) already draws teal, green or blue rivers.
+- **The kingdom map** (`kingdomMap`) can colour its rivers. It needs a new trail along the river from the farm to the palace.
+- **From the palace pages:**
+  - the great hall and the feast table;
+  - the same five lords and ladies, told apart by their hats;
+  - the king and the princess;
+  - the leaning and whispering poses;
+  - the turkey thought bubbles, which come back as fish.
+
+| Page | Text (short) | Picture | Taps | Second picture |
+|---|---|---|---|---|
+| 19 | Woodcutters on the mountain | The king at his tower window with a brass telescope. A big round magnified view shows the northern mountain: woodcutters, a few patches of stumps, a log sliding down. | "chop, chop": the axes swing and a tree tips over; the telescope slides out | **How a Telescope Works:** two lenses, the light lines crossing, the far tree drawn upside down and then the right way up |
+| 20 | The rivers turning green | The same tower view as page 18 with green rivers, and the king frowning at his window | "hmm…": he strokes his beard; the green water ripples | **Why Rivers Turn Green**, from the king's books: a river cut in half, too many carp stirring up the mud and eating the water plants |
+| Summer chapter page | — | Same layout as the Spring page: a summer sun, a river with reeds and dragonflies, and a carp leaping | The carp jumps; the sun beams | — |
+| 21 | Rivers full of carp, green as pea soup | A crowded green river by the farm, packed with carp; the young man small on the bank | "bloop!" bubbles; a carp flips | **A Carp, Measured:** whiskers, scales and fins, and how long it is in paws |
+| 22 | Boots picked a bundle of fresh herbs… | Boots in a sunny meadow with an armful of herbs; bees and butterflies | Boots sniffs: "mmm"; the bees buzz round | **Herbs for a Fish:** dill, parsley, fennel and thyme, drawn like an old herbal |
+| 23 | …dipped his bag in the river like a net | Boots on the bank lifting the dripping bag, a big golden carp flipping its tail out | "splash!"; the carp flips; drips fall | **A Bag Is a Net:** water runs out through the weave and the fish stays in |
+| 24 | Off to the palace again: "A gift for Your Majesty…" | The kingdom map with green rivers and a paw-print trail along the river to the palace. A round inset shows the throne room, with Boots bowing and the carp, so the gift line is pictured. | The trail prints itself while a tiny Boots marches along it; Boots bows in the inset | **Gifts for the King:** I turkey ✓, II carp ✓, III ? |
+| 25 | The princess giggled; the carp on a silver platter with herbs | The great hall: the princess giggling, the carp on a gleaming silver platter with page 22's herbs, Boots proud | Giggle; the platter gleams; steam | **How to Garnish a Fish:** platter, carp, herbs, shine, in numbered steps |
+| 26 | The lords and ladies decided to serve fish too | The same five lords and ladies as pages 16–17, leaning in and nodding, the king eating carp | They nod in turn; fish bubbles pop up | **Turkey, then Fish:** each noble with a turkey tick and a fish tick (echoes page 17) |
+| 27 | Halls all over the kingdom feasting on fish | A bird's-eye view of the city with some roofs lifted off, each hall full of tables and fish | Tap a roof and it lifts to peek inside | **A Hall Cut Open:** one hall drawn in section, with kitchen, table and chimney |
+| 28 | The rivers turning clear and blue again | Page 18's tower view again, now with sparkling blue rivers | Sparkles run down the rivers; the lamp climbs the tower | **Before and After:** the green river and the blue river side by side |
+| 29 | Everyone eating carp, the rivers clean again | A clear river close up, cut in half like page 20: a few happy fish, water plants back, a kingfisher | Fish swim; reeds sway | **Fewer Carp, Clearer Water:** page 20's drawing finished, with the mud settled and the plants regrown |
+| 30 | The king wondered whether Boots had known all along | The king in his tower library, an open book (the carp page) and a small knowing smile; far off through the window, a tiny Boots on the road | His smile grows; he turns a page | **Boots's Plan:** page 1's plan scroll returns, with its "?" step opened to show turkey ✓ and carp ✓, and one "?" left for autumn |
+
+**New things to draw for Phase 3:**
+
+- **Animals:** carp, including a shiny gold one for page 23, plus bees, dragonflies and a kingfisher.
+- **Water:** river water both green and clear, reeds and water plants.
+- **The herbs:** dill, parsley, fennel and thyme.
+- **For the king:** his telescope and the window he looks out of.
+- **The woodcutters.**
+- **The feast:** the silver platter and the lift-off roofs on the halls.
+- **The Summer chapter page.**
+- **The river pages' paper (21–23, 29):** reeds and fish in the border, with the paper tint turning from green to clear blue as the rivers do.
+
+**To check with Aaron before drawing:** the woodcutters come back on page 41, when half the mountain has been cleared.
+
+- Are they anyone in particular in Parts Three and Four?
+- Should they look cheerful, busy or a little worrying?
+
+## Phase 4, in brief
+
+Taken from the design agreed at the start of Part Two:
+
+| Page | Picture |
+|---|---|
+| 31 | Harvest carts streaming through the city gate (the portcullis winch) |
+| 32 | A dark grain store with two glowing eyes |
+| 33 | Boots hauling his bulging bag up the palace steps |
+| 34 | Everyone craning in |
+| 35 | Rat tails spilling out of the bag, shocked faces |
+| 36 | The big funny pause |
+| 37 | Boots explains, with an inset of rats nibbling the sacks |
+| 38 | The king's smile breaking through |
+| 39 | Bakers staggering under an enormous loaf (the windmill as the second picture) |
+| 40 | The lords and ladies heading home, each with a cat |
+| 41 | The tower view with the mountain half bare |
+| 42 | The king serious in his library, the princess listening |
+| 43 | The map with a route north to the farm |
+| End | Boots and the young man under the tree at dusk, the royal coach far off on the road, and the plan with every step ticked |
+
+- **The rats** stay alive and silly.
+- **The pauses:** pages 33–36 are suspense pages, so keep them clean and let the page turn do the work.
+
+## Keeping Part One and Part Two in step
+
+Part Two shares Part One's page turning, menu, full-screen button, night light, bookmark and margin Boots. Any change made to those in Part One gets copied into Part Two as well.
