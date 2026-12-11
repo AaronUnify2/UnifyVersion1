@@ -150,7 +150,15 @@
   .chip:disabled { opacity: .25; cursor: default; }
   .chip svg { width: 18px; height: 18px; }
   .chip.small { width: 30px; height: 30px; font-size: 18px; border-color: rgba(214, 176, 92, .3); }
-  .midbar { display: flex; align-items: center; gap: 12px; }
+  .chip[hidden] { display: none; }
+  .midbar { display: flex; align-items: center; gap: 12px; position: absolute; left: 50%; transform: translateX(-50%); }
+  .sidebar { display: flex; align-items: center; gap: 8px; }
+  #full .shrink, body.full #full .grow { display: none; }
+  body.full #full .shrink { display: inline; }
+  @media (max-width: 440px) {
+    .midbar { gap: 6px; position: static; transform: none; }
+    #pageno { min-width: 0; font-size: 13px; letter-spacing: .04em; }
+  }
   #pageno { min-width: 8.5em; text-align: center; font-variant: small-caps; letter-spacing: .08em; font-size: 14px; color: rgba(233, 216, 176, .8); }
   body.bedtime #lamp { background: rgba(255, 190, 90, .25); border-color: rgba(255, 200, 110, .8); }
 
@@ -787,7 +795,10 @@
     <span id="pageno" aria-live="polite"></span>
     <button class="chip small" id="next" aria-label="Next page">&#8250;</button>
   </div>
-  <button class="chip" id="lamp" aria-pressed="false" aria-label="Bedtime light"><svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.5A7.5 7.5 0 0 1 15 3z" fill="currentColor"/></svg></button>
+  <div class="sidebar">
+    <button class="chip" id="full" hidden aria-pressed="false" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="grow" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="shrink" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+    <button class="chip" id="lamp" aria-pressed="false" aria-label="Bedtime light"><svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.5A7.5 7.5 0 0 1 15 3z" fill="currentColor"/></svg></button>
+  </div>
 </div>
 <div id="stage"></div>
 <div id="night"></div>
@@ -5905,6 +5916,29 @@ function setBedtime(on) {
 }
 lamp.addEventListener('click', () => setBedtime(!document.body.classList.contains('bedtime')));
 setBedtime(readStore(BEDTIME_KEY) === '1');
+
+// Full screen, to hide the browser's bars while reading. The button only
+// appears where the browser allows it (iPads and Android do; iPhones don't).
+const fullBtn = document.getElementById('full');
+const root = document.documentElement;
+function inFullScreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function markFullScreen() {
+  const on = inFullScreen();
+  document.body.classList.toggle('full', on);
+  fullBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  fullBtn.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
+}
+if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+  fullBtn.hidden = false;
+  fullBtn.addEventListener('click', () => {
+    let asked;
+    if (inFullScreen()) asked = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+    else asked = root.requestFullscreen ? root.requestFullscreen() : root.webkitRequestFullscreen();
+    if (asked && asked.catch) asked.catch(() => { /* the browser said no: carry on as we are */ });
+  });
+  document.addEventListener('fullscreenchange', markFullScreen);
+  document.addEventListener('webkitfullscreenchange', markFullScreen);
+}
 
 let wakeLock = null, wakeWanted = false, wakeAsking = false;
 async function keepAwake() {
