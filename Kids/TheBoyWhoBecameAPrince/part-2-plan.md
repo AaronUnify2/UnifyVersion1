@@ -4,9 +4,8 @@ Working notes so the plan isn't lost while Part One is being edited.
 
 ## Where things stand
 
-- **Done and live:** the cover, the Spring chapter page and pages 1–18.
-- **Phase 3 (next):** pages 19–20 (the end of Spring), the Summer chapter page and pages 21–30.
-- **Phase 4 (after):**
+- **Done and live:** the cover, the Spring chapter page, pages 1–18, the Summer chapter page and pages 19–30 (Phase 3).
+- **Phase 4 (next):**
   - the Autumn chapter page, pages 31–43 and the end page;
   - Part Two added to the contents page (`index.html`), and Part One's "Next: Part Two" linked;
   - a final read-through on the tablet.
@@ -33,7 +32,7 @@ Working notes so the plan isn't lost while Part One is being edited.
   - reduced motion;
   - the bookmark.
 
-## Phase 3, page by page
+## Phase 3, page by page (done)
 
 Pieces already built that come back:
 
@@ -57,8 +56,8 @@ Pieces already built that come back:
 | 24 | Off to the palace again: "A gift for Your Majesty…" | The kingdom map with green rivers and a paw-print trail along the river to the palace. A round inset shows the throne room, with Boots bowing and the carp, so the gift line is pictured. | The trail prints itself while a tiny Boots marches along it; Boots bows in the inset | **Gifts for the King:** I turkey ✓, II carp ✓, III ? |
 | 25 | The princess giggled; the carp on a silver platter with herbs | The great hall: the princess giggling, the carp on a gleaming silver platter with page 22's herbs, Boots proud | Giggle; the platter gleams; steam | **How to Garnish a Fish:** platter, carp, herbs, shine, in numbered steps |
 | 26 | The lords and ladies decided to serve fish too | The same five lords and ladies as pages 16–17, leaning in and nodding, the king eating carp | They nod in turn; fish bubbles pop up | **Turkey, then Fish:** each noble with a turkey tick and a fish tick (echoes page 17) |
-| 27 | Halls all over the kingdom feasting on fish | A bird's-eye view of the city with some roofs lifted off, each hall full of tables and fish | Tap a roof and it lifts to peek inside | **A Hall Cut Open:** one hall drawn in section, with kitchen, table and chimney |
-| 28 | The rivers turning clear and blue again | Page 18's tower view again, now with sparkling blue rivers | Sparkles run down the rivers; the lamp climbs the tower | **Before and After:** the green river and the blue river side by side |
+| 27 | Halls all over the kingdom feasting on fish | A bird's-eye view of the five lords' and ladies' halls, each with its owner's hat on the gable, two with their roofs lifted off to show the fish feasts; servants carry more fish along the street | Tap a hall and its roof lifts off, or goes back on | **A Hall Cut Open:** one hall with its roof lifted off: the host, a warm fire, and fish for everyone |
+| 28 | The rivers turning clear and blue again | Page 18's tower view again on a golden afternoon, with blue rivers and the king smiling at his window | Sparkles run down the rivers; the lamp climbs the tower | **Green, then Blue:** the green river and the blue river side by side |
 | 29 | Everyone eating carp, the rivers clean again | A clear river close up, cut in half like page 20: a few happy fish, water plants back, a kingfisher | Fish swim; reeds sway | **Fewer Carp, Clearer Water:** page 20's drawing finished, with the mud settled and the plants regrown |
 | 30 | The king wondered whether Boots had known all along | The king in his tower library, an open book (the carp page) and a small knowing smile; far off through the window, a tiny Boots on the road | His smile grows; he turns a page | **Boots's Plan:** page 1's plan scroll returns, with its "?" step opened to show turkey ✓ and carp ✓, and one "?" left for autumn |
 
@@ -71,12 +70,12 @@ Pieces already built that come back:
 - **The woodcutters.**
 - **The feast:** the silver platter and the lift-off roofs on the halls.
 - **The Summer chapter page.**
-- **The river pages' paper (21–23, 29):** reeds and fish in the border, with the paper tint turning from green to clear blue as the rivers do.
+- **The river pages' paper (21, 23 and 29):** bulrushes and fish in the border, on green-tinted paper while the rivers are green (`river`) and blue-tinted once they're clear (`clear`).
 
-**To check with Aaron before drawing:** the woodcutters come back on page 41, when half the mountain has been cleared.
+**The woodcutters (decided with Aaron):** they come back on page 41, when half the mountain has been cleared.
 
-- Are they anyone in particular in Parts Three and Four?
-- Should they look cheerful, busy or a little worrying?
+- They look a little worrying: stern and busy, with a foreman in a tall black hat and carts hauling the logs away.
+- No clue yet about who they are in Parts Three and Four: they're just woodcutters for now.
 
 ## Phase 4, in brief
 
