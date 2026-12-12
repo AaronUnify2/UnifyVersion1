@@ -643,8 +643,10 @@
   .winking .alteyes { animation: altShow .9s ease-in-out; }
   .peeking .alteyes { animation: altShow 1.9s ease-in-out; }
   @keyframes altShow { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
-  .looking .lookround { animation: lookRound 2.6s ease-in-out; }
-  @keyframes lookRound { 0%, 100% { transform: none; } 12%, 80% { transform: scaleX(-1); } }
+  .swirlglow, .thingpic { transform-box: fill-box; transform-origin: center; }
+  .whirling .swirlglow { animation: glowPulse .6s ease-in-out 2 alternate; }
+  .glint .thingpic { animation: glowPulse .4s ease-in-out 2 alternate; }
+  @keyframes glowPulse { to { transform: scale(1.35); } }
   .proudly .proud { animation: proud .5s ease-in-out 2 alternate; }
   @keyframes proud { to { transform: translateY(-6px) scale(1.06); } }
   .starburst { animation: starBurst 1.5s ease-out both; }
@@ -1650,7 +1652,7 @@ function person(sp, o = {}) {
 }
 
 // The boy sitting on the ground, facing right, with his back to the left.
-// mode: read | shock. older: a few years on (taller, smaller head).
+// mode: read | blink | ask | shock. older: a few years on (taller, smaller head).
 function boySit(mode, older) {
   const sp = BOY, hs = older ? .86 : 1;
   let s = '';
@@ -1674,6 +1676,9 @@ function boySit(mode, older) {
     book = g('translate(45,-68) rotate(-8)', openBook(24));
   } else if (mode === 'blink') {
     arms = [[[sx - 22, sy + 6], [sx - 18, sy + 40], [10, -30]], [[sx + 22, sy + 6], [sx + 36, sy + 34], [24, -36]]];
+  } else if (mode === 'ask') {
+    // leaning on one hand, the other held out to Boots, palm up
+    arms = [[[sx - 22, sy + 6], [sx - 34, sy + 40], [sx - 40, -8]], [[sx + 22, sy + 6], [sx + 52, sy + 26], [sx + 86, sy + 12]]];
   } else {
     arms = [[[sx - 22, sy + 6], [sx - 46, sy - 14], [sx - 54, sy - 44]], [[sx + 22, sy + 6], [sx + 48, sy - 12], [sx + 58, sy - 42]]];
   }
@@ -1685,10 +1690,11 @@ function boySit(mode, older) {
   }
   const r = sp.headR * hs;
   const hx = sx + (mode === 'read' ? 6 : -2), hy = sy - r * 1.02;
-  const expr = mode === 'read' ? { eyes: 'down', mouth: 'smile' } : mode === 'blink' ? { eyes: 'wide', brows: 'puzzled', mouth: 'small' } : { eyes: 'wide', brows: 'shock', mouth: 'O' };
+  const expr = mode === 'read' ? { eyes: 'down', mouth: 'smile' } : mode === 'blink' ? { eyes: 'wide', brows: 'puzzled', mouth: 'small' } :
+    mode === 'ask' ? { eyes: 'open', brows: 'puzzled', mouth: 'small' } : { eyes: 'wide', brows: 'shock', mouth: 'O' };
   let hd = head(sp, hx, hy, r, expr);
   if (mode === 'blink') hd += `<g class="blinklid">${head(sp, hx, hy, r, { eyes: 'closed', brows: 'puzzled', mouth: 'small' })}</g>`;
-  s += mode === 'read' ? g(`rotate(10 ${hx} ${hy + r})`, hd) : g(`rotate(-8 ${hx} ${hy + r})`, hd);
+  s += mode === 'read' ? g(`rotate(10 ${hx} ${hy + r})`, hd) : mode === 'ask' ? g(`rotate(6 ${hx} ${hy + r})`, hd) : g(`rotate(-8 ${hx} ${hy + r})`, hd);
   return older ? g('scale(1.26)', s) : s;
 }
 
@@ -3802,7 +3808,7 @@ function sceneP24() {
   return s;
 }
 
-/* ---------- Pages 25 to 29: under his tree ---------- */
+/* ---------- Pages 25 to 30: under his tree ---------- */
 
 // The boy a few years on: taller, with a slightly smaller head for his height.
 const BOY_OLDER = Object.assign({}, BOY, { H: 236, headR: 23 });
@@ -3842,20 +3848,95 @@ function sceneP25() {
   return s;
 }
 
-// Page 26: a voice! The boy looks everywhere but the right place.
-// Tap him and he turns to look the other way; tap Boots and he opens one eye.
-function sceneP26() {
+// Page 26: everything he has learned swirls up out of his book and round
+// and round, into a glowing light: something new. This is where the magic
+// begins. The pictures in the swirl are the things from earlier pages; add
+// to SWIRL_THINGS (outermost first) to put more in.
+// Tap a picture and it says what it is; tap the light and it flares.
+const SWIRL = { x: 700, y: 296, r0: 262, r1: 66, turns: 1.25, a0: 168 };
+
+const SWIRL_THINGS = [
+  ['books', () => g('translate(-6,4) rotate(-8)', openBook(40, '#2b4a8b')) + g('translate(18,-30) rotate(14)', closedBook(46, 16, '#8e2f2a'))],
+  ['sunshine', () => {
+    let s = '';
+    for (let i = 0; i < 10; i++) s += g(`rotate(${i * 36} -12 -18)`, ln(-12, -46, -12, -56, '#e8a630', 3));
+    s += circ(-12, -18, 24, '#ffd24a', 2, SEPIA);
+    for (let i = 0; i < 7; i++) s += pth(`M${-30 + i * 10} 44 q${(i % 2 ? 4 : -4)} -16 ${(i % 2 ? -2 : 2)} -30`, 'none', 3.4, '#5f8a3a');
+    return s + arrow(14, 0, 22, 18, 1.6);
+  }],
+  ['trees', () => appleTree(0, 52, 104, 7)],
+  ['cows', () => cow(0, 46, .62)],
+  ['pigs', () => g('translate(14,30) scale(.36)', pig(true))],
+  ['hens', () => hen(-14, 26, 1.4, false) + hen(20, 34, 1.1, true, '#c98a4a')],
+  ['the river', () => g('translate(0,-6)', waterWheel(34)) + pth('M-50 34 q12 -8 25 0 t25 0 t25 0 t25 0', 'none', 4, '#5b9ec9') + pth('M-40 44 q10 -6 20 0 t20 0 t20 0 t20 0', 'none', 3, '#a8d0ea')],
+  ['cogs', () => g('translate(-12,6)', cog(26, 10, '#e3c47a')) + g('translate(28,-24)', cog(14, 6, '#e3c47a'))],
+  ['saws', () => sawBlade(30)]
+];
+
+function swirlPoint(t) {
+  const W = SWIRL, k = Math.log(W.r0 / W.r1) / (W.turns * Math.PI * 2);
+  // it winds clockwise: out by the boy, over the top, and in to the light
+  const a = W.a0 * Math.PI / 180 + t, r = W.r0 * Math.exp(-k * t);
+  return [W.x + Math.cos(a) * r, W.y + Math.sin(a) * r, r];
+}
+
+function sceneSwirl() {
+  const W = SWIRL;
   let s = underTree();
-  s += g('translate(640,716) rotate(8)', openBook(40));
-  const boy = g('scale(1.25)', person(BOY_OLDER, { arms: { L: 'ear', R: 'hip' }, tilt: -12, face: { brows: 'puzzled', mouth: 'puzzled' } }));
-  s += `<g data-tap="look" data-px="470" data-py="420">${g('translate(470,742)', `<g class="lookround">${boy}</g>`)}</g>`;
-  s += haloNote(400, 300, '?', 110) + haloNote(560, 360, '?', 60, 12);
-  s += `<g data-tap="peek">${g('translate(822,668) scale(2.45)', bootsCat('sit', { eyes: 'closed', altEyes: 'wink' }))}</g>`;
-  for (let i = 0; i < 3; i++) s += pth(`M${700 - i * 26} ${470 - i * 22} q-30 26 0 56`, 'none', 3, SEPIA, { opacity: .55 - i * .12 });
+  // the evening light goes golden around the swirl
+  s += circ(W.x, W.y, 360, 'url(#magic)', 0, 'none', { opacity: .6 });
+  // a golden trail rises from the book on his lap
+  const trail = 'M478 628 C462 560 440 480 440 340';
+  s += pth(trail, 'none', 16, '#fff4c0', { opacity: .45, 'stroke-linecap': 'round' }) + pth(trail, 'none', 5, GOLD, { 'stroke-dasharray': '2 14' });
+  // the swirl turns slowly, its arms drawing in towards the light; its
+  // invisible ring keeps it turning about the light, and each picture
+  // turns back the other way so that it stays upright
+  let sw = circ(W.x, W.y, W.r0 + 70, 'none', 0, 'none');
+  let d = '';
+  const tEnd = W.turns * Math.PI * 2;
+  for (let i = 0; i <= 120; i++) {
+    const [x, y] = swirlPoint(-.35 + (tEnd + .35) * i / 120);
+    d += `${i ? 'L' : 'M'}${f(x)} ${f(y)} `;
+  }
+  // a ribbon of light, with golden dots along it
+  sw += pth(d, 'none', 20, '#fff4c0', { opacity: .45, 'stroke-linecap': 'round' }) + pth(d, 'none', 6, GOLD, { 'stroke-dasharray': '2 15' });
+  const n = SWIRL_THINGS.length;
+  SWIRL_THINGS.forEach(([name, draw], i) => {
+    const [x, y, r] = swirlPoint(i / (n - .4) * tEnd);
+    const k = .82 + .7 * (r - W.r1) / (W.r0 - W.r1);
+    const pic = circ(0, 0, 70, 'url(#magic)', 0, 'none') + draw();
+    sw += `<g data-tap="thing" data-name="${name}!"${i ? ' data-hint="no"' : ''}>${g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, `<g class="spin slow"><g class="thingpic">${pic}</g></g>`)}</g>`;
+  });
+  // in the middle, the glowing something he can't quite see yet: its wide
+  // glow sits behind the swirl, so the little pictures there can be tapped
+  s += circ(W.x, W.y, 130, 'url(#magic)', 0, 'none') + circ(W.x, W.y, 70, 'url(#magic)', 0, 'none');
+  s += `<g class="spin slow rev">${sw}</g>`;
+  let glow = circ(W.x, W.y, 34, 'url(#magic)', 0, 'none') + circ(W.x, W.y, 18, '#fffdf0', 0, 'none');
+  glow += star4(W.x, W.y, 46, '#fff8d8', { class: 'twinkle' });
+  s += `<g data-tap="swirl" data-px="${W.x}" data-py="${W.y}"><g class="swirlglow">${glow}</g></g>`;
+  // the boy gazes up at it, and so does Boots
+  s += g('translate(400,684) scale(1.45)', boyLean(false, { older: true, gaze: true }));
+  s += `<g data-tap="wink">${g('translate(822,668) scale(2.45)', bootsCat('sit', { eyes: 'up', tilt: -10, altEyes: 'wink' }))}</g>`;
   return s;
 }
 
-// Page 28: nose to nose, the boy's eyes as big as saucers. Tap and Boots
+// Page 27: he turns to Boots and asks what he should do. Boots seems to be
+// dozing, just as any cat would.
+// Tap the boy and he asks again; tap Boots and he opens one eye.
+function sceneAsk() {
+  let s = underTree();
+  // the last of the golden light, fading in the sky
+  s += circ(SWIRL.x, SWIRL.y, 120, 'url(#magic)', 0, 'none', { opacity: .7 });
+  const sp = [[690, 250, 16], [610, 190, 9], [780, 170, 11], [560, 320, 8]];
+  sp.forEach((q, i) => s += star4(q[0], q[1], q[2], GOLD, { class: 'twinkle', style: `animation-delay:${f(i * .6)}s` }));
+  s += g('translate(632,722) rotate(8)', openBook(40, '#2b4a8b'));
+  s += `<g data-tap="askboy" data-px="470" data-py="400">${g('translate(436,680) scale(1.25)', boySit('ask', true))}</g>`;
+  s += haloNote(560, 420, '?', 70, 10);
+  s += `<g data-tap="peek">${g('translate(822,668) scale(2.45)', bootsCat('sit', { eyes: 'closed', altEyes: 'wink' }))}</g>`;
+  return s;
+}
+
+// Page 29 (sceneP28, named before the swirl page came in): nose to nose, the boy's eyes as big as saucers. Tap and Boots
 // leans in to bump heads with him: boop!
 function sceneP28() {
   let s = rct(0, 0, 1200, 800, 'url(#skyGold)', 0, 'none');
@@ -3875,7 +3956,7 @@ function sceneP28() {
   return s;
 }
 
-// Page 29: Boots licks his paw, terribly pleased with himself; the boy blinks.
+// Page 30 (sceneP29): Boots licks his paw, terribly pleased with himself; the boy blinks.
 // Tap the boy and he blinks again; tap Boots and he licks his paw again.
 function sceneP29() {
   let s = underTree();
@@ -3888,7 +3969,7 @@ function sceneP29() {
   return s;
 }
 
-// Page 27: Boots sits up proudly, and the boy's book tumbles from his hands.
+// Page 28 (sceneP27): Boots answers! He sits up proudly, and the boy's book tumbles from his hands.
 // Tap Boots and he bursts into sparkles; tap the boy and he jumps.
 function sceneP27() {
   let s = rct(0, 0, 1200, 800, 'url(#skyGold)', 0, 'none');
@@ -5484,18 +5565,30 @@ function tapWink(c) {
   c.later(() => c.sparks(835, 479, 6, ['#fff4c0', '#f0d47a', '#ffffff'], 46, 1), 150);
 }
 
-// Page 26: the boy turns round to look the other way, still puzzled.
-function tapLook(c) {
-  c.once(c.el, 'looking', 2600);
-  c.pop(+c.el.dataset.px, +c.el.dataset.py, 'hmm?', 34, 450);
+// Page 26: a picture in the swirl glows and says what it is.
+function tapThing(c) {
+  c.once(c.el, 'glint', 900);
+  const [x, y] = topOf(c);
+  c.pop(x, y - 4, c.el.dataset.name, 30);
 }
 
-// Page 26: Boots opens one eye, cheekily, then shuts it again.
+// Page 26: the light in the middle of the swirl flares up and sparkles.
+function tapSwirl(c) {
+  c.once(c.el, 'whirling', 1300);
+  c.sparks(+c.el.dataset.px, +c.el.dataset.py, 16, ['#fff4c0', '#f0d47a', '#ffffff'], 170, 2.8);
+}
+
+// Page 27: the boy asks again.
+function tapAsk(c) {
+  c.pop(+c.el.dataset.px, +c.el.dataset.py, 'Boots?', 34);
+}
+
+// Page 27: Boots opens one eye, cheekily, then shuts it again.
 function tapPeek(c) {
   c.once(c.el, 'peeking', 2000);
 }
 
-// Page 27: Boots bursts into sparkles.
+// Page 28: Boots bursts into sparkles.
 function tapMagic(c) {
   c.once(c.el, 'proudly', 1500);
   let s = '';
@@ -5507,13 +5600,13 @@ function tapMagic(c) {
   c.sparks(822, 500, 14, ['#fff4c0', '#f0d47a', '#ffffff'], 220, 1);
 }
 
-// Page 27: the boy jumps with surprise.
+// Page 28: the boy jumps with surprise.
 function tapGasp(c) {
   c.once(c.el, 'hopping', 1100);
   c.pop(+c.el.dataset.px, +c.el.dataset.py, 'oh!', 40);
 }
 
-// Page 28: Boots leans in and bumps the boy's head with his, as cats do.
+// Page 29: Boots leans in and bumps the boy's head with his, as cats do.
 function tapBoop(c) {
   c.once(c.el, 'booping', 1300);
   c.later(() => {
@@ -5903,10 +5996,12 @@ const PAGES = [
     note: 'The boy beside a contented pig, an open book on the ground next to him.' },
   { text: 'The boy grew taller and wiser, and one day under his tree he sighed, “I love helping my brothers, but I need something of my very own.”', theme: 'twilight', paper: '#f2dcae', margin: 'smug', art: sceneP25, taps: { wish: tapWish, wink: tapWink }, robin: hollowSeat(330, 650, 660, .95, true),
     note: 'The boy, a little older now, under his tree staring up at the sky, a book in his lap and Boots nearby.' },
-  { text: '“I know just what you could do,” said a voice.', theme: 'twilight', paper: '#ecd4b4', margin: 'peek', art: sceneP26, taps: { look: tapLook, peek: tapPeek }, big: 1.3, robin: hollowSeat(330, 650, 660, .95, true),
-    note: 'The boy looking around, puzzled. Nobody else is in sight.' },
-  { text: 'It was Boots, and Boots was talking!', theme: 'twilight', paper: '#e5cdbc', margin: 'prints', art: sceneP27, taps: { magic: tapMagic, gasp: tapGasp }, big: 1.3, robin: hollowSeat(330, 650, 660, .95, true),
-    note: 'Boots sitting up proudly while the boy’s jaw drops and his book tumbles from his hands.' },
+  { text: 'Grass and trees, cows and pigs, cogs and river and sunshine, and all of his books: everything he had learned swirled round and round, into something new.', theme: 'twilight', paper: '#efd8b1', margin: 'peek', art: sceneSwirl, taps: { thing: tapThing, swirl: tapSwirl, wink: tapWink }, robin: hollowSeat(330, 650, 660, .95, true),
+    note: 'Golden pictures of everything he has learned rise from his book and swirl round and round into a glowing light, while he and Boots gaze up at it.' },
+  { text: '“Boots,” he asked, “what do you think I should do?”', theme: 'twilight', paper: '#ecd4b4', margin: 'tail', art: sceneAsk, taps: { askboy: tapAsk, peek: tapPeek }, big: 1.3, robin: hollowSeat(330, 650, 660, .95, true),
+    note: 'The boy turns to Boots, one hand held out, asking. Boots seems to be dozing on his rock.' },
+  { text: '“I know just what you could do,” said Boots.', theme: 'twilight', paper: '#e5cdbc', margin: 'prints', art: sceneP27, taps: { magic: tapMagic, gasp: tapGasp }, big: 1.3, robin: hollowSeat(330, 650, 660, .95, true),
+    note: 'Boots answers! He sits up proudly while the boy’s jaw drops and his book tumbles from his hands.' },
   { text: '“Boots!” gasped the boy. “I didn’t know you could talk!”', theme: 'twilight', paper: '#ddc7c5', margin: 'none', art: sceneP28, taps: { boop: tapBoop }, big: 1.2, robin: [196, 628, 1.3, false],
     note: 'The boy nose to nose with Boots, eyes huge.' },
   { text: 'Boots licked his paw and said, “I could always talk; you just never asked me anything.”', theme: 'twilight', paper: '#d6c2cf', margin: 'none', art: sceneP29, vig: vigP29, taps: { blinkboy: tapBlinkBoy, lick: tapLick, listen: tapListen }, robin: hollowSeat(330, 650, 660, .95, true),
