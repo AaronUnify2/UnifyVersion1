@@ -21,10 +21,20 @@ Working notes so the plan isn't lost while Part One is being edited.
   - Page 4 now reads: "Boots needed two of them, so he thought of his father, and he handed them over."
   - The second pictures: "Ten Silver, One Gold" (and three gold = thirty silver), and "A Farm of His Own" (a hundred places for coins, three filled).
   - The script doc's Part Two pages 1–4 were rewritten to match, so its later page numbers didn't move.
-- **Page numbers:** script pages 1–8 are the book's pages 1–8; the script's turkey pages 9–11 are the book's page 9; from 12 on, the book's number is two less (the script's page 13 is the book's page 11). Function names and code comments keep the script's numbers.
+- **Fourth round, how far a coin can reach (done):**
+  - The money-changer page is set aside (it made it look as if they had gone to market). It is kept, not deleted: its entry is in `SET_ASIDE` at the end of `pages.js`, and its pictures and taps are in `coins.js`.
+  - Page 1's pattern sheet, "Boots for a Cat", now has a price strip along the bottom: boots one gold coin, the bag one gold coin, and ten silver coins = one gold.
+  - Page 2, the farm, now also says how much he has: "After years of helping his brothers, the young man had saved just three gold coins, but a farm of his very own cost a hundred, so he knew that saving alone would never be enough: he had to make something happen."
+  - Page 3: "“A silver coin buys a book,” said Boots, “and a book brings news from far away.”" The young man reads under his tree while Boots holds out a silver coin; round pictures of far-off places rise out of the book (a ship at sea, snowy mountains, a city of golden domes).
+  - Page 4: "“But gold buys boots and a bag, and with those I can bring back a chance from far away.” So the young man handed him two of his three gold coins." At the gap in the fence round home, the road runs past his brothers' fields and over the hills to the palace, far off in a golden glow; Boots points down it as two coins drop into his paw. The thought of his father is gone from this page.
+  - The second pictures of pages 3 and 4, "How Far Can a Coin Reach?": rings round his home. On foot he reaches his brothers' fields; a silver coin buys a book, and news from far away; gold (on page 4) buys boots and a bag, and a chance from as far as the palace. On page 3 the gold ring is still a question mark.
+  - From Aaron's read-through: Boots's eyes on page 7 are the calm, bright ones from his measuring diagram; on the four maps the "Deep Green Forest" banner sits above and to the left of where Boots stops on page 8, clear of the trail to the palace and of the round pictures; page 9 is spread out (a bigger turkey on the left with his footprints behind him, the trail of treats across the middle, the bag and Boots's bush on the right); and on page 12 Boots is cat-sized, bowing about as high as the lords' chests.
+  - Still 41 pages, so bookmarks need no change.
+  - The script doc has not been updated for this round yet: Aaron wants to read it through on the tablet first.
+- **Page numbers:** script pages 1–8 are the book's pages 1–8 (pages 2–4 have been rewritten in the book since the script doc's last update, which still has the money-changer as page 2); the script's turkey pages 9–11 are the book's page 9; from 12 on, the book's number is two less (the script's page 13 is the book's page 11). Function names and code comments keep the script's numbers.
 - **Bookmarks:** a place saved by any earlier version (43, 41 or 39 pages) is carried over to the new page numbers.
 - **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
-- **Still to do:** Aaron's read-through on the tablet, and any changes that come from it.
+- **Still to do:** Aaron's read-through of the fourth round on the tablet, then bring the script doc's Part Two pages 2–4 into line (the money-changer page moved to a set-aside list).
 
 ## Rules every page follows
 
@@ -134,6 +144,7 @@ Revised from the design agreed at the start of Part Two, and decided with Aaron:
 ## Money in the story
 
 - 1 gold coin is worth 10 silver coins. In Part One the boy earns one silver coin and it buys a book; by Part Two he has saved three gold coins.
+- A silver coin buys a book, which brings news from far away; gold buys boots and a bag, so Boots can bring back a chance from far away (Part Two, pages 3 and 4).
 - A farm of his own costs a hundred gold coins.
 - He gives Boots two of the three; Part Three opens with "his one remaining gold coin".
 
