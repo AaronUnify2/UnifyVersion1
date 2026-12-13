@@ -4,11 +4,11 @@ Working notes so the plan isn't lost while Part One is being edited.
 
 ## Where things stand
 
-- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–39 and the end page.
+- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–41 and the end page.
 - **First review (done):**
   - The season pages no longer say "Chapter One/Two/Three": the story is one read-through.
   - The opening is two pages (the plan and the boots and bag; the coins handed over) where the script has four.
-  - The four map pages (the book's pages 6, 9, 20 and 39) show the kingdom in miniature, as a 3D tilt-shift view: patchwork fields with hedges, bushes along the rivers, the King's City, the farm, the market, the windmill hills and the Northern Mountain. Each page draws its own journey on it, and the round pictures of the king and the princess sit over the forest.
+  - The four map pages (the book's pages 8, 11, 22 and 41) show the kingdom in miniature, as a 3D tilt-shift view: patchwork fields with hedges, bushes along the rivers, the King's City, the farm, the market, the windmill hills and the Northern Mountain. Each page draws its own journey on it, and the round pictures of the king and the princess sit over the forest.
   - The rivers in the tower views have bushes along their banks too.
 - **Second review (done):**
   - The turkey capture is two pages where the script has four: "There he spied… closer and closer…" on one page (the turkey pecking along the trail towards the bag, Boots peeping wide-eyed over a bush), then "…and SCOOP!" on the page turn.
@@ -16,10 +16,15 @@ Working notes so the plan isn't lost while Part One is being edited.
   - The roast turkey's drumsticks are the right way up: the meaty end against the bird, the bone and its paper frill pointing up and out.
   - The queen: the princess's auburn hair, worn up, a tall gold crown, a deep purple gown and an ermine cape. She is wherever the family gathers: the turkey presentation, both feasts, the carp roundel, the circle of faces, the rats pages, Boots explaining, and the loaf feast. Not where the king is alone (the tower, the library, the close-ups of him eating).
   - In the throne room the king and queen sit on matching thrones and the princess on a smaller blue one, all up on a high, stepped dais, looking down on the court.
-- **Page numbers:** the book's number is less than the script's. Script pages 1–2 are the book's page 1; 3–4 are page 2; 5–8 are pages 3–6; 9–11 are page 7; from 12 on, the book's number is four less (the script's page 13 is the book's page 9). Function names and code comments keep the script's numbers.
-- **Bookmarks:** a place saved by the 43-page or the 41-page book is carried over to the new page numbers.
-- **On the contents page:** Part Two is linked from `index.html` (39 pages), and Part One's last page links to it.
-- **Still to do:** the next round on the opening (below), Aaron's read-through on the tablet, and any changes that come from them.
+- **Third round, the young man's savings (done):**
+  - Two new pages after Boots's plan. Page 2, at the money-changer's stall in the market: "Ten silver coins were worth one gold coin, and after years of helping his brothers, the young man had saved just three." Page 3, under his tree, dreaming of a farm with a sign that says 100: "A farm of his very own cost a hundred gold coins, so he knew that saving alone would never be enough: he had to make something happen."
+  - Page 4 now reads: "Boots needed two of them, so he thought of his father, and he handed them over."
+  - The second pictures: "Ten Silver, One Gold" (and three gold = thirty silver), and "A Farm of His Own" (a hundred places for coins, three filled).
+  - The script doc's Part Two pages 1–4 were rewritten to match, so its later page numbers didn't move.
+- **Page numbers:** script pages 1–8 are the book's pages 1–8; the script's turkey pages 9–11 are the book's page 9; from 12 on, the book's number is two less (the script's page 13 is the book's page 11). Function names and code comments keep the script's numbers.
+- **Bookmarks:** a place saved by any earlier version (43, 41 or 39 pages) is carried over to the new page numbers.
+- **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
+- **Still to do:** Aaron's read-through on the tablet, and any changes that come from it.
 
 ## Rules every page follows
 
@@ -126,13 +131,11 @@ Revised from the design agreed at the start of Part Two, and decided with Aaron:
 - On Part One's last page, "Next: Part Two" becomes a link.
 - Aaron does a final read-through on the tablet.
 
-## Next round: building onto the opening
+## Money in the story
 
-The opening is now two pages (the plan, then the coins). Aaron's ideas to build onto it:
-
-- **An exchange rate:** 1 gold coin is worth 10 silver coins. (In Part One the boy earned one silver coin and it bought a book.)
-- **Why he hands the coins over:** he thinks about his gold coins. A farm of his own costs about 100 gold coins, and after all that time helping his brothers he has only 3. Working on his own, he'll never save enough, so he sees he must change something and use the coins he has to make something happen. Boots's plan is that something.
-- Keep in step with Part Three, which opens with "his one remaining gold coin".
+- 1 gold coin is worth 10 silver coins. In Part One the boy earns one silver coin and it buys a book; by Part Two he has saved three gold coins.
+- A farm of his own costs a hundred gold coins.
+- He gives Boots two of the three; Part Three opens with "his one remaining gold coin".
 
 ## Keeping Part One and Part Two in step
 
