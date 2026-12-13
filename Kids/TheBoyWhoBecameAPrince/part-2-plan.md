@@ -4,14 +4,21 @@ Working notes so the plan isn't lost while Part One is being edited.
 
 ## Where things stand
 
-- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–41 and the end page.
+- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–39 and the end page.
 - **First review (done):**
   - The season pages no longer say "Chapter One/Two/Three": the story is one read-through.
-  - The opening is two pages (the plan and the boots and bag; the coins handed over) where the script has four. From the script's page 5 on, the book's page number is two less than the script's (the script's page 13 is the book's page 11). Function names and code comments keep the script's numbers.
-  - The four map pages (the book's pages 6, 11, 22 and 41) show the kingdom in miniature, as a 3D tilt-shift view: patchwork fields with hedges, bushes along the rivers, the King's City, the farm, the market, the windmill hills and the Northern Mountain. Each page draws its own journey on it, and the round pictures of the king and the princess sit over the forest.
+  - The opening is two pages (the plan and the boots and bag; the coins handed over) where the script has four.
+  - The four map pages (the book's pages 6, 9, 20 and 39) show the kingdom in miniature, as a 3D tilt-shift view: patchwork fields with hedges, bushes along the rivers, the King's City, the farm, the market, the windmill hills and the Northern Mountain. Each page draws its own journey on it, and the round pictures of the king and the princess sit over the forest.
   - The rivers in the tower views have bushes along their banks too.
-  - A place saved by the old 43-page book is carried over to the new page numbers.
-- **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
+- **Second review (done):**
+  - The turkey capture is two pages where the script has four: "There he spied… closer and closer…" on one page (the turkey pecking along the trail towards the bag, Boots peeping wide-eyed over a bush), then "…and SCOOP!" on the page turn.
+  - Boots's eyes are open and bright everywhere, wide with excitement on the turkey page. The sleepy, half-closed look is kept for the very relaxed end page only.
+  - The roast turkey's drumsticks are the right way up: the meaty end against the bird, the bone and its paper frill pointing up and out.
+  - The queen: the princess's auburn hair, worn up, a tall gold crown, a deep purple gown and an ermine cape. She is wherever the family gathers: the turkey presentation, both feasts, the carp roundel, the circle of faces, the rats pages, Boots explaining, and the loaf feast. Not where the king is alone (the tower, the library, the close-ups of him eating).
+  - In the throne room the king and queen sit on matching thrones and the princess on a smaller blue one, all up on a high, stepped dais, looking down on the court.
+- **Page numbers:** the book's number is less than the script's. Script pages 1–2 are the book's page 1; 3–4 are page 2; 5–8 are pages 3–6; 9–11 are page 7; from 12 on, the book's number is four less (the script's page 13 is the book's page 9). Function names and code comments keep the script's numbers.
+- **Bookmarks:** a place saved by the 43-page or the 41-page book is carried over to the new page numbers.
+- **On the contents page:** Part Two is linked from `index.html` (39 pages), and Part One's last page links to it.
 - **Still to do:** the next round on the opening (below), Aaron's read-through on the tablet, and any changes that come from them.
 
 ## Rules every page follows
@@ -24,7 +31,9 @@ Working notes so the plan isn't lost while Part One is being edited.
 - **Boots:**
   - walks upright in his boots, with the big drawstring bag, when he's out in the kingdom;
   - sits like a cat at home under the tree.
+- **Boots's eyes** are open; the half-closed, sleepy look only at very relaxed moments (the end page).
 - **The princess** is a young woman of about the young man's age.
+- **The queen** sits with the king wherever the family gathers; in the throne room the royal family are on thrones on a high dais, the princess's throne smaller.
 - **Taps:** none inside the second pictures. Small things get a bigger invisible area so a finger can find them.
 - **Text:** silent, swipe to turn, no "Can you find…" prompts, and Aaron's words exactly as written.
 - **Checks before each phase goes live:**
