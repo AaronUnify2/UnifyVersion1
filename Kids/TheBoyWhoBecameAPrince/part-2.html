@@ -465,6 +465,22 @@
   .tkB { opacity: 0; }
   .pecking .tkA { animation: showA .7s step-end 3; }
   .pecking .tkB { animation: showB .7s step-end 3; }
+  /* page 26: the harvest carts on the map roll on towards the grain store */
+  .rolling .mapcart { animation: mapcart 2.6s ease-in-out both; }
+  @keyframes mapcart { 0%, 100% { transform: none; } 50% { transform: translateX(220px); } }
+  /* page 35's balance: the little sack grows into a big one and the beam levels */
+  .bbeam { transform-origin: 300px 166px; transform: rotate(-12deg); transition: transform .9s ease-in-out; }
+  .bpanL { transform: translateY(33px); transition: transform .9s ease-in-out; }
+  .bpanR { transform: translateY(-33px); transition: transform .9s ease-in-out; }
+  .grown .bbeam, .grown .bpanL, .grown .bpanR { transform: none; transition-delay: .7s; }
+  .sackS { transition: opacity .2s; }
+  .grown .sackS { opacity: 0; }
+  .sackB { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.5); opacity: 0; transition: transform 1s ease-out, opacity .2s; }
+  .grown .sackB { transform: none; opacity: 1; }
+  /* page 36: the cat asleep on the grain sacks breathes in and out */
+  .snore { transform-box: fill-box; transform-origin: 50% 100%; }
+  .snoring .snore { animation: snore 1s ease-in-out 2; }
+  @keyframes snore { 50% { transform: scale(1.05, 1.1); } }
   /* page 24: the sparkles on the clear rivers dance when tapped */
   .sparkling .rsparkles .twinkle { transform-box: fill-box; transform-origin: center; animation: rspark 1.2s ease-out both; }
   /* page 23: the fishermen heave on the net */
@@ -9092,6 +9108,7 @@ function dioOldTrail(name) {
 // DIO_JOURNEYS to show faintly, when there is no journey on the page);
 // o.who: who walks the route; o.bare: the mountain's lower woods cut down;
 // o.over: more to draw on top, before the labels.
+// o.top: more to draw over everything, even the trail (so it can be tapped).
 function kingdomModel(o = {}) {
   const look = DIO_LOOK[o.season || 'spring'], water = DIO_WATER[o.rivers || 'blue'], lay = dioLayers();
   const { x: cx, y: cy } = DIO_CITY;
@@ -9165,7 +9182,7 @@ function kingdomModel(o = {}) {
   // names, on little banners
   s += dioLabel(462, 330, 'the Farm', 19) + dioLabel(392, 238, 'Market', 19) + dioLabel(146, 364, 'the Deep Green Forest', 19, 10);
   s += dioLabel(712, 592, 'the King’s City', 20) + dioLabel(840, 214, 'the Northern Mountain', 21, 40);
-  s += dioLabel(806, 726, 'the Southern Hills', 19, 14) + dioLabel(1034, 562, 'the Royal Grain Store', 18, 18);
+  s += dioLabel(806, 726, 'the Southern Hills', 19, 14) + dioLabel(1000, 592, 'the Royal Grain Store', 18, 18);
   // the title, the north wind and the compass, as on the old map
   s += ribbon(210, 76, 230, 'The Kingdom', 30);
   s += `<g data-tap="compass" transform="translate(1086,700)">${circ(0, 0, 70, 'rgba(246,236,210,.75)', 1.4, SEPIA)}<g class="rose">${compassRose(58)}</g></g>`;
@@ -9173,6 +9190,7 @@ function kingdomModel(o = {}) {
   const before = o.route ? DIO_JOURNEYS.indexOf(o.route) : (o.past || 0);
   for (let i = 0; i < before; i++) s += dioOldTrail(DIO_JOURNEYS[i]);
   if (o.route) s += dioTrail(DIO_ROUTES[o.route], o.route === 'north' ? { k0: .46, coach: true, who: o.who } : { k0: .32, who: o.who });
+  if (o.top) s += o.top;
   return s;
 }
 
@@ -9979,6 +9997,308 @@ function sceneP25Farm() {
   return farmWindow({ id: 'p25', season: 'summer', rivers: 'blue', past: 5, scene: farmSawmill, view: FWIN25 });
 }
 
+/* ---------- page 26 ---------- */
+
+// Page 26: “In autumn, when the golden grain had been harvested, Boots set
+// off east across the wide pasture lands to the great royal grain store.”
+// The kingdom in autumn, the fields golden and cut; harvest carts trundle
+// east along the road to the grain store, and Boots's trail follows them,
+// the journeys before faint behind. Tap the carts and they roll on.
+function sceneP26Store() {
+  let carts = '';
+  for (const [x, y] of [[760, 512], [850, 532], [926, 552]]) {
+    const [X, Y, k] = dioP(x, y);
+    carts += g(`translate(${f(X)},${f(Y)}) scale(${f(.2 * k)})`, `<g class="mapcart">${grainCart()}</g>`);
+  }
+  const [X, Y] = dioP(860, 520);
+  const top = `<g data-tap="carts26" data-px="${f(X)}" data-py="${f(Y - 50)}">${carts}</g>`;
+  return kingdomModel({ season: 'autumn', rivers: 'blue', route: 'store', top });
+}
+function tapCarts26(c) {
+  c.once(c.el, 'rolling', 1600);
+  c.pop(+c.el.dataset.px, +c.el.dataset.py, 'creak, creak!', 26);
+}
+
+// A palace fireplace: a stone surround with a mantel, logs and a flickering
+// fire, its bottom middle at (0,0) and w wide. Used on pages 28 and 40.
+function hearthFire(w) {
+  const W = w / 2, H = w * .9;
+  let s = ell(0, -H * .32, W * 1.5, H * .6, 'rgba(255,184,90,.22)', 0, 'none');
+  s += rct(-W, -H, w, H, '#dccbaa', 2.4, SEPIA) + rct(-W, -H, w, H, 'url(#ashlar)', 0, 'none', { opacity: .5 });
+  s += pth(`M${f(-W * .66)} 0 L${f(-W * .66)} ${f(-H * .56)} Q0 ${f(-H * .84)} ${f(W * .66)} ${f(-H * .56)} L${f(W * .66)} 0Z`, '#2e1c12', 2.2, SEPIA);
+  s += rct(-W * 1.14, -H - w * .1, w * 1.28, w * .1, '#b8966a', 2.2, SEPIA);
+  // the logs, and the fire on them
+  s += ell(-W * .2, -w * .05, W * .34, w * .045, '#6a4426', 1.6, SEPIA) + ell(W * .22, -w * .06, W * .32, w * .045, '#7a5030', 1.6, SEPIA);
+  const k = w / 160;
+  s += g(`translate(0,${f(-w * .08)}) scale(${f(k)})`, `<g class="flicker">${pth('M-50 0 C-60 -30 -34 -50 -38 -72 C-16 -50 -10 -30 -14 -58 C10 -38 20 -18 10 0Z M-10 0 C-18 -24 0 -44 0 -64 C20 -42 30 -22 24 0Z M30 0 C24 -20 40 -36 42 -52 C58 -32 64 -16 58 0Z', '#f0a030', 1.6, '#b0501a')}${pth('M-30 0 C-34 -16 -20 -26 -22 -38 C-8 -26 -4 -14 -6 0Z M8 0 C4 -14 14 -26 14 -36 C26 -24 30 -12 26 0Z', '#ffe08a', 0, 'none')}</g>`);
+  return s;
+}
+
+// Page 28: Boots hauls the biggest bag yet up the palace steps. This time
+// the doors are thrown open: the princess runs down to meet him ahead of
+// the cheering courtiers, and inside, by the fire, a velvet cushion waits.
+function sceneP28Welcome() {
+  let s = sceneP33();
+  // take away the closed doors and the two startled guards: the scene above
+  // draws them between the banners and the courtyard, so cut that stretch out
+  const a = s.indexOf('<path d="M960 360 L960 150'), b = s.indexOf('<rect x="0" y="560"');
+  s = s.slice(0, a) + s.slice(b);
+  // the doorway, open: the warm room beyond, with the fire and the cushion
+  let door = pth('M960 360 L960 150 Q1060 80 1160 150 L1160 360Z', '#4a2e1c', 2.6, SEPIA);
+  door += pth('M984 322 L984 168 Q1060 112 1136 168 L1136 322Z', '#a8764a', 1.6, SEPIA);
+  door += pth('M960 360 L984 322 L1136 322 L1160 360Z', '#a8323a', 1.6, SEPIA) + pth('M972 352 L990 328 L1130 328 L1148 352', 'none', 2, GOLD);
+  door += ell(1060, 280, 84, 56, 'rgba(255,196,110,.35)', 0, 'none');
+  door += g('translate(1060,322)', hearthFire(96));
+  door += `<g data-tap="cushion28" data-px="1060" data-py="300">${g('translate(1060,352)', velvetCushion(86))}</g>`;
+  // the two doors, swung right back
+  door += pth('M960 360 L960 150 Q968 144 978 138 L978 340Z', '#7a4d2b', 2, SEPIA) + pth('M1160 360 L1160 150 Q1152 144 1142 138 L1142 340Z', '#7a4d2b', 2, SEPIA);
+  door += pth('M940 360 L940 140 Q1060 60 1180 140 L1180 360', 'none', 10, GOLD);
+  // the courtiers on the top step and the landing, cheering him in
+  const cheer = { eyes: 'closed', brows: 'normal', mouth: 'grin' }, glad = { eyes: 'open', brows: 'normal', mouth: 'grin' };
+  let court = '';
+  for (const [sp, x, y, sc, arms, face, flip] of [
+    [LORD_BERET, 896, 360, .6, { L: 'up', R: 'up' }, cheer, -1],
+    [LADY_CONE, 944, 346, .58, { L: 'clap', R: 'clap' }, glad, -1],
+    [LORD_ROLL, 1188, 346, .6, { L: 'up', R: 'up' }, cheer, -1]]) {
+    court += g(`translate(${x},${y}) scale(${f(flip * sc)},${sc})`, `<g class="jumper">${person(sp, { arms, face })}</g>`);
+  }
+  s = s.replace('<rect x="0" y="560"', door + '<rect x="0" y="560"');
+  // the princess, running down the steps to meet him, arms out wide
+  const [px, py] = stepTop(8);
+  const pr = person(PRINCESS, { face: { eyes: 'wide', brows: 'normal', mouth: 'grin' }, arms: { L: 'wave', R: 'wave' }, legs: 'hop' });
+  s += `<g data-tap="cheer28" data-px="900" data-py="150">${court}</g>`;
+  s += `<g data-tap="run28" data-px="${px + 30}" data-py="${py - 230}">${g(`translate(${px + 44},${py - 4}) rotate(-9) scale(-.66,.66)`, `<g class="runner">${pr}</g>`)}</g>`;
+  return s;
+}
+function tapCheer28(c) { c.once(c.el, 'cheer', 1400); c.pop(900, 150, 'hooray!', 30); c.pop(1120, 120, 'hooray!', 26, 300); }
+function tapRun28(c) { c.once(c.el, 'running', 1400); c.pop(+c.el.dataset.px, +c.el.dataset.py, 'Boots is back!', 28); }
+function tapCushion28(c) { c.sparks(1060, 330, 12, ['#f3d34a', '#fff3c0', '#e6bd55'], 90); c.pop(1060, 280, 'for Boots!', 24); }
+
+// Page 32: Boots explains, with the round picture of the rats at work, and
+// this time the king's face breaks into a smile as he understands. Tap the
+// picture and the grain trickles out; tap the king and he beams.
+function sceneP32Smile() {
+  let s = sceneP37();
+  // the king, the queen and the princess: smiling now, not puzzled
+  const listen = { eyes: 'open', brows: 'puzzled', mouth: 'small' };
+  const oldKing = g('translate(840,522) scale(.7)', throne() + kingSeated({ arms: 'rest', face: listen, under: throneArms() }));
+  const oldQueen = g('translate(972,522) scale(.7)', throne() + royalSeated(QUEEN, { arms: 'lap', face: listen, under: throneArms() }));
+  const oldPrincess = g('translate(1096,522) scale(.56)', throne('#2b4a8b') + royalSeated(PRINCESS, { arms: 'lap', face: { eyes: 'open', mouth: 'O' }, under: throneArms() }));
+  const beam = head(KING, 0, -206, KING.headR, { specs: true, eyes: 'closed', brows: 'normal', mouth: 'grin' });
+  const king = `<g data-tap="smile32" data-px="840" data-py="300">${g('translate(840,522) scale(.7)', throne() + kingSeated({ arms: 'rest', face: { specs: true, eyes: 'open', brows: 'normal', mouth: 'smile' }, under: throneArms() }) + `<g class="smileB">${beam}</g>`)}</g>`;
+  const queen = g('translate(972,522) scale(.7)', throne() + royalSeated(QUEEN, { arms: 'lap', face: { eyes: 'open', brows: 'normal', mouth: 'smile' }, under: throneArms() }));
+  const princess = g('translate(1096,522) scale(.56)', throne('#2b4a8b') + royalSeated(PRINCESS, { arms: 'clapOpen', face: { eyes: 'closed', mouth: 'grin' }, under: throneArms() }));
+  for (const [a, b] of [[oldKing, king], [oldQueen, queen], [oldPrincess, princess]]) {
+    if (s.indexOf(a) < 0) throw new Error('sceneP32Smile: a throne was not found');
+    s = s.replace(a, b);
+  }
+  return s;
+}
+function tapSmile32(c) {
+  c.once(c.el, 'knowing', 2600);
+  c.pop(840, 250, 'plenty!', 30);
+}
+
+// A little grain store for the diagrams, its door at (0,0); with a cat
+// sitting proudly on the ridge, or without.
+function miniStore(cat) {
+  let s = rct(-48, -58, 96, 58, '#dccfae', 2, SEPIA) + rct(-48, -58, 96, 58, 'url(#ashlar)', 0, 'none', { opacity: .5 });
+  s += pth('M-58 -56 L0 -98 L58 -56Z', '#a0603c', 2, SEPIA) + pth('M-40 -64 L0 -90 L40 -64', 'none', 1.2, 'rgba(60,30,14,.4)');
+  s += pth('M-15 0 L-15 -30 Q0 -42 15 -30 L15 0Z', '#7a4d2b', 1.6, SEPIA);
+  if (cat) s += g('translate(0,-92) scale(.36)', otherCat('sit', 'black'));
+  return s;
+}
+
+// A heap of n grain sacks (1 to 6), its bottom middle at (0,0).
+function sackHeap(n, w = 38) {
+  const spots = [[-1, 0], [0, 0], [1, 0], [-.5, 1], [.5, 1], [0, 2]];
+  const order = n >= 6 ? [0, 1, 2, 3, 4, 5] : n >= 3 ? [3, 4, 5].map((k, i) => [[-.5, 0], [.5, 0], [0, 1]][i]) : null;
+  let s = '';
+  const put = (dx, row) => { s += g(`translate(${f(dx * w * 1.04)},${f(-row * w * 1.02)})`, grainSack(w, w * 1.18)); };
+  if (n >= 6) for (const [dx, row] of spots) put(dx, row);
+  else if (n >= 3) for (const [dx, row] of order) put(dx, row);
+  else if (n >= 1) put(0, 0);
+  return s;
+}
+
+// Page 32's second picture: two grain stores through the winter, one
+// with a cat and one without.
+function vigTwoStores() {
+  let s = vigSheet('A Cat in the Store', 321);
+  const cols = [260, 382, 504];
+  ['autumn', 'midwinter', 'spring'].forEach((m, i) => { s += note(cols[i], 120, m, 22, 'middle'); });
+  // without a cat: the rats get in, and the heap shrinks month by month
+  s += g('translate(108,262)', miniStore(false)) + note(108, 292, 'no cat', 22, 'middle');
+  s += g('translate(156,262) scale(-.22,.22)', ratSide());
+  [6, 3, 1].forEach((n, i) => { s += g(`translate(${cols[i]},262)`, sackHeap(n)); });
+  s += g(`translate(${cols[1] + 58},262) scale(-.2,.2)`, ratSide({ nibble: true })) + g(`translate(${cols[2] + 40},262) scale(-.2,.2)`, ratSide({ nibble: true }));
+  s += ln(50, 318, 550, 318, SEPIA, 1, { opacity: .5, 'stroke-dasharray': '6 5' });
+  // with a cat: not a rat in sight, and the heap stays as it was
+  s += g('translate(108,436)', miniStore(true)) + note(108, 466, 'a cat', 22, 'middle');
+  [6, 6, 6].forEach((n, i) => { s += g(`translate(${cols[i]},436)`, sackHeap(n)); });
+  s += note(cols[2] + 2, 470, 'still full!', 20, 'middle') + note(cols[2] + 2, 296, 'nearly gone', 20, 'middle');
+  return s;
+}
+
+// Page 33: the bakers carry in the great loaf, and at the end of the table
+// the king is already tucking in to a slice. Tap him and he munches.
+function sceneP33Loaf() {
+  let s = sceneP39();
+  // move the king and queen out from behind the loaf, to the end of the
+  // table, where the princess and a lord stood
+  const wait = { eyes: 'wide', brows: 'normal', mouth: 'grin' };
+  const cut = [
+    g('translate(548,476) scale(.62)', kingSeated({ arms: 'delight', face: { eyes: 'wide', brows: 'normal', mouth: 'grin' } })),
+    g('translate(660,476) scale(.62)', royalSeated(QUEEN, { arms: 'delight', face: { eyes: 'wide', brows: 'normal', mouth: 'grin' } })),
+    atHead(PRINCESS, 970, 350, .8, person(PRINCESS, { face: wait, arms: { L: 'clap', R: 'clap' } })),
+    atHead(LORD_ROLL, 1086, 350, .8, person(LORD_ROLL, { face: wait, arms: { L: 'clap', R: 'clap' } })),
+    atHead(LADY_CONE, 236, 350, .8, person(LADY_CONE, { face: wait, arms: { L: 'clap', R: 'clap' } }))];
+  for (const a of cut) {
+    if (s.indexOf(a) < 0) throw new Error('sceneP33Loaf: a figure was not found');
+    s = s.replace(a, '');
+  }
+  // the princess, now beside the lord on the left
+  let add = atHead(PRINCESS, 236, 350, .8, person(PRINCESS, { face: wait, arms: { L: 'clap', R: 'clap' } }));
+  // the queen, delighted, and the king with a slice: a bite going in, then held up to admire
+  add += g('translate(1092,476) scale(.62)', royalSeated(QUEEN, { arms: 'delight', face: { eyes: 'open', brows: 'normal', mouth: 'grin' } }));
+  const munch = kingSeated({ arms: 'eat', face: { eyes: 'closed', mouth: 'grin' }, held: g('rotate(-80) scale(.5)', breadSlice(false)) });
+  const admire = kingSeated({ arms: 'eatAway', face: { eyes: 'open', mouth: 'grin' }, held: g('rotate(-10) scale(.56)', breadSlice(true)) });
+  add += `<g data-tap="munch33" data-px="964" data-py="300">${g('translate(964,476) scale(.62)', `<g class="biteA">${munch}</g><g class="biteB">${admire}</g>`)}</g>`;
+  // the court goes in before the table, so that the table hides their legs
+  const at = s.indexOf(feastTable(60, 1140, 470, 512, 70));
+  if (at < 0) throw new Error('sceneP33Loaf: the table was not found');
+  s = s.slice(0, at) + add + s.slice(at);
+  // slices of bread on the king's plate
+  s = s.replace(`<g data-tap="wobble"`, g('translate(930,494) rotate(-8) scale(.34)', breadSlice(false)) + g('translate(1002,494) rotate(10) scale(.34)', breadSlice(true)) + `<g data-tap="wobble"`);
+  return s;
+}
+function tapMunch33(c) {
+  c.once(c.el, 'chomping', 2000);
+  c.pop(964, 290, 'mmm!', 28);
+  c.pop(1040, 260, 'another slice!', 22, 900);
+}
+
+// Page 35: the kingdom from above at the first frost. A cat sits proudly on
+// top of every grain store, and smoke curls from every bakery chimney.
+// Tap a store and the cats all stand up and stretch.
+const FROST_STORES = [[756, 306], [950, 330], [900, 430], [1110, 436], [520, 652], [420, 566], [262, 300], [700, 380]];
+function smokeWisp(X, Y, k, i) {
+  const d = `M0 0 q${f(-5 * k)} ${f(-9 * k)} 0 ${f(-18 * k)} q${f(5 * k)} ${f(-9 * k)} 0 ${f(-18 * k)}`;
+  return `<g class="steam" transform="translate(${f(X)},${f(Y)})"><path d="${d}" fill="none" stroke="rgba(240,240,244,.8)" stroke-width="${f(2.6 * k)}" stroke-linecap="round" style="animation-delay:${(i % 5) * .45}s"/></g>`;
+}
+function sceneP35Frost() {
+  // smoke from the bakeries in the city, the market town and the farm
+  let over = '';
+  const [cx, cy] = MAP.city, [mx, my] = MAP.market;
+  const chimneys = [];
+  for (let i = 0; i < 6; i++) { const a = -Math.PI + (i + .5) / 6 * Math.PI * 2; chimneys.push([cx + Math.cos(a) * 50, cy + Math.sin(a) * 50, 10]); }
+  for (let i = 0; i < 4; i++) { const a = -Math.PI * .9 + i / 4 * Math.PI * 1.6; chimneys.push([mx + Math.cos(a) * 34, my + Math.sin(a) * 27, 12]); }
+  chimneys.push([MAP.farm[0] + 9, MAP.farm[1] - 2, 30]);
+  chimneys.forEach(([x, y, h], i) => { const [X, Y, k] = dioP(x, y, h); over += smokeWisp(X, Y, k, i); });
+  // the first frost, glinting here and there on the fields
+  const fr = rng(351);
+  for (let i = 0; i < 16; i++) {
+    const x = 120 + fr() * 1000, y = 260 + fr() * 480;
+    if (inDioForest(x, y)) continue;
+    const [X, Y, k] = dioP(x, y);
+    over += star4(X, Y, 7 * k, '#ffffff', { class: 'twinkle', style: `animation-delay:${f(fr() * 2)}s` });
+  }
+  // the grain stores, each with its cat on the ridge; and the cat on the royal store
+  let cats = '';
+  FROST_STORES.forEach(([x, y], i) => {
+    const [X, Y, k] = dioP(x, y);
+    cats += g(`translate(${f(X)},${f(Y)}) scale(${f(.32 * k)})`, miniStore(false) + g('translate(0,-94) scale(.5)', `<g class="jumper" style="animation-delay:${i * .08}s">${otherCat('sit', ['black', 'grey', 'white', 'tortie', 'cream'][i % 5])}</g>`));
+  });
+  const [sX, sY, sk] = dioP(MAP.store[0] + 2, MAP.store[1] + 10, 42);
+  cats += g(`translate(${f(sX)},${f(sY)}) scale(${f(.15 * sk)})`, `<g class="jumper">${bootsCat('sit', { eyes: 'bright' })}</g>`);
+  const [hX, hY, hk] = dioP(900, 430);
+  const top = `<g data-tap="cats35" data-px="${f(hX)}" data-py="${f(hY - 40 * hk)}">${cats}</g>`;
+  return kingdomModel({ season: 'frost', rivers: 'blue', past: 6, over, top });
+}
+function tapCats35(c) {
+  c.once(c.el, 'cheer', 1600);
+  c.pop(+c.el.dataset.px, +c.el.dataset.py - 20, 'a cat on every store!', 26);
+}
+
+// Page 35's second picture: a market balance, like the one in Part One. One
+// gold coin in one pan, and in the other a little sack of grain, too little
+// to balance it. Tap it and, now that there is plenty of grain, the sack
+// grows until the two balance: a coin buys a bigger sack.
+function vigCoinBuysMore() {
+  let s = vigSheet('A Coin Buys More', 352);
+  const px = 300, py = 166, L = 160, hang = 150;
+  const pan = (x, inner) => pth(`M${x} ${py + 6} L${x - 64} ${py + hang} M${x} ${py + 6} L${x + 64} ${py + hang}`, 'none', 1.4, SEPIA) +
+    inner + pth(`M${x - 74} ${py + hang} Q${x} ${py + hang + 40} ${x + 74} ${py + hang}Z`, '#c9b48a', 1.8, SEPIA) + hatchFill(`M${x} ${py + hang} L${x + 74} ${py + hang} Q${x + 40} ${py + hang + 30} ${x} ${py + hang + 20}Z`, 'hatch', .5);
+  const left = pan(px - L, g(`translate(${px - L},${py + hang - 22})`, goldCoin(22)));
+  const right = pan(px + L, `<g class="sackS">${g(`translate(${px + L},${py + hang + 4})`, grainSack(52, 60))}</g>` +
+    `<g class="sackB">${g(`translate(${px + L},${py + hang + 4})`, grainSack(104, 120))}</g>`);
+  s += pth(`M${px - 70} 454 L${px + 70} 454 L${px + 50} 432 L${px - 50} 432Z`, WOOD, 1.8, SEPIA) + rct(px - 8, py, 16, 268, '#b0844f', 1.8, SEPIA) + hatchFill(`M${px} ${py} h8 v268 h-8Z`, 'hatch', .5);
+  const beam = rct(px - L - 10, py - 6, L * 2 + 20, 12, '#8a6038', 1.8, SEPIA, { rx: 4 }) + circ(px - L, py, 5, '#6d777e', 1.2, SEPIA) + circ(px + L, py, 5, '#6d777e', 1.2, SEPIA);
+  s += `<g data-tap="balance35" data-px="${px}" data-py="${py - 40}">${rct(40, 90, 520, 376, 'transparent', 0, 'none')}<g class="bbeam">${beam}</g>` +
+    `<g class="bpanL">${left}</g><g class="bpanR">${right}</g>${pth(`M${px - 12} ${py - 22} L${px} ${py - 2} L${px + 12} ${py - 22}Z`, '#6d777e', 1.4, SEPIA)}${circ(px, py, 6, GOLD, 1.4, SEPIA)}</g>`;
+  s += note(px - L, 414, 'one coin', 24, 'middle') + note(px + L, 414, 'grain', 24, 'middle');
+  s += note(px, 470, 'plenty of grain: a bigger sack for a coin', 21, 'middle');
+  return s;
+}
+// Tap the balance: the little sack grows into a big one, and the two balance.
+// Each tap starts again from the little sack.
+function tapBalance35(c) {
+  const el = c.el, moving = el.querySelectorAll('.bbeam, .bpanL, .bpanR, .sackB, .sackS');
+  for (const m of moving) m.style.transition = 'none';
+  el.classList.remove('grown');
+  void el.getBoundingClientRect();
+  for (const m of moving) m.style.transition = '';
+  el.classList.add('grown');
+  c.pop(460, 200, 'grow!', 24, 300);
+  c.pop(300, 120, 'a bigger sack!', 30, 1800);
+}
+
+/* ---------- page 36 ---------- */
+
+// Page 36: "And far away on the farm, the brothers had cheap grain to last
+// the whole winter." The map zooms in to the farm in the first frost: the
+// brothers stacking sacks of grain in the barn, and a contented cat (not
+// Boots: he lives at the palace now) asleep on top of the heap.
+const FWIN36 = [650, 540, 330];
+function farmBarnWinter() {
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none') + rct(0, 0, 1200, 800, 'rgba(232,236,240,.45)', 0, 'none');
+  // frosty hills, and the frosty ground in front of the barn
+  s += pth('M-10 420 C260 380 640 410 1210 390 L1210 900 L-10 900Z', '#cfd6c6', 2, '#9aa48e');
+  for (const [tx, gy, h] of [[150, 430, 150], [1040, 418, 170], [1130, 424, 130]]) s += ln(tx, gy, tx, gy - h * .6, '#6a4a30', 6) + pth(`M${tx} ${gy - h * .4} l-30 -40 M${tx} ${gy - h * .5} l26 -44 M${tx - 18} ${gy - h * .62} l-12 -22`, 'none', 3, '#6a4a30');
+  s += pth('M-10 700 C300 690 800 706 1210 694 L1210 900 L-10 900Z', '#dfe3d8', 2.4, '#a4ad98');
+  // the barn: red boards, a frosty roof, and the big doors open wide
+  s += pth('M300 700 L300 360 L540 210 L780 360 L780 700Z', '#a24a34', 2.6, SEPIA);
+  for (let x = 330; x < 780; x += 30) s += ln(x, 700, x, x < 540 ? 360 - (x - 300) * .625 + 8 : 360 - (780 - x) * .625 + 8, 'rgba(60,20,10,.35)', 1.6);
+  s += pth('M280 372 L540 196 L800 372 L780 384 L540 222 L300 384Z', '#5a3a2a', 2.4, SEPIA) + pth('M290 370 L540 200 L790 370', 'none', 5, '#f4f6f8');
+  s += pth('M380 700 L380 440 Q540 380 700 440 L700 700Z', '#4a2e1c', 2.6, SEPIA);
+  s += pth('M380 700 L380 440 L330 452 L330 708Z', '#b85a40', 2, SEPIA) + pth('M700 700 L700 440 L750 452 L750 708Z', '#b85a40', 2, SEPIA);
+  s += pth('M336 470 L374 690 M374 470 L336 690 M706 470 L744 690 M744 470 L706 690', 'none', 3, '#f2e2c4');
+  s += rct(500, 286, 80, 60, '#4a2e1c', 2, SEPIA) + ln(540, 286, 540, 346, '#f2e2c4', 3) + ln(500, 316, 580, 316, '#f2e2c4', 3);
+  // inside: a lamp's warm light, and the heap of sacks with the cat asleep on top
+  s += ell(530, 620, 160, 120, 'rgba(255,190,100,.18)', 0, 'none');
+  let heap = '';
+  for (const [x, row] of [[-2, 0], [-1, 0], [0, 0], [1, 0], [-1.5, 1], [-.5, 1], [.5, 1], [-1, 2], [0, 2]]) heap += g(`translate(${f(510 + x * 62)},${f(698 - row * 70)})`, grainSack(64, 76));
+  s += heap;
+  s += `<g data-tap="snooze36" data-px="${fwinAt(FWIN36, 478, 424)[0]}" data-py="${fwinAt(FWIN36, 478, 424)[1]}">${g('translate(478,486) scale(.86)', `<g class="snore">${otherCat('curl', 'grey')}</g>`)}</g>`;
+  // the sawmill brother inside, lifting another sack up onto the heap
+  const lift = g('translate(0,-292)', grainSack(64, 76));
+  s += g('translate(640,700) scale(.62)', person(SAWYER, { arms: { L: 'up', R: 'up' }, face: { eyes: 'open', brows: 'normal', mouth: 'smile' }, between: lift }));
+  // the farm brother, bringing another sack in from the cart
+  s += g('translate(866,744) scale(-.66,.66)', person(FARMER, { arms: { L: 'carry', R: 'carry' }, face: { eyes: 'open', brows: 'normal', mouth: 'grin' }, between: g('translate(0,-150)', grainSack(70, 82)) }));
+  s += g('translate(1010,736) scale(.6)', grainCart());
+  // frost glinting
+  for (const [x, y] of [[420, 750], [610, 772], [900, 770], [210, 720], [760, 300], [330, 380]]) s += star4(x, y, 8, '#ffffff', { class: 'twinkle' });
+  return s;
+}
+function tapSnooze36(c) {
+  c.once(c.el, 'snoring', 2000);
+  const [px, py] = fwinAt(FWIN36, 478, 424);
+  c.pop(+px, +py - 10, 'zzz…', 24);
+}
+function sceneP36Farm() {
+  return farmWindow({ id: 'p36', season: 'frost', rivers: 'blue', past: 6, scene: farmBarnWinter, view: FWIN36 });
+}
+
 /* =====================================================================
    THE BORDER · gold rules, a vine with flowers to suit the page, corner
    bosses, and Boots somewhere in the margin. Each page names a theme,
@@ -10501,7 +10821,7 @@ const PAGES = [
     note: 'Autumn: the harvest coming in.' },
   // page 26
   { text: 'In autumn, when the golden grain had been harvested, Boots set off east across the wide pasture lands to the great royal grain store.', theme: 'map', margin: 'prints',
-    art: sceneP31, vig: vigP31, taps: { portc: tapPortc, carts: tapCarts, hoist: tapHoist }, robin: [1010, 189, .8, false],
+    art: sceneP26Store, vig: vigP31, taps: { carts26: tapCarts26, trail: tapTrail, wind: tapWind, compass: tapCompass }, onShow: walkSoon, robin: [300, 720, .7, false],
     note: 'The map again: harvest carts streaming east across the fields to a big storehouse, with the trail following them and a tiny Boots trotting alongside.' },
   // page 27
   { text: 'Boots slipped into the grain store and spent many nights there, very busy indeed.', theme: 'store', margin: 'none',
@@ -10509,7 +10829,7 @@ const PAGES = [
     note: 'A shadowy cellar stacked with grain sacks, two glowing cat eyes in the dark.' },
   // page 28
   { text: 'This time, the whole court came out to welcome him. “A gift for Your Majesty, from the Prince!” said Boots.', theme: 'royal', margin: 'prints',
-    art: sceneP33, vig: vigP33, taps: { wriggle: tapWriggle }, robin: [1100, 346, .8, true],
+    art: sceneP28Welcome, vig: vigP33, taps: { wriggle: tapWriggle, cheer28: tapCheer28, run28: tapRun28, cushion28: tapCushion28 }, robin: [64, 590, .8, false],
     note: 'Boots hauling his biggest, fullest bag yet up the palace steps; the princess runs ahead of the cheering courtiers, and a velvet cushion waits for him by the fire.' },
   // page 29
   { text: 'Everyone leaned in close as Boots opened his bag…', theme: 'royal', margin: 'none',
@@ -10525,21 +10845,23 @@ const PAGES = [
     note: 'A big, silent, funny pause. Boots beaming, everyone else frozen.' },
   // page 32
   { text: '“These rats lived in your grain store,” said Boots, “and every year they gobbled up the grain. This winter, there will be plenty for everyone.”', theme: 'royal', margin: 'sitBoots',
-    art: sceneP37, vig: vigP37, taps: { trickle: tapTrickle }, robin: [1168, 122, .8, true],
+    art: sceneP32Smile, vig: vigTwoStores, taps: { trickle: tapTrickle, smile32: tapSmile32 }, robin: [1168, 122, .8, true],
     note: 'An inset of rats nibbling through sacks in the cellar, and the wise king’s face breaking into a smile as he understands.' },
   // page 33
   { text: 'To celebrate, the bakers baked a great big loaf of bread, and the king enjoyed every slice.', theme: 'hearth', margin: 'sitBoots',
-    art: sceneP39, vig: vigP39, taps: { wobble: tapWobble, loaf: tapLoaf }, robin: [306, 516, .7, false],
+    art: sceneP33Loaf, vig: vigP39, taps: { wobble: tapWobble, loaf: tapLoaf, munch33: tapMunch33 }, robin: [306, 516, .7, false],
     note: 'An enormous golden loaf carried in by several bakers, the king tucking in.' },
   // page 34
   { text: 'The lords and ladies watched the king enjoy every slice, and decided to get cats to guard their own grain.', theme: 'hearth', margin: 'stand',
     art: sceneHallBread, vig: vigP40, taps: { chomp: tapChomp, dream: tapHallDream }, robin: [1124, 607, .8, true],
     note: 'The lords and ladies leaning in to watch the king enjoy his bread, with little thought bubbles of cats, just as at the turkey and fish dinners.' },
   // page 35
-  { text: 'That winter, grain stores all over the kingdom stayed full, and there was plenty of bread for everyone.', theme: 'harvest', margin: 'sitBoots',
+  { text: 'That winter, grain stores all over the kingdom stayed full, and there was plenty of bread for everyone.', theme: 'map', margin: 'sitBoots',
+    art: sceneP35Frost, vig: vigCoinBuysMore, taps: { cats35: tapCats35, balance35: tapBalance35, wind: tapWind, compass: tapCompass }, robin: [1150, 470, .7, true],
     note: 'The kingdom from above at the first frost: a cat sitting proudly on top of every grain store, and smoke curling from every bakery chimney.' },
   // page 36
   { text: 'And far away on the farm, the brothers had cheap grain to last the whole winter.', theme: 'map', margin: 'peek',
+    art: sceneP36Farm, taps: { fwinagain: tapFwinAgain, snooze36: tapSnooze36, wind: tapWind, compass: tapCompass }, onShow: fwinSoon, robin: [1150, 470, .7, true],
     note: 'The map zooms in to the farm through a little round window: the brothers stacking sacks of grain in the barn, with a contented cat asleep on top.' },
   // page 37
   { text: 'One evening, the king climbed up to the library at the top of his tall tower to look out over his kingdom.', theme: 'tower', margin: 'sitBoots', art: sceneP18, vig: vigP18,
