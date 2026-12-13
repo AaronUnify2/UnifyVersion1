@@ -3101,14 +3101,20 @@ function wheelFarRim(R) {
   for (let i = 0; i < 6; i++) s += g(`rotate(${i * 60 + 15})`, rct(R * .14, -4.5, R * .74, 9, '#8a6440', 1.4, SEPIA));
   return s + circ(0, 0, R * .16, '#8a6440', 1.6, SEPIA);
 }
+// How far apart the slices through the paddles are. Close up (page 22) the
+// wheel is twice the size, so it has fewer slices, each drawn a little thicker
+// to close the gaps: every slice turns, and too many of them made the page
+// flicker on a tablet.
+function wheelSliceGap() { return M3.S > 100 ? .06 : .04; }
 // One slice through the paddles. end: the slice is a paddle's end, so it gets
 // an outline; otherwise it is the side of the board, filled in.
 function wheelPaddles(R, end) {
   let s = circ(0, 0, R * 1.13, 'none', 0, 'none');
+  const side = Math.max(3.6, M3.S * wheelSliceGap() * M3.K + 1.5);
   for (let i = 0; i < PADDLES; i++) {
     s += g(`rotate(${f(i * 360 / PADDLES)})`, end
       ? rct(R * .7, -R * .045, R * .42, R * .09, '#c9a46a', 1.6, SEPIA, { rx: 2 })
-      : rct(R * .7, -R * .045, R * .42, R * .09, '#8f6a3f', 3.6, '#8f6a3f', { 'stroke-linejoin': 'round' }));
+      : rct(R * .7, -R * .045, R * .42, R * .09, '#8f6a3f', side, '#8f6a3f', { 'stroke-linejoin': 'round' }));
   }
   return s;
 }
@@ -3194,7 +3200,8 @@ function millInterior3d(o = {}) {
   const RW = M.wheelR * M3.S, wc = [M.shaftY, M.shaftZ];
   const slices = [];
   slices.push([M.wheelX0, wheelFarRim(RW)]);
-  for (let x = M.wheelX0 + .04; x < M.wheelX1 - .02; x += .04) slices.push([x, wheelPaddles(RW, false)]);
+  const gap = wheelSliceGap();
+  for (let x = M.wheelX0 + gap; x < M.wheelX1 - .02; x += gap) slices.push([x, wheelPaddles(RW, false)]);
   slices.push([M.wheelX0 + .02, wheelPaddles(RW, true)]);
   slices.push([M.wheelX1, wheelPaddles(RW, true)]);
   slices.push([M.wheelX1 + .01, wheelNearRim(RW)]);
@@ -3211,11 +3218,13 @@ function millInterior3d(o = {}) {
   const at = (x, z) => P3(x, 0, z), k = M3.S / 73;
   s += leafyTree(...at(1.0, 8.6), 170 * k, 301, autumn ? 'autumn' : 'spring') + leafyTree(...at(2.6, 7.6), 150 * k, 303, autumn ? 'autumn' : 'spring');
   s += stump(...at(2.0, 7.0), 14 * k) + felledTree(...at(2.6, 6.6), 120 * k, 16 * k);
-  let dry = '';
+  // Every slice stands upright, so in its own drawing the water is the same
+  // level line, a fixed distance below the shaft: one clip path, shared by all
+  // the slices, cuts each of them off at the water.
+  const dryId = id3('dry'), waterDown = M3.S * (M.shaftY - wl);
+  let dry = `<clipPath id="${dryId}"><rect x="${f(-RW * 1.2)}" y="${f(-RW * 1.2)}" width="${f(RW * 2.4)}" height="${f(RW * 1.2 + waterDown)}"/></clipPath>`;
   slices.forEach(([x, d]) => {
-    const [ax, ay] = P3(x, wl, -12), [bx, by] = P3(x, wl, 16), id = id3('dry');
-    dry += `<clipPath id="${id}"><path d="M${f(ax)} ${f(ay)} L${f(bx)} ${f(by)} L${f(bx)} -10 L${f(ax)} -10Z"/></clipPath>` +
-      `<g clip-path="url(#${id})">${slice([x, d])}</g>`;
+    dry += side3(x, ...wc, `<g clip-path="url(#${dryId})"><g class="jolt"><g class="${turn('spin rev')}">${d}</g></g></g>`);
   });
   const [pinx, piny, pinz] = millPinion3(), [kx, ky] = P3(pinx, piny, pinz);
   const [wpx, wpy] = P3(M.wheelX1, M.shaftY + M.wheelR + .5, M.shaftZ);
@@ -3228,6 +3237,7 @@ function millInterior3d(o = {}) {
   // ripples, drifting along with the current
   [[-3.3, -2.6], [-2.6, -.6], [-3.7, 1.6], [-.45, -2.2], [-.5, 5.6]].forEach(([x, z], i) => {
     const [X, Y] = P3(x, wl, z);
+    if (X + 40 < 0 || X > 1200 || Y - 10 > 800) return;   // (off the picture, close up)
     s += `<g class="flow3" style="animation-delay:${f(-i * .55)}s">${pth(`M${f(X)} ${f(Y)} q9 -9 18 0 t18 0`, 'none', 2.5, '#d9ecf7')}</g>`;
   });
 
@@ -3260,7 +3270,8 @@ function millInterior3d(o = {}) {
   const TB = M.tieX;
   s += box3(TB - .08, TB + .08, H + .1, H + RH - .08, D - RZ - .08, D - RZ + .08, '#6b4a2e');
   s += box3(TB - .12, TB + .12, H - .12, H + .1, -.05, D + .12, '#6b4a2e');
-  s += hangingLantern(...P3(M.lanternX, H + RH - .1, D - RZ), M3.S * 1.67);
+  const [lx, ly] = P3(M.lanternX, H + RH - .1, D - RZ);
+  if (lx - 130 < 1200) s += hangingLantern(lx, ly, M3.S * 1.67);   // (close up, it is off the picture)
 
   // the log pile, in the doorway: logs from the wood wait here to be lifted
   // onto the saw bench
