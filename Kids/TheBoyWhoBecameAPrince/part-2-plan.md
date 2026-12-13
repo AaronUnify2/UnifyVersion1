@@ -31,10 +31,15 @@ Working notes so the plan isn't lost while Part One is being edited.
   - From Aaron's read-through: Boots's eyes on page 7 are the calm, bright ones from his measuring diagram; on the four maps the "Deep Green Forest" banner sits above and to the left of where Boots stops on page 8, clear of the trail to the palace and of the round pictures; page 9 is spread out (a bigger turkey on the left with his footprints behind him, the trail of treats across the middle, the bag and Boots's bush on the right); and on page 12 Boots is cat-sized, bowing about as high as the lords' chests.
   - Still 41 pages, so bookmarks need no change.
   - The script doc's Part Two pages 1–4 now match the book: page 1's picture note mentions the price strip, the farm page is page 2, the new pages 3 and 4 replace the hand-over, and the money-changer page sits under "Set aside for later" after the end of Part Two.
-- **Page numbers:** script pages 1–8 are the book's pages 1–8; the script's turkey pages 9–11 are the book's page 9; from 12 on, the book's number is two less (the script's page 13 is the book's page 11). Function names and code comments keep the script's numbers.
-- **Bookmarks:** a place saved by any earlier version (43, 41 or 39 pages) is carried over to the new page numbers.
+- **Fifth round, the big rewrite (done, December 2026):** Part Two follows Aaron's restructured script page for page. The full plan, page by page, is in `part-2-rewrite-plan.md`.
+  - Three favours for the king, each told the same way: the map, Boots's clever idea, the gift at the palace, the king enjoying it, the lords and ladies copying him, the good spreading across the map, and a glimpse of the farm through a round window. The turkey is pages 6–16, the carp 17–25, the rats 26–36, and the journey north 37–41.
+  - The pieces that come back look the same each time: the farm window (pages 16, 25 and 36), the refrain hall where the court copies the king (14, 22 and 34, with cats by page 34), the river diagrams (17 and 24) and the velvet cushion (28 and 40).
+  - On the map the river now rises in the Southern Hills and flows north through the King's City and on past the farm, so the water runs downhill to the farm. The seasons move on: spring to page 16, summer to page 25, autumn from page 26, and the first frost on pages 35 and 36.
+  - Boots never goes back to the farm: by the end he is riding on the king's coach roof, coming up the road.
+- **Page numbers:** the book follows the script's page numbers exactly. Function names in the newer code use the book's numbers (`sceneP28Welcome`); older pictures that were kept still carry the numbers they had when they were drawn.
+- **Bookmarks:** a place saved by any earlier version is carried over to the new page numbers.
 - **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
-- **Still to do:** Aaron's read-through of the fourth round on the tablet.
+- **Still to do:** Aaron's read-through of the rewrite on the tablet.
 
 ## Rules every page follows
 

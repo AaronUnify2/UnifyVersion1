@@ -1,6 +1,8 @@
 # Part Two rewrite: the plan
 
 Built from Aaron's restructured script (Story notes, Notes for the illustrations, Pages 1–41).
+
+**Status:** all six phases are done and live. Next comes Aaron's read-through, then smaller fixes.
 The script is the spec; the book follows it page for page.
 
 ## How the work is structured
