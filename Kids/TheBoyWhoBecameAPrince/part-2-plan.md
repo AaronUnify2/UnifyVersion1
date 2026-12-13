@@ -30,11 +30,11 @@ Working notes so the plan isn't lost while Part One is being edited.
   - The second pictures of pages 3 and 4, "How Far Can a Coin Reach?": rings round his home. On foot he reaches his brothers' fields; a silver coin buys a book, and news from far away; gold (on page 4) buys boots and a bag, and a chance from as far as the palace. On page 3 the gold ring is still a question mark.
   - From Aaron's read-through: Boots's eyes on page 7 are the calm, bright ones from his measuring diagram; on the four maps the "Deep Green Forest" banner sits above and to the left of where Boots stops on page 8, clear of the trail to the palace and of the round pictures; page 9 is spread out (a bigger turkey on the left with his footprints behind him, the trail of treats across the middle, the bag and Boots's bush on the right); and on page 12 Boots is cat-sized, bowing about as high as the lords' chests.
   - Still 41 pages, so bookmarks need no change.
-  - The script doc has not been updated for this round yet: Aaron wants to read it through on the tablet first.
-- **Page numbers:** script pages 1–8 are the book's pages 1–8 (pages 2–4 have been rewritten in the book since the script doc's last update, which still has the money-changer as page 2); the script's turkey pages 9–11 are the book's page 9; from 12 on, the book's number is two less (the script's page 13 is the book's page 11). Function names and code comments keep the script's numbers.
+  - The script doc's Part Two pages 1–4 now match the book: page 1's picture note mentions the price strip, the farm page is page 2, the new pages 3 and 4 replace the hand-over, and the money-changer page sits under "Set aside for later" after the end of Part Two.
+- **Page numbers:** script pages 1–8 are the book's pages 1–8; the script's turkey pages 9–11 are the book's page 9; from 12 on, the book's number is two less (the script's page 13 is the book's page 11). Function names and code comments keep the script's numbers.
 - **Bookmarks:** a place saved by any earlier version (43, 41 or 39 pages) is carried over to the new page numbers.
 - **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
-- **Still to do:** Aaron's read-through of the fourth round on the tablet, then bring the script doc's Part Two pages 2–4 into line (the money-changer page moved to a set-aside list).
+- **Still to do:** Aaron's read-through of the fourth round on the tablet.
 
 ## Rules every page follows
 
