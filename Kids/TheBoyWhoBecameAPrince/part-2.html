@@ -842,6 +842,19 @@
       <stop offset="0" stop-color="#bfe2f2"/>
       <stop offset="1" stop-color="#5f9ccf"/>
     </linearGradient>
+    <!-- Part Two: the kingdom in miniature, out of focus far off and close by -->
+    <filter id="tsBlur1" x="-4%" y="-20%" width="108%" height="140%"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <filter id="tsBlur2" x="-4%" y="-20%" width="108%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <linearGradient id="tsHaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e4ecf2" stop-opacity=".8"/>
+      <stop offset=".55" stop-color="#e4ecf2" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#e4ecf2" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dioHillShade" cx=".36" cy=".28" r=".8">
+      <stop offset="0" stop-color="#fffbe0" stop-opacity=".38"/>
+      <stop offset=".45" stop-color="#fffbe0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#14280c" stop-opacity=".38"/>
+    </radialGradient>
   </defs>
 </svg>
 
@@ -3190,7 +3203,7 @@ function cobbles(y0, seed) {
   return s + pth(stones, '#ddd0b2', 1, '#a8977a');
 }
 
-/* ---------- the old map of the kingdom ---------- */
+/* ---------- the kingdom: where things are ---------- */
 
 // Where things are on the map. North is at the top.
 const MAP = { farm: [516, 300], mill: [574, 262], market: [372, 268], city: [628, 488], mountain: [610, 96] };
@@ -3201,26 +3214,6 @@ const MAP_RIVERS = [
   { w: 4, pts: [[1070, 252], [990, 300], [892, 350], [796, 404], [722, 436], [690, 444]] },
   { w: 7, pts: [[628, 564], [642, 608], [614, 652], [638, 706], [620, 790]] }
 ];
-// Boots's journeys, traced in paw prints.
-const ROUTES = {
-  forest: [[516, 312], [472, 300], [424, 290], [380, 290], [338, 320], [300, 362], [262, 408], [236, 446]],
-  palace: [[236, 446], [284, 476], [346, 498], [414, 512], [476, 516], [530, 504]]
-};
-
-function mapTree(x, y, r) {
-  return ln(x, y, x, y + r * .9, SEPIA, 1.4) + circ(x, y - r * .1, r, '#93ad5c', 1.3, SEPIA) +
-    pth(`M${f(x + r * .1)} ${f(y - r)} A${f(r)} ${f(r)} 0 0 1 ${f(x + r * .1)} ${f(y + r * .8)}Z`, 'url(#hatchFine)', 0, 'none', { opacity: .5 });
-}
-function mapFir(x, y, h) {
-  return pth(`M${f(x)} ${f(y - h)} L${f(x + h * .4)} ${f(y)} L${f(x - h * .4)} ${f(y)}Z`, '#6f8f4e', 1.2, SEPIA) + ln(x, y, x, y + h * .2, SEPIA, 1.2);
-}
-// A mountain drawn the old way, like a big molehill with shading on one side.
-function molehill(x, base, w, h, snow) {
-  let s = pth(`M${f(x - w)} ${f(base)} Q${f(x - w * .35)} ${f(base - h * .95)} ${f(x)} ${f(base - h)} Q${f(x + w * .35)} ${f(base - h * .95)} ${f(x + w)} ${f(base)}Z`, '#dcc89c', 1.8, SEPIA);
-  s += pth(`M${f(x)} ${f(base - h)} Q${f(x + w * .35)} ${f(base - h * .95)} ${f(x + w)} ${f(base)} L${f(x + w * .2)} ${f(base)} Q${f(x + w * .15)} ${f(base - h * .6)} ${f(x)} ${f(base - h)}Z`, 'url(#hatch)', 0, 'none', { opacity: .45 });
-  if (snow) s += pth(`M${f(x - w * .3)} ${f(base - h * .72)} Q${f(x - w * .12)} ${f(base - h)} ${f(x)} ${f(base - h)} Q${f(x + w * .12)} ${f(base - h)} ${f(x + w * .3)} ${f(base - h * .72)} L${f(x + w * .14)} ${f(base - h * .78)} L${f(x)} ${f(base - h * .7)} L${f(x - w * .14)} ${f(base - h * .8)}Z`, '#fbf6ea', 1.4, SEPIA);
-  return s;
-}
 // The wind, blowing from a corner of the map. Tap him and he puffs.
 function windHead(x, y, r, dir) {
   let s = '';
@@ -3254,129 +3247,7 @@ function compassRose(r, plain) {
   return s;
 }
 
-// A trail of paw prints along a route, with Boots marching at its end.
-// The prints carry how far along the route they are, so the trail can be
-// walked again when it is tapped.
-function pawTrail(pts, size) {
-  // a smooth path through the points, sampled finely
-  const dense = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-    for (let k = 0; k < 10; k++) {
-      const t = k / 10, t2 = t * t, t3 = t2 * t;
-      dense.push([0, 1].map(c => .5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)));
-    }
-  }
-  dense.push(pts[pts.length - 1]);
-  let route = `M${pt(dense[0])}`, total = 0, next = 0, side = 1, prints = '';
-  for (let i = 1; i < dense.length; i++) {
-    const a = dense[i - 1], b = dense[i], seg = dist(a, b);
-    route += ` L${pt(b)}`;
-    while (next <= total + seg) {
-      const t = (next - total) / seg, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
-      const u = unit(a, b), px = x - u[1] * side * size * .55, py = y + u[0] * side * size * .55;
-      const ang = Math.atan2(u[1], u[0]) * 180 / Math.PI + 90;
-      prints += `<g class="print" data-d="${f(next)}" transform="translate(${f(px)},${f(py)}) rotate(${f(ang)}) scale(${f(size / 10)})">` +
-        ell(0, 2, 4, 3.4, '#8a4b22', 0, 'none') + circ(-4.2, -3.2, 1.7, '#8a4b22', 0, 'none') + circ(-1.4, -5.2, 1.7, '#8a4b22', 0, 'none') +
-        circ(1.6, -5.2, 1.7, '#8a4b22', 0, 'none') + circ(4.3, -3.2, 1.7, '#8a4b22', 0, 'none') + '</g>';
-      next += size * 1.5; side = -side;
-    }
-    total += seg;
-  }
-  const end = dense[dense.length - 1], last = dense[dense.length - 2];
-  const facing = end[0] >= last[0] ? 1 : -1;
-  const walker = `<g class="walker" transform="translate(${pt(end)}) scale(${f(facing * .3)},.3)">${bootsUp('march', { bag: 'back', eyes: 'smug' })}</g>`;
-  return `<g class="trail" data-tap="trail"><path class="route" d="${route}" fill="none" stroke="none"/>` +
-    `<path d="${route}" fill="none" stroke="transparent" stroke-width="40"/>${prints}${walker}</g>`;
-}
 
-// The map. o.rivers: 'blue' or 'green'; o.route: which journey to trace.
-function kingdomMap(o = {}) {
-  const r = rng(208);
-  let s = rct(0, 0, 1200, 800, '#efe0b8', 0, 'none') + rct(0, 0, 1200, 800, 'url(#mapStain)', 0, 'none');
-  s += ln(600, 0, 600, 800, 'rgba(120,80,30,.14)', 3) + ln(0, 400, 1200, 400, 'rgba(120,80,30,.12)', 3);
-  for (const [cx, cy, rr] of [[930, 180, 70], [260, 640, 50], [800, 700, 36]]) s += circ(cx, cy, rr, 'rgba(160,110,50,.07)', 1, 'rgba(160,110,50,.12)');
-  // the neat line round the edge, in black and white blocks like an old chart
-  s += rct(30, 30, 1140, 740, 'none', 1.4, SEPIA) + rct(42, 42, 1116, 716, 'none', 1.4, SEPIA);
-  let blocks = '';
-  for (let x = 30; x < 1170; x += 60) blocks += `M${x} 30 h30 v12 h-30Z M${x} 758 h30 v12 h-30Z`;
-  for (let y = 30; y < 770; y += 60) blocks += `M30 ${y} v30 h12 v-30Z M1158 ${y} v30 h12 v-30Z`;
-  s += pth(blocks, SEPIA, 0, 'none', { opacity: .8 });
-  // fields round the city, in rings like the old round map of Imola
-  const [cx, cy] = MAP.city;
-  const fieldCols = ['#e7d18e', '#c8d69a', '#d9b979', '#b8c98a', '#ead9a4'];
-  for (let ring = 0; ring < 3; ring++) {
-    const r1 = 82 + ring * 40, r2 = r1 + 38, n = 10 + ring * 4;
-    for (let i = 0; i < n; i++) {
-      const a0 = i / n * Math.PI * 2 + ring * .2, a1 = (i + 1) / n * Math.PI * 2 + ring * .2;
-      s += g(`translate(${cx},${cy})`, pth(arcBand(r1, r2, a0, a1), fieldCols[(i * 3 + ring) % 5], 1, 'rgba(92,58,30,.5)'));
-    }
-  }
-  s += g(`translate(${cx},${cy})`, circ(0, 0, 202, 'none', 1, SEPIA, { 'stroke-dasharray': '2 5', opacity: .6 }));
-  // eight lines from the centre of the kingdom, one for each wind
-  for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI / 4;
-    s += ln(cx + Math.cos(a) * 80, cy + Math.sin(a) * 80, cx + Math.cos(a) * 205, cy + Math.sin(a) * 205, SEPIA, 1, { opacity: .35, 'stroke-dasharray': '6 5' });
-  }
-  // hills in the east, with windmills
-  for (const [x, y, w, h] of [[930, 560, 60, 42], [1010, 500, 70, 54], [1080, 590, 60, 40], [860, 640, 50, 32], [990, 660, 56, 36]]) s += molehill(x, y, w, h);
-  s += windmill(1010, 452, .2) + windmill(930, 524, .16);
-  // the northern mountain, with fir woods on its lower slopes
-  const peaks = [[420, 196, 70, 70], [490, 186, 80, 96], [700, 186, 84, 102], [780, 196, 70, 74], [850, 206, 60, 56], [610, 196, 110, 150]];
-  for (const [x, b, w, h] of peaks) s += molehill(x, b, w, h, h > 90);
-  const firs = [];
-  for (let i = 0; i < 46; i++) firs.push([400 + r() * 440, 194 + r() * 30]);
-  firs.sort((a, b) => a[1] - b[1]);
-  for (const [x, y] of firs) if (Math.abs(x - 600) > 14) s += mapFir(x, y, 14 + r() * 6);
-  // the deep green forest in the west
-  const trees = [];
-  for (let i = 0; i < 90; i++) {
-    const y = 300 + r() * 360, x = 64 + r() * (250 + (y - 300) * .15);
-    trees.push([x, y, 9 + r() * 5, r() < .3]);
-  }
-  trees.sort((a, b) => a[1] - b[1]);
-  for (const [x, y, rr, fir] of trees) s += fir ? mapFir(x, y + rr, rr * 2.2) : mapTree(x, y, rr);
-  // the rivers, and the moat round the city
-  const rc = o.rivers === 'green' ? '#86a63e' : '#79a8d4';
-  s += circ(cx, cy, 76, 'none', 13, SEPIA) + circ(cx, cy, 76, 'none', 9, rc);
-  for (const rv of MAP_RIVERS) s += limb(smooth(rv.pts), rv.w, rc);
-  for (const rv of MAP_RIVERS) s += pth(smooth(rv.pts), 'none', 1, 'rgba(255,255,255,.55)', { 'stroke-dasharray': '6 10' });
-  // roads
-  s += pth('M516 312 Q450 296 380 290 M520 314 Q512 372 556 410 L596 424 M628 412 L612 360 Q590 300 560 240 Q590 200 606 190', 'none', 2.4, '#8a6a3c', { 'stroke-dasharray': '7 5' });
-  // the city: three rings of walls, and the king's tower in the middle
-  s += circ(cx, cy, 66, '#e9dcbc', 3, SEPIA);
-  for (const rr of [66, 46, 26]) {
-    s += circ(cx, cy, rr, 'none', 4, SEPIA) + circ(cx, cy, rr, 'none', 2, '#e9dcbc', { 'stroke-dasharray': '3 3' });
-    for (let i = 0; i < (rr > 50 ? 12 : 8); i++) {
-      const a = i / (rr > 50 ? 12 : 8) * Math.PI * 2;
-      s += circ(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, rr > 50 ? 5 : 4, '#e9dcbc', 1.6, SEPIA);
-    }
-  }
-  for (let i = 0; i < 40; i++) {
-    const a = r() * Math.PI * 2, rr = 30 + r() * 32;
-    if (Math.abs(rr - 46) < 4) continue;
-    s += rct(cx + Math.cos(a) * rr - 2.5, cy + Math.sin(a) * rr - 2, 5, 4, '#b5452f', .8, SEPIA);
-  }
-  s += rct(cx - 7, cy - 62, 14, 62, '#e9dcbc', 1.8, SEPIA) + pth(`M${cx - 10} ${cy - 62} L${cx} ${cy - 84} L${cx + 10} ${cy - 62}Z`, '#5a6f8c', 1.6, SEPIA);
-  s += ln(cx, cy - 84, cx, cy - 100, SEPIA, 1.4) + pth(`M${cx} ${cy - 100} l16 4 l-16 4Z`, '#9e2b2f', 1, SEPIA);
-  // the farm, with his tree, the mill on the river, and the market town
-  s += g(`translate(${MAP.farm[0]},${MAP.farm[1]}) scale(.085)`, farmhouse({}));
-  s += g(`translate(${MAP.farm[0] - 30},${MAP.farm[1] + 2}) scale(.07)`, hisTree(0, 0, 660, 'spring'));
-  s += g(`translate(${MAP.mill[0]},${MAP.mill[1]})`, rct(4, -14, 22, 14, '#e9dcbc', 1.2, SEPIA) + pth('M2 -14 L15 -22 L28 -14Z', '#8a5a3a', 1.2, SEPIA) + circ(-2, -8, 8, 'none', 1.6, SEPIA) + ln(-10, -8, 6, -8, SEPIA, 1) + ln(-2, -16, -2, 0, SEPIA, 1));
-  const [mx, my] = MAP.market;
-  for (const [dx, dy, w] of [[-24, 0, 16], [-6, -4, 18], [14, 0, 16], [-16, 12, 14], [6, 12, 16]]) s += rct(mx + dx, my + dy - 10, w, 10, '#e9dcbc', 1.1, SEPIA) + pth(`M${mx + dx - 2} ${my + dy - 10} L${mx + dx + w / 2} ${my + dy - 18} L${mx + dx + w + 2} ${my + dy - 10}Z`, '#b5452f', 1.1, SEPIA);
-  s += rct(mx + 30, my - 26, 8, 26, '#e9dcbc', 1.1, SEPIA) + pth(`M${mx + 28} ${my - 26} L${mx + 34} ${my - 44} L${mx + 40} ${my - 26}Z`, '#5a6f8c', 1.1, SEPIA);
-  // names, in the mapmaker's hand
-  s += haloNote(452, 340, 'the Farm', 20) + haloNote(330, 248, 'Market', 20) + haloNote(70, 290, 'the Deep Green Forest', 24);
-  s += haloNote(520, 64, 'the Northern Mountain', 24) + haloNote(712, 600, 'the King’s City', 22);
-  // a title in a scroll, a scale of days, the compass and the north wind
-  s += ribbon(220, 100, 230, 'The Kingdom', 30);
-  s += g('translate(80,722)', pth('M0 0 h60 v8 h-60Z M120 0 h60 v8 h-60Z', SEPIA, 1, SEPIA) + rct(0, 0, 240, 8, 'none', 1.2, SEPIA) + note(0, -10, 'one day’s march', 17));
-  s += `<g data-tap="compass" transform="translate(1064,676)"><g class="rose">${compassRose(62)}</g></g>`;
-  s += `<g data-tap="wind" data-px="1010" data-py="90">${windHead(1104, 104, 30, -1)}</g>`;
-  if (o.route) s += pawTrail(ROUTES[o.route], 13);
-  return s;
-}
 
 /* ---------- the view from the king's tower ---------- */
 
@@ -3416,6 +3287,73 @@ function cityHouse(X, Y, k, w, h, roof, lit, wall) {
   s += pth(`M${f(X - w / 2 - k)} ${f(Y - h)} L${f(X - w * .3)} ${f(Y - h - rh)} L${f(X + w * .3)} ${f(Y - h - rh)} L${f(X + w / 2 + k)} ${f(Y - h)}Z`, roof, Math.max(.6, k * 1.1), SEPIA);
   if (lit) return { s, win: [X - w * .2, Y - h * .55, w * .16, h * .28] };
   return { s };
+}
+
+// What grows along a river, seen from above: on each bank a strip of
+// darker green with gaps in it, round bushes on the strip where they are
+// near enough to see, and here and there a small tree. Rivers in the real
+// countryside look like this from a hill: a line of bushes either side,
+// not bare water cutting through the fields.
+// d: the river's centre line on the ground (finely sampled [x, z] points);
+// w: how wide the river is; P(x, z) -> [X, Y, k]: where a ground point goes
+// in the picture, and how much bigger nearer things are drawn.
+// o.keep(x, z): false where nothing should grow (inside the city walls);
+// o.kMin: bushes smaller than this are left as just the green strip;
+// o.unit: how big a bush is in the ground's own measure (1 for the tower
+// view's paces; smaller for the map, whose measure is bigger).
+function riverBanks(d, w, P, seed, o = {}) {
+  const r = rng(seed), u = o.unit || 1;
+  const band = (o.band || 34) * u, kMin = o.kMin || .3, keep = o.keep || (() => true);
+  const step = 12 * u, bushStep = 18 * u;
+  // walk the centre line in even steps: [x, z, normal x, normal z]
+  const walk = [];
+  for (let i = 0; i < d.length - 1; i++) {
+    const a = d[i], b = d[i + 1], L = dist(a, b), u = unit(a, b);
+    for (let t = 0; t < L; t += step) walk.push([a[0] + u[0] * t, a[1] + u[1] * t, -u[1], u[0]]);
+  }
+  let strips = '', hedges = '';
+  const trees = [];
+  for (const side of [1, -1]) {
+    let on = true, left = (160 + r() * 360) * u, inner = [], outer = [], circles = '', lights = '', sinceBush = 0, lw = 1;
+    const endRun = () => {
+      if (inner.length > 1) strips += pth('M' + inner.concat(outer.reverse()).map(pt).join(' L') + 'Z', o.strip || '#56803f', .7, '#2f5a2a');
+      if (circles) hedges += pth(circles, 'none', lw * 2.6, '#2f5a2a') + pth(circles, o.bush || '#4d7a37', 0, 'none') + pth(lights, '#6f9b4c', 0, 'none');
+      inner = []; outer = []; circles = ''; lights = ''; lw = 1;
+    };
+    for (const [x, z, nx, nz] of walk) {
+      left -= step;
+      if (left <= 0) {
+        if (on) endRun();
+        on = !on;
+        left = (on ? 160 + r() * 360 : 24 + r() * 60) * u;
+      }
+      const ox = nx * side, oz = nz * side;
+      const ix = x + ox * (w / 2 + 2), iz = z + oz * (w / 2 + 2);
+      if (!on || !keep(ix, iz)) { if (inner.length) endRun(); continue; }
+      const reach = w / 2 + band * (.7 + r() * .3);
+      inner.push(P(ix, iz)); outer.push(P(x + ox * reach, z + oz * reach));
+      sinceBush += step;
+      if (sinceBush < bushStep) continue;
+      sinceBush = r() * 6 * u;
+      const off = w / 2 + band * (.3 + r() * .35), bx = x + ox * off, bz = z + oz * off;
+      const [X, Y, k] = P(bx, bz);
+      if (k < kMin || X < -40 || X > 1240) continue;
+      lw = Math.max(lw, k * Math.min(1, u * 1.6));
+      if (r() < .07) {
+        // a small tree: a trunk and a round crown, standing taller than the bushes
+        const cr = (13 + r() * 7) * k * u, ty = Y - 30 * k * u;
+        trees.push([Y, ln(X, Y, X, ty, '#5a3d26', Math.max(1, 3.2 * k * u)) + circ(X, ty - cr * .6, cr, r() < .5 ? '#3f6b35' : '#4f7d3a', Math.max(.6, k * u * 1.1), '#24461f') + circ(X - cr * .3, ty - cr, cr * .35, '#6f9b4c', 0, 'none')]);
+        continue;
+      }
+      const rb = (8 + r() * 6) * k * u, cx = X, cy = Y - rb * .7;
+      circles += `M${f(cx - rb)} ${f(cy)} a${f(rb)} ${f(rb)} 0 1 0 ${f(2 * rb)} 0 a${f(rb)} ${f(rb)} 0 1 0 ${f(-2 * rb)} 0`;
+      const hr = rb * .38;
+      lights += `M${f(cx - rb * .35 - hr)} ${f(cy - rb * .3)} a${f(hr)} ${f(hr)} 0 1 0 ${f(2 * hr)} 0 a${f(hr)} ${f(hr)} 0 1 0 ${f(-2 * hr)} 0`;
+    }
+    endRun();
+  }
+  trees.sort((a, b) => a[0] - b[0]);
+  return strips + hedges + trees.map(t => t[1]).join('');
 }
 
 // The kingdom from the top of the tower. o.rivers: 'teal' | 'green' | 'blue'.
@@ -3518,6 +3456,7 @@ function towerView(o = {}) {
     const shape = 'M' + L.map(pt).join(' L') + ' L' + R.reverse().map(pt).join(' L') + 'Z';
     s += pth(shape, rc[0], 1.4, '#2e4a5e');
     s += pth('M' + d.map(p => pt(proj(p[0], p[1]))).join(' L'), 'none', 1.4, rc[1], { 'stroke-dasharray': '10 14', class: 'rflow' });
+    s += riverBanks(d, rv.w, proj, 600 + rv.w, { keep: (x, z) => Math.hypot(x, z) > 330 });
     s += riverExtras(rv, d, o);
     if (o.riverTap) s += `<g data-tap="river" data-hint="no">${pth(shape, 'transparent', 0, 'none')}</g>`;
   }
@@ -3841,24 +3780,6 @@ function thought(cx, cy, r, n, inner, cls) {
   return `<g class="${cls}">${circ(cx, cy, r + 16, 'url(#magic)', 0, 'none', { class: 'bubglow' })}${s}</g>`;
 }
 
-// The young man sitting at the foot of his tree, listening.
-// Page 2: “But first, I need two things…” Boots sits up on a root under the
-// tree and counts on his paws: a pair of boots, and a bag. Tap him and he
-// counts again; tap the young man and he nods.
-function sceneP2() {
-  let s = underTree(true);
-  s += `<g data-tap="listen" data-px="420" data-py="440">${g('translate(436,680) scale(1.25)', `<g class="nod">${boySit('listen', true)}</g>`)}</g>`;
-  // his thoughts: one pair of boots, and one bag
-  s += circ(792, 336, 8, '#f7edd3', 2, SEPIA) + circ(756, 318, 11, '#f7edd3', 2, SEPIA);
-  s += circ(852, 334, 8, '#f7edd3', 2, SEPIA) + circ(880, 318, 11, '#f7edd3', 2, SEPIA);
-  const pair = g('translate(588,262) scale(1.45)', bootAlone(1)) + g('translate(632,268) scale(1.45)', bootAlone(1)) + dimLine(668, 268, 668, 158) + note(678, 220, 'tall', 16);
-  s += thought(616, 206, 104, 1, pair, 'bub1');
-  const bag = g('translate(946,150) scale(1.08)', sack(34, 82));
-  s += thought(946, 200, 104, 2, bag, 'bub2');
-  s += `<g data-tap="count" data-px="822" data-py="350">${g('translate(822,668) scale(2.4)', bootsCat('beg', { eyes: 'bright' }))}</g>`;
-  return s;
-}
-
 /* ---------- page 7 ---------- */
 
 // Page 7: “…and off he marched.” Boots strides across the market square in
@@ -3892,11 +3813,12 @@ function sceneP7() {
 
 /* ---------- page 8 ---------- */
 
-// Page 8: “Into the deep, green forest went Boots.” The old map, with a trail
-// of paw prints from the farm, past the market and into the forest. The trail
-// prints itself as Boots marches along it; tap it to watch again.
+// Page 8: “Into the deep, green forest went Boots.” The kingdom in
+// miniature, with a trail of paw prints from the farm, past the market and
+// into the forest. The trail prints itself as Boots marches along it; tap
+// it to watch again.
 function sceneP8() {
-  return kingdomMap({ route: 'forest' });
+  return kingdomModel({ season: 'spring', route: 'forest' });
 }
 
 /* ---------- page 14 ---------- */
@@ -3973,15 +3895,38 @@ function vigP7() {
   return s;
 }
 
-// Page 8: the key to the map.
+// Page 8's second picture: a key to the kingdom in miniature, each thing
+// lifted off it and named.
 function vigP8() {
   let s = vigSheet('Key to the Map', 81);
+  // something drawn on the kingdom, centred on the map point (mx, my) at
+  // height h, and shrunk to sc
+  const lift = (svg, mx, my, h, sc) => {
+    const [X, Y] = dioP(mx, my, h);
+    return g(`scale(${sc}) translate(${f(-X)},${f(-Y)})`, svg);
+  };
+  const farm = dioHouse(516, 300, 34, 18, 15, 12, '#f3ead2', '#d6a84e') + dioHouse(482, 318, 24, 15, 13, 10, '#b98252', '#9a4632', true);
+  const forest = dioTree(296, 492, 16, '#4c8a37', 'round') + dioTree(320, 500, 14, '#5a9a40', 'round') + dioTree(306, 512, 18, '#467f36', 'round') + dioTree(332, 516, 9, '#2f5a2c', 'fir');
+  const city = dioLayers();
+  dioCity(city, DIO_WATER.blue);
+  // a stretch of river, with bushes along both banks
+  const bed = groundCurve([[-36, 8], [-20, 0], [-4, 3], [12, 8], [26, 2], [38, -6]], 8);
+  let rim = '', leaf = '', sun = '';
+  for (const side of [-1, 1]) {
+    for (let i = 2; i < bed.length - 2; i += 3) {
+      const u = unit(bed[i - 1], bed[i + 1]), x = bed[i][0] - u[1] * side * 10, y = bed[i][1] + u[0] * side * 8, rr = 4 + (i % 4) * .4;
+      rim += circ(x, y, rr + 1.2, '#2a4d24', 0, 'none');
+      leaf += circ(x, y, rr, '#4f8a37', 0, 'none');
+      sun += circ(x - 1.2, y - 1.4, rr * .4, '#7bb356', 0, 'none');
+    }
+  }
+  const river = pth('M' + bed.map(pt).join(' L'), 'none', 8, '#2e4a5e') + pth('M' + bed.map(pt).join(' L'), 'none', 5.6, '#79a8d4') + rim + leaf + sun;
   const rows = [
-    [g('scale(.09)', farmhouse({})), 'the Farm'],
-    [mapTree(-10, -10, 10) + mapFir(12, 2, 22), 'a forest'],
-    [molehill(0, 8, 32, 30, true), 'a mountain'],
-    [limb('M-30 0 Q-15 -10 0 0 T30 0', 5, '#79a8d4'), 'a river'],
-    [circ(0, -4, 20, 'none', 3, SEPIA) + circ(0, -4, 12, 'none', 3, SEPIA) + rct(-3, -26, 6, 22, '#e9dcbc', 1.2, SEPIA), 'the King’s City'],
+    [lift(farm, 500, 308, 6, .95), 'the Farm'],
+    [lift(forest, 312, 504, 10, 1.35), 'a forest'],
+    [lift(dioPeak(610, 112, 236, 160, '#a7a48a', rng(81), { firs: 30 }), 610, 112, 110, .19), 'a mountain'],
+    [g('translate(-8,0)', river), 'a river, with bushes'],
+    [lift(city.out(), DIO_CITY.x, DIO_CITY.y, 40, .34), 'the King’s City'],
     [g('translate(0,10) scale(.2)', windmill(0, 0, 1, true).replace(/data-tap="windmill"/, '')), 'a windmill'],
     [pawPrints(-26, 4, 26, -4, 4, 9, '#8a4b22'), 'Boots’s way']
   ];
@@ -4042,12 +3987,6 @@ function tapCoverBoots(c) {
   c.pop(600, 400, 'off we go!', 36);
 }
 
-// Page 2: Boots counts on his paws, one… two!
-function tapCount(c) {
-  c.once(c.pg, 'counting', 2900);
-  c.pop(712, 452, 'one…', 34, 350);
-  c.pop(930, 452, 'two!', 38, 1450);
-}
 function tapListenMan(c) {
   c.once(c.el, 'nodding', 2100);
   c.pop(470, 470, 'hmm!', 30);
@@ -4092,7 +4031,10 @@ function walkTrail(c) {
     const t = Math.min(1, (now - t0) / ms), d = t * L;
     const p = route.getPointAtLength(d), q = route.getPointAtLength(Math.min(L, d + 3));
     if (Math.abs(q.x - p.x) > .3) face = q.x > p.x ? 1 : -1;
-    walker.setAttribute('transform', `translate(${f(p.x)},${f(p.y)}) scale(${face * .3},.3)`);
+    // on the kingdom in miniature (data-k), he grows as he comes nearer
+    const sc = tr.dataset.k ? +tr.dataset.k * dioKAtY(p.y) : .3;
+    // (the size to three places, so he grows smoothly rather than in jumps)
+    walker.setAttribute('transform', `translate(${f(p.x)},${f(p.y)}) scale(${(face * sc).toFixed(3)},${sc.toFixed(3)})`);
     for (const pr of prints) if (+pr.dataset.d <= d) pr.style.opacity = '';
     if (t < 1) requestAnimationFrame(step);
     else { tr._walking = false; tr.classList.remove('walking'); }
@@ -4532,15 +4474,11 @@ function kingReading(cx, cy, R) {
 }
 
 // Page 13: “Then off Boots marched to the palace of the wise and good king.”
-// The map again: the paw prints run from the forest along the river to the
-// city gate, and a round picture shows the king reading on his throne.
+// The kingdom in miniature again: the paw prints run from the forest across
+// the fields to the city gate, and a round picture shows the king reading
+// on his throne.
 function sceneP13() {
-  let s = kingdomMap({ route: 'palace' });
-  // a fine dotted line from the picture of the king to his tower
-  s += pth('M858 352 Q760 380 650 396', 'none', 1.6, SEPIA, { 'stroke-dasharray': '2 6', opacity: .8 });
-  s += `<g data-tap="kingread" data-px="950" data-py="300">${kingReading(950, 300, 104)}</g>`;
-  s += haloMid(950, 448, 'the wise and good King', 22);
-  return s;
+  return kingdomModel({ season: 'spring', route: 'palace' }) + dioInset('kingread', kingReading, 'the wise and good King');
 }
 
 /* ---------- the feast ---------- */
@@ -4842,7 +4780,7 @@ function vigP17() {
 
 function tapKingRead(c) {
   c.once(c.el, 'reading', 2000);
-  c.pop(950, 168, 'what a good book!', 24);
+  c.pop(+c.el.dataset.px, +c.el.dataset.py, 'what a good book!', 24);
 }
 function tapRoast(c) {
   c.once(c.el, 'steaming', 2600);
@@ -4917,7 +4855,8 @@ function planScroll(cx, cy) {
 }
 
 // Page 1: “Back under the tree, Boots flicked his tail and said, ‘I have a
-// plan.’” Boots sits on his rock looking clever, the young man leans in to
+// plan…’” (in the book, this page now also asks for the boots and the bag,
+// the script's pages 1 and 2 together). Boots sits on his rock looking clever, the young man leans in to
 // listen, and over them hangs the plan. Tap Boots and his tail flicks; tap
 // the plan and its steps light up one by one.
 function sceneP1() {
@@ -4946,28 +4885,6 @@ function openPalm(r) {
   return s;
 }
 
-// Page 3: “The young man had three gold coins, and Boots needed two.” The
-// young man looks at the coins in his hand, biting his lip; a round close-up
-// shows them, numbered; Boots holds out a paw. Tap the coins to count them;
-// tap Boots and he wiggles his paw.
-function sceneP3() {
-  let s = underTree(true);
-  s += `<g data-tap="bite" data-px="420" data-py="430">${g('translate(436,680) scale(1.25)', `<g class="nod">${boySit('coins', true)}</g>`)}</g>`;
-  s += `<g data-tap="paw" data-px="822" data-py="380">${g('translate(822,668) scale(2.4)', `<g class="purr">${bootsCat('beg', { reach: -1, eyes: 'up' })}</g>`)}</g>`;
-  // the close-up of his hand, joined to it by fine lines
-  const cx = 600, cy = 232, R = 150;
-  s += circ(520, 575, 24, 'none', 1.6, SEPIA, { 'stroke-dasharray': '4 4' });
-  s += ln(cx - R * .7, cy + R * .72, 504, 556, SEPIA, 1.2, { opacity: .7 }) + ln(cx + R * .3, cy + R * .96, 540, 560, SEPIA, 1.2, { opacity: .7 });
-  let inner = rct(cx - R, cy - R, R * 2, R * 2, '#f7edd3', 0, 'none') + g(`translate(${cx + 10},${cy + 30}) rotate(20)`, openPalm(76));
-  const coins = [[cx - 54, cy + 14], [cx + 12, cy - 16], [cx + 64, cy + 30]];
-  coins.forEach(([x, y], i) => {
-    inner += circ(x, y, 42, 'url(#magic)', 0, 'none', { class: `coinglow cg${i + 1}` }) + g(`translate(${x},${y})`, goldCoin(28)) + tag(x, y - 46, i + 1, 13);
-  });
-  s += `<g data-tap="coins3" data-px="${cx}" data-py="${cy}"><clipPath id="palmClip"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#palmClip)">${inner}</g>`;
-  s += circ(cx, cy, R, 'none', 3, SEPIA) + circ(cx, cy, R + 8, 'none', 1.4, SEPIA) + '</g>';
-  return s;
-}
-
 /* ---------- page 4 ---------- */
 
 // A soft thought, like a cloud, with the old farmer in it, smiling.
@@ -4983,7 +4900,8 @@ function fatherThought(cx, cy) {
   return s;
 }
 
-// Page 4: “He thought of his father, and he handed them over.” Eyes shut,
+// Page 4: “He thought of his father, and he handed them over.” (In the book
+// this is page 2, and it also tells of the three coins and the two.) Eyes shut,
 // thinking of the old farmer, the young man holds out his hand, and two gold
 // coins drop into Boots's paw. Tap the coins and they clink; tap the thought
 // and hearts float up.
@@ -5099,26 +5017,6 @@ function sceneP6() {
 
 /* ---------- second pictures ---------- */
 
-// Page 1: what Boots's tail is saying.
-function vigP1() {
-  let s = vigSheet('What a Tail Says', 11);
-  const tails = [
-    ['M0 0 C0 -40 2 -80 0 -110 C-2 -124 14 -128 16 -114', 'hello!'],
-    ['M0 0 C-4 -40 -2 -70 14 -92 C28 -112 6 -130 -12 -118', 'hmm…'],
-    ['M0 0 C10 -30 44 -60 34 -100 C30 -118 44 -126 50 -114', 'a plan!'],
-    ['M0 0 C0 -40 -4 -70 2 -104', 'oh!']
-  ];
-  tails.forEach(([d, label], i) => {
-    const x = 106 + i * 130, y = 380;
-    s += pth(`M${x - 34} ${y + 6} Q${x - 30} ${y - 22} ${x} ${y - 20} Q${x + 30} ${y - 22} ${x + 34} ${y + 6}`, CAT.fur, 2.2);
-    if (i === 3) s += g(`translate(${x},${y - 18})`, limb(d, 26, CAT.fur) + pth('M-14 -30 l-8 -4 M14 -40 l8 -4 M-14 -60 l-8 -2 M14 -74 l8 -2 M-12 -90 l-7 -6 M12 -96 l7 -6', 'none', 2.2, CAT.fur));
-    else s += g(`translate(${x},${y - 18})`, catTail(d));
-    if (i === 2) s += pth(`M${x + 50} ${y - 150} q18 10 20 30 M${x + 60} ${y - 166} q22 12 26 38`, 'none', 1.6, SEPIA, { opacity: .7 });
-    s += ln(x - 44, y + 8, x + 44, y + 8, SEPIA, 1) + note(x, y + 50, label, 24, 'middle') + tag(x, y + 78, i + 1, 13);
-  });
-  return s;
-}
-
 // Page 3: three coins, two for Boots, one left over.
 function vigP3() {
   let s = vigSheet('Three Gold Coins', 31);
@@ -5129,23 +5027,6 @@ function vigP3() {
   s += g('translate(440,356) scale(3)', catArm([4, 16], [2, 8], [0, 0], true));
   s += coinTilt(424, 324, 20, -8) + coinTilt(456, 318, 20, 12);
   s += note(440, 460, 'two for Boots', 24, 'middle');
-  return s;
-}
-
-// Page 4: how a coin falls: a little at first, then faster and faster.
-function vigP4() {
-  let s = vigSheet('How a Coin Falls', 41);
-  s += g('translate(100,132) scale(1.6)', limb('M-34 -10 L-8 0', 9, BOY.shirt) + circ(0, 0, 9, BOY.skin, 1.6));
-  let path = 'M118 140';
-  for (let i = 0; i <= 6; i++) {
-    const t = i / 6, x = 118 + t * 320, y = 140 + t * t * 236;
-    path += ` L${f(x)} ${f(y)}`;
-    s += coinTilt(x, y, 16, -30 + i * 32, .35 + t * .65);
-    if (i) s += tag(x + 26, y - 20, i, 11);
-  }
-  s += pth(path, 'none', 1.4, SEPIA, { 'stroke-dasharray': '3 6', opacity: .8 });
-  s += g('translate(444,398) scale(2.6)', catArm([10, 22], [6, 11], [0, 0], true));
-  s += note(150, 210, 'let go…', 22, 'middle') + note(300, 330, 'faster…', 22, 'middle') + note(520, 372, 'clink!', 26, 'middle');
   return s;
 }
 
@@ -5194,19 +5075,9 @@ function tapFlick(c) {
   c.pop(870, 400, 'a plan!', 30, 150);
 }
 function tapPlan(c) { c.once(c.el, 'planning', 3800); }
-function tapBite(c) {
-  c.once(c.el, 'nodding', 2000);
-  c.pop(400, 420, 'hmm…', 30);
-}
 function tapPawOut(c) {
   c.once(c.el, 'purring', 1500);
   c.pop(720, 420, 'two, please!', 28);
-}
-function tapCoins3(c) {
-  c.once(c.el, 'counting3', 2800);
-  c.pop(546, 300, 'one', 30, 150);
-  c.pop(612, 270, 'two', 30, 900);
-  c.pop(664, 316, 'three!', 32, 1650);
 }
 function tapFather(c) {
   c.once(c.el, 'warm', 2200);
@@ -6155,10 +6026,6 @@ function tapSplash(c) {
 
 /* ---------- page 24 ---------- */
 
-// Boots's second journey to the palace: from the farm, down beside the
-// green river, to the city gate.
-ROUTES.river = [[520, 316], [516, 342], [520, 368], [536, 392], [560, 410], [588, 422]];
-
 // The throne room in a round picture: the king on his throne, delighted,
 // and Boots bowing low beside his bag, a gold carp peeping out of it.
 function giftRoundel(cx, cy, R) {
@@ -6181,16 +6048,13 @@ function giftRoundel(cx, cy, R) {
   return s;
 }
 
-// Page 24: “Once again he marched to the palace…” The map, with its rivers
-// green now, and the paw prints running down beside the river from the farm
-// to the city gate. A round picture shows Boots bowing before the king with
-// his gift. Tap the prints and he walks it again; tap the picture and he bows.
+// Page 24: “Once again he marched to the palace…” The kingdom in summer, its
+// rivers green now, and the paw prints running down beside the river from
+// the farm to the city gate. A round picture shows Boots bowing before the
+// king with his gift. Tap the prints and he walks it again; tap the picture
+// and he bows.
 function sceneP24() {
-  let s = kingdomMap({ rivers: 'green', route: 'river' });
-  s += pth('M858 352 Q760 380 650 396', 'none', 1.6, SEPIA, { 'stroke-dasharray': '2 6', opacity: .8 });
-  s += `<g data-tap="bowinset" data-px="950" data-py="300">${giftRoundel(950, 300, 104)}</g>`;
-  s += haloMid(950, 448, 'a gift from the Prince!', 22);
-  return s;
+  return kingdomModel({ season: 'summer', rivers: 'green', route: 'river' }) + dioInset('bowinset', giftRoundel, 'a gift from the Prince!');
 }
 
 // Page 24: Boots's gifts for the king, so far, hung like pictures on a wall.
@@ -6211,7 +6075,7 @@ function vigP24() {
 
 function tapBowInset(c) {
   c.once(c.el, 'bowing', 1600);
-  c.pop(950, 168, 'from the Prince!', 26);
+  c.pop(+c.el.dataset.px, +c.el.dataset.py, 'from the Prince!', 26);
 }
 
 /* ---------- page 25 ---------- */
@@ -7901,39 +7765,10 @@ function coachHorse(col = '#f4efe6') {
   s += pth('M70 -128 l4 -12 l6 10', '#f4efe6', 1.4) + pth('M-8 -88 L-6 -70 L28 -70 L30 -88', 'none', 3, '#9e2b2f') + circ(10, -74, 4, GOLD, 1);
   return s;
 }
+// The coach and its horse together, going right; wheels at y = 0.
 function coachTeam() {
   return royalCoach() + ln(150, -110, 210, -80, INK, 2) + g('translate(250,0) scale(.9)', coachHorse());
 }
-
-// The coach's journey on the map: its wheel tracks, and the coach itself,
-// which trundles along the route when the page opens (see walkTrail).
-function coachTrail(pts) {
-  const dense = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-    for (let k = 0; k < 10; k++) {
-      const t = k / 10, t2 = t * t, t3 = t2 * t;
-      dense.push([0, 1].map(c => .5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)));
-    }
-  }
-  dense.push(pts[pts.length - 1]);
-  let route = `M${pt(dense[0])}`, total = 0, next = 0, marks = '';
-  for (let i = 1; i < dense.length; i++) {
-    const a = dense[i - 1], b = dense[i], seg = dist(a, b);
-    route += ` L${pt(b)}`;
-    while (next <= total + seg) {
-      const t = (next - total) / seg, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, u = unit(a, b);
-      for (const side of [-1, 1]) marks += `<g class="print" data-d="${f(next)}">${ln(x - u[1] * side * 5, y + u[0] * side * 5, x - u[1] * side * 5 + u[0] * 6, y + u[0] * side * 5 + u[1] * 6, '#7a2a24', 2)}</g>`;
-      next += 14;
-    }
-    total += seg;
-  }
-  const end = dense[dense.length - 1];
-  const walker = `<g class="walker" transform="translate(${pt(end)}) scale(.3,.3)">${g('scale(.36)', coachTeam())}</g>`;
-  return `<g class="trail" data-tap="trail"><path class="route" d="${route}" fill="none" stroke="none"/>` +
-    `<path d="${route}" fill="none" stroke="transparent" stroke-width="40"/>${marks}${walker}</g>`;
-}
-ROUTES.north = [[628, 470], [624, 430], [610, 392], [580, 356], [546, 332], [524, 316], [534, 286], [552, 256], [576, 224], [598, 200]];
 
 // The princess, lighting up, in a round picture set into the map.
 function princessRoundel(cx, cy, R) {
@@ -7952,16 +7787,12 @@ function princessRoundel(cx, cy, R) {
 }
 
 // Page 43: “‘And on the way, we shall visit the Prince and thank him for
-// his gifts.’” The map once more, with the way north traced past the farm,
-// and a round picture of the princess, delighted. The little royal coach
-// trundles north along the route when the page opens, or when it is tapped.
+// his gifts.’” The kingdom in autumn, the mountain cleared halfway up, with
+// the way north traced from the city past the farm, and a round picture of
+// the princess, delighted. The little royal coach trundles north along the
+// route when the page opens, or when it is tapped.
 function sceneP43() {
-  let s = kingdomMap({ rivers: 'blue' });
-  s += coachTrail(ROUTES.north);
-  s += pth('M842 330 Q760 340 652 380', 'none', 1.6, SEPIA, { 'stroke-dasharray': '2 6', opacity: .8 });
-  s += `<g data-tap="lightup" data-px="950" data-py="300">${princessRoundel(950, 300, 104)}</g>`;
-  s += haloMid(950, 448, 'the Princess', 22);
-  return s;
+  return kingdomModel({ season: 'autumn', rivers: 'blue', coach: true, bare: true }) + dioInset('lightup', princessRoundel, 'the Princess');
 }
 
 // Page 43's second picture: the royal coach, drawn like a machine.
@@ -7979,7 +7810,7 @@ function vigP43() {
 
 function tapLightup(c) {
   c.once(c.el, 'cheer', 1900);
-  c.pop(950, 170, 'hooray!', 30);
+  c.pop(+c.el.dataset.px, +c.el.dataset.py, 'hooray!', 30);
 }
 
 /* ---------- the end ---------- */
@@ -8032,6 +7863,641 @@ function vigEnd2() {
 function tapCoach(c) {
   c.once(c.el, 'twinkling', 2400);
   c.pop(1050, 400, 'clip-clop…', 26);
+}
+
+/* =====================================================================
+   THE KINGDOM IN MINIATURE
+   Boots's journeys (pages 8, 13 and 24) and the royal coach going north
+   (page 43) are shown on the kingdom seen from high above the south, like
+   a photograph of a model village: little box houses, round toy trees,
+   hedges round the fields and bushes along the rivers. The far hills and
+   the near ground are softly out of focus and the middle is sharp, which
+   is what makes it look so small (a "tilt-shift" picture).
+   The ground is the old map's ground (MAP, MAP_RIVERS): x runs east and y
+   runs south, in map paces; h is height above the ground. Every page uses
+   the same seeds, so the kingdom is laid out the same each time; only the
+   season's colours, the rivers and the journey change.
+   ===================================================================== */
+
+// The camera: high above the south of the kingdom, looking north and down.
+const DIO = { pitch: 46 * Math.PI / 180, L: 1100, F: 1180, cy: 450, ox: 600, oy: 420 };
+DIO.sin = Math.sin(DIO.pitch);
+DIO.cos = Math.cos(DIO.pitch);
+
+// Where a point of the kingdom goes in the picture: [X, Y, k], k being how
+// many picture units one map pace is there (more, nearer the camera).
+function dioP(x, y, h = 0) {
+  const X = x - DIO.ox, Z = y - DIO.oy, dy = h - DIO.L * DIO.sin, dz = Z - DIO.L * DIO.cos;
+  const k = DIO.F / (-dy * DIO.sin - dz * DIO.cos);
+  return [600 + X * k, DIO.cy - (dy * DIO.cos - dz * DIO.sin) * k, k];
+}
+function dpt(x, y, h = 0) { return pt(dioP(x, y, h)); }
+// How big a thing standing on the ground is drawn at height Y in the
+// picture, so that a walker on a trail grows as he comes nearer.
+function dioKAtY(Y) {
+  const d = Y - DIO.cy, Z = d * DIO.L / (DIO.F * DIO.sin + d * DIO.cos);
+  return DIO.F / (DIO.L - Z * DIO.cos);
+}
+
+// Out of focus far off and close by: everything goes into one of five
+// bands by how far north it stands (its map y). 0 and 1 are far off, 2 is
+// sharp, 3 and 4 are close by. The blurs are in defs.svg.
+const DIO_BANDS = [30, 196, 664, 738];
+const DIO_BLUR = ['tsBlur2', 'tsBlur1', '', 'tsBlur1', 'tsBlur2'];
+function dioBand(y) {
+  let b = 0;
+  while (b < 4 && y >= DIO_BANDS[b]) b++;
+  return b;
+}
+// The drawing is collected band by band: first what lies flat on the
+// ground, then shadows, then what stands up, nearer things last.
+function dioLayers() {
+  const bands = [0, 1, 2, 3, 4].map(() => ({ flat: '', shadow: '', items: [] }));
+  return {
+    flatIn(b, svg) { bands[b].flat += svg; },
+    flat(y, svg) { bands[dioBand(y)].flat += svg; },
+    shadow(y, svg) { bands[dioBand(y)].shadow += svg; },
+    item(y, svg) { bands[dioBand(y)].items.push([y, svg]); },
+    out() {
+      return bands.map((b, i) => {
+        b.items.sort((p, q) => p[0] - q[0]);
+        const inner = b.flat + b.shadow + b.items.map(it => it[1]).join('');
+        return DIO_BLUR[i] ? `<g filter="url(#${DIO_BLUR[i]})">${inner}</g>` : inner;
+      }).join('');
+    }
+  };
+}
+// A line on the ground cut into pieces, one per band. Each piece shares
+// its end point with the next, so there is no gap between them.
+function dioRuns(d) {
+  const runs = [];
+  let cur = null;
+  for (let i = 0; i < d.length; i++) {
+    const b = dioBand(d[i][1]);
+    if (!cur || cur.band !== b) {
+      if (cur) cur.pts.push(d[i]);
+      cur = { band: b, pts: i ? [d[i - 1], d[i]] : [d[i]] };
+      runs.push(cur);
+    } else cur.pts.push(d[i]);
+  }
+  return runs.filter(run => run.pts.length > 1);
+}
+// A strip w wide along a line on the ground (a river or a road).
+function dioRibbon(d, w) {
+  const L = [], R = [];
+  for (let i = 0; i < d.length; i++) {
+    const a = d[Math.max(0, i - 1)], b = d[Math.min(d.length - 1, i + 1)], u = unit(a, b);
+    L.push(dioP(d[i][0] - u[1] * w / 2, d[i][1] + u[0] * w / 2));
+    R.push(dioP(d[i][0] + u[1] * w / 2, d[i][1] - u[0] * w / 2));
+  }
+  return 'M' + L.map(pt).join(' L') + ' L' + R.reverse().map(pt).join(' L') + 'Z';
+}
+// A ring on the ground, r1 to r2 from (x, y), as a path to fill evenodd.
+function dioRing(x, y, r1, r2) {
+  const loop = r => {
+    let d = '';
+    for (let i = 0; i <= 64; i++) {
+      const a = i / 64 * Math.PI * 2;
+      d += `${i ? 'L' : 'M'}${dpt(x + Math.cos(a) * r, y + Math.sin(a) * r)} `;
+    }
+    return d + 'Z ';
+  };
+  return loop(r2) + loop(r1);
+}
+// A round patch on the ground, r across, at (x, y).
+function dioDisc(x, y, r) {
+  let d = '';
+  for (let i = 0; i < 48; i++) {
+    const a = i / 48 * Math.PI * 2;
+    d += `${i ? 'L' : 'M'}${dpt(x + Math.cos(a) * r, y + Math.sin(a) * r)} `;
+  }
+  return d + 'Z';
+}
+// A colour made darker (t from 0 to 1), for the shady side of things.
+function dioDark(hex, t) {
+  const n = parseInt(hex.slice(1), 16);
+  return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * (1 - t)).toString(16).padStart(2, '0')).join('');
+}
+function dioLine(k) { return Math.max(.5, .9 * k); }
+
+// The colours of the land in each season, and of the water.
+const DIO_LOOK = {
+  spring: {
+    ground: '#7aa84a', hedge: '#3a6631', floor: '#355f2e', blossom: true,
+    fields: ['#9cc35c', '#86b552', '#b4cf73', '#a88660', '#c2d684', '#7aa84a', '#b8925e'],
+    trees: ['#5a9a40', '#4c8a37', '#6aa848', '#467f36']
+  },
+  summer: {
+    ground: '#84ad4a', hedge: '#3a6630', floor: '#335f2d',
+    fields: ['#e8c95a', '#dcb948', '#9cc456', '#c9d76a', '#f0d978', '#7fb24c', '#e0bd5c'],
+    trees: ['#4f8f37', '#3f7d30', '#5c9a3e', '#46883a']
+  },
+  autumn: {
+    ground: '#93a453', hedge: '#5a5a2c', floor: '#55532b',
+    fields: ['#d9b25c', '#b98e50', '#9a6e44', '#cfa858', '#8faa4e', '#e0bd6a', '#a8804a'],
+    trees: ['#d58a36', '#c4652e', '#e2aa46', '#8a9a3c', '#b5562a']
+  }
+};
+const DIO_WATER = { blue: ['#4f97d6', '#c4e3f7'], green: ['#86a33a', '#cfdc92'] };
+const DIO_CITY = { x: 628, y: 488 };
+
+/* ---------- things that stand up ---------- */
+
+// A little house: a box with a pitched roof. (x, y) is the middle of its
+// footprint, w across (east to west) and d deep (north to south), h up to
+// the eaves and rh more to the ridge. ns: the ridge runs north to south.
+// Only the walls the camera can see are drawn: the front (south) one and
+// the end nearer the middle of the picture.
+function dioHouse(x, y, w, d, h, rh, wall, roof, ns) {
+  const W = x - w / 2, E = x + w / 2, N = y - d / 2, S = y + d / 2, side = x < DIO.ox ? E : W;
+  const k = dioP(x, y)[2], lw = dioLine(k), dark = dioDark(wall, .16), roofDark = dioDark(roof, .22);
+  let s = '';
+  if (!ns) {
+    s += pth(`M${dpt(side, S)} L${dpt(side, N)} L${dpt(side, N, h)} L${dpt(side, y, h + rh)} L${dpt(side, S, h)}Z`, dark, lw, SEPIA);
+    s += pth(`M${dpt(W, S)} L${dpt(E, S)} L${dpt(E, S, h)} L${dpt(W, S, h)}Z`, wall, lw, SEPIA);
+    s += pth(`M${dpt(W, N, h)} L${dpt(E, N, h)} L${dpt(E, y, h + rh)} L${dpt(W, y, h + rh)}Z`, roofDark, lw, SEPIA);
+    s += pth(`M${dpt(W, S, h)} L${dpt(E, S, h)} L${dpt(E, y, h + rh)} L${dpt(W, y, h + rh)}Z`, roof, lw, SEPIA);
+  } else {
+    const far = side === E ? W : E;
+    s += pth(`M${dpt(side, S)} L${dpt(side, N)} L${dpt(side, N, h)} L${dpt(side, S, h)}Z`, dark, lw, SEPIA);
+    s += pth(`M${dpt(W, S)} L${dpt(E, S)} L${dpt(E, S, h)} L${dpt(x, S, h + rh)} L${dpt(W, S, h)}Z`, wall, lw, SEPIA);
+    s += pth(`M${dpt(far, S, h)} L${dpt(far, N, h)} L${dpt(x, N, h + rh)} L${dpt(x, S, h + rh)}Z`, roofDark, lw, SEPIA);
+    s += pth(`M${dpt(side, S, h)} L${dpt(side, N, h)} L${dpt(x, N, h + rh)} L${dpt(x, S, h + rh)}Z`, roof, lw, SEPIA);
+  }
+  // a door and a window or two on the front
+  if (k * w > 9) {
+    const door = [dioP(x - w * .08, S, 0), dioP(x + w * .08, S, 0), dioP(x + w * .08, S, h * .55), dioP(x - w * .08, S, h * .55)];
+    s += pth('M' + door.map(pt).join(' L') + 'Z', '#5a3d26', 0, 'none');
+    for (const wx of [x - w * .3, x + w * .3]) {
+      const q = [dioP(wx - w * .06, S, h * .45), dioP(wx + w * .06, S, h * .45), dioP(wx + w * .06, S, h * .75), dioP(wx - w * .06, S, h * .75)];
+      s += pth('M' + q.map(pt).join(' L') + 'Z', '#3e5468', 0, 'none');
+    }
+  }
+  return s;
+}
+// A flat-topped box (a wall tower, a church tower, a market stall).
+function dioBox(x, y, w, d, h, wall, top) {
+  const W = x - w / 2, E = x + w / 2, N = y - d / 2, S = y + d / 2, side = x < DIO.ox ? E : W;
+  const lw = dioLine(dioP(x, y)[2]);
+  return pth(`M${dpt(side, S)} L${dpt(side, N)} L${dpt(side, N, h)} L${dpt(side, S, h)}Z`, dioDark(wall, .16), lw, SEPIA) +
+    pth(`M${dpt(W, S)} L${dpt(E, S)} L${dpt(E, S, h)} L${dpt(W, S, h)}Z`, wall, lw, SEPIA) +
+    pth(`M${dpt(W, N, h)} L${dpt(E, N, h)} L${dpt(E, S, h)} L${dpt(W, S, h)}Z`, top || dioDark(wall, .08), lw, SEPIA);
+}
+// A pointed roof on a square tower top: four sides meeting at a point.
+function dioSpire(x, y, w, h0, h, col) {
+  const W = x - w / 2, E = x + w / 2, N = y - w / 2, S = y + w / 2, side = x < DIO.ox ? E : W;
+  const lw = dioLine(dioP(x, y)[2]), top = dpt(x, y, h0 + h);
+  return pth(`M${dpt(side, S, h0)} L${dpt(side, N, h0)} L${top}Z`, dioDark(col, .22), lw, SEPIA) +
+    pth(`M${dpt(W, S, h0)} L${dpt(E, S, h0)} L${top}Z`, col, lw, SEPIA);
+}
+// A round tower with a cone roof. r is its radius, h its height to the roof.
+function dioRoundTower(x, y, r, h, wall, roof, rh) {
+  const lw = dioLine(dioP(x, y)[2]);
+  const arc = (rr, hh, a0, a1) => {
+    const out = [];
+    for (let i = 0; i <= 10; i++) {
+      const a = a0 + (a1 - a0) * i / 10;
+      out.push(dpt(x + Math.cos(a) * rr, y + Math.sin(a) * rr, hh));
+    }
+    return out;
+  };
+  // the body: down the east side, round the front of its foot, up the west side, back along the top
+  let s = pth(`M${dpt(x + r, y, h)} L${arc(r, 0, 0, Math.PI).join(' L')} L${arc(r, h, Math.PI, 0).join(' L')}Z`, wall, lw, SEPIA);
+  s += pth(`M${dpt(x + r * .35, y + r * .94, h)} L${dpt(x + r * .35, y + r * .94, 0)} L${arc(r, 0, Math.PI * .38, 0).join(' L')} L${dpt(x + r, y, h)}Z`, dioDark(wall, .14), 0, 'none');
+  // the roof: a cone over the top, a little wider than the wall
+  const R = r * 1.3;
+  s += pth(`M${dpt(x, y, h + rh)} L${arc(R, h, 0, Math.PI).join(' L')}Z`, roof, lw, SEPIA);
+  s += pth(`M${dpt(x, y, h + rh)} L${arc(R, h, 0, Math.PI * .4).join(' L')}Z`, dioDark(roof, .2), 0, 'none');
+  return s;
+}
+// A tree: 'round' (a ball of leaves on a trunk) or 'fir' (a cone). size is
+// about its width in map paces. blossom: dotted with pink.
+function dioTree(x, y, size, col, kind, blossom, h0 = 0) {
+  const [X, Y, k] = dioP(x, y, h0), lw = dioLine(k);
+  if (kind === 'fir') {
+    const top = dioP(x, y, h0 + size * 2.3)[1], foot = dioP(x, y, h0 + size * .35)[1], half = size * .55 * k;
+    return ln(X, Y, X, foot, '#5a3d26', Math.max(.8, 1.6 * k)) +
+      pth(`M${f(X)} ${f(top)} L${f(X + half)} ${f(foot)} L${f(X - half)} ${f(foot)}Z`, col, lw, '#1f3d1d') +
+      pth(`M${f(X)} ${f(top)} L${f(X + half)} ${f(foot)} L${f(X + half * .2)} ${f(foot)}Z`, dioDark(col, .2), 0, 'none');
+  }
+  const cr = size * .55 * k, cy = dioP(x, y, h0 + size * 1.05)[1];
+  let s = ln(X, Y, X, cy + cr * .5, '#5a3d26', Math.max(.8, 1.8 * k));
+  s += circ(X, cy, cr, col, lw, '#24461f') + circ(X - cr * .32, cy - cr * .32, cr * .4, 'rgba(255,255,255,.18)', 0, 'none');
+  if (blossom) for (let i = 0; i < 5; i++) {
+    const a = i * 2.4 + x;
+    s += circ(X + Math.cos(a) * cr * .55, cy + Math.sin(a) * cr * .5, Math.max(.8, cr * .16), '#f6c6d4', 0, 'none');
+  }
+  return s;
+}
+// The soft shadow a thing casts on the ground, off to the east and south.
+function dioShadow(x, y, rx) {
+  const [X, Y, k] = dioP(x + rx * .5, y + rx * .3);
+  return ell(X, Y, rx * k * 1.1, rx * k * .5, 'rgba(30,50,20,.22)', 0, 'none');
+}
+// A sheep or a cow, grazing.
+function dioBeast(x, y, cow) {
+  const [X, Y, k] = dioP(x, y);
+  const w = (cow ? 3.6 : 2.6) * k;
+  return ell(X, Y - w * .5, w, w * .62, cow ? '#f4efe6' : '#fbf8f0', Math.max(.4, .5 * k), SEPIA) +
+    (cow ? circ(X - w * .3, Y - w * .6, w * .3, '#3a2617', 0, 'none') : '') +
+    circ(X + w * .95, Y - w * .55, w * .34, '#3a2617', 0, 'none');
+}
+// A hill: a rounded mound, rx across and h high, shaded on its east side.
+function dioHill(x, y, rx, h, col) {
+  const ry = rx * .75, k = dioP(x, y)[2];
+  let d = `M${dpt(x - rx, y)}`;
+  for (let i = 1; i <= 12; i++) {
+    const a = Math.PI - i / 12 * Math.PI;
+    d += ` L${dpt(x + rx * Math.cos(a), y + ry * Math.sin(a))}`;
+  }
+  d += ` C${dpt(x + rx * .7, y - ry * .5, h * 1.25)} ${dpt(x - rx * .7, y - ry * .5, h * 1.25)} ${dpt(x - rx, y)}Z`;
+  return pth(d, col, dioLine(k) * 1.2, '#3a6631') + pth(d, 'url(#dioHillShade)', 0, 'none');
+}
+
+/* ---------- the mountains ---------- */
+
+// One peak, as a pyramid of two faces, the west face in sun and the east
+// face in shade: its top at (x, y) and h high, w out to each side. Snow on
+// top; fir woods below the snow, unless bare (cleared halfway up, page 41).
+function dioPeak(x, y, h, w, col, r, o = {}) {
+  const A = [x, y, h], base = [[x - w, y], [x + w * .08, y + w * .62], [x + w, y]];
+  const on = (b, t) => [A[0] + (b[0] - A[0]) * t, A[1] + (b[1] - A[1]) * t, A[2] * (1 - t)];
+  const mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  const k = dioP(x, y)[2], lw = dioLine(k);
+  const P = p => dpt(p[0], p[1], p[2] || 0);
+  let s = pth(`M${P(base[0])} L${P(base[1])} L${P(A)}Z`, col, lw, SEPIA);
+  s += pth(`M${P(base[1])} L${P(base[2])} L${P(A)}Z`, dioDark(col, .2), lw, SEPIA);
+  // points round the foot, for the snow line, the woods and the clearing
+  const foot = [];
+  for (let i = 0; i <= 8; i++) foot.push(i < 4 ? mix(base[0], base[1], i / 4) : mix(base[1], base[2], (i - 4) / 4));
+  const line = t => foot.map((b, i) => P(on(b, t + (i % 2 ? .04 : -.03))));
+  // the lower slopes: green woods, or bare and brown where they were cut
+  const woodTop = o.snowOnly ? 1 : .42;
+  if (!o.snowOnly) {
+    s += pth(`M${line(woodTop).join(' L')} L${foot.slice().reverse().map(b => P(b)).join(' L')}Z`, o.wood || '#4b7a3a', 0, 'none', { opacity: .92 });
+    if (o.bare) s += pth(`M${foot.map(b => P(on(b, .66))).join(' L')} L${foot.slice().reverse().map(b => P(b)).join(' L')}Z`, '#b09a5e', 0, 'none');
+    // and the shade of the east face over them
+    s += pth(`M${P(base[1])} L${P(base[2])} L${P(on(base[2], woodTop))} L${P(on(base[1], woodTop))}Z`, 'rgba(20,30,20,.2)', 0, 'none');
+  }
+  // the snow cap
+  s += pth(`M${P(A)} L${line(.3).join(' L')}Z`, '#fbfbf7', lw, SEPIA);
+  s += pth(`M${P(A)} L${P(on(foot[4], .3))} L${line(.3).slice(4).join(' L')}Z`, '#d8e0ea', 0, 'none');
+  // firs on the woods, and stumps on the clearing
+  if (!o.snowOnly) {
+    const firs = [];
+    for (let i = 0; i < (o.firs || 40); i++) {
+      const b = foot[Math.floor(r() * 8)], b2 = foot[Math.floor(r() * 8) + 1] || b, t = woodTop + .04 + r() * (.95 - woodTop);
+      const p = on(mix(b, b2, r()), t);
+      firs.push([p, t]);
+    }
+    // where the slopes were cleared, more stumps, and here and there a pile of logs
+    if (o.bare) for (let i = 0; i < (o.firs || 40) * .8; i++) {
+      const b = foot[Math.floor(r() * 8)], b2 = foot[Math.floor(r() * 8) + 1] || b;
+      firs.push([on(mix(b, b2, r()), .7 + r() * .27), .7]);
+    }
+    firs.sort((a, b) => dioP(a[0][0], a[0][1], a[0][2])[1] - dioP(b[0][0], b[0][1], b[0][2])[1]);
+    for (const [p, t] of firs) {
+      if (o.bare && t > .66) {
+        const [X, Y, kk] = dioP(p[0], p[1], p[2]);
+        if (r() < .1) s += [0, 1, 2].map(j => ell(X - 3 * kk + j * 3 * kk, Y - (j === 1 ? 2.4 * kk : 0), 1.7 * kk, 1.7 * kk, '#d9b98a', .5, '#6b4a2e')).join('');
+        else s += rct(X - 1.4 * kk, Y - 2.6 * kk, 2.8 * kk, 2.6 * kk, '#7a5a3a', 0, 'none') + ell(X, Y - 2.6 * kk, 1.4 * kk, .7 * kk, '#e0c79a', 0, 'none');
+      } else s += dioTree(p[0], p[1], 7, r() < .5 ? '#3f6b35' : '#4b7a3a', 'fir', false, p[2]);
+    }
+  }
+  return s;
+}
+
+/* ---------- the parts of the kingdom ---------- */
+
+// Fields in a patchwork, with hedges round them. Lattice corners are shared
+// between neighbours, so the fields fit together with no gaps.
+function dioFields(lay, look, keepOut) {
+  const r = rng(811), cw = 56, ch = 40, x0 = -380, y0 = -440, nx = 38, ny = 34, corners = [];
+  for (let i = 0; i <= nx; i++) {
+    corners.push([]);
+    for (let j = 0; j <= ny; j++) corners[i].push([x0 + i * cw + (r() - .5) * cw * .55, y0 + j * ch + (r() - .5) * ch * .55]);
+  }
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+    const q = [corners[i][j], corners[i + 1][j], corners[i + 1][j + 1], corners[i][j + 1]];
+    const mx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, my = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
+    const colPick = r(), rows = r(), beasts = r();
+    if (keepOut(mx, my)) continue;
+    const s2 = q.map(p => dioP(p[0], p[1]));
+    if (s2.every(p => p[0] < -30) || s2.every(p => p[0] > 1230) || s2.every(p => p[1] < -30) || s2.every(p => p[1] > 830)) continue;
+    const k = dioP(mx, my)[2], col = look.fields[Math.floor(colPick * look.fields.length)];
+    let svg = pth('M' + s2.map(pt).join(' L') + 'Z', col, Math.max(.8, 2.2 * k), look.hedge);
+    if (rows < .5) {
+      // rows of crops (or furrows), running along the field
+      let d = '';
+      for (let t = .2; t < .85; t += .15) {
+        const a = [q[0][0] + (q[3][0] - q[0][0]) * t, q[0][1] + (q[3][1] - q[0][1]) * t], b = [q[1][0] + (q[2][0] - q[1][0]) * t, q[1][1] + (q[2][1] - q[1][1]) * t];
+        d += `M${dpt(a[0] + (b[0] - a[0]) * .08, a[1] + (b[1] - a[1]) * .08)} L${dpt(a[0] + (b[0] - a[0]) * .92, a[1] + (b[1] - a[1]) * .92)} `;
+      }
+      svg += pth(d, 'none', Math.max(.5, .9 * k), dioDark(col, .14));
+    }
+    lay.flat(my, svg);
+    // sheep and cows in some of the green fields
+    if (beasts < .12 && rows >= .5) for (let n = 0; n < 4; n++) {
+      const bx = mx + (r() - .5) * 26, by = my + (r() - .5) * 16;
+      lay.item(by, dioBeast(bx, by, n === 0 && beasts < .05));
+    }
+  }
+  return corners;
+}
+// The deep green forest in the west, seen from above: a dark floor, and
+// over it a closed canopy of round crowns with the odd fir poking up. The
+// crowns of each band are drawn as three paths (a dark rim under them all,
+// then the leaves, then the sunlit tops), which keeps the drawing light.
+// A track runs in from the edge, the way Boots goes.
+function dioForestEdge(y) { return 330 + (y - 300) * .16 + Math.sin(y * .045) * 16 + Math.sin(y * .13 + 1) * 7; }
+function inDioForest(x, y) { return y > 286 && y < 820 && x < dioForestEdge(y); }
+const DIO_TRACK = [[356, 316], [318, 350], [284, 392], [258, 428], [264, 448]];
+function dioForest(lay, look, nearWater) {
+  const r = rng(812), track = groundCurve(DIO_TRACK, 6);
+  const nearTrack = (x, y) => track.some(p => Math.hypot(p[0] - x, p[1] - y) < 8);
+  // the floor, in strips (one per band) that overlap a little, so no seam shows
+  for (const [y0, y1] of [[286, DIO_BANDS[2] + 10], [DIO_BANDS[2] - 10, DIO_BANDS[3] + 10], [DIO_BANDS[3] - 10, 840]]) {
+    let d = `M${dpt(-420, y0)}`;
+    for (let y = y0; y <= y1; y += 6) d += ` L${dpt(dioForestEdge(y) - 3, y)}`;
+    d += ` L${dpt(-420, y1)}Z`;
+    lay.flat((y0 + y1) / 2, pth(d, look.floor, 0, 'none'));
+  }
+  for (const run of dioRuns(track)) lay.flatIn(run.band, pth(dioRibbon(run.pts, 4.5), '#b79a62', .7, '#7a5a3a'));
+  // the crowns, on a loose grid
+  const bands = [0, 1, 2, 3, 4].map(() => ({ rim: '', leafA: '', leafB: '', sun: '', lw: .5, firs: [] }));
+  const circle = (X, Y, rr) => `M${f(X - rr)} ${f(Y)} a${f(rr)} ${f(rr)} 0 1 0 ${f(2 * rr)} 0 a${f(rr)} ${f(rr)} 0 1 0 ${f(-2 * rr)} 0`;
+  for (let y = 292; y < 840; y += 11) {
+    for (let x = -120; x < dioForestEdge(y) + 8; x += 13) {
+      const jx = x + (r() - .5) * 9, jy = y + (r() - .5) * 7, size = 12 + r() * 5, pick = r(), fir = r() < .07;
+      if (!inDioForest(jx, jy) || nearWater(jx, jy, 6) || nearTrack(jx, jy)) continue;
+      const [X, Y, k] = dioP(jx, jy);
+      if (X < -40 || X > 1240 || Y > 850) continue;
+      const b = bands[dioBand(jy)];
+      if (fir) { b.firs.push([jy, dioTree(jx, jy, 9, '#2f5a2c', 'fir')]); continue; }
+      const cr = size * .55 * k, cy = dioP(jx, jy, size * .9)[1];
+      b.rim += circle(X, cy, cr);
+      if (pick < .6) b.leafA += circle(X, cy, cr); else b.leafB += circle(X, cy, cr);
+      if (pick < .5) b.sun += circle(X - cr * .3, cy - cr * .32, cr * .38);
+      b.lw = Math.max(b.lw, k);
+    }
+  }
+  const [cA, cB] = [look.trees[1], look.trees[3] || look.trees[0]];
+  bands.forEach((b, i) => {
+    if (!b.rim) return;
+    lay.flatIn(i, pth(b.rim, 'none', 2.4 * b.lw, '#1f3d1d') + pth(b.leafA, cA, 0, 'none') + pth(b.leafB, cB, 0, 'none') + pth(b.sun, 'rgba(255,255,230,.16)', 0, 'none'));
+    for (const [y, svg] of b.firs) lay.item(y, svg);
+  });
+}
+// The King's City: the moat, three rings of walls, crowded houses, and
+// the king's tall tower in the middle.
+function dioCity(lay, water) {
+  const r = rng(813), { x: cx, y: cy } = DIO_CITY;
+  lay.flat(cy, pth(dioRing(cx, cy, 72, 84), water[0], 1.2, '#2e4a5e', { 'fill-rule': 'evenodd' }));
+  lay.flat(cy, pth(dioDisc(cx, cy, 72), '#d8c9a3', 1, SEPIA));
+  // bridges over the moat at the gates
+  for (const a of [-Math.PI / 2, Math.PI, 0, Math.PI / 2]) {
+    const c = Math.cos(a), s = Math.sin(a), px = -s * 5, py = c * 5;
+    const q = [[cx + c * 68 + px, cy + s * 68 + py], [cx + c * 88 + px, cy + s * 88 + py], [cx + c * 88 - px, cy + s * 88 - py], [cx + c * 68 - px, cy + s * 68 - py]];
+    lay.flat(cy + s * 80, pth('M' + q.map(p => dpt(p[0], p[1])).join(' L') + 'Z', '#b88a58', 1, SEPIA));
+  }
+  // the walls, in short pieces so they sort in among the houses
+  const gates = [-Math.PI / 2, Math.PI / 2, Math.PI, 0];
+  [[68, 15], [48, 11], [28, 9]].forEach(([R, hw], ri) => {
+    const N = 60;
+    for (let i = 0; i < N; i++) {
+      const a0 = -Math.PI + i / N * Math.PI * 2, a1 = a0 + Math.PI * 2 / N, am = (a0 + a1) / 2;
+      const gate = gates.some(g0 => Math.abs(Math.atan2(Math.sin(am - g0), Math.cos(am - g0))) < (ri === 0 ? .07 : .1));
+      const x0 = cx + Math.cos(a0) * R, y0 = cy + Math.sin(a0) * R, x1 = cx + Math.cos(a1) * R, y1 = cy + Math.sin(a1) * R;
+      const k = dioP(x0, y0)[2], near = Math.sin(am) > 0;
+      if (gate) {
+        if (ri === 0 && i % 2 === 0) lay.item(cy + Math.sin(am) * R, dioBox(cx + Math.cos(am) * R, cy + Math.sin(am) * R, 13, 10, hw + 7, '#e6d8b4', '#c9b48a'));
+        continue;
+      }
+      let svg = pth(`M${dpt(x0, y0)} L${dpt(x1, y1)} L${dpt(x1, y1, hw)} L${dpt(x0, y0, hw)}Z`, near ? '#e6d8b4' : '#c8b991', dioLine(k), SEPIA);
+      svg += ln(...dioP(x0, y0, hw).slice(0, 2), ...dioP(x1, y1, hw).slice(0, 2), SEPIA, Math.max(1, 2.2 * k), { 'stroke-dasharray': `${f(2 * k)} ${f(2 * k)}` });
+      lay.item(cy + Math.sin(am) * R, svg);
+      if (ri === 0 && i % 6 === 3) {
+        const tx = cx + Math.cos(am) * R, ty = cy + Math.sin(am) * R;
+        lay.item(ty + .5, dioRoundTower(tx, ty, 4.2, hw + 8, '#e9dcbc', '#b5452f', 9));
+      }
+    }
+  });
+  // the houses between the walls, and the grand houses round the tower
+  const streets = a => [-Math.PI / 2, Math.PI / 2, Math.PI, 0, -Math.PI, Math.PI / 4, -3 * Math.PI / 4].some(s0 => Math.abs(a - s0) < .1);
+  for (const [r1, r2, n, grand] of [[53, 64, 64, false], [33, 44, 34, false], [12, 23, 10, true]]) {
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI + r() * Math.PI * 2, rr = r1 + r() * (r2 - r1), w = grand ? 11 + r() * 3 : 6 + r() * 3.5, d = grand ? 8 + r() * 2 : 5 + r() * 2;
+      const h = grand ? 8 + r() * 2 : 4.5 + r() * 2.5, ns = r() < .3, roofPick = r();
+      if (streets(a)) continue;
+      const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+      const roof = grand ? '#5d7593' : ['#c0503a', '#a8432f', '#9a5f3c', '#b86a3c'][Math.floor(roofPick * 4)];
+      lay.item(y + d / 2, dioHouse(x, y, w, d, h, grand ? 5 : 3.5, grand ? '#f1e6cc' : '#ece0c4', roof, ns));
+    }
+  }
+  // the king's tower, lamps lit at the top, his flag flying
+  let tower = dioRoundTower(cx, cy, 8.5, 112, '#ece0c4', '#5d7593', 34);
+  for (const dx of [-4, 0, 4]) {
+    const [X, Y, k] = dioP(cx + dx, cy + 8.4, 100);
+    tower += rct(X - 1.3 * k, Y - 4 * k, 2.6 * k, 6 * k, '#ffd772', .6, SEPIA);
+  }
+  const [fx, fy, fk] = dioP(cx, cy, 146);
+  tower += ln(fx, fy + 6 * fk, fx, fy - 14 * fk, SEPIA, 1.4) + pth(`M${f(fx)} ${f(fy - 14 * fk)} l${f(14 * fk)} ${f(3 * fk)} l${f(-14 * fk)} ${f(3 * fk)}Z`, '#9e2b2f', 1, SEPIA);
+  lay.item(cy + 8.6, tower);
+}
+// The farm: the farmhouse, the barn, his tree, the orchard, and the mill
+// on the river.
+function dioFarm(lay, look) {
+  const [x, y] = MAP.farm;
+  lay.shadow(y, pth(`M${dpt(x - 17, y + 9)} L${dpt(x + 21, y + 9)} L${dpt(x + 29, y + 19)} L${dpt(x - 9, y + 19)}Z`, 'rgba(30,50,20,.22)', 0, 'none'));
+  lay.item(y + 9, dioHouse(x, y, 34, 18, 15, 12, '#f3ead2', '#d6a84e'));
+  const [cX, cY, ck] = dioP(x + 9, y - 2, 30);
+  lay.item(y + 9.1, rct(cX - 1.8 * ck, cY - 6 * ck, 3.6 * ck, 8 * ck, '#b9a48a', .6, SEPIA) +
+    pth(`M${f(cX)} ${f(cY - 7 * ck)} q${f(-5 * ck)} ${f(-6 * ck)} 0 ${f(-12 * ck)} t0 ${f(-12 * ck)}`, 'none', 1.6 * ck, 'rgba(235,238,245,.8)'));
+  lay.item(y + 26, dioHouse(x - 34, y + 18, 24, 15, 13, 10, '#b98252', '#9a4632', true));
+  lay.shadow(y, dioShadow(x - 44, y - 6, 18));
+  lay.item(y - 6, dioTree(x - 44, y - 6, 26, '#4f8f37', 'round'));
+  for (const [dx, dy] of [[-8, -24], [8, -26], [24, -22], [-18, -36], [0, -38], [18, -36]]) {
+    lay.item(y + dy, dioTree(x + dx, y + dy, 9, look.trees[0], 'round', look.blossom));
+  }
+  // the mill, its wheel turning in the river
+  lay.item(268, dioHouse(550, 262, 18, 13, 13, 9, '#efe3c8', '#9a5f3c', true));
+  const [wx, wy, wk] = dioP(566, 268, 8);
+  lay.item(269, g(`translate(${f(wx)},${f(wy)}) scale(${f(wk * .26)},${f(wk * .19)})`, `<g class="spin" style="animation-duration:9s">${spokedWheel(40, 8)}</g>`));
+}
+// The market town: a square with stalls, houses round it, and a church.
+function dioMarket(lay) {
+  const r = rng(814), [x, y] = MAP.market;
+  lay.flat(y, pth(dioDisc(x, y, 20), '#dccba0', .8, SEPIA));
+  for (let i = 0; i < 11; i++) {
+    const a = -Math.PI + i / 11 * Math.PI * 2 + .2, rr = 31 + r() * 7, w = 12 + r() * 4, d = 8 + r() * 3, h = 8 + r() * 3, ns = r() < .4;
+    if (Math.abs(a) < .3 || Math.abs(a + Math.PI / 2) < .5) continue;
+    const hx = x + Math.cos(a) * rr, hy = y + Math.sin(a) * rr * .8;
+    lay.item(hy + d / 2, dioHouse(hx, hy, w, d, h, 5, '#efe3c8', ['#c0503a', '#a8432f', '#b86a3c'][i % 3], ns));
+  }
+  for (const [dx, dy, col] of [[-8, -5, '#9e2b2f'], [7, -6, '#2b4a8b'], [-4, 7, '#d79a2b'], [9, 5, '#9e2b2f']]) {
+    lay.item(y + dy, dioBox(x + dx, y + dy, 7, 5, 4, '#efe3c8', col));
+  }
+  lay.item(y - 28, dioHouse(x - 14, y - 34, 22, 12, 13, 9, '#ece0c4', '#7a8aa0'));
+  lay.item(y - 27.9, dioBox(x + 4, y - 34, 8, 8, 30, '#ece0c4') + dioSpire(x + 4, y - 34, 8.8, 30, 20, '#5d7593'));
+}
+// The windmill hills in the east.
+function dioHills(lay, look) {
+  const hills = [[1000, 476, 50, 38, true], [1084, 520, 40, 28, false], [924, 532, 44, 32, true], [1010, 576, 38, 26, true], [870, 600, 34, 22, false]];
+  for (const [x, y, rx, h, mill] of hills) {
+    lay.item(y - rx * .7, dioHill(x, y, rx, h, look.fields[5]));
+    if (mill) {
+      const [X, Y, k] = dioP(x - rx * .1, y - rx * .15, h * 1.05);
+      lay.item(y - rx * .69, windmill(X, Y, .16 * k));
+    }
+  }
+}
+
+/* ---------- labels, and Boots's way ---------- */
+
+// A name on a little banner, on a pole stuck in the ground at (x, y).
+function dioLabel(x, y, text, size = 20, lift = 30) {
+  const [X, Y] = dioP(x, y), w = text.length * size * .46 + 28, bh = size * 1.45, top = Y - lift - bh;
+  let s = ln(X, Y, X, top + bh, '#6b4a2e', 2.4) + circ(X, Y, 2.2, '#6b4a2e', 0, 'none');
+  s += pth(`M${f(X - w / 2 - 10)} ${f(top)} h${f(w + 20)} l-8 ${f(bh / 2)} l8 ${f(bh / 2)} h${f(-w - 20)} l8 ${f(-bh / 2)}Z`, '#f6ecd2', 1.4, SEPIA);
+  return s + note(X, top + bh * .7, text, size, 'middle');
+}
+// On pages 13, 24 and 43 a round picture sits over the forest, out of the
+// way of the routes, with a dotted line from it to the top of the King's
+// tower; its caption goes under it.
+const DIO_INSET = { x: 184, y: 612, R: 96 };
+function dioInset(tap, picture, caption) {
+  const { x, y, R } = DIO_INSET, [tx, ty] = dioP(DIO_CITY.x, DIO_CITY.y, 150);
+  let s = pth(`M${x + R + 14} ${y - 44} Q${f((x + tx) / 2 + 40)} ${f(Math.min(y, ty) - 30)} ${f(tx - 6)} ${f(ty + 2)}`, 'none', 1.8, '#f6ecd2', { 'stroke-dasharray': '2 6', opacity: .95 });
+  s += `<g data-tap="${tap}" data-px="${x}" data-py="${y - R - 36}">${picture(x, y, R)}</g>`;
+  return s + haloMid(x, y + R + 40, caption, 22);
+}
+// Boots's journeys on the kingdom in miniature, in map paces.
+const DIO_ROUTES = {
+  forest: [[516, 318], [470, 306], [424, 298], [388, 300], [356, 316], [318, 350], [284, 392], [260, 426]],
+  palace: [[260, 430], [262, 448], [300, 470], [352, 488], [414, 498], [480, 498], [538, 490]],
+  river: [[522, 318], [514, 346], [518, 376], [530, 404], [528, 436], [524, 464], [538, 488]],
+  north: [[628, 402], [592, 408], [552, 404], [526, 384], [514, 352], [522, 322], [546, 300], [574, 264], [570, 236], [588, 212], [604, 198]]
+};
+// A journey traced on the ground: paw prints (or, for the coach, wheel
+// tracks), and the traveller at the end. The prints carry how far along the
+// picture's own path they are, for walkTrail; data-k tells walkTrail to
+// grow the traveller as he comes nearer.
+function dioTrail(pts, o = {}) {
+  const dense = groundCurve(pts, 10), scr = dense.map(p => dioP(p[0], p[1])), cum = [0];
+  for (let i = 1; i < scr.length; i++) cum.push(cum[i - 1] + dist(scr[i - 1], scr[i]));
+  let route = 'M' + scr.map(pt).join(' L'), along = 0, next = 0, side = 1, marks = '';
+  const gap = o.coach ? 10 : 12;
+  for (let i = 1; i < dense.length; i++) {
+    const a = dense[i - 1], b = dense[i], seg = dist(a, b), sseg = dist(scr[i - 1], scr[i]);
+    while (next <= along + seg && seg > 0) {
+      const t = (next - along) / seg, gx = a[0] + (b[0] - a[0]) * t, gy = a[1] + (b[1] - a[1]) * t, u = unit(a, b);
+      const sd = cum[i - 1] + sseg * t;
+      if (o.coach) {
+        for (const sd2 of [-1, 1]) {
+          const p0 = dioP(gx - u[1] * sd2 * 2.6, gy + u[0] * sd2 * 2.6), p1 = dioP(gx - u[1] * sd2 * 2.6 + u[0] * 4, gy + u[0] * sd2 * 2.6 + u[1] * 4);
+          marks += `<g class="print" data-d="${f(sd)}">${ln(p0[0], p0[1], p1[0], p1[1], '#7a2a24', Math.max(1.2, 1.8 * p0[2]))}</g>`;
+        }
+      } else {
+        const p = dioP(gx - u[1] * side * 3.4, gy + u[0] * side * 3.4), q = dioP(gx - u[1] * side * 3.4 + u[0], gy + u[0] * side * 3.4 + u[1]);
+        const ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI + 90;
+        marks += `<g class="print" data-d="${f(sd)}" transform="translate(${f(p[0])},${f(p[1])}) rotate(${f(ang)}) scale(${f(p[2] * 1.05)},${f(p[2] * .8)})">` +
+          ell(0, 2, 4, 3.4, '#8a4b22', 0, 'none') + circ(-4.2, -3.2, 1.7, '#8a4b22', 0, 'none') + circ(-1.4, -5.2, 1.7, '#8a4b22', 0, 'none') +
+          circ(1.6, -5.2, 1.7, '#8a4b22', 0, 'none') + circ(4.3, -3.2, 1.7, '#8a4b22', 0, 'none') + '</g>';
+        side = -side;
+      }
+      next += gap;
+    }
+    along += seg;
+  }
+  const end = scr[scr.length - 1], last = scr[scr.length - 2], k = o.k0 * end[2];
+  const facing = end[0] >= last[0] ? 1 : -1;
+  const who = o.coach ? g('scale(.36)', coachTeam()) : bootsUp('march', { bag: 'back', eyes: 'smug' });
+  const walker = `<g class="walker" transform="translate(${pt(end)}) scale(${(facing * k).toFixed(3)},${k.toFixed(3)})">${who}</g>`;
+  return `<g class="trail" data-tap="trail" data-k="${o.k0}"><path class="route" d="${route}" fill="none" stroke="none"/>` +
+    `<path d="${route}" fill="none" stroke="transparent" stroke-width="40"/>${marks}${walker}</g>`;
+}
+
+/* ---------- the whole kingdom ---------- */
+
+// o.season: 'spring' | 'summer' | 'autumn'; o.rivers: 'blue' | 'green';
+// o.route: one of Boots's journeys (DIO_ROUTES); o.coach: the coach's
+// journey north instead; o.bare: the mountain's lower woods cut down.
+function kingdomModel(o = {}) {
+  const look = DIO_LOOK[o.season || 'spring'], water = DIO_WATER[o.rivers || 'blue'], lay = dioLayers();
+  const { x: cx, y: cy } = DIO_CITY;
+  let s = rct(0, 0, 1200, 800, look.ground, 0, 'none');
+  // the rivers, finely sampled, and a way to keep trees out of them
+  const rivers = MAP_RIVERS.map(rv => ({ w: rv.w * 2.4, d: groundCurve(rv.pts, 8) }));
+  const nearWater = (x, y, m) => rivers.some(rv => rv.d.some(p => Math.hypot(p[0] - x, p[1] - y) < rv.w / 2 + m));
+  // the patchwork of fields, and the ring fields round the city (like the old round map of Imola)
+  const keepOut = (x, y) => Math.hypot(x - cx, y - cy) < 214 || inDioForest(x, y) || Math.hypot(x - MAP.market[0], y - MAP.market[1]) < 44 || Math.hypot(x - MAP.farm[0], y - MAP.farm[1]) < 30;
+  const corners = dioFields(lay, look, keepOut);
+  const rr = rng(815);
+  for (let ring = 0; ring < 3; ring++) {
+    const r1 = 86 + ring * 42, r2 = r1 + 42, n = 12 + ring * 4;
+    for (let i = 0; i < n; i++) {
+      const a0 = i / n * Math.PI * 2 + ring * .2, a1 = (i + 1) / n * Math.PI * 2 + ring * .2, pick = rr();
+      let d = '';
+      for (let j = 0; j <= 6; j++) { const a = a0 + (a1 - a0) * j / 6; d += `${j ? 'L' : 'M'}${dpt(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1)} `; }
+      for (let j = 6; j >= 0; j--) { const a = a0 + (a1 - a0) * j / 6; d += `L${dpt(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2)} `; }
+      const am = (a0 + a1) / 2, my = cy + Math.sin(am) * (r1 + 21), k = dioP(cx, my)[2];
+      lay.flat(my, pth(d + 'Z', look.fields[Math.floor(pick * look.fields.length)], Math.max(.8, 2.2 * k), look.hedge));
+    }
+  }
+  // trees here and there along the hedges
+  const tr = rng(816);
+  corners.forEach(col => col.forEach(([x, y]) => {
+    const pick = tr(), size = 6 + tr() * 4;
+    if (pick > .22 || keepOut(x, y) || nearWater(x, y, 8)) return;
+    const [X, Y] = dioP(x, y);
+    if (X < -20 || X > 1220 || Y < -20 || Y > 830) return;
+    lay.shadow(y, dioShadow(x, y, size * .7));
+    lay.item(y, dioTree(x, y, size, look.trees[Math.floor(pick * 18) % look.trees.length], pick < .05 ? 'fir' : 'round'));
+  }));
+  // the roads
+  const roads = [
+    [[516, 314], [470, 303], [424, 295], [384, 290]],
+    [[520, 316], [514, 350], [522, 382], [548, 402], [586, 408], [628, 404]],
+    [[628, 404], [622, 370], [604, 330], [586, 300], [576, 264], [566, 236], [584, 212], [604, 196]],
+    [[552, 488], [500, 496], [440, 500], [380, 494], [320, 474], [262, 446]],
+    [[704, 488], [780, 498], [860, 520], [940, 540], [1000, 516]]
+  ];
+  for (const road of roads) for (const run of dioRuns(groundCurve(road, 6))) {
+    lay.flatIn(run.band, pth(dioRibbon(run.pts, 5.5), '#e2cc96', .9, '#b39560'));
+  }
+  // the rivers, with bushes along their banks
+  rivers.forEach((rv, i) => {
+    for (const run of dioRuns(rv.d)) {
+      let svg = pth(dioRibbon(run.pts, rv.w), water[0], 1.2, '#2e4a5e');
+      // the water flows only where the picture is sharp: moving it under the
+      // blur would make the blur be worked out again on every frame
+      svg += pth('M' + run.pts.map(p => dpt(p[0], p[1])).join(' L'), 'none', 1.2, water[1], DIO_BLUR[run.band] ? { 'stroke-dasharray': '8 12' } : { 'stroke-dasharray': '8 12', class: 'rflow' });
+      svg += riverBanks(run.pts, rv.w, dioP, 900 + i * 11 + run.band, { unit: .3, band: 32, kMin: .5, keep: (x, y) => Math.hypot(x - cx, y - cy) > 96 && !inDioForest(x, y) });
+      lay.flatIn(run.band, svg);
+    }
+  });
+  dioForest(lay, look, nearWater);
+  dioCity(lay, water);
+  dioFarm(lay, look);
+  dioMarket(lay);
+  dioHills(lay, look);
+  // the mountains: a far range, and the Northern Mountain with its woods
+  const mr = rng(817);
+  for (const [x, y, h, w, n] of [[610, 112, 236, 160, 70], [470, 146, 150, 118, 40], [760, 136, 176, 128, 46], [380, 172, 104, 92, 26], [866, 168, 116, 96, 28]]) {
+    lay.item(y, dioPeak(x, y, h, w, '#a7a48a', mr, { firs: n, bare: o.bare, wood: look === DIO_LOOK.autumn ? '#5e7a3a' : '#4b7a3a' }));
+  }
+  s += lay.out();
+  s += rct(0, 0, 1200, 260, 'url(#tsHaze)', 0, 'none');
+  // names, on little banners
+  s += dioLabel(462, 330, 'the Farm', 19) + dioLabel(392, 238, 'Market', 19) + dioLabel(196, 470, 'the Deep Green Forest', 21);
+  s += dioLabel(712, 592, 'the King’s City', 20) + dioLabel(840, 214, 'the Northern Mountain', 21, 40);
+  // the title, the north wind and the compass, as on the old map
+  s += ribbon(210, 76, 230, 'The Kingdom', 30);
+  s += `<g data-tap="compass" transform="translate(1086,700)">${circ(0, 0, 70, 'rgba(246,236,210,.75)', 1.4, SEPIA)}<g class="rose">${compassRose(58)}</g></g>`;
+  s += `<g data-tap="wind" data-px="1010" data-py="90">${windHead(1104, 104, 30, -1)}</g>`;
+  if (o.route) s += dioTrail(DIO_ROUTES[o.route], { k0: .32 });
+  if (o.coach) s += dioTrail(DIO_ROUTES.north, { k0: .46, coach: true });
+  return s;
 }
 
 /* =====================================================================
@@ -8432,23 +8898,21 @@ function boss(kind, x, y, B, i) {
    taps:   what happens when something in the picture is tapped
    shout:  a word in the sentence set large, in red
    Pages without a scene yet show the picture note as a sketch.
+   Page numbers in names and comments (sceneP13, “Page 13”) are the
+   script's, in the Google Doc. The book opens with two pages where the
+   script has four, so from the script's page 5 on, the number printed in
+   the book is two less (the script's page 13 is the book's page 11).
    ===================================================================== */
 
 const PAGES = [
   { kind: 'cover', theme: 'royal', margin: 'sitBoots', art: sceneCover, robin: [884, 252, 1.4, false], taps: { coverBoots: tapCoverBoots } },
-  { text: 'Back under the tree, Boots flicked his tail and said, “I have a plan.”', theme: 'home', margin: 'sit', art: sceneP1, vig: vigP1,
+  { text: 'Back under the tree, Boots flicked his tail and said, “I have a plan, but first I need a pair of boots for walking a very long way, and a bag for carrying things.”', theme: 'home', margin: 'sit', art: sceneP1, vig: vigP2,
     taps: { listen: tapListenMan, plan: tapPlan, flick: tapFlick }, robin: [714, 666, .85, true],
-    note: 'Boots perched on a tree root, looking clever, with the young man leaning in to listen.' },
-  { text: '“But first, I need two things: a pair of boots for walking a very long way, and a bag for carrying things.”', theme: 'home', margin: 'tail', art: sceneP2, vig: vigP2,
-    taps: { count: tapCount, listen: tapListenMan }, robin: hollowSeat(330, 650, 660, .95, false),
-    note: 'Boots sitting up on a root under the tree, counting on his paws, with thoughts of a pair of boots and a bag. The young man listens.' },
-  { text: 'The young man had three gold coins, and Boots needed two.', theme: 'home', margin: 'peek', art: sceneP3, vig: vigP3,
-    taps: { bite: tapBite, paw: tapPawOut, coins3: tapCoins3 }, robin: hollowSeat(330, 650, 660, .95, false),
-    note: 'The young man holding three coins in his palm and biting his lip, while Boots waits with an outstretched paw.' },
-  { text: 'He thought of his father, and he handed them over.', theme: 'home', margin: 'curl', art: sceneP4, vig: vigP4,
+    note: 'Boots on his rock under the tree, looking clever, his plan unrolled above him; the young man leaning in to listen.' },
+  { text: 'The young man had three gold coins and Boots needed two, so he thought of his father and handed them over.', theme: 'home', margin: 'curl', art: sceneP4, vig: vigP3,
     taps: { father: tapFather, give: tapListenMan, purr: tapPawOut, clink: tapClink }, robin: [1060, 600, .8, true],
     note: 'A soft thought bubble of the old farmer smiling, as two coins drop into Boots’s paw.' },
-  { kind: 'chapter', title: 'Spring', theme: 'spring', margin: 'sit', sub: 'Chapter One', art: sceneSpring, taps: { lamb: tapLamb, waveman: tapWave }, robin: [960, 116, 1, true],
+  { kind: 'chapter', title: 'Spring', theme: 'spring', margin: 'sit', art: sceneSpring, taps: { lamb: tapLamb, waveman: tapWave }, robin: [960, 116, 1, true],
     note: 'Spring on the farm: blossom on the trees, lambs in the meadow, and far down the lane, Boots trotting off to market.' },
   { text: 'When spring came, off to market went Boots, all by himself.', theme: 'spring', margin: 'tail', art: sceneP5, vig: vigP5,
     taps: { blossom: tapBlossom, trot: tapTrot }, robin: [150, 482, .8, false],
@@ -8461,7 +8925,7 @@ const PAGES = [
     note: 'Boots in his new boots with his bag over his shoulder, marching across the market square, the shopkeepers staring after him.' },
   { text: 'Into the deep, green forest went Boots.', theme: 'map', margin: 'prints', art: sceneP8, vig: vigP8,
     taps: { trail: tapTrail, wind: tapWind, compass: tapCompass }, onShow: walkSoon, robin: [1010, 330, 1, true],
-    note: 'An old map of the kingdom: a trail of paw prints runs from the farm, past the market, into the forest, with a tiny Boots at its end.' },
+    note: 'The kingdom in miniature, seen from high above: a trail of paw prints runs from the farm, past the market, into the forest, with a tiny Boots at its end.' },
   { text: 'There he spied the biggest, plumpest turkey he had ever seen.', theme: 'forest', margin: 'peek', art: sceneP9, vig: vigP9,
     taps: { turkey: tapStrut, peekboots: tapPeekBoots, boing: tapBoing }, robin: [1092, 648, .8, true],
     note: 'A huge turkey strutting through the trees, Boots peeking out from behind a trunk.' },
@@ -8475,7 +8939,7 @@ const PAGES = [
     taps: { turkey: tapGobble, proud: tapProud }, robin: [1070, 704, .8, true],
     note: 'The turkey sitting snugly in the bag, head poking out, calm and a little surprised. Boots very pleased.' },
   { text: 'Then off Boots marched to the palace of the wise and good king.', theme: 'map', margin: 'prints', art: sceneP13, vig: vigP13,
-    taps: { trail: tapTrail, wind: tapWind, compass: tapCompass, kingread: tapKingRead }, onShow: walkSoon, robin: [950, 184, .8, false],
+    taps: { trail: tapTrail, wind: tapWind, compass: tapCompass, kingread: tapKingRead }, onShow: walkSoon, robin: [800, 541, .7, false],
     note: 'The map again, the trail now winding to the palace, with a roundel of the king on his throne reading, shelves of books behind.' },
   { text: '“A gift for Your Majesty, from the Prince,” said Boots, with a deep bow.', theme: 'royal', margin: 'stand', art: sceneP14, vig: vigP14,
     taps: { bow: tapBow, clap: tapClap, gasp: tapCourt, turkey: tapGobble, king: tapKing }, robin: [636, 178, .9, false],
@@ -8498,7 +8962,7 @@ const PAGES = [
   { text: 'But what worried him most was that the rivers were turning green.', theme: 'tower', margin: 'sitBoots', art: sceneP20, vig: vigP20,
     taps: { tower: tapClimb, walls: tapWalls, hmm: tapHmm, river: tapRipple }, robin: [1100, 120, .9, true],
     note: 'Green rivers winding through the farmland, the king frowning at his window.' },
-  { kind: 'chapter', title: 'Summer', sub: 'Chapter Two', theme: 'summer', margin: 'sitBoots', art: sceneSummer,
+  { kind: 'chapter', title: 'Summer', theme: 'summer', margin: 'sitBoots', art: sceneSummer,
     taps: { sun: tapSun, leap: tapLeap, dragonfly: tapDragonfly }, robin: [280, 544, 1, false],
     note: 'Summer on the farm and along the river.' },
   { text: 'When summer came, the rivers were so full of carp that the water was as green as pea soup.', theme: 'river', margin: 'peek', art: sceneP21, vig: vigP21,
@@ -8531,7 +8995,7 @@ const PAGES = [
   { text: 'The king wondered whether Boots had known all along, and he smiled to himself.', theme: 'tower', margin: 'stand', art: sceneP30, vig: vigP30,
     taps: { knowing: tapKnowing, pageturn: tapPageTurn, farboots: tapFarBoots, telescope: tapTelescope }, robin: [770, 566, .8, false],
     note: 'The king at his window among his books, an open book in his hand and a small, knowing smile.' },
-  { kind: 'chapter', title: 'Autumn', sub: 'Chapter Three', theme: 'harvest', margin: 'sitBoots',
+  { kind: 'chapter', title: 'Autumn', theme: 'harvest', margin: 'sitBoots',
     art: sceneAutumn, taps: { cart: tapCart, leaves: tapLeaves }, robin: [997, 552, .9, true],
     note: 'Autumn: the harvest coming in.' },
   { text: 'In autumn, the golden grain was harvested and carried to the royal grain store for winter.', theme: 'harvest', margin: 'peek',
@@ -8661,11 +9125,21 @@ function computeLayout() {
    BUILDING A PAGE
    ===================================================================== */
 
-const BOOKMARK_KEY = 'boyPrince.part2.page';
+const BOOKMARK_KEY = 'boyPrince.part2.v2.page';
 const BEDTIME_KEY = 'boyPrince.bedtime';
 function readStore(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 function writeStore(key, v) { try { if (v === null) localStorage.removeItem(key); else localStorage.setItem(key, v); } catch (e) { } }
 let bookmark = parseInt(readStore(BOOKMARK_KEY), 10) || 0;
+// A place kept by the first printing of Part Two, which opened with four
+// pages where this one has two: carry it over, then forget the old one.
+const OLD_BOOKMARK = parseInt(readStore('boyPrince.part2.page'), 10) || 0;
+if (OLD_BOOKMARK) {
+  if (!bookmark) {
+    bookmark = OLD_BOOKMARK <= 2 ? 1 : OLD_BOOKMARK <= 4 ? 2 : OLD_BOOKMARK - 2;
+    writeStore(BOOKMARK_KEY, String(bookmark));
+  }
+  writeStore('boyPrince.part2.page', null);
+}
 
 function wordsHTML(p) {
   if (p.kind === 'cover') {

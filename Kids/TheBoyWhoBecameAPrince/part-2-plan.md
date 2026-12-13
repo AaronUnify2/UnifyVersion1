@@ -4,9 +4,15 @@ Working notes so the plan isn't lost while Part One is being edited.
 
 ## Where things stand
 
-- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn chapter pages, pages 1–43 and the end page (Phase 4 finished the Autumn chapter page, pages 31–43 and the end page).
-- **On the contents page:** Part Two is linked from `index.html` (43 pages), and Part One's last page links to it.
-- **Still to do:** Aaron's final read-through on the tablet, and any changes that come from it.
+- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–41 and the end page.
+- **First review (done):**
+  - The season pages no longer say "Chapter One/Two/Three": the story is one read-through.
+  - The opening is two pages (the plan and the boots and bag; the coins handed over) where the script has four. From the script's page 5 on, the book's page number is two less than the script's (the script's page 13 is the book's page 11). Function names and code comments keep the script's numbers.
+  - The four map pages (the book's pages 6, 11, 22 and 41) show the kingdom in miniature, as a 3D tilt-shift view: patchwork fields with hedges, bushes along the rivers, the King's City, the farm, the market, the windmill hills and the Northern Mountain. Each page draws its own journey on it, and the round pictures of the king and the princess sit over the forest.
+  - The rivers in the tower views have bushes along their banks too.
+  - A place saved by the old 43-page book is carried over to the new page numbers.
+- **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
+- **Still to do:** the next round on the opening (below), Aaron's read-through on the tablet, and any changes that come from them.
 
 ## Rules every page follows
 
@@ -110,6 +116,14 @@ Revised from the design agreed at the start of Part Two, and decided with Aaron:
 - On the contents page, Part Two becomes a link, showing "43 pages".
 - On Part One's last page, "Next: Part Two" becomes a link.
 - Aaron does a final read-through on the tablet.
+
+## Next round: building onto the opening
+
+The opening is now two pages (the plan, then the coins). Aaron's ideas to build onto it:
+
+- **An exchange rate:** 1 gold coin is worth 10 silver coins. (In Part One the boy earned one silver coin and it bought a book.)
+- **Why he hands the coins over:** he thinks about his gold coins. A farm of his own costs about 100 gold coins, and after all that time helping his brothers he has only 3. Working on his own, he'll never save enough, so he sees he must change something and use the coins he has to make something happen. Boots's plan is that something.
+- Keep in step with Part Three, which opens with "his one remaining gold coin".
 
 ## Keeping Part One and Part Two in step
 
