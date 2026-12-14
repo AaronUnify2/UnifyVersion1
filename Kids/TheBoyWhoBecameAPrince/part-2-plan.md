@@ -61,6 +61,11 @@ Working notes so the plan isn't lost while Part One is being edited.
   - Page 28: tap the bag or Boots. The bag slips over the edge of its step ("uh-oh…") and slides down two steps ("bump!", "BUMP!"), dragging Boots after it, wide-eyed ("whoa-whoa-whoa!"); he leans back and heaves it up a step at a time ("HEAVE…", "HEAVE!", "phew!"). The bag, rope and Boots are one group in `sceneP33`.
   - Page 40: tap Boots or the fire. The flames flare ("CRACK!"), Boots leaps up arched, spiky and puffed (`bootsStartled`), "MRRROWW!", lands, turns round three times on the cushion ("round… and round… and round…") and curls up again with his eyes shut ("zzz…").
   - Part Four's brief and the doc's notes for Part Four now carry the rule: a real gag every three or four pages.
+  - Third batch, pages 2, 4 and 5:
+    - Page 2: tap the coins. One slips from Boots's paw ("oops!", "clink!") and rolls away across the grass; Boots does the pre-pounce wiggle, pounces flat on it ("POUNCE!", "pat!", "got it!") and trots back with it in his mouth ("mmf!", "there!"). The pounce is his stretch pose turned round with the yawn taken out (`coinChase2`).
+    - Page 4: tap the shoemaker. "A CAT?!" He jumps, his spectacles spring off his nose ("boing!") and land on Boots's; Boots looks up at the boots on the shelf ("very fine boots!") and tosses them back ("…thank you?"). The spectacles are drawn three times, on him, in flight and on Boots (`specsPair`).
+    - Page 5: tap Boots. Like a cat in socks, he lifts his front paw high and shakes it, then the other ("shake, shake!"), plods with big steps, then marches properly ("left, right, left, right!", "I've got it!"). `bootsUp` takes `legGroups: true` to put each leg in a group that turns about the hip.
+    - Page 2 is a heavy picture (the big leafy trees): on a CPU slowed 4x it runs at 20–30 frames a second whatever is tapped, as it did before the gag.
 - **Page numbers:** the book follows the script's page numbers exactly. Function names in the newer code use the book's numbers (`sceneP28Welcome`); older pictures that were kept still carry the numbers they had when they were drawn.
 - **Bookmarks:** a place saved by any earlier version is carried over to the new page numbers.
 - **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
