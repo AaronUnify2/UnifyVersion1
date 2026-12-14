@@ -36,6 +36,15 @@ Working notes so the plan isn't lost while Part One is being edited.
   - The pieces that come back look the same each time: the farm window (pages 16, 25 and 36), the refrain hall where the court copies the king (14, 22 and 34, with cats by page 34), the river diagrams (17 and 24) and the velvet cushion (28 and 40).
   - On the map the river now rises in the Southern Hills and flows north through the King's City and on past the farm, so the water runs downhill to the farm. The seasons move on: spring to page 16, summer to page 25, autumn from page 26, and the first frost on pages 35 and 36.
   - Boots never goes back to the farm: by the end he is riding on the king's coach roof, coming up the road.
+- **Sixth round, Aaron's first read-through of the rewrite (done):**
+  - Page 2's second picture is now "A Calculated Risk": keep all three coins (safe, but never enough for a farm), or spend two on Boots (a risk, but a real chance). The dream tap says "one day… a farm of my own!" The words are unchanged.
+  - The big river now rises in the Great Lake, a wide lake just south of the King's City, on every map. Boots's trail on page 18 ends on its shore, and page 18's second picture is "From Lake to Sea".
+  - The turkey's red crest sits on top of his head, clear of the beak (pages 7 to 9, and the head in the bag). In the bag, his neck reaches down inside, so it stays joined when he gobbles.
+  - Page 17: Boots isn't beside the young man any more. A round picture in the sky shows him marching south past a signpost: "off to the south!"
+  - Page 21: the princess sits at the table beside the queen, giggling behind her hand.
+  - The lords and ladies in the hall (pages 14, 22 and 34) stand further from the king, and the lord in dark blue has his hand on his hip, not reaching towards him.
+  - Page 31: tap the princess and she says "I’m not eating rats!"
+  - Page 34: the loaf on the table is as big as the one on page 33.
 - **Page numbers:** the book follows the script's page numbers exactly. Function names in the newer code use the book's numbers (`sceneP28Welcome`); older pictures that were kept still carry the numbers they had when they were drawn.
 - **Bookmarks:** a place saved by any earlier version is carried over to the new page numbers.
 - **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
