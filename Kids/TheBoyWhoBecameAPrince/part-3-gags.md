@@ -130,10 +130,10 @@ Stretch the hop to fit 4.8 s.
 
 | Time | What happens | Word |
 |---|---|---|
-| 0 | The frog hops up onto his head. | "boing!" (500, 500) |
-| 1.1 | His eyes roll up to look at it. | "blink, blink" (600, 470), small |
-| 1.9 | The frog leans down over his forehead. | "ribbit?" (660, 420) |
-| 2.9 | He answers, very seriously. The frog blinks. | "ribbit." (760, 560) |
+| 0 | The frog hops up onto his head. | "boing!" (480, 470) |
+| 1.1 | His eyes roll up to look at it. | "blink, blink" (780, 630), small |
+| 1.9 | The frog leans down over his forehead. | "ribbit?" (690, 430) |
+| 2.9 | He answers, very seriously. The frog blinks. | "ribbit." (770, 540) |
 | 3.7 | The frog hops happily back to its lily pad. | "splosh!" (330, 640), with brown sparks |
 | 4.8 | Back as it was. | |
 
