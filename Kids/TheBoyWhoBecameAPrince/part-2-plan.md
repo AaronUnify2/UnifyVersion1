@@ -4,7 +4,7 @@ Working notes so the plan isn't lost while Part One is being edited.
 
 ## Where things stand
 
-- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–41 and the end page.
+- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–45 and the end page.
 - **First review (done):**
   - The season pages no longer say "Chapter One/Two/Three": the story is one read-through.
   - The opening is two pages (the plan and the boots and bag; the coins handed over) where the script has four.
@@ -66,9 +66,18 @@ Working notes so the plan isn't lost while Part One is being edited.
     - Page 4: tap the shoemaker. "A CAT?!" He jumps, his spectacles spring off his nose ("boing!") and land on Boots's; Boots looks up at the boots on the shelf ("very fine boots!") and tosses them back ("…thank you?"). The spectacles are drawn three times, on him, in flight and on Boots (`specsPair`).
     - Page 5: tap Boots. Like a cat in socks, he lifts his front paw high and shakes it, then the other ("shake, shake!"), plods with big steps, then marches properly ("left, right, left, right!", "I've got it!"). `bootsUp` takes `legGroups: true` to put each leg in a group that turns about the hip.
     - Page 2 is a heavy picture (the big leafy trees): on a CPU slowed 4x it runs at 20–30 frames a second whatever is tapped, as it did before the gag.
+- **Ninth round, who is the king (done, 14 December 2026):** Aaron wanted his son to understand royalty and the nobility, shown in a good light here (Part Four shows the other side). Workshopped first, then four new pages, all with Aaron's words exactly:
+  - Page 12: "Now, whenever anyone in the kingdom had a problem, they asked the wisest person they knew. And if that person didn’t know, they asked the wisest person they knew…" Three arched pictures along the road: the farmer's apple tree is all blossom but bore no apples, so she asks the miller; he asks the lady at her manor; she sends her messenger galloping to the king with a letter. Boots marches past below. Second picture: "Who Do You Ask?", a staircase of faces up to the king.
+  - Page 13: "…and the very hardest problems always ended up with the king. Either he knew the answer, or he knew which book to read, or he knew just the right person to send." The king in his tower library (the old unused `sceneP30` layout), the lady's letter beside him, a big book open at apple blossom and a bee; out of the window the royal beekeeper sets off with his hives and Boots marches up the road. Second picture: "Three Ways the King Helps" (he knows, he reads, he sends help).
+  - Page 14: "Inside, on their thrones, sat the king, the queen and their daughter, the princess." The dais straight on, from the foot of the steps. Second picture: "The Royal Family" (husband and wife, and their daughter).
+  - Page 17: "The lords and ladies came to the feast too. Each one looked after a part of the kingdom and everyone who lived there, and they all knew that solving a problem makes life better for everyone." The five in the great hall, each holding what they look after: a sapling (the forest), a sheaf (the fields), a silver fish (the lake and the rivers), a lamb (the hills), a gold key (the towns). Second picture: "The Lords and Ladies".
+  - The King's Arms caption now reads "a crown for leading, a book for knowing". The Ripples picture is kept: it is the other half of the chain, good things spreading down from the king.
+  - A payoff for re-readers: on the Autumn page, two beehives under the farm's orchard trees (tap them: "buzz, buzz!", "apples this year!"). No tap hint, and still bees, because that page was already the heaviest when idle.
+  - The code is in `royal.js` in the build folder. Bookmarks move to `boyPrince.part2.v6.page`; places saved by every earlier printing are carried over.
+  - Page numbers from 12 on moved: old 12–13 are now 15–16, old 14–41 are now 18–45 (old 16 → 20, 25 → 29, 28 → 32, 36 → 40, 40 → 44). The gags are now on pages 2, 4, 5, 7, 9, 23, 32 and 44. The script doc, the Part Three and Part Four briefs, and the doc's cross-references in Parts Three and Four were updated to match.
 - **Page numbers:** the book follows the script's page numbers exactly. Function names in the newer code use the book's numbers (`sceneP28Welcome`); older pictures that were kept still carry the numbers they had when they were drawn.
 - **Bookmarks:** a place saved by any earlier version is carried over to the new page numbers.
-- **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
+- **On the contents page:** Part Two is linked from `index.html` (45 pages), and Part One's last page links to it.
 - **Still to do:** Aaron's read-through of the rewrite on the tablet.
 
 ## Rules every page follows

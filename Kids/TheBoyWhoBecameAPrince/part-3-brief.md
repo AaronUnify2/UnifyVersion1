@@ -195,13 +195,13 @@ Run all of these before each publish:
 - **The princess** is a young woman about the young man's age. She warms up
   each time:
   - on the pages where she first meets the young man (34 and 35), copy her
-    shy peek and then smile from Part Two, page 12;
+    shy peek and then smile from Part Two, page 15;
   - its `onShow` is `shyThenClap`.
 - **Repeated moments must match.** Where Part Three meets Part Two, reuse the
   very same drawing function so the moment is identical:
-  - page 7 here is Part Two, page 16 (`farmTurkeys` in the farm window);
-  - page 17 is Part Two, page 25;
-  - pages 21 and 25 are Part Two, page 36.
+  - page 7 here is Part Two, page 20 (`farmTurkeys` in the farm window);
+  - page 17 is Part Two, page 29;
+  - pages 21 and 25 are Part Two, page 40.
 - **Map rules:**
   - every map page has the compass rose and the puffing wind head (both
     tappable);
@@ -227,13 +227,13 @@ Run all of these before each publish:
 ## 4. Questions worth asking Aaron before drawing
 
 1. **The sneaky seller:** is he the woodcutters' foreman in the tall black
-   hat from Part Two, page 38? Or should they stay separate until Part Four?
+   hat from Part Two, page 42? Or should they stay separate until Part Four?
 2. **Page 10's price signs:** real numbers (Part One used one board for one
    coin), or a big coin against a tiny one?
 3. **Page 6:** the turkeys aren't caught until page 7. Should they be drawn in
    a thought cloud (his plan), or as if it has already happened?
 4. **The winter barn:**
-   - Part Two, page 36 shows a red barn with sacks and a sleeping cat.
+   - Part Two, page 40 shows a red barn with sacks and a sleeping cat.
    - Part Three, page 25 builds a turkey barn from golden boards.
    - Should that be a second barn beside the red one, or should Part Two's
      barn be redrawn in golden boards?
@@ -338,7 +338,7 @@ proposing so that every page has one.
   - Build it on Part Two, pages 8–9: the same winding trail across the
     clearing (`TRAIL3`), a wooden pen where the bag was.
   - The young man crouched behind a trunk where Boots peeked.
-  - It must match Part Two, page 16's farm window.
+  - It must match Part Two, page 20's farm window.
 - **Second picture (suggested), "Two Trails":** Boots's trail into the bag
   beside the young man's trail into the pen.
 - **Taps:**
@@ -453,7 +453,7 @@ proposing so that every page has one.
 - **Picture:**
   - Left: dawn, both brothers scooping carp from the wheel with nets.
   - Right: the young man at a busy fish stall, with a painted sign behind him
-    of the king's fish feast (Part Two, page 21 in miniature).
+    of the king's fish feast (Part Two, page 25 in miniature).
 - **Second picture (doc):** Part One's market balance (`vigP9`), with a carp
   in one pan and coins in the other.
 - **Taps:**
@@ -465,7 +465,7 @@ proposing so that every page has one.
 - **Picture:**
   - The wheel spinning in a clear blue river, the saw singing through a log,
     the sawmill brother cheering.
-  - It must match Part Two, page 25: reuse that farm-window scene.
+  - It must match Part Two, page 29: reuse that farm-window scene.
 - **Second picture (doc), "Fewer Carp Each Week":** chalk tally marks on the
   sawmill wall, fewer each week, down to none. White chalk on a dark board.
 - **Taps:**
@@ -522,9 +522,9 @@ proposing so that every page has one.
 **21. Luckily, grain was cheap that year…**
 - **Picture:**
   - The brothers' cart (`grainCart`) piled with sacks outside the royal grain
-    store from Part Two, page 26.
+    store from Part Two, page 30.
   - A cat peeking from the store, with one of Part Two's cat coats.
-  - Match Part Two, page 36.
+  - Match Part Two, page 40.
 - **Second picture (doc), "Grain Until Spring":** a row of sacks, one for each
   month to spring, with a turkey footprint on some: "for the turkeys too".
 - **Taps:**
@@ -536,12 +536,12 @@ proposing so that every page has one.
 - **Picture:**
   - The young man on a hilltop, shading his eyes.
   - The Northern Mountain in the distance, the same silhouette as Part Two,
-    pages 37–38, bare halfway up.
+    pages 41–42, bare halfway up.
 - **Second picture (suggested), "The Mountain, Then and Now":** spring's
   green mountain beside today's.
 - **Taps:**
   - The mountain: a round lens zooms in on woodcutters and a fir tips over
-    (reuse `woodLens` from Part Two, page 38).
+    (reuse `woodLens` from Part Two, page 42).
   - The young man: "where are the trees going?"
 
 **23. "Without trees, the rain will wash the soil away…"**
@@ -558,7 +558,7 @@ proposing so that every page has one.
 - **Picture:**
   - A big close-up of the young man's face lighting up.
   - Behind him, `kingdomModel` with a line of log carts from the mountain to
-    the market. Reuse Part Two, page 26's `.mapcart` rolling carts on the
+    the market. Reuse Part Two, page 30's `.mapcart` rolling carts on the
     `top` layer.
 - **Second picture (doc), "Two Ways to Harvest a Forest":** Part One's "cut
   one, plant one" (`vigP12`) beside "cut everything", with a bare hill of
@@ -586,7 +586,7 @@ proposing so that every page has one.
   - `kingdomModel` with a new dotted line from the farm towards the bridge
     and the mountain, in his own colour; Boots's routes fainter.
   - A `dioInset` of his brothers waving him off at the gate (like Part Two,
-    page 41's coach inset).
+    page 45's coach inset).
 - **Second picture (suggested), "The Road North":** a strip map like Part
   Two's "The Road to Market" (`vigP5`): farm, bridge, mountain.
 - **Taps:**
@@ -646,7 +646,7 @@ proposing so that every page has one.
 - **Picture:**
   - The coach from Part Two (`coachTeam`, flags), with the king and the
     princess at the window and Boots on the roof.
-  - It must match Part Two, page 41 and its end page.
+  - It must match Part Two, page 45 and its end page.
 - **Second picture (suggested), "Who's on the Coach":** a labelled side view:
   king, princess, Boots on the roof.
 - **Taps:**
@@ -677,7 +677,7 @@ proposing so that every page has one.
 
 **34. "Your Majesty… this is the Prince who sent you all those gifts!"**
 - **Picture:**
-  - Boots bowing, the same bow as Part Two, page 12.
+  - Boots bowing, the same bow as Part Two, page 15.
   - The muddy young man blinking.
   - The king and the princess at the coach door. She peeks shyly, then smiles
     (`onShow`).
