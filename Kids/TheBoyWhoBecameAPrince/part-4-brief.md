@@ -191,8 +191,12 @@ redrawn:
 - **The queen:**
   - She is not on the journey.
   - Aaron's rule is that the queen is present wherever the family gathers.
-    So she is at the wedding (page 40) and on the family tree (page 41), even
-    though the script doesn't name her.
+    So she is at the wedding (page 40; Aaron has confirmed this) and on the
+    family tree (page 41), even though the script doesn't name her.
+- **The old lord:** only his crooked portrait, on page 18. Aaron has decided
+  he does not come back.
+- **The children:** three of them, the same three on page 41, page 42 and
+  the end page. Give them clearly different ages and sizes.
 - **The robbers:**
   - pages 12–16, then 39 and 40;
   - the short one is bareheaded until his new hat on page 39.
@@ -318,25 +322,30 @@ redrawn:
 | **Two mountains in the rain** | 3, 32 | One diagram: the wooded mountain soaks it up like a sponge; the bare one sheds water, soil and seeds. Page 32 adds the hay blanket, and the second mountain soaks it up too. |
 | **The three troubles** | 17 | Drawn as Part Two's "Boots's Plan" scroll (`planScroll`): three round pictures, each ticked. Boots's three favours and the prince's three troubles then match. |
 
-## 5. Questions for Aaron before drawing
+## 5. Decided with Aaron
 
-1. **Season pages:** Parts Two and Three have them. For Part Four, perhaps:
-   - Autumn before page 1;
-   - Spring before page 32 (the rain);
-   - Summer before page 35 (the wildflowers);
-   - and perhaps a "Years Later" page before page 40.
-2. **The old lord** (the doc's "To decide"): his crooked portrait hangs on
-   page 18. Does he come back? For example, he could be at the wedding.
-3. **The queen:** at the wedding, and on the family tree as the princess's
-   mother, beside the king? (This follows his rule; worth confirming the
-   family tree.)
-4. **Page 1:** Part Three's last page already shows the carriage crossing the
-   bridge, and its end page shows it beyond, at dusk. Should page 1 show it
-   just past the bridge, in morning light, so it carries on rather than
-   repeats?
-5. **The last page of the whole book:** the end page closes all four parts.
-   What should it hold? For example, "The End" with the four parts' emblems
-   and a link back to the contents.
+1. **Season pages: yes.** Four, of Part Three's `kind: 'chapter'` sort:
+   - Autumn, before page 1;
+   - Spring, before page 32 (the rain);
+   - Summer, before page 35 (the wildflowers);
+   - Years Later, before page 40 (the wedding).
+   Suggestions for each are in section 7.
+2. **The old lord does not return.** He is only a portrait on page 18, and
+   on page 27's second picture, being chased out.
+3. **The queen is at the wedding.** By his rule for family gatherings, she
+   is also on the family tree on page 41, beside the king, as the princess's
+   mother.
+4. **Page 1 carries on from Part Three:** the carriage just past the bridge,
+   in morning light. Part Three's last pages already show it crossing at
+   dusk.
+5. **The end page:** a classic happily-ever-after. The prince, the
+   princess, their three children and Boots all read under a big shady tree
+   in the manor garden, grown from a sapling the two of them planted there.
+   The words are "And they all lived happily ever after. The End." Details
+   are in section 7.
+6. **Three children,** the same three wherever they appear.
+
+These answers are also in the Google Doc's Part Four section now.
 
 ## 6. Tests that caught real problems
 
@@ -382,13 +391,20 @@ Each page has:
 
 ### The road: pages 1–17 (late autumn; Boots away, paw prints in the margin)
 
+**Season page: Autumn** (before page 1)
+- **Picture:** the north road under falling leaves, geese flying south, and
+  the bare mountain behind. Log carts on the road, and no Boots: he is away,
+  as he was on Part Three's season pages.
+- **Taps:** the geese honk; the leaves fall; a log cart rolls.
+
 **1. The golden carriage rolled on into the northern lands…**
 - **Picture:**
   - `bridgeScene` with `royalCarriage` just past the bridge. The king is at
     one window; the princess and prince share the other (`twoAtWindow`).
   - The bare mountain looms ahead, and Boots is a tiny `bootsDash` far up
     the road.
-  - Morning light. See question 4.
+  - Morning light: Part Three left it crossing at dusk, so this page
+    carries on rather than repeats (Aaron's choice).
 - **2nd:** the map of the north, with the carriage's dotted line from the
   bridge around the foot of the mountain.
 - **Taps:**
@@ -727,6 +743,12 @@ Each page has:
   - Seeds scatter.
   - The prince: "night night, seeds."
 
+**Season page: Spring** (before page 32)
+- **Picture:** the hay-covered mountain under soft spring clouds, a rainbow
+  over the house, and puddles in the garden. Boots is home again, so he can
+  be here, bright-eyed, watching a raindrop.
+- **Taps:** the rainbow shines; a puddle splashes; Boots bats a raindrop.
+
 **32. Then the rain came, and this time, it soaked in.**
 - **Picture:** gentle spring rain over the hay-covered mountain, no mud running
   down, and the swale field far below brimming with clear water. The same
@@ -757,6 +779,13 @@ Each page has:
   - A bird: "tweet!"
 - Keep the flock small enough to stay smooth on the tablet.
 
+**Season page: Summer** (before page 35)
+- **Picture:** a summer day at the house, with bees round a hive, butterflies
+  and long grass. Keep the mountain only green in the distance, so page 35's
+  wildflowers are still a surprise.
+- **Taps:** a bee buzzes; a butterfly flits; Boots pounces on a
+  grasshopper.
+
 **35. Soon the whole mountain was covered in grass and wildflowers…**
 - **Picture:** the "flowers" stage: poppies, cornflowers, buttercups and clover
   in patches, with bees everywhere.
@@ -784,6 +813,12 @@ Each page has:
   too. A few of the prince's turkeys scratch among the young trees, the
   littlest turkey among them with his tuft. That echoes Part Three, page 6:
   turkeys help young trees.
+- **Plant the end page's tree here.** Down by the house, one sapling in the
+  manor garden, tied to a stake: the one the prince and princess plant
+  together. It is the big shady tree of the end page. Draw it once as a
+  function that takes its age, so it grows in step: a sapling here, a young
+  tree at the wedding (page 40) and in the garden on page 41, and full-grown
+  on the end page.
 - **2nd:** the mountain coming back over the years: bare, grass, deeper soil,
   saplings, forest. The same mountain drawing five times.
 - **Taps:**
@@ -815,10 +850,15 @@ Each page has:
 
 ### Years later: pages 40–43
 
+**Season page: Years Later** (before page 40)
+- **Picture:** the mountain, its trees growing taller, and Part Three's year
+  dial (`yearDial`) turning round and round beside it.
+- **Taps:** the dial spins; the trees grow a little; a squirrel scampers.
+
 **40. By the time the mountain was covered in tall trees again, the prince and the princess were married.**
 - **Picture:**
   - A wedding on the green mountainside, everyone in their best clothes: the
-    king and the queen (Aaron's rule), the brothers and their old father,
+    king and the queen, the brothers and their old father,
     both farmers, the woodcutters and the robbers.
   - Boots carrying the rings.
   - The mountain at the "forest" stage.
@@ -831,10 +871,11 @@ Each page has:
   - A robber sniffs happily: "I always cry at weddings."
 
 **41. And before long, there were little princes and princesses running all over the house.**
-- **Picture:** small children tumbling through the house and garden, one
-  riding a turkey and one chasing Boots.
+- **Picture:** the three children tumbling through the house and garden,
+  one riding a turkey and one chasing Boots. Their tree in the garden is
+  half-grown.
 - **2nd:** the family tree: the old farmer and his three sons; the king and
-  queen; the prince and princess with their children. See question 3.
+  queen; the prince and princess with their three children.
 - **Taps:**
   - The turkey rider bounces: "giddy-up!"
   - Boots dodges.
@@ -866,7 +907,35 @@ Each page has:
 
 ### End page
 
-See question 5.
+Aaron's idea: a classic happily-ever-after, under a new tree at the manor
+house. The doc has its words and picture.
+
+- **Words:** "And they all lived happily ever after. The End." They are the
+  doc's words, so use them exactly.
+- **Links:** "Read it again from the beginning" (to `part-1.html`) and "back
+  to the contents".
+- **Picture:**
+  - A summer afternoon in the manor garden. The tree the prince and princess
+    planted on page 37 is now big and shady, with the house beside it and
+    the forested mountain behind.
+  - The prince sits against the trunk and the princess beside him, with the
+    littlest child on her lap holding a book upside down.
+  - The eldest reads on their own; the middle one lies on their tummy with
+    a book. Page 42 is the prince reading to them; here, each child reads
+    for themselves.
+  - Boots is on a low branch with his boots dangling, wide awake and
+    bright-eyed (he was asleep on page 42), reading over the eldest's
+    shoulder.
+  - The crowned robin on the branch beside him.
+- **2nd:** "The Whole Story": four books on a shelf, one for each part, each
+  spine painted with a small picture from its part (the mill, Boots's boots,
+  a turkey, the green mountain). Draw the shelf in the same style as page
+  42's bookshelf.
+- **Taps:**
+  - Boots: "again! again!"
+  - A page turns.
+  - The littlest's book flips the right way up.
+  - A leaf drifts down.
 
 ## 8. Phases
 
@@ -874,7 +943,7 @@ Publish to `main` after each phase.
 
 0. **Skeleton:**
    - all the pages with Aaron's words;
-   - the season pages (once he has answered question 1);
+   - the four season pages;
    - the title "Part Four: The Prince and the Mountain" (the doc calls it a
      working title);
    - page numbers, the bookmark key and the link from the contents page;
