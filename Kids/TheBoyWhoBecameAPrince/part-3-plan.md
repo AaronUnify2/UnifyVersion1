@@ -3,10 +3,10 @@
 Built from the script in the Google Doc ("Part Three: Meanwhile, Back on the
 Farm", rewritten 14 December 2026, 39 pages).
 
-**Status:** plan only, no code yet. Waiting for suggestions from the Claudes who
-built Parts One and Two. The Part One brief has arrived as a summary; its ideas
-are worked in below and marked *(Part One brief)*. The full brief file and the
-Part Two suggestions are still to come.
+**Status:** built and live, all 39 pages illustrated. The review notes on every
+page are done, and the first three gags (pages 3, 18 and 30, section 8) are in.
+Aaron's own pass on the art comes next. Ideas from the Part One brief are
+marked *(Part One brief)* below.
 
 The script is the spec: Aaron's words exactly, one book page per script page,
 numbered the same.
@@ -433,6 +433,37 @@ Each phase ends with the checks below and preview pictures, and is committed to 
 6. **Diagram titles** (from the Part One brief): Part Two's plain style ("How a Telescope Works"). Recommended: yes, since Part Three follows Part Two.
 7. **The littlest turkey** carrying the gags while Boots is away (from the Part One brief). Recommended: yes, but as a background character who never steals a page.
 8. **Title:** keep "Meanwhile, Back on the Farm"?
+
+## 8. Gags
+
+From the Part Two Claude's brief, `part-3-gags.md`. Aaron chose pages 3, 18
+and 30 for the first pass.
+
+**How they work:**
+- One tap on each page plays a gag lasting 4.8 seconds, with a word on every beat.
+- A tap while it plays does nothing, and it plays again afterwards.
+- With reduced motion, only the words show.
+
+**The three gags:**
+- **Page 3, "It's behind you!"** (tap the farm brother):
+  - He looks for turkeys in the woods ("hmm…", "I don't see any…"), while the turkey by the tree ducks ("shh!").
+  - He turns back. A second turkey rises behind him from the straw bales, tail fan first, then its head: "GOBBLE!".
+  - He jumps and his hat flies up ("whoa!"). The turkey sinks out of sight.
+  - The brief hid it behind the fence, but the fence is far back in the picture, so two straw bales were added behind him. The robin now sits on the bales.
+- **Page 18, the loudest turkey** (tap the littlest turkey or the fox):
+  - The fox rises out of his bush ("sniff, sniff…").
+  - The littlest turkey stretches tall and gobbles ("GOBBLE!"). The bush shakes and leaves blow off the sapling.
+  - The fox's eyes go wide, his ears go flat, and he drops into the bush ("yikes!"). Only the white tip of his tail pokes up, quivering.
+  - The turkey puffs up with its tuft springing ("gobble."), and the fox peeps back up.
+  - The fox and his bush are drawn a little bigger so the gag can be read.
+- **Page 30, ribbit** (tap the frog):
+  - The frog hops onto his head ("boing!"). He rolls his eyes up and blinks ("blink, blink").
+  - The frog leans down: "ribbit?".
+  - A full second later he answers, very seriously: "ribbit.". A mud bubble pops at his mouth, and the frog jumps and blinks.
+  - It hops back to its lily pad: "splosh!", with mud drops and a ring of ripples.
+
+The rest of the brief's list (pages 8, 9, 12, 15, 21, 25, 28, 35 and 39) waits
+for Aaron: see `part-3-gags.md`, section 3.
 
 ## How this plan changed in review
 
