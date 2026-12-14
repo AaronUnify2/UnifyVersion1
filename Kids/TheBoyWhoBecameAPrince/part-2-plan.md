@@ -54,6 +54,10 @@ Working notes so the plan isn't lost while Part One is being edited.
     - `DIO_ROUTES.north` runs over both bridges to the mountain's foot. On page 41 the coach has only reached the farm (`routeTo: 7`), so it hasn't crossed the north bridge before Part Three's meeting there.
   - Page 16's window shows a tom with his tail spread and two hens, and no chicks yet. Tap the tom: "gobble gobble!"
   - Tidy: Part One's `stump` and `silverCoin` are left out of the build, because Part Two has its own, so no function is defined twice.
+- **Eighth round, gags (in progress):** from Aaron's evening reading, his son was tapping and looking for something funny to happen. Most taps in Part Two did one thing; Part One's pages 25–27 are the model (cause, reaction, payoff, a sound word at each beat, about five seconds, and it plays again on the next tap). Aaron's choice: start with the favourites, two or three at a time, and no map gag.
+  - Page 7: tap Boots behind the trunk. A butterfly flutters down onto his nose, his eyes squeeze shut ("ah… ah…"), "ACHOO!", the butterfly is blown away, and the turkey jumps ("GOBBLE?!") and looks round while Boots ducks behind the tree ("shh!").
+  - Page 9: tap Boots's tail. The turkey leaves his trail ("ooh, a worm?"), walks behind the bag and pecks the tail ("peck!"); the tail puffs up like a bottle brush ("MMMF!"), the turkey jumps back ("GOBBLE?!") and backs away to his trail, and the tail settles ("phew…").
+  - Next: page 19 (the carp slaps Boots), page 28 (the bag slides down the stairs) and page 40 (the fire cracks).
 - **Page numbers:** the book follows the script's page numbers exactly. Function names in the newer code use the book's numbers (`sceneP28Welcome`); older pictures that were kept still carry the numbers they had when they were drawn.
 - **Bookmarks:** a place saved by any earlier version is carried over to the new page numbers.
 - **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
