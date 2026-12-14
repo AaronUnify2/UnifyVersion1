@@ -4,8 +4,9 @@ Built from the script in the Google Doc ("Part Three: Meanwhile, Back on the
 Farm", rewritten 14 December 2026, 39 pages).
 
 **Status:** built and live, all 39 pages illustrated. The review notes on every
-page are done, and the first three gags (pages 3, 18 and 30, section 8) are in.
-Aaron's own pass on the art comes next. Ideas from the Part One brief are
+page are done, the first three gags (pages 3, 18 and 30, section 8) are in, and
+the second pictures have had their own review (section 9). Aaron's own pass on
+the art comes next. Ideas from the Part One brief are
 marked *(Part One brief)* below.
 
 The script is the spec: Aaron's words exactly, one book page per script page,
@@ -464,6 +465,61 @@ and 30 for the first pass.
 
 The rest of the brief's list (pages 8, 9, 12, 15, 21, 25, 28, 35 and 39) waits
 for Aaron: see `part-3-gags.md`, section 3.
+
+## 9. The second pictures, reviewed
+
+From the Part One Claude's diagram review. Aaron's decisions:
+- No tap-to-enlarge.
+- The still picture carries the idea; movement is never needed to understand it.
+- No taps inside second pictures.
+
+**Readable at real size.** On an iPad held sideways a second picture is about
+230 pixels wide, so:
+- Step numbers are one style everywhere, `stepTag`: a circle with the numeral
+  at 24. This covers pages 6, 25, 28, 29, 30, 33, 35 and 39.
+- No label is under 22.
+- Labels are fewer and shorter (pages 3, 23 and 31).
+- Small things are bigger: page 6's bugs, weeds and poo; page 15's carp;
+  page 25's turkeys; page 29's figures; page 32's horse.
+
+**One water look.** `vigWater` gives a wavy top edge, ripple marks and a colour
+that is never the ground's. It is used on pages 14, 23 and 27–30. Page 28's
+stream and page 36's creek match it.
+
+**Page by page:**
+
+| Page | Change |
+|---|---|
+| 3 | A real snood, hanging over his beak, drawn in this picture only, with two small heads: calm and showing off. |
+| 5 | The farmhouse has a roof, and his tree is marked. |
+| 8 | Rungs start well above the fox's reach, with bare pole below. See below for the main pictures. |
+| 10 | Two balances: one board against one coin, level, "fair"; the whole pile against one coin, tipped down, "too cheap!". |
+| 11 | Retitled "Not One Sold". |
+| 13 | "What Really Happened": early, mid and late summer. The seller's pile grows and the mountain behind gets barer. |
+| 14 | New, "How the Mill Works". Water pushes the paddles, then wheel, cogs, saw, with turning arrows: "turns, turn, cuts!". Same chain as page 15. |
+| 18 | A slim young tree, still taller than him. |
+| 21 | Part One's snowflake, and a tag: "one coin a sack". |
+| 23 | Clear and muddy water labelled; a fine net of roots; gullies, bold arrows and a soil fan on the bare hill. |
+| 24 | The "a whole pile, one coin" sign; years 1–3 (a few logs every year against one big pile, then nothing). |
+| 25 | The unsold boards in a pile beside each step, shrinking. |
+| 26 | The green arrow starts at the compass's edge. The sun rises in the east and sets in the west. |
+| 27 | "missing plank!" in clear space; "very muddy" off the sheet's edge. |
+| 28 | The bare mountain, its stream down to the bridge, numbered along the water: "the mud comes from the mountain!". |
+| 30 | Knee-deep mud halfway up his legs; labels below the mud. |
+| 34 | Three rat tails and a nose. |
+| 36 | The creek drawn as water; the road on to the mountain dashed; the city as three towers. |
+
+**Page 8's main pictures.** The fox could reach the bottom perch, so the roost
+everywhere (the cover and pages 8, 9 and 18) has changed:
+- It is taller (`ROOST_H` 360).
+- Its perches sit higher (`ROOST_RUNGS`).
+- Its braces are lower.
+
+On page 8 the climbing fox is smaller and only gets a little way up the bare
+pole.
+
+**Left for Aaron:** screen readers hear "A second picture" before each one.
+That is shared code, so it is unchanged.
 
 ## How this plan changed in review
 
