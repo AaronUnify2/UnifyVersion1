@@ -45,6 +45,15 @@ Working notes so the plan isn't lost while Part One is being edited.
   - The lords and ladies in the hall (pages 14, 22 and 34) stand further from the king, and the lord in dark blue has his hand on his hip, not reaching towards him.
   - Page 31: tap the princess and she says "I’m not eating rats!"
   - Page 34: the loaf on the table is as big as the one on page 33.
+- **Seventh round, to match Part Three (done, agreed with Aaron):**
+  - The Summer and Autumn pages no longer show Boots at the farm, because he is away all summer and autumn. Summer has a kingfisher on a post by the river, watching the carp leap ("too big for me!"). Autumn has a scarecrow in the stubble with a crow on his arm ("caw! caw!").
+  - The end page: his tree stands empty at dusk, and his boot prints lead from it to the road. The golden coach rolls north along the road with Boots on its roof. Far ahead, a tiny walker with a lantern goes over the hill towards the bare mountain ("who’s that, far ahead?"). He has already set off north (Part Three, page 26).
+  - On the map, the rickety wooden bridge to the northern lands (`MAP.northBridge`) is at the foot of the Northern Mountain, over a creek running down off its lower slope (`MAP_CREEK`, drawn by `dioNorthBridge`).
+    - The creek is clear while the slope is wooded, and muddy brown once it is bare.
+    - The north road still crosses the big river by the mill on a plain stone bridge (`MAP.bridge`).
+    - `DIO_ROUTES.north` runs over both bridges to the mountain's foot. On page 41 the coach has only reached the farm (`routeTo: 7`), so it hasn't crossed the north bridge before Part Three's meeting there.
+  - Page 16's window shows a tom with his tail spread and two hens, and no chicks yet. Tap the tom: "gobble gobble!"
+  - Tidy: Part One's `stump` and `silverCoin` are left out of the build, because Part Two has its own, so no function is defined twice.
 - **Page numbers:** the book follows the script's page numbers exactly. Function names in the newer code use the book's numbers (`sceneP28Welcome`); older pictures that were kept still carry the numbers they had when they were drawn.
 - **Bookmarks:** a place saved by any earlier version is carried over to the new page numbers.
 - **On the contents page:** Part Two is linked from `index.html` (41 pages), and Part One's last page links to it.
