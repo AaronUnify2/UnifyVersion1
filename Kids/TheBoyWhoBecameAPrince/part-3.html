@@ -1134,13 +1134,28 @@
 @keyframes hugB33 { 0% { opacity: 0; } 27% { opacity: 1; } 95% { opacity: 0; } }
 /* page 35: muddy, then (behind a splash) a prince; the princess shy, then
    smiling. Without motion he is a prince and she smiles from the start. */
-.muddy35, .shy35 { opacity: 0; }
+.muddy35, .shy35, .boots35a { opacity: 0; }
+.burst35 { opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: 50% 55%; }
+.tip35 { transform-box: fill-box; transform-origin: 100% 100%; }
 @media (prefers-reduced-motion: no-preference) {
   .pre35 .muddy35 { opacity: 1; }
   .pre35 .dressed35 { opacity: 0; }
+  .pre35b .boots35a { opacity: 1; }
+  .pre35b .boots35b { opacity: 0; }
   .pre35p .shy35 { opacity: 1; }
   .pre35p .glad35 { opacity: 0; }
+  /* the splash: up to full size in a quarter of a second, held, then
+     bursting outwards and gone */
+  .burst35.bursting { animation: burst35 1.5s ease-out both; }
+  .flinging .tip35 { animation: tip35 1.3s ease-out both; }
 }
+@keyframes burst35 {
+  0% { opacity: 0; transform: scale(.2); }
+  16% { opacity: 1; transform: scale(1); }
+  55% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes tip35 { 0% { transform: none; } 22% { transform: rotate(84deg); } 100% { transform: rotate(84deg); } }
 
 /* page 36: the princess leans across to listen */
 .lean36 { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -13257,8 +13272,10 @@ function bridgeScene(o = {}) {
   // the far banks, an autumn tree by the road, and the north road climbing
   // away to the right
   s += pth('M-300 470 C0 456 300 466 560 458 L640 458 C900 452 1200 462 1500 456 L1500 1000 L-300 1000Z', look.ground, 2.5, look.edge);
-  s += leafyTree(96, 500, 270, 271, 'autumn');
-  s += fallingLeaves([[40, 360, 0], [150, 330, 3], [96, 400, 6]]);
+  // o.treeX: where the tree stands (96 unless a page needs it elsewhere)
+  const tx = o.treeX === undefined ? 96 : o.treeX;
+  s += leafyTree(tx, 500, 270, 271, 'autumn');
+  s += fallingLeaves([[tx - 56, 360, 0], [tx + 54, 330, 3], [tx, 400, 6]]);
   s += pth(`M${B.x1} ${B.deck - 8} C960 470 1050 452 1120 436 C1150 430 1180 424 1210 420 L1210 428 C1170 438 1120 452 1060 470 C1000 486 940 494 ${B.x1} ${B.deck + 10}Z`, '#d8c08c', 1.6, '#a8916a');
   s += pth(`M${B.x0} ${B.deck - 6} C260 500 120 530 -300 560 L-300 600 C140 572 280 520 ${B.x0} ${B.deck + 12}Z`, '#d8c08c', 1.6, '#a8916a');
   s += o.back || '';
@@ -17133,7 +17150,9 @@ function p3Vig30() {
    Part Two's coach and horse (coachTeam), with flags flying from the roof,
    the king at the front window and the princess at the back one, and Boots
    riding up beside the crown. Going right; wheels at y = 0.
-   o.noHorse: the carriage alone, without its horse;
+   o.noHorse: the carriage alone, without its horse or coachman;
+   o.coachman: the coachman's face, or false for an empty box;
+   o.doorOpen: the door standing open, the step let down (pages 34, 35);
    o.king, o.princess: their faces at the windows, or false for an empty
    window; o.boots: what sits on the roof instead of Boots (or '' for no
    one); o.flagCls: a class for the flags, so a tap can make them flutter. */
@@ -17143,8 +17162,87 @@ function windowFace(sp, x, y, w, h, expr, r) {
   return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/></clipPath>` +
     `<g clip-path="url(#${id})">${head(sp, x + w / 2, y + h * .66, r, expr)}</g>` + rct(x, y, w, h, 'none', 2, INK, { rx: 4 });
 }
+/* ---------- the horse's harness and the coachman ----------
+   Part Two's coach had its horse loose in front of it, joined by one thin
+   line. Here the horse is properly put to: two shafts from the front of
+   the coach along its sides, a padded collar with gold hames, the traces,
+   a belly band, a crupper to the tail and a bridle; and the reins run back
+   to a coachman (one of the guards) up on the box, whip in hand.
+   The harness is drawn in the horse's own coordinates (coachHorse, going
+   right, feet at y = 0); the coach puts the horse at translate(250,0)
+   scale(.9), so the coach's front, at x 104, is x -162 here. */
+const SHAFT_WOOD = '#8a6038', HARNESS = '#3a2a1e';
+function harnessBehind() {
+  // the far shaft, on the other side of the horse
+  const d = 'M-162 -52 C-80 -58 0 -66 60 -76';
+  return pth(d, 'none', 7, INK) + pth(d, 'none', 3.6, SHAFT_WOOD);
+}
+function harnessOver(hand) {
+  let s = '';
+  // the crupper, along his back to the root of his tail
+  s += pth('M-8 -87 C-24 -89 -38 -84 -44 -72', 'none', 2.4, HARNESS);
+  // the traces, from the collar back to the coach
+  s += pth('M50 -70 C20 -66 -60 -60 -171 -58', 'none', 3, HARNESS);
+  // the belly band, with a loop round the shaft
+  s += pth('M10 -71 L10 -43', 'none', 3, HARNESS);
+  // the near shaft
+  const d = 'M-171 -50 C-80 -54 0 -60 64 -66';
+  s += pth(d, 'none', 8, INK) + pth(d, 'none', 4.6, SHAFT_WOOD) + pth('M-160 -51.5 C-80 -55.5 0 -61.5 60 -67.5', 'none', 1.2, '#b98c5a');
+  s += ell(10, -59, 4, 6, 'none', 2.2, HARNESS);
+  // the collar, round the bottom of his neck, with the gold hames on it
+  const c = 'M38 -91 C46 -82 54 -70 60 -57';
+  s += pth(c, 'none', 12, INK) + pth(c, 'none', 8.6, '#7a4a2a') + pth(c, 'none', 2, GOLD);
+  s += circ(37, -94, 2.6, GOLD, 1.2) + circ(41, -86, 2.4, 'none', 1.4, GOLD);
+  // the bridle: a strap down his cheek, a noseband and the bit
+  s += pth('M74 -127 C80 -118 90 -109 98 -104', 'none', 2.2, HARNESS) + pth('M96 -121 L94 -101', 'none', 2.2, HARNESS) + circ(98, -104, 2.6, GOLD, 1);
+  // the reins: from the bit, through the rings on the collar and the
+  // saddle, back up to the coachman's hand
+  if (hand) s += pth(`M98 -104 C78 -99 56 -94 41 -88 C26 -90 18 -92 12 -90 C-20 -104 ${f(hand[0] + 40)} ${f(hand[1] + 10)} ${f(hand[0])} ${f(hand[1])}`, 'none', 2, '#5a3a22');
+  s += circ(12, -90, 2.4, 'none', 1.4, GOLD);
+  return s;
+}
+// The coachman: a guard sitting up on the box at the front of the coach,
+// the reins in his hands and his whip up. Only his top half is drawn from
+// person(); his legs are bent forward, his feet on a little footboard.
+// Coach coordinates. Gives back [drawing, where his right hand is].
+function coachman(face) {
+  const sp = GUARD, sc = .5, id = 'cw' + (++CW_USES), x = 136, waist = -128;
+  // where person() puts the waist of a standing figure, so he sits on the cushion
+  const r = sp.headR, shY = -sp.H + r * 1.15 + r * .92 + sp.H * .03, waistY = shY + sp.H * sp.torso;
+  const ty = waist - waistY * sc;
+  const whip = ln(0, 14, 10, -100, '#5a3a22', 3.4) + pth('M10 -100 C36 -126 66 -108 58 -70', 'none', 1.8, INK);
+  const body = g(`translate(${x},${f(ty)}) scale(${sc})`, person(sp, { face, arms: { L: 'hold', R: 'hold' }, held: { L: whip } }));
+  let s = pth('M150 -112 L178 -100 L178 -95 L150 -105Z', '#7a4a2a', 1.6);
+  s += `<clipPath id="${id}"><rect x="${x - 60}" y="-330" width="120" height="${330 + waist + 4}"/></clipPath><g clip-path="url(#${id})">${body}</g>`;
+  s += limb(`M${x - 2} ${waist - 1} L${x + 24} ${waist + 1} L${x + 30} -104`, 10, sp.pants) + ell(x + 33, -102, 8, 3.8, sp.shoes, 1.6);
+  // his right hand ('hold'): just in front of his belt
+  const sy = shY + sp.H * .03, hand = [x + sp.H * .065 * sc, ty + (sy + sp.H * .2) * sc];
+  return [s, hand];
+}
+function royalTeam(o) {
+  let s = royalCoach(), hand = null;
+  if (o.coachman !== false) {
+    const [man, h] = coachman(o.coachman || { eyes: 'open', brows: 'normal', mouth: 'smile' });
+    s += man;
+    hand = [(h[0] - 250) / .9, h[1] / .9];
+  }
+  return s + g('translate(250,0) scale(.9)', harnessBehind() + coachHorse() + harnessOver(hand));
+}
+// The carriage door open: the back half of the side (with the princess's
+// window in it) is the door. The doorway shows the dark inside, the far
+// window and the red seat, with a little iron step let down below it; the
+// door itself has swung out towards us on its hinges, so it looks narrow.
+function openDoor() {
+  let s = pth('M-62 -88 L-62 -160 Q-62 -166 -56 -166 L-12 -166 Q-6 -166 -6 -160 L-6 -86 Q-34 -83 -62 -88Z', '#3a1c1a', 2.2);
+  s += rct(-50, -154, 32, 24, '#7f9bb4', 0, 'none', { opacity: .55 }) + rct(-58, -114, 50, 16, '#c0392b', 1.4, INK, { rx: 4 });
+  s += ln(-30, -84, -30, -58, INK, 3) + ln(-12, -85, -12, -58, INK, 3) + rct(-36, -62, 30, 6, '#8a8a92', 1.6, INK, { rx: 2 });
+  s += pth('M-6 -166 L26 -176 L26 -76 L-6 -86Z', '#9e2b2f', 2.4) + pth('M-1 -158 L21 -165 L21 -88 L-1 -92Z', 'none', 2, GOLD);
+  s += pth('M2 -154 L18 -159 L18 -124 L2 -120Z', '#cfe3f4', 1.6) + circ(10, -104, 3, GOLD, 1);
+  return s;
+}
 function royalCarriage(o = {}) {
-  let s = o.noHorse ? royalCoach() : coachTeam();
+  let s = o.noHorse ? royalCoach() : royalTeam(o);
+  if (o.doorOpen) s += openDoor();
   if (o.princess !== false) s += windowFace(PRINCESS, -56, -156, 42, 40, o.princess || { eyes: 'open', mouth: 'smile' }, 11);
   if (o.king !== false) s += windowFace(KING, 14, -156, 42, 40, o.king || { eyes: 'open', mouth: 'smile' }, 11.5);
   for (const x of [-58, 58]) {
@@ -17195,8 +17293,16 @@ function p3Page31() {
   const frightened = sp => person(sp, { face: ROBBER_FRIGHT, arms: { L: 'up', R: 'up' } });
   const on = `<g data-tap="eek31" data-px="910" data-py="250">${g('translate(560,486) scale(.62)', `<g class="jumper">${frightened(ROBBER_TALL)}</g>`)}${g('translate(660,488) scale(.62)', `<g class="jumper">${frightened(ROBBER_SHORT)}</g>`)}</g>`;
   const front = `<g data-tap="mud31" data-px="900" data-py="600">${mudManInCreek(600, 690, .5, { eyes: 'wide', brows: 'shock', mouth: 'O' })}</g>`;
-  // the bridge further to the right, to make room on the road for the carriage
-  return g('translate(300,0)', bridgeScene({ broken: true, back, onBridge: on, front }));
+  // a guard riding alongside, nearer to us, half out of the picture
+  const guard = `<g data-tap="guard31" data-px="150" data-py="620">${g('translate(-170,796) scale(.7)', `<g class="gallop32">${guardRider()}</g>`)}</g>`;
+  // the bridge further to the right, to make room on the road for the
+  // carriage, and the tree over beyond the bridge (at the right edge),
+  // out of the coach's way
+  return g('translate(300,0)', bridgeScene({ broken: true, back, onBridge: on, front: front + guard, treeX: 940 }));
+}
+function tapGuard31(c) {
+  c.once(c.el, 'galloping', 1400);
+  c.pop(170, 560, 'clip-clop!', 28);
 }
 function tapCoach31(c) {
   c.once(c.el, 'rolling', 2600);
@@ -17249,6 +17355,21 @@ function legWhirl(sp) {
   s += pth(`M${f(-R * .8)} ${f(cy - R * .5)} A${f(R * .9)} ${f(R * .9)} 0 0 1 ${f(R * .8)} ${f(cy - R * .5)} M${f(R * .8)} ${f(cy + R * .5)} A${f(R * .9)} ${f(R * .9)} 0 0 1 ${f(-R * .8)} ${f(cy + R * .5)}`, 'none', 2, '#a8916a');
   return s;
 }
+// The robbers as they run: their hats are left spinning on the bridge, so
+// here they are bare-headed. The tall one is bald on top, the last few
+// hairs of his comb-over blown straight up; the short one's hair is a
+// black mess.
+function windblownWisps(cx, cy, r) {
+  let s = '';
+  for (const [k, lift] of [[-.3, 1.0], [0, 1.25], [.3, 1.05]]) {
+    s += pth(`M${f(cx + k * r)} ${f(cy - r * .92)} C${f(cx + k * r - r * .2)} ${f(cy - r * (1.2 + lift * .3))} ${f(cx + k * r + r * .3)} ${f(cy - r * (1.4 + lift * .4))} ${f(cx + k * r - r * .1)} ${f(cy - r * (1.5 + lift * .6))}`, 'none', 1.8, '#6a4a2a');
+  }
+  return s;
+}
+const RUNNER_TALL = Object.assign({}, ROBBER_TALL, {
+  hairStyle: 'bald', more: (cx, cy, r) => tallRobberFace(cx, cy, r) + windblownWisps(cx, cy, r)
+});
+const RUNNER_SHORT = Object.assign({}, ROBBER_SHORT, { hairStyle: 'tousled', more: null });
 function runner(sp) {
   const top = person(sp, { face: ROBBER_FRIGHT, arms: { L: 'up', R: 'up' } });
   return `<g class="runbob32">${top}</g><g class="whirl32">${legWhirl(sp)}</g>`;
@@ -17266,7 +17387,7 @@ function p3Page32() {
   let on = `<g data-tap="hats32" data-px="690" data-py="420">${rct(630, 420, 130, 60, 'transparent', 0, 'none')}<g class="hatspin32">${g('translate(660,470) scale(.9)', floppyHat(26))}</g><g class="hatspin32" style="animation-delay:.15s">${g('translate(736,476) scale(.9)', bigHatHead(0, 0, 26))}</g>${swirl(660, 476)}${swirl(736, 482)}</g>`;
   on += guard(470, 488, .5);
   // the robbers, racing off up the north road in a cloud of dust
-  const robbers = dustPuffs(930, 468, 1.3) + g('translate(1000,462) scale(.5)', runner(ROBBER_SHORT)) + dustPuffs(1060, 446, 1) + g('translate(1130,444) scale(.46)', runner(ROBBER_TALL));
+  const robbers = dustPuffs(930, 468, 1.3) + g('translate(1000,462) scale(.5)', runner(RUNNER_SHORT)) + dustPuffs(1060, 446, 1) + g('translate(1130,444) scale(.46)', runner(RUNNER_TALL));
   const front = `<g data-tap="run32" data-px="1060" data-py="300">${robbers}</g><g data-tap="mud32" data-px="420" data-py="610">${mudManInCreek(420, 700, .46, { eyes: 'wide', brows: 'normal', mouth: 'O' })}</g>`;
   return bridgeScene({ broken: true, back, onBridge: on, front });
 }
@@ -17317,9 +17438,14 @@ function p3Vig32() {
 // tap the puddle and the mud flies.
 const GLAD_MUD = { eyes: 'wide', brows: 'normal', mouth: 'grin' };
 function bridgeEnd(x0, deck) {
-  // the near end of the bridge, at the right of the picture
+  // the near end of the bridge, at the right of the picture, on A-frame
+  // trestles down into the creek, as on pages 27 to 32
   let s = '';
-  for (let x = x0 + 30; x < 1240; x += 120) s += timber(x - 9, deck, 18, 130, '#6e4c2c');
+  for (let x = x0 + 30; x < 1240; x += 120) {
+    s += timber(x - 9, deck, 18, 120, '#6e4c2c');
+    const d = `M${x - 54} ${deck + 130} L${x} ${deck + 20} L${x + 54} ${deck + 130}`;
+    s += pth(d, 'none', 10, INK) + pth(d, 'none', 5.5, '#8a6038') + ln(x - 34, deck + 90, x + 34, deck + 90, INK, 8) + ln(x - 34, deck + 90, x + 34, deck + 90, '#8a6038', 4);
+  }
   s += pth(`M${x0} ${deck - 18} L1210 ${deck - 22} L1210 ${deck + 6} L${x0} ${deck + 8}Z`, '#a87a4a', 2.4);
   for (let x = x0 + 20; x < 1210; x += 30) s += ln(x, deck - 18, x, deck + 7, SEPIA, 1.2, { opacity: .55 });
   for (let x = x0; x < 1240; x += 120) s += timber(x - 7, deck - 96, 14, 96, '#8a6038');
@@ -17338,7 +17464,8 @@ function p3Page33() {
   s += bridgeEnd(820, 520);
   // the carriage, stopped: the king and the princess staring out
   const stare = { eyes: 'wide', brows: 'shock', mouth: 'O' };
-  s += g('translate(170,612) scale(1.5)', royalCarriage({ king: stare, princess: stare, boots: '' }));
+  s += g('translate(170,612) scale(1.5)', royalCarriage({ king: stare, princess: stare, boots: '', coachman: { eyes: 'wide', brows: 'normal', mouth: 'O' } }));
+  s += fallingLeaves([[1010, 300, 1], [90, 170, 4]]);
   // the young man, climbed out of the creek, arms flung wide: and the same
   // young man hugging Boots, for when Boots lands
   const puddle = `<g data-tap="puddle33" data-px="900" data-py="720">${ell(900, 730, 130, 26, '#8a6438', 2, '#5a3c22')}${mudBubbles(331, 800, 1000, 720, 740, 4)}</g>`;
@@ -17376,9 +17503,10 @@ function p3Vig33() {
   s += pth('M110 236 C200 90 380 80 466 250', 'none', 2, SEPIA, { 'stroke-dasharray': '6 7' }) + arrowHead(466, 250, 1.2, 12, 2);
   s += g('translate(300,130) rotate(10) scale(.36)', bootsUp('leap', { eyes: 'bright' }));
   // the cat-lengths along the ground underneath
-  for (let i = 0; i < 6; i++) s += g(`translate(${f(140 + i * 54)},410) scale(.3)`, bootsCat('walk', { eyes: 'open', boots: true })) + note(140 + i * 54, 440, String(i + 1), 20, 'middle');
+  for (let i = 0; i < 6; i++) s += g(`translate(${f(140 + i * 54)},410) scale(.3)`, bootsCat('walk', { eyes: 'open', boots: true })) + note(140 + i * 54, 440, String(i + 1), 22, 'middle');
   s += note(300, 476, 'six cat-lengths!', 24, 'middle');
-  s += note(120, 200, 'from the roof…', 22, 'middle') + note(500, 190, '…to a hug', 22, 'middle');
+  // 'from the roof' inside the arc, clear of its dotted line
+  s += note(206, 232, 'from the roof…', 22, 'middle') + note(500, 190, '…to a hug', 22, 'middle');
   return s;
 }
 
@@ -17391,6 +17519,10 @@ function p3Vig33() {
 // sweeping back towards his friend. Tap Boots and he bows; tap the young
 // man and he blinks; tap the king: “ho, ho!”; tap the princess and she
 // leans in to look.
+// An autumn tree by the road, its leaves coming down (pages 34 and 35).
+function roadsideTree() {
+  return leafyTree(60, 556, 300, 341, 'autumn') + fallingLeaves([[20, 400, 0], [140, 360, 3], [300, 300, 6]]);
+}
 function roadside(look) {
   let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none') + cloud(200, 100, 130) + cloud(660, 70, 90);
   s += northMountain(560, 470, 760, 380, CUTTING.later, { wash: true });
@@ -17402,21 +17534,21 @@ function roadside(look) {
 // The young man, muddy, hugging his muddy purse.
 const HUGGER_MUD = Object.assign({}, MUDMAN, { front: G => mudDrips(G) + g(`translate(0,${f(G.shY + G.H * .02)}) scale(1.5)`, greenPurse({ mud: true })) });
 function p3Page34() {
-  let s = roadside(FARM_LOOK.autumn);
-  // the end of the bridge, at the far left
-  for (const x of [20, 110]) s += timber(x - 7, 470, 14, 90, '#8a6038');
-  s += ln(-10, 486, 130, 484, INK, 10) + ln(-10, 486, 130, 484, '#b0844f', 6) + ln(-10, 520, 130, 518, INK, 10) + ln(-10, 520, 130, 518, '#b0844f', 6);
-  // the carriage, its door open, with no one in it now
-  s += g('translate(1040,668) scale(1.7)', royalCarriage({ king: false, princess: false, boots: '' }));
-  // the king and the princess, down from the carriage, gazing in wonder
+  let s = roadside(FARM_LOOK.autumn) + roadsideTree();
+  // the carriage, its door open and its step down, with no one in it now
+  s += g('translate(1040,668) scale(1.7)', royalCarriage({ king: false, princess: false, boots: '', doorOpen: true }));
+  // the king and the princess, down from the carriage, gazing in wonder.
+  // Everyone is drawn at the one scale (1.12) from their own heights, so
+  // the young man (236) and the princess (232) stand about level, and
+  // the king (300) a head above them.
   const wonder = { eyes: 'wide', brows: 'shock', mouth: 'O' };
   s += `<g data-tap="ho34" data-px="800" data-py="330">${g('translate(800,700) scale(1.12)', person(KING, { face: wonder, altFace: { eyes: 'closed', brows: 'normal', mouth: 'grin' }, arms: { L: 'down', R: 'gesture' } }))}</g>`;
   s += `<g data-tap="lean34" data-px="660" data-py="400">${g('translate(660,706) scale(1.12)', `<g class="nodb">${person(PRINCESS, { face: { eyes: 'wide', brows: 'normal', mouth: 'small' }, arms: { L: 'clap', R: 'clap' } })}</g>`)}</g>`;
   // Boots, bowing low, one paw sweeping back to his friend
   s += `<g data-tap="bow34" data-px="480" data-py="520">${g('translate(470,704) scale(1.4)', `<g class="bowdip">${bootsUp('bow', { eyes: 'closed' })}</g>`)}</g>`;
   // the young man, muddy from head to toe, blinking
-  s += ell(240, 712, 110, 22, '#8a6438', 2, '#5a3c22');
-  s += `<g data-tap="blink34" data-px="240" data-py="370">${g('translate(240,712) scale(1.32)', person(HUGGER_MUD, { face: MUD_FACE, altFace: { eyes: 'closed', brows: 'normal', mouth: 'flat' }, arms: { L: 'heart', R: 'heart' } }))}</g>`;
+  s += ell(240, 712, 96, 20, '#8a6438', 2, '#5a3c22');
+  s += `<g data-tap="blink34" data-px="240" data-py="480">${g('translate(240,712) scale(1.12)', person(HUGGER_MUD, { face: MUD_FACE, altFace: { eyes: 'closed', brows: 'normal', mouth: 'flat' }, arms: { L: 'heart', R: 'heart' } }))}</g>`;
   return s;
 }
 function tapBow34(c) {
@@ -17425,7 +17557,7 @@ function tapBow34(c) {
 }
 function tapBlink34(c) {
   c.once(c.el, 'mudblink', 1400);
-  c.pop(240, 360, 'me? a prince?', 26);
+  c.pop(240, 420, 'me? a prince?', 26);
 }
 function tapHo34(c) {
   c.once(c.el, 'cheer', 1900);
@@ -17441,11 +17573,14 @@ function tapLean34(c) {
 // young man (as he really looks, not muddy).
 function p3Vig34() {
   let s = vigSheet('Who Sent the Gifts?', 334, 30);
-  const bub = (x, y, inner, label) => circ(x, y, 54, '#f7edd3', 2, SEPIA) + dashCircle(x, y, 46) + inner + note(x, y + 82, label, 20, 'middle');
+  const bub = (x, y, inner, label) => circ(x, y, 54, '#f7edd3', 2, SEPIA) + dashCircle(x, y, 46) + inner + note(x, y + 82, label, 22, 'middle');
   s += bub(110, 160, g('translate(118,192) scale(.4)', turkeyFull({ fan: true })), 'a turkey');
   s += bub(110, 300, g('translate(110,306) rotate(-24) scale(.34)', carp({ col: 'gold' })), 'a carp');
-  s += bub(250, 384, g('translate(250,396) scale(.7)', ratHead(1)), 'a bag of rats');
-  for (const [x, y] of [[166, 160], [166, 300], [304, 370]]) s += arrow(x, y, 380, 280, 1.6);
+  // Part Two's open bag, tails spilling over its rim and a nose peeping out
+  const ratBag = sackOpen(120, 150, g('translate(0,26)', ratHead(1.15))) + g('translate(0,-150)', ratTails(120, false));
+  s += bub(250, 384, g('translate(250,418) scale(.36)', ratBag), 'a bag of rats');
+  // the arrows run right to him
+  for (const [x, y, x2, y2] of [[166, 160, 412, 300], [166, 300, 410, 330], [304, 372, 408, 360]]) s += arrow(x, y, x2, y2, 1.6);
   s += g('translate(450,410) scale(.62)', youngMan({ face: { eyes: 'open', mouth: 'smile' } }));
   s += note(450, 460, 'from the Prince!', 23, 'middle');
   s += note(330, 140, 'all from', 22, 'middle') + note(330, 166, 'the same', 22, 'middle') + note(330, 192, 'young man', 22, 'middle');
@@ -17474,44 +17609,120 @@ function washTub(x, gy) {
   return s;
 }
 function waterBarrel(x, gy) {
+  // its tap is on the left, away from the carriage
   let s = pth(`M${x - 40} ${gy} C${x - 50} ${gy - 50} ${x - 50} ${gy - 90} ${x - 40} ${gy - 120} L${x + 40} ${gy - 120} C${x + 50} ${gy - 90} ${x + 50} ${gy - 50} ${x + 40} ${gy}Z`, '#a87a4a', 2.4);
   for (const y of [gy - 20, gy - 100]) s += pth(`M${x - 44} ${y} Q${x} ${y + 6} ${x + 44} ${y}`, 'none', 5, '#6a6a72');
-  s += ell(x, gy - 120, 40, 9, '#8fc0e0', 2) + rct(x + 30, gy - 40, 20, 8, '#8a6038', 1.6) + pth(`M${x + 48} ${gy - 30} q4 14 0 26`, 'none', 4, '#8fc0e0');
+  s += ell(x, gy - 120, 40, 9, '#8fc0e0', 2) + rct(x - 50, gy - 40, 20, 8, '#8a6038', 1.6) + rct(x - 46, gy - 46, 6, 6, '#6a6a72', 1.2);
+  return s;
+}
+// The barrel's rack: a shelf sticking out from the back of the carriage,
+// on two iron brackets that go in behind the back wheel. Drawn before the
+// carriage (so the wheel and the body cover its far end); barrelStraps
+// (two leather straps from the barrel round to the carriage) go after it.
+function barrelRack(x0, x1, y) {
+  let s = '';
+  for (const bx of [x0 + 14, x0 + 70]) s += ln(bx, y + 8, bx + 70, y + 46, INK, 6) + ln(bx, y + 8, bx + 70, y + 46, '#6a6a72', 3);
+  s += rct(x0, y, x1 - x0, 12, '#8a6038', 2, INK, { rx: 2 }) + ln(x0 + 4, y + 6, x1 - 4, y + 6, SEPIA, 1, { opacity: .5 });
+  return s;
+}
+function barrelStraps(x0, x1, ys) {
+  let s = '';
+  for (const y of ys) s += pth(`M${x0} ${y} Q${f((x0 + x1) / 2)} ${y + 8} ${x1} ${y - 2}`, 'none', 7, INK) + pth(`M${x0} ${y} Q${f((x0 + x1) / 2)} ${y + 8} ${x1} ${y - 2}`, 'none', 4, '#6b3e22') + rct(x1 - 26, y - 4, 8, 8, 'none', 1.6, GOLD);
+  return s;
+}
+// A wooden pail with a handle; its base centred on 0,0, 40 wide.
+function bucket(full) {
+  let s = pth('M-20 -36 C-20 -62 20 -62 20 -36', 'none', 2.2, INK);
+  s += pth('M-20 -36 L20 -36 L16 0 L-16 0Z', '#a87a4a', 2.2) + ln(-19, -28, 19, -28, '#6a6a72', 3) + ln(-17, -8, 17, -8, '#6a6a72', 3);
+  s += ell(0, -36, 20, 5, full ? '#8fc0e0' : '#4a3420', 1.8);
+  return s;
+}
+// A burst of clean water, big enough to hide him from head to foot: a
+// white splash with a blue edge and a blue heart, its edge in round lobes,
+// drops flying off it. Centred on 0,0.
+function waterBurst(rx, ry) {
+  const r = rng(353), n = 14;
+  const shape = k => {
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2, b = (i + .5) / n * Math.PI * 2, c = (i + 1) / n * Math.PI * 2;
+      const out = 1.2 + r() * .22;
+      if (!i) d += `M${f(Math.cos(a) * rx * .8 * k)} ${f(Math.sin(a) * ry * .8 * k)}`;
+      d += ` Q${f(Math.cos(b) * rx * out * k)} ${f(Math.sin(b) * ry * out * k)} ${f(Math.cos(c) * rx * .8 * k)} ${f(Math.sin(c) * ry * .8 * k)}`;
+    }
+    return d + 'Z';
+  };
+  let s = pth(shape(1), '#ffffff', 3, '#4f8fc0') + pth(shape(.72), '#dff0fb', 0, 'none') + pth(shape(.42), '#b8ddf4', 0, 'none');
+  for (let i = 0; i < 12; i++) {
+    const a = (i + .3) / 12 * Math.PI * 2, k = 1.12 + r() * .2;
+    s += circ(Math.cos(a) * rx * k, Math.sin(a) * ry * k, 6 + r() * 7, '#ffffff', 2, '#4f8fc0');
+  }
+  s += pth(`M${f(-rx * .5)} ${f(-ry * .3)} Q${f(-rx * .3)} ${f(-ry * .55)} 0 ${f(-ry * .58)}`, 'none', 5, '#ffffff', { 'stroke-linecap': 'round' });
   return s;
 }
 function p3Page35() {
-  let s = roadside(FARM_LOOK.autumn);
-  s += g('translate(1080,668) scale(1.7)', royalCarriage({ king: false, princess: false, boots: '' }));
-  s += waterBarrel(870, 690);
+  let s = roadside(FARM_LOOK.autumn) + roadsideTree();
+  // the barrel of clean water on its rack at the back of the carriage,
+  // strapped on (the creek is too muddy to wash in)
+  s += barrelRack(790, 930, 560) + waterBarrel(852, 560);
+  s += g('translate(1080,668) scale(1.7)', royalCarriage({ king: false, princess: false, boots: '', doorOpen: true }));
+  s += barrelStraps(812, 936, [470, 526]);
   s += washTub(170, 724);
   // the princess, shy at first (hands folded, eyes down), then smiling
   const shy = g('rotate(-4)', person(PRINCESS, { face: { eyes: 'down', mouth: 'small' }, arms: { L: 'hold', R: 'hold' } }));
   const glad = person(PRINCESS, { face: { eyes: 'closed', mouth: 'grin' }, arms: { L: 'clap', R: 'clap' } });
-  s += `<g data-tap="smile35" data-px="760" data-py="400">${g('translate(760,700) scale(1.1)', `<g class="jumper"><g class="shy35">${shy}</g><g class="glad35">${glad}</g></g>`)}</g>`;
+  // (he and she are drawn from their own heights, 236 and 232: he at 1.12,
+  // she a step further back at 1.08, so he stands just a little taller)
+  s += `<g data-tap="smile35" data-px="760" data-py="420">${g('translate(760,696) scale(1.08)', `<g class="jumper"><g class="shy35">${shy}</g><g class="glad35">${glad}</g></g>`)}</g>`;
   // the young man: muddy, and then a prince
   const muddy = person(MUDMAN, { face: MUD_FACE, arms: { L: 'down', R: 'down' } });
   const prince = person(PRINCE, { face: { eyes: 'open', brows: 'normal', mouth: 'smile' }, arms: { L: 'hip', R: 'hip' } });
-  s += `<g data-tap="splash35" data-px="520" data-py="300">${g('translate(520,716) scale(1.5)', `<g class="muddy35">${muddy}</g><g class="dressed35">${prince}</g>`)}</g>`;
-  // Boots, a paw up: well done!
-  s += `<g data-tap="wink35" data-px="350" data-py="520">${g('translate(350,724) scale(1.3)', bootsUp('cheer', { eyes: 'bright', altEyes: 'wink' }))}</g>`;
+  s += `<g data-tap="splash35" data-px="520" data-py="560">${g('translate(520,716) scale(1.12)', `<g class="muddy35">${muddy}</g><g class="dressed35">${prince}</g>`)}</g>`;
+  // the splash that hides the change (it only shows while it is thrown)
+  s += `<g class="burst35">${g('translate(520,584)', waterBurst(150, 186))}</g>`;
+  // Boots: first with a full pail of water from the barrel, which he
+  // flings over his friend; then, the pail empty on the grass, a paw up:
+  // well done!
+  const pail = `<g class="tip35">${g('translate(50,-98)', bucket(true))}</g>`;
+  const fling = bootsUp('lift', { eyes: 'bright', between: pail });
+  const cheer = bootsUp('cheer', { eyes: 'bright', altEyes: 'wink' }) + g('translate(64,-16) rotate(90) scale(.9)', bucket(false));
+  s += `<g data-tap="wink35" data-px="340" data-py="540">${g('translate(330,724) scale(1.3)', `<g class="boots35a">${fling}</g><g class="boots35b">${cheer}</g>`)}</g>`;
   return s;
 }
+// The burst breaking up into drops.
 function splash35(c, x, y) {
-  c.sparks(x, y, 26, ['#ffffff', '#cfe6f6', '#8fc0e0', '#fff3c0'], 230);
-  c.sparks(x, y - 120, 14, ['#ffffff', '#cfe6f6', '#8fc0e0'], 150);
+  c.sparks(x, y, 26, ['#ffffff', '#cfe6f6', '#8fc0e0', '#fff3c0'], 260);
+  c.sparks(x, y - 140, 14, ['#ffffff', '#cfe6f6', '#8fc0e0'], 170);
+}
+/* The wash. Boots tips his pail; the water bursts over the young man and
+   is fully up (hiding all of him) from 0.4 to 1 second in; he changes
+   into his prince's clothes at 0.5 seconds, behind it; then it breaks
+   into drops and there he stands. Boots puts the empty pail down. Classes
+   on the page: pre35 muddy, pre35b Boots with the full pail, pre35p the
+   princess shy. */
+function washNow(c) {
+  const pg = c.pg;
+  c.once(pg.querySelector('.boots35a'), 'flinging', 1300);
+  c.later(() => { c.once(pg.querySelector('.burst35'), 'bursting', 1500); c.pop(520, 380, 'splish, splash!', 30); }, 150);
+  c.later(() => pg.classList.remove('pre35'), 520);
+  c.later(() => splash35(c, 520, 584), 980);
+  c.later(() => pg.classList.remove('pre35b'), 1100);
 }
 function wash35(c) {
-  if (reduceMotion.matches) { c.pg.classList.remove('pre35', 'pre35p'); return; }
-  c.later(() => { splash35(c, 520, 460); c.pop(520, 250, 'splish, splash!', 30); }, 700);
-  c.later(() => c.pg.classList.remove('pre35'), 950);
-  c.later(() => { c.pg.classList.remove('pre35p'); c.pop(760, 400, '♥', 34); }, 2600);
+  if (reduceMotion.matches) { c.pg.classList.remove('pre35', 'pre35b', 'pre35p'); return; }
+  c.later(() => washNow(c), 600);
+  c.later(() => { c.pg.classList.remove('pre35p'); c.pop(760, 420, '♥', 34); }, 2600);
 }
+// Tap him and it all happens again: a splash hides him going back to
+// muddy (and fills Boots's pail), then the wash itself.
 function tapSplash35(c) {
-  splash35(c, 520, 460);
-  c.pop(520, 250, 'splish, splash!', 30);
-  c.later(() => c.pg.classList.add('pre35'), 250);
-  c.later(() => splash35(c, 520, 460), 1300);
-  c.later(() => c.pg.classList.remove('pre35'), 1550);
+  const pg = c.pg;
+  if (reduceMotion.matches) { c.pop(520, 380, 'splish, splash!', 30); return; }
+  if (pg._wash35 > Date.now()) return;
+  pg._wash35 = Date.now() + 3000;
+  c.once(pg.querySelector('.burst35'), 'bursting', 1500);
+  c.later(() => pg.classList.add('pre35', 'pre35b'), 330);
+  c.later(() => washNow(c), 1500);
 }
 function tapSmile35(c) {
   c.pg.classList.remove('pre35p');
@@ -18148,7 +18359,7 @@ const PAGES = [
     note: 'The young man sitting in the creek, just two blinking eyes peeking out of a mud-covered figure.' },
   // page 31
   { text: 'Just then, a grand golden carriage came rumbling up the road.', theme: 'royal', margin: 'stand',
-    art: p3Page31, vig: p3Vig31, taps: { coach31: tapCoach31, boots31: tapBoots31, eek31: tapEek31, mud31: tapMud31 }, robin: [1150, 406, .6, true],
+    art: p3Page31, vig: p3Vig31, taps: { coach31: tapCoach31, guard31: tapGuard31, boots31: tapBoots31, eek31: tapEek31, mud31: tapMud31 }, robin: [1050, 406, .6, true],
     note: 'The royal carriage with flags flying, the king and princess peering out of the window, and Boots riding up on the roof.' },
   // page 32
   { text: 'The royal guards charged forward, and the robbers ran away as fast as their legs could carry them.', theme: 'royal', margin: 'sitBoots',
@@ -18160,11 +18371,11 @@ const PAGES = [
     note: 'Boots mid-leap in his boots, and the young man’s muddy face breaking into a huge grin.' },
   // page 34
   { text: '“Your Majesty,” said Boots with a bow, “this is the Prince who sent you all those gifts!”', theme: 'royal', margin: 'sitBoots',
-    art: p3Page34, vig: p3Vig34, taps: { bow34: tapBow34, blink34: tapBlink34, ho34: tapHo34, lean34: tapLean34 }, robin: [110, 468, .6, false],
+    art: p3Page34, vig: p3Vig34, taps: { bow34: tapBow34, blink34: tapBlink34, ho34: tapHo34, lean34: tapLean34 }, robin: [962, 355, .6, true],
     note: 'The muddy young man blinking, the king and princess gazing at him in wonder, and Boots bowing.' },
   // page 35
   { text: 'The king gave him a fine new set of clothes, and once he was washed and dressed, he looked every bit a prince.', theme: 'royal', margin: 'stand',
-    art: p3Page35, vig: p3Vig35, cls: 'pre35 pre35p', onShow: wash35, taps: { splash35: tapSplash35, smile35: tapSmile35, wink35: tapWink35 }, robin: [870, 568, .6, true],
+    art: p3Page35, vig: p3Vig35, cls: 'pre35 pre35b pre35p', onShow: wash35, taps: { splash35: tapSplash35, smile35: tapSmile35, wink35: tapWink35 }, robin: [846, 440, .6, true],
     note: 'The young man standing tall in a velvet cape and a fancy tunic. The princess peeks out shyly, then smiles, and Boots gives a paws-up.' },
   // page 36
   { text: '“And where were you headed, young Prince?” asked the king.', theme: 'royal', margin: 'sitBoots',
