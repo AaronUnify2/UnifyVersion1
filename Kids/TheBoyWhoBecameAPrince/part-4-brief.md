@@ -338,10 +338,14 @@ redrawn:
 4. **Page 1 carries on from Part Three:** the carriage just past the bridge,
    in morning light. Part Three's last pages already show it crossing at
    dusk.
-5. **The end page:** Aaron's idea is a classic happily-ever-after, with the
-   prince, the princess, their three children and Boots all reading under a
-   shady tree. The details are still being settled with him, so check with
-   him before drawing it (section 7).
+5. **The end page:** a classic happily-ever-after. The prince, the
+   princess, their three children and Boots all read under a big shady tree
+   in the manor garden, grown from a sapling the two of them planted there.
+   The words are "And they all lived happily ever after. The End." Details
+   are in section 7.
+6. **Three children,** the same three wherever they appear.
+
+These answers are also in the Google Doc's Part Four section now.
 
 ## 6. Tests that caught real problems
 
@@ -809,6 +813,12 @@ Each page has:
   too. A few of the prince's turkeys scratch among the young trees, the
   littlest turkey among them with his tuft. That echoes Part Three, page 6:
   turkeys help young trees.
+- **Plant the end page's tree here.** Down by the house, one sapling in the
+  manor garden, tied to a stake: the one the prince and princess plant
+  together. It is the big shady tree of the end page. Draw it once as a
+  function that takes its age, so it grows in step: a sapling here, a young
+  tree at the wedding (page 40) and in the garden on page 41, and full-grown
+  on the end page.
 - **2nd:** the mountain coming back over the years: bare, grass, deeper soil,
   saplings, forest. The same mountain drawing five times.
 - **Taps:**
@@ -862,7 +872,8 @@ Each page has:
 
 **41. And before long, there were little princes and princesses running all over the house.**
 - **Picture:** the three children tumbling through the house and garden,
-  one riding a turkey and one chasing Boots.
+  one riding a turkey and one chasing Boots. Their tree in the garden is
+  half-grown.
 - **2nd:** the family tree: the old farmer and his three sons; the king and
   queen; the prince and princess with their three children.
 - **Taps:**
@@ -896,10 +907,35 @@ Each page has:
 
 ### End page
 
-**Still being settled with Aaron; check with him before drawing it.**
+Aaron's idea: a classic happily-ever-after, under a new tree at the manor
+house. The doc has its words and picture.
 
-His idea, a classic happily-ever-after: the prince, the princess, their
-three children and Boots, all reading under a shady tree.
+- **Words:** "And they all lived happily ever after. The End." They are the
+  doc's words, so use them exactly.
+- **Links:** "Read it again from the beginning" (to `part-1.html`) and "back
+  to the contents".
+- **Picture:**
+  - A summer afternoon in the manor garden. The tree the prince and princess
+    planted on page 37 is now big and shady, with the house beside it and
+    the forested mountain behind.
+  - The prince sits against the trunk and the princess beside him, with the
+    littlest child on her lap holding a book upside down.
+  - The eldest reads on their own; the middle one lies on their tummy with
+    a book. Page 42 is the prince reading to them; here, each child reads
+    for themselves.
+  - Boots is on a low branch with his boots dangling, wide awake and
+    bright-eyed (he was asleep on page 42), reading over the eldest's
+    shoulder.
+  - The crowned robin on the branch beside him.
+- **2nd:** "The Whole Story": four books on a shelf, one for each part, each
+  spine painted with a small picture from its part (the mill, Boots's boots,
+  a turkey, the green mountain). Draw the shelf in the same style as page
+  42's bookshelf.
+- **Taps:**
+  - Boots: "again! again!"
+  - A page turns.
+  - The littlest's book flips the right way up.
+  - A leaf drifts down.
 
 ## 8. Phases
 
