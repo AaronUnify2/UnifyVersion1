@@ -8,7 +8,7 @@ and Aaron win wherever they differ. Questions go through Aaron.
 
 Aaron's son taps the pictures hoping something funny will happen. Part One's
 pages 25 to 27 do that well, and Part Two now has a proper gag on eight pages
-(2, 4, 5, 7, 9, 19, 28 and 40). Aaron asked me to look for good places in Part
+(2, 4, 5, 7, 9, 23, 32 and 44). Aaron asked me to look for good places in Part
 Three. He has chosen **pages 3, 18 and 30 for the first pass**. The rest are
 listed in section 3, for later and only if he asks.
 

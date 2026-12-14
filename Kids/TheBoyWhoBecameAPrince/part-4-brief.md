@@ -122,7 +122,7 @@ looks identical.
 - `marketSquare`, `priceBoard` (the sneaky seller's tiny price),
   `grainCart`, `sack`.
 - `woodLens`: the round lens on two woodcutters felling a tree (Part Two,
-  page 38; Part Three, page 22).
+  page 42; Part Three, page 22).
 - `p3Vig36`, "Two Roads North": Part Three's flat parchment map of the farm,
   the city, the bridge and the mountain. Part Four's map second pictures
   should grow from it (section 4).
@@ -139,7 +139,7 @@ foreman is the sneaky seller, and the book only ever shows him as `SELLER`.
 **From Part Two:**
 - `dreamFarm` and `farmThought`: the dream farm with its sign of 100, from
   Part Two, page 2.
-- `velvetCushion`: Boots's cushion, from Part Two, page 28.
+- `velvetCushion`: Boots's cushion, from Part Two, page 32.
 - `hearthFire`.
 - `planScroll`: "Boots's Plan", the scroll with three ticked favours, from
   Part Two's end page.
@@ -261,7 +261,7 @@ redrawn:
   - page 28, clapping;
   - page 36, she has eyes only for him;
   - page 40, the bride.
-  Her shy peek and then smile (Part Two, page 12; `shyThenClap`) is the
+  Her shy peek and then smile (Part Two, page 15; `shyThenClap`) is the
   pattern.
 - **Give the main character room.** A crowd pressing round the king read
   badly.
@@ -378,8 +378,20 @@ doc's notes for Part Four too):**
    The words are "And they all lived happily ever after. The End." Details
    are in section 7.
 6. **Three children,** the same three wherever they appear.
+7. **Part Two now explains the king and the nobles, in a good light**
+   (added 14 December 2026, pages 12, 13, 14 and 17). Anyone with a problem
+   asks the wisest person they know, and so on up the chain to the king, who
+   knows the answer, reads up on it, or sends the right person (in the
+   example, the farmer's apple blossom bears no apples, and the king sends
+   his beekeeper). The lords and ladies each look after a part of the
+   kingdom: the forest, the fields, the lake and the rivers, the hills and
+   the towns. Aaron wants Part Four to show the negative side. One idea I
+   mentioned to him, not yet decided: the north's old lord was chased off by
+   the ogre, so the people there had nobody to ask. The second pictures to
+   echo are "Who Do You Ask?" (`vigWhoToAsk`) and "The Lords and Ladies"
+   (`vigLordsLadies`), in `part-2.html`.
 
-These answers are also in the Google Doc's Part Four section now.
+Answers 1 to 6 are also in the Google Doc's Part Four section now.
 
 ## 6. Tests that caught real problems
 
@@ -712,7 +724,7 @@ Each page has:
 
 **26. When the carriage arrived the next morning, Boots was waiting on the doorstep.**
 - **Picture:** morning; the carriage at the manor, the KEEP OUT sign gone,
-  and Boots bowing on the steps (the same bow as Part Two, page 12 and Part
+  and Boots bowing on the steps (the same bow as Part Two, page 15 and Part
   Three, page 34).
 - **2nd:** the map of the north, with the carriage's line meeting Boots's
   at the house.
@@ -918,7 +930,7 @@ Each page has:
 **42. Every evening, the prince read to his children… while Boots slept nearby.**
 - **Picture:** a cosy room by the fire (`hearthFire`), the children snuggled
   round the prince with a big book, and Boots asleep on his velvet cushion
-  (`velvetCushion`, from Part Two, page 28).
+  (`velvetCushion`, from Part Two, page 32).
 - **2nd:** the prince's bookshelf, from his very first book from the
   merchant's wagon to the stories he reads now.
 - **Taps:**
