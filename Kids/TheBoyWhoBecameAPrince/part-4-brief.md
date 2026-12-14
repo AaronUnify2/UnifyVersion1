@@ -273,7 +273,8 @@ redrawn:
 - a second picture in the technical-drawing style, with handwritten labels at
   size 22–25, and nothing to tap inside it;
 - 2–4 taps that play again and again, with a bigger invisible tap area on
-  small things;
+  small things, and on every third or fourth page one of them is a real gag
+  (below);
 - a crowned robin standing on something, never floating.
 
 **Words and pops:**
@@ -281,6 +282,39 @@ redrawn:
 - Pop words are short, in the character's own voice, and funny where they
   can be. Aaron's own example: tap the princess at the rats feast and she
   says "I'm not eating rats!"
+
+**A real gag every few pages (Aaron's rule, December 2026; it is in the
+doc's notes for Part Four too):**
+- **Why:** at an evening reading, Aaron's son kept tapping, looking for
+  something funny to happen. Most taps did one small thing (a sway, a
+  sparkle, a word), and that wasn't enough.
+- **The model is Part One, pages 25–27:** the leaf on Boots's nose, the
+  wheelbarrow tipping him out, the apple he swats to the pig. In Part Two:
+  page 7 (a butterfly lands on his nose: "ah… ah… ACHOO!", and the turkey
+  jumps) and page 9 (the turkey pecks his tail, which puffs up: "MMMF!").
+- **The shape:**
+  - Boots is at the centre of it, and it happens in the big picture;
+  - something sets it off, Boots reacts, and there is a payoff;
+  - a pop word at each step, so the beats read without the words;
+  - about five seconds, gentle (nobody gets hurt), and it plays again on
+    the next tap.
+- **How Part Two builds one:**
+  - the tap function starts with
+    `if (c.pg.classList.contains('X')) return;` and then
+    `c.once(c.pg, 'X', 4800)`, so a second tap mid-gag does nothing;
+  - one set of CSS keyframes per moving part, all 4.8 s long and keyed to
+    the class on the page (`.X .part { animation: … }`), with the beats at
+    the same percentages;
+  - pops timed with `c.pop(x, y, text, size, delayMs)` to land on those
+    beats, and sparks with `c.later(() => c.sparks(…), ms)`;
+  - put the transform attribute on an outer `<g>` and the CSS animation on
+    an inner one, or the animation replaces the placement;
+  - give the gag's rule more classes than the ordinary taps' rules, so if
+    a child taps something else mid-gag, the gag wins;
+  - test it as a film strip at several moments, and close up on the small
+    parts (eyes, nose, tail), as with any tap.
+- **Plan them up front:** mark one gag every three or four pages in your
+  plan for section 7, and show Aaron the list before building.
 
 ### Lessons from keeping the parts in step
 
