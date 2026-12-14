@@ -2862,14 +2862,15 @@ function sackOpen(w, h, inside = '', behind = '') {
 }
 
 // The turkey's head and neck, poking out of the bag: calm, and a little
-// surprised to be there.
+// surprised to be there. The neck goes a long way down, so that when he
+// stretches up to gobble it still disappears into the bag.
 function turkeyPeek() {
-  let s = pth('M-14 6 C-16 -20 -10 -44 2 -58 C10 -66 22 -62 22 -52 C20 -40 12 -30 12 4Z', '#8a5a36', 2.2);
+  let s = pth('M-16 48 L-14 6 C-16 -20 -10 -44 2 -58 C10 -66 22 -62 22 -52 C20 -40 12 -30 12 4 L14 48Z', '#8a5a36', 2.2);
   s += pth('M-10 -6 q8 -4 18 0 M-8 -18 q8 -4 16 0', 'none', 1.4, '#5a3a20');
   s += pth('M2 -58 C-2 -70 4 -84 16 -86 C28 -88 36 -78 34 -66 C32 -58 26 -52 18 -52 C10 -52 4 -54 2 -58Z', '#b9c9de', 2);
   s += pth('M28 -64 C34 -58 34 -46 28 -40 C24 -46 24 -56 28 -64Z', '#d0453a', 1.8);
   s += pth('M30 -74 L42 -70 L31 -66Z', '#e9b04a', 1.6);
-  s += pth('M30 -76 C34 -80 38 -78 37 -72', '#d0453a', 1.4);
+  s += pth('M10 -86 C14 -94 25 -95 29 -88 C31 -84 29 -81 26 -82 C24 -86 19 -88 14 -85Z', '#d0453a', 1.4);
   s += ell(22, -73, 4.6, 5.2, '#fff', 1.2) + circ(23, -72, 2.4, INK, 0, 'none') + circ(23.8, -73, .8, '#fff', 0, 'none');
   s += pth('M16 -80 q6 -4 12 -1', 'none', 1.4);
   return s;
@@ -3150,7 +3151,8 @@ function kingSeated(o = {}) {
 // The queen (or the princess) seated on her throne, seen from the front,
 // the same size as the king seated (draw the princess smaller, with her
 // smaller throne). Origin on the floor between her feet. arms: 'lap' (hands
-// folded) | 'delight' | 'rest' | 'clap' | 'clapOpen'. face: her expression;
+// folded) | 'delight' | 'rest' | 'clap' | 'clapOpen' | 'giggle' (one hand up
+// to her mouth). face: her expression;
 // alt: a second expression, hidden until a tap shows it. under: drawn after
 // her body but before her arms (the arms of the throne). A spec with cape
 // (the queen) has an ermine cape and cuffs; without, gold cuffs.
@@ -3183,7 +3185,8 @@ function royalSeated(sp, o = {}) {
     delight: [[[-36, -162], [-60, -140], [-56, -174]], [[36, -162], [60, -140], [56, -174]]],
     rest: [[[-36, -162], [-56, -130], [-62, -108]], [[36, -162], [56, -130], [62, -108]]],
     clap: [[[-36, -162], [-48, -128], [-7, -146]], [[36, -162], [48, -128], [7, -146]]],
-    clapOpen: [[[-36, -162], [-52, -130], [-24, -158]], [[36, -162], [52, -130], [24, -158]]]
+    clapOpen: [[[-36, -162], [-52, -130], [-24, -158]], [[36, -162], [52, -130], [24, -158]]],
+    giggle: [[[-36, -162], [-50, -128], [-12, -108]], [[36, -162], [54, -146], [12, -188]]]
   }[arms];
   for (const [sh, el, hd] of P) {
     s += limb(`M${pt(sh)} L${pt(el)} L${pt(hd)}`, 15, G);
@@ -3369,9 +3372,27 @@ function cobbles(y0, seed) {
 /* ---------- the kingdom: where things are ---------- */
 
 // Where things are on the map. North is at the top.
-const MAP = { farm: [516, 300], mill: [574, 262], market: [372, 268], city: [628, 488], mountain: [610, 96], spring: [764, 630], store: [1030, 522], bridge: [571, 238] };
-// The rivers, each drawn the way its water flows. The big river rises at a
-// spring in the southern hills, runs north into the moat round the city,
+const MAP = { farm: [516, 300], mill: [574, 262], market: [372, 268], city: [628, 488], mountain: [610, 96], lake: [676, 694], store: [1030, 522], bridge: [571, 238] };
+// The Great Lake in the south, where the big river begins: how far it
+// reaches east and west (rx) and north and south (ry), in map paces.
+const MAP_LAKE = { rx: 112, ry: 46 };
+// Is (x, y) in the lake, or within m paces of its shore?
+function inLake(x, y, m = 0) {
+  const [cx, cy] = MAP.lake;
+  return ((x - cx) / (MAP_LAKE.rx + m)) ** 2 + ((y - cy) / (MAP_LAKE.ry + m)) ** 2 < 1;
+}
+// The lake's shore, m paces out from the water's edge (or in, if m is
+// negative), as points on the ground, a little wavy so it looks natural.
+function lakeShore(m = 0) {
+  const [cx, cy] = MAP.lake, pts = [];
+  for (let i = 0; i < 72; i++) {
+    const a = i / 72 * Math.PI * 2, wob = 1 + .05 * Math.sin(3 * a + .7) + .035 * Math.sin(5 * a + 2);
+    pts.push([cx + (MAP_LAKE.rx + m) * Math.cos(a) * wob, cy + (MAP_LAKE.ry + m) * Math.sin(a) * wob]);
+  }
+  return pts;
+}
+// The rivers, each drawn the way its water flows. The big river rises in
+// the Great Lake in the south, runs north into the moat round the city,
 // out again past the farm and the brothers' mill, under the bridge on the
 // north road, and away west below the mountains to the sea. Two smaller
 // rivers come down into the moat from the west and the east.
@@ -3379,7 +3400,7 @@ const MAP_RIVERS = [
   { w: 5, pts: [[602, 416], [586, 410], [556, 388], [538, 356], [544, 318], [560, 280], [574, 246], [568, 228], [548, 218], [516, 212], [476, 208], [436, 208], [398, 212], [356, 216], [306, 222], [246, 228], [176, 234], [96, 238], [-40, 242]] },
   { w: 4, pts: [[120, 300], [180, 344], [272, 388], [370, 424], [470, 456], [552, 486]] },
   { w: 4, pts: [[1070, 252], [990, 300], [892, 350], [796, 404], [722, 436], [690, 444]] },
-  { w: 5, pts: [[764, 630], [748, 618], [728, 602], [710, 584], [696, 566], [686, 550]] }
+  { w: 5, pts: [[682, 660], [684, 640], [686, 618], [686, 596], [686, 572], [686, 550]] }
 ];
 // The wind, blowing from a corner of the map. Tap him and he puffs.
 function windHead(x, y, r, dir) {
@@ -4288,14 +4309,15 @@ function tapLibrary(c) {
 const TURKEY = { body: '#7a4a2a', dark: '#4a2e1a', tip: '#e8c99a', skin: '#b9c9de', neck: '#c3d0e0', red: '#d0453a', beak: '#e9b04a', legs: '#c98f7e' };
 
 // The turkey's head, facing right, centred at (0,0): a blue face, a big
-// kind eye, the red snood drooping over the beak and the wattle below.
+// kind eye, a red crest curling forward on top (clear of the beak, so the
+// beak is easy to see) and the wattle below.
 function turkeyHead(eyes = 'open') {
   const T = TURKEY;
   let s = pth('M10 -6 L30 0 L10 6Z', T.beak, 1.6);
   s += pth('M2 12 C12 20 10 38 0 44 C-8 36 -6 22 -4 12Z', T.red, 1.8);
   s += circ(0, 0, 16, T.skin, 2);
   s += circ(-9, 9, 3, T.red, 0, 'none') + circ(-4, 13, 3.4, T.red, 0, 'none');
-  s += pth('M8 -14 C18 -15 25 -8 27 2 C28 11 25 18 21 21 C20 11 17 3 9 -5Z', T.red, 1.6);
+  s += pth('M2 -15 C8 -23 20 -22 24 -14 C26 -10 24 -7 20 -8 C18 -12 13 -14 7 -11Z', T.red, 1.6);
   if (eyes === 'closed') s += pth('M-3 -4 q5 4 10 0', 'none', 1.8);
   else s += ell(2, -4, 5, 5.6, '#fff', 1.2) + circ(3, -3.5, 2.6, INK, 0, 'none') + circ(4, -5, .9, '#fff', 0, 'none');
   return s;
@@ -4520,7 +4542,7 @@ function sceneP12() {
   s += pth('M640 330 C760 260 900 290 960 380', 'none', 5, '#f6edd4', { 'stroke-dasharray': '18 12', opacity: .9 });
   s += pth('M600 390 C720 330 860 350 920 430', 'none', 4, '#f6edd4', { 'stroke-dasharray': '12 12', opacity: .7 });
   s += feather(760, 300, .7, 30) + feather(880, 260, .6, -40) + feather(680, 440, .5, 70);
-  s += `<g data-tap="turkey" data-px="820" data-py="300">${g('translate(800,740) scale(2.1)', sackOpen(56, 96, `<g class="gobble">${g('translate(-10,8) scale(1.1)', turkeyPeek())}</g>`, g('translate(14,-104)', turkeyFan(70))))}</g>`;
+  s += `<g data-tap="turkey" data-px="820" data-py="300">${g('translate(800,740) scale(2.1)', sackOpen(56, 96, `<g class="gobble">${g('translate(-10,16) scale(1.1)', turkeyPeek())}</g>`, g('translate(14,-104)', turkeyFan(70))))}</g>`;
   s += `<g data-tap="proud" data-px="420" data-py="330">${g('translate(430,740) scale(2.7)', `<g class="proud">${bootsUp('stand', { eyes: 'wide' })}</g>`)}</g>`;
   return s;
 }
@@ -5653,7 +5675,7 @@ function tapThree(c) {
 }
 function tapDream(c) {
   c.once(c.el, 'warm', 2200);
-  c.pop(770, 120, 'a farm of my own!', 28);
+  c.pop(770, 120, 'one day… a farm of my own!', 28);
 }
 function tapPonder(c) {
   c.once(c.el, 'nodding', 2100);
@@ -7855,14 +7877,16 @@ function bagOfRats(mode) {
     s += rct(l, top, r - l, edge - top, '#b8333b', 2) + rct(l, edge, r - l, bot - edge, '#7e1f26', 2) + ln(l, edge, r, edge, '#e6bd55', 2.5);
   }
   const tap = rats ? 'gasp35' : 'blink36';
-  const seat = (x, sc, back, who, alt) => `<g data-tap="${tap}"${x === 478 ? '' : ' data-hint="no"'} data-px="${x}" data-py="${f(466 - 260 * sc)}">${g(`translate(${x},466) scale(${sc})`, throne(back) + who + (alt ? `<g class="altface">${alt}</g>` : ''))}</g>`;
+  const seat = (x, sc, back, who, alt, key = tap) => `<g data-tap="${key}"${x === 478 ? '' : ' data-hint="no"'} data-px="${x}" data-py="${f(466 - 260 * sc)}">${g(`translate(${x},466) scale(${sc})`, throne(back) + who + (alt ? `<g class="altface">${alt}</g>` : ''))}</g>`;
   const shocked = { eyes: 'wide', brows: 'shock', mouth: 'O' }, frozen = { eyes: 'wide', brows: 'normal', mouth: 'flat' }, blink = { eyes: 'closed', brows: 'normal', mouth: 'flat' };
   // the king, with the queen on his left and the princess on her little throne
   const kingFace = rats ? shocked : frozen;
   const kingBlink = head(KING, 0, -206, KING.headR, { specs: true, eyes: 'closed', brows: 'normal', mouth: 'flat' });
   s += seat(478, .72, '#8e2228', kingSeated({ arms: rats ? 'delight' : 'rest', face: kingFace, under: throneArms() }), rats ? '' : kingBlink);
   s += seat(604, .72, '#8e2228', royalSeated(QUEEN, { arms: rats ? 'delight' : 'lap', face: rats ? shocked : frozen, alt: rats ? null : blink, under: throneArms() }));
-  s += seat(726, .56, '#2b4a8b', royalSeated(PRINCESS, { arms: rats ? 'delight' : 'lap', face: rats ? shocked : frozen, alt: rats ? null : blink, under: throneArms() }));
+  // (on page 31, tap the princess and she makes one thing quite clear)
+  const princess = royalSeated(PRINCESS, { arms: rats ? 'delight' : 'lap', face: rats ? shocked : frozen, alt: rats ? null : blink, under: throneArms() });
+  s += rats ? seat(726, .56, '#2b4a8b', princess) : seat(726, .56, '#2b4a8b', `<g class="wiggle">${princess}</g>`, null, 'notrats');
   // the court, in a line either side
   const court = [[LORD_PLUME, 100, 1, { L: 'up', R: 'up' }], [LADY_CONE, 226, .96, { L: 'clap', R: 'clap' }], [LORD_BERET, 348, .94, { L: 'up', R: 'gesture' }],
     [LADY_HEART, 990, .96, { L: 'gesture', R: 'up' }], [LORD_ROLL, 1110, 1, { L: 'up', R: 'up' }]];
@@ -7926,6 +7950,10 @@ function tapGasp35(c) {
 }
 function tapBlink36(c) {
   c.once(c.pg, 'blinkall', 1200);
+}
+function tapNotRats(c) {
+  c.once(c.el, 'wiggling', 1500);
+  c.pop(726, 300, 'I’m not eating rats!', 28);
 }
 
 /* ---------- page 37 ---------- */
@@ -8986,22 +9014,42 @@ function dioHills(lay, look) {
   }
 }
 
-// The southern hills, and the spring at the foot of the biggest, where the
-// big river begins: a little pool, bubbling, with the water running out of
-// it towards the city.
-function dioSouthHills(lay, look) {
-  for (const [x, y, rx, h] of [[818, 640, 46, 40], [868, 692, 42, 30], [792, 700, 34, 22], [906, 640, 30, 20]]) {
+// The Great Lake in the south, where the big river begins, with the
+// southern hills behind it: a wide sheet of water with a sandy, reedy
+// shore, ripples spreading on it, and the river running out of its north
+// shore towards the city. It lies flat in the sharp band, and the fields
+// near it are left out (see keepOut in kingdomModel), so nothing nearer
+// is drawn over it.
+function dioSouthHills(lay, look, water) {
+  for (const [x, y, rx, h] of [[836, 640, 46, 40], [868, 696, 42, 30], [814, 740, 34, 22], [906, 640, 30, 20]]) {
     lay.item(y - rx * .7, dioHill(x, y, rx, h, look.fields[5]));
   }
-  for (const [x, y] of [[842, 612], [880, 660], [800, 676], [852, 700]]) {
+  for (const [x, y] of [[842, 610], [884, 662], [852, 706], [796, 708]]) {
     lay.item(y, dioTree(x, y, 8, look.trees[1], 'fir'));
   }
-  const [sx, sy] = MAP.spring, [X, Y, k] = dioP(sx, sy);
-  let pool = ell(X, Y, 17 * k, 7.5 * k, '#4f97d6', 1.2, '#2e4a5e') + ell(X - 4 * k, Y - 2 * k, 8 * k, 3 * k, '#c4e3f7', 0, 'none');
-  for (let i = 0; i < 3; i++) {
-    pool += ell(X, Y, 5 * k, 2.3 * k, 'none', 1, '#e8f6ff', { class: 'springring', style: `animation-delay:${i * .8}s` });
+  const ring = pts => 'M' + pts.map(p => dpt(p[0], p[1])).join(' L') + 'Z';
+  let lake = pth(ring(lakeShore(7)), '#d9c98f', .9, '#b39560');
+  lake += pth(ring(lakeShore(0)), water[0], 1.3, '#2e4a5e');
+  lake += pth(ring(lakeShore(-16).map(([x, y]) => [x - 6, y - 5])), water[1], 0, 'none', { opacity: .35 });
+  // little waves, and ripples spreading out
+  let waves = '';
+  for (const [x, y] of [[622, 692], [660, 712], [700, 680], [736, 704], [650, 672], [708, 720]]) {
+    const [X, Y, k] = dioP(x, y);
+    waves += `M${f(X - 7 * k)} ${f(Y)} q${f(3.5 * k)} ${f(-2.4 * k)} ${f(7 * k)} 0 t${f(7 * k)} 0 `;
   }
-  lay.item(sy - 6, pool);
+  lake += pth(waves, 'none', 1.1, water[1], { opacity: .9 });
+  [[662, 690], [714, 698], [632, 708]].forEach(([x, y], i) => {
+    const [X, Y, k] = dioP(x, y);
+    lake += ell(X, Y, 7 * k, 2.6 * k, 'none', 1, '#e8f6ff', { class: 'springring', style: `animation-delay:${i * .8}s` });
+  });
+  // reeds along the near shore
+  let reeds = '';
+  for (const i of [18, 21, 24, 27, 30, 40, 43, 46]) {
+    const [x, y] = lakeShore(4)[i % 72], [X, Y, k] = dioP(x, y);
+    reeds += `M${f(X)} ${f(Y)} l${f(-1.5 * k)} ${f(-7 * k)} M${f(X + 2 * k)} ${f(Y)} l${f(.5 * k)} ${f(-8 * k)} M${f(X + 4 * k)} ${f(Y)} l${f(2 * k)} ${f(-6 * k)} `;
+  }
+  lake += pth(reeds, 'none', 1.2, '#4f7a34');
+  lay.flatIn(2, lake);
 }
 // The great royal grain store, in the east at the end of the road across
 // the pasture lands: a long, tall barn with a hoist, and the King's flag.
@@ -9049,15 +9097,15 @@ function dioInset(tap, picture, caption) {
 // Boots's journeys on the kingdom in miniature, in map paces, in the order
 // he makes them: to market (page 3); southwest into the forest (page 6);
 // to the palace with the turkey (page 11); southeast along the river to
-// its spring (page 18); back to the palace with the carp (page 20); east
+// the Great Lake where it begins (page 18); back to the palace with the carp (page 20); east
 // across the pasture lands to the grain store (page 26); and north with
 // the King's coach (page 41).
 const DIO_ROUTES = {
   market: [[516, 318], [470, 306], [424, 298], [388, 296]],
   forest: [[384, 300], [356, 318], [318, 350], [284, 392], [260, 426]],
   palace: [[260, 430], [262, 448], [300, 470], [352, 488], [414, 498], [480, 498], [538, 490]],
-  spring: [[630, 578], [652, 592], [676, 604], [698, 614], [716, 626], [732, 638], [742, 646]],
-  palace2: [[778, 624], [762, 610], [744, 594], [728, 576], [718, 556], [716, 532], [718, 510], [716, 494]],
+  spring: [[630, 578], [640, 596], [648, 612], [654, 628], [658, 642], [660, 650]],
+  palace2: [[712, 652], [706, 632], [704, 610], [706, 590], [710, 568], [714, 540], [718, 510], [716, 494]],
   store: [[716, 490], [780, 500], [860, 522], [940, 542], [984, 534]],
   north: [[628, 402], [592, 408], [552, 404], [526, 384], [514, 352], [522, 322], [546, 300], [574, 264], [570, 236], [588, 212], [604, 198]]
 };
@@ -9131,7 +9179,7 @@ function kingdomModel(o = {}) {
   const rivers = MAP_RIVERS.map(rv => ({ w: rv.w * 2.4, d: groundCurve(rv.pts, 8) }));
   const nearWater = (x, y, m) => rivers.some(rv => rv.d.some(p => Math.hypot(p[0] - x, p[1] - y) < rv.w / 2 + m));
   // the patchwork of fields, and the ring fields round the city (like the old round map of Imola)
-  const keepOut = (x, y) => Math.hypot(x - cx, y - cy) < 214 || inDioForest(x, y) || Math.hypot(x - MAP.market[0], y - MAP.market[1]) < 44 || Math.hypot(x - MAP.farm[0], y - MAP.farm[1]) < 30;
+  const keepOut = (x, y) => Math.hypot(x - cx, y - cy) < 214 || inDioForest(x, y) || Math.hypot(x - MAP.market[0], y - MAP.market[1]) < 44 || Math.hypot(x - MAP.farm[0], y - MAP.farm[1]) < 30 || inLake(x, y, 30);
   const corners = dioFields(lay, look, keepOut);
   const rr = rng(815);
   for (let ring = 0; ring < 3; ring++) {
@@ -9142,6 +9190,7 @@ function kingdomModel(o = {}) {
       for (let j = 0; j <= 6; j++) { const a = a0 + (a1 - a0) * j / 6; d += `${j ? 'L' : 'M'}${dpt(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1)} `; }
       for (let j = 6; j >= 0; j--) { const a = a0 + (a1 - a0) * j / 6; d += `L${dpt(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2)} `; }
       const am = (a0 + a1) / 2, my = cy + Math.sin(am) * (r1 + 21), k = dioP(cx, my)[2];
+      if (inLake(cx + Math.cos(am) * (r1 + 21), my, 14)) continue;
       lay.flat(my, pth(d + 'Z', look.fields[Math.floor(pick * look.fields.length)], Math.max(.8, 2.2 * k), look.hedge));
     }
   }
@@ -9182,7 +9231,7 @@ function kingdomModel(o = {}) {
   dioFarm(lay, look);
   dioMarket(lay);
   dioHills(lay, look);
-  dioSouthHills(lay, look);
+  dioSouthHills(lay, look, water);
   dioGrainStore(lay, look);
   dioBridge(lay);
   // the mountains: a far range, and the Northern Mountain with its woods
@@ -9196,7 +9245,7 @@ function kingdomModel(o = {}) {
   // names, on little banners
   s += dioLabel(462, 330, 'the Farm', 19) + dioLabel(392, 238, 'Market', 19) + dioLabel(146, 364, 'the Deep Green Forest', 19, 10);
   s += dioLabel(712, 592, 'the King’s City', 20) + dioLabel(840, 214, 'the Northern Mountain', 21, 40);
-  s += dioLabel(806, 726, 'the Southern Hills', 19, 14) + dioLabel(1000, 592, 'the Royal Grain Store', 18, 18);
+  s += dioLabel(640, 752, 'the Great Lake', 19, 10) + dioLabel(822, 760, 'the Southern Hills', 19, 6) + dioLabel(1000, 592, 'the Royal Grain Store', 18, 18);
   // the title, the north wind and the compass, as on the old map
   s += ribbon(210, 76, 230, 'The Kingdom', 30);
   s += `<g data-tap="compass" transform="translate(1086,700)">${circ(0, 0, 70, 'rgba(246,236,210,.75)', 1.4, SEPIA)}<g class="rose">${compassRose(58)}</g></g>`;
@@ -9220,33 +9269,34 @@ function kingdomModel(o = {}) {
 
 // Page 18: “So Boots set off southeast, following the river all the way to
 // where it began…” Summer, the rivers green with carp; the trail runs from
-// the city's south gate along the river to the spring in the southern hills.
+// the city's south gate along the river to the Great Lake in the south.
 function sceneToTheSpring() {
   const bundle = g('translate(-10,-66) rotate(38) scale(.62)', herbBundle());
   return kingdomModel({ season: 'summer', rivers: 'green', route: 'spring', who: bootsUp('hug', { bag: 'back', eyes: 'bright', between: bundle }) });
 }
 
-// Page 18's second picture: from the spring to the sea. The land drawn
-// side on, high in the southern hills and low by the sea, and the river
-// running all the way down it, past the city and the farm: water always
-// runs downhill.
+// Page 18's second picture: from the lake to the sea. The land drawn
+// side on, high by the Great Lake in the south and low by the sea, and the
+// river running all the way down it, past the city and the farm: water
+// always runs downhill.
 function vigSpringToSea() {
-  let s = vigSheet('From Spring to Sea', 181);
-  const ground = 'M40 196 C90 170 120 176 150 206 C190 246 230 270 280 284 C340 300 380 318 430 344 C470 364 510 382 560 388';
+  let s = vigSheet('From Lake to Sea', 181);
+  const ground = 'M40 178 L54 178 C60 198 112 200 122 182 C130 176 140 192 150 206 C190 246 230 270 280 284 C340 300 380 318 430 344 C470 364 510 382 560 388';
   s += pth(ground + ' L560 440 L40 440Z', '#d8c79a', 2, SEPIA) + pth(ground + ' L560 440 L40 440Z', 'url(#hatch)', 0, 'none', { opacity: .3 });
   // the sea, at the bottom of it all
   s += pth('M470 392 Q520 380 560 386 L560 440 L470 440Z', '#bfe0f2', 1.6, SEPIA);
   s += pth('M486 404 q10 -6 20 0 t20 0 M500 420 q10 -6 20 0 t20 0', 'none', 1.6, '#2f6a9a');
   // the river, along the ground, and arrows going downhill
-  s += pth('M96 182 C120 182 132 192 150 210 C190 250 230 272 280 286 C340 302 380 320 430 346 C460 362 480 374 500 384', 'none', 7, '#4f97d6', { 'stroke-linecap': 'round' });
+  s += pth('M116 186 C128 182 138 192 150 210 C190 250 230 272 280 286 C340 302 380 320 430 346 C460 362 480 374 500 384', 'none', 7, '#4f97d6', { 'stroke-linecap': 'round' });
   for (const [x, y, a] of [[200, 246, .62], [330, 300, .3], [446, 356, .44]]) s += arrowHead(x, y, a, 14, 2.4);
-  // the spring, the city, the farm
-  s += circ(92, 180, 9, '#bfe0f2', 1.6, SEPIA) + pth('M86 170 q6 -10 12 0 M80 164 q12 -16 24 0', 'none', 1.4, '#2f6a9a');
+  // the lake up high (a hollow in the hills, full of water), the city, the farm
+  s += pth('M54 178 C60 198 112 200 122 182 Z', '#bfe0f2', 1.6, SEPIA);
+  s += pth('M66 186 q7 -4 14 0 t14 0 M92 190 q7 -4 14 0', 'none', 1.4, '#2f6a9a');
   s += g('translate(262,282) scale(.44)', farTown(0, 0, 1));
   s += g('translate(400,336) scale(.12)', farmhouse({}));
   // the labels
   const lab = (x1, y1, x2, y2, text, anchor = 'middle') => ln(x1, y1, x2, y2 + 8, SEPIA, 1, { opacity: .8 }) + circ(x1, y1, 2.4, SEPIA, 0, 'none') + note(x2, y2, text, 21, anchor);
-  s += lab(92, 168, 92, 126, 'the spring');
+  s += lab(88, 182, 92, 126, 'the lake');
   s += lab(260, 236, 250, 160, 'the King’s City');
   s += lab(400, 310, 410, 216, 'the farm');
   s += lab(520, 396, 512, 300, 'the sea');
@@ -9417,11 +9467,11 @@ function sceneP16Farm() {
 // and their thoughts light up.
 const HALL_COURT = [
   // who, x, head y, size, lean, arms, face, thought [x, y, r], order, their cat
-  [LORD_BERET, 772, 352, 1.12, -7, { L: 'gesture', R: 'down' }, 'watch', [742, 104, 56], 4, 'grey'],
-  [LORD_ROLL, 290, 320, 1.2, 9, { L: 'down', R: 'gesture' }, 'watch', [300, 110, 60], 1, 'cream'],
-  [LADY_HEART, 940, 340, 1.2, -9, { L: 'gesture', R: 'down' }, 'smile', [940, 132, 60], 3, 'tortie'],
-  [LORD_PLUME, 120, 364, 1.45, 12, { L: 'down', R: 'hip' }, 'watch', [116, 140, 64], 0, 'black'],
-  [LADY_CONE, 1088, 372, 1.45, -12, { L: 'clap', R: 'clap' }, 'smile', [1094, 150, 64], 2, 'white']
+  [LORD_BERET, 862, 352, 1.12, -7, { L: 'hip', R: 'down' }, 'watch', [826, 100, 54], 4, 'grey'],
+  [LORD_ROLL, 262, 320, 1.2, 9, { L: 'down', R: 'gesture' }, 'watch', [278, 110, 60], 1, 'cream'],
+  [LADY_HEART, 992, 340, 1.2, -9, { L: 'gesture', R: 'down' }, 'smile', [968, 130, 56], 3, 'tortie'],
+  [LORD_PLUME, 100, 364, 1.45, 12, { L: 'down', R: 'hip' }, 'watch', [104, 140, 62], 0, 'black'],
+  [LADY_CONE, 1120, 372, 1.45, -12, { L: 'clap', R: 'clap' }, 'smile', [1112, 158, 60], 2, 'white']
 ];
 // what each one says when the court is tapped, in the order they nod
 const HALL_SAY = { turkey: ['turkey', 'turkey', 'turkey', 'turkey', 'turkey!'], fish: ['fish', 'fish', 'fish', 'fish', 'fish!'], bread: ['a cat', 'a cat', 'a cat', 'a cat', 'a cat!'] };
@@ -9475,7 +9525,8 @@ function refrainHall(kind) {
   s += feastTable(-20, 1220, 604, 640, 180);
   if (kind === 'turkey') s += g('translate(330,652) scale(.66)', roastTurkey({ missing: true }));
   else if (kind === 'fish') s += g('translate(330,676) scale(.62)', fishPlatter({ still: true, lemon: true, herbs: true }));
-  else s += g('translate(330,690) scale(.42)', greatLoaf(560)) + g('translate(470,700) rotate(8)', breadSlice(false)) + g('translate(505,704) rotate(16)', breadSlice(false));
+  // the great loaf from page 33, just as big, with two slices cut from it
+  else s += g('translate(318,704)', greatLoaf(560)) + g('translate(664,716) rotate(8)', breadSlice(false)) + g('translate(704,720) rotate(16)', breadSlice(false));
   s += candlestick(860, 624) + place(1000, 626);
   return s;
 }
@@ -9559,6 +9610,38 @@ function sceneP2Give() {
   let coins = circ(574, 578, 34, 'transparent', 0, 'none') + pth('M552 546 q8 -5 16 0 M550 558 q10 -5 20 0', 'none', 2, SEPIA, { opacity: .5 });
   coins += coinTilt(566, 568, 14, -30) + coinTilt(588, 588, 14, 8);
   s += `<g data-tap="clink" data-px="574" data-py="540">${coins}</g>`;
+  return s;
+}
+// Page 2's second picture: a calculated risk. Two ways the young man could
+// use his three gold coins. Keep them all: safe, but saving alone will never
+// reach the hundred a farm costs, so the farm stays a dream, far off and
+// faint. Or spend two on boots and a bag for Boots: a risk (the coins could
+// be gone for nothing), but a real chance at a farm of his own.
+function vigRisk2() {
+  let s = vigSheet('A Calculated Risk', 202, 32);
+  const coin = (x, y) => g(`translate(${x},${y})`, goldCoin(15));
+  const farm = (x, y, faint) => {
+    let f2 = dashCircle(x, y, 54) + g(`translate(${x - 4},${y + 38}) scale(.17)`, farmhouse({}));
+    f2 += rct(x + 24, y - 16, 4, 40, '#8a6038', 1.2, SEPIA) + rct(x + 4, y - 36, 44, 22, '#f4ecd6', 1.4, SEPIA, { rx: 3 }) + note(x + 26, y - 19, '100', 17, 'middle');
+    return faint ? g('', f2).replace('<g', '<g opacity=".38"') : f2 + star4(x + 44, y - 40, 9, GOLD) + star4(x - 46, y - 30, 6, GOLD) + star4(x + 50, y + 26, 5, GOLD);
+  };
+  // keep all three
+  s += note(48, 124, 'Keep all three coins…', 22);
+  s += coin(84, 184) + coin(116, 178) + coin(148, 184);
+  s += pth('M184 182 L390 182', 'none', 2, SEPIA, { 'stroke-dasharray': '3 9', opacity: .8 }) + arrowHead(396, 182, 0, 12, 2);
+  s += note(290, 168, 'save… and save…', 19, 'middle');
+  s += farm(474, 180, true);
+  s += note(300, 262, 'safe, but never enough for a farm', 22, 'middle');
+  // or
+  s += ln(60, 292, 250, 292, SEPIA, 1, { opacity: .5 }) + ln(350, 292, 540, 292, SEPIA, 1, { opacity: .5 }) + note(300, 300, 'or…', 24, 'middle');
+  // spend two on Boots
+  s += note(48, 338, '…spend two on Boots:', 22);
+  s += coin(88, 396) + coin(120, 390);
+  s += arrow(150, 392, 196, 392, 2);
+  s += g('translate(222,420) scale(.8)', bootAlone(1)) + g('translate(250,424) scale(.8)', bootAlone(1)) + g('translate(292,424) scale(.5)', sack(30, 64));
+  s += arrow(326, 392, 404, 392, 2) + note(365, 378, '?', 34, 'middle').replace(`fill="${SEPIA}"`, 'fill="#9e2b2f"');
+  s += farm(474, 392, false);
+  s += note(258, 466, 'a risk…', 22, 'middle') + note(474, 466, '…but a real chance!', 22, 'middle');
   return s;
 }
 function tapBreath(c) {
@@ -9696,7 +9779,7 @@ function sceneP12Shy() {
   const pr = arms => royalSeated(PRINCESS, { arms, face: { eyes: 'closed', mouth: 'grin' }, under: throneArms() });
   s += `<g data-tap="shyclap" data-px="${THRONES.princess[0]}" data-py="300">${g(at('princess'), `<g class="prshy">${shy}</g><g class="prglad"><g class="clapA">${pr('clap')}</g><g class="clapB">${pr('clapOpen')}</g></g>`)}</g>`;
   // the gift, and Boots bowing low
-  s += `<g data-tap="turkey" data-px="700" data-py="520">${g('translate(688,716) scale(1.2)', sackOpen(48, 74, `<g class="gobble">${turkeyPeek()}</g>`, g('translate(12,-80)', turkeyFan(62))))}</g>`;
+  s += `<g data-tap="turkey" data-px="700" data-py="520">${g('translate(688,716) scale(1.2)', sackOpen(48, 74, `<g class="gobble">${g('translate(0,6)', turkeyPeek())}</g>`, g('translate(12,-80)', turkeyFan(62))))}</g>`;
   s += `<g data-tap="bow" data-px="500" data-py="520">${g('translate(486,714) scale(1.45)', `<g class="bowdip">${bootsUp('bow', { eyes: 'closed' })}</g>`)}</g>`;
   return s;
 }
@@ -9808,9 +9891,11 @@ function jammedMill() {
 // Page 17: “When summer came, the rivers were so full of carp that the water
 // was as green as pea soup.” The river by the farm, packed with carp, nose to
 // tail; far off downstream the brothers' sawmill stands still, its wheel
-// clogged with carp. On the far bank the young man scratches his head and
-// Boots looks very thoughtful. Tap a carp and it blows bubbles; tap the
-// young man and he wonders; tap the sawmill and it creaks.
+// clogged with carp. On the far bank the young man scratches his head.
+// Boots isn't with him: he is off on his adventure, and a round picture in
+// the sky shows him marching south along the river, past a signpost. Tap a
+// carp and it blows bubbles; tap the young man and he wonders; tap the
+// sawmill and it creaks; tap Boots and he stomps on.
 function sceneP17Carp() {
   const r = rng(2121);
   let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none') + cloud(300, 70, 120) + cloud(860, 50, 100);
@@ -9821,7 +9906,6 @@ function sceneP17Carp() {
   s += meadow(2122, 0, 1200, 270, 330, 50, '#5f8a3a', ['#ffffff', '#f3d34a']);
   const man = person(BOY_OLDER, { arms: { L: 'down', R: 'scratch' }, face: { eyes: 'wide', brows: 'puzzled', mouth: 'O' } });
   s += `<g data-tap="wonder" data-px="560" data-py="150">${g('translate(560,340) scale(.62)', `<g class="nod">${man}</g>`)}</g>`;
-  s += g('translate(640,342) scale(.62)', bootsUp('stand', { bag: 'back', eyes: 'bright' }));
   const top = 'M-10 330 C200 344 420 322 640 336 C860 350 1020 328 1210 340';
   const bottom = 'L1210 716 C1000 704 800 726 560 712 C340 700 160 722 -10 708Z';
   s += pth(top + ' ' + bottom, '#8fae3f', 2.5, SEPIA);
@@ -9848,7 +9932,40 @@ function sceneP17Carp() {
   s += reeds(70, 730, 150, 2123, 2) + reeds(1120, 734, 140, 2124, 3) + reeds(620, 736, 90, 2125, 1);
   s += rct(902, 668, 18, 80, '#8a6038', 2, SEPIA) + ell(911, 668, 9, 3.4, '#a87a42', 1.4, SEPIA);
   s += meadow(2126, 0, 1200, 730, 790, 40, '#5f8a3a', ['#ffffff', '#f3d34a']);
+  // Boots, far away, off on his adventure
+  s += `<g data-tap="boots17" data-px="1046" data-py="40">${bootsSouthInset(1046, 158, 104)}</g>`;
+  s += haloMid(1046, 302, 'off to the south!', 22);
   return s;
+}
+// Page 17's round picture of Boots, off on his own: a summer meadow, the
+// green river winding away to the southern hills and the lake, and Boots
+// marching along its bank past a signpost that says South.
+function bootsSouthInset(cx, cy, R) {
+  let inner = rct(cx - R, cy - R, R * 2, R * 2, 'url(#skyDay)', 0, 'none');
+  // the southern hills far off, and the lake shining between them
+  inner += pth(`M${cx - R} ${cy + 4} Q${cx - R * .6} ${cy - R * .34} ${cx - R * .18} ${cy + 2} Q${cx + R * .3} ${cy - R * .3} ${cx + R} ${cy - 2} L${cx + R} ${cy + R} L${cx - R} ${cy + R}Z`, '#8fb867', 1.6, '#3a6631');
+  inner += ell(cx + R * .08, cy + 6, R * .44, R * .07, '#7fb6e4', 1.2, '#2e4a5e');
+  inner += pth(`M${cx - R} ${cy + R * .2} Q${cx} ${cy + R * .08} ${cx + R} ${cy + R * .18} L${cx + R} ${cy + R} L${cx - R} ${cy + R}Z`, '#9cc266', 1.4, '#5f8a3a');
+  // the green river, from close by away to the lake
+  inner += pth(`M${cx - R * .5} ${cy + R} C${cx - R * .3} ${cy + R * .6} ${cx + R * .3} ${cy + R * .5} ${cx + R * .1} ${cy + R * .2} C${cx} ${cy + R * .12} ${cx + R * .04} ${cy + R * .08} ${cx + R * .08} ${cy + 8}`, 'none', 18, '#8fae3f', { 'stroke-linecap': 'round' });
+  inner += pth(`M${cx - R * .5} ${cy + R} C${cx - R * .3} ${cy + R * .6} ${cx + R * .3} ${cy + R * .5} ${cx + R * .1} ${cy + R * .2}`, 'none', 1.6, '#cfdc92', { 'stroke-dasharray': '6 8' });
+  // the signpost, pointing south, and Boots marching on past it
+  const px = cx - R * .62, py = cy + R * .9;
+  inner += rct(px - 4, py - 86, 8, 86, '#8a6038', 1.6, SEPIA);
+  inner += pth(`M${f(px - 2)} ${f(py - 84)} L${f(px + 70)} ${f(py - 84)} L${f(px + 84)} ${f(py - 70)} L${f(px + 70)} ${f(py - 56)} L${f(px - 2)} ${f(py - 56)}Z`, '#e3c08a', 1.8, SEPIA);
+  inner += note(px + 38, py - 63, 'South', 19, 'middle');
+  inner += g(`translate(${f(cx + R * .3)},${f(cy + R * .94)}) scale(.5)`, marchingBoots('bright'));
+  let s = `<clipPath id="south17Clip"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#south17Clip)">${inner}</g>`;
+  s += circ(cx, cy, R + 7, 'none', 14, GOLD) + circ(cx, cy, R, 'none', 2, SEPIA) + circ(cx, cy, R + 14, 'none', 2, SEPIA);
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16 * Math.PI * 2;
+    s += circ(cx + Math.cos(a) * (R + 7), cy + Math.sin(a) * (R + 7), 3.4, i % 2 ? '#9e2b2f' : '#2b4a8b', 1);
+  }
+  return s;
+}
+function tapBoots17(c) {
+  c.once(c.el, 'stomping', 2100);
+  c.pop(1046, 40, 'south we go!', 26);
 }
 function tapStuckMill(c) {
   c.pop(160, 60, 'creak… stuck!', 26);
@@ -9859,23 +9976,28 @@ function tapStuckMill(c) {
 // Page 21: “The princess giggled, and the carp was served on a silver
 // platter, garnished with herbs.” The great hall, the fish set before the
 // king, who is already enjoying every bite, eyes shut; the queen beside him
-// very pleased, the princess giggling behind her hand, and Boots on his stool
-// with his napkin on. Tap the king and he takes another bite.
+// very pleased, the princess seated beside her at the table, giggling behind
+// her hand, and Boots on his stool with his napkin on. Tap the king and he
+// takes another bite; tap the princess and she giggles.
 function sceneP21Feast() {
   let s = greatHall();
   const munch = kingSeated({ arms: 'eat', face: { eyes: 'closed', mouth: 'grin' }, held: g('rotate(-76) scale(.72)', forkBite(true)) });
   const admire = kingSeated({ arms: 'eatAway', face: { eyes: 'open', mouth: 'grin' }, held: g('rotate(-12) scale(.8)', forkBite(false)) });
   s += `<g data-tap="bite21" data-px="600" data-py="250">${g('translate(600,566)', `<g class="biteA">${munch}</g><g class="biteB">${admire}</g>`)}</g>`;
   s += `<g data-tap="queen" data-px="744" data-py="270">${g('translate(744,566)', `<g class="wiggle">${royalSeated(QUEEN, { arms: 'clap', face: { eyes: 'open', brows: 'normal', mouth: 'grin' } })}</g>`)}</g>`;
+  s += `<g data-tap="giggle" data-px="886" data-py="300">${g('translate(888,566) scale(.95)', `<g class="giggler">${royalSeated(PRINCESS, { arms: 'giggle', face: { eyes: 'closed', brows: 'normal', mouth: 'grin' } })}</g>`)}</g>`;
   s += feastTable(84, 1064, 500, 562, 126);
-  for (const x of [176, 310, 744, 994]) s += place(x - 14, 524);
-  s += candlestick(240, 540) + candlestick(400, 540) + candlestick(860, 540) + candlestick(960, 540);
+  for (const x of [176, 330, 744, 886]) s += place(x - 14, 524);
+  s += candlestick(250, 540) + candlestick(420, 540) + candlestick(1002, 540);
   s += `<g data-tap="platter" data-px="600" data-py="400">${g('translate(600,584) scale(1.12)', fishPlatter({ lemon: true, herbs: true }))}</g>`;
-  s += `<g data-tap="giggle" data-px="236" data-py="230">${atHead(PRINCESS, 236, 300, 1.8, `<g class="giggler">${person(PRINCESS, { arms: { L: 'down', R: 'whisper' }, face: { eyes: 'closed', brows: 'normal', mouth: 'grin' } })}</g>`)}</g>`;
   s += rct(1092, 620, 8, 156, '#6b4a2e', 1.8) + rct(1150, 620, 8, 156, '#6b4a2e', 1.8) + rct(1098, 700, 54, 6, '#6b4a2e', 1.4);
   s += rct(1080, 608, 92, 16, '#8a5a34', 2, INK, { rx: 4 });
   s += `<g data-tap="boots" data-px="1124" data-py="430">${g('translate(1126,610) scale(-1.55,1.55)', bootsCat('sit', { eyes: 'bright', boots: true }) + pth('M-16 -60 L16 -60 L0 -32Z', '#fbf6ea', 1.6) + pth('M-16 -60 L16 -60', 'none', 3, '#9e2b2f'))}</g>`;
   return s;
+}
+function tapGiggle21(c) {
+  c.once(c.el, 'giggling', 1800);
+  c.pop(886, 300, 'tee-hee!', 30);
 }
 function tapBite21(c) {
   c.once(c.el, 'chomping', 2100);
