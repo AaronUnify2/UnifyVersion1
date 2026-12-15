@@ -15,3 +15,6 @@ sources it is put together from, kept here so any session can carry on.
 - `check.py`: turns every page at seven screen sizes and measures the second
   pictures.
 - `draw.py`: renders one drawing to a picture, to look at it up close.
+- `shot.py`: a picture of one page of the book, exactly as it is seen.
+- `taps.py`: taps everything on a page, films it, measures how big each thing
+  is to tap on a phone, and checks that it all goes back to where it started.

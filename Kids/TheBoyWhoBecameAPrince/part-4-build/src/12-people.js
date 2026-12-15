@@ -85,12 +85,14 @@ function stripyCap(cx, cy, r) {
 const TURNIP_FARMER = {
   H: 226, headR: 26, torso: .35, skin: '#f0c09a', hair: '#b9854e', hairStyle: 'short', tum: true,
   shirt: '#f4ecd8', pants: '#7a6a4a', breeches: true, socks: '#b9b09a', shoes: '#4a3524',
-  more: (cx, cy, r) => {
+  more: (cx, cy, r, e = {}) => {
     let s = '';
     // bags under his eyes, and a stubbly chin
     for (const k of [-1, 1]) s += pth(`M${f(cx + k * r * .36 - r * .17)} ${f(cy + r * .16)} q${f(r * .17)} ${f(r * .15)} ${f(r * .34)} 0`, 'none', 1.5, '#a8705a');
     const q = rng(19);
     for (let i = 0; i < 20; i++) { const a = .62 + q() * 1.9, d = .78 + q() * .16; s += circ(cx + Math.cos(a) * r * d, cy + Math.sin(a) * r * d, .9, '#8a5f36', 0, 'none', { opacity: .7 }); }
+    // a huge yawn (yawn: how wide), with his tongue showing
+    if (e.yawn) s += pth(`M${f(cx - r * .3)} ${f(cy + r * .42)} C${f(cx - r * .34)} ${f(cy + r * .22)} ${f(cx + r * .34)} ${f(cy + r * .22)} ${f(cx + r * .3)} ${f(cy + r * .42)} C${f(cx + r * .34)} ${f(cy + r * (.46 + .5 * e.yawn))} ${f(cx - r * .34)} ${f(cy + r * (.46 + .5 * e.yawn))} ${f(cx - r * .3)} ${f(cy + r * .42)}Z`, '#6e2420', 2) + ell(cx, cy + r * (.42 + .3 * e.yawn), r * .17, r * .11, '#d9776c', 0, 'none');
     return s + stripyCap(cx, cy, r);
   },
   front: G => {

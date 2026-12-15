@@ -9,9 +9,9 @@
    taps:   what happens when something in the picture is tapped
    shout:  a word in the sentence set large, in red
    Pages without a scene yet show the picture note as a sketch.
-   The pages follow the script in the Google Doc one for one, with Aaron's
-   changes of 15 December 2026: shorter sentences on pages 10, 11, 12, 14
-   and 15, and page 5 reworked so that it matches Part Three.
+   The pages follow the script in the Google Doc one for one. Aaron changed
+   some sentences on 15 December 2026 (pages 5, 10, 11, 12, 14 and 15); the
+   Doc has the final words.
    One day, told twice: the turnip farm in the morning (1–7; page 7 looks
    ahead to that night), the windmill at midday (8–12), the muddy field in
    the afternoon, with a shower of rain (13–18), and, that same afternoon,
@@ -34,10 +34,12 @@ const PAGES = [
 
   /* ---- the turnip farm: morning ---- */
   // page 1
-  { text: 'The golden carriage rolled on into the northern lands, with Boots racing far ahead.', theme: 'autumn', margin: 'away', vig: () => vigSketch('The Road North', 401),
+  { text: 'The golden carriage rolled on into the northern lands, with Boots racing far ahead.', theme: 'autumn', margin: 'away', art: p4Page1, vig: p4Vig1, robin: [154, 448, .9, false],
+    taps: { roll41: tapRoll41, far41: tapFar41, plank41: tapPlank41, fire41: tapFire41 },
     note: 'Morning. The carriage big and near, just past the bridge, the king, the princess and the prince at its windows, a campfire still smoking on the verge, and the road curling away round the foot of the bare mountain to a tiny Boots.' },
   // page 2
-  { text: 'Soon they came to a little farm, where a very tired farmer had just caught two robbers in his turnip patch.', theme: 'farm', margin: 'away', vig: () => vigSketch('Round and Round the Turnips', 402),
+  { text: 'Soon they came to a little farm, where a very tired farmer had just caught two robbers in his turnip patch.', theme: 'farm', margin: 'away', art: p4Page2, vig: p4Vig2, robin: [1128, 516, .9, true],
+    taps: { drop42: tapDrop42, yawn42: tapYawn42, swing42: tapSwing42, whoa42: tapWhoa42 },
     note: 'The two bareheaded robbers frozen mid-tiptoe, their arms full of turnips; the farmer yawning behind them in his nightcap, his lantern still lit; and the carriage pulling up beyond the hedge.' },
   // page 3
   { text: '“Every night, as soon as I fall asleep, somebody steals from my field,” yawned the farmer. “I’m so tired I can hardly stand.”', theme: 'farm', margin: 'away', vig: () => vigSketch('The Farmer’s Night', 403),
@@ -63,13 +65,13 @@ const PAGES = [
   { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', vig: () => vigSketch('Nothing Gets Through', 409),
     note: 'Two woodcutters holding up a cog as big as a cartwheel, its teeth snapped off, their pockets hanging inside out.' },
   // page 10
-  { text: '“But you’ve cut down half the mountain!” said the prince. “The foreman sold it all for next to nothing,” they mumbled.', theme: 'autumn', margin: 'away', vig: () => vigSketch('Coins In, Coins Needed', 410),
+  { text: '“Where did all the money go?” asked the prince. “The foreman sold it for next to nothing,” they mumbled.', theme: 'autumn', margin: 'away', vig: () => vigSketch('Coins In, Coins Needed', 410),
     note: 'From behind them all, looking up the slope: the prince’s arm sweeping across rows and rows of stumps, the woodcutters shuffling their feet, and the seller’s tiny price sign leaning on a post.' },
   // page 11
-  { text: '“Sell timber for a fair price, and plant a tree for every one you cut,” said the prince, “and I’ll mend your mill.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('The Prince’s Way', 411),
+  { text: '“Never sell a tree for less than it’s worth,” said the prince. “Do things my way, and I’ll get your mill turning again.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('The Prince’s Way', 411),
     note: 'Close on two hands about to meet, the prince’s and the biggest woodcutter’s, with the others peering between them.' },
   // page 12
-  { text: 'So the prince carved a brand-new cog, the great saw sang again, and soon there were coins in the woodcutters’ pockets once more.', theme: 'engineer', margin: 'away', vig: () => vigSketch('Where the Coins Go', 412),
+  { text: 'The prince carved a brand-new cog, the great saw sang again, and soon there were coins in the woodcutters’ pockets.', theme: 'engineer', margin: 'away', vig: () => vigSketch('Where the Coins Go', 412),
     note: 'Inside the mill, from the same angle as Part One, page 24: the prince on a crate fitting a freshly carved cog, the saw spinning, the woodcutters cheering, the king impressed and the princess smiling.' },
 
   /* ---- the muddy field: a rainy afternoon ---- */
@@ -80,7 +82,7 @@ const PAGES = [
   { text: '“Every time it rains,” said the farmer, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('Two Mountains in the Rain', 414),
     note: 'Looking up past the farmer’s pointing arm to the bare slope, the cloud darker now, and the king leaning out of the carriage window.' },
   // page 15
-  { text: 'The prince remembered his books. “Dig long, level ditches across the hill, called swales, to catch the rain.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('A Swale, Cut in Half', 415),
+  { text: 'The prince remembered his books. “Dig long ditches across the hill, as level as a tabletop. They’re called swales.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('A Swale, Cut in Half', 415),
     note: 'Down at ground level: the prince’s stick scratching one level line right across the picture, the farmer’s family gathered behind it with their spades, and the cloud overhead.' },
   // page 16
   { text: 'When the next rain came, the swales caught the water, and it soaked slowly into the ground instead of washing the field away.', theme: 'river', margin: 'away', vig: () => vigSketch('Without and With', 416),

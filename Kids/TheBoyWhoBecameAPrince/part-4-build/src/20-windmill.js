@@ -116,12 +116,13 @@ function cuttersTent() {
   return s;
 }
 // A ring of stones with a fire in it (o.lit) or cold ash, and a pot above.
+// o.smoke: the page draws its own smoke.
 function campFire(o = {}) {
   let s = o.lit ? circ(0, -20, 60, 'url(#glowWarm)', 0, 'none') : '';
   s += ln(-44, 2, 0, -84, INK, 7) + ln(44, 2, 0, -84, INK, 7) + ln(-44, 2, 0, -84, '#8a6038', 4) + ln(44, 2, 0, -84, '#8a6038', 4) + ln(0, -82, 0, -56, INK, 2);
   s += pth('M-20 -56 C-24 -30 24 -30 20 -56Z', '#3d3a38', 2.4) + ell(0, -56, 20, 5, '#59544f', 2);
   if (o.lit) s += `<g class="flicker">${pth('M-14 -2 C-24 -18 -10 -26 -6 -38 C2 -28 4 -32 8 -40 C20 -24 22 -14 14 -2Z', '#e8862a', 2) + pth('M-6 -2 C-10 -12 -2 -18 2 -24 C8 -14 10 -8 6 -2Z', '#ffd772', 0, 'none')}</g>`;
-  else s += pth('M-18 -2 Q0 -14 18 -2Z', '#8d877e', 1.8) + pth('M-6 -14 q-8 -14 2 -26 q8 -12 0 -26', 'none', 4, 'rgba(160,160,160,.45)');
+  else s += pth('M-18 -2 Q0 -14 18 -2Z', '#8d877e', 1.8) + (o.smoke ? '' : pth('M-6 -14 q-8 -14 2 -26 q8 -12 0 -26', 'none', 4, 'rgba(160,160,160,.45)'));
   for (const [x, r] of [[-30, 10], [-14, 9], [4, 10], [20, 9], [34, 9]]) s += ell(x, 0, r, r * .7, '#9a9486', 2.2);
   return s;
 }
