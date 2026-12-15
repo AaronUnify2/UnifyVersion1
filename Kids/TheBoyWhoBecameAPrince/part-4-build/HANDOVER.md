@@ -1,7 +1,7 @@
 # Part Four, "The Road North": handover
 
 For the Claude taking over as chief animator of Part Four. Written on
-15 December 2026, with pages 1 to 14 drawn and 15 to 31 still to do.
+15 December 2026, with pages 1 to 16 drawn and 17 to 31 still to do.
 
 ## 1. Where things stand
 
@@ -14,14 +14,15 @@ For the Claude taking over as chief animator of Part Four. Written on
 | Pages 7 and 8 | Done, and Aaron approved them |
 | Pages 9 and 10 | Done and sent to Aaron. He said carry on |
 | Pages 11 and 12 | Done, and Aaron approved them |
-| Pages 13 and 14 | Done and sent to Aaron. He hasn't commented yet |
-| Pages 15 to 31 | Words and layout only. Each shows its picture note as a sketch |
+| Pages 13 and 14 | Done and sent to Aaron. He said carry on |
+| Pages 15 and 16 | Done and sent to Aaron. He wants to look at page 16 (the rain) himself before it counts as settled |
+| Pages 17 to 31 | Words and layout only. Each shows its picture note as a sketch |
 | Cover, Autumn page, end page | Sketches |
 | On the live site | Nothing. Part Four is only on the branch `part-4` |
 
 **No handover is needed for now.** Aaron decided on 15 December that the same
 Claude carries on, since it can push here itself. This file is kept up to date
-in case that changes. **Next: pages 15 and 16.**
+in case that changes. **Next: pages 17 and 18.**
 
 - The branch is **`part-4`**. `main` goes live within a minute or two of a
   push, so nothing unfinished goes there.

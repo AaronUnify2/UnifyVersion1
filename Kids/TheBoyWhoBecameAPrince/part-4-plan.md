@@ -267,12 +267,14 @@ Brown and grey at first, silver in the rain, then washed clean and bright.
 - **Picture:** down at ground level. The prince's stick scratches one level line right across the page, with the family and their spades behind it.
 - **Second:** "A Swale, Cut in Half". The ditch, level across the hill, with the bank on its downhill side and a tiny table standing on the dashed level line.
 - **Taps:** the line draws itself; a child digs; the first drop of rain lands.
+- **As drawn:** a round gold picture shows the book he is remembering, open at a swale.
 
 **16. The swales caught the water**
 
 - **Picture:** high up, looking down on the field. The swales lie across the hill like silver ribbons, and the family dances in the rain.
 - **Second:** "Without and With". Page 15's slope with page 14's arrows: one washed away, one with a pool sinking in at every ditch.
-- **Taps:** the rain falls harder; light runs along a ribbon; the family jumps.
+- **Taps:** the rain falls harder; light runs along the ribbons; the family jumps; the king feels the rain.
+- **As drawn:** the king holds his hand out of the carriage window, on the farm track, and the prince watches from the bank. Seeds lie in neat rows between the swales. The field is `swaleField4()` in `src/52-field.js`, ready for page 17's bushes and for Parts Five to Seven.
 
 **17. Roots to hold the soil**
 
@@ -439,7 +441,7 @@ The first two steps come before any story page. Then three batches, each publish
 
 1. **Skeleton (done).** All 31 pages of words on Part Three's engine, trimmed to what Part Four uses. Every second picture has room at seven screen sizes.
 2. **The cast sheets (done, and Aaron approved them).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room.
-3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and pages 8 to 14 of batch two), on the branch `part-4`.
+3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and pages 8 to 16 of batch two), on the branch `part-4`.
 4. **Batch two: the windmill and the field,** pages 8 to 18.
 5. **Batch three: Boots and the ogre,** pages 19 to 31, gags last.
 6. **Finish:** the cover, the Autumn page, the end page and the links.

@@ -94,10 +94,12 @@ const PAGES = [
     taps: { trickle414: tapTrickle414, cloud414: tapCloud414, king414: tapKing414 },
     note: 'Looking up past the farmer’s pointing arm to the bare slope, the cloud darker now, and the king leaning out of the carriage window.' },
   // page 15
-  { text: 'The prince remembered his books. “Dig long ditches across the hill, as level as a tabletop. They’re called swales.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('A Swale, Cut in Half', 415),
+  { text: 'The prince remembered his books. “Dig long ditches across the hill, as level as a tabletop. They’re called swales.”', theme: 'autumn', margin: 'away', art: p4Page15, vig: p4Vig15, robin: [424, 464, 1, true],
+    taps: { line415: tapLine415, dig415: tapDig415, drop415: tapDrop415 },
     note: 'Down at ground level: the prince’s stick scratching one level line right across the picture, the farmer’s family gathered behind it with their spades, and the cloud overhead.' },
   // page 16
-  { text: 'When the next rain came, the swales caught the water, and it soaked slowly into the ground instead of washing the field away.', theme: 'river', margin: 'away', vig: () => vigSketch('Without and With', 416),
+  { text: 'When the next rain came, the swales caught the water, and it soaked slowly into the ground instead of washing the field away.', theme: 'river', margin: 'away', art: p4Page16, vig: p4Vig16, robin: [1136, 470, 1, true],
+    taps: { pour416: tapPour416, ribbon416: tapRibbon416, jig416: tapJig416, palm416: tapPalm416 },
     note: 'From high up, in the rain: the swales lying across the hill like long silver ribbons, and the farmer’s family dancing.' },
   // page 17
   { text: 'Along the banks they planted bushes, so the roots would hold the soil, and the king nodded slowly to himself.', theme: 'clear', margin: 'away', vig: () => vigSketch('Under the Bank', 417),
