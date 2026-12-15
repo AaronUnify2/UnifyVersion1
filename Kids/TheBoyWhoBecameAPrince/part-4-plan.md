@@ -55,15 +55,15 @@ I kept two things my own way:
 
 Every second picture matters in this part, because the script says the diagram carries the idea. I ran all 31 sentences through Part Three's own page layout. At three common landscape sizes (1180 × 820, 1180 × 735 and 1280 × 800) pages 11, 12 and 15 lose their second picture completely, page 10 loses it at two of them and page 14 at one. At 1366 × 1024 and 1024 × 768 all five survive, but pages 11, 12 and 15 shrink to about half size.
 
-These shorter versions all keep it, at every size I tried. Aaron said yes to them on 15 December.
+These shorter versions all keep it, at every size I tried. They are in the Google Doc. Aaron chose the words for pages 10, 11, 12 and 15 himself, with the Part Two Claude, and said yes to mine for page 14, all on 15 December.
 
-| Page | Now | Suggested |
+| Page | Before | Now |
 | --- | --- | --- |
-| 10 | 152 characters | “But you’ve cut down half the mountain!” said the prince. “The foreman sold it all for next to nothing,” they mumbled. |
-| 11 | 171 | “Sell timber for a fair price, and plant a tree for every one you cut,” said the prince, “and I’ll mend your mill.” |
-| 12 | 169 | So the prince carved a brand-new cog, the great saw sang again, and soon there were coins in the woodcutters’ pockets once more. |
+| 10 | 152 characters | “Where did all the money go?” asked the prince. “The foreman sold it for next to nothing,” they mumbled. |
+| 11 | 171 | “Never sell a tree for less than it’s worth,” said the prince. “Do things my way, and I’ll get your mill turning again.” |
+| 12 | 169 | The prince carved a brand-new cog, the great saw sang again, and soon there were coins in the woodcutters’ pockets. |
 | 14 | 132 | “Every time it rains,” said the farmer, “the water rushes down the mountain and washes all my seeds away.” |
-| 15 | 158 | The prince remembered his books. “Dig long, level ditches across the hill, called swales, to catch the rain.” |
+| 15 | 158 | The prince remembered his books. “Dig long ditches across the hill, as level as a tabletop. They’re called swales.” |
 
 ## One day, told twice
 
