@@ -21,9 +21,12 @@ sources it is put together from, kept here so any session can carry on.
 
 ## Done so far
 
-Pages 1 to 4, each with its second picture and its taps. Pieces made for them
+Pages 1 to 6, each with its second picture and its taps. Pieces made for them
 that later pages use: `bareMountain`, `morningSky`, `northCoach`, `northMap`
 (pages 1 and 19), `turnipFarm` and everything in it (2 to 7), `tiptoe`,
 `sulker4`, `nightClock4` (pages 3 and 7: the second picture for page 7 is
 `nightClock4(title, seed, false)`) and `fineLines`, which thins the ink lines
 of anyone drawn close up.
+`p4Balance(title, seed, { left, right, labels, tip })` is the balance for page 6,
+page 22 and Part Five, page 7: what is in each pan, the words under them, and
+how far it tips (0 is level and fair).

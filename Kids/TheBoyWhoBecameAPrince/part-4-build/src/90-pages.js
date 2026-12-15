@@ -50,10 +50,12 @@ const PAGES = [
     taps: { rumbleA44: tapRumbleA44, rumbleB44: tapRumbleB44, kick44: tapKick44 },
     note: 'The robbers sitting back to back on an upturned basket, sulking, tummies rumbling; behind them, cut off by the top of the picture, a royal robe and the hem of a crimson cape.' },
   // page 5
-  { text: 'The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.', theme: 'royal', margin: 'away', vig: () => vigSketch('The Same Young Man', 405),
+  { text: 'The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.', theme: 'royal', margin: 'away', art: p4Page5, vig: p4Vig5, robin: [283, 49, .9, true],
+    taps: { jaw45: tapJaw45, cape45: tapCape45, splat45: tapSplat45 },
     note: 'Looking up, as the robbers see it: the prince and the king standing tall against the sky, the robbers clutching their bare heads, and a round picture of the splash at the bridge.' },
   // page 6
-  { text: 'So the prince made a deal: the robbers would guard the farm by night and help work it by day, and the farmer would feed them in return.', theme: 'farm', margin: 'away', vig: () => vigSketch('A Fair Swap', 406),
+  { text: 'So the prince made a deal: the robbers would guard the farm by night and help work it by day, and the farmer would feed them in return.', theme: 'farm', margin: 'away', art: p4Page6, vig: p4Vig6, robin: [1150, 686, .95, true],
+    taps: { pump46: tapPump46, deal46: tapDeal46, supper46: tapSupper46 },
     note: 'The prince in the very middle, the farmer on one side and the robbers on the other, shaking hands across him.' },
   // page 7
   { text: 'And from that night on, the farmer slept like a log, and not a single turnip went missing.', theme: 'twilight', margin: 'away', vig: () => vigSketch('The Farmer’s Night', 407),
