@@ -24,8 +24,19 @@ as it stood that day.
   differ. The Part One Claude's `part-4-brief-from-part-one.md` is here too.
 
 **Aaron's answers to this brief's questions (15 December 2026):**
-1. **Long words:** shorten them. The doc now has shorter words for pages 10,
-   11, 12, 14 and 15, the versions in `part-4-plan.md`, which Aaron approved.
+1. **Long words:** shorten them. Aaron then chose these words for pages 10,
+   11, 12 and 15, and they are in the doc. They replace the versions in
+   `part-4-plan.md`'s table for those four pages; page 14 keeps the plan's
+   version. Each fits with the second picture at full size on the landscape
+   tablet.
+   - **10:** “Where did all the money go?” asked the prince. “The foreman sold
+     it for next to nothing,” they mumbled.
+   - **11:** “Never sell a tree for less than it’s worth,” said the prince.
+     “Do things my way, and I’ll get your mill turning again.”
+   - **12:** The prince carved a brand-new cog, the great saw sang again, and
+     soon there were coins in the woodcutters’ pockets.
+   - **15:** The prince remembered his books. “Dig long ditches across the
+     hill, as level as a tabletop. They’re called swales.”
 2. **The house, pages 19–31:** late afternoon, turning golden. Not night.
 3. **The staircase of faces (pages 23 and 24):** the old lord takes the
    lady's step. Keep everything else identical to Part Two's drawing.
