@@ -10,12 +10,14 @@
 //     beardDye), crown ('iron' | 'gold' | 'towers' | null; 'towers' is a
 //     band of little castle towers, in crownDye), sleeves ('rolled' to show the
 //     forearms), cap (a dye, for a little round cap), apron (a dye, for
-//     a smith's leather apron), hairStyle ('shaggy'),
+//     a smith's leather apron), kerchief (a dye, for a cloth over the
+//     head, tied at the back), gown (a long tunic, down to the ankles),
+//     hairStyle ('shaggy'),
 //     thin (a narrower body), ragged (a torn hem), fur (a dye, for a
 //     shaggy cape over the shoulders).
 // o: arms ('down' | 'carry' | 'haul' | 'lift' | 'pick' | 'point' | 'give' |
-//    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'windup' | 'show' |
-//    'beckon' | 'push' | 'stamp' | 'stamped'), stride (0 standing, 1 a
+//    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'bite' | 'windup' |
+//    'show' | 'beckon' | 'push' | 'stamp' | 'stamped'), stride (0 standing, 1 a
 //    long step), lean (degrees forward), crouch (0 to 1, bending low),
 //    tiptoe (the back heel up), bend (degrees forward at the waist), eyes
 //    ('open' | 'shut' | 'big'), mouth ('smile' | 'o' | 'line' | 'sad'),
@@ -47,6 +49,8 @@ function tpArms(sp, arms = 'down') {
     clutch: [[-2, sy + 44, 8, wy + 6], [24, sy + 32, 22, wy + 2]],
     // rubbing a sore nose
     rub: [[-3, sy + 48, -1, sy + 86], [24, sy + 28, cx + r * 1.12, cy + r * .2]],
+    // a hand up at the mouth, biting a coin to see if it's real
+    bite: [[-3, sy + 48, -1, sy + 86], [26, sy + 30, cx + r * 1.34, cy + r * .56]],
     // both hands up behind the head, swinging a pick or a hammer back
     // (behind, so the face still shows)
     windup: [[-6, sy - 12, -14, sy - 42], [-4, sy - 16, -10, sy - 46]],
@@ -109,6 +113,8 @@ function tpPerson(sp, o = {}) {
   s += arm(POSE[0]);
   // the tunic, belted, with a band at the hem (or a ragged hem)
   const X = v => f(v * tk);
+  // a gown comes down to the ankles, a little wider at the hem
+  const hemY = sp.gown ? -H * .05 : hy, G = v => f(v * tk * (sp.gown ? 1.18 : 1));
   let hem = `L${X(31)} ${f(hy)}`;
   if (sp.ragged) {
     hem = '';
@@ -117,9 +123,9 @@ function tpPerson(sp, o = {}) {
   }
   const tunic = sp.ragged
     ? `M${X(-13)} ${f(sy)} Q${X(-21)} ${f(wy)} ${X(-27)} ${f(hy)}${hem} Q${X(22)} ${f(wy)} ${X(16)} ${f(sy)} Q2 ${f(sy - 7)} ${X(-13)} ${f(sy)}Z`
-    : `M${X(-13)} ${f(sy)} Q${X(-21)} ${f(wy)} ${X(-27)} ${f(hy)} L${X(31)} ${f(hy)} Q${X(22)} ${f(wy)} ${X(16)} ${f(sy)} Q2 ${f(sy - 7)} ${X(-13)} ${f(sy)}Z`;
+    : `M${X(-13)} ${f(sy)} Q${X(-21)} ${f(wy)} ${G(-27)} ${f(hemY)} L${G(31)} ${f(hemY)} Q${X(22)} ${f(wy)} ${X(16)} ${f(sy)} Q2 ${f(sy - 7)} ${X(-13)} ${f(sy)}Z`;
   s += tpShape(tunic, sp.tunic, sp.k || 'a');
-  if (sp.trim) s += tpShape(`M${X(-26)} ${f(hy - 9)} L${X(30)} ${f(hy - 9)} L${X(31)} ${f(hy)} L${X(-27)} ${f(hy)}Z`, sp.trim, 'c', 2.6);
+  if (sp.trim) s += tpShape(`M${G(-26)} ${f(hemY - 9)} L${G(30)} ${f(hemY - 9)} L${G(31)} ${f(hemY)} L${G(-27)} ${f(hemY)}Z`, sp.trim, 'c', 2.6);
   s += tpShape(`M${X(-19)} ${f(wy - 4)} L${X(20)} ${f(wy - 4)} L${X(21)} ${f(wy + 4)} L${X(-20)} ${f(wy + 4)}Z`, sp.ragged ? 'oat1' : 'walnut', 'c', 2.4);
   // a leather apron over the front, hung from a strap round the neck
   if (sp.apron) s += tpShape(`M${X(4)} ${f(sy + 12)} L${X(19)} ${f(sy + 12)} Q${X(26)} ${f(wy)} ${X(34)} ${f(hy + 8)} L${X(0)} ${f(hy + 8)} Q${X(2)} ${f(wy)} ${X(4)} ${f(sy + 12)}Z`, sp.apron, 'c', 2.6) + tpLine(`M${X(5)} ${f(sy + 12)} L${X(2)} ${f(sy)}`, 2);
@@ -206,6 +212,10 @@ function tpHead(sp, cx, cy, r, o = {}) {
   else if (m === 'sad') s += pth(`M${f(cx + r * .48)} ${f(cy + r * .58)} Q${f(cx + r * .66)} ${f(cy + r * .42)} ${f(cx + r * .84)} ${f(cy + r * .56)}`, 'none', 2.6, TP.ink);
   else if (m === 'smile') s += pth(`M${f(cx + r * .5)} ${f(cy + r * .42)} Q${f(cx + r * .66)} ${f(cy + r * .58)} ${f(cx + r * .84)} ${f(cy + r * .44)}`, 'none', 2.6, TP.ink);
   else s += ln(cx + r * .54, cy + r * .48, cx + r * .8, cy + r * .46, TP.ink, 2.6);
+  if (sp.kerchief) {
+    // a cloth over the head, its ends hanging down the back of the neck
+    s += tpShape(`M${f(cx + r * .82)} ${f(cy - r * .6)} C${f(cx + r * .3)} ${f(cy - r * 1.36)} ${f(cx - r * 1.24)} ${f(cy - r * 1.2)} ${f(cx - r * 1.16)} ${f(cy + r * .2)} L${f(cx - r * 1.34)} ${f(cy + r * 1.34)} L${f(cx - r * .52)} ${f(cy + r * 1.12)} L${f(cx - r * .46)} ${f(cy + r * .3)} C${f(cx - r * .32)} ${f(cy - r * .3)} ${f(cx + r * .2)} ${f(cy - r * .56)} ${f(cx + r * .82)} ${f(cy - r * .6)}Z`, sp.kerchief, 'c', 3);
+  }
   if (sp.cap) s += tpShape(`M${f(cx - r * 1.02)} ${f(cy - r * .4)} C${f(cx - r * .9)} ${f(cy - r * 1.4)} ${f(cx + r * .8)} ${f(cy - r * 1.36)} ${f(cx + r * .84)} ${f(cy - r * .56)}Z`, sp.cap, 'c', 3);
   if (sp.crown === 'towers') {
     // a band with three little castle towers on it, like the walls

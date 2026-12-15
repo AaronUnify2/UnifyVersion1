@@ -200,7 +200,7 @@ function p5Vig6() {
 }
 // A little person in ink, for the second pictures. Feet at (x, gy), h
 // tall, facing right (o.flip: left). o.tunic, o.fur (a cape), o.helmet,
-// o.spear, o.spade, o.pick.
+// o.spear, o.spade, o.pick, o.give (the near hand held out in front).
 function p5InkPerson(x, gy, h, o = {}) {
   const r = h * .13, hy = -h + r, sh = -h + r * 2.2, hip = -h * .42;
   let s = '';
@@ -218,7 +218,8 @@ function p5InkPerson(x, gy, h, o = {}) {
     // both hands on the spade, its blade in the ground ahead
     s += ln(h * .02, sh + 6, h * .5, sh + h * .2, SEPIA, 2.4);
     s += ln(h * .3, sh - 2, h * .78, h * .16, '#8a6038', 2.6) + pth(`M${f(h * .7)} ${f(h * .06)} L${f(h * .9)} ${f(h * .02)} L${f(h * .88)} ${f(h * .28)} Z`, '#b8bec4', 1.4, SEPIA);
-  } else s += ln(0, sh + 6, h * .06, hip + 2, SEPIA, 2.4);
+  } else if (o.give) s += ln(h * .02, sh + 6, h * .3, sh + h * .1, SEPIA, 2.4);
+  else s += ln(0, sh + 6, h * .06, hip + 2, SEPIA, 2.4);
   return g(`translate(${f(x)},${f(gy)}) scale(${o.flip ? -1 : 1},1)`, s);
 }
 

@@ -5,10 +5,10 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 9, with their taps and second pictures. All of them are on
-`main`; pages 8 and 9 (the silver and the smiths) are waiting for
-Aaron's review. Next, pages 10 and 11. The margin Boots is still the
-stand-in paw prints.
+pages 3 to 11, with their taps and second pictures. All of them are on
+`main`; pages 10 and 11 (paying in coins, and a coin going from hand to
+hand) are waiting for Aaron's review. Next, pages 12 and 13. The margin
+Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -331,6 +331,20 @@ the tapestry, he is a woven robin.
   - behind it, the store cut open, full to the roof, labelled "always
     full".
 - **Taps:** "clink"; "thump"; a raider bites his coin.
+- **As drawn:** out in the country, small, a raider lays cobbles on the
+  road, one digs a ditch (down in it to his knees) and one barrows stones.
+  At the front, pay day: the king at a trestle table with his open chest of
+  coins, putting a coin in a raider's palm while the next waits with his
+  spade, and the robin perched on the table end. The youngest bites his
+  coin. The woman from page 11 walks home with a sack on her back, and at
+  the store's hatch the storekeeper pushes a sack out to a raider holding
+  up his coin. Tap the king's table: the coin drops into the raider's
+  hand, "clink!". Tap the youngest: he bites, "chomp!", "real silver!".
+  Tap the hatch: the coin goes in and the sack thumps down on the ledge,
+  "thump!". The second picture is called "What a Coin Is Worth": a coin
+  "=" a sack at the top, then a raider at the hatch of the store, drawn
+  cut open and stacked with sacks to the roof, with "coin in", "sack out"
+  and "always full".
 
 **11. A favour saved for later**
 - **Picture:** a chain of little scenes. A woman mends a fence and gets a
@@ -340,6 +354,19 @@ the tapestry, he is a woven robin.
   - the coin is drawn like the boy's silver coin from Part One, page 17, to
     echo it.
 - **Taps:** the hammer taps; the loaf steams; the coin glints as it passes.
+- **As drawn:** three scenes in a row, split by tall tapestry trees, the
+  same people turning up again the way the old tapestries tell a story.
+  The woman nails a new rail on the farmer's fence (sheep behind, a broken
+  rail hanging) while the farmer waits with her coin; she gives the coin to
+  the baker across a table of hot loaves, his thatched bakery and oven
+  behind; the baker gives it to the smith at his striped stall for a new
+  spade. Far off on the hill, a little town with a market where everyone
+  is buying and selling too. Tap the woman: her hammer comes down twice,
+  "tap! tap!". Tap the loaves: more steam, "mmm!". Tap a coin: it glints
+  in each hand in turn, "ting!". The second picture reads left to right:
+  "today", a mended fence, "help"; a big coin with Part One's crown;
+  "tomorrow", a loaf "or" a spade, "bread or a tool"; and a dotted arrow
+  back round underneath, carrying a little coin, "and on it goes".
 
 **12. The first lords and ladies**
 - **Picture:** farms spreading round the walls, and a former raider, still in
