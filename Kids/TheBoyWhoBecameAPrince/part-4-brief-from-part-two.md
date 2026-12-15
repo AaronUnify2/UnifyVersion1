@@ -12,6 +12,13 @@ as it stood that day.
 - This file replaces `part-4-brief.md`, which I wrote for an older, 43-page
   Part Four that ran on to the wedding and the end of the book. Most of that
   has moved to Parts Five to Seven. Don't build it in Part Four.
+- The Part Three Claude's `part-4-suggestions.md` was written before this
+  rewrite. Where it says "the brief" and gives section numbers, it means the
+  old `part-4-brief.md`.
+  - Its "section 6, the tests" is section 9 here.
+  - We agree on the late-afternoon house, the cover, the end page and the
+    staircase of faces.
+  - It raises questions this brief doesn't, so read its section 8 too.
 
 ## 1. What Part Four is now
 
