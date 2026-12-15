@@ -1,7 +1,8 @@
 # Part Four, "The Road North": handover
 
 For the Claude taking over as chief animator of Part Four. Written on
-15 December 2026, with pages 1 to 18 drawn (the whole road) and 19 to 31 still to do.
+15 December 2026, with pages 1 to 20 drawn (the whole road, and the first two in the ogre's house)
+and 21 to 31 still to do.
 
 ## 1. Where things stand
 
@@ -16,14 +17,15 @@ For the Claude taking over as chief animator of Part Four. Written on
 | Pages 11 and 12 | Done, and Aaron approved them |
 | Pages 13 and 14 | Done and sent to Aaron. He said carry on |
 | Pages 15 and 16 | Done and sent to Aaron. He saw page 16 (the rain) and asked for no changes |
-| Pages 17 and 18 | Done and sent to Aaron. He hasn't commented yet |
-| Pages 19 to 31 | Words and layout only. Each shows its picture note as a sketch |
+| Pages 17 and 18 | Done and sent to Aaron. He said to carry on |
+| Pages 19 and 20 | Done and sent to Aaron. He hasn't commented yet |
+| Pages 21 to 31 | Words and layout only. Each shows its picture note as a sketch |
 | Cover, Autumn page, end page | Sketches |
 | On the live site | Nothing. Part Four is only on the branch `part-4` |
 
 **No handover is needed for now.** Aaron decided on 15 December that the same
 Claude carries on, since it can push here itself. This file is kept up to date
-in case that changes. **Next: pages 19 and 20, the ogre's house.**
+in case that changes. **Next: pages 21 and 22.** Aaron wants every page drawn before he reads it through with his son.
 
 - The branch is **`part-4`**. `main` goes live within a minute or two of a
   push, so nothing unfinished goes there.
@@ -163,6 +165,7 @@ second picture you borrow. Part Three's drawings are already there to call.
 | `fineLines(svg, k)` | Thins the ink on anything drawn larger than about 1.6 times, or it looks heavy | every close-up |
 | `pawTrail`, `alongCurve` | Prints along a curve | 19 |
 | `windmillMill(o)`, `cuttersTent`, `campFire` | The windmill and the camp | 8 to 12 |
+| `muddyBoots4`, `bootsBehind4`, pose `coin420` | The foreman's boots on the table; Boots from behind | 19, 20, 31 |
 | `manorHouse`, `manorGate`, `longRoom(o)`, `ogre`, `ogreHead`, `lion`, `mouse`, `lordPortrait` | The ogre's house and cast | 19 to 31 |
 | `FIELD_FARMER`, `FIELD_WIFE`, `FIELD_GIRL`, `FIELD_BOY`, `spade` | The muddy-field family | 13 to 17 |
 

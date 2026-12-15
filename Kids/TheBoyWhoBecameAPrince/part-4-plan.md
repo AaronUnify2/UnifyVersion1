@@ -299,12 +299,14 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** straight on from the gate. A handsome old manor is half buried in logs, its flowerbeds trampled and its KEEP OUT sign crooked. An empty flagpole stands by the door, which Part Five needs. Boots is on the path, tail high. Through a window: muddy boots on a polished table, and the crooked portrait.
 - **Second:** "Boots Gets There First". Page 1's map again, with the paw prints at the house and the carriage still at the field.
 - **Taps:** the sign (gag); the portrait tips; a log rolls off the pile.
+- **As drawn:** the window is a round gold picture, top left. The boots on the table are the foreman's own, left standing in mud (`muddyBoots4()`). The sign only creaks for now; its gag comes last.
 
 **20. The very same sneaky seller**
 
 - **Picture:** the whole long room, seen from the doorway over Boots's shoulder. The seller sits at the far end behind walls of coins, one candle lit. This angle comes back on page 31.
 - **Second:** "Seen That Hat Before?". A detective's board: the market, the mountain and this house, joined by red string, with the hat circled in each.
 - **Taps:** coins clink; he twirls his moustache; the candle flickers.
+- **As drawn:** he sits in the old lord's carved chair in his socks, because his muddy boots are on the end of the table, just where page 19 showed them. Coins are stacked either side of him, the candle is at the far right, and Boots stands large at the left, from behind (`bootsBehind4()`). Page 31 should keep the same places.
 
 **21. He grew, and grew, and grew**
 

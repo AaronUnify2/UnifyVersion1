@@ -112,10 +112,12 @@ const PAGES = [
 
   /* ---- the ogre's house: that same afternoon ---- */
   // page 19
-  { text: 'Meanwhile, Boots had reached a grand old house at the foot of the mountain, where the foreman of the woodcutters now lived.', theme: 'autumn', margin: 'prints', vig: () => vigSketch('Boots Gets There First', 419),
+  { text: 'Meanwhile, Boots had reached a grand old house at the foot of the mountain, where the foreman of the woodcutters now lived.', theme: 'autumn', margin: 'prints', art: p4Page19, vig: p4Vig19, robin: [466, 452, 1, false],
+    taps: { sign419: tapSign419, peer419: tapPeer419, log419: tapLog419, boots419: tapBoots419 },
     note: 'A handsome old manor half buried in logs, its garden trampled, its flagpole empty and a crooked KEEP OUT sign on the gate; Boots on the path, tail high; and through a window, muddy boots on a polished table and a crooked portrait.' },
   // page 20
-  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'stand', vig: () => vigSketch('Seen That Hat Before?', 420),
+  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'stand', art: p4Page20, vig: p4Vig20, robin: [1000, 208, 1, true],
+    taps: { clink420: tapClink420, twirl420: tapTwirl420, candle420: tapCandle420, ears420: tapEars420 },
     note: 'The long room, seen over Boots’s shoulder: the sneaky seller at the far end of a long table behind walls of coins, one candle lit, and rain at the window.' },
   // page 21
   { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('The Foreman, Measured', 421),
