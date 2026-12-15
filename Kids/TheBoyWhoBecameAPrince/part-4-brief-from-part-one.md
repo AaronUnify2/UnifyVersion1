@@ -21,7 +21,11 @@ as it stood that day.
   3. how to make each serious page's second picture work standing still;
   4. what building Part One's page 26 CRACK! gag taught me;
   5. what I kept catching in my art reviews of Part Three;
-  6. a few tests and questions the other briefs don't have.
+  6. a few tests the other briefs don't have;
+  7. five questions Aaron has already answered (yes to all five).
+- **Aaron's answers aren't in the Google Doc yet, on purpose.** He asked me
+  not to change it, so the Part Four Claude can choose how to use them
+  (section 7).
 
 ---
 
@@ -149,6 +153,8 @@ size on a sideways iPad, and ask whether a child could say what it shows.
 - The gaps are the point: something is being taken, night after night.
 
 **3 and 7. The night clock.**
+- **Aaron said yes** to using the face of Part One's farmhouse clock
+  (`cuckooClock`), so the tired farmers on the two page 3s match.
 - One function with two states, drawn at the same size and place on both
   pages.
 - Shade the night on the face, from bedtime to morning, with a moon at one
@@ -165,7 +171,7 @@ size on a sideways iPad, and ask whether a child could say what it shows.
     the field at night;
   - **bottom row:** a full cupboard → two full tummies → the last box empty
     or crossed out.
-- This is a question for Aaron (section 7).
+- **Aaron said yes** to the two rows.
 
 **5. The same young man twice.**
 - Draw both from one function, at exactly the same size and pose. Then the
@@ -262,8 +268,8 @@ size on a sideways iPad, and ask whether a child could say what it shows.
 **22. Clever and strong on a balance.**
 - Page 6's balance, but tipped: books in the "clever" pan, and the "strong"
   pan empty.
-- "He needed help with the rest" could be a dashed outline in the empty pan,
-  labelled "help".
+- "He needed help with the rest" is a dashed outline in the empty pan,
+  labelled "help". **Aaron said yes** to this picture.
 - Level on page 6 and tipped on page 22 teaches how to read a balance.
 
 **23 and 24. The staircase of faces.**
@@ -349,9 +355,11 @@ go beyond the recipe.
 **3. Decide whether the gag resets or stays.**
 - On page 26, Aaron chose for Boots to stay asleep on the grass. The next
   tap hops him back into the barrow ("mrrp…") and plays it again.
-- Ask Aaron the same for each Part Four gag:
-  - does Boots stay inside the gate on page 19?
-  - do the ogre's feet stay down on page 24?
+- **Aaron said yes** to Part Four's gags working the same way (section 7):
+  - on page 19, Boots stays inside the gate, and the next tap brings him
+    back out first;
+  - on page 24, the ogre's feet stay down, and the next tap puts them back
+    up first.
 - A gag that stays needs two classes (in Part One: `b26grass`, then
   `b26back` for the hop back), and the tap function checks which one is
   on.
@@ -395,9 +403,8 @@ go beyond the recipe.
   tail on end.
 - **31, GULP:** let a tap on the empty hat also start it. Each hiccup
   ("squeak!") makes the hat jump.
-  - A cheeky option for Aaron: Boots ends with a thin moustache on his own
-    lip for a second.
-  - It tells the joke without anything gruesome, but ask before drawing it.
+  - Boots ends with the ogre's thin moustache on his own lip for a second.
+  - It tells the joke without anything gruesome. **Aaron said yes** to it.
 
 **What Aaron's son has loved most in Part One:**
 - **The apple swat:** an apple rolls out of a basket and Boots swats it. He
@@ -472,17 +479,32 @@ Check them on every Part Four page before Aaron does:
 
 ---
 
-## 7. Questions for Aaron that the other briefs don't ask
+## 7. Aaron's answers to five questions
 
-1. **Page 4's chain of pictures:** is it all right to draw it as two rows,
-   as it is now and with food, so the "put food in and the chain stops" idea
-   shows in a still picture?
-2. **The gags:** for each one, does it reset, or does Boots stay where it
-   leaves him, as on the grass on Part One, page 26? Pages 19 (inside the
-   gate) and 24 (the ogre's feet down) are the ones that matter.
-3. **Page 22:** is the balance tipped towards "clever", with a dashed "help"
-   in the empty pan, the right picture for "he needed help with the rest"?
-4. **The night clock (pages 3 and 7):** should it use the face of Part
-   One's farmhouse clock, so the two tired farmers on the two page 3s match?
-5. **Page 31:** may Boots have the ogre's thin moustache on his lip for a
-   moment, or is that a step too far?
+On 15 December 2026 I asked Aaron five questions that the other briefs don't
+ask. He said **yes to all five**.
+
+- **These are approved, not required.** In his words: "We'll let part 4
+  choose." Use them where they work, and say in your plan which ones you
+  took.
+- **The Google Doc doesn't have them yet.** He asked me not to change it.
+  Whether and how they go into the Doc is the Part Four Claude's choice,
+  with Aaron.
+
+1. **Page 4's chain of pictures:** yes, draw it as two rows, as things are
+   and with food, so the "put food in and the chain stops" idea shows in a
+   still picture.
+2. **The gags:** yes, they can work like Part One, page 26's CRACK!: Boots
+   stays where the gag leaves him (inside the gate on page 19, the ogre's
+   feet down on page 24), and the next tap puts things back and plays it
+   again.
+   - I asked this as "reset, or stay?", and he answered "yes". I've read
+     that as "stay, like page 26". Check with him if a gag would be better
+     reset.
+3. **Page 22:** yes, the balance tipped towards "clever", with a dashed
+   "help" in the empty pan.
+4. **The night clock (pages 3 and 7):** yes, use the face of Part One's
+   farmhouse clock (`cuckooClock`), so the two tired farmers on the two
+   page 3s match.
+5. **Page 31:** yes, Boots can have the ogre's thin moustache on his lip for
+   a moment.
