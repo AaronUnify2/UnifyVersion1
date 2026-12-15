@@ -102,10 +102,12 @@ const PAGES = [
     taps: { pour416: tapPour416, ribbon416: tapRibbon416, jig416: tapJig416, palm416: tapPalm416 },
     note: 'From high up, in the rain: the swales lying across the hill like long silver ribbons, and the farmer’s family dancing.' },
   // page 17
-  { text: 'Along the banks they planted bushes, so the roots would hold the soil, and the king nodded slowly to himself.', theme: 'clear', margin: 'away', vig: () => vigSketch('Under the Bank', 417),
+  { text: 'Along the banks they planted bushes, so the roots would hold the soil, and the king nodded slowly to himself.', theme: 'clear', margin: 'away', art: p4Page17, vig: p4Vig17, robin: [850, 232, 1.05, true],
+    taps: { bush417: tapBush417, nod417: tapNod417, peek417: tapPeek417 },
     note: 'After the rain, everything shining: the family planting bushes along the banks, the king nodding in the carriage, and the princess looking at the prince, not at the field.' },
   // page 18
-  { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'away', vig: () => vigSketch('Three Troubles', 418),
+  { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'away', art: p4Page18, vig: p4Vig18, robin: [416, 68, 1, false],
+    taps: { glow418: tapGlow418, beard418: tapBeard418, sway418: tapSway418 },
     note: 'Inside the carriage as it rolls on: the king thoughtful, the princess blushing, and the prince gazing out at the mountain.' },
 
   /* ---- the ogre's house: that same afternoon ---- */

@@ -281,12 +281,14 @@ Brown and grey at first, silver in the rain, then washed clean and bright.
 - **Picture:** medium, after the rain, everything shining. The family plants bushes on the banks. The king nods in the carriage, and the princess looks at the prince, not the field.
 - **Second:** "Under the Bank". Roots gripping the soil like fingers.
 - **Taps:** a bush springs up; the king nods; the princess looks away quickly when caught.
+- **As drawn:** a rainbow on the mountain, and the rain cloud going off to the right. Every bank behind has its row of bushes already.
 
 **18. "Very wise indeed"**
 
 - **Picture:** inside the rocking carriage. The king is thoughtful and the princess blushes. The prince gazes out at the mountain and hears none of it.
 - **Second:** "Three Troubles". Boots's plan scroll from Part Two, with the robbers, the windmill and the field ticked.
-- **Taps:** her cheeks glow; the king strokes his beard; the carriage sways.
+- **Taps:** her cheeks glow; the king leans in to say it again; the carriage sways and its lamp swings.
+- **For Part Five:** the carriage's inside is `coachInside4()`, `velvetSeat4()` and `coachWindow4()` in `src/54-carriage.js`.
 
 ### The ogre's house: pages 19 to 31, afternoon into gold
 
@@ -441,7 +443,7 @@ The first two steps come before any story page. Then three batches, each publish
 
 1. **Skeleton (done).** All 31 pages of words on Part Three's engine, trimmed to what Part Four uses. Every second picture has room at seven screen sizes.
 2. **The cast sheets (done, and Aaron approved them).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room.
-3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and pages 8 to 16 of batch two), on the branch `part-4`.
+3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn, and so is all of batch two, on the branch `part-4`.
 4. **Batch two: the windmill and the field,** pages 8 to 18.
 5. **Batch three: Boots and the ogre,** pages 19 to 31, gags last.
 6. **Finish:** the cover, the Autumn page, the end page and the links.
