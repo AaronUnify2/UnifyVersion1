@@ -34,7 +34,9 @@ js3 = must(js3, '/* ============================================================
 // The engine, with Part Five's own words.
 js3 = must(js3, "'boyPrince.part3.v1.page'", "'boyPrince.part5.v1.page'");
 js3 = must(js3, 'Part Three: Meanwhile, Back on the Farm</h2>', 'Part Five: The Tale of the Three Kings</h2>');
-js3 = must(js3, 'a bedtime tale in four parts · swipe', 'a bedtime tale in seven parts · swipe');
+// (Part Three's own cover says "seven parts" now; older copies said "four")
+js3 = js3.replace('a bedtime tale in four parts · swipe', 'a bedtime tale in seven parts · swipe');
+if (!js3.includes('a bedtime tale in seven parts · swipe')) throw new Error('not found: a bedtime tale in … parts');
 js3 = must(js3, '<h1>End of Part Three</h1>', '<h1>End of Part Five</h1>');
 js3 = must(js3, '<h2>Next: Part Four</h2>', '<h2>Next: Part Six, The Mountain Comes Back</h2>');
 // A shout that opens the sentence ("ROAR!") stands in for the painted capital.
