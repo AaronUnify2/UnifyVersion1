@@ -3,8 +3,9 @@
 **The Tale of the Three Kings.** Built from the script in the Google Doc as it
 stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
-**Status:** a plan only, waiting for Aaron's answers to the questions at the
-end. No code yet.
+**Status:** planned, with Aaron's answers of 15 December 2026 (at the end).
+Next: the skeleton, then page 4 drawn both ways for Aaron to choose the
+tale's look. No story pages yet.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -29,7 +30,7 @@ Six choices shape the pictures:
    - The king's tale is drawn as an old tapestry: woven linen, a few old
      dyes, flat figures in profile and a stitched border.
    - The Doc offers "an old tapestry or a faded painting". I recommend the
-     tapestry (question 1).
+     tapestry. Aaron wants to see page 4 both ways before choosing.
 2. **The border tells you which king it is.**
    - The tapestry's border changes as the tale moves on:
      - river reeds before any king (page 3);
@@ -79,8 +80,14 @@ Five's page 1 is that carriage, a little later, and page 24 is the two
 meeting.
 
 **Boots is at the house the whole time.** While the king tells his tale, the
-margin can show either Part Four's paw prints, or Boots at the house getting
-ready (question 2).
+margin Boots is at the house getting ready (Aaron's answer):
+- dozing on the doorstep;
+- finding a stub of chalk;
+- chalking WELCOME on the back of the KEEP OUT sign;
+- waiting, neat and proud, for page 24, where tapping the sign flips it over.
+
+Each margin pose is different from the one before, as Aaron asked in Part
+One.
 
 ---
 
@@ -214,7 +221,8 @@ the tapestry, he is a woven robin.
   princess smiles, because she has heard it many times.
 - **Second, "The Line of Kings":** three big medallions for the first,
   second and third kings, each with his thing. Then a dotted line of small
-  crowns, then this king's medallion (question 3).
+  crowns ("and many more"), then this king's medallion. Aaron chose many
+  kings between.
 - **Taps:** the princess mouths "long, long ago…" along with him **(extra)**;
   the prince leans in.
 
@@ -514,7 +522,7 @@ Part One brief's.
 
 It is drawn flat and simple, as a second picture must be, but laid out like
 Part Two's map. Children who know that map will recognise the city, the lake
-and the river (question 4).
+and the river. Aaron chose this over a small copy of Part Two's 3D map.
 
 **Facts to check before drawing:**
 - **Silver:** ore lies in veins in rock. It is crushed, heated until the
@@ -640,15 +648,14 @@ Each belongs to another Claude, so nothing changes until Aaron says so.
 
 ---
 
-## Questions for Aaron
+## Aaron's answers, 15 December 2026
 
-1. **The tale's look:** a tapestry, as above, or a faded painting? I'd like to
-   show you page 4 both ways before choosing.
-2. **The margin Boots during the tale:** Part Four's paw prints, or Boots
-   at the house getting ready (dozing on the doorstep, then finding some
-   chalk, then chalking the back of the sign, ready for page 24)?
-3. **The line of kings (page 2):** many kings between the third king and
-   this one ("and many more"), or is this king the third king's son or
-   grandson?
-4. **The growing maps:** flat and simple in Part Two's layout, as above, or a
-   small version of Part Two's own 3D map?
+1. **The tale's look:** show him page 4 both ways first, the tapestry and a
+   faded painting, side by side. He chooses before any other tale page is
+   drawn.
+2. **The margin Boots during the tale:** Boots at the house getting ready,
+   ending with WELCOME chalked on the back of the sign for page 24.
+3. **The line of kings:** many kings between the third king and this one,
+   drawn as a dotted line of small crowns, "and many more".
+4. **The growing maps:** flat and simple, in Part Two's layout, with the new
+   part in colour each time.
