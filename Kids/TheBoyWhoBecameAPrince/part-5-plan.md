@@ -5,7 +5,7 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 7, with their taps and second pictures. Pages 3 to 5 are on
+pages 3 to 7, with their taps and second pictures. All of them are on
 `main`; pages 6 and 7 (the walls and the deal, and the second king) are
 waiting for Aaron's review. Next, pages 8 and 9. The margin Boots is
 still the stand-in paw prints.
