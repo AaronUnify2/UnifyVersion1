@@ -58,12 +58,14 @@ const PAGES = [
     taps: { pump46: tapPump46, deal46: tapDeal46, supper46: tapSupper46 },
     note: 'The prince in the very middle, the farmer on one side and the robbers on the other, shaking hands across him.' },
   // page 7
-  { text: 'And from that night on, the farmer slept like a log, and not a single turnip went missing.', theme: 'twilight', margin: 'away', vig: () => vigSketch('The Farmer’s Night', 407),
+  { text: 'And from that night on, the farmer slept like a log, and not a single turnip went missing.', theme: 'twilight', margin: 'away', art: p4Page7, vig: p4Vig7, robin: [1030, 488, .9, true],
+    taps: { snore47: tapSnore47, munch47: tapMunch47, fox47: tapFox47 },
     note: 'That night, the cottage wall cut away: the farmer snoring in bed, the robbers outside keeping watch by lantern light and munching their supper, and the fox slinking away from the henhouse.' },
 
   /* ---- the windmill: midday ---- */
   // page 8
-  { text: 'Further on, they found a windmill whose sails were turning, but whose great saw stood still.', theme: 'engineer', margin: 'away', vig: () => vigSketch('How a Windmill Saws', 408),
+  { text: 'Further on, they found a windmill whose sails were turning, but whose great saw stood still.', theme: 'engineer', margin: 'away', art: p4Page8, vig: p4Vig8, robin: [944, 512, .9, true],
+    taps: { gust48: tapGust48, clunk48: tapClunk48, scratch48: tapScratch48 },
     note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw.' },
   // page 9
   { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', vig: () => vigSketch('Nothing Gets Through', 409),

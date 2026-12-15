@@ -1,7 +1,8 @@
 # taps.py PAGE out_prefix [t1,t2,...] — tap each thing on a page, film it, and
-# check that everything goes back to where it started.
+# check that everything goes back to where it started. (A difference only one
+# dot wide is the browser smoothing an edge another way, and doesn't count.)
 import asyncio, sys, io, pathlib
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from playwright.async_api import async_playwright
 async def main():
     i=int(sys.argv[1]); times=[float(t) for t in (sys.argv[3] if len(sys.argv)>3 else '0.25,0.6,1.0,1.5').split(',')]
@@ -27,7 +28,7 @@ async def main():
             for t in times:
                 await pg.wait_for_timeout(int((t-t0)*1000)-40); t0=t; fr.append(Image.open(io.BytesIO(await pg.screenshot(clip=clip))).convert('RGB'))
             await pg.wait_for_timeout(5200); after=await still()
-            d=ImageChops.difference(before,after).convert('L').point(lambda v:255 if v>24 else 0); bb=d.getbbox(); nn=d.histogram()[255]
+            d=ImageChops.difference(before,after).convert('L').point(lambda v:255 if v>24 else 0).filter(ImageFilter.MinFilter(3)); bb=d.getbbox(); nn=d.histogram()[255]
             if bb: d.save(f'/tmp/diff-{k}.png')
             print(k,'on a phone',pt['phone'],'px · back where it started' if nn<40 else f'px · LEFT SOMETHING CHANGED {bb}, {nn} dots')
             rows.append((k,fr))

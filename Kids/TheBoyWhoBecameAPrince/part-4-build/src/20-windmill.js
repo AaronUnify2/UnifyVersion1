@@ -6,7 +6,7 @@
    red-capped grain mills. Parts Five and Six copy it.
    Foot of the tower at 0,0; about 560 tall to the tips of the sails' hub,
    the shed reaching out to the right as far as x = 400.
-   o.still: the sails don't turn; o.sawing: the saw turns and throws dust;
+   o.still: the sails don't turn (a page with the class gusting48 whirls them); o.sawing: the saw turns and throws dust;
    o.broken: a tooth is gone from the cog in the open doorway; o.angle: how
    far round the sails have got (degrees).
    ===================================================================== */
@@ -36,13 +36,13 @@ function millSails(o = {}) {
   let s = circ(0, 0, MILL4.R + 8, 'none', 0, 'none');
   for (let i = 0; i < 4; i++) s += g(`rotate(${i * 90 + (o.angle === undefined ? 22 : o.angle)})`, millSail(MILL4.R, i === 1));
   s += circ(0, 0, 21, TIMBER4.cap, 3) + circ(0, 0, 9, GOLD, 2);
-  return `<g class="${o.still ? '' : 'p4sails'}">${s}</g>`;
+  return `<g class="gust4">${circ(0, 0, MILL4.R + 8, 'none', 0, 'none')}<g class="${o.still ? '' : 'p4sails'}">${s}</g></g>`;
 }
 
 // The woodcutters' saw: a great round blade half sunk in its bench.
 function millSaw(o = {}) {
   const [x, y] = MILL4.saw, R = MILL4.sawR;
-  let s = g(`translate(${x},${y})`, `<g class="${o.sawing ? 'p4saw' : ''}">${sawBlade(R)}</g>`);
+  let s = g(`translate(${x},${y})`, `<g class="${o.sawing ? 'p4saw' : 'sawstill4'}">${sawBlade(R)}</g>`);
   // the bench in front of its lower half, and a log waiting on its rollers
   s += timber(146, y - 6, 250, 18, '#a88456');
   for (const px of [164, 372]) s += timber(px - 8, y + 12, 16, -y - 12, '#93734a');
