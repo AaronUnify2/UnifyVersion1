@@ -36,7 +36,7 @@ const PAGES = [
   { text: '“Long, long ago, the first people here grew what food they could by the river. But every winter, the food ran out, and everyone went hungry.”', theme: 'river', margin: 'away', vig: () => vigSketch('The Land, Long Ago', 503),
     note: 'Drawn like an old tapestry: a few huts in wild land by the river, with people scratching at the soil with sticks in summer, and the same huts deep in snow, with empty pots, in winter. Beside it, the empty map, with only the river and the hills.' },
   // page 4
-  { text: '“So the first king cut stone from the hills and built a great grain store, and every autumn he filled it to the roof, so there would be food all winter long.”', theme: 'harvest', margin: 'away', vig: () => vigSketch('Food for the Whole Year', 504),
+  { text: '“So the first king cut stone from the hills and built a great grain store, and every autumn he filled it to the roof, so there would be food all winter long.”', theme: 'harvest', margin: 'away', art: p5Page4, vig: p5Vig4,
     note: 'Tapestry people hauling stone blocks down from a little quarry in the hills, and carrying sacks into the big stone grain store by the river, with the first king, sleeves rolled up, carrying one too. Beside it, the year’s food, month by month: without a store, it runs out by midwinter; with one, it lasts until spring.' },
   // page 5
   { text: '“But the people in the hills had no store, and they were hungry too. So every winter, raiders came down from the hills to take the king’s grain.”', theme: 'harvest', margin: 'away', vig: () => vigSketch('Everyone Wants the Store', 505),
