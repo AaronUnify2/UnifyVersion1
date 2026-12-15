@@ -4,7 +4,7 @@ Working notes so the plan isn't lost while Part One is being edited.
 
 ## Where things stand
 
-- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–45 and the end page.
+- **Done and live:** all of Part Two — the cover, the Spring, Summer and Autumn season pages, pages 1–42 and the end page.
 - **First review (done):**
   - The season pages no longer say "Chapter One/Two/Three": the story is one read-through.
   - The opening is two pages (the plan and the boots and bag; the coins handed over) where the script has four.
@@ -76,9 +76,27 @@ Working notes so the plan isn't lost while Part One is being edited.
   - The code is in `royal.js` in the build folder. Bookmarks move to `boyPrince.part2.v6.page`; places saved by every earlier printing are carried over.
   - Page numbers from 12 on moved: old 12–13 are now 15–16, old 14–41 are now 18–45 (old 16 → 20, 25 → 29, 28 → 32, 36 → 40, 40 → 44). The gags are now on pages 2, 4, 5, 7, 9, 23, 32 and 44. The script doc, the Part Three and Part Four briefs, and the doc's cross-references in Parts Three and Four were updated to match.
 - **The doc's picture notes match the built pages (14 December 2026):** every picture note in Parts Two and Three now describes the page as built, with its gag and its second picture, and each of Parts One, Two and Three has a dated "What changed" list at the top of its notes. Part Two also gained an end-page picture note and the season pages in its Seasons note. When a page changes, update its picture note in the doc too.
+- **Twelfth round, Aaron's read-through (done, 15 December 2026).** Page numbers here are the new ones.
+  - **Three pages cut: old 20, 29 and 40,** the farm seen through a little round window. Part Two is now 42 pages.
+    - Old pages 21–28 are now 20–27, old 30–39 are now 28–37, and old 41–45 are now 38–42.
+    - Bookmarks move to `boyPrince.part2.v7.page`. `fromSixthPrinting` in `build.py` carries places saved by every earlier printing over to the new pages.
+  - **Boots's eyes:** bright on pages 8 and 10, as on page 5.
+  - **Page 9:** tapping the turkey now plays the tail-peck gag, as tapping the tail does.
+  - **Page 14:** just the royal family. Boots and the turkey are gone from it.
+  - **Carp out of the water are orange** (`col: 'gold'`): the Summer page's leaper and the carp jammed in the mill wheel. In the water they stay olive.
+  - **The feasts:** on pages 18, 24, 25, 35 and 36 the lords and ladies sit along the table eating what the king eats.
+    - Turkey and fish feasts: each diner has a drumstick or a fork. Bread feasts: each diner has a slice.
+    - The `person()` rig in `mods.js` gains the `eat` and `raise` arm poses for this.
+    - Each watching page keeps its feast's seats and dish size. Page 18 follows page 16, 25 follows 24, and 36 follows 35, so the fish and the great loaf no longer shrink.
+    - On page 36 the loaf rests on trestles in front of the table, so everyone stays in view.
+    - The code is the "court at the feast table" section of `favours.js` (`FEAST_COURT`, `feastCourt`, `refrainHall`).
+  - **Page 41:** the CRACK! gag is gone. Aaron would like it on Part One's wheelbarrow page (book page 26), and a note for the Part One Claude is in the doc's Part One notes.
+    - Tapping the fire now gives sparks ("crackle…"). Tapping Boots gives a knowing wink ("purrr…").
+  - **The script doc matches.** The three pages are deleted, Part Two is renumbered 1–42, and the notes and cross-references use the new numbers.
+  - **Left for the other Claudes:** Part Three's notes still mention Part Two's cut pages 20, 29 and 40. Its carp out of the water should be orange too.
 - **Page numbers:** the book follows the script's page numbers exactly. Function names in the newer code use the book's numbers (`sceneP28Welcome`); older pictures that were kept still carry the numbers they had when they were drawn.
 - **Bookmarks:** a place saved by any earlier version is carried over to the new page numbers.
-- **On the contents page:** Part Two is linked from `index.html` (45 pages), and Part One's last page links to it.
+- **On the contents page:** Part Two is linked from `index.html` (42 pages), and Part One's last page links to it.
 - **Still to do:** Aaron's read-through of the rewrite on the tablet.
 
 ## Rules every page follows
