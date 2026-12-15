@@ -3,9 +3,11 @@
 **The Tale of the Three Kings.** Built from the script in the Google Doc as it
 stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
-**Status:** planned, with Aaron's answers of 15 December 2026 (at the end).
-Next: the skeleton, then page 4 drawn both ways for Aaron to choose the
-tale's look. No story pages yet.
+**Status:** being drawn, in the tapestry, with all the shorter words
+(Aaron's answers of 15 December 2026 are at the end). Drawn so far:
+pages 3 to 13, with their taps and second pictures, all on `main`.
+Aaron will review them all together once every page is drawn. Next,
+pages 14 and 15. The margin Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -229,9 +231,10 @@ the tapestry, he is a woven robin.
 ### The first king: pages 3 to 5 (border: reeds, then sheaves)
 
 **3. Long, long ago**
-- **Picture:** one tapestry in two halves. In summer, a few huts by the
-  river and people scratching at the soil with sticks. In winter, the same
-  huts deep in snow, with empty pots.
+- **Picture:** one tapestry in two halves. In summer, a few thatched
+  English cottages by the river, smoke from their chimneys, and people
+  scratching at the soil with sticks. In winter, the same cottages deep in
+  snow, no smoke, with empty pots.
 - **Second, "The Land, Long Ago":** the map at its first stage. Only the
   river, the hills, the mountain and the forest. No city and no lake: the
   river rises from springs in the southern hills.
@@ -256,7 +259,7 @@ the tapestry, he is a woven robin.
 - **Picture:** thin raiders creeping down snowy hills with empty sacks, all
   eyeing the one full store.
 - **Second, "Everyone Wants the Store":** the map's second stage. The store
-  by the river (where the tower will stand), hungry huts on every hill, and
+  by the river (where the tower will stand), poor, hungry homes on every hill, and
   an arrow from each hill to the store. The quarry is a small notch in the
   southern hills.
 - **Taps:** a tummy rumbles ("grrumble"); a raider tiptoes and freezes.
@@ -264,7 +267,7 @@ the tapestry, he is a woven robin.
 ### The second king: pages 6 to 13 (border: stones, then coins)
 
 **6. The walls**
-- **Picture:** walls rising round the store and the huts, built from stone
+- **Picture:** walls rising round the store and the cottages, built from stone
   from a much bigger quarry. The raiders are outside, rubbing their noses.
 - **Second, "A Wall, Cut in Half":**
   - a deep stone footing below the ground line, a thick wall and a walkway
@@ -293,6 +296,13 @@ the tapestry, he is a woven robin.
   - a tiny miner at a tunnel mouth, for scale.
 - **Taps:** the rock face: a pick strikes, the rock cracks and a vein peeps
   out (from the Doc).
+- **As drawn:** inside the quarry, its rock faces in steps and layers, with
+  a timbered tunnel going into the hill. The raiders are no longer thin
+  (they're fed now) but still wear their furs. The youngest holds up the
+  glittering lump; one points, one reaches to touch it, and the one with
+  the barrow stops to stare. Tap the lump: it sparkles, "silver!". Tap the
+  digger at the rock face: his pick comes down, "tink!", the rock cracks to
+  show a vein of silver for a moment, "ooh!".
 
 **9. The furnace and the stamp**
 - **Picture:** smiths at a glowing furnace, one at the bellows. Silver
@@ -302,6 +312,13 @@ the tapestry, he is a woven robin.
   them: crush the ore, heat it, pour the silver and stamp the coin.
 - **Taps:** the furnace: the bellows puff, the ore glows, the silver
   trickles, and "clang!" out pops a coin (from the Doc).
+- **As drawn:** a timber-framed smithy with the town wall through the
+  window, and a big carved coin with the second king's head hung on the
+  wall for the smiths to copy. Two taps instead of one long one. Tap the
+  furnace (or the bellows): the bellows puff twice, "whoosh!", the fire
+  flares and silver drips into the mould. Tap the smith with the hammer:
+  "clang!" on the punch, and a new coin with the king's head pops up,
+  "ping!".
 
 **10. A coin for a sack**
 - **Picture:** raiders mending roads, digging ditches and carting stones,
@@ -313,6 +330,20 @@ the tapestry, he is a woven robin.
   - behind it, the store cut open, full to the roof, labelled "always
     full".
 - **Taps:** "clink"; "thump"; a raider bites his coin.
+- **As drawn:** out in the country, small, a raider lays cobbles on the
+  road, one digs a ditch (down in it to his knees) and one barrows stones.
+  At the front, pay day: the king at a trestle table with his open chest of
+  coins, putting a coin in a raider's palm while the next waits with his
+  spade, and the robin perched on the table end. The youngest bites his
+  coin. The woman from page 11 walks home with a sack on her back, and at
+  the store's hatch the storekeeper pushes a sack out to a raider holding
+  up his coin. Tap the king's table: the coin drops into the raider's
+  hand, "clink!". Tap the youngest: he bites, "chomp!", "real silver!".
+  Tap the hatch: the coin goes in and the sack thumps down on the ledge,
+  "thump!". The second picture is called "What a Coin Is Worth": a coin
+  "=" a sack at the top, then a raider at the hatch of the store, drawn
+  cut open and stacked with sacks to the roof, with "coin in", "sack out"
+  and "always full".
 
 **11. A favour saved for later**
 - **Picture:** a chain of little scenes. A woman mends a fence and gets a
@@ -322,6 +353,19 @@ the tapestry, he is a woven robin.
   - the coin is drawn like the boy's silver coin from Part One, page 17, to
     echo it.
 - **Taps:** the hammer taps; the loaf steams; the coin glints as it passes.
+- **As drawn:** three scenes in a row, split by tall tapestry trees, the
+  same people turning up again the way the old tapestries tell a story.
+  The woman nails a new rail on the farmer's fence (sheep behind, a broken
+  rail hanging) while the farmer waits with her coin; she gives the coin to
+  the baker across a table of hot loaves, his thatched bakery and oven
+  behind; the baker gives it to the smith at his striped stall for a new
+  spade. Far off on the hill, a little town with a market where everyone
+  is buying and selling too. Tap the woman: her hammer comes down twice,
+  "tap! tap!". Tap the loaves: more steam, "mmm!". Tap a coin: it glints
+  in each hand in turn, "ting!". The second picture reads left to right:
+  "today", a mended fence, "help"; a big coin with Part One's crown;
+  "tomorrow", a loaf "or" a spade, "bread or a tool"; and a dotted arrow
+  back round underneath, carrying a little coin, "and on it goes".
 
 **12. The first lords and ladies**
 - **Picture:** farms spreading round the walls, and a former raider, still in
@@ -330,6 +374,19 @@ the tapestry, he is a woven robin.
   the first noble houses with little flags, each joined to the city by a
   thin golden chain.
 - **Taps:** the flag waves; the raider says "me?".
+- **As drawn:** in front of the walled town (page 7's walls, small and far
+  off), the king holds out a little red flag with a fish on it, and a
+  raider in his furs, down on one knee, reaches up to take it. A lady who
+  was a raider too, in a long blue gown and her furs, holds her blue flag
+  with a sheaf of corn high, and the youngest looks on. A basket holds
+  more flags still to give, with the robin on its rim. Behind, fields all
+  round the walls, a new farmer sowing his field, and on the hill the
+  lady's new house flying her blue flag. Tap a flag: it flutters,
+  "flutter!". Tap the kneeling raider: he looks up, "me?", and the king,
+  "yes, you!". The second picture is the map's third stage: the walls in
+  a ring round the town, little fields all round them, and four lords'
+  and ladies' houses out on the hills (the red and blue flags among them),
+  each joined to the walls by a thin golden chain.
 
 **13. The quarry becomes the Great Lake**
 - **Picture:** the empty quarry, a huge hole with stepped stone sides, the
@@ -341,6 +398,20 @@ the tapestry, he is a woven robin.
     Boots finds it in Part Two.
 - **Taps:** the clouds: rain pours, and the water creeps up the steps (from
   the Doc).
+- **As drawn:** the quarry cut through, so you see down into it: stone
+  steps down each side and the far side going down in grey stone ledges
+  to the floor, with a little spring at the bottom. One worker climbs the
+  steps with the last stones in a basket on his back, one is on a ladder,
+  one walks home with his pick over his shoulder, and a barrow of stone
+  goes off to the town far away. Grey clouds gather (a new storm-grey
+  dye). The robin sits on a block left on the rim. Tap the clouds: rain
+  pours, "pitter patter!", the water creeps up two steps, "drip...
+  drip...", then it's dry again. Tap the spring: it bubbles, "blub blub!".
+  The second picture is called "A Hole Becomes a Lake": the same cut
+  through quarry three times, one under another, numbered with arrows
+  between: "empty"; "rain and springs" (a cloud raining into it and the
+  spring bubbling up, half full); and "the Great Lake" (full to the brim,
+  ducks, reeds and the river running out).
 
 ### The third king: pages 14 to 21 (border: waves, then books)
 
@@ -514,7 +585,7 @@ Part One brief's.
 | Stage | Page | What's new, in colour |
 | --- | --- | --- |
 | 0 | 3 | The river, the southern hills with their springs, the mountain and the forest |
-| 1 | 5 | The store by the river, the hungry huts on the hills with their arrows, and a notch of a quarry |
+| 1 | 5 | The store by the river, the hungry homes on the hills with their arrows, and a notch of a quarry |
 | 2 | 12 | The walls, the farms outside them, the first noble houses and thin golden chains |
 | 3 | 19 | The tower, the Great Lake where the quarry was, and farms to the mountains |
 | 4 | 21 | The golden chains, linking every farm |
@@ -553,16 +624,47 @@ and the river. Aaron chose this over a small copy of Part Two's 3D map.
 
 ## Words that may be too long for the page
 
-Part Four found that sentences over about 130 characters can push the second
-picture off the page at common tablet sizes. Part Five's run long:
-- pages 1, 12, 13 and 23 are over 160 characters;
-- pages 4, 11, 15 and 25 are 158 to 160;
-- pages 3, 5, 8, 9 and 18 are over 130.
+**Now settled.** Aaron chose all the shorter words below on 15 December
+2026. They are in the book and in the Google Doc. With them in, no page
+loses its second picture at any of the seven sizes, and the smallest is
+173 px (page 1, on a sideways iPad at 1180 × 735). The rest of this
+section is kept as the record of why.
 
-**The first step is the skeleton:** all 27 pages on the engine, measured at
-seven screen sizes with Part Four's `check.py`. For each page that loses its
-second picture, I'll bring Aaron a shorter version to choose from, as Part
-Four did. The words are his, so nothing changes in the Doc without him.
+Measured on 15 December 2026 with the skeleton (`part-5-build/tools/check.mjs`),
+at seven screen sizes. The full size of a second picture is about 230 px tall
+on a 1280 × 800 laptop and 213 px on a sideways iPad (1180 × 735).
+
+- **Pages 1, 11, 12, 13, 15, 23 and 25 lose their second picture
+  completely** on common laptop and tablet sizes.
+- **Pages 3, 4, 5, 7, 9, 18 and 20 shrink it** to about 135–145 px, which is
+  too small to read the labels.
+- **Pages 8 and 21 shrink it a little,** to about 175–190 px.
+
+The shorter versions below keep every second picture at 173 px or more on
+every size I tried, and most at full size. The words are Aaron's to choose:
+nothing changes in the book or the Doc until he does.
+
+| Page | Now | Suggested | Second picture at 1280 × 800, now → suggested |
+| --- | --- | --- | --- |
+| 1 | As the sun went down, the carriage rolled along the last stretch of road to the old lord’s house, and the king grew quiet. These lands were in such a muddle that their lord must be missing. | At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, their lord must be missing. | gone → 188 px |
+| 11 | “Soon everyone was using coins. A coin is a favour saved for later: help someone today, and tomorrow you can spend it on bread, a tool, or someone else’s help.” | “Soon everyone used coins. A coin is a favour saved for later: help today, and tomorrow spend it on bread or a tool.” | gone → 230 px |
+| 12 | “The raiders settled on farms outside the walls. Those who helped the most were trusted with lands of their own to care for, and became the very first lords and ladies.” | “The raiders settled outside the walls, and those who helped most were trusted with lands: the first lords and ladies.” | gone → 230 px |
+| 13 | “At last, there was no stone or silver left in the quarry, only a great big hole in the hills. Year after year, rain and springs filled it up, until it became the Great Lake.” | “At last the quarry was empty. Year after year, rain and springs filled the hole, until it became the Great Lake.” | gone → 188 px |
+| 15 | “A ship needs its sails to go and its anchor to stop. But when the wind dropped, great rivers in the sea, called currents, carried the third king’s ship along.” | “A ship needs sails to go and an anchor to stop. When the wind dropped, currents, rivers in the sea, carried it along.” | gone → 230 px |
+| 23 | Then the king looked at the prince, and thought of the robbers, the windmill and the muddy field. And he thought of a certain cat, who had saved his grain stores from the rats. | The king thought of the robbers, the windmill and the muddy field, and of a certain cat who saved his grain from the rats. | gone → 188 px |
+| 25 | “Your Majesty,” said Boots, “a wicked ogre frightened the old lord away and stripped the mountain bare. I have dealt with him, and now the house stands empty.” | “Your Majesty,” said Boots, “an ogre chased the old lord away. I have dealt with him, and the house stands empty.” | gone → 230 px |
+| 3 | “Long, long ago, the first people here grew what food they could by the river. But every winter, the food ran out, and everyone went hungry.” | “Long, long ago, people here grew food by the river. But every winter, it ran out, and everyone went hungry.” | 145 px → 230 px |
+| 4 | “So the first king cut stone from the hills and built a great grain store, and every autumn he filled it to the roof, so there would be food all winter long.” | “So the first king cut stone from the hills and built a grain store, and filled it every autumn with food for the winter.” | 145 px → 230 px |
+| 5 | “But the people in the hills had no store, and they were hungry too. So every winter, raiders came down from the hills to take the king’s grain.” | “But the people in the hills had no store. So every winter, hungry raiders came down to take the king’s grain.” | 145 px → 230 px |
+| 7 | “But the raiders were still hungry. So the king made them a deal: ‘Work for the kingdom, and you will never go hungry again.’” | “The raiders were still hungry. So the king made a deal: ‘Work for the kingdom, and you’ll never go hungry again.’” | 145 px → 188 px |
+| 9 | “The king’s smiths heated the ore in a roaring furnace until the silver melted and ran out of the rock. Then they stamped it into shiny coins.” | “The smiths heated the ore in a roaring furnace until the silver melted out, and stamped it into shiny coins.” | 145 px → 230 px |
+| 18 | “Everywhere he went, he gathered books, and he sailed home with as many as his ship could carry. A book is knowledge saved for later.” | “He gathered books in every land, and sailed home with all his ship could carry. A book is knowledge saved for later.” | 145 px → 188 px |
+| 20 | “He knew how to mend machines, grow crops and care for forests, and he knew everyone in the land. He became the wisest of all.” | “He could mend machines, grow crops and care for forests, and he knew everyone. He became the wisest of all.” | 145 px → 188 px |
+| 8 | “The raiders worked hard in the king’s quarry. Then one day, deep inside the hill, a pick struck something that glittered: silver!” | “The raiders dug in the king’s quarry, until one day, deep in the hill, a pick struck something that glittered: silver!” | 188 px → 230 px |
+| 21 | “So people took their hardest questions to the wisest person they knew, and the hardest of all came up the golden chain to him.” | “People took hard questions to the wisest person they knew, and the hardest came up the golden chain to him.” | 188 px → 230 px |
+| 1, shorter | | As the sun went down, the king grew quiet. These lands were in such a muddle that their lord must be missing. | gone → 230 px |
+
+Pages 1 to 23 above are in the order they matter: the first seven lose the picture, the next seven shrink it badly, and 8 and 21 are small gains.
 
 ---
 
@@ -600,6 +702,12 @@ Four did. The words are his, so nothing changes in the Doc without him.
 
 Within each batch, two pages at a time, each checked up close before the next
 two, as Aaron asked for Part Four.
+
+**Changed on 15 December 2026:** Aaron asked for the pages two at a time,
+right first time. So the cast and the second pictures are drawn with their
+pages, not on separate sheets first: each person is drawn when first
+needed and reused after that (the cast are in `part-5-build/src/11-tapestry-people.js`
+and `30-first-king.js`), and each map stage with its page.
 
 **Checked in every batch:**
 - the Part One brief's tests: the still sheet, the before-and-after
@@ -659,3 +767,14 @@ Each belongs to another Claude, so nothing changes until Aaron says so.
    drawn as a dotted line of small crowns, "and many more".
 4. **The growing maps:** flat and simple, in Part Two's layout, with the new
    part in colour each time.
+5. **The tale's look (after seeing page 4 both ways):** the tapestry.
+6. **The long sentences:** all the shorter words, in the book and in the
+   Google Doc.
+7. **How to work:** two pages at a time, thoroughly, aiming to get each
+   pair right first time.
+8. **The homes:** English cottages, not round huts: lime-washed walls
+   under a deep thatched roof with a cut ridge, an eyebrow window, a plank
+   door and a chimney (`tpCottage` in `part-5-build/src/10-tapestry.js`).
+   The people in the hills have poorer ones: patched, sagging thatch with
+   ragged eaves, the windows boarded up, and no smoke. On the maps they
+   are tiny cottages, labelled "the first homes" and "hungry homes".
