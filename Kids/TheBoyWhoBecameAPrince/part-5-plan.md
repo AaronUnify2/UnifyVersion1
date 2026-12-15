@@ -1,0 +1,661 @@
+# The Boy Who Became a Prince — Part Five: the plan
+
+**The Tale of the Three Kings.** Built from the script in the Google Doc as it
+stood on 15 December 2026: 27 pages, plus a cover and an end page.
+
+**Status:** planned, with Aaron's answers of 15 December 2026 (at the end).
+Next: the skeleton, then page 4 drawn both ways for Aaron to choose the
+tale's look. No story pages yet.
+
+**Who is building it:** the Claude session that built Part One. Aaron asked
+for it because Part Five is mostly new pictures and second pictures.
+
+The Google Doc wins wherever it and this plan differ. Read this plan beside
+`part-4-plan.md`, because Part Five finishes the day that Part Four starts,
+and it borrows Part Four's house, carriage, balance, map and windmill.
+
+---
+
+## The plan in short
+
+Part Five is a story inside a story. The king tells his tale in the carriage
+at sunset (pages 1, 2, 22 and 23). The tale itself happens long ago (pages
+3 to 21). Then everyone meets Boots at the house as night falls (pages 24 to
+27).
+
+Six choices shape the pictures:
+
+1. **Two looks, so children always know when they are.**
+   - The carriage and the house are drawn like the rest of the book.
+   - The king's tale is drawn as an old tapestry: woven linen, a few old
+     dyes, flat figures in profile and a stitched border.
+   - The Doc offers "an old tapestry or a faded painting". I recommend the
+     tapestry. Aaron wants to see page 4 both ways before choosing.
+2. **The border tells you which king it is.**
+   - The tapestry's border changes as the tale moves on:
+     - river reeds before any king (page 3);
+     - wheat sheaves for the first king (4 and 5);
+     - stones, then coins, for the second (6 to 13);
+     - waves, then books, for the third (14 to 21).
+   - A small sun in the border's corner sinks a little on each page, because
+     the king is still talking in the carriage at sunset **(extra)**.
+3. **One map, growing.**
+   - The kingdom map beside pages 3, 5, 12, 19, 21 and 26 is one drawing in
+     stages. It is seen from above, laid out like Part Two's map: the river,
+     the southern hills, the round city and the lake.
+   - On each page, the new part is in colour and everything already there
+     is in faded brown ink. So the still picture says what changed.
+4. **The second pictures carry the lessons.**
+   - Part Five teaches more than any part so far: food stores, walls, metal,
+     money, lakes, ships, currents and the stars.
+   - Every second picture makes its point standing still, with nothing to
+     tap, and is readable at about 223 px wide (a sideways iPad).
+   - Diagrams of the same kind share one look: the maps, the
+     cut-in-half pictures, the step strips and the side-by-sides.
+5. **The three kings can be told apart anywhere.** Each has his own colour,
+   beard, crown and thing to hold. They look the same in the tapestry, in
+   page 2's line of kings and in page 22's line-up.
+6. **Quiet olden days, Boots's gags at the house.**
+   - The Doc gives the tale gentle taps: a nose bonk, a furnace, the rain,
+     the sails, a seagull, an anchor.
+   - The four gags are Boots's, on pages 24 to 27. Following Aaron's answer
+     for Part Four, every gag ends back where it started.
+
+---
+
+## When and where
+
+| Pages | Where | Light | Who |
+| --- | --- | --- | --- |
+| 1 | The north road, close to the house | Low gold sun | The carriage: the king, the princess, the prince and the coachman |
+| 2 | Inside the carriage | Warm sunset through the window | The king, the princess, the prince |
+| 3–21 | The kingdom, long, long ago (the tapestry) | Woven, with no time of day; the border's little sun sinks **(extra)** | The three kings, the first people, the raiders, smiths, sailors |
+| 22–23 | Inside the carriage | Dusk: the sun just down | The king, the princess, the prince |
+| 24 | At the manor gate | Night falling, with lit steps | Everyone, and Boots on the doorstep |
+| 25–27 | Inside the manor, in Part Four's long room | Candlelight and lamps | Everyone, and the old lord's crooked portrait |
+
+**It is the same day as Part Four.** Part Four ends with Boots on the doorstep
+in the golden evening and the carriage's lamps far down the road. So Part
+Five's page 1 is that carriage, a little later, and page 24 is the two
+meeting.
+
+**Boots is at the house the whole time.** While the king tells his tale, the
+margin Boots is at the house getting ready (Aaron's answer):
+- dozing on the doorstep;
+- finding a stub of chalk;
+- chalking WELCOME on the back of the KEEP OUT sign;
+- waiting, neat and proud, for page 24, where tapping the sign flips it over.
+
+Each margin pose is different from the one before, as Aaron asked in Part
+One.
+
+---
+
+## What Part Five borrows from Part Four
+
+Part Four is being built now, on its own branch. These pieces are drawn there,
+and Part Five must use the very same drawings:
+
+| Part Five page | What it needs | Part Four's function | Part Four's state today |
+| --- | --- | --- | --- |
+| 1, 24 | The flat map of the north, with the troubles and the paw prints | `p4NorthMap` | Drawn for its page 1 |
+| 2, 22, 23 | Inside the carriage | `p4CoachInside` | Not yet (its page 18) |
+| 7 | The market balance | `p4Balance` (from Part One's `vigP9`) | Not yet (its page 6) |
+| 17 | The windmill and the ditches | `windmillMill`, `p4SwaleCut`, `p4Field` | The windmill is on a cast sheet |
+| 23 | The three troubles | `p4Troubles` | Not yet (its page 18) |
+| 24–27 | The manor, its gate and KEEP OUT sign, and the long room | `manorHouse`, `manorGate`, `longRoom` | On cast sheets |
+| 25 | The ogre, the bare mountain and the cheap sign | Part Four's ogre; Part Three's `northMountain`, `priceBoard` | On a cast sheet |
+
+Part Four's plan lists Part Five's windmill and troubles on pages 16 and 22.
+In the Doc they are now pages 17 and 23. That needs no change, as long as
+both Claudes go by the function names.
+
+**So I'd build the tale first.**
+- Pages 3 to 21 need nothing from Part Four, apart from the balance on
+  page 7 and the windmill on page 17. They are also most of the new work.
+- The pages that borrow (1, 2, 7, 17 and 22 to 27) come last, once Aaron has
+  approved Part Four's drawings. Then Part Five never holds an out-of-date
+  copy.
+- Until then, the balance is built from Part One's `vigP9`, with the same
+  options as `p4Balance`, and swapped in when Part Four's exists.
+
+**Pieces Part Five builds for Parts Six and Seven:** the three kings, the
+growing kingdom map, the golden chain map, the ship, and the tower in its
+early days. Each is one named function, listed in this plan once drawn.
+
+---
+
+## The tapestry
+
+If Aaron chooses the tapestry, this is the kit, built once and used on all
+nineteen olden-day pages.
+
+- **The cloth:** unbleached linen, with a faint pattern of crossing threads
+  over the whole picture. It is one static pattern, with no filters, so it
+  stays quick on the tablet.
+- **Seven dyes only:**
+  - madder red;
+  - woad blue;
+  - weld yellow;
+  - walnut brown;
+  - sage green;
+  - oat;
+  - charcoal, for the outlines.
+- **The stitches:**
+  - outlines are thick, rounded charcoal lines, like stem stitch;
+  - fills are flat colour with fine parallel stitch lines laid at an angle,
+    a different angle for each shape.
+- **The figures:**
+  - flat and in profile, with big heads and hands, and no shading;
+  - hills drawn as stacked wavy bands, trees as round-topped lollipops,
+    water as wavy lines, and snow as white knots.
+- **The border:** a woven band above and below the picture, with each
+  king's motifs (section "The plan in short"). In a corner is the little
+  sinking sun **(extra)**.
+- **No words woven in.** The sound words from taps stay in the book's usual
+  style.
+- **Several scenes in one picture.** Where the Doc asks for that, the
+  tapestry tells them left to right, as old tapestries do: summer and winter
+  on page 3, the fence, the bread and the spade on page 11, and the third
+  king's four skills on page 20.
+
+**Camera and colour, so nineteen pages don't look alike.**
+- Wide views for the land (3, 5, 12, 19), and close views for the work (8,
+  9, 10).
+- The sea pages (14 to 18) bring in the blues: a new stretch with a new feel.
+- No two pages in a row share an angle, as in Part Four.
+
+**Proving it first.** Before any story page, I'll draw page 4 in the
+tapestry, and show Aaron it next to the same scene in the book's usual style.
+I'll measure the tablet speed with the slower processor setting.
+
+---
+
+## The cast
+
+**From earlier parts, called straight from their code:** the king, the
+princess and the prince (Part Three), the coachman, Boots, the ogre (Part
+Four), and the old lord's portrait (Part Four).
+
+**New, each drawn once in the tapestry style:**
+
+| Who | Pages | How they look |
+| --- | --- | --- |
+| **The first king** | 4–5, then 2 and 22 | Stout and strong, sleeves rolled up, a short brown beard and a plain iron band for a crown. Walnut brown and weld yellow. He holds a sack of grain. |
+| **The second king** | 6–12, then 2 and 22 | Tall, with a square red beard and a crown of little towers, like the walls. Madder red. He holds a coin. |
+| **The third king, young** | 14–18 | Slim, with no beard, quick and curious. Woad blue, with the same crown in gold. He holds a spyglass, then a compass. |
+| **The third king, older** | 19–21, then 2 and 22 | The same blue, the same crown, a long grey beard and little spectacles. He holds a book. |
+| **The first people** | 3–4 | Plain tunics, sticks for digging. |
+| **The raiders** | 5–12 | Thin, hungry and shaggy in furs, with big eyes and empty sacks: hungry rather than wicked, sneaky rather than scary. The one who kneels on page 12 keeps his furs. |
+| **The smiths** | 9 | Leather aprons, one at the bellows, one with the hammer. |
+| **The sailors** | 14–18 | Striped tops and caps; a few always dozing. |
+| **People of the far-off lands** | 17 | Invented lands, each with its own hills, houses and clothes. Gentle, with no real country copied or made fun of. |
+| **Animals** | Throughout | Dolphins, fish, a seagull, ducks on the lake, and friendly farm animals peering out of crates on page 18 (goats, geese, a donkey), but no carp. |
+
+The colours match Part Two's King's Arms (red and blue, "a crown for
+leading, a book for knowing"): the second king is red, and the third, with
+his books, is blue.
+
+---
+
+## Page by page
+
+Each page gives the picture, the second picture (with a working title and
+what makes it work standing still) and the taps. Ideas beyond the script are
+marked **(extra)**. Every page has a crowned robin standing on something. In
+the tapestry, he is a woven robin.
+
+### The carriage at sunset: pages 1 and 2
+
+**1. The last stretch of road**
+- **Picture:** the carriage in low gold light, the king gazing out at stumps
+  and muddy fields, and far off the manor's empty flagpole. Part Four draws
+  the flagpole empty for this.
+- **Second, "All Close to the House":** `p4NorthMap` with the three troubles
+  marked by small pictures (turnips, windmill, field), and a dashed ring
+  round them and the house. It's plain they are all the old lord's lands.
+- **Taps:** the king's "hmm…"; the flagpole's rope flaps; the robin.
+
+**2. "Do you know how my family came to be kings?"**
+- **Picture:** inside the carriage. The king turns to the prince, and the
+  princess smiles, because she has heard it many times.
+- **Second, "The Line of Kings":** three big medallions for the first,
+  second and third kings, each with his thing. Then a dotted line of small
+  crowns ("and many more"), then this king's medallion. Aaron chose many
+  kings between.
+- **Taps:** the princess mouths "long, long ago…" along with him **(extra)**;
+  the prince leans in.
+
+### The first king: pages 3 to 5 (border: reeds, then sheaves)
+
+**3. Long, long ago**
+- **Picture:** one tapestry in two halves. In summer, a few huts by the
+  river and people scratching at the soil with sticks. In winter, the same
+  huts deep in snow, with empty pots.
+- **Second, "The Land, Long Ago":** the map at its first stage. Only the
+  river, the hills, the mountain and the forest. No city and no lake: the
+  river rises from springs in the southern hills.
+- **Taps:** a stick goes "scritch"; snow falls on the winter half; an empty
+  pot goes "tonk".
+
+**4. The first grain store**
+- **Picture:** people hauling stone down from a little quarry in the
+  southern hills, and carrying sacks into the stone store by the river. The
+  first king, sleeves rolled up, carries one too.
+- **Second, "Food for the Whole Year":**
+  - two rows of twelve months, starting at harvest, each month a little bowl
+    of grain;
+  - **without a store,** the bowls are empty from midwinter on;
+  - **with a store,** they stay full until spring, when new food grows.
+  - Seasons are shown by little pictures (a leaf, a snowflake, a flower),
+    because children don't read month names.
+- **Taps:** the king hefts his sack ("oof!"); a block slides down
+  ("rumble…").
+
+**5. The raiders in the hills**
+- **Picture:** thin raiders creeping down snowy hills with empty sacks, all
+  eyeing the one full store.
+- **Second, "Everyone Wants the Store":** the map's second stage. The store
+  by the river (where the tower will stand), hungry huts on every hill, and
+  an arrow from each hill to the store. The quarry is a small notch in the
+  southern hills.
+- **Taps:** a tummy rumbles ("grrumble"); a raider tiptoes and freezes.
+
+### The second king: pages 6 to 13 (border: stones, then coins)
+
+**6. The walls**
+- **Picture:** walls rising round the store and the huts, built from stone
+  from a much bigger quarry. The raiders are outside, rubbing their noses.
+- **Second, "A Wall, Cut in Half":**
+  - a deep stone footing below the ground line, a thick wall and a walkway
+    with a guard;
+  - a little raider with a spade beside it, and a dashed arrow that stops at
+    the footing: nobody can dig underneath.
+  - Labels: "deep footing", "thick wall" and "walkway".
+- **Taps:** a raider bonks his nose, wobbles and rubs it (from the Doc); a
+  guard peers over.
+
+**7. The deal**
+- **Picture:** the second king at the open gate. Sacks of grain are on one
+  side and spades, hammers and buckets on the other, and the raiders peer in,
+  astonished.
+- **Second, "A Fair Deal":** the balance, level. A sack of grain is in one
+  pan, and a spade and a hammer in the other. It's the very drawing from
+  Part Four, page 6.
+- **Taps:** the raiders' eyebrows go up ("!"); the king beckons ("come in").
+
+**8. Silver!**
+- **Picture:** raiders in the quarry with picks and barrows, one holding up
+  a glittering lump, and the others crowding round.
+- **Second, "Metal Comes from Under the Ground":**
+  - a hill cut in half: grass and soil, layers of rock, and deep inside a
+    thin shiny vein labelled "silver ore";
+  - a tiny miner at a tunnel mouth, for scale.
+- **Taps:** the rock face: a pick strikes, the rock cracks and a vein peeps
+  out (from the Doc).
+
+**9. The furnace and the stamp**
+- **Picture:** smiths at a glowing furnace, one at the bellows. Silver
+  trickles into little moulds, and a hammer comes down on a stamp with the
+  king's face.
+- **Second, "From Rock to Coin":** four numbered steps with arrows between
+  them: crush the ore, heat it, pour the silver and stamp the coin.
+- **Taps:** the furnace: the bellows puff, the ore glows, the silver
+  trickles, and "clang!" out pops a coin (from the Doc).
+
+**10. A coin for a sack**
+- **Picture:** raiders mending roads, digging ditches and carting stones,
+  each getting a coin at the end of the day. One is at the store's hatch,
+  swapping his coin for a sack.
+- **Second, "Why a Coin Is Worth Something":**
+  - the hatch: a coin going in, with an arrow, and a sack coming out, with
+    an arrow;
+  - behind it, the store cut open, full to the roof, labelled "always
+    full".
+- **Taps:** "clink"; "thump"; a raider bites his coin.
+
+**11. A favour saved for later**
+- **Picture:** a chain of little scenes. A woman mends a fence and gets a
+  coin. She spends it on bread. The baker spends it on a new spade.
+- **Second, "A Favour Saved for Later":**
+  - a loop: help someone, a coin, bread or a tool or help, then a coin again;
+  - the coin is drawn like the boy's silver coin from Part One, page 17, to
+    echo it.
+- **Taps:** the hammer taps; the loaf steams; the coin glints as it passes.
+
+**12. The first lords and ladies**
+- **Picture:** farms spreading round the walls, and a former raider, still in
+  his furs, kneeling as the king hands him a little flag for his lands.
+- **Second, "The Golden Chain Begins":** the map's third stage. Farms, and
+  the first noble houses with little flags, each joined to the city by a
+  thin golden chain.
+- **Taps:** the flag waves; the raider says "me?".
+
+**13. The quarry becomes the Great Lake**
+- **Picture:** the empty quarry, a huge hole with stepped stone sides, the
+  last workers climbing out and grey clouds gathering.
+- **Second, "How the Hole Became a Lake":** three pictures in a row:
+  - an empty pit;
+  - half full, with rain falling and a spring bubbling up from the bottom;
+  - brimming over, with ducks, reeds and the river flowing out, just as
+    Boots finds it in Part Two.
+- **Taps:** the clouds: rain pours, and the water creeps up the steps (from
+  the Doc).
+
+### The third king: pages 14 to 21 (border: waves, then books)
+
+**14. The great wooden ship**
+- **Picture:** the ship with billowing sails leaving the harbour at the mouth
+  of the river. The young third king waves from the bow, and people wave
+  from the shore.
+- **Second, "How a Sailing Ship Works":**
+  - the ship side-on, with the water line drawn, so the keel is plainly
+    underwater;
+  - arrows for the wind pushing the sails and for the rudder steering;
+  - labels "sails", "rudder" and "keel".
+- **Taps:** the sails fill and the ship surges forward (from the Doc).
+
+**15. Currents**
+- **Picture:** a calm, glassy sea, sails hanging still, sailors dozing, and
+  fish and seaweed drifting the same way as the ship.
+- **Second, "Go, Stop and Drift":** three little pictures:
+  - sails up, with wind arrows;
+  - the anchor down, digging into the seabed;
+  - sails down, with current arrows, the ship carried like a leaf on a
+    river.
+- **Taps:** the sky: a seagull lands on the king's crown. The water: the
+  king drops a wooden float, and it drifts alongside (both from the Doc).
+
+**16. Steering by the stars**
+- **Picture:** a moonlit sea with big waves and dolphins. The king has a
+  compass in one hand and points at the stars.
+- **Second, "The Whole Wide World":**
+  - the world as a map, with the little kingdom in one corner and a giant
+    loop of current arrows across the ocean: out on one side, home on the
+    other;
+  - the North Star above, and a compass.
+- **Taps:** the ship bobs. The rope: the king lets out the knotted rope and
+  counts the knots (from the Doc).
+
+**17. Far-off lands**
+- **Picture:** three invented lands in little scenes. The king watches a
+  great windmill, studies ditches across a hillside, and helps foresters
+  plant a tree for every one they cut.
+- **Second, "What He Learned":** three pictures:
+  - Part Four's windmill;
+  - Part Four's ditches across the hillside;
+  - Part One's "cut one, plant one".
+- **Taps:** the windmill's sails turn; a forester hands the king a sapling.
+
+**18. Home with the books**
+- **Picture:** the ship home in the harbour, low in the water. Sailors pass
+  crates of books down the gangplank, with sacks of seeds and curious animals
+  in crates, and people line the shore.
+- **Second, "Inside the Ship":**
+  - the ship cut in half: hammocks, barrels, and crates of books packed low
+    in the hold;
+  - an arrow and "heavy goes low, so the ship stays steady".
+- **Taps:** the anchor: SPLOOSH, a startled fish leaps and the ship stops
+  (from the Doc).
+
+**19. The tower**
+- **Picture:** the tower going up in the middle of the walls, beside the old
+  grain store, and the third king at the top among piles of books.
+- **Second, "The Tower at the Centre":** the map's fourth stage. The tower in
+  the middle, the Great Lake, and farms and noble houses reaching the
+  mountains. It now matches Part Two's map.
+- **Taps:** a mason's hammer goes "tap, tap"; a book flaps open.
+
+**20. The wisest of all**
+- **Picture:** four scenes left to right: the third king mending a mill,
+  looking at wheat, planting a tree, and shaking hands with a crowd.
+- **Second, "What the Third King Knew":** four little pictures: a cog, an
+  ear of wheat, a tree and a circle of friends.
+- **Taps:** one gentle movement in each scene.
+
+**21. Up the golden chain**
+- **Picture:** a question passing up a line of people, from a farmer to a
+  wise neighbour to a lord and to the king in his tower, with the answer
+  coming back down.
+- **Second, "The Golden Chain":**
+  - the map linked by golden chains: every farm to a neighbour, neighbours to
+    the noble houses, and the houses to the tower;
+  - small "?" bubbles on the way up, small scrolls on the way down, and an
+    arrow beside each.
+- **Taps:** the question passes up the line, and the answer comes back down.
+
+### Back in the carriage at dusk: pages 22 and 23
+
+**22. Food, coins and wisdom**
+- **Picture:** the king counting the three gifts on his fingers. His hand is
+  in plain sight, never behind his beard.
+- **Second, "Three Gifts":**
+  - the three kings side by side, each with his gift: the grain store; the
+    walls and a bag of coins; the tower;
+  - under each, what it keeps safe for later: food, favours and knowledge.
+- **Taps:** each finger as he counts: "one", "two", "three".
+
+**23. The king thinks of the prince**
+- **Picture:** the king studying the prince, with thought bubbles above
+  him: the robbers keeping watch, the windmill turning, the swales full and
+  a cat asleep on a grain sack.
+- **Second, "Just Like the Kings":**
+  - three rows of pairs, each joined by an "=":
+    - the robbers at work = the raiders at work;
+    - the windmill's coins = the first coins;
+    - the swales = the tower;
+  - in the corner, Boots on a grain store = the first king's store.
+  - The kings' half is page 22's drawings, and the prince's half is Part
+    Four's, so both are already familiar.
+- **Taps:** each thought bubble pops in turn; the princess looks from one to
+  the other.
+
+### At the house as night falls: pages 24 to 27
+
+**24. Boots on the doorstep**
+- **Picture:** the carriage pulling up at the manor. Boots bows on the lit
+  steps, and the KEEP OUT sign is still on the gate.
+- **Second, "Journey's End":** `p4NorthMap`, with the carriage's road meeting
+  Boots's paw prints at the house.
+- **Gag:** tap the sign. It flips over to show WELCOME, chalked by Boots, and
+  then flips back.
+
+**25. "I have dealt with him"**
+- **Picture:** in the long room, Boots tells the king plainly while the king
+  listens gravely, with the prince and the princess behind.
+- **Second, "What the Ogre Did":** three pictures:
+  - the ogre at the old lord's table;
+  - the bare mountain;
+  - the cheap pile and its sign.
+- **Gag:** tap Boots: he pats his round tummy and hiccups a tiny "squeak!".
+  Tapping the king raising an eyebrow sets it off too **(extra)**.
+
+**26. "Nobody is too grand to ask"**
+- **Picture:** the king looking up at the old lord's crooked portrait, the
+  prince nodding beside him. Gentle.
+- **Second, "The Chain Mended":** the golden chain map from page 21. The
+  old lord's link is mended, in brighter gold with a small sparkle.
+- **Gag:** tap the portrait. Boots hops up and nudges it straight, and it
+  slowly tips crooked again as he hops down.
+
+**27. "This house is yours"**
+- **Picture:** the king handing the prince a big iron key, the princess
+  clapping, Boots purring and the prince astonished.
+- **Second, "More Than He Dreamed":** the dream farm from Part Two, page 2,
+  with its sign of 100, beside the real house, at the same scale.
+- **Gag:** tap Boots: he purrs so loudly that the key rattles in the king's
+  hand.
+
+**Cover** (suggestion): a medallion, like the other parts. The carriage at
+sunset, with a tapestry banner above showing the three kings and their gifts.
+
+**End page:** "End of Part Five. Next: Part Six, The Mountain Comes Back." I'd
+suggest the manor at night with one window lit and the bare mountain under
+the moon, leading into Part Six.
+
+---
+
+## The second pictures
+
+They are the heart of this part, so they get their own rules on top of the
+Part One brief's.
+
+**Four families, each with one look:**
+
+| Family | Pages | The look |
+| --- | --- | --- |
+| **Maps** | 3, 5, 12, 19, 21, 26 (the kingdom); 1, 24 (the north); 16 (the world) | The same frame and the same north each time. The new part is in colour, and the rest in faded brown ink. |
+| **Cut in half** | 6 (the wall), 8 (the hill), 14 (the ship), 18 (inside the ship) | The ground line or the water line always drawn, and dashed arrows for "can't get through". |
+| **Step strips** | 4, 9, 11, 13, 15, 20 | Numbered circles, one style everywhere, with arrows between the steps. |
+| **Side by side** | 2, 7, 10, 17, 22, 23, 25, 27 | The same scale in each pair, so the only differences are the ones that matter. |
+
+**The kingdom map, stage by stage:**
+
+| Stage | Page | What's new, in colour |
+| --- | --- | --- |
+| 0 | 3 | The river, the southern hills with their springs, the mountain and the forest |
+| 1 | 5 | The store by the river, the hungry huts on the hills with their arrows, and a notch of a quarry |
+| 2 | 12 | The walls, the farms outside them, the first noble houses and thin golden chains |
+| 3 | 19 | The tower, the Great Lake where the quarry was, and farms to the mountains |
+| 4 | 21 | The golden chains, linking every farm |
+| 4, mended | 26 | The old lord's link, newly mended |
+
+It is drawn flat and simple, as a second picture must be, but laid out like
+Part Two's map. Children who know that map will recognise the city, the lake
+and the river. Aaron chose this over a small copy of Part Two's 3D map.
+
+**Facts to check before drawing:**
+- **Silver:** ore lies in veins in rock. It is crushed, heated until the
+  metal runs, poured into blanks, and stamped between two dies with a
+  hammer. The Doc keeps it to one furnace.
+- **The year's food:** harvest comes in late summer and autumn, and the
+  hardest time is late winter into spring.
+- **Walls:** the footing goes below the ground, and the walkway along the
+  top has battlements.
+- **A flooded quarry:** quarries really do fill from rain and from springs
+  below.
+- **Ships:**
+  - the keel keeps a ship upright, and the rudder at the stern steers;
+  - an anchor digs into the seabed;
+  - heavy cargo stowed low steadies the ship.
+- **Knots:** a rope knotted at even spacing was let out while a small
+  sand-glass ran. The knots counted gave the speed, which is why speed at sea
+  is still measured in knots.
+- **The North Star** stays almost still while the other stars turn round it.
+  It is seen only from the northern half of the world.
+- **A compass** points to the north.
+- **Ocean currents** form great loops, pushed by the winds: clockwise in the
+  northern half of the world. Sailing ships rode out on one side and home on
+  the other. On page 16 the kingdom sits in the top corner, so the loop runs
+  the true way round.
+
+---
+
+## Words that may be too long for the page
+
+Part Four found that sentences over about 130 characters can push the second
+picture off the page at common tablet sizes. Part Five's run long:
+- pages 1, 12, 13 and 23 are over 160 characters;
+- pages 4, 11, 15 and 25 are 158 to 160;
+- pages 3, 5, 8, 9 and 18 are over 130.
+
+**The first step is the skeleton:** all 27 pages on the engine, measured at
+seven screen sizes with Part Four's `check.py`. For each page that loses its
+second picture, I'll bring Aaron a shorter version to choose from, as Part
+Four did. The words are his, so nothing changes in the Doc without him.
+
+---
+
+## How it's built
+
+- **One self-contained `part-5.html`,** like the other parts, put together
+  from sources in `part-5-build/`.
+- **The tools come from Part Four:**
+  - its `build.mjs` takes the engine and shared drawings from
+    `part-3.html`, adds the new sources, and leaves out anything unused;
+  - its checking scripts (`check.py`, `draw.py`, `shot.py` and `taps.py`).
+- **Borrowed drawings keep their own names,** with new names only where two
+  would clash. Part One's go through the same `borrow.json` list.
+- **Work happens on this session's branch.** Nothing goes to `main` until a
+  batch is ready, then a contact sheet and the live link go to Aaron.
+
+---
+
+## Build order
+
+1. **Skeleton:** the words of all 27 pages, the second-picture room
+   measured at seven screen sizes, and the long sentences brought to Aaron.
+2. **The tapestry test:** page 4 in the tapestry and in the book's usual
+   style, side by side, with the speed measured.
+3. **The cast sheet:** the three kings (the third young and older), the
+   raiders, the smiths, the sailors and the ship. No story page starts until
+   Aaron likes it.
+4. **The second pictures for the tale (3 to 21), first,** on one still sheet
+   at real tablet size, because they carry the lessons.
+5. **Batch one:** the first and second kings, pages 3 to 13.
+6. **Batch two:** the third king, pages 14 to 21.
+7. **Batch three:** the carriage and the house, pages 1, 2 and 22 to 27,
+   using Part Four's finished drawings.
+8. **Finish:** the cover, the end page, and the links.
+
+Within each batch, two pages at a time, each checked up close before the next
+two, as Aaron asked for Part Four.
+
+**Checked in every batch:**
+- the Part One brief's tests: the still sheet, the before-and-after
+  comparison of every screen, and the hint sparkles;
+- the Part Two brief's tests: real clicks, no name defined twice, and the
+  speed;
+- every picture against its words, and every hand that the words mention in
+  plain sight;
+- the three kings recognisable on every page they appear.
+
+---
+
+## Changes other parts may need
+
+Each belongs to another Claude, so nothing changes until Aaron says so.
+
+1. **Part Two's Great Lake:** the Doc suggests a few old stone ledges along
+   one shore, so sharp-eyed children can spot the old quarry.
+2. **Part Four's end page:** a link to Part Five once it exists.
+3. **The contents page:** Part Five as a link instead of "coming soon".
+
+---
+
+## How this plan changed in review
+
+- **First draft** went page by page through the Doc. The holes:
+  - nineteen tapestry pages in a row could all look the same;
+  - nine maps could blur together;
+  - half the pages were waiting on Part Four.
+- **Second draft:**
+  - gave the tapestry a border that changes with each king, and a different
+    camera on each page;
+  - made the kingdom map one drawing in stages, with only the new part in
+    colour;
+  - moved the pages that borrow from Part Four to the end.
+- **Third draft:**
+  - fixed the three kings' colours to Part Two's King's Arms;
+  - turned page 4's months into season pictures, because children don't
+    read month names;
+  - drew page 23 as pairs with an "=" between them, so seven small pictures
+    don't turn into a jumble;
+  - added the facts to check, and found the long sentences.
+- **Fourth draft** cut back. The sinking sun stays only as a marked extra. The
+  tale's taps are the Doc's, with nothing new added on the serious pages,
+  following Aaron's "the story is allowed to be serious".
+
+---
+
+## Aaron's answers, 15 December 2026
+
+1. **The tale's look:** show him page 4 both ways first, the tapestry and a
+   faded painting, side by side. He chooses before any other tale page is
+   drawn.
+2. **The margin Boots during the tale:** Boots at the house getting ready,
+   ending with WELCOME chalked on the back of the sign for page 24.
+3. **The line of kings:** many kings between the third king and this one,
+   drawn as a dotted line of small crowns, "and many more".
+4. **The growing maps:** flat and simple, in Part Two's layout, with the new
+   part in colour each time.
