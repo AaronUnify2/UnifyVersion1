@@ -3,9 +3,11 @@
 **The Tale of the Three Kings.** Built from the script in the Google Doc as it
 stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
-**Status:** planned, with Aaron's answers of 15 December 2026 (at the end).
-Next: the skeleton, then page 4 drawn both ways for Aaron to choose the
-tale's look. No story pages yet.
+**Status:** being drawn, in the tapestry, with all the shorter words
+(Aaron's answers of 15 December 2026 are at the end). Drawn so far:
+pages 3, 4 and 5, with their taps and second pictures (the map's first two
+stages on pages 3 and 5). Waiting for Aaron's review of pages 3 and 5;
+next, pages 6 and 7. The margin Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -553,6 +555,12 @@ and the river. Aaron chose this over a small copy of Part Two's 3D map.
 
 ## Words that may be too long for the page
 
+**Now settled.** Aaron chose all the shorter words below on 15 December
+2026. They are in the book and in the Google Doc. With them in, no page
+loses its second picture at any of the seven sizes, and the smallest is
+173 px (page 1, on a sideways iPad at 1180 × 735). The rest of this
+section is kept as the record of why.
+
 Measured on 15 December 2026 with the skeleton (`part-5-build/tools/check.mjs`),
 at seven screen sizes. The full size of a second picture is about 230 px tall
 on a 1280 × 800 laptop and 213 px on a sideways iPad (1180 × 735).
@@ -626,6 +634,12 @@ Pages 1 to 23 above are in the order they matter: the first seven lose the pictu
 Within each batch, two pages at a time, each checked up close before the next
 two, as Aaron asked for Part Four.
 
+**Changed on 15 December 2026:** Aaron asked for the pages two at a time,
+right first time. So the cast and the second pictures are drawn with their
+pages, not on separate sheets first: each person is drawn when first
+needed and reused after that (the cast are in `part-5-build/src/11-tapestry-people.js`
+and `30-first-king.js`), and each map stage with its page.
+
 **Checked in every batch:**
 - the Part One brief's tests: the still sheet, the before-and-after
   comparison of every screen, and the hint sparkles;
@@ -684,3 +698,8 @@ Each belongs to another Claude, so nothing changes until Aaron says so.
    drawn as a dotted line of small crowns, "and many more".
 4. **The growing maps:** flat and simple, in Part Two's layout, with the new
    part in colour each time.
+5. **The tale's look (after seeing page 4 both ways):** the tapestry.
+6. **The long sentences:** all the shorter words, in the book and in the
+   Google Doc.
+7. **How to work:** two pages at a time, thoroughly, aiming to get each
+   pair right first time.

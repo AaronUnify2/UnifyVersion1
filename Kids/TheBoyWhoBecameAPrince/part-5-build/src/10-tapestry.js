@@ -16,9 +16,11 @@ const TP = {
   weld: ['#d4a22a', '#eed27e'],
   walnut: ['#6a4327', '#a87d53'],
   sage: ['#62804a', '#a6b97c'],
-  oat: ['#e2cfa4', '#c4ab78']
+  oat: ['#e2cfa4', '#c4ab78'],
+  // undyed white wool, for snow and ice, with a grey-blue for its shadows
+  snow: ['#f8f5ec', '#d9dfe2']
 };
-const TP_DYES = ['madder', 'woad', 'weld', 'walnut', 'sage', 'oat'];
+const TP_DYES = ['madder', 'woad', 'weld', 'walnut', 'sage', 'oat', 'snow'];
 // Skin, in three tones, so the people of long ago are all sorts.
 const TP_SKIN = ['#f0d6b4', '#d8a274', '#a46c45'];
 const TP_TOP = 58, TP_BOTTOM = 742;
@@ -41,11 +43,6 @@ function tpDarker(hex, k) {
         `<rect width="6" height="6" fill="${c}"/><path d="M0 1.5H6M0 4.5H6" stroke="${tpDarker(c, .2)}" stroke-width="1.2" opacity=".6"/></pattern>`;
     }
   });
-  // the faded painting: colours drained a little and warmed, as old varnish does
-  d += '<filter id="p5-faded" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="' +
-    '.62 .30 .08 0 .05  .20 .66 .10 0 .03  .16 .26 .46 0 0  0 0 0 1 0"/></filter>';
-  d += '<radialGradient id="p5-varnish" cx=".5" cy=".46" r=".72"><stop offset=".55" stop-color="#5a3a14" stop-opacity="0"/>' +
-    '<stop offset="1" stop-color="#3a2408" stop-opacity=".55"/></radialGradient>';
   document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${d}</defs></svg>`);
 })();
 
@@ -220,4 +217,101 @@ function tpSack(w = 46, h = 56, dye = 'oat', tied = true) {
 // A sheaf of wheat standing in the stubble. Foot at (x, gy).
 function tpStook(x, gy, k = 1) {
   return g(`translate(${f(x)},${f(gy - 34 * k)}) scale(${f(k * 1.6)})`, tpMotif('sheaf', 0));
+}
+
+/* ---------- long ago: huts, pots, snow and the seasons ---------- */
+
+// A round hut of woven sticks and mud with a tall thatched roof, as the
+// first people built them. Foot of the wall centred at (x, gy).
+// o.snow: snow on the roof and heaped round the wall; o.door: 'left' to
+// put the door on the left.
+function tpHut(x, gy, o = {}) {
+  const w = 58, wh = 66, eave = gy - wh + 8, top = gy - wh - 96, dx = o.door === 'left' ? -1 : 1;
+  let s = '';
+  // the wall, with the weave of the sticks showing
+  const wall = `M${x - w} ${gy} L${x - w + 3} ${eave} L${x + w - 3} ${eave} L${x + w} ${gy}Z`;
+  s += tpShape(wall, 'walnut1', 'b', 3.2);
+  for (let k = 1; k < 4; k++) {
+    const y = gy - k * wh / 4;
+    s += pth(`M${x - w + 4} ${f(y)} Q${x - w / 2} ${f(y - 6)} ${x} ${f(y)} T${x + w - 4} ${f(y)}`, 'none', 2, TP.inkLight);
+  }
+  // the low doorway, dark inside
+  const dc = x + dx * w * .32;
+  s += tpShape(`M${f(dc - 17)} ${gy} L${f(dc - 17)} ${gy - 34} Q${f(dc)} ${gy - 54} ${f(dc + 17)} ${gy - 34} L${f(dc + 17)} ${gy}Z`, 'walnut', 'c', 3);
+  // the thatch: a tall cone with a ragged fringe at the bottom
+  let fringe = '';
+  for (let i = 0, n = 9; i <= n; i++) {
+    const xx = x + w + 16 - i * (2 * w + 32) / n;
+    fringe += ` L${f(xx)} ${f(eave + (i % 2 ? 12 : 4))}`;
+  }
+  const roof = `M${x} ${top} Q${x + w * .7} ${f(top + 40)} ${x + w + 16} ${eave + 4}${fringe} Q${x - w * .7} ${f(top + 40)} ${x} ${top}Z`;
+  s += tpShape(roof, 'weld1', 'c', 3.4);
+  for (const t of [-.5, 0, .5]) s += pth(`M${x} ${top + 6} Q${f(x + t * w * .7)} ${f(top + 46)} ${f(x + t * (w + 10))} ${eave}`, 'none', 2, tpDarker(TP.weld[1], .35));
+  // a little tuft of thatch at the very top
+  s += tpShape(`M${x - 6} ${top + 4} L${x - 10} ${top - 12} L${x} ${top - 4} L${x + 10} ${top - 12} L${x + 6} ${top + 4}Z`, 'weld1', 'c', 2.4);
+  if (o.snow) {
+    // a thick cap of snow on the roof, and snow heaped round the wall
+    s += tpShape(`M${x} ${top - 6} C${x + w * .5} ${f(top + 10)} ${x + w * .9} ${f(top + 56)} ${x + w + 12} ${f(eave - 2)} C${x + w * .7} ${f(eave - 18)} ${x + w * .4} ${f(eave - 4)} ${x + w * .2} ${f(eave - 20)} C${x} ${f(eave - 8)} ${x - w * .3} ${f(eave - 22)} ${x - w * .5} ${f(eave - 8)} C${x - w * .7} ${f(eave - 16)} ${x - w - 4} ${f(eave - 4)} ${x - w - 12} ${f(eave - 2)} C${x - w * .9} ${f(top + 56)} ${x - w * .5} ${f(top + 10)} ${x} ${top - 6}Z`, 'snow', 'a', 3);
+    // the heaps have a stitched top edge only, so they melt into the snow
+    // on the ground
+    const heapL = `M${x - w - 22} ${gy + 4} C${x - w - 10} ${gy - 18} ${x - w + 16} ${gy - 16} ${f(dc - 20)} ${gy - 6}`;
+    const heapR = `M${f(dc + 20)} ${gy - 8} C${x + w - 6} ${gy - 18} ${x + w + 14} ${gy - 14} ${x + w + 24} ${gy + 4}`;
+    s += pth(`${heapL} L${f(dc - 20)} ${gy + 6} L${x - w - 22} ${gy + 6}Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapL, 2.6);
+    s += pth(`${heapR} L${x + w + 24} ${gy + 6} L${f(dc + 20)} ${gy + 6}Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapR, 2.6);
+  }
+  return s;
+}
+// A clay pot. Foot at (0,0). o.empty: you can see it is empty (dark
+// inside); o.tipped: lying on its side; o.full: heaped with grain.
+function tpPot(o = {}) {
+  const body = 'M-16 -48 C-38 -40 -40 -8 -20 0 L20 0 C40 -8 38 -40 16 -48Z';
+  let s = tpShape(body, 'madder', 'c', 3) + tpLine('M-30 -24 Q0 -16 30 -24', 2);
+  s += tpShape('M-20 -46 L-22 -54 L22 -54 L20 -46Z', 'madder1', 'a', 2.6);
+  if (o.full) s += tpShape('M-20 -54 C-14 -68 14 -68 20 -54Z', 'weld', 'b', 2.4);
+  else s += ell(0, -54, 20, o.tipped ? 13 : 5, TP.walnut[0], 2.4, TP.ink);
+  return o.tipped ? g('translate(26,-20) rotate(-84)', s) : s;
+}
+// Snow falling, as white knots dotted over an area.
+function tpSnowKnots(seed, x0, x1, y0, y1, n, r = 4.4) {
+  const rr = rng(seed);
+  let s = '';
+  for (let i = 0; i < n; i++) s += circ(rr() * (x1 - x0) + x0, rr() * (y1 - y0) + y0, r * (.8 + rr() * .4), TP.snow[0], 1.6, TP.inkLight);
+  return s;
+}
+// A grey winter cloud. Centre at (x, y).
+function tpCloud(x, y, w = 160, dye = 'snow1') {
+  const h = w * .32;
+  const d = `M${f(x - w / 2)} ${f(y + h / 2)} C${f(x - w * .62)} ${f(y)} ${f(x - w * .36)} ${f(y - h * .4)} ${f(x - w * .2)} ${f(y - h * .2)} C${f(x - w * .14)} ${f(y - h * 1.1)} ${f(x + w * .2)} ${f(y - h * 1.1)} ${f(x + w * .22)} ${f(y - h * .3)} C${f(x + w * .4)} ${f(y - h * .6)} ${f(x + w * .62)} ${f(y)} ${f(x + w / 2)} ${f(y + h / 2)}Z`;
+  return tpShape(d, dye, 'c', 3);
+}
+// The summer sun, as tapestries show it: a round face of weld with rays.
+function tpSun(x, y, r = 34) {
+  let s = '';
+  for (let k = 0; k < 12; k++) {
+    const a = k * Math.PI / 6, r2 = r * (k % 2 ? 1.45 : 1.7);
+    s += tpShape(`M${f(x + Math.cos(a - .14) * r * 1.02)} ${f(y + Math.sin(a - .14) * r * 1.02)} L${f(x + Math.cos(a) * r2)} ${f(y + Math.sin(a) * r2)} L${f(x + Math.cos(a + .14) * r * 1.02)} ${f(y + Math.sin(a + .14) * r * 1.02)}Z`, 'weld', 'c', 2.2);
+  }
+  return s + tpShape(`M${x - r} ${y} A${r} ${r} 0 1 1 ${x + r} ${y} A${r} ${r} 0 1 1 ${x - r} ${y}Z`, 'weld1', 'a', 3);
+}
+// Ice on a winter river: flat white floes between x0 and x1.
+function tpIce(x0, x1, y0, y1, seed = 5) {
+  const r = rng(seed);
+  let s = '';
+  for (let row = 0; row < 3; row++) {
+    const y = y0 + 10 + row * (y1 - y0 - 20) / 3;
+    for (let x = x0 + r() * 40; x < x1 - 40; x += 70 + r() * 60) {
+      const w = 40 + r() * 50, h = 12 + r() * 8;
+      s += tpShape(`M${f(x)} ${f(y + h)} L${f(x + w * .1)} ${f(y)} L${f(x + w * .9)} ${f(y + 2)} L${f(x + w)} ${f(y + h - 2)}Z`, 'snow', row % 2 ? 'a' : 'b', 2.2);
+    }
+  }
+  return s;
+}
+// A bare bush poking out of the snow. Foot at (x, gy).
+function tpBareBush(x, gy, k = 1) {
+  let s = '';
+  for (const [a, l] of [[-40, 44], [-14, 56], [12, 50], [38, 40]]) {
+    const ex = x + Math.sin(a * Math.PI / 180) * l * k, ey = gy - Math.cos(a * Math.PI / 180) * l * k;
+    s += tpLimb(`M${x} ${gy} Q${f((x + ex) / 2 + 4)} ${f((gy + ey) / 2)} ${f(ex)} ${f(ey)}`, 3, 'walnut');
+  }
+  return s;
 }
