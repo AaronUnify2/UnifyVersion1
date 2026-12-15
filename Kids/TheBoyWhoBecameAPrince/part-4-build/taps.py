@@ -1,6 +1,6 @@
 # taps.py PAGE out_prefix [t1,t2,...] — tap each thing on a page, film it, and
 # check that everything goes back to where it started.
-import asyncio, sys, io
+import asyncio, sys, io, pathlib
 from PIL import Image, ImageChops, ImageDraw
 from playwright.async_api import async_playwright
 async def main():
@@ -8,7 +8,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1180,'height':820}); e=[]
         pg.on('pageerror',lambda x:e.append(str(x)))
-        await pg.goto('file:///home/claude/p4/out/part-4.html'); await pg.wait_for_timeout(300)
+        await pg.goto((pathlib.Path(__file__).resolve().parent/'out'/'part-4.html').as_uri()); await pg.wait_for_timeout(300)
         await pg.evaluate('i=>{seen.add(i);show(i);finishTurn()}',i); await pg.wait_for_timeout(800)
         keys=await pg.evaluate('''()=>[...document.querySelectorAll('.page.current .pic [data-tap]')].map(x=>x.dataset.tap).filter((k,j,a)=>a.indexOf(k)===j)''')
         box=await pg.evaluate('''()=>{const r=document.querySelector('.page.current .pic svg').getBoundingClientRect();return [r.x,r.y,r.width,r.height]}''')

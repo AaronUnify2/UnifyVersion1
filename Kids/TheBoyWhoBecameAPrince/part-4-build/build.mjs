@@ -1,12 +1,20 @@
 // Builds part-4.html: Part Three's engine and shared drawings, a few pieces
 // from Parts One and Two, and Part Four's own files; anything nothing uses is
 // left out.
+//   node build.mjs         writes out/part-4.html (the book, to check)
+//   node build.mjs --dev   writes out/dev.html (the same, plus dev/, for draw.py)
+//   node build.mjs --save  also copies the book to ../part-4.html
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import * as acorn from 'acorn';
 import * as walk from 'acorn-walk';
 import postcss from 'postcss';
 
-const BOOK = '/home/claude/src/UnifyVersion1/Kids/TheBoyWhoBecameAPrince/';
+// this folder sits inside the book's folder, and everything is found from here
+process.chdir(path.dirname(fileURLToPath(import.meta.url)));
+fs.mkdirSync('out', { recursive: true });
+const BOOK = '../';
 const read = p => fs.readFileSync(BOOK + p, 'utf8');
 const must = (s, a, b) => { if (!s.includes(a)) throw new Error('not found: ' + a.slice(0, 80)); return s.split(a).join(b); };
 
@@ -54,6 +62,7 @@ const ownCss = fs.existsSync('src/style.css') ? fs.readFileSync('src/style.css',
 const c3 = chunks(js3), have = new Set(c3.list.flatMap(c => c.names));
 let borrowed = '';
 for (const [part, map] of Object.entries(borrow)) {
+  if (part === 'css') continue;
   const src = chunks(scriptOf(part)).list, by = new Map(src.flatMap(c => c.names.map(n => [n, c])));
   const todo = Object.keys(map), done = new Set(), rename = new Map(Object.entries(map));
   while (todo.length) {
@@ -120,7 +129,6 @@ const js = intro + '\n/* ==== CARRIED OVER ==== */\n' + lib.trim() + '\n\n/* ===
 
 // ---- the styles: only rules for classes the book still uses ----
 let cssAll = css3;
-for (const part of Object.keys(borrow)) cssAll += borrow[part].__css === undefined ? '' : '';
 const body = js + htmlMid;
 const words = new Set(body.match(/[A-Za-z_][\w-]*/g));
 // classes made by joining strings ('t-' + theme, 'b-' + kind)
@@ -148,3 +156,4 @@ fs.writeFileSync(OUT, head + css + htmlMid + js + htmlTail);
 const all = chunks(js).list.flatMap(c => c.names), dup = all.filter((n, i) => all.indexOf(n) !== i);
 if (dup.length) throw new Error('defined twice: ' + dup.join(', '));
 console.log(`part-4.html ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB · ${all.length} names · styles kept ${kept}, dropped ${dropped} · own ${(ownText.length / 1024).toFixed(0)} KB`);
+if (process.argv.includes('--save') && !DEV) { fs.copyFileSync(OUT, BOOK + 'part-4.html'); console.log('copied to ../part-4.html'); }
