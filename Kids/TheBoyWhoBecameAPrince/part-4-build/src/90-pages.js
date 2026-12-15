@@ -86,10 +86,12 @@ const PAGES = [
 
   /* ---- the muddy field: a rainy afternoon ---- */
   // page 13
-  { text: 'That afternoon, they came to a farmer standing in a field of nothing but mud.', theme: 'autumn', margin: 'away', vig: () => vigSketch('Before and After the Rain', 413),
+  { text: 'That afternoon, they came to a farmer standing in a field of nothing but mud.', theme: 'autumn', margin: 'away', art: p4Page13, vig: p4Vig13, robin: [1120, 571, 1, true],
+    taps: { seed413: tapSeed413, blorp413: tapBlorp413, worm413: tapWorm413, cloud413: tapCloud413 },
     note: 'One small farmer in a huge brown field cut into channels, holding an empty seed sack upside down, and one dark cloud on the mountain.' },
   // page 14
-  { text: '“Every time it rains,” said the farmer, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('Two Mountains in the Rain', 414),
+  { text: '“Every time it rains,” said the farmer, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'away', art: p4Page14, vig: p4Vig14, robin: [940, 204, 1, true],
+    taps: { trickle414: tapTrickle414, cloud414: tapCloud414, king414: tapKing414 },
     note: 'Looking up past the farmer’s pointing arm to the bare slope, the cloud darker now, and the king leaning out of the carriage window.' },
   // page 15
   { text: 'The prince remembered his books. “Dig long ditches across the hill, as level as a tabletop. They’re called swales.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('A Swale, Cut in Half', 415),

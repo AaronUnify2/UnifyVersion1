@@ -252,13 +252,15 @@ Brown and grey at first, silver in the rain, then washed clean and bright.
 
 - **Picture:** the emptiest page in the book. One small farmer in a huge brown field, holding an empty sack upside down. One cloud sits on the mountain.
 - **Second:** "Before and After the Rain". The same field twice: neat rows of seeds, then muddy channels with the seeds heaped at the bottom. The mountain runs along the top of both, with a "downhill" arrow.
-- **Taps:** one last seed falls from the sack; the mud goes "blorp"; a worm looks out.
+- **Taps:** one last seed falls from the sack; the mud goes "blorp"; a worm looks out; the cloud grumbles.
+- **As drawn:** the gullies start up among the stumps and run straight down into the field, and his seeds lie in a heap at the bottom, so the picture matches the second one.
 
 **14. Where the water comes from**
 
 - **Picture:** looking up past the farmer's pointing arm to the bare slope, the cloud darker now. The king leans out of the carriage window.
 - **Second:** "Two Mountains in the Rain". Part One's way of drawing rain: dashed blue arrows soaking in under the trees, and one solid band rushing off the bare side with soil and seeds. Part Six copies this one and adds hay.
-- **Taps:** a far trickle runs down; the cloud grumbles; the king strokes his beard.
+- **Taps:** water runs down every gully, from the stumps to the field; the cloud grumbles; the king strokes his beard.
+- **For Part Six:** the second picture is `rainyMountain4(x, trees)` in `src/50-field.js`.
 
 **15. Swales**
 
@@ -437,7 +439,7 @@ The first two steps come before any story page. Then three batches, each publish
 
 1. **Skeleton (done).** All 31 pages of words on Part Three's engine, trimmed to what Part Four uses. Every second picture has room at seven screen sizes.
 2. **The cast sheets (done, and Aaron approved them).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room.
-3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and pages 8 to 12 of batch two), on the branch `part-4`.
+3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and pages 8 to 14 of batch two), on the branch `part-4`.
 4. **Batch two: the windmill and the field,** pages 8 to 18.
 5. **Batch three: Boots and the ogre,** pages 19 to 31, gags last.
 6. **Finish:** the cover, the Autumn page, the end page and the links.
