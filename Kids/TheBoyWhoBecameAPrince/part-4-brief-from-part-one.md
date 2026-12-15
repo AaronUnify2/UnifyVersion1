@@ -22,7 +22,7 @@ as it stood that day.
   4. what building Part One's page 26 CRACK! gag taught me;
   5. what I kept catching in my art reviews of Part Three;
   6. a few tests the other briefs don't have;
-  7. five questions Aaron has already answered (yes to all five).
+  7. five questions Aaron has already answered.
 - **Aaron's answers aren't in the Google Doc yet, on purpose.** He asked me
   not to change it, so the Part Four Claude can choose how to use them
   (section 7).
@@ -352,17 +352,19 @@ go beyond the recipe.
   on the page (`c.pg`) rather than on the group.
 - I only caught this with the pixel comparison in section 6.
 
-**3. Decide whether the gag resets or stays.**
-- On page 26, Aaron chose for Boots to stay asleep on the grass. The next
-  tap hops him back into the barrow ("mrrp…") and plays it again.
-- **Aaron said yes** to Part Four's gags working the same way (section 7):
-  - on page 19, Boots stays inside the gate, and the next tap brings him
-    back out first;
-  - on page 24, the ogre's feet stay down, and the next tap puts them back
-    up first.
-- A gag that stays needs two classes (in Part One: `b26grass`, then
-  `b26back` for the hop back), and the tap function checks which one is
-  on.
+**3. Part Four's gags reset.**
+- On Part One, page 26, Aaron chose for Boots to stay asleep on the grass
+  until the next tap. **For Part Four he wants the opposite: every gag
+  resets** (section 7).
+- Let the gag's own last beat bring things back, rather than snapping them
+  back. For example:
+  - page 19: Boots pops back out under the gate to read the sign again
+    ("hmm?");
+  - page 24: the ogre swings his feet back up onto the stack ("hmph!").
+- Then every moving part's keyframes end where they started, the page class
+  comes off after `c.once`, and the next tap plays it all again from the
+  start. Part One's other gags (the apple swat, the BOING tail) work this
+  way.
 
 **4. Space the pop words.**
 - `c.pop` words rise 46 units over 1.9 seconds, so two pops close in time
@@ -471,7 +473,7 @@ Check them on every Part Four page before Aaron does:
      pages, and a short Python comparison with PIL is enough.
 3. **Every gag as a film strip** at about eight moments, close up. Check
    that the pop words don't overlap, that nothing pokes out from behind
-   whatever hides it, and that Boots ends where Aaron chose.
+   whatever hides it, and that everything ends back where it started.
 4. **Each gag tapped three times quickly, then twice more after it ends.**
    The quick taps must be ignored, and the later ones must replay cleanly.
 5. **The hint sparkles at rest** are on the thing to tap, and nowhere on a
@@ -482,7 +484,7 @@ Check them on every Part Four page before Aaron does:
 ## 7. Aaron's answers to five questions
 
 On 15 December 2026 I asked Aaron five questions that the other briefs don't
-ask. He said **yes to all five**.
+ask. He said **yes to four**, and **reset** to the one about the gags.
 
 - **These are approved, not required.** In his words: "We'll let part 4
   choose." Use them where they work, and say in your plan which ones you
@@ -494,13 +496,12 @@ ask. He said **yes to all five**.
 1. **Page 4's chain of pictures:** yes, draw it as two rows, as things are
    and with food, so the "put food in and the chain stops" idea shows in a
    still picture.
-2. **The gags:** yes, they can work like Part One, page 26's CRACK!: Boots
-   stays where the gag leaves him (inside the gate on page 19, the ogre's
-   feet down on page 24), and the next tap puts things back and plays it
-   again.
-   - I asked this as "reset, or stay?", and he answered "yes". I've read
-     that as "stay, like page 26". Check with him if a gag would be better
-     reset.
+2. **The gags: reset.** Each gag ends back where it started, ready to
+   play again. That includes Boots back outside the gate on page 19 and the
+   ogre's feet back up on page 24.
+   - I first recorded this as "stay, like Part One, page 26". Aaron
+     corrected it: he had misread the question and meant reset.
+   - Part One, page 26 itself still stays as he chose it.
 3. **Page 22:** yes, the balance tipped towards "clever", with a dashed
    "help" in the empty pan.
 4. **The night clock (pages 3 and 7):** yes, use the face of Part One's
