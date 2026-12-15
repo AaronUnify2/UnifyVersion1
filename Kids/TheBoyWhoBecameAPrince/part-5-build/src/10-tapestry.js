@@ -207,6 +207,23 @@ function tpBlock(x, y, w, h, dye = 'oat', k = 'a') {
   return tpShape(`M${x} ${y} L${x + w} ${y} L${x + w} ${y + h} L${x} ${y + h}Z`, dye, k, 3) +
     ln(x + w * .2, y + h * .3, x + w * .34, y + h * .3, TP.inkLight, 1.6) + ln(x + w * .6, y + h * .62, x + w * .78, y + h * .62, TP.inkLight, 1.6);
 }
+// Stones laid in courses, the joints staggered, filling the box from x0
+// to x1 and from top down to gy. Used by the store and the walls.
+function tpStones(x0, x1, top, gy, ch = 30) {
+  let s = '';
+  for (let row = 0, y = gy; y > top + 1; row++) {
+    const h = Math.min(ch, y - top), y0 = y - h;
+    let x = x0 - (row % 2 ? 26 : 0);
+    for (let i = 0; x < x1; i++) {
+      const bw = 52 + ((row * 7 + i * 5) % 3) * 8, a = Math.max(x, x0), b = Math.min(x + bw, x1);
+      if (b - a > 4) s += pth(`M${f(a)} ${f(y0)} L${f(b)} ${f(y0)} L${f(b)} ${f(y)} L${f(a)} ${f(y)}Z`, tpFill((row + i) % 3 ? 'oat' : 'oat1', (row + i) % 2 ? 'a' : 'b'), 0, 'none') +
+        pth(`M${f(a)} ${f(y0)} L${f(b)} ${f(y0)} L${f(b)} ${f(y)}`, 'none', 1.8, TP.inkLight);
+      x += bw;
+    }
+    y = y0;
+  }
+  return s;
+}
 // A sack of grain, tied at the neck. Foot at (0,0), about 46 × 56.
 function tpSack(w = 46, h = 56, dye = 'oat', tied = true) {
   // a plump body, wider at the bottom, gathered in at the neck

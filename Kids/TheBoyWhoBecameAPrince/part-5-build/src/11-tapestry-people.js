@@ -6,13 +6,14 @@
 
 // sp: H (height), skin, hair (a dye), tunic and hose (dyes), k (the angle
 //     of the tunic's stitches), trim (a dye for the hem), beard
-//     ('short' | 'long' | null, in the hair's dye unless beardDye),
-//     crown ('iron' | 'gold' | null), sleeves ('rolled' to show the
+//     ('short' | 'long' | 'square' | null, in the hair's dye unless
+//     beardDye), crown ('iron' | 'gold' | 'towers' | null; 'towers' is a
+//     band of little castle towers, in crownDye), sleeves ('rolled' to show the
 //     forearms), cap (a dye, for a little round cap), hairStyle ('shaggy'),
 //     thin (a narrower body), ragged (a torn hem), fur (a dye, for a
 //     shaggy cape over the shoulders).
 // o: arms ('down' | 'carry' | 'haul' | 'lift' | 'pick' | 'point' | 'give' |
-//    'dig' | 'creep' | 'shush' | 'clutch'), stride (0 standing, 1 a long
+//    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'beckon'), stride (0 standing, 1 a long
 //    step), lean (degrees forward), crouch (0 to 1, bending low), tiptoe
 //    (the back heel up), bend (degrees forward at the waist), eyes ('open' | 'shut' | 'big'), mouth ('smile' |
 //    'o' | 'line' | 'sad'), hold (drawn at the near hand), farHold (at the
@@ -40,7 +41,11 @@ function tpArms(sp, arms = 'down') {
     // a finger to the lips: shh!
     shush: [[-3, sy + 48, -1, sy + 86], [26, sy + 40, cx + r * 1.3, cy + r * .62]],
     // a hand on a rumbling tummy
-    clutch: [[-2, sy + 44, 8, wy + 6], [24, sy + 32, 22, wy + 2]]
+    clutch: [[-2, sy + 44, 8, wy + 6], [24, sy + 32, 22, wy + 2]],
+    // rubbing a sore nose
+    rub: [[-3, sy + 48, -1, sy + 86], [24, sy + 28, cx + r * 1.12, cy + r * .2]],
+    // a hand raised in front, calling someone in
+    beckon: [[-3, sy + 48, -1, sy + 86], [26, sy + 22, 50, sy - 8]]
   }[arms];
   return { S, far: POSE[0], near: POSE[1] };
 }
@@ -165,7 +170,11 @@ function tpHead(sp, cx, cy, r, o = {}) {
   }
   // the ear
   s += pth(`M${f(cx - r * .2)} ${f(cy - r * .08)} C${f(cx - r * .44)} ${f(cy - r * .12)} ${f(cx - r * .44)} ${f(cy + r * .3)} ${f(cx - r * .2)} ${f(cy + r * .28)}`, sp.skin, 2.4, TP.ink);
-  if (sp.beard) {
+  if (sp.beard === 'square') {
+    // a square-cut beard, flat along the bottom
+    const d = `M${f(cx - r * .3)} ${f(cy + r * .05)} L${f(cx - r * .3)} ${f(cy + r * 1.22)} L${f(cx + r * .9)} ${f(cy + r * 1.22)} L${f(cx + r * .98)} ${f(cy + r * .58)} L${f(cx + r * .86)} ${f(cy + r * .4)} C${f(cx + r * .56)} ${f(cy + r * .58)} ${f(cx + r * .22)} ${f(cy + r * .5)} ${f(cx + r * .02)} ${f(cy + r * .06)}Z`;
+    s += tpShape(d, sp.beardDye || sp.hair, 'c', 3);
+  } else if (sp.beard) {
     const low = sp.beard === 'long' ? 1.9 : 1.2;
     const d = `M${f(cx - r * .3)} ${f(cy + r * .05)} C${f(cx - r * .36)} ${f(cy + r * low)} ${f(cx + r * .5)} ${f(cy + r * (low + .2))} ${f(cx + r * .98)} ${f(cy + r * .58)} L${f(cx + r * .86)} ${f(cy + r * .4)} C${f(cx + r * .56)} ${f(cy + r * .58)} ${f(cx + r * .22)} ${f(cy + r * .5)} ${f(cx + r * .02)} ${f(cy + r * .06)}Z`;
     s += tpShape(d, sp.beardDye || sp.hair, 'c', 3);
@@ -182,7 +191,15 @@ function tpHead(sp, cx, cy, r, o = {}) {
   else if (m === 'smile') s += pth(`M${f(cx + r * .5)} ${f(cy + r * .42)} Q${f(cx + r * .66)} ${f(cy + r * .58)} ${f(cx + r * .84)} ${f(cy + r * .44)}`, 'none', 2.6, TP.ink);
   else s += ln(cx + r * .54, cy + r * .48, cx + r * .8, cy + r * .46, TP.ink, 2.6);
   if (sp.cap) s += tpShape(`M${f(cx - r * 1.02)} ${f(cy - r * .4)} C${f(cx - r * .9)} ${f(cy - r * 1.4)} ${f(cx + r * .8)} ${f(cy - r * 1.36)} ${f(cx + r * .84)} ${f(cy - r * .56)}Z`, sp.cap, 'c', 3);
-  if (sp.crown) {
+  if (sp.crown === 'towers') {
+    // a band with three little castle towers on it, like the walls
+    const dye = sp.crownDye || 'snow1';
+    s += tpShape(`M${f(cx - r * .96)} ${f(cy - r * .56)} L${f(cx + r * .8)} ${f(cy - r * .66)} L${f(cx + r * .76)} ${f(cy - r * 1.0)} L${f(cx - r * .92)} ${f(cy - r * .92)}Z`, dye, 'c', 3);
+    for (const px of [-.6, .06, .62]) {
+      const bx = cx + r * px, by = cy - r * (.94 + px * -.05), w2 = r * .2, th = r * .5, nk = r * .07;
+      s += tpShape(`M${f(bx - w2)} ${f(by)} L${f(bx - w2)} ${f(by - th)} L${f(bx - nk)} ${f(by - th)} L${f(bx - nk)} ${f(by - th + r * .14)} L${f(bx + nk)} ${f(by - th + r * .14)} L${f(bx + nk)} ${f(by - th)} L${f(bx + w2)} ${f(by - th)} L${f(bx + w2)} ${f(by)}Z`, dye, 'c', 2.4);
+    }
+  } else if (sp.crown) {
     const band = sp.crown === 'gold' ? 'weld' : 'walnut', pts = sp.crown === 'gold' ? 'weld' : 'weld1';
     s += tpShape(`M${f(cx - r * .96)} ${f(cy - r * .56)} L${f(cx + r * .8)} ${f(cy - r * .66)} L${f(cx + r * .76)} ${f(cy - r * 1.02)} L${f(cx - r * .92)} ${f(cy - r * .94)}Z`, band, 'c', 3);
     for (const px of [-.62, .06, .64]) {

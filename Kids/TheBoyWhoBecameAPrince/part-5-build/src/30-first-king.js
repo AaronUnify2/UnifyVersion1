@@ -31,22 +31,13 @@ const TP_RAIDERS = [
 // a great arched door, and a beam under the gable for hoisting sacks.
 // Bottom-left corner at (x0, gy); w wide. o.snow: snow on the roof, for
 // winter; o.glow: the doorway warm and bright, piled with sacks;
-// o.hoist: false to leave out the sack being hoisted.
+// o.hoist: false to leave out the sack being hoisted; o.beam: false to
+// leave out the hoist beam too.
 function tpStore(x0, gy, w = 330, o = {}) {
   const h = 210, x1 = x0 + w, top = gy - h, ridge = top - 150, door = x0 + w * .42;
   let s = '';
   // walls, course by course, the joints staggered
-  for (let row = 0, y = gy; y > top + 1; row++) {
-    const ch = Math.min(30, y - top), y0 = y - ch;
-    let x = x0 - (row % 2 ? 26 : 0);
-    for (let i = 0; x < x1; i++) {
-      const bw = 52 + ((row * 7 + i * 5) % 3) * 8, a = Math.max(x, x0), b = Math.min(x + bw, x1);
-      if (b - a > 4) s += pth(`M${f(a)} ${f(y0)} L${f(b)} ${f(y0)} L${f(b)} ${f(y)} L${f(a)} ${f(y)}Z`, tpFill((row + i) % 3 ? 'oat' : 'oat1', (row + i) % 2 ? 'a' : 'b'), 0, 'none') +
-        pth(`M${f(a)} ${f(y0)} L${f(b)} ${f(y0)} L${f(b)} ${f(y)}`, 'none', 1.8, TP.inkLight);
-      x += bw;
-    }
-    y = y0;
-  }
+  s += tpStones(x0, x1, top, gy);
   s += tpLine(`M${x0} ${gy} L${x0} ${top} L${x1} ${top} L${x1} ${gy}`, 3.8);
   // the roof: stone slates in rows
   const roof = `M${x0 - 26} ${top + 6} L${x0 + w * .16} ${ridge} L${x1 - w * .16} ${ridge} L${x1 + 26} ${top + 6}Z`;
@@ -68,7 +59,7 @@ function tpStore(x0, gy, w = 330, o = {}) {
   // a sack on a rope being hoisted up to the loft
   const wx = x1 - w * .22;
   s += tpShape(`M${f(wx)} ${f(top + 40)} L${f(wx + 38)} ${f(top + 40)} L${f(wx + 38)} ${f(top + 90)} L${f(wx)} ${f(top + 90)}Z`, 'walnut', 'c', 3);
-  s += tpShape(`M${f(wx - 6)} ${f(top + 16)} L${f(x1 + 66)} ${f(top + 16)} L${f(x1 + 66)} ${f(top + 28)} L${f(wx - 6)} ${f(top + 28)}Z`, 'walnut1', 'c', 3);
+  if (o.beam !== false) s += tpShape(`M${f(wx - 6)} ${f(top + 16)} L${f(x1 + 66)} ${f(top + 16)} L${f(x1 + 66)} ${f(top + 28)} L${f(wx - 6)} ${f(top + 28)}Z`, 'walnut1', 'c', 3);
   if (o.hoist !== false) {
     s += tpLimb(`M${f(x1 + 46)} ${f(top + 28)} L${f(x1 + 46)} ${f(top + 74)}`, 2, 'walnut');
     s += tpAt(x1 + 46, top + 126, tpSack(46, 56, 'oat1'), 1, .9);

@@ -47,10 +47,12 @@ const PAGES = [
 
   /* ---- the second king ---- */
   // page 6
-  { text: '“So the second king built great walls around the store, and the raiders bumped their noses on the stones.”', theme: 'engineer', margin: 'away', vig: () => vigSketch('A Wall, Cut in Half', 506),
+  { text: '“So the second king built great walls around the store, and the raiders bumped their noses on the stones.”', theme: 'engineer', margin: 'away', art: p5Page6, vig: p5Vig6,
+    taps: { bonk6: tapBonk6, peer6: tapPeer6 },
     note: 'Tapestry walls rising in a ring around the grain store and the cottages, built from stone carted down from the quarry in the hills (much bigger now), with the people safe inside and the raiders outside rubbing their noses. Tap a raider: he bonks his nose on the wall, wobbles, and rubs it. Beside it, the wall cut in half: a deep stone footing so nobody can dig underneath, thick walls too heavy to push over, and a walkway along the top where the guards keep watch.' },
   // page 7
-  { text: '“The raiders were still hungry. So the king made a deal: ‘Work for the kingdom, and you’ll never go hungry again.’”', theme: 'engineer', margin: 'away', vig: () => vigSketch('A Fair Deal', 507),
+  { text: '“The raiders were still hungry. So the king made a deal: ‘Work for the kingdom, and you’ll never go hungry again.’”', theme: 'engineer', margin: 'away', art: p5Page7, vig: p5Vig7,
+    taps: { beckon7: tapBeckon7, wow7: tapWow7 },
     note: 'The second king at the open gate, sacks of grain on one side and a heap of spades, hammers and buckets on the other, and the raiders peering in, very surprised. Beside it, the market balance: a sack of grain in one pan, and a spade and a hammer in the other, perfectly even, just like the prince’s deal with the robbers in Part Four, page 6.' },
   // page 8
   { text: '“The raiders dug in the king’s quarry, until one day, deep in the hill, a pick struck something that glittered: silver!”', theme: 'engineer', margin: 'away', vig: () => vigSketch('Metal Under the Ground', 508),

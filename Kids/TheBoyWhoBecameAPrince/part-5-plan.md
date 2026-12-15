@@ -5,9 +5,10 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3, 4 and 5, with their taps and second pictures (the map's first two
-stages on pages 3 and 5). Waiting for Aaron's review of pages 3 and 5;
-next, pages 6 and 7. The margin Boots is still the stand-in paw prints.
+pages 3 to 7, with their taps and second pictures. Pages 3 to 5 are on
+`main`; pages 6 and 7 (the walls and the deal, and the second king) are
+waiting for Aaron's review. Next, pages 8 and 9. The margin Boots is
+still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
