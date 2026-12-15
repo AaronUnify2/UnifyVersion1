@@ -245,7 +245,7 @@ function p4Balance(title, seed, o) {
   s += pan(-1, o.left) + pan(1, o.right);
   s += g(`translate(${px},${py}) rotate(${o.tip || 0})`, rct(-L - 12, -7, L * 2 + 24, 14, '#8a6038', 2, SEPIA, { rx: 5 }) + circ(-L, 0, 6, '#6d777e', 1.4, SEPIA) + circ(L, 0, 6, '#6d777e', 1.4, SEPIA) + pth('M-9 -6 L0 -38 L9 -6Z', '#9e2b2f', 1.8, SEPIA) + circ(0, 0, 8, GOLD, 1.8, SEPIA));
   s += pth(`M${px - 34} ${py - 32} Q${px} ${py - 52} ${px + 34} ${py - 32}`, 'none', 1.8, SEPIA) + ln(px, py - 46, px, py - 38, SEPIA, 2.4);
-  (o.labels || []).forEach((t, i) => { s += note(px + (i ? 1 : -1) * L, 408, t, 25, 'middle'); });
+  (o.labels || []).forEach((t, i) => { const k = i ? 1 : -1; s += note(px + k * L * Math.cos(a), py + k * L * Math.sin(a) + hang + (o.tip ? 72 : 84), t, 25, 'middle'); });
   return s;
 }
 // A made-up bed, seen from the side; its feet at 0, its middle at 0.

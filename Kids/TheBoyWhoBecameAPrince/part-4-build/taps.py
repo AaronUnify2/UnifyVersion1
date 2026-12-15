@@ -1,6 +1,8 @@
 # taps.py PAGE out_prefix [t1,t2,...] — tap each thing on a page, film it, and
 # check that everything goes back to where it started. (A difference only one
 # dot wide is the browser smoothing an edge another way, and doesn't count.)
+# A page that does something by itself first (its class starts with "pre") is
+# left to finish. Name some taps at the end to try only those: … t1,t2 key,key
 import asyncio, sys, io, pathlib
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from playwright.async_api import async_playwright
@@ -18,10 +20,14 @@ async def main():
             # everything that moves by itself held at its start
             await pg.evaluate('''()=>{document.getAnimations().forEach(a=>{if(a.effect.getTiming().iterations===Infinity){a.currentTime=0;a.pause()}})}''')
             return Image.open(io.BytesIO(await pg.screenshot(clip=clip))).convert('RGB')
-        await still(); await pg.wait_for_timeout(300); rows=[]
+        async def settle():
+            pre="()=>[...document.querySelector('.page.current').classList].some(c=>/^pre/.test(c))"
+            if await pg.evaluate(pre): await pg.wait_for_function('!('+pre+')()'); await pg.wait_for_timeout(2300)
+        if len(sys.argv)>4: keys=[k for k in keys if k in sys.argv[4].split(',')]
+        await settle(); await still(); await pg.wait_for_timeout(300); rows=[]
         for k in keys:
             # a fresh page for each, in case the last one left something switched on
-            await pg.evaluate('i=>{show(i);finishTurn()}',i); await pg.wait_for_timeout(700); await still(); await pg.wait_for_timeout(200)
+            await pg.evaluate('i=>{show(i);finishTurn()}',i); await pg.wait_for_timeout(700); await settle(); await still(); await pg.wait_for_timeout(200)
             before=await still()
             # a point that really hits this thing
             pt=await pg.evaluate('''k=>{const el=document.querySelector(`.page.current .pic [data-tap="${k}"]`),r=el.getBoundingClientRect();let hits=[];for(let a=0;a<=20;a++)for(let b=0;b<=20;b++){const x=r.x+r.width*a/20,y=r.y+r.height*b/20,t=document.elementFromPoint(x,y);const g=t&&t.closest&&t.closest('[data-tap]');if(g&&g.dataset.tap===k)hits.push([x,y])}if(!hits.length)return null;const mx=hits.reduce((s,h)=>s+h[0],0)/hits.length,my=hits.reduce((s,h)=>s+h[1],0)/hits.length;hits.sort((p,q)=>Math.hypot(p[0]-mx,p[1]-my)-Math.hypot(q[0]-mx,q[1]-my));const pic=document.querySelector('.page.current .pic svg').getBoundingClientRect();const xs=hits.map(h=>h[0]),ys=hits.map(h=>h[1]);return {p:hits[0],phone:[Math.round((Math.max(...xs)-Math.min(...xs))/pic.width*330),Math.round((Math.max(...ys)-Math.min(...ys))/pic.width*330)]}}''',k)

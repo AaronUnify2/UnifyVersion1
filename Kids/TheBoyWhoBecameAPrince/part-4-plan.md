@@ -313,12 +313,14 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** from Boots's height, looking up. The page opens on the seller standing. He swells in three jumps, one for each "grew", each hidden in a puff, until his head meets the ceiling beam.
 - **Second:** "The Foreman, Measured". The foreman and the ogre against a ladder of cat-lengths.
 - **Taps:** the ogre or Boots (gag); the ceiling beam creaks; the coins jump.
+- **As drawn:** as each puff bursts the words come up beside him, "he grew…", "and grew…", "and GREW!". Tapping his feet makes him do it all again. Boots measures 160 tall and the foreman 304, so the chart reads "2 cats" and "3½ cats!". The ogre only says "RAAAH!" for now; the gag comes last.
 
 **22. "One roar, and away he ran"**
 
 - **Picture:** side view. The ogre roars at the portrait, and its painted wig blows back a little. An inset shows the old lord trotting off down the road, clutching his books.
 - **Second:** "Clever and Strong". Page 6's balance, tipped: a pile of books in the "clever" pan, and a dashed outline marked "help" in the empty "strong" one.
 - **Taps:** the portrait trembles; the old lord drops a book and goes back for it.
+- **As drawn:** close in, with Boots standing on the table and pointing at the portrait. The mountain still has its trees in the round picture, because that was before the woodcutters came.
 
 **23. Too embarrassed to ask**
 

@@ -1,8 +1,8 @@
 # Part Four, "The Road North": handover
 
 For the Claude taking over as chief animator of Part Four. Written on
-15 December 2026, with pages 1 to 20 drawn (the whole road, and the first two in the ogre's house)
-and 21 to 31 still to do.
+15 December 2026, with pages 1 to 22 drawn (the whole road, and the first four in the ogre's house)
+and 23 to 31 still to do.
 
 ## 1. Where things stand
 
@@ -18,14 +18,15 @@ and 21 to 31 still to do.
 | Pages 13 and 14 | Done and sent to Aaron. He said carry on |
 | Pages 15 and 16 | Done and sent to Aaron. He saw page 16 (the rain) and asked for no changes |
 | Pages 17 and 18 | Done and sent to Aaron. He said to carry on |
-| Pages 19 and 20 | Done and sent to Aaron. He hasn't commented yet |
-| Pages 21 to 31 | Words and layout only. Each shows its picture note as a sketch |
+| Pages 19 and 20 | Done and sent to Aaron. He said to carry on |
+| Pages 21 and 22 | Done and sent to Aaron. He hasn't commented yet |
+| Pages 23 to 31 | Words and layout only. Each shows its picture note as a sketch |
 | Cover, Autumn page, end page | Sketches |
 | On the live site | Nothing. Part Four is only on the branch `part-4` |
 
 **No handover is needed for now.** Aaron decided on 15 December that the same
 Claude carries on, since it can push here itself. This file is kept up to date
-in case that changes. **Next: pages 21 and 22.** Aaron wants every page drawn before he reads it through with his son.
+in case that changes. **Next: pages 23 and 24.** Aaron wants every page drawn before he reads it through with his son.
 
 - The branch is **`part-4`**. `main` goes live within a minute or two of a
   push, so nothing unfinished goes there.
@@ -166,6 +167,7 @@ second picture you borrow. Part Three's drawings are already there to call.
 | `pawTrail`, `alongCurve` | Prints along a curve | 19 |
 | `windmillMill(o)`, `cuttersTent`, `campFire` | The windmill and the camp | 8 to 12 |
 | `muddyBoots4`, `bootsBehind4`, pose `coin420` | The foreman's boots on the table; Boots from behind | 19, 20, 31 |
+| `ogreRoarSide4`, `ogreArmAt`, `bigPuff4`, `runningLord4`, `BLOWN_LORD` | The ogre's head from the side, roaring; his arm from anywhere; a puff of smoke; the old lord running | 21, 22, 29 |
 | `manorHouse`, `manorGate`, `longRoom(o)`, `ogre`, `ogreHead`, `lion`, `mouse`, `lordPortrait` | The ogre's house and cast | 19 to 31 |
 | `FIELD_FARMER`, `FIELD_WIFE`, `FIELD_GIRL`, `FIELD_BOY`, `spade` | The muddy-field family | 13 to 17 |
 
@@ -231,7 +233,7 @@ the same angle.
 
 ## 9. Waiting on Aaron
 
-1. The go-ahead for pages 21 and 22.
+1. The go-ahead for pages 23 and 24.
 2. When Part Four should go live. He wants every page drawn first.
 3. Part Three's end page will need a link to Part Four, and the contents page
    a link in place of "coming soon". (The "seven parts" wording is done: it

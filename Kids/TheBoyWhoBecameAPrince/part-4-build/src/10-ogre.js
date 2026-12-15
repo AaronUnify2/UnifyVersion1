@@ -84,7 +84,11 @@ const OGRE_ARMS = {
   table: [[230, -262], [150, -176], 'fist']
 };
 function ogreArm(side, pose) {
-  const [e, h, kind] = OGRE_ARMS[pose], sx = side * 142, sy = -398, ex = side * e[0], ey = e[1], hx = side * h[0], hy = h[1];
+  const [e, h, kind] = OGRE_ARMS[pose];
+  return ogreArmAt(side, kind, [side * 142, -398], [side * e[0], e[1]], [side * h[0], h[1]]);
+}
+// The same arm from any shoulder, by any elbow, to any hand.
+function ogreArmAt(side, kind, [sx, sy], [ex, ey], [hx, hy]) {
   const S = OGRE.skin;
   // the bare forearm, and the burst sleeve down to the elbow
   let s = limb(`M${f(ex)} ${f(ey)} L${f(hx)} ${f(hy)}`, 46, S);
@@ -152,7 +156,7 @@ function ogreHead(o = {}) {
     const x = k * 25, y = -26;
     if (eyes === 'closed') s += pth(`M${x - 13} ${y} Q${x} ${y + 9} ${x + 13} ${y}`, 'none', 3.4);
     else {
-      const big = eyes === 'wide' ? 1.25 : 1, px = eyes === 'side' ? (o.look || -1) * 5 : 0, py = eyes === 'smug' ? 3 : 0;
+      const big = eyes === 'wide' ? 1.25 : 1, px = eyes === 'side' ? (o.look || -1) * 5 : 0, py = eyes === 'smug' ? 3 : eyes === 'side' ? o.down || 0 : 0;
       s += ell(x, y, 13 * big, 12 * big, '#f3edc8', 2.4) + circ(x + px, y + py, eyes === 'wide' ? 4 : 5.2, INK, 0, 'none') + circ(x + px + 1.8, y + py - 2, 1.6, '#fff', 0, 'none');
       if (eyes === 'smug' || eyes === 'side') s += pth(`M${x - 15} ${y + 1} Q${x} ${y - 20} ${x + 15} ${y + 1} Q${x} ${y - 5} ${x - 15} ${y + 1}Z`, OGRE.shade, 2);
       s += pth(`M${x - 9} ${y + 15} q9 5 18 0`, 'none', 1.6, OGRE.shade);

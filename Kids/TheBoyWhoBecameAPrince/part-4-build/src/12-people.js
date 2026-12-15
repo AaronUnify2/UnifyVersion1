@@ -49,8 +49,9 @@ const OLD_LORD = {
 const LORD_KIND = { eyes: 'open', brows: 'normal', mouth: 'smile', specs: true, old: true };
 
 // His portrait, hanging on the wall from a nail at 0,0: a gold frame w wide,
-// with his owl carved at the top. o.face: how he looks; o.wig: how far his
-// painted wig has been blown back (by a roar).
+// with his owl carved at the top. o.face: how he looks; o.who: him, or
+// BLOWN_LORD, his painted wig blown back by a roar.
+const BLOWN_LORD = Object.assign({}, OLD_LORD, { more: (cx, cy, r) => g(`translate(${f(-r * .42)},${f(-r * .3)}) rotate(-27 ${f(cx)} ${f(cy)})`, silverWig(cx, cy, r)) });
 let LP_USES = 0;
 function lordPortrait(w, o = {}) {
   const h = w * 1.26, id = 'lp' + (++LP_USES), k = w / 190;
@@ -62,7 +63,7 @@ function lordPortrait(w, o = {}) {
   pic += rct(-w / 2, h * .2, w, 4 * k, '#4a3420', 0, 'none');
   const r = rng(77), cols = ['#8e2f2a', '#2b4a8b', '#b8862f', '#6b3f7e', '#2f6b6b'];
   for (let x = -w * .42; x < w * .42;) { const bw = (7 + r() * 6) * k, bh = (18 + r() * 12) * k; pic += rct(x, h * .2 - bh, bw, bh, cols[Math.floor(r() * 5)], 1, '#2c2416'); x += bw; }
-  pic += g(`translate(0,${f(h * .52 + OLD_LORD.H * 1.36 * k)}) scale(${f(1.7 * k)})`, person(OLD_LORD, { face: o.face || LORD_KIND, arms: { L: 'book', R: 'book' }, between: g('translate(0,-150)', closedBook(44, 54, '#8e2f2a')) }));
+  pic += g(`translate(0,${f(h * .52 + OLD_LORD.H * 1.36 * k)}) scale(${f(1.7 * k)})`, person(o.who || OLD_LORD, { face: o.face || LORD_KIND, arms: { L: 'book', R: 'book' }, between: g('translate(0,-150)', closedBook(44, 54, '#8e2f2a')) }));
   q += `<g clip-path="url(#${id})">${pic}${rct(-w / 2, 0, w, h, 'rgba(90,60,20,.06)', 0, 'none')}</g>`;
   q += owlBadge(0, -4 * k, 1.5 * k);
   for (const [x, y] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) q += circ(x * (w / 2 - 6 * k), 6 * k + y * (h - 12 * k), 7 * k, GOLD, 1.8);

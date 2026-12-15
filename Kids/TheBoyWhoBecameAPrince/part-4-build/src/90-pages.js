@@ -120,10 +120,12 @@ const PAGES = [
     taps: { clink420: tapClink420, twirl420: tapTwirl420, candle420: tapCandle420, ears420: tapEars420 },
     note: 'The long room, seen over Boots’s shoulder: the sneaky seller at the far end of a long table behind walls of coins, one candle lit, and rain at the window.' },
   // page 21
-  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('The Foreman, Measured', 421),
+  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', art: p4Page21, vig: p4Vig21, cls: 'pre421', onShow: start421, robin: [1076, 332, 1, true],
+    taps: { roar421: tapRoar421, feet421: tapFeet421, beam421: tapBeam421, jump421: tapJump421, huh421: tapHuh421 },
     note: 'From Boots’s height, looking up: the foreman swollen into a huge, lumpy ogre, his coat bursting at the seams and his hat perched on top like a thimble; Boots looking up, unimpressed.' },
   // page 22
-  { text: '“Where is the lord of this house?” asked Boots. The ogre laughed. “He was clever, but he wasn’t strong. One roar, and away he ran!”', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('Clever and Strong', 422),
+  { text: '“Where is the lord of this house?” asked Boots. The ogre laughed. “He was clever, but he wasn’t strong. One roar, and away he ran!”', theme: 'manor', margin: 'sitBoots', art: p4Page22, vig: p4Vig22, robin: [1040, 100, 1, true],
+    taps: { frame422: tapFrame422, ran422: tapRan422, roar422: tapRoar422, ask422: tapAsk422 },
     note: 'The ogre roaring at the old lord’s crooked portrait, and in a round picture the old lord hurrying off down the road, clutching his books.' },
   // page 23
   { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'stand', vig: () => vigSketch('Who Do You Ask?', 423),
