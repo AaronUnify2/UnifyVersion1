@@ -214,10 +214,14 @@ function p5Page3() {
   win += tpHills([[560, 296], [740, 278], [920, 300], [1100, 272], [1220, 290]], 'snow1', 'a', 0, 33);
   win += tpHills([[560, 432], [760, 446], [980, 428], [1220, 450]], 'snow', 'b', 0, 34);
   win += tpBareBush(1150, 452, .9) + tpBareBush(700, 452, .8);
-  // the same three huts on each side; snow on the winter ones
-  const huts = [[150, 492], [290, 476], [440, 494]];
-  for (const [x, gy] of huts) sum += tpHut(x, gy);
-  for (const [x, gy] of huts) win += tpHut(x + 600, gy, { snow: true });
+  // the same three cottages on each side, the middle one further back.
+  // Summer: smoke from the chimneys, a fire lit for cooking. Winter: snow
+  // on the roofs, and no smoke: nothing left to cook
+  // (all turned the same way, so the chimneys are spread out and the
+  // last one is clear of the big tree)
+  const cots = [[300, 474, { flip: true, k: .84 }], [150, 494, { flip: true }], [452, 496, { flip: true }]];
+  for (const [x, gy, o] of cots) sum += tpCottage(x, gy, Object.assign({ smoke: true }, o));
+  for (const [x, gy, o] of cots) win += tpCottage(x + 600, gy, Object.assign({ snow: true }, o));
   // summer: the scratched patch, with thin little shoots
   sum += tpShape('M40 548 C180 532 380 536 560 552 L560 624 C380 612 180 610 40 628Z', 'walnut1', 'c', 3);
   for (let row = 0; row < 3; row++) {
@@ -307,7 +311,8 @@ function p5Page5() {
   // the far hills, where the raiders' little huts are, cold and bare
   const far = [[-20, 286], [140, 250], [300, 268], [470, 240], [640, 276], [820, 300], [1000, 284], [1220, 300]];
   s += tpHills(far, 'snow1', 'a', 0, 51);
-  for (const [x, gy] of [[130, 262], [300, 278], [470, 252]]) s += tpAt(x, gy, tpHut(0, 0, { snow: true }), 1, .42);
+  // (poor cottages: patched thatch, the window boarded, no smoke)
+  for (const [x, gy, flip] of [[130, 264, false], [300, 280, true], [470, 254, false]]) s += tpCottage(x, gy, { snow: true, poor: true, flip, k: .46 });
   s += tpBareBush(700, 296, .6) + tpBareBush(1170, 298, .6);
   // the long snowy hillside down to the river, and the valley floor
   const slope = [[-20, 360], [180, 372], [380, 418], [560, 482], [720, 548], [860, 596], [1000, 610], [1220, 612]];

@@ -35,7 +35,7 @@ const PAGES = [
   // page 3
   { text: '“Long, long ago, people here grew food by the river. But every winter, it ran out, and everyone went hungry.”', theme: 'river', margin: 'away', art: p5Page3, vig: p5Vig3,
     taps: { scritch3: tapScritch3, snow3: tapSnow3, tonk3: tapTonk3 },
-    note: 'Drawn like an old tapestry: a few huts in wild land by the river, with people scratching at the soil with sticks in summer, and the same huts deep in snow, with empty pots, in winter. Beside it, the empty map, with only the river and the hills.' },
+    note: 'Drawn like an old tapestry: a few thatched English cottages by the river, smoke from their chimneys and people scratching at the soil with sticks in summer; the same cottages deep in snow, no smoke, and empty pots, in winter. Beside it, the map of the land, with only the river, the hills and the first homes.' },
   // page 4
   { text: '“So the first king cut stone from the hills and built a grain store, and filled it every autumn with food for the winter.”', theme: 'harvest', margin: 'away', art: p5Page4, vig: p5Vig4,
     taps: { heft4: tapHeft4, block4: tapBlock4 },
@@ -43,12 +43,12 @@ const PAGES = [
   // page 5
   { text: '“But the people in the hills had no store. So every winter, hungry raiders came down to take the king’s grain.”', theme: 'harvest', margin: 'away', art: p5Page5, vig: p5Vig5,
     taps: { tummy5: tapTummy5, tiptoe5: tapTiptoe5 },
-    note: 'Tapestry raiders creeping down the snowy hills with empty sacks, thin and hungry, more sneaky than scary, all eyeing the one full store by the river. Beside it, the map, with hungry huts in the hills all around, the one full store by the river, and an arrow from every hill pointing at it.' },
+    note: 'Tapestry raiders creeping down the snowy hills with empty sacks, thin and hungry, more sneaky than scary, all eyeing the one full store by the river. Beside it, the map, with poor, hungry homes in the hills all around, the one full store by the river, and an arrow from every hill pointing at it.' },
 
   /* ---- the second king ---- */
   // page 6
   { text: '“So the second king built great walls around the store, and the raiders bumped their noses on the stones.”', theme: 'engineer', margin: 'away', vig: () => vigSketch('A Wall, Cut in Half', 506),
-    note: 'Tapestry walls rising in a ring around the grain store and the huts, built from stone carted down from the quarry in the hills (much bigger now), with the people safe inside and the raiders outside rubbing their noses. Tap a raider: he bonks his nose on the wall, wobbles, and rubs it. Beside it, the wall cut in half: a deep stone footing so nobody can dig underneath, thick walls too heavy to push over, and a walkway along the top where the guards keep watch.' },
+    note: 'Tapestry walls rising in a ring around the grain store and the cottages, built from stone carted down from the quarry in the hills (much bigger now), with the people safe inside and the raiders outside rubbing their noses. Tap a raider: he bonks his nose on the wall, wobbles, and rubs it. Beside it, the wall cut in half: a deep stone footing so nobody can dig underneath, thick walls too heavy to push over, and a walkway along the top where the guards keep watch.' },
   // page 7
   { text: '“The raiders were still hungry. So the king made a deal: ‘Work for the kingdom, and you’ll never go hungry again.’”', theme: 'engineer', margin: 'away', vig: () => vigSketch('A Fair Deal', 507),
     note: 'The second king at the open gate, sacks of grain on one side and a heap of spades, hammers and buckets on the other, and the raiders peering in, very surprised. Beside it, the market balance: a sack of grain in one pan, and a spade and a hammer in the other, perfectly even, just like the prince’s deal with the robbers in Part Four, page 6.' },

@@ -83,10 +83,12 @@ function p5MapRiver(isNew, springs = true) {
   return s;
 }
 function p5MapPath(pts) { return p5MPath(pts); }
-// A tiny round hut with a pointed roof, for the map. Foot at (x, y).
+// A tiny cottage for the map: a low wall under a thatched roof. Foot at
+// (x, y).
 function p5MapHut(x, y, isNew, k = 1) {
-  return pth(`M${f(x - 6 * k)} ${f(y)} L${f(x - 6 * k)} ${f(y - 6 * k)} L${f(x + 6 * k)} ${f(y - 6 * k)} L${f(x + 6 * k)} ${f(y)}Z`, p5Ink(isNew, '#a87d53'), 1.2, SEPIA) +
-    pth(`M${f(x - 9 * k)} ${f(y - 5 * k)} L${f(x)} ${f(y - 17 * k)} L${f(x + 9 * k)} ${f(y - 5 * k)}Z`, p5Ink(isNew, '#e0c068'), 1.2, SEPIA);
+  return pth(`M${f(x - 7 * k)} ${f(y)} L${f(x - 7 * k)} ${f(y - 6 * k)} L${f(x + 7 * k)} ${f(y - 6 * k)} L${f(x + 7 * k)} ${f(y)}Z`, p5Ink(isNew, '#f2e8d0'), 1.2, SEPIA) +
+    pth(`M${f(x - 10 * k)} ${f(y - 4 * k)} Q${f(x - 9 * k)} ${f(y - 12 * k)} ${f(x - 4 * k)} ${f(y - 14 * k)} L${f(x + 4 * k)} ${f(y - 14 * k)} Q${f(x + 9 * k)} ${f(y - 12 * k)} ${f(x + 10 * k)} ${f(y - 4 * k)}Z`, p5Ink(isNew, '#e0c068'), 1.2, SEPIA) +
+    pth(`M${f(x + 2 * k)} ${f(y)} L${f(x + 2 * k)} ${f(y - 4 * k)} L${f(x + 5 * k)} ${f(y - 4 * k)} L${f(x + 5 * k)} ${f(y)}Z`, p5Ink(isNew, '#8a6040'), 0, 'none');
 }
 // The first store, for the map: a stone barn with a steep roof.
 function p5MapStore(x, y, isNew) {
@@ -143,11 +145,11 @@ function p5KingdomMap(stage) {
     s += haloNote(64, 150, 'the mountains', 22) + haloNote(250, 382, 'the river', 22);
     s += haloNote(...p5M(720, 712), 'springs', 22) + haloNote(...p5M(40, 470), 'the forest', 22);
     s += haloNote(...p5M(820, 790), 'the hills', 22) + haloNote(...p5M(16, 276), '← to the sea', 20);
-    s += haloNote(...p5M(760, 516), 'the first huts', 20);
+    s += p5MapLabel(...p5M(760, 564), 'the first homes', 20);
   }
   if (at(1)) {
     const [sx, sy] = p5M(...P5_STORE);
-    s += p5MapLabel(sx - 22, sy + 6, 'the store', 22, 'end') + p5MapLabel(548, 362, 'hungry huts', 22, 'end');
+    s += p5MapLabel(sx - 22, sy + 6, 'the store', 22, 'end') + p5MapLabel(548, 362, 'hungry homes', 22, 'end');
     s += p5MapLabel(...p5M(640, 762), 'quarry', 20, 'middle');
   }
   return s;

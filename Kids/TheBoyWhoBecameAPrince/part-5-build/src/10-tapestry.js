@@ -18,9 +18,12 @@ const TP = {
   sage: ['#62804a', '#a6b97c'],
   oat: ['#e2cfa4', '#c4ab78'],
   // undyed white wool, for snow and ice, with a grey-blue for its shadows
-  snow: ['#f8f5ec', '#d9dfe2']
+  snow: ['#f8f5ec', '#d9dfe2'],
+  // lime-wash, for the cottage walls: a warm white, so they still show up
+  // against the snow
+  lime: ['#f2e8d0', '#e1d3b2']
 };
-const TP_DYES = ['madder', 'woad', 'weld', 'walnut', 'sage', 'oat', 'snow'];
+const TP_DYES = ['madder', 'woad', 'weld', 'walnut', 'sage', 'oat', 'snow', 'lime'];
 // Skin, in three tones, so the people of long ago are all sorts.
 const TP_SKIN = ['#f0d6b4', '#d8a274', '#a46c45'];
 const TP_TOP = 58, TP_BOTTOM = 742;
@@ -221,45 +224,99 @@ function tpStook(x, gy, k = 1) {
 
 /* ---------- long ago: huts, pots, snow and the seasons ---------- */
 
-// A round hut of woven sticks and mud with a tall thatched roof, as the
-// first people built them. Foot of the wall centred at (x, gy).
-// o.snow: snow on the roof and heaped round the wall; o.door: 'left' to
-// put the door on the left.
-function tpHut(x, gy, o = {}) {
-  const w = 58, wh = 66, eave = gy - wh + 8, top = gy - wh - 96, dx = o.door === 'left' ? -1 : 1;
+// An English cottage: lime-washed walls under a deep thatched roof that
+// comes down low, with a ridge cut in points along the top, an eyebrow
+// window in the thatch, a plank door, and a chimney. Foot at (x, gy); the
+// door is on the right (o.flip puts it on the left). o.k: its size.
+// o.smoke: a wisp from the chimney (a fire lit). o.snow: snow on the roof
+// and heaped round the walls. o.poor: a poor cottage, for the people in
+// the hills: patched, sagging thatch with ragged eaves, no eyebrow window
+// and no fancy ridge, a crack in the wall and the window boarded up.
+function tpCottage(x, gy, o = {}) {
+  // w: half the wall's length; ov: how far the thatch hangs past the wall;
+  // rw: half the ridge; ex: the middle of the eyebrow window
+  const w = 84, ov = 16, rw = 50, ex = -6, poor = !!o.poor;
+  const E = w + ov, eave = -48, rid = -128;
   let s = '';
-  // the wall, with the weave of the sticks showing
-  const wall = `M${x - w} ${gy} L${x - w + 3} ${eave} L${x + w - 3} ${eave} L${x + w} ${gy}Z`;
-  s += tpShape(wall, 'walnut1', 'b', 3.2);
-  for (let k = 1; k < 4; k++) {
-    const y = gy - k * wh / 4;
-    s += pth(`M${x - w + 4} ${f(y)} Q${x - w / 2} ${f(y - 6)} ${x} ${f(y)} T${x + w - 4} ${f(y)}`, 'none', 2, TP.inkLight);
+  // the chimney first, so the thatch covers its foot
+  const cx = 64, ct = poor ? -150 : -162;
+  s += tpShape(`M${cx - 10} -100 L${cx - 9} ${ct} L${cx + 9} ${ct} L${cx + 10} -100Z`, 'oat', 'c', 2.8);
+  s += pth(`M${cx - 9} ${ct + 14} L${cx + 9} ${ct + 14}M${cx - 9} ${ct + 28} L${cx + 9} ${ct + 28}`, 'none', 1.6, TP.inkLight);
+  if (!poor) s += tpShape(`M${cx - 13} ${ct} L${cx - 13} ${ct - 7} L${cx + 13} ${ct - 7} L${cx + 13} ${ct}Z`, 'walnut', 'c', 2.4);
+  const cTop = poor ? ct : ct - 7;
+  if (o.snow) s += tpShape(`M${cx - (poor ? 11 : 15)} ${cTop + 1} Q${cx} ${cTop - 12} ${cx + (poor ? 11 : 15)} ${cTop + 1}Z`, 'snow', 'a', 2.2);
+  if (o.smoke && !o.snow) {
+    // a curl of smoke, drifting off
+    const t = cTop - 2;
+    s += tpShape(`M${cx - 5} ${t} C${cx - 14} ${t - 18} ${cx + 8} ${t - 28} ${cx - 2} ${t - 44} C${cx - 8} ${t - 56} ${cx + 16} ${t - 66} ${cx + 26} ${t - 72} C${cx + 22} ${t - 60} ${cx + 6} ${t - 54} ${cx + 10} ${t - 42} C${cx + 18} ${t - 28} ${cx - 2} ${t - 18} ${cx + 5} ${t}Z`, 'snow1', 'c', 2);
   }
-  // the low doorway, dark inside
-  const dc = x + dx * w * .32;
-  s += tpShape(`M${f(dc - 17)} ${gy} L${f(dc - 17)} ${gy - 34} Q${f(dc)} ${gy - 54} ${f(dc + 17)} ${gy - 34} L${f(dc + 17)} ${gy}Z`, 'walnut', 'c', 3);
-  // the thatch: a tall cone with a ragged fringe at the bottom
-  let fringe = '';
-  for (let i = 0, n = 9; i <= n; i++) {
-    const xx = x + w + 16 - i * (2 * w + 32) / n;
-    fringe += ` L${f(xx)} ${f(eave + (i % 2 ? 12 : 4))}`;
+  // the walls
+  s += tpShape(`M${-w} 0 L${-w + 2} -60 L${w - 2} -60 L${w} 0Z`, 'lime', 'b', 3.2);
+  // the bit of wall that shows under the eyebrow in the thatch
+  if (!poor) s += pth(`M${ex - 16} ${eave} L${ex - 16} ${eave - 32} L${ex + 16} ${eave - 32} L${ex + 16} ${eave}Z`, tpFill('lime', 'b'), 0, 'none');
+  // the windows downstairs, with their sills; boarded up in a poor cottage
+  for (const wx of [-56, ex]) {
+    s += tpShape(`M${wx - 14} -38 L${wx - 14} -16 L${wx + 14} -16 L${wx + 14} -38Z`, poor ? 'walnut' : (o.glow ? 'weld1' : 'woad'), 'a', 2.6);
+    if (poor) s += tpLimb(`M${wx - 17} -34 L${wx + 17} -20`, 3, 'oat') + tpLimb(`M${wx - 17} -20 L${wx + 17} -34`, 3, 'oat');
+    else s += pth(`M${wx} -38 L${wx} -16 M${wx - 14} -27 L${wx + 14} -27`, 'none', 2, TP.ink);
+    s += tpLimb(`M${wx - 18} -14 L${wx + 18} -14`, 2.6, 'walnut');
   }
-  const roof = `M${x} ${top} Q${x + w * .7} ${f(top + 40)} ${x + w + 16} ${eave + 4}${fringe} Q${x - w * .7} ${f(top + 40)} ${x} ${top}Z`;
+  // the plank door, with its latch
+  const d0 = 26, d1 = 58;
+  s += tpShape(`M${d0} 0 L${d0} -34 Q${(d0 + d1) / 2} -46 ${d1} -34 L${d1} 0Z`, 'walnut', 'c', 3);
+  s += pth(`M${d0 + 11} -1 L${d0 + 11} -39 M${d1 - 11} -1 L${d1 - 11} -39`, 'none', 1.6, TP.inkLight) + circ(d0 + 5, -18, 2.4, TP.weld[0], 1.2, TP.ink);
+  if (poor) s += tpLine('M-32 -58 L-28 -47 L-34 -37 L-29 -26', 1.8);
+  // the thatch. Its bottom edge: smooth and rolled, rising over the
+  // eyebrow window; or, on a poor cottage, ragged
+  let edge;
+  if (poor) {
+    edge = '';
+    for (let i = 0, n = 20; i <= n; i++) edge += ` L${f(E - 4 - i * (2 * E - 8) / n)} ${i % 2 ? eave + 8 : eave - 1}`;
+  } else {
+    edge = ` L${ex + 26} ${eave + 4} C${ex + 14} ${eave + 4} ${ex + 14} ${eave - 28} ${ex} ${eave - 28} C${ex - 14} ${eave - 28} ${ex - 14} ${eave + 4} ${ex - 26} ${eave + 4} L${-E + 4} ${eave + 4}`;
+  }
+  const top = poor ? `Q0 ${rid + 10} ${rw} ${rid}` : `Q0 ${rid - 6} ${rw} ${rid}`;
+  const roof = `M${-E + 4} ${eave + 4} Q${-E - 4} ${eave + 4} ${-E} ${eave - 8} C${-E + 6} ${rid + 40} ${-rw - 24} ${rid} ${-rw} ${rid} ${top} C${rw + 24} ${rid} ${E - 6} ${rid + 40} ${E} ${eave - 8} Q${E + 4} ${eave + 4} ${E - 4} ${eave + 4}${edge}Z`;
   s += tpShape(roof, 'weld1', 'c', 3.4);
-  for (const t of [-.5, 0, .5]) s += pth(`M${x} ${top + 6} Q${f(x + t * w * .7)} ${f(top + 46)} ${f(x + t * (w + 10))} ${eave}`, 'none', 2, tpDarker(TP.weld[1], .35));
-  // a little tuft of thatch at the very top
-  s += tpShape(`M${x - 6} ${top + 4} L${x - 10} ${top - 12} L${x} ${top - 4} L${x + 10} ${top - 12} L${x + 6} ${top + 4}Z`, 'weld1', 'c', 2.4);
+  const straw = tpDarker(TP.weld[1], .35);
+  // the straw, laid from the ridge down to the eaves
+  for (const [x0, x1] of [[-56, -88], [-36, -62], [-18, -34], [10, 24], [28, 52], [46, 80]]) {
+    s += pth(`M${x0} ${rid + 6} Q${f((x0 + x1) / 2 + (x1 < 0 ? -4 : 4))} ${f((rid + eave) / 2)} ${x1} ${eave - 6}`, 'none', 2, straw);
+  }
+  if (!poor) {
+    // the thick rolled edge of the thatch
+    s += pth(`M${-E + 2} ${eave - 6} L${ex - 26} ${eave - 6} C${ex - 16} ${eave - 6} ${ex - 16} ${eave - 38} ${ex} ${eave - 38} C${ex + 16} ${eave - 38} ${ex + 16} ${eave - 6} ${ex + 26} ${eave - 6} L${E - 2} ${eave - 6}`, 'none', 2, straw);
+    // the eyebrow window
+    s += tpShape(`M${ex - 10} ${eave} L${ex - 10} ${eave - 10} Q${ex} ${eave - 22} ${ex + 10} ${eave - 10} L${ex + 10} ${eave}Z`, o.glow ? 'weld1' : 'woad', 'a', 2.2);
+    if (!o.snow) {
+      // the ridge, cut in points, pinned with crossed rods
+      let zig = '';
+      for (let i = 0, n = 13; i <= n; i++) zig += ` L${f(rw + 4 - i * (2 * rw + 8) / n)} ${i % 2 ? rid + 14 : rid + 6}`;
+      s += tpShape(`M${-rw - 6} ${rid + 2} Q0 ${rid - 10} ${rw + 6} ${rid + 2}${zig}Z`, 'weld', 'a', 2.6);
+      for (let xx = -40; xx <= 40; xx += 13.3) s += pth(`M${f(xx - 4)} ${rid - 1} L${f(xx + 4)} ${rid + 7} M${f(xx + 4)} ${rid - 1} L${f(xx - 4)} ${rid + 7}`, 'none', 1.6, TP.walnut[0]);
+    }
+  } else {
+    // ragged patches of newer straw on the old thatch
+    s += tpShape(`M-70 -96 L-58 -110 L-40 -106 L-34 -88 L-46 -78 L-66 -82Z`, 'oat1', 'c', 2.2);
+    s += tpShape(`M20 -98 L38 -104 L52 -92 L48 -72 L30 -68 L18 -80Z`, 'oat1', 'c', 2.2);
+    s += pth('M-60 -104 L-58 -84M-50 -106 L-48 -82M30 -98 L31 -74M40 -100 L40 -72', 'none', 1.4, tpDarker(TP.oat[1], .3));
+  }
   if (o.snow) {
-    // a thick cap of snow on the roof, and snow heaped round the wall
-    s += tpShape(`M${x} ${top - 6} C${x + w * .5} ${f(top + 10)} ${x + w * .9} ${f(top + 56)} ${x + w + 12} ${f(eave - 2)} C${x + w * .7} ${f(eave - 18)} ${x + w * .4} ${f(eave - 4)} ${x + w * .2} ${f(eave - 20)} C${x} ${f(eave - 8)} ${x - w * .3} ${f(eave - 22)} ${x - w * .5} ${f(eave - 8)} C${x - w * .7} ${f(eave - 16)} ${x - w - 4} ${f(eave - 4)} ${x - w - 12} ${f(eave - 2)} C${x - w * .9} ${f(top + 56)} ${x - w * .5} ${f(top + 10)} ${x} ${top - 6}Z`, 'snow', 'a', 3);
+    // a thick cap of snow over the roof, its edge hanging in drips, with
+    // the thatch showing below it
+    const lo = poor ? -66 : -90, hi = lo - 12;
+    let drip = '';
+    for (let i = 0, n = 14; i <= n; i++) drip += ` L${f(E - 4 - i * (2 * E - 8) / n)} ${i % 2 ? hi : lo}`;
+    const capTop = poor ? `Q0 ${rid + 4} ${rw} ${rid - 6}` : `Q0 ${rid - 12} ${rw} ${rid - 6}`;
+    s += tpShape(`M${-E + 4} ${lo} C${-E + 6} ${rid + 34} ${-rw - 24} ${rid - 6} ${-rw} ${rid - 6} ${capTop} C${rw + 24} ${rid - 6} ${E - 6} ${rid + 34} ${E - 4} ${lo}${drip}Z`, 'snow', 'a', 3);
     // the heaps have a stitched top edge only, so they melt into the snow
     // on the ground
-    const heapL = `M${x - w - 22} ${gy + 4} C${x - w - 10} ${gy - 18} ${x - w + 16} ${gy - 16} ${f(dc - 20)} ${gy - 6}`;
-    const heapR = `M${f(dc + 20)} ${gy - 8} C${x + w - 6} ${gy - 18} ${x + w + 14} ${gy - 14} ${x + w + 24} ${gy + 4}`;
-    s += pth(`${heapL} L${f(dc - 20)} ${gy + 6} L${x - w - 22} ${gy + 6}Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapL, 2.6);
-    s += pth(`${heapR} L${x + w + 24} ${gy + 6} L${f(dc + 20)} ${gy + 6}Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapR, 2.6);
+    const heapL = `M${-w - 22} 4 C${-w - 10} -18 ${-w + 16} -16 ${d0 - 4} -6`;
+    const heapR = `M${d1 + 4} -8 C${w - 6} -18 ${w + 14} -14 ${w + 24} 4`;
+    s += pth(`${heapL} L${d0 - 4} 6 L${-w - 22} 6Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapL, 2.6);
+    s += pth(`${heapR} L${w + 24} 6 L${d1 + 4} 6Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapR, 2.6);
   }
-  return s;
+  return tpAt(x, gy, s, o.flip ? -1 : 1, o.k || 1);
 }
 // A clay pot. Foot at (0,0). o.empty: you can see it is empty (dark
 // inside); o.tipped: lying on its side; o.full: heaped with grain.

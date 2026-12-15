@@ -231,9 +231,10 @@ the tapestry, he is a woven robin.
 ### The first king: pages 3 to 5 (border: reeds, then sheaves)
 
 **3. Long, long ago**
-- **Picture:** one tapestry in two halves. In summer, a few huts by the
-  river and people scratching at the soil with sticks. In winter, the same
-  huts deep in snow, with empty pots.
+- **Picture:** one tapestry in two halves. In summer, a few thatched
+  English cottages by the river, smoke from their chimneys, and people
+  scratching at the soil with sticks. In winter, the same cottages deep in
+  snow, no smoke, with empty pots.
 - **Second, "The Land, Long Ago":** the map at its first stage. Only the
   river, the hills, the mountain and the forest. No city and no lake: the
   river rises from springs in the southern hills.
@@ -258,7 +259,7 @@ the tapestry, he is a woven robin.
 - **Picture:** thin raiders creeping down snowy hills with empty sacks, all
   eyeing the one full store.
 - **Second, "Everyone Wants the Store":** the map's second stage. The store
-  by the river (where the tower will stand), hungry huts on every hill, and
+  by the river (where the tower will stand), poor, hungry homes on every hill, and
   an arrow from each hill to the store. The quarry is a small notch in the
   southern hills.
 - **Taps:** a tummy rumbles ("grrumble"); a raider tiptoes and freezes.
@@ -266,7 +267,7 @@ the tapestry, he is a woven robin.
 ### The second king: pages 6 to 13 (border: stones, then coins)
 
 **6. The walls**
-- **Picture:** walls rising round the store and the huts, built from stone
+- **Picture:** walls rising round the store and the cottages, built from stone
   from a much bigger quarry. The raiders are outside, rubbing their noses.
 - **Second, "A Wall, Cut in Half":**
   - a deep stone footing below the ground line, a thick wall and a walkway
@@ -516,7 +517,7 @@ Part One brief's.
 | Stage | Page | What's new, in colour |
 | --- | --- | --- |
 | 0 | 3 | The river, the southern hills with their springs, the mountain and the forest |
-| 1 | 5 | The store by the river, the hungry huts on the hills with their arrows, and a notch of a quarry |
+| 1 | 5 | The store by the river, the hungry homes on the hills with their arrows, and a notch of a quarry |
 | 2 | 12 | The walls, the farms outside them, the first noble houses and thin golden chains |
 | 3 | 19 | The tower, the Great Lake where the quarry was, and farms to the mountains |
 | 4 | 21 | The golden chains, linking every farm |
@@ -703,3 +704,9 @@ Each belongs to another Claude, so nothing changes until Aaron says so.
    Google Doc.
 7. **How to work:** two pages at a time, thoroughly, aiming to get each
    pair right first time.
+8. **The homes:** English cottages, not round huts: lime-washed walls
+   under a deep thatched roof with a cut ridge, an eyebrow window, a plank
+   door and a chimney (`tpCottage` in `part-5-build/src/10-tapestry.js`).
+   The people in the hills have poorer ones: patched, sagging thatch with
+   ragged eaves, the windows boarded up, and no smoke. On the maps they
+   are tiny cottages, labelled "the first homes" and "hungry homes".

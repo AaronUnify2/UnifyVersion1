@@ -2005,9 +2005,12 @@ const TP = {
   sage: ['#62804a', '#a6b97c'],
   oat: ['#e2cfa4', '#c4ab78'],
   // undyed white wool, for snow and ice, with a grey-blue for its shadows
-  snow: ['#f8f5ec', '#d9dfe2']
+  snow: ['#f8f5ec', '#d9dfe2'],
+  // lime-wash, for the cottage walls: a warm white, so they still show up
+  // against the snow
+  lime: ['#f2e8d0', '#e1d3b2']
 };
-const TP_DYES = ['madder', 'woad', 'weld', 'walnut', 'sage', 'oat', 'snow'];
+const TP_DYES = ['madder', 'woad', 'weld', 'walnut', 'sage', 'oat', 'snow', 'lime'];
 // Skin, in three tones, so the people of long ago are all sorts.
 const TP_SKIN = ['#f0d6b4', '#d8a274', '#a46c45'];
 const TP_TOP = 58, TP_BOTTOM = 742;
@@ -2208,45 +2211,99 @@ function tpStook(x, gy, k = 1) {
 
 /* ---------- long ago: huts, pots, snow and the seasons ---------- */
 
-// A round hut of woven sticks and mud with a tall thatched roof, as the
-// first people built them. Foot of the wall centred at (x, gy).
-// o.snow: snow on the roof and heaped round the wall; o.door: 'left' to
-// put the door on the left.
-function tpHut(x, gy, o = {}) {
-  const w = 58, wh = 66, eave = gy - wh + 8, top = gy - wh - 96, dx = o.door === 'left' ? -1 : 1;
+// An English cottage: lime-washed walls under a deep thatched roof that
+// comes down low, with a ridge cut in points along the top, an eyebrow
+// window in the thatch, a plank door, and a chimney. Foot at (x, gy); the
+// door is on the right (o.flip puts it on the left). o.k: its size.
+// o.smoke: a wisp from the chimney (a fire lit). o.snow: snow on the roof
+// and heaped round the walls. o.poor: a poor cottage, for the people in
+// the hills: patched, sagging thatch with ragged eaves, no eyebrow window
+// and no fancy ridge, a crack in the wall and the window boarded up.
+function tpCottage(x, gy, o = {}) {
+  // w: half the wall's length; ov: how far the thatch hangs past the wall;
+  // rw: half the ridge; ex: the middle of the eyebrow window
+  const w = 84, ov = 16, rw = 50, ex = -6, poor = !!o.poor;
+  const E = w + ov, eave = -48, rid = -128;
   let s = '';
-  // the wall, with the weave of the sticks showing
-  const wall = `M${x - w} ${gy} L${x - w + 3} ${eave} L${x + w - 3} ${eave} L${x + w} ${gy}Z`;
-  s += tpShape(wall, 'walnut1', 'b', 3.2);
-  for (let k = 1; k < 4; k++) {
-    const y = gy - k * wh / 4;
-    s += pth(`M${x - w + 4} ${f(y)} Q${x - w / 2} ${f(y - 6)} ${x} ${f(y)} T${x + w - 4} ${f(y)}`, 'none', 2, TP.inkLight);
+  // the chimney first, so the thatch covers its foot
+  const cx = 64, ct = poor ? -150 : -162;
+  s += tpShape(`M${cx - 10} -100 L${cx - 9} ${ct} L${cx + 9} ${ct} L${cx + 10} -100Z`, 'oat', 'c', 2.8);
+  s += pth(`M${cx - 9} ${ct + 14} L${cx + 9} ${ct + 14}M${cx - 9} ${ct + 28} L${cx + 9} ${ct + 28}`, 'none', 1.6, TP.inkLight);
+  if (!poor) s += tpShape(`M${cx - 13} ${ct} L${cx - 13} ${ct - 7} L${cx + 13} ${ct - 7} L${cx + 13} ${ct}Z`, 'walnut', 'c', 2.4);
+  const cTop = poor ? ct : ct - 7;
+  if (o.snow) s += tpShape(`M${cx - (poor ? 11 : 15)} ${cTop + 1} Q${cx} ${cTop - 12} ${cx + (poor ? 11 : 15)} ${cTop + 1}Z`, 'snow', 'a', 2.2);
+  if (o.smoke && !o.snow) {
+    // a curl of smoke, drifting off
+    const t = cTop - 2;
+    s += tpShape(`M${cx - 5} ${t} C${cx - 14} ${t - 18} ${cx + 8} ${t - 28} ${cx - 2} ${t - 44} C${cx - 8} ${t - 56} ${cx + 16} ${t - 66} ${cx + 26} ${t - 72} C${cx + 22} ${t - 60} ${cx + 6} ${t - 54} ${cx + 10} ${t - 42} C${cx + 18} ${t - 28} ${cx - 2} ${t - 18} ${cx + 5} ${t}Z`, 'snow1', 'c', 2);
   }
-  // the low doorway, dark inside
-  const dc = x + dx * w * .32;
-  s += tpShape(`M${f(dc - 17)} ${gy} L${f(dc - 17)} ${gy - 34} Q${f(dc)} ${gy - 54} ${f(dc + 17)} ${gy - 34} L${f(dc + 17)} ${gy}Z`, 'walnut', 'c', 3);
-  // the thatch: a tall cone with a ragged fringe at the bottom
-  let fringe = '';
-  for (let i = 0, n = 9; i <= n; i++) {
-    const xx = x + w + 16 - i * (2 * w + 32) / n;
-    fringe += ` L${f(xx)} ${f(eave + (i % 2 ? 12 : 4))}`;
+  // the walls
+  s += tpShape(`M${-w} 0 L${-w + 2} -60 L${w - 2} -60 L${w} 0Z`, 'lime', 'b', 3.2);
+  // the bit of wall that shows under the eyebrow in the thatch
+  if (!poor) s += pth(`M${ex - 16} ${eave} L${ex - 16} ${eave - 32} L${ex + 16} ${eave - 32} L${ex + 16} ${eave}Z`, tpFill('lime', 'b'), 0, 'none');
+  // the windows downstairs, with their sills; boarded up in a poor cottage
+  for (const wx of [-56, ex]) {
+    s += tpShape(`M${wx - 14} -38 L${wx - 14} -16 L${wx + 14} -16 L${wx + 14} -38Z`, poor ? 'walnut' : (o.glow ? 'weld1' : 'woad'), 'a', 2.6);
+    if (poor) s += tpLimb(`M${wx - 17} -34 L${wx + 17} -20`, 3, 'oat') + tpLimb(`M${wx - 17} -20 L${wx + 17} -34`, 3, 'oat');
+    else s += pth(`M${wx} -38 L${wx} -16 M${wx - 14} -27 L${wx + 14} -27`, 'none', 2, TP.ink);
+    s += tpLimb(`M${wx - 18} -14 L${wx + 18} -14`, 2.6, 'walnut');
   }
-  const roof = `M${x} ${top} Q${x + w * .7} ${f(top + 40)} ${x + w + 16} ${eave + 4}${fringe} Q${x - w * .7} ${f(top + 40)} ${x} ${top}Z`;
+  // the plank door, with its latch
+  const d0 = 26, d1 = 58;
+  s += tpShape(`M${d0} 0 L${d0} -34 Q${(d0 + d1) / 2} -46 ${d1} -34 L${d1} 0Z`, 'walnut', 'c', 3);
+  s += pth(`M${d0 + 11} -1 L${d0 + 11} -39 M${d1 - 11} -1 L${d1 - 11} -39`, 'none', 1.6, TP.inkLight) + circ(d0 + 5, -18, 2.4, TP.weld[0], 1.2, TP.ink);
+  if (poor) s += tpLine('M-32 -58 L-28 -47 L-34 -37 L-29 -26', 1.8);
+  // the thatch. Its bottom edge: smooth and rolled, rising over the
+  // eyebrow window; or, on a poor cottage, ragged
+  let edge;
+  if (poor) {
+    edge = '';
+    for (let i = 0, n = 20; i <= n; i++) edge += ` L${f(E - 4 - i * (2 * E - 8) / n)} ${i % 2 ? eave + 8 : eave - 1}`;
+  } else {
+    edge = ` L${ex + 26} ${eave + 4} C${ex + 14} ${eave + 4} ${ex + 14} ${eave - 28} ${ex} ${eave - 28} C${ex - 14} ${eave - 28} ${ex - 14} ${eave + 4} ${ex - 26} ${eave + 4} L${-E + 4} ${eave + 4}`;
+  }
+  const top = poor ? `Q0 ${rid + 10} ${rw} ${rid}` : `Q0 ${rid - 6} ${rw} ${rid}`;
+  const roof = `M${-E + 4} ${eave + 4} Q${-E - 4} ${eave + 4} ${-E} ${eave - 8} C${-E + 6} ${rid + 40} ${-rw - 24} ${rid} ${-rw} ${rid} ${top} C${rw + 24} ${rid} ${E - 6} ${rid + 40} ${E} ${eave - 8} Q${E + 4} ${eave + 4} ${E - 4} ${eave + 4}${edge}Z`;
   s += tpShape(roof, 'weld1', 'c', 3.4);
-  for (const t of [-.5, 0, .5]) s += pth(`M${x} ${top + 6} Q${f(x + t * w * .7)} ${f(top + 46)} ${f(x + t * (w + 10))} ${eave}`, 'none', 2, tpDarker(TP.weld[1], .35));
-  // a little tuft of thatch at the very top
-  s += tpShape(`M${x - 6} ${top + 4} L${x - 10} ${top - 12} L${x} ${top - 4} L${x + 10} ${top - 12} L${x + 6} ${top + 4}Z`, 'weld1', 'c', 2.4);
+  const straw = tpDarker(TP.weld[1], .35);
+  // the straw, laid from the ridge down to the eaves
+  for (const [x0, x1] of [[-56, -88], [-36, -62], [-18, -34], [10, 24], [28, 52], [46, 80]]) {
+    s += pth(`M${x0} ${rid + 6} Q${f((x0 + x1) / 2 + (x1 < 0 ? -4 : 4))} ${f((rid + eave) / 2)} ${x1} ${eave - 6}`, 'none', 2, straw);
+  }
+  if (!poor) {
+    // the thick rolled edge of the thatch
+    s += pth(`M${-E + 2} ${eave - 6} L${ex - 26} ${eave - 6} C${ex - 16} ${eave - 6} ${ex - 16} ${eave - 38} ${ex} ${eave - 38} C${ex + 16} ${eave - 38} ${ex + 16} ${eave - 6} ${ex + 26} ${eave - 6} L${E - 2} ${eave - 6}`, 'none', 2, straw);
+    // the eyebrow window
+    s += tpShape(`M${ex - 10} ${eave} L${ex - 10} ${eave - 10} Q${ex} ${eave - 22} ${ex + 10} ${eave - 10} L${ex + 10} ${eave}Z`, o.glow ? 'weld1' : 'woad', 'a', 2.2);
+    if (!o.snow) {
+      // the ridge, cut in points, pinned with crossed rods
+      let zig = '';
+      for (let i = 0, n = 13; i <= n; i++) zig += ` L${f(rw + 4 - i * (2 * rw + 8) / n)} ${i % 2 ? rid + 14 : rid + 6}`;
+      s += tpShape(`M${-rw - 6} ${rid + 2} Q0 ${rid - 10} ${rw + 6} ${rid + 2}${zig}Z`, 'weld', 'a', 2.6);
+      for (let xx = -40; xx <= 40; xx += 13.3) s += pth(`M${f(xx - 4)} ${rid - 1} L${f(xx + 4)} ${rid + 7} M${f(xx + 4)} ${rid - 1} L${f(xx - 4)} ${rid + 7}`, 'none', 1.6, TP.walnut[0]);
+    }
+  } else {
+    // ragged patches of newer straw on the old thatch
+    s += tpShape(`M-70 -96 L-58 -110 L-40 -106 L-34 -88 L-46 -78 L-66 -82Z`, 'oat1', 'c', 2.2);
+    s += tpShape(`M20 -98 L38 -104 L52 -92 L48 -72 L30 -68 L18 -80Z`, 'oat1', 'c', 2.2);
+    s += pth('M-60 -104 L-58 -84M-50 -106 L-48 -82M30 -98 L31 -74M40 -100 L40 -72', 'none', 1.4, tpDarker(TP.oat[1], .3));
+  }
   if (o.snow) {
-    // a thick cap of snow on the roof, and snow heaped round the wall
-    s += tpShape(`M${x} ${top - 6} C${x + w * .5} ${f(top + 10)} ${x + w * .9} ${f(top + 56)} ${x + w + 12} ${f(eave - 2)} C${x + w * .7} ${f(eave - 18)} ${x + w * .4} ${f(eave - 4)} ${x + w * .2} ${f(eave - 20)} C${x} ${f(eave - 8)} ${x - w * .3} ${f(eave - 22)} ${x - w * .5} ${f(eave - 8)} C${x - w * .7} ${f(eave - 16)} ${x - w - 4} ${f(eave - 4)} ${x - w - 12} ${f(eave - 2)} C${x - w * .9} ${f(top + 56)} ${x - w * .5} ${f(top + 10)} ${x} ${top - 6}Z`, 'snow', 'a', 3);
+    // a thick cap of snow over the roof, its edge hanging in drips, with
+    // the thatch showing below it
+    const lo = poor ? -66 : -90, hi = lo - 12;
+    let drip = '';
+    for (let i = 0, n = 14; i <= n; i++) drip += ` L${f(E - 4 - i * (2 * E - 8) / n)} ${i % 2 ? hi : lo}`;
+    const capTop = poor ? `Q0 ${rid + 4} ${rw} ${rid - 6}` : `Q0 ${rid - 12} ${rw} ${rid - 6}`;
+    s += tpShape(`M${-E + 4} ${lo} C${-E + 6} ${rid + 34} ${-rw - 24} ${rid - 6} ${-rw} ${rid - 6} ${capTop} C${rw + 24} ${rid - 6} ${E - 6} ${rid + 34} ${E - 4} ${lo}${drip}Z`, 'snow', 'a', 3);
     // the heaps have a stitched top edge only, so they melt into the snow
     // on the ground
-    const heapL = `M${x - w - 22} ${gy + 4} C${x - w - 10} ${gy - 18} ${x - w + 16} ${gy - 16} ${f(dc - 20)} ${gy - 6}`;
-    const heapR = `M${f(dc + 20)} ${gy - 8} C${x + w - 6} ${gy - 18} ${x + w + 14} ${gy - 14} ${x + w + 24} ${gy + 4}`;
-    s += pth(`${heapL} L${f(dc - 20)} ${gy + 6} L${x - w - 22} ${gy + 6}Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapL, 2.6);
-    s += pth(`${heapR} L${x + w + 24} ${gy + 6} L${f(dc + 20)} ${gy + 6}Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapR, 2.6);
+    const heapL = `M${-w - 22} 4 C${-w - 10} -18 ${-w + 16} -16 ${d0 - 4} -6`;
+    const heapR = `M${d1 + 4} -8 C${w - 6} -18 ${w + 14} -14 ${w + 24} 4`;
+    s += pth(`${heapL} L${d0 - 4} 6 L${-w - 22} 6Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapL, 2.6);
+    s += pth(`${heapR} L${w + 24} 6 L${d1 + 4} 6Z`, tpFill('snow', 'b'), 0, 'none') + tpLine(heapR, 2.6);
   }
-  return s;
+  return tpAt(x, gy, s, o.flip ? -1 : 1, o.k || 1);
 }
 // A clay pot. Foot at (0,0). o.empty: you can see it is empty (dark
 // inside); o.tipped: lying on its side; o.full: heaped with grain.
@@ -2599,10 +2656,12 @@ function p5MapRiver(isNew, springs = true) {
   return s;
 }
 function p5MapPath(pts) { return p5MPath(pts); }
-// A tiny round hut with a pointed roof, for the map. Foot at (x, y).
+// A tiny cottage for the map: a low wall under a thatched roof. Foot at
+// (x, y).
 function p5MapHut(x, y, isNew, k = 1) {
-  return pth(`M${f(x - 6 * k)} ${f(y)} L${f(x - 6 * k)} ${f(y - 6 * k)} L${f(x + 6 * k)} ${f(y - 6 * k)} L${f(x + 6 * k)} ${f(y)}Z`, p5Ink(isNew, '#a87d53'), 1.2, SEPIA) +
-    pth(`M${f(x - 9 * k)} ${f(y - 5 * k)} L${f(x)} ${f(y - 17 * k)} L${f(x + 9 * k)} ${f(y - 5 * k)}Z`, p5Ink(isNew, '#e0c068'), 1.2, SEPIA);
+  return pth(`M${f(x - 7 * k)} ${f(y)} L${f(x - 7 * k)} ${f(y - 6 * k)} L${f(x + 7 * k)} ${f(y - 6 * k)} L${f(x + 7 * k)} ${f(y)}Z`, p5Ink(isNew, '#f2e8d0'), 1.2, SEPIA) +
+    pth(`M${f(x - 10 * k)} ${f(y - 4 * k)} Q${f(x - 9 * k)} ${f(y - 12 * k)} ${f(x - 4 * k)} ${f(y - 14 * k)} L${f(x + 4 * k)} ${f(y - 14 * k)} Q${f(x + 9 * k)} ${f(y - 12 * k)} ${f(x + 10 * k)} ${f(y - 4 * k)}Z`, p5Ink(isNew, '#e0c068'), 1.2, SEPIA) +
+    pth(`M${f(x + 2 * k)} ${f(y)} L${f(x + 2 * k)} ${f(y - 4 * k)} L${f(x + 5 * k)} ${f(y - 4 * k)} L${f(x + 5 * k)} ${f(y)}Z`, p5Ink(isNew, '#8a6040'), 0, 'none');
 }
 // The first store, for the map: a stone barn with a steep roof.
 function p5MapStore(x, y, isNew) {
@@ -2659,11 +2718,11 @@ function p5KingdomMap(stage) {
     s += haloNote(64, 150, 'the mountains', 22) + haloNote(250, 382, 'the river', 22);
     s += haloNote(...p5M(720, 712), 'springs', 22) + haloNote(...p5M(40, 470), 'the forest', 22);
     s += haloNote(...p5M(820, 790), 'the hills', 22) + haloNote(...p5M(16, 276), '← to the sea', 20);
-    s += haloNote(...p5M(760, 516), 'the first huts', 20);
+    s += p5MapLabel(...p5M(760, 564), 'the first homes', 20);
   }
   if (at(1)) {
     const [sx, sy] = p5M(...P5_STORE);
-    s += p5MapLabel(sx - 22, sy + 6, 'the store', 22, 'end') + p5MapLabel(548, 362, 'hungry huts', 22, 'end');
+    s += p5MapLabel(sx - 22, sy + 6, 'the store', 22, 'end') + p5MapLabel(548, 362, 'hungry homes', 22, 'end');
     s += p5MapLabel(...p5M(640, 762), 'quarry', 20, 'middle');
   }
   return s;
@@ -2899,10 +2958,14 @@ function p5Page3() {
   win += tpHills([[560, 296], [740, 278], [920, 300], [1100, 272], [1220, 290]], 'snow1', 'a', 0, 33);
   win += tpHills([[560, 432], [760, 446], [980, 428], [1220, 450]], 'snow', 'b', 0, 34);
   win += tpBareBush(1150, 452, .9) + tpBareBush(700, 452, .8);
-  // the same three huts on each side; snow on the winter ones
-  const huts = [[150, 492], [290, 476], [440, 494]];
-  for (const [x, gy] of huts) sum += tpHut(x, gy);
-  for (const [x, gy] of huts) win += tpHut(x + 600, gy, { snow: true });
+  // the same three cottages on each side, the middle one further back.
+  // Summer: smoke from the chimneys, a fire lit for cooking. Winter: snow
+  // on the roofs, and no smoke: nothing left to cook
+  // (all turned the same way, so the chimneys are spread out and the
+  // last one is clear of the big tree)
+  const cots = [[300, 474, { flip: true, k: .84 }], [150, 494, { flip: true }], [452, 496, { flip: true }]];
+  for (const [x, gy, o] of cots) sum += tpCottage(x, gy, Object.assign({ smoke: true }, o));
+  for (const [x, gy, o] of cots) win += tpCottage(x + 600, gy, Object.assign({ snow: true }, o));
   // summer: the scratched patch, with thin little shoots
   sum += tpShape('M40 548 C180 532 380 536 560 552 L560 624 C380 612 180 610 40 628Z', 'walnut1', 'c', 3);
   for (let row = 0; row < 3; row++) {
@@ -2992,7 +3055,8 @@ function p5Page5() {
   // the far hills, where the raiders' little huts are, cold and bare
   const far = [[-20, 286], [140, 250], [300, 268], [470, 240], [640, 276], [820, 300], [1000, 284], [1220, 300]];
   s += tpHills(far, 'snow1', 'a', 0, 51);
-  for (const [x, gy] of [[130, 262], [300, 278], [470, 252]]) s += tpAt(x, gy, tpHut(0, 0, { snow: true }), 1, .42);
+  // (poor cottages: patched thatch, the window boarded, no smoke)
+  for (const [x, gy, flip] of [[130, 264, false], [300, 280, true], [470, 254, false]]) s += tpCottage(x, gy, { snow: true, poor: true, flip, k: .46 });
   s += tpBareBush(700, 296, .6) + tpBareBush(1170, 298, .6);
   // the long snowy hillside down to the river, and the valley floor
   const slope = [[-20, 360], [180, 372], [380, 418], [560, 482], [720, 548], [860, 596], [1000, 610], [1220, 612]];
@@ -3068,7 +3132,7 @@ const PAGES = [
   // page 3
   { text: '“Long, long ago, people here grew food by the river. But every winter, it ran out, and everyone went hungry.”', theme: 'river', margin: 'away', art: p5Page3, vig: p5Vig3,
     taps: { scritch3: tapScritch3, snow3: tapSnow3, tonk3: tapTonk3 },
-    note: 'Drawn like an old tapestry: a few huts in wild land by the river, with people scratching at the soil with sticks in summer, and the same huts deep in snow, with empty pots, in winter. Beside it, the empty map, with only the river and the hills.' },
+    note: 'Drawn like an old tapestry: a few thatched English cottages by the river, smoke from their chimneys and people scratching at the soil with sticks in summer; the same cottages deep in snow, no smoke, and empty pots, in winter. Beside it, the map of the land, with only the river, the hills and the first homes.' },
   // page 4
   { text: '“So the first king cut stone from the hills and built a grain store, and filled it every autumn with food for the winter.”', theme: 'harvest', margin: 'away', art: p5Page4, vig: p5Vig4,
     taps: { heft4: tapHeft4, block4: tapBlock4 },
@@ -3076,12 +3140,12 @@ const PAGES = [
   // page 5
   { text: '“But the people in the hills had no store. So every winter, hungry raiders came down to take the king’s grain.”', theme: 'harvest', margin: 'away', art: p5Page5, vig: p5Vig5,
     taps: { tummy5: tapTummy5, tiptoe5: tapTiptoe5 },
-    note: 'Tapestry raiders creeping down the snowy hills with empty sacks, thin and hungry, more sneaky than scary, all eyeing the one full store by the river. Beside it, the map, with hungry huts in the hills all around, the one full store by the river, and an arrow from every hill pointing at it.' },
+    note: 'Tapestry raiders creeping down the snowy hills with empty sacks, thin and hungry, more sneaky than scary, all eyeing the one full store by the river. Beside it, the map, with poor, hungry homes in the hills all around, the one full store by the river, and an arrow from every hill pointing at it.' },
 
   /* ---- the second king ---- */
   // page 6
   { text: '“So the second king built great walls around the store, and the raiders bumped their noses on the stones.”', theme: 'engineer', margin: 'away', vig: () => vigSketch('A Wall, Cut in Half', 506),
-    note: 'Tapestry walls rising in a ring around the grain store and the huts, built from stone carted down from the quarry in the hills (much bigger now), with the people safe inside and the raiders outside rubbing their noses. Tap a raider: he bonks his nose on the wall, wobbles, and rubs it. Beside it, the wall cut in half: a deep stone footing so nobody can dig underneath, thick walls too heavy to push over, and a walkway along the top where the guards keep watch.' },
+    note: 'Tapestry walls rising in a ring around the grain store and the cottages, built from stone carted down from the quarry in the hills (much bigger now), with the people safe inside and the raiders outside rubbing their noses. Tap a raider: he bonks his nose on the wall, wobbles, and rubs it. Beside it, the wall cut in half: a deep stone footing so nobody can dig underneath, thick walls too heavy to push over, and a walkway along the top where the guards keep watch.' },
   // page 7
   { text: '“The raiders were still hungry. So the king made a deal: ‘Work for the kingdom, and you’ll never go hungry again.’”', theme: 'engineer', margin: 'away', vig: () => vigSketch('A Fair Deal', 507),
     note: 'The second king at the open gate, sacks of grain on one side and a heap of spades, hammers and buckets on the other, and the raiders peering in, very surprised. Beside it, the market balance: a sack of grain in one pan, and a spade and a hammer in the other, perfectly even, just like the prince’s deal with the robbers in Part Four, page 6.' },
