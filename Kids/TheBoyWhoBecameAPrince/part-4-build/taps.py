@@ -27,8 +27,9 @@ async def main():
             for t in times:
                 await pg.wait_for_timeout(int((t-t0)*1000)-40); t0=t; fr.append(Image.open(io.BytesIO(await pg.screenshot(clip=clip))).convert('RGB'))
             await pg.wait_for_timeout(5200); after=await still()
-            d=ImageChops.difference(before,after).convert('L').point(lambda v:255 if v>24 else 0); bb=d.getbbox()
-            print(k,'on a phone',pt['phone'],'px · back where it started' if not bb else f'px · LEFT SOMETHING CHANGED {bb}')
+            d=ImageChops.difference(before,after).convert('L').point(lambda v:255 if v>24 else 0); bb=d.getbbox(); nn=d.histogram()[255]
+            if bb: d.save(f'/tmp/diff-{k}.png')
+            print(k,'on a phone',pt['phone'],'px · back where it started' if nn<40 else f'px · LEFT SOMETHING CHANGED {bb}, {nn} dots')
             rows.append((k,fr))
         w=440; h=int(w*box[3]/box[2]); out=Image.new('RGB',(w*len(times),h*len(rows)))
         for r,(k,fr) in enumerate(rows):

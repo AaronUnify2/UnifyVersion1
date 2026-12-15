@@ -93,6 +93,13 @@ const TURNIP_FARMER = {
     for (let i = 0; i < 20; i++) { const a = .62 + q() * 1.9, d = .78 + q() * .16; s += circ(cx + Math.cos(a) * r * d, cy + Math.sin(a) * r * d, .9, '#8a5f36', 0, 'none', { opacity: .7 }); }
     // a huge yawn (yawn: how wide), with his tongue showing
     if (e.yawn) s += pth(`M${f(cx - r * .3)} ${f(cy + r * .42)} C${f(cx - r * .34)} ${f(cy + r * .22)} ${f(cx + r * .34)} ${f(cy + r * .22)} ${f(cx + r * .3)} ${f(cy + r * .42)} C${f(cx + r * .34)} ${f(cy + r * (.46 + .5 * e.yawn))} ${f(cx - r * .34)} ${f(cy + r * (.46 + .5 * e.yawn))} ${f(cx - r * .3)} ${f(cy + r * .42)}Z`, '#6e2420', 2) + ell(cx, cy + r * (.42 + .3 * e.yawn), r * .17, r * .11, '#d9776c', 0, 'none');
+    // one eye propped wide open with a finger (the finger is propHand4)
+    if (e.prop) {
+      const ex = cx - r * .37, ey = cy - r * .02, id = 'eye' + (++EYE_USES);
+      s += `<clipPath id="${id}"><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(r * .21)}" ry="${f(r * .27)}"/></clipPath>` + ell(ex, ey, r * .21, r * .27, '#fffdf6', 1.8);
+      s += `<g clip-path="url(#${id})">` + pth(`M${f(ex - r * .2)} ${f(ey + r * .08)} l${f(r * .09)} ${f(-r * .04)} M${f(ex + r * .2)} ${f(ey + r * .1)} l${f(-r * .08)} ${f(-r * .05)} M${f(ex - r * .16)} ${f(ey - r * .12)} l${f(r * .07)} ${f(r * .05)}`, 'none', 1, '#d2614f') + circ(ex + r * .05, ey + r * .04, r * .1, INK, 0, 'none') + circ(ex + r * .085, ey, r * .032, '#fff', 0, 'none');
+      s += `<g class="lid43">${ell(ex, ey - r * .62, r * .34, r * .4, '#e2ac84', 1.8)}</g></g>` + ell(ex, ey, r * .21, r * .27, 'none', 1.8);
+    }
     return s + stripyCap(cx, cy, r);
   },
   front: G => {
@@ -105,6 +112,7 @@ const TURNIP_FARMER = {
     return s + pth(`M${f(-G.tw * 1.5)} ${f(G.waistY + G.H * .006)} Q0 ${f(G.waistY + G.H * .058)} ${f(G.tw * 1.5)} ${f(G.waistY + G.H * .006)} L${f(G.tw * 1.36)} ${f(G.waistY + G.H * .05)} Q0 ${f(G.waistY + G.H * .1)} ${f(-G.tw * 1.36)} ${f(G.waistY + G.H * .05)}Z`, '#7a6a4a', 2);
   }
 };
+let EYE_USES = 0;
 const DOG_TIRED = { eyes: 'open', brows: 'worried', mouth: 'flat' };
 
 // His dog: a big shaggy hound, fast asleep, whatever happens. Lying along

@@ -42,10 +42,12 @@ const PAGES = [
     taps: { drop42: tapDrop42, yawn42: tapYawn42, swing42: tapSwing42, whoa42: tapWhoa42 },
     note: 'The two bareheaded robbers frozen mid-tiptoe, their arms full of turnips; the farmer yawning behind them in his nightcap, his lantern still lit; and the carriage pulling up beyond the hedge.' },
   // page 3
-  { text: '“Every night, as soon as I fall asleep, somebody steals from my field,” yawned the farmer. “I’m so tired I can hardly stand.”', theme: 'farm', margin: 'away', vig: () => vigSketch('The Farmer’s Night', 403),
+  { text: '“Every night, as soon as I fall asleep, somebody steals from my field,” yawned the farmer. “I’m so tired I can hardly stand.”', theme: 'farm', margin: 'away', art: p4Page3, vig: p4Vig3, robin: [642, 392, .9, true],
+    taps: { lid43: tapLid43, snore43: tapSnore43, listen43: tapListen43, rumble43: tapRumble43 },
     note: 'Close on the farmer, propping one eyelid open with a finger, his dog snoring on his feet, and the king listening from the carriage step.' },
   // page 4
-  { text: '“We only steal because we’re hungry,” grumbled the robbers.', theme: 'farm', margin: 'away', vig: () => vigSketch('Why They Steal', 404),
+  { text: '“We only steal because we’re hungry,” grumbled the robbers.', theme: 'farm', margin: 'away', art: p4Page4, vig: p4Vig4, robin: [1112, 626, .95, true],
+    taps: { rumbleA44: tapRumbleA44, rumbleB44: tapRumbleB44, kick44: tapKick44 },
     note: 'The robbers sitting back to back on an upturned basket, sulking, tummies rumbling; behind them, cut off by the top of the picture, a royal robe and the hem of a crimson cape.' },
   // page 5
   { text: 'The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.', theme: 'royal', margin: 'away', vig: () => vigSketch('The Same Young Man', 405),

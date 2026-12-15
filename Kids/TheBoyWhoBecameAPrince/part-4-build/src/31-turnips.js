@@ -165,6 +165,18 @@ function armful(list) {
   return list.map(([x, y, a, k]) => g(`translate(${x},${y}) rotate(${a}) scale(${k})`, turnip({ limp: Math.abs(a) > 40 }))).join('');
 }
 
+/* ---------- coming in close ---------- */
+// The people are drawn with ink lines that look right at ordinary size. Seen
+// from close up the lines would come out much too fat, so this thins every
+// ink line in a drawing (k: how much) and leaves its arms, legs and ropes
+// as thick as they were.
+function fineLines(svg, k) {
+  const pair = (m, a, d, w1, b, w2) => `${a}#${f(+w2 + (w1 - w2) * k)}${b}#${w2}"`;
+  svg = svg.replace(/(<path d="([^"]*)" fill="none" stroke="[^"]*" stroke-width=")([\d.]+)("[^>]*\/><path d="\2" fill="none" stroke="[^"]*" stroke-width=")([\d.]+)"/g, pair);
+  svg = svg.replace(/(<line (x1="[^"]*" y1="[^"]*" x2="[^"]*" y2="[^"]*") stroke="[^"]*" stroke-width=")([\d.]+)("[^>]*\/><line \2 stroke="[^"]*" stroke-width=")([\d.]+)"/g, pair);
+  return svg.replace(/stroke-width="(#?)([\d.]+)"/g, (m, done, w) => `stroke-width="${done || +w > 4 ? w : Math.round(w * k * 100) / 100}"`);
+}
+
 /* ---------- page 2 ---------- */
 const CAUGHT = { eyes: 'open', look: 1, brows: 'shock', mouth: 'small' };
 const YAWN4 = { eyes: 'closed', brows: 'worried', mouth: 'flat', yawn: 1 };

@@ -18,3 +18,12 @@ sources it is put together from, kept here so any session can carry on.
 - `shot.py`: a picture of one page of the book, exactly as it is seen.
 - `taps.py`: taps everything on a page, films it, measures how big each thing
   is to tap on a phone, and checks that it all goes back to where it started.
+
+## Done so far
+
+Pages 1 to 4, each with its second picture and its taps. Pieces made for them
+that later pages use: `bareMountain`, `morningSky`, `northCoach`, `northMap`
+(pages 1 and 19), `turnipFarm` and everything in it (2 to 7), `tiptoe`,
+`sulker4`, `nightClock4` (pages 3 and 7: the second picture for page 7 is
+`nightClock4(title, seed, false)`) and `fineLines`, which thins the ink lines
+of anyone drawn close up.
