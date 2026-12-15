@@ -47,7 +47,7 @@ These come back on several pages and must look the same every time.
 | **The sawmill inside** | 14 | Part One's 3D mill (`millInterior3d`), at Part One's size so it doesn't flicker on the tablet *(Part One brief)*. |
 | **The mill diagram** | 14, 15 | Part One's numbered chain: the river pushes the paddles, the wheel turns the cogs, the cogs turn the saw. A `jammed` option adds carp in the paddles and red crosses on every arrow. |
 | **The market balance** | 16, 19 | Part One page 10's "fair swap" balance, with different goods in the pans. |
-| **The purse** | 20, 28–30 | Give it its own look now (for example green leather with a red drawstring) so children recognise it at the bridge. |
+| **The purse** | 20 | Its own look (green leather with a red drawstring). From page 27 on he no longer holds it: his turkey money is out of sight, and the robbers ask for his coins. |
 | **The bridge and the muddy creek** | 27–39 | A rickety wooden bridge on the north road, a gloopy brown creek below, the half-bare mountain behind. The creek is muddy because the rain washes the mountain's soil down (page 23), a story link worth drawing. |
 | **New faces** | | The two robbers (one tall, one short, big hats, scruffy and bumbling); the mud-covered young man; the prince's clothes (velvet cape, fancy tunic, no crown yet); the guards on horseback (Part Two's guard on Part Two's coach horse). |
 | **The kingdom map** | 24, 26 | Part Two's 3D map, with the young man's journey north as a line of boot prints (not paw prints), and Boots's journeys from the same year drawn faintly. |
@@ -297,15 +297,15 @@ Each page lists:
   - the bridge creaks.
 - **2nd:** none.
 
-### Page 28: "Give us your purse," they growled, "or into the mud you go!"
+### Page 28: "Give us your coins," they growled, "or into the mud you go!"
 
-- **Picture:** a low angle, so the robbers loom (comically). The young man hugs **the purse**; the gloopy creek bubbles below.
+- **Picture:** a low angle, so the robbers loom (comically). The young man clasps his hands tight under his chin (his turkey money is safe in his pocket); the gloopy creek bubbles below.
 - **Taps:** the short robber's growl comes out as a squeak; the mud goes "blorp".
 - **2nd:** none.
 
 ### Page 29: "There was a tussle and a tumble, and SPLAT!"
 
-- **Picture:** a cartoony dust cloud with arms, legs and hats poking out, and the young man flying over the railing into the mud, still holding his purse.
+- **Picture:** a cartoony dust cloud with arms, legs and hats poking out, and the young man flying over the railing into the mud.
 - **When the page opens:** dust cloud, then the flight, then a big mud splash.
 - **Shout:** "SPLAT!" set large and red, like "SCOOP!" in Part Two.
 - **Taps:** replays the tumble.
@@ -314,7 +314,7 @@ Each page lists:
 
 ### Page 30: "The young man was so covered in mud that he didn't even look like himself."
 
-- **Picture:** close up in the creek: a mud-covered figure with two blinking eyes, still clutching the purse. The robbers peer down from the bridge, puzzled.
+- **Picture:** close up in the creek: a mud-covered figure with two blinking eyes and one muddy hand up. The robbers peer down from the bridge, puzzled.
 - **Taps:**
   - he blinks;
   - a frog hops onto his head ("ribbit");
@@ -335,8 +335,8 @@ Each page lists:
 
 ### Page 33: "And down from the carriage roof leapt Boots!"
 
-- **Picture:** Boots mid-leap in his boots, and the young man's muddy face breaking into a huge grin.
-- **The big tap** *(Part One brief)*: tap Boots and he lands in a muddy hug ("splodge!"). It can be played again and again, and the page returns clean each time.
+- **Picture:** Boots sitting on the carriage roof, as on page 31, and the young man's muddy face breaking into a huge grin, his arms flung wide.
+- **The big tap** *(Part One brief)*: tap the young man (or Boots) and Boots leaps from the roof in a great arc and lands in a muddy hug ("splodge!"). Boots is drawn at one scale (`BOOTS33`) on the roof, in the air and in the hug, so he never shrinks. It can be played again and again: Boots sparkles back onto the roof, clean, each time.
 - **2nd:** none.
 
 ### Page 34: "Your Majesty," said Boots with a bow, "this is the Prince who sent you all those gifts!"
@@ -520,6 +520,23 @@ pole.
 
 **Left for Aaron:** screen readers hear "A second picture" before each one.
 That is shared code, so it is unchanged.
+
+## 10. Aaron's notes after the diagram review
+
+- **Cover:** a whole turkey, tail fanned, struts in the bottom right-hand corner (the old fan had no head).
+- **Spring page, pages 5 and 6:** a butterfly to tap (it flutters about) and a water wheel that stands still until it is tapped. The cover and pages 7, 9 and 18 keep a still wheel.
+- **Page 2:** the waving gag is now a strongman gag: he flexes, his bicep pops ("boing!"), the blue tit is knocked flying, and his arm sags ("Right… ish.").
+- **Page 8:** the fox peeks out of the bush, its tail behind and its paws over the leaves.
+- **Page 9:** tap a mother hen and all the turkeys and chicks scamper about.
+- **Carp:** orange everywhere in Part Three (Summer page, pages 14 to 17, and page 39's second picture).
+- **Page 10:** the stranger's timber is a heap of cheap boards, with a queue of customers waiting with trolleys. His timber is boards on pages 10, 12, 13 and 24 too.
+- **Page 13:** the bite out of the mountain grows from early to late summer; the cuts on pages 16 to 22 grow on from it.
+- **Page 14:** carp all the way round the wheel, like a Ferris wheel.
+- **Page 21:** the "grain is cheap" sign is gone (the second picture still says one coin a sack).
+- **Page 28:** "Give us your coins", in the book and in the Google Doc.
+- **Pages 27 to 34:** no purse and no bag: he no longer clutches anything.
+- **Page 33:** see page 33 above.
+- **Page 38:** Boots's head sits closer on his shoulders in his leaping pose (which also shortens it on page 33).
 
 ## How this plan changed in review
 
