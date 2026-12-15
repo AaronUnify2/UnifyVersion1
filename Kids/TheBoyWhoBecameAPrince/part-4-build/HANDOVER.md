@@ -1,7 +1,7 @@
 # Part Four, "The Road North": handover
 
 For the Claude taking over as chief animator of Part Four. Written on
-15 December 2026, with pages 1 to 8 drawn and 9 to 31 still to do.
+15 December 2026, with pages 1 to 10 drawn and 11 to 31 still to do.
 
 ## 1. Where things stand
 
@@ -11,14 +11,15 @@ For the Claude taking over as chief animator of Part Four. Written on
 | Cast and places: the ogre, lion, mouse, old lord, both farmers, the windmill, the manor, the long room | Drawn, and Aaron approved them |
 | Pages 1 to 4 | Done, and Aaron approved them |
 | Pages 5 and 6 | Done and sent to Aaron. He said carry on |
-| Pages 7 and 8 | Done and sent to Aaron. He hasn't commented yet |
-| Pages 9 to 31 | Words and layout only. Each shows its picture note as a sketch |
+| Pages 7 and 8 | Done, and Aaron approved them |
+| Pages 9 and 10 | Done and sent to Aaron. He hasn't commented yet |
+| Pages 11 to 31 | Words and layout only. Each shows its picture note as a sketch |
 | Cover, Autumn page, end page | Sketches |
 | On the live site | Nothing. Part Four is only on the branch `part-4` |
 
 **No handover is needed for now.** Aaron decided on 15 December that the same
 Claude carries on, since it can push here itself. This file is kept up to date
-in case that changes. **Next: pages 9 and 10.**
+in case that changes. **Next: pages 11 and 12.**
 
 - The branch is **`part-4`**. `main` goes live within a minute or two of a
   push, so nothing unfinished goes there.

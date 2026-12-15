@@ -222,13 +222,13 @@ Bleached timber, sawdust gold and a hard blue sky. The woodcutters' tents from P
 **9. The broken cog**
 
 - **Picture:** medium close. Two woodcutters hold up a cog as big as a cartwheel, its teeth snapped off. Their pockets hang inside out.
-- **Second:** "Nothing Gets Through". Page 8's picture exactly, with Part One's snapped tooth. The arrows are coloured up to the broken cog and missing after it.
-- **Taps:** a loose tooth wobbles; a moth flutters out of a pocket.
+- **Second:** "Nothing Gets Through". Page 8's picture exactly, with Part One's snapped tooth. The arrows are coloured up to the broken cog and missing after it, and a red ring shows the snapped teeth up close.
+- **Taps:** a loose tooth wobbles; a moth flutters out of a pocket; the youngest shakes his empty purse.
 
 **10. Half the mountain**
 
 - **Picture:** from behind the group, looking up the slope. The prince's arm sweeps across rows and rows of stumps. The seller's tiny price sign leans on a post.
-- **Second:** "Coins In, Coins Needed". On the left, a whole pile of boards and one coin. On the right, a new cog and a tall stack of coins. Both drawn big, because this page has the least room.
+- **Second:** "Coins In, Coins Needed". On the left, a whole pile of boards and one coin. On the right, a new cog and a tall stack of twelve. Dashes over the one coin show how many are missing. Both drawn big, because this page has the least room.
 - **Taps:** the price sign swings; the woodcutters shuffle; a far tree topples.
 
 **11. The prince's way**
@@ -436,7 +436,7 @@ The first two steps come before any story page. Then three batches, each publish
 
 1. **Skeleton (done).** All 31 pages of words on Part Three's engine, trimmed to what Part Four uses. Every second picture has room at seven screen sizes.
 2. **The cast sheets (done, and Aaron approved them).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room.
-3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and page 8, the first of batch two), on the branch `part-4`.
+3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and pages 8 to 10 of batch two), on the branch `part-4`.
 4. **Batch two: the windmill and the field,** pages 8 to 18.
 5. **Batch three: Boots and the ogre,** pages 19 to 31, gags last.
 6. **Finish:** the cover, the Autumn page, the end page and the links.

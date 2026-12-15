@@ -68,10 +68,12 @@ const PAGES = [
     taps: { gust48: tapGust48, clunk48: tapClunk48, scratch48: tapScratch48 },
     note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw.' },
   // page 9
-  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', vig: () => vigSketch('Nothing Gets Through', 409),
+  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', art: p4Page9, vig: p4Vig9, robin: [600, 198, 1.1, true],
+    taps: { tooth49: tapTooth49, moth49: tapMoth49, purse49: tapPurse49 },
     note: 'Two woodcutters holding up a cog as big as a cartwheel, its teeth snapped off, their pockets hanging inside out.' },
   // page 10
-  { text: '“Where did all the money go?” asked the prince. “The foreman sold it for next to nothing,” they mumbled.', theme: 'autumn', margin: 'away', vig: () => vigSketch('Coins In, Coins Needed', 410),
+  { text: '“Where did all the money go?” asked the prince. “The foreman sold it for next to nothing,” they mumbled.', theme: 'autumn', margin: 'away', art: p4Page10, vig: p4Vig10, robin: [196, 534, 1, false],
+    taps: { sign410: tapSign410, mumble410: tapMumble410, tree410: tapTree410 },
     note: 'From behind them all, looking up the slope: the prince’s arm sweeping across rows and rows of stumps, the woodcutters shuffling their feet, and the seller’s tiny price sign leaning on a post.' },
   // page 11
   { text: '“Never sell a tree for less than it’s worth,” said the prince. “Do things my way, and I’ll get your mill turning again.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('The Prince’s Way', 411),

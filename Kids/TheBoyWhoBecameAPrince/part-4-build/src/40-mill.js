@@ -122,6 +122,12 @@ function straightArrow4(x1, y1, x2, y2, w = 6) {
   const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), n = Math.sin(a), L = Math.hypot(x2 - x1, y2 - y1);
   return g(`translate(${x1},${y1}) rotate(${f(a * 180 / Math.PI)})`, pth(`M0 ${-w / 2} L${f(L - 17)} ${-w / 2} L${f(L - 17)} ${-w * 1.7} L${f(L)} 0 L${f(L - 17)} ${w * 1.7} L${f(L - 17)} ${w / 2} L0 ${w / 2}Z`, TURN4, 2, SEPIA));
 }
+// The diagram's cog with some of its teeth snapped off, and what is left of them.
+function snappedCog4(R, teeth, gone) {
+  let s = '';
+  for (let i = 0; i < teeth; i++) s += g(`rotate(${f(i * 360 / teeth)})`, gone.includes(i) ? pth(`M${R - 3} -4.5 L${R + 3} -4 L${R + 1} -1.5 L${R + 4} .5 L${R} 2 L${R + 3} 4.5 L${R - 3} 4.5Z`, '#fbefcb', 1.4, SEPIA) : rct(R - 3, -4, 10, 8, WOOD, 1.5, SEPIA, { rx: 2 }));
+  return s + cog(R, 0) + pth(`M${R} 2 L${R - 9} 7 L${R - 13} 0 L${R - 22} 5`, 'none', 2, INK);
+}
 function millChain4(title, seed, broken) {
   let s = vigSheet(title, seed, 30);
   const hx = 150, hy = 196, cy = 388, bx = 150, R1 = 52, R2 = 27, sx = 452, saw = 62, lx = bx + R1 + R2 - 3;
@@ -130,9 +136,22 @@ function millChain4(title, seed, broken) {
   // the upright shaft, the two cogs, the long shaft, and the saw
   s += rct(hx - 7, hy, 14, cy - hy, '#c49a64', 2, SEPIA) + rct(lx, cy - 7, sx - lx, 14, '#c49a64', 2, SEPIA);
   for (const x of [300, 366]) s += pth(`M${x - 12} 462 L${x - 5} ${cy + 8} h10 L${x + 12} 462Z`, '#b0844f', 1.8, SEPIA);
-  s += g(`translate(${bx},${cy})`, cog(R1, 16, WOOD, broken ? 0 : -1)) + g(`translate(${f(lx)},${cy}) rotate(22.5)`, cog(R2, 8, WOOD));
+  s += g(`translate(${bx},${cy})`, broken ? snappedCog4(R1, 16, [15, 0, 1]) : cog(R1, 16, WOOD)) + g(`translate(${f(lx)},${cy}) rotate(22.5)`, cog(R2, 8, WOOD));
   s += g(`translate(${sx},${cy})`, sawBlade(saw)) + rct(sx - 92, cy - 2, 184, 12, '#b0844f', 2, SEPIA) + rct(sx + 14, cy - 34, 96, 32, '#9a6a3c', 2, SEPIA, { rx: 14 }) + ell(sx + 22, cy - 18, 9, 15, '#e0b878', 1.8, SEPIA);
   for (const x of [sx - 78, sx + 78]) s += rct(x - 5, cy + 10, 10, 64, '#b0844f', 1.8, SEPIA);
+  // page 9: where it stops, ringed in red and seen up close, and the teeth at the bottom of the tower
+  if (broken) {
+    const mx = bx + R1 + 1, Lx = 338, Ly = 322, LR = 50;
+    s += circ(mx, cy, 22, 'none', 4, '#b5392f') + ln(mx + 18, cy - 12, Lx - LR * .86, Ly + LR * .5, '#b5392f', 3);
+    // up close: a whole tooth on each side, and between them three
+    // splintered stubs, with dashes where the teeth ought to be
+    let rim = '';
+    for (const t of [-23, 23]) rim += g(`rotate(${t})`, rct(-7, -121, 14, 32, WOOD, 2, SEPIA, { rx: 2 }));
+    for (const t of [-11.5, 0, 11.5]) rim += g(`rotate(${t})`, pth('M-7 -88 L-7 -97 L-3.5 -99 L-1.5 -95 L1 -101 L3 -96 L5.5 -99 L7 -95 L7 -88Z', '#fff3cf', 1.8, SEPIA) + pth('M-7 -101 V-121 H7 V-101', 'none', 1.8, '#b5392f', { 'stroke-dasharray': '4 3.4' }));
+    rim += circ(0, 0, 93, WOOD, 2.2, SEPIA) + circ(0, 0, 72, 'none', 1.4, SEPIA) + pth('M4 -93 L9 -84 L2 -79 L8 -70', 'none', 2.4, INK);
+    s += `<clipPath id="lens49"><circle cx="${Lx}" cy="${Ly}" r="${LR}"/></clipPath>` + circ(Lx, Ly, LR, '#fffaf0', 0, 'none') + `<g clip-path="url(#lens49)">${g(`translate(${Lx},${Ly + 100})`, rim)}</g>` + circ(Lx, Ly, LR, 'none', 4.4, '#b5392f');
+    for (const [x, r] of [[176, 14], [194, -32], [206, 60]]) s += g(`translate(${x},${454}) rotate(${r})`, pth('M-6 -4 h10 l3 2 l-3 2 l3 3 l-3 1 h-10Z', WOOD, 1.4, SEPIA));
+  }
   // the sails, and the wind
   let sails = '';
   for (let i = 0; i < 4; i++) sails += g(`rotate(${i * 90 + 24})`, rct(16, 2, 84, 24, '#f7efdb', 2, SEPIA) + [0, 1, 2, 3].map(k => ln(33 + k * 17, 2, 33 + k * 17, 26, SEPIA, 1.2)).join('') + rct(0, -4, 104, 7, '#8a6038', 1.8, SEPIA));
@@ -144,7 +163,7 @@ function millChain4(title, seed, broken) {
   if (!broken) s += turnArrow4(sx, cy, saw + 16, -152, -92) + straightArrow4(272, cy - 24, 352, cy - 24);
   // the four steps
   const step = (x, y, n, t, grey) => (grey ? `<g opacity=".45">${stepTag(x, y, n)}</g>` : stepTag(x, y, n)) + note(x + 25, y + 8, t, 25);
-  s += step(316, 112, 1, 'wind turns the sails') + step(316, 158, 2, 'sails turn the shaft') + step(316, 204, 3, broken ? 'a cog tooth is gone' : 'cogs pass it on') + step(316, 250, 4, broken ? 'the saw stays still' : 'the saw spins', broken);
+  s += step(316, 112, 1, 'wind turns the sails') + step(316, 158, 2, 'sails turn the shaft') + step(316, 204, 3, broken ? 'the teeth are gone' : 'cogs pass it on') + step(316, 250, 4, broken ? 'the saw stays still' : 'the saw spins', broken);
   // and the same numbers where each thing happens
   return s + stepTag(62, 328, 1) + stepTag(198, 296, 2) + stepTag(256, 340, 3) + (broken ? `<g opacity=".45">${stepTag(516, 316, 4)}</g>` : stepTag(516, 316, 4));
 }

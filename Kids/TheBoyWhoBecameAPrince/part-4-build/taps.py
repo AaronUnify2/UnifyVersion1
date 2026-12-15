@@ -18,7 +18,7 @@ async def main():
             # everything that moves by itself held at its start
             await pg.evaluate('''()=>{document.getAnimations().forEach(a=>{if(a.effect.getTiming().iterations===Infinity){a.currentTime=0;a.pause()}})}''')
             return Image.open(io.BytesIO(await pg.screenshot(clip=clip))).convert('RGB')
-        rows=[]
+        await still(); await pg.wait_for_timeout(300); rows=[]
         for k in keys:
             before=await still()
             # a point that really hits this thing
