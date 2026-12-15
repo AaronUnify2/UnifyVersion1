@@ -553,16 +553,41 @@ and the river. Aaron chose this over a small copy of Part Two's 3D map.
 
 ## Words that may be too long for the page
 
-Part Four found that sentences over about 130 characters can push the second
-picture off the page at common tablet sizes. Part Five's run long:
-- pages 1, 12, 13 and 23 are over 160 characters;
-- pages 4, 11, 15 and 25 are 158 to 160;
-- pages 3, 5, 8, 9 and 18 are over 130.
+Measured on 15 December 2026 with the skeleton (`part-5-build/tools/check.mjs`),
+at seven screen sizes. The full size of a second picture is about 230 px tall
+on a 1280 × 800 laptop and 213 px on a sideways iPad (1180 × 735).
 
-**The first step is the skeleton:** all 27 pages on the engine, measured at
-seven screen sizes with Part Four's `check.py`. For each page that loses its
-second picture, I'll bring Aaron a shorter version to choose from, as Part
-Four did. The words are his, so nothing changes in the Doc without him.
+- **Pages 1, 11, 12, 13, 15, 23 and 25 lose their second picture
+  completely** on common laptop and tablet sizes.
+- **Pages 3, 4, 5, 7, 9, 18 and 20 shrink it** to about 135–145 px, which is
+  too small to read the labels.
+- **Pages 8 and 21 shrink it a little,** to about 175–190 px.
+
+The shorter versions below keep every second picture at 173 px or more on
+every size I tried, and most at full size. The words are Aaron's to choose:
+nothing changes in the book or the Doc until he does.
+
+| Page | Now | Suggested | Second picture at 1280 × 800, now → suggested |
+| --- | --- | --- | --- |
+| 1 | As the sun went down, the carriage rolled along the last stretch of road to the old lord’s house, and the king grew quiet. These lands were in such a muddle that their lord must be missing. | At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, their lord must be missing. | gone → 188 px |
+| 11 | “Soon everyone was using coins. A coin is a favour saved for later: help someone today, and tomorrow you can spend it on bread, a tool, or someone else’s help.” | “Soon everyone used coins. A coin is a favour saved for later: help today, and tomorrow spend it on bread or a tool.” | gone → 230 px |
+| 12 | “The raiders settled on farms outside the walls. Those who helped the most were trusted with lands of their own to care for, and became the very first lords and ladies.” | “The raiders settled outside the walls, and those who helped most were trusted with lands: the first lords and ladies.” | gone → 230 px |
+| 13 | “At last, there was no stone or silver left in the quarry, only a great big hole in the hills. Year after year, rain and springs filled it up, until it became the Great Lake.” | “At last the quarry was empty. Year after year, rain and springs filled the hole, until it became the Great Lake.” | gone → 188 px |
+| 15 | “A ship needs its sails to go and its anchor to stop. But when the wind dropped, great rivers in the sea, called currents, carried the third king’s ship along.” | “A ship needs sails to go and an anchor to stop. When the wind dropped, currents, rivers in the sea, carried it along.” | gone → 230 px |
+| 23 | Then the king looked at the prince, and thought of the robbers, the windmill and the muddy field. And he thought of a certain cat, who had saved his grain stores from the rats. | The king thought of the robbers, the windmill and the muddy field, and of a certain cat who saved his grain from the rats. | gone → 188 px |
+| 25 | “Your Majesty,” said Boots, “a wicked ogre frightened the old lord away and stripped the mountain bare. I have dealt with him, and now the house stands empty.” | “Your Majesty,” said Boots, “an ogre chased the old lord away. I have dealt with him, and the house stands empty.” | gone → 230 px |
+| 3 | “Long, long ago, the first people here grew what food they could by the river. But every winter, the food ran out, and everyone went hungry.” | “Long, long ago, people here grew food by the river. But every winter, it ran out, and everyone went hungry.” | 145 px → 230 px |
+| 4 | “So the first king cut stone from the hills and built a great grain store, and every autumn he filled it to the roof, so there would be food all winter long.” | “So the first king cut stone from the hills and built a grain store, and filled it every autumn with food for the winter.” | 145 px → 230 px |
+| 5 | “But the people in the hills had no store, and they were hungry too. So every winter, raiders came down from the hills to take the king’s grain.” | “But the people in the hills had no store. So every winter, hungry raiders came down to take the king’s grain.” | 145 px → 230 px |
+| 7 | “But the raiders were still hungry. So the king made them a deal: ‘Work for the kingdom, and you will never go hungry again.’” | “The raiders were still hungry. So the king made a deal: ‘Work for the kingdom, and you’ll never go hungry again.’” | 145 px → 188 px |
+| 9 | “The king’s smiths heated the ore in a roaring furnace until the silver melted and ran out of the rock. Then they stamped it into shiny coins.” | “The smiths heated the ore in a roaring furnace until the silver melted out, and stamped it into shiny coins.” | 145 px → 230 px |
+| 18 | “Everywhere he went, he gathered books, and he sailed home with as many as his ship could carry. A book is knowledge saved for later.” | “He gathered books in every land, and sailed home with all his ship could carry. A book is knowledge saved for later.” | 145 px → 188 px |
+| 20 | “He knew how to mend machines, grow crops and care for forests, and he knew everyone in the land. He became the wisest of all.” | “He could mend machines, grow crops and care for forests, and he knew everyone. He became the wisest of all.” | 145 px → 188 px |
+| 8 | “The raiders worked hard in the king’s quarry. Then one day, deep inside the hill, a pick struck something that glittered: silver!” | “The raiders dug in the king’s quarry, until one day, deep in the hill, a pick struck something that glittered: silver!” | 188 px → 230 px |
+| 21 | “So people took their hardest questions to the wisest person they knew, and the hardest of all came up the golden chain to him.” | “People took hard questions to the wisest person they knew, and the hardest came up the golden chain to him.” | 188 px → 230 px |
+| 1, shorter | | As the sun went down, the king grew quiet. These lands were in such a muddle that their lord must be missing. | gone → 230 px |
+
+Pages 1 to 23 above are in the order they matter: the first seven lose the picture, the next seven shrink it badly, and 8 and 21 are small gains.
 
 ---
 
