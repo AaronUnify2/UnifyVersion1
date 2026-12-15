@@ -387,18 +387,18 @@ Parts Five to Seven need these exactly as drawn here, so each is one named funct
 
 | Function | What it draws | Copied by |
 | --- | --- | --- |
-| `p4Balance(left, right, o)` | The balance, with anything in either pan, level or tipped | Part Five, page 7 |
+| `p4Balance(title, seed, { left, right, labels, tip })` | The balance, with anything in either pan, level or tipped | Part Five, page 7 |
 | `windmillMill(o)` | The windmill sawmill, sails turning or still | Part Five, pages 16 and 22; Part Six, page 14 |
 | `p4Field(state)` | The field: mud, first line, dug, brimming, planted | Part Five, page 22; Part Six, pages 5 and 14 |
 | `p4SwaleCut()` | A swale cut in half | Part Five, page 16 |
 | `p4TwoMountains(o)` | Two mountains in the rain, with room for a hay blanket | Part Six, page 5 |
 | `p4Troubles()` | The robbers, the windmill and the field, as three small pictures | Part Five, page 22 |
 | `p4Staircase(o)` | Part Two's staircase, with any step empty or broken | Part Five, if the golden chain stays a staircase |
-| `p4TurnipFarm(o)` | The cottage, henhouse and patch | Part Six, page 15 |
+| `turnipFarm(o)` | The cottage, henhouse and patch | Part Six, page 15 |
 | `manorHouse(o), manorGate(o)` | The old house, buried in logs or tidy, in any light | Parts Five, Six and Seven |
 | `longRoom(o)` | The room inside it | Part Five, pages 25 and 26 |
 | `p4CoachInside(o)` | Inside the carriage | Part Five, pages 2, 21 and 22 |
-| `p4NorthMap(o)` | The flat parchment map of the north | Part Five, pages 1 and 23 |
+| `northMap(title, seed, { coach, boots })` | The flat parchment map of the north | Part Five, pages 1 and 23 |
 
 For Part Five's big maps, the new places also need spots on Part Two's kingdom map. The clearest ground is east of the north bridge, along the mountain's foot: the turnip farm at (640, 200), the windmill at (675, 197), the muddy field at (710, 204) and the manor at (750, 198).
 
@@ -418,7 +418,7 @@ Each belongs to another Claude, so nobody should make them until Aaron says so.
 1. **The contents page and the covers of Parts One, Two and Three** say "in four parts". The script now has seven.
 2. **The contents page** says "pictures on the way" beside Part Three, which is finished.
 3. **Part Three's end page** will need a link to Part Four once it exists.
-4. **The Google Doc** still has the old words on pages 5, 10, 11, 12, 14 and 15 of Part Four.
+4. **The Google Doc** is done: it has the new words for pages 5, 10, 11, 12, 14 and 15 of Part Four.
 
 ## Aaron's answers, 15 December 2026
 
@@ -435,8 +435,8 @@ Each belongs to another Claude, so nobody should make them until Aaron says so.
 The first two steps come before any story page. Then three batches, each published with a contact sheet and the live link.
 
 1. **Skeleton (done).** All 31 pages of words on Part Three's engine, trimmed to what Part Four uses. Every second picture has room at seven screen sizes.
-2. **The cast sheets (done, waiting for Aaron).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room. No story page starts until he likes them.
-3. **Batch one: the robbers,** pages 1 to 7.
+2. **The cast sheets (done, and Aaron approved them).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room.
+3. **Batch one: the robbers,** pages 1 to 7. Pages 1 to 6 are drawn, on the branch `part-4`.
 4. **Batch two: the windmill and the field,** pages 8 to 18.
 5. **Batch three: Boots and the ogre,** pages 19 to 31, gags last.
 6. **Finish:** the cover, the Autumn page, the end page and the links.
