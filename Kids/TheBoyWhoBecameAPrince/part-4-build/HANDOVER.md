@@ -231,9 +231,10 @@ the same angle.
 
 ## 9. Waiting on Aaron
 
-1. What he thinks of pages 5 and 6, and the go-ahead for 7 and 8.
-2. When the first batch should go live.
-3. Small changes in other parts, each for its own Claude once he agrees: Parts
-   One to Three and the contents page say "in four parts" and there are now
-   seven; the contents page says "pictures on the way" beside Part Three; and
-   Part Three's end page will need a link to Part Four.
+1. The go-ahead for pages 21 and 22.
+2. When Part Four should go live. He wants every page drawn first.
+3. Part Three's end page will need a link to Part Four, and the contents page
+   a link in place of "coming soon". (The "seven parts" wording is done: it
+   came in from `main` on 16 December, with Part Five's first pages.)
+4. Parts One to Three jam in the Claude app's preview because of one line
+   (`history.replaceState`). Harmless on the live site; `build.mjs` shows the fix.

@@ -32,7 +32,8 @@ js3 = must(js3, '/* ============================================================
 // The engine, with Part Four's own words.
 js3 = must(js3, "'boyPrince.part3.v1.page'", "'boyPrince.part4.v1.page'");
 js3 = must(js3, 'Part Three: Meanwhile, Back on the Farm</h2>', 'Part Four: The Road North</h2>');
-js3 = must(js3, 'a bedtime tale in four parts · swipe', 'a bedtime tale in seven parts · swipe');
+// Part Three's own cover says seven parts now; older copies said four.
+if (!js3.includes('a bedtime tale in seven parts · swipe')) js3 = must(js3, 'a bedtime tale in four parts · swipe', 'a bedtime tale in seven parts · swipe');
 js3 = must(js3, '<h1>End of Part Three</h1>', '<h1>End of Part Four</h1>');
 js3 = must(js3, '<h2>Next: Part Four</h2>', '<h2>Next: Part Five, The Tale of the Three Kings</h2>');
 // The page number goes in the web address, but a preview inside a chat app has
