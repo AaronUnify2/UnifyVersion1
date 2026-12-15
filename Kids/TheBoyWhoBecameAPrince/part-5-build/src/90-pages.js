@@ -55,11 +55,13 @@ const PAGES = [
     taps: { beckon7: tapBeckon7, wow7: tapWow7 },
     note: 'The second king at the open gate, sacks of grain on one side and a heap of spades, hammers and buckets on the other, and the raiders peering in, very surprised. Beside it, the market balance: a sack of grain in one pan, and a spade and a hammer in the other, perfectly even, just like the prince’s deal with the robbers in Part Four, page 6.' },
   // page 8
-  { text: '“The raiders dug in the king’s quarry, until one day, deep in the hill, a pick struck something that glittered: silver!”', theme: 'engineer', margin: 'away', vig: () => vigSketch('Metal Under the Ground', 508),
+  { text: '“The raiders dug in the king’s quarry, until one day, deep in the hill, a pick struck something that glittered: silver!”', theme: 'engineer', margin: 'away', art: p5Page8, vig: p5Vig8,
+    taps: { glint8: tapGlint8, strike8: tapStrike8 },
     note: 'Tapestry raiders in the quarry with picks and barrows, one holding up a glittering lump of rock, and the others crowding round, amazed. Tap the rock face: a pick strikes, the rock cracks, and a shiny vein peeps out. Beside it, the hill cut in half: grass and soil on top, then layer upon layer of rock, and deep inside, a thin shiny vein of silver ore. Metal comes from under the ground.' },
   // page 9
-  { text: '“The smiths heated the ore in a roaring furnace until the silver melted out, and stamped it into shiny coins.”', theme: 'engineer', margin: 'away', vig: () => vigSketch('From Rock to Coin', 509),
-    note: 'Tapestry smiths at a glowing furnace, one pumping the bellows, silver trickling into little round moulds, and another bringing his hammer down on a stamp with the king’s face. Tap the furnace: the bellows puff, the ore glows red, the silver trickles into a mould, and clang! out pops a shiny coin. Beside it, from rock to coin in four steps: crush the ore, heat it in the furnace, pour the melted silver, and stamp the coin.' },
+  { text: '“The smiths heated the ore in a roaring furnace until the silver melted out, and stamped it into shiny coins.”', theme: 'engineer', margin: 'away', art: p5Page9, vig: p5Vig9,
+    taps: { furnace9: tapFurnace9, clang9: tapClang9 },
+    note: 'Tapestry smiths at a glowing furnace, one pumping the bellows, silver trickling into little round moulds, and another bringing his hammer down on a stamp with the king’s face. Tap the furnace: the bellows puff, the fire roars, and the silver drips into a mould. Tap the smith with the hammer: clang! and out pops a shiny coin. Beside it, from rock to coin in four steps: crush the ore, heat it in the furnace, pour the melted silver, and stamp the coin.' },
   // page 10
   { text: '“The king paid the raiders in silver coins, and anyone could bring a coin to the king’s store and swap it for grain.”', theme: 'market', margin: 'away', vig: () => vigSketch('What a Coin Is Worth', 510),
     note: 'Tapestry raiders mending roads, digging ditches and carting stones, each getting a shiny silver coin at the end of the day, and one of them at the store’s hatch, swapping his coin for a sack. Beside it, why a coin is worth something: a coin goes in at the hatch and a sack comes out, and the store behind is always full, so a coin can always buy something real.' },

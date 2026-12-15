@@ -5,10 +5,10 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 7, with their taps and second pictures. All of them are on
-`main`; pages 6 and 7 (the walls and the deal, and the second king) are
-waiting for Aaron's review. Next, pages 8 and 9. The margin Boots is
-still the stand-in paw prints.
+pages 3 to 9, with their taps and second pictures. All of them are on
+`main`; pages 8 and 9 (the silver and the smiths) are waiting for
+Aaron's review. Next, pages 10 and 11. The margin Boots is still the
+stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -297,6 +297,13 @@ the tapestry, he is a woven robin.
   - a tiny miner at a tunnel mouth, for scale.
 - **Taps:** the rock face: a pick strikes, the rock cracks and a vein peeps
   out (from the Doc).
+- **As drawn:** inside the quarry, its rock faces in steps and layers, with
+  a timbered tunnel going into the hill. The raiders are no longer thin
+  (they're fed now) but still wear their furs. The youngest holds up the
+  glittering lump; one points, one reaches to touch it, and the one with
+  the barrow stops to stare. Tap the lump: it sparkles, "silver!". Tap the
+  digger at the rock face: his pick comes down, "tink!", the rock cracks to
+  show a vein of silver for a moment, "ooh!".
 
 **9. The furnace and the stamp**
 - **Picture:** smiths at a glowing furnace, one at the bellows. Silver
@@ -306,6 +313,13 @@ the tapestry, he is a woven robin.
   them: crush the ore, heat it, pour the silver and stamp the coin.
 - **Taps:** the furnace: the bellows puff, the ore glows, the silver
   trickles, and "clang!" out pops a coin (from the Doc).
+- **As drawn:** a timber-framed smithy with the town wall through the
+  window, and a big carved coin with the second king's head hung on the
+  wall for the smiths to copy. Two taps instead of one long one. Tap the
+  furnace (or the bellows): the bellows puff twice, "whoosh!", the fire
+  flares and silver drips into the mould. Tap the smith with the hammer:
+  "clang!" on the punch, and a new coin with the king's head pops up,
+  "ping!".
 
 **10. A coin for a sack**
 - **Picture:** raiders mending roads, digging ditches and carting stones,

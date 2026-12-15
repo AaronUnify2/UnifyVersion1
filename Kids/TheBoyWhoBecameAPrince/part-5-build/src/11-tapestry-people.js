@@ -9,15 +9,18 @@
 //     ('short' | 'long' | 'square' | null, in the hair's dye unless
 //     beardDye), crown ('iron' | 'gold' | 'towers' | null; 'towers' is a
 //     band of little castle towers, in crownDye), sleeves ('rolled' to show the
-//     forearms), cap (a dye, for a little round cap), hairStyle ('shaggy'),
+//     forearms), cap (a dye, for a little round cap), apron (a dye, for
+//     a smith's leather apron), hairStyle ('shaggy'),
 //     thin (a narrower body), ragged (a torn hem), fur (a dye, for a
 //     shaggy cape over the shoulders).
 // o: arms ('down' | 'carry' | 'haul' | 'lift' | 'pick' | 'point' | 'give' |
-//    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'beckon'), stride (0 standing, 1 a long
-//    step), lean (degrees forward), crouch (0 to 1, bending low), tiptoe
-//    (the back heel up), bend (degrees forward at the waist), eyes ('open' | 'shut' | 'big'), mouth ('smile' |
-//    'o' | 'line' | 'sad'), hold (drawn at the near hand), farHold (at the
-//    far hand, behind), load (drawn on the back when carrying).
+//    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'windup' | 'show' |
+//    'beckon' | 'push' | 'stamp' | 'stamped'), stride (0 standing, 1 a
+//    long step), lean (degrees forward), crouch (0 to 1, bending low),
+//    tiptoe (the back heel up), bend (degrees forward at the waist), eyes
+//    ('open' | 'shut' | 'big'), mouth ('smile' | 'o' | 'line' | 'sad'),
+//    hold (drawn at the near hand), farHold (at the far hand, behind), load
+//    (drawn on the back when carrying).
 
 // Where a person's shoulder and arms are, for a pose: the shoulder S, then
 // [elbow x, elbow y, hand x, hand y] for the far arm and the near arm.
@@ -44,8 +47,19 @@ function tpArms(sp, arms = 'down') {
     clutch: [[-2, sy + 44, 8, wy + 6], [24, sy + 32, 22, wy + 2]],
     // rubbing a sore nose
     rub: [[-3, sy + 48, -1, sy + 86], [24, sy + 28, cx + r * 1.12, cy + r * .2]],
+    // both hands up behind the head, swinging a pick or a hammer back
+    // (behind, so the face still shows)
+    windup: [[-6, sy - 12, -14, sy - 42], [-4, sy - 16, -10, sy - 46]],
+    // holding something up in front of the face, to show it off
+    show: [[-3, sy + 48, -1, sy + 86], [26, sy + 16, 48, sy - 28]],
     // a hand raised in front, calling someone in
-    beckon: [[-3, sy + 48, -1, sy + 86], [26, sy + 22, 50, sy - 8]]
+    beckon: [[-3, sy + 48, -1, sy + 86], [26, sy + 22, 50, sy - 8]],
+    // both hands low in front, on a barrow's handles
+    push: [[16, sy + 44, 36, sy + 70], [22, sy + 46, 44, sy + 72]],
+    // the far hand low in front holding something steady (a punch), the
+    // near one raised high with a hammer; then the hammer brought down
+    stamp: [[24, sy + 42, 50, sy + 64], [-6, sy - 16, -16, sy - 48]],
+    stamped: [[24, sy + 42, 50, sy + 64], [24, sy + 20, 20, sy + 46]]
   }[arms];
   return { S, far: POSE[0], near: POSE[1] };
 }
@@ -107,6 +121,8 @@ function tpPerson(sp, o = {}) {
   s += tpShape(tunic, sp.tunic, sp.k || 'a');
   if (sp.trim) s += tpShape(`M${X(-26)} ${f(hy - 9)} L${X(30)} ${f(hy - 9)} L${X(31)} ${f(hy)} L${X(-27)} ${f(hy)}Z`, sp.trim, 'c', 2.6);
   s += tpShape(`M${X(-19)} ${f(wy - 4)} L${X(20)} ${f(wy - 4)} L${X(21)} ${f(wy + 4)} L${X(-20)} ${f(wy + 4)}Z`, sp.ragged ? 'oat1' : 'walnut', 'c', 2.4);
+  // a leather apron over the front, hung from a strap round the neck
+  if (sp.apron) s += tpShape(`M${X(4)} ${f(sy + 12)} L${X(19)} ${f(sy + 12)} Q${X(26)} ${f(wy)} ${X(34)} ${f(hy + 8)} L${X(0)} ${f(hy + 8)} Q${X(2)} ${f(wy)} ${X(4)} ${f(sy + 12)}Z`, sp.apron, 'c', 2.6) + tpLine(`M${X(5)} ${f(sy + 12)} L${X(2)} ${f(sy)}`, 2);
   // neck and head
   s += rct(cx - r * .32, cy + r * .6, r * .62, sy - cy - r * .4, sp.skin, 0, 'none');
   if (sp.fur) {

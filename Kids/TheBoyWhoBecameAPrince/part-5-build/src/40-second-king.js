@@ -200,7 +200,7 @@ function p5Vig6() {
 }
 // A little person in ink, for the second pictures. Feet at (x, gy), h
 // tall, facing right (o.flip: left). o.tunic, o.fur (a cape), o.helmet,
-// o.spear, o.spade.
+// o.spear, o.spade, o.pick.
 function p5InkPerson(x, gy, h, o = {}) {
   const r = h * .13, hy = -h + r, sh = -h + r * 2.2, hip = -h * .42;
   let s = '';
@@ -209,7 +209,11 @@ function p5InkPerson(x, gy, h, o = {}) {
   if (o.fur) s += pth(`M-${f(h * .17)} ${f(sh - 2)} L${f(h * .15)} ${f(sh - 2)} L${f(h * .1)} ${f(sh + h * .14)} L${f(h * .02)} ${f(sh + h * .1)} L-${f(h * .06)} ${f(sh + h * .15)} L-${f(h * .14)} ${f(sh + h * .1)}Z`, o.fur, 1.4, SEPIA);
   s += circ(0, hy, r, '#e8c9a0', 1.6, SEPIA) + circ(r * .45, hy - r * .1, 1.6, SEPIA, 0, 'none');
   if (o.helmet) s += pth(`M-${f(r * 1.05)} ${f(hy - r * .1)} Q0 ${f(hy - r * 1.7)} ${f(r * 1.05)} ${f(hy - r * .1)}Z`, '#b8bec4', 1.4, SEPIA);
-  if (o.spear) s += ln(h * .2, sh - h * .3, h * .2, 0, '#8a6038', 2.2) + pth(`M${f(h * .2 - 4)} ${f(sh - h * .3)} L${f(h * .2)} ${f(sh - h * .3 - 12)} L${f(h * .2 + 4)} ${f(sh - h * .3)}Z`, '#b8bec4', 1.2, SEPIA) + ln(h * .02, sh + 6, h * .2, sh + h * .14, SEPIA, 2.4);
+  if (o.pick) {
+    // both hands on a pick, swung back over the shoulder
+    s += ln(h * .02, sh + 6, -h * .02, sh - h * .06, SEPIA, 2.4);
+    s += ln(-h * .02, sh - h * .06, -h * .3, sh - h * .44, '#8a6038', 2.6) + pth(`M${f(-h * .48)} ${f(sh - h * .3)} Q${f(-h * .3)} ${f(sh - h * .52)} ${f(-h * .1)} ${f(sh - h * .56)}`, 'none', 3, '#9aa3a9');
+  } else if (o.spear) s += ln(h * .2, sh - h * .3, h * .2, 0, '#8a6038', 2.2) + pth(`M${f(h * .2 - 4)} ${f(sh - h * .3)} L${f(h * .2)} ${f(sh - h * .3 - 12)} L${f(h * .2 + 4)} ${f(sh - h * .3)}Z`, '#b8bec4', 1.2, SEPIA) + ln(h * .02, sh + 6, h * .2, sh + h * .14, SEPIA, 2.4);
   else if (o.spade) {
     // both hands on the spade, its blade in the ground ahead
     s += ln(h * .02, sh + 6, h * .5, sh + h * .2, SEPIA, 2.4);
