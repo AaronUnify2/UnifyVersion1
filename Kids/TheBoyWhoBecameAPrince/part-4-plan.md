@@ -235,13 +235,14 @@ Bleached timber, sawdust gold and a hard blue sky. The woodcutters' tents from P
 
 - **Picture:** close on two hands about to meet, the prince's and the biggest woodcutter's, with the others peering between them.
 - **Second:** "The Prince's Way". A short list with pictures: a fair price, and cut one, plant one.
-- **Taps:** they shake; heads nod along the row.
+- **Taps:** they shake; heads nod along the row; a gust spins the mill's sails.
+- **As drawn:** the hands are in the middle, with the mill waiting behind them.
 
 **12. The great saw sang**
 
-- **Picture:** inside the mill, matching Part One's page 24: the same angle, crate, pose and glowing cog. Tap the cog to fit it, and the saw starts. The king looks impressed and the princess smiles.
+- **Picture:** inside the mill, laid out like Part One's page 24: the crate, the cog held up high, the glow, the dashed "here", the lantern and the tools. It is drawn flat and closer, in this part's own style, so the cog is as big as on page 9 and every face can be seen. The old cog leans on the wall. Tap the cog to fit it, and the saw starts. The king looks impressed and the princess smiles.
 - **Second:** "Where the Coins Go". A fair price, then coins to the woodcutters, then to the baker, the smith and the market. Coins sit along every arrow, so the still picture shows which way they go.
-- **Taps:** fit the cog; the woodcutters cheer; sawdust flies.
+- **Taps:** fit the cog, and tap again to take it off; the woodcutters cheer; sawdust flies; the king and princess nod.
 
 ### The muddy field: pages 13 to 18, afternoon
 
@@ -436,7 +437,7 @@ The first two steps come before any story page. Then three batches, each publish
 
 1. **Skeleton (done).** All 31 pages of words on Part Three's engine, trimmed to what Part Four uses. Every second picture has room at seven screen sizes.
 2. **The cast sheets (done, and Aaron approved them).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room.
-3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and pages 8 to 10 of batch two), on the branch `part-4`.
+3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn (and pages 8 to 12 of batch two), on the branch `part-4`.
 4. **Batch two: the windmill and the field,** pages 8 to 18.
 5. **Batch three: Boots and the ogre,** pages 19 to 31, gags last.
 6. **Finish:** the cover, the Autumn page, the end page and the links.

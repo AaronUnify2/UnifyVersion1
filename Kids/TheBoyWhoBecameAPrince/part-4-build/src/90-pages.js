@@ -76,10 +76,12 @@ const PAGES = [
     taps: { sign410: tapSign410, mumble410: tapMumble410, tree410: tapTree410 },
     note: 'From behind them all, looking up the slope: the prince’s arm sweeping across rows and rows of stumps, the woodcutters shuffling their feet, and the seller’s tiny price sign leaning on a post.' },
   // page 11
-  { text: '“Never sell a tree for less than it’s worth,” said the prince. “Do things my way, and I’ll get your mill turning again.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('The Prince’s Way', 411),
+  { text: '“Never sell a tree for less than it’s worth,” said the prince. “Do things my way, and I’ll get your mill turning again.”', theme: 'autumn', margin: 'away', art: p4Page11, vig: p4Vig11, robin: [806, 223, .9, true],
+    taps: { shake411: tapShake411, nod411: tapNod411, mill411: tapMill411 },
     note: 'Close on two hands about to meet, the prince’s and the biggest woodcutter’s, with the others peering between them.' },
   // page 12
-  { text: 'The prince carved a brand-new cog, the great saw sang again, and soon there were coins in the woodcutters’ pockets.', theme: 'engineer', margin: 'away', vig: () => vigSketch('Where the Coins Go', 412),
+  { text: 'The prince carved a brand-new cog, the great saw sang again, and soon there were coins in the woodcutters’ pockets.', theme: 'engineer', margin: 'away', art: p4Page12, vig: p4Vig12, robin: [632, 100, 1, false],
+    taps: { fit412: tapFit412, saw412: tapSaw412, cheer412: tapCheer412, proud412: tapProud412 },
     note: 'Inside the mill, from the same angle as Part One, page 24: the prince on a crate fitting a freshly carved cog, the saw spinning, the woodcutters cheering, the king impressed and the princess smiling.' },
 
   /* ---- the muddy field: a rainy afternoon ---- */

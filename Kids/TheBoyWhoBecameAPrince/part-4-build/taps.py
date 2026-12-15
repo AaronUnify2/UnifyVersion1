@@ -20,6 +20,8 @@ async def main():
             return Image.open(io.BytesIO(await pg.screenshot(clip=clip))).convert('RGB')
         await still(); await pg.wait_for_timeout(300); rows=[]
         for k in keys:
+            # a fresh page for each, in case the last one left something switched on
+            await pg.evaluate('i=>{show(i);finishTurn()}',i); await pg.wait_for_timeout(700); await still(); await pg.wait_for_timeout(200)
             before=await still()
             # a point that really hits this thing
             pt=await pg.evaluate('''k=>{const el=document.querySelector(`.page.current .pic [data-tap="${k}"]`),r=el.getBoundingClientRect();let hits=[];for(let a=0;a<=20;a++)for(let b=0;b<=20;b++){const x=r.x+r.width*a/20,y=r.y+r.height*b/20,t=document.elementFromPoint(x,y);const g=t&&t.closest&&t.closest('[data-tap]');if(g&&g.dataset.tap===k)hits.push([x,y])}if(!hits.length)return null;const mx=hits.reduce((s,h)=>s+h[0],0)/hits.length,my=hits.reduce((s,h)=>s+h[1],0)/hits.length;hits.sort((p,q)=>Math.hypot(p[0]-mx,p[1]-my)-Math.hypot(q[0]-mx,q[1]-my));const pic=document.querySelector('.page.current .pic svg').getBoundingClientRect();const xs=hits.map(h=>h[0]),ys=hits.map(h=>h[1]);return {p:hits[0],phone:[Math.round((Math.max(...xs)-Math.min(...xs))/pic.width*330),Math.round((Math.max(...ys)-Math.min(...ys))/pic.width*330)]}}''',k)
@@ -28,9 +30,16 @@ async def main():
             for t in times:
                 await pg.wait_for_timeout(int((t-t0)*1000)-40); t0=t; fr.append(Image.open(io.BytesIO(await pg.screenshot(clip=clip))).convert('RGB'))
             await pg.wait_for_timeout(5200); after=await still()
-            d=ImageChops.difference(before,after).convert('L').point(lambda v:255 if v>24 else 0).filter(ImageFilter.MinFilter(3)); bb=d.getbbox(); nn=d.histogram()[255]
-            if bb: d.save(f'/tmp/diff-{k}.png')
-            print(k,'on a phone',pt['phone'],'px · back where it started' if nn<40 else f'px · LEFT SOMETHING CHANGED {bb}, {nn} dots')
+            def left(after):
+                d=ImageChops.difference(before,after).convert('L').point(lambda v:255 if v>24 else 0).filter(ImageFilter.MinFilter(3))
+                if d.getbbox(): d.save(f'/tmp/diff-{k}.png')
+                return d.getbbox(),d.histogram()[255]
+            bb,nn=left(after); how='back where it started'
+            if nn>=40:
+                # perhaps it stays as it is until it is tapped again (page 12's cog)
+                await pg.mouse.click(*pt['p']); await pg.wait_for_timeout(5200); b2,n2=left(await still())
+                how='stays until it is tapped again, then back where it started' if n2<40 else f'LEFT SOMETHING CHANGED {bb}, {nn} dots'
+            print(k,'on a phone',pt['phone'],'px ·',how)
             rows.append((k,fr))
         w=440; h=int(w*box[3]/box[2]); out=Image.new('RGB',(w*len(times),h*len(rows)))
         for r,(k,fr) in enumerate(rows):
