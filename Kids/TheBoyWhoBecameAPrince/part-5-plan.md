@@ -5,9 +5,9 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 13, with their taps and second pictures, all on `main`.
+pages 3 to 15, with their taps and second pictures, all on `main`.
 Aaron will review them all together once every page is drawn. Next,
-pages 14 and 15. The margin Boots is still the stand-in paw prints.
+pages 16 and 17. The margin Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -425,6 +425,24 @@ the tapestry, he is a woven robin.
   - arrows for the wind pushing the sails and for the rudder steering;
   - labels "sails", "rudder" and "keel".
 - **Taps:** the sails fill and the ship surges forward (from the Doc).
+- **As drawn:** a cog with a castle at each end (battlements like the town
+  walls), one mast with a lookout's basket, and a big striped sail of white
+  and woad with the king's gold crown on it; a red streamer flies ahead.
+  The young third king (slim, no beard, woad blue, gold crown) waves from
+  the castle at the bow; sailors in striped tops and caps wave, haul on a
+  rope and steer, and the lookout points the way. Behind, the river winds
+  down from the hills into the sea past cottages; in front, people wave
+  from the quay by a beacon tower, with barrels and a mooring post, where
+  the robin sits. A little sail is far off on the horizon. Tap the sail:
+  "whoosh!", a rush of wind blows in, the sail swells, the streamer
+  flutters and the ship surges forward with spray at the bow, then
+  settles back. Tap the people: they wave, "goodbye!", and the king and a
+  sailor wave back, "off to learn everything!". The second picture, "How
+  a Ship Sails", is the same ship in ink, cut through at the water line:
+  "wind" arrows blowing into the sail, "sails", "rudder" and "keel"
+  labelled, an arrow ahead of the bow, and a little "steering, from
+  above" picture of the rudder turned and the ship turning the same way.
+  The border is waves.
 
 **15. Currents**
 - **Picture:** a calm, glassy sea, sails hanging still, sailors dozing, and
@@ -436,6 +454,21 @@ the tapestry, he is a woven robin.
     river.
 - **Taps:** the sky: a seagull lands on the king's crown. The water: the
   king drops a wooden float, and it drifts alongside (both from the Doc).
+- **As drawn:** the same ship on a flat, glassy sea, its sail and streamer
+  hanging limp. The sailors doze with "z"s: one with his chin on his
+  hand, one slumped over the rail, the old one at the helm and the lookout
+  in his basket. The king, wide awake, leans out over the bow with a
+  little painted float. Under the water, pale curling streaks run like a
+  river through the sea, with fish and seaweed all going the same way.
+  The robin sits on the end of the yard. Tap the sky: a gull flies down
+  and sits on the king's crown, "squawk!", then flies off. Tap the water:
+  the king drops the float, "plop!", and it bobs by the bow, "it drifts
+  along with us!", then it's back in his hand. The second picture, "Go,
+  Stop and Drift", is the same ship three times, numbered, one under
+  another, each cut through at the water line with the seabed below:
+  "go" (wind in the sail, with wind arrows), "stop" (sail rolled up, the
+  anchor down and dug into the seabed) and "drift" (sail slack, current
+  arrows under the water, a leaf carried along beside it).
 
 **16. Steering by the stars**
 - **Picture:** a moonlit sea with big waves and dolphins. The king has a

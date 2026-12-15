@@ -14,10 +14,12 @@
 //     head, tied at the back), gown (a long tunic, down to the ankles),
 //     hairStyle ('shaggy'),
 //     thin (a narrower body), ragged (a torn hem), fur (a dye, for a
-//     shaggy cape over the shoulders).
+//     shaggy cape over the shoulders), stripes (a dye, for a sailor's
+//     striped top).
 // o: arms ('down' | 'carry' | 'haul' | 'lift' | 'pick' | 'point' | 'give' |
 //    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'bite' | 'windup' |
-//    'show' | 'beckon' | 'push' | 'stamp' | 'stamped'), stride (0 standing, 1 a
+//    'show' | 'beckon' | 'push' | 'stamp' | 'stamped' | 'wave' | 'wave2' |
+//    'chin'), stride (0 standing, 1 a
 //    long step), lean (degrees forward), crouch (0 to 1, bending low),
 //    tiptoe (the back heel up), kneel (down on the back knee, the front
 //    knee up), bend (degrees forward at the waist), eyes
@@ -64,7 +66,13 @@ function tpArms(sp, arms = 'down') {
     // the far hand low in front holding something steady (a punch), the
     // near one raised high with a hammer; then the hammer brought down
     stamp: [[24, sy + 42, 50, sy + 64], [-6, sy - 16, -16, sy - 48]],
-    stamped: [[24, sy + 42, 50, sy + 64], [24, sy + 20, 20, sy + 46]]
+    stamped: [[24, sy + 42, 50, sy + 64], [24, sy + 20, 20, sy + 46]],
+    // the near hand held up high, waving: wave and wave2 are the hand
+    // tipped back and forward, for a wave that moves
+    wave: [[-3, sy + 48, -1, sy + 86], [22, sy - 6, 30, sy - 50]],
+    wave2: [[-3, sy + 48, -1, sy + 86], [28, sy - 2, 52, sy - 36]],
+    // the near hand propped under the chin, nodding off
+    chin: [[-3, sy + 48, -1, sy + 86], [26, sy + 40, cx + r * .9, cy + r * 1.16]]
   }[arms];
   return { S, far: POSE[0], near: POSE[1] };
 }
@@ -132,6 +140,23 @@ function tpPerson(sp, o = {}) {
     ? `M${X(-13)} ${f(sy)} Q${X(-21)} ${f(wy)} ${X(-27)} ${f(hy)}${hem} Q${X(22)} ${f(wy)} ${X(16)} ${f(sy)} Q2 ${f(sy - 7)} ${X(-13)} ${f(sy)}Z`
     : `M${X(-13)} ${f(sy)} Q${X(-21)} ${f(wy)} ${G(-27)} ${f(hemY)} L${G(31)} ${f(hemY)} Q${X(22)} ${f(wy)} ${X(16)} ${f(sy)} Q2 ${f(sy - 7)} ${X(-13)} ${f(sy)}Z`;
   s += tpShape(tunic, sp.tunic, sp.k || 'a');
+  if (sp.stripes) {
+    // a sailor's striped top: bands across it from the shoulders to the
+    // hem, each stopping just inside the tunic's curved sides
+    const edge = (x0, x1, x2, y) => {
+      let best = x0, bd = 1e9;
+      for (let t = 0; t <= 1.0001; t += .02) {
+        const yy = (1 - t) * (1 - t) * sy + 2 * t * (1 - t) * wy + t * t * hemY, d = Math.abs(yy - y);
+        if (d < bd) { bd = d; best = (1 - t) * (1 - t) * x0 + 2 * t * (1 - t) * x1 + t * t * x2; }
+      }
+      return best;
+    };
+    const col = TP[sp.stripes.replace(/\d$/, '')][+(sp.stripes.slice(-1) === '1')];
+    for (let y = sy + 12; y < hemY - 6; y += 14) {
+      const xl = edge(-13, -21, -27, y) * tk + 3, xr = edge(16, 22, 31, y) * tk - 3;
+      s += pth(`M${f(xl)} ${f(y)} L${f(xr)} ${f(y)}`, 'none', 5.5, col);
+    }
+  }
   if (sp.trim) s += tpShape(`M${G(-26)} ${f(hemY - 9)} L${G(30)} ${f(hemY - 9)} L${G(31)} ${f(hemY)} L${G(-27)} ${f(hemY)}Z`, sp.trim, 'c', 2.6);
   s += tpShape(`M${X(-19)} ${f(wy - 4)} L${X(20)} ${f(wy - 4)} L${X(21)} ${f(wy + 4)} L${X(-20)} ${f(wy + 4)}Z`, sp.ragged ? 'oat1' : 'walnut', 'c', 2.4);
   // a leather apron over the front, hung from a strap round the neck
