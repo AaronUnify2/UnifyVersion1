@@ -1,14 +1,17 @@
 # The Boy Who Became a Prince — Part Four: the plan
 
 **The Road North.** Built from the script in the Google Doc, as it stood on
-15 December 2026 (31 pages).
+15 December 2026 (31 pages), with Aaron's answers of the same day.
 
-**Status:** a plan only. No code yet: the questions for Aaron near the end come
-first.
+**Status:** the layout and the new cast are drawn and waiting for Aaron's
+look. No story pages yet. Work in progress is on the branch `part-4`: the
+book so far (`part-4.html`) and its sources (`part-4-build/`). Nothing is
+published until the first batch of pages is ready.
 
-The Google Doc wins wherever it and this plan differ. Read this beside the
-three briefs in this folder: `part-4-brief-from-part-one.md`,
-`part-4-brief-from-part-two.md` and `part-4-suggestions.md`.
+The Google Doc wins wherever it and this plan differ, apart from the changes
+listed under "Aaron's answers". Read this beside the three briefs in this
+folder: `part-4-brief-from-part-one.md`, `part-4-brief-from-part-two.md` and
+`part-4-suggestions.md`.
 
 ## The plan in short
 
@@ -52,7 +55,7 @@ I kept two things my own way:
 
 Every second picture matters in this part, because the script says the diagram carries the idea. I ran all 31 sentences through Part Three's own page layout. At three common landscape sizes (1180 × 820, 1180 × 735 and 1280 × 800) pages 11, 12 and 15 lose their second picture completely, page 10 loses it at two of them and page 14 at one. At 1366 × 1024 and 1024 × 768 all five survive, but pages 11, 12 and 15 shrink to about half size.
 
-These shorter versions all keep it. They are suggestions only: the words are Aaron's.
+These shorter versions all keep it, at every size I tried. Aaron said yes to them on 15 December.
 
 | Page | Now | Suggested |
 | --- | --- | --- |
@@ -129,7 +132,7 @@ Part One's drawings come straight from `part-1.html`, under new names and with t
 
 | Piece | Pages | How it should look |
 | --- | --- | --- |
-| **The ogre** | 21 to 27 | Huge, lumpy and round-nosed, with tiny feet. He keeps the seller's face: thin moustache, crafty eyebrow, pointed beard. His hat now perches like a thimble, and his plum coat has burst its seams. Foolish, never fierce. |
+| **The ogre** | 21 to 27 | Huge, stone-grey and round-nosed, on short legs and enormous flat feet. He keeps the seller's face: thin moustache, crafty eyebrow, pointed beard. His hat now perches like a thimble, and his plum coat has burst its seams. Arrogant and short-sighted: scary enough to chase off the old lord, too foolish to look after his lands. |
 | **The lion** | 28, 29 | Tawny, with a mane as dark as the seller's hair and the same thin moustache. |
 | **The mouse** | 30 | Small, grey and smug. The moustache is wider than his face. |
 | **The long room** | 20 to 31 | One set: table, tall window, long curtains on a rail, fireplace, portrait, a stack of unopened books. |
@@ -137,7 +140,7 @@ Part One's drawings come straight from `part-1.html`, under new names and with t
 | **The old lord** | 19 to 31 | Clever, frail and kind: small round spectacles and a silver wig slightly askew. |
 | **The windmill sawmill** | 8 to 12 | Tall, weathered timber, four big cloth sails. Nothing like the kingdom's little red-capped grain mills. |
 | **The sleepy turnip farmer and his dog** | 2 to 7 | Round, in a nightcap and nightshirt tucked into his breeches. The dog never once wakes up. |
-| **The muddy-field farmer and his family** | 13 to 17 | Tall and thin in a wide straw hat and an ochre smock, with a wife and two children. No child should mix him up with the first farmer. |
+| **The muddy-field farmer and his family** | 13 to 17 | Tall and thin, in a wide brown felt hat and an ochre waistcoat, with a wife and two children. No child should mix him up with the first farmer. |
 | **The turnip farm** | 2 to 7 | A cottage, a henhouse and the patch, always in the same places. |
 | **The field, in five states** | 13 to 17 | Muddy channels, the first line, ditches dug, ditches brimming, bushes on the banks. Parts Six and Seven see it again from above. |
 | **Inside the carriage** | 18, then Part Five | Seats as in Part Three's page 38: the king on one side, the princess and the prince on the other. |
@@ -149,7 +152,7 @@ Part One's drawings come straight from `part-1.html`, under new names and with t
 - **The cheap pile.** Part Three's seller has a heap of boards under a sign reading "a whole pile, one coin!". Page 10 uses the same boards and the same sign.
 - **One cat-length.** Pages 21, 27, 28, 29 and 30 all measure with the walking Boots from Part Three's page 33, and Boots himself never changes size in the long room.
 - **Heights.** The king is about 27% taller than the prince whenever they stand together.
-- **The bridge.** Part Three never shows the robbers laughing at him, but page 5 says they did. Page 5's inset draws the laugh.
+- **The bridge.** In Part Three the robbers tip him into the mud; they never laugh. Page 5's words and its inset now show that, so Part Three stays as it is.
 
 ## Page by page
 
@@ -190,9 +193,9 @@ Dewy greens, purple and white turnips, long cool shadows.
 
 **5. This time they listened**
 
-- **Picture:** the robbers' view, looking up. The prince and the king stand tall against the sky, and the robbers clutch their bare heads. A round inset shows the bridge, with the two of them laughing down at him.
+- **Picture:** the robbers' view, looking up. The prince and the king stand tall against the sky, and the robbers clutch their bare heads. A round inset shows the splash at the bridge. The words now match Part Three: “The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.”
 - **Second:** "The Same Young Man". The same drawing at the same size, muddy and then dressed. Beside the prince are three small pictures: his clothes, his company, his good name. Beside the muddy one are three empty dashed outlines.
-- **Taps:** their jaws drop; the cape ripples; the inset robbers laugh.
+- **Taps:** their jaws drop; the cape ripples; the inset goes "SPLAT!"
 
 **6. The deal**
 
@@ -385,15 +388,15 @@ Parts Five to Seven need these exactly as drawn here, so each is one named funct
 | Function | What it draws | Copied by |
 | --- | --- | --- |
 | `p4Balance(left, right, o)` | The balance, with anything in either pan, level or tipped | Part Five, page 7 |
-| `p4WindmillMill(o)` | The windmill sawmill, sails turning or still | Part Five, pages 16 and 22; Part Six, page 14 |
+| `windmillMill(o)` | The windmill sawmill, sails turning or still | Part Five, pages 16 and 22; Part Six, page 14 |
 | `p4Field(state)` | The field: mud, first line, dug, brimming, planted | Part Five, page 22; Part Six, pages 5 and 14 |
 | `p4SwaleCut()` | A swale cut in half | Part Five, page 16 |
 | `p4TwoMountains(o)` | Two mountains in the rain, with room for a hay blanket | Part Six, page 5 |
 | `p4Troubles()` | The robbers, the windmill and the field, as three small pictures | Part Five, page 22 |
 | `p4Staircase(o)` | Part Two's staircase, with any step empty or broken | Part Five, if the golden chain stays a staircase |
 | `p4TurnipFarm(o)` | The cottage, henhouse and patch | Part Six, page 15 |
-| `p4Manor(o)` | The old house, buried in logs or tidy, in any light | Parts Five, Six and Seven |
-| `p4LongRoom(o)` | The room inside it | Part Five, pages 25 and 26 |
+| `manorHouse(o), manorGate(o)` | The old house, buried in logs or tidy, in any light | Parts Five, Six and Seven |
+| `longRoom(o)` | The room inside it | Part Five, pages 25 and 26 |
 | `p4CoachInside(o)` | Inside the carriage | Part Five, pages 2, 21 and 22 |
 | `p4NorthMap(o)` | The flat parchment map of the north | Part Five, pages 1 and 23 |
 
@@ -412,30 +415,33 @@ The briefs didn't cover these, so I'll test each one before the pages that depen
 
 Each belongs to another Claude, so nobody should make them until Aaron says so.
 
-1. **Part Three, page 30:** the two robbers peering over the rail could go "ha ha ha!" when tapped. Then page 5's words come true.
-2. **The contents page and the covers of Parts One, Two and Three** say "in four parts". The script now has seven.
-3. **The contents page** says "pictures on the way" beside Part Three, which is finished.
-4. **Part Three's end page** will need a link to Part Four once it exists.
+1. **The contents page and the covers of Parts One, Two and Three** say "in four parts". The script now has seven.
+2. **The contents page** says "pictures on the way" beside Part Three, which is finished.
+3. **Part Three's end page** will need a link to Part Four once it exists.
+4. **The Google Doc** still has the old words on pages 5, 10, 11, 12, 14 and 15 of Part Four.
 
-## Questions for Aaron
+## Aaron's answers, 15 December 2026
 
-1. **The five long sentences.** Use the shorter versions above, write your own, or keep the words and accept small or missing second pictures? I'd shorten them.
-2. **How scary is the ogre?** I've planned him big and foolish rather than fierce. Is that right for bedtime?
-3. **The rain.** May it fall that same afternoon, so the king is there to see the swales fill?
-4. **The title.** "The Road North" is still a working title. Shall I put it on the cover?
-5. **One small joke on the road?** Pages 2 to 18 are 17 quiet pages in a row, as the script asks. Part Three's Claude suggests one soft gag there, such as the farmer's snoring dog on page 3. I'd keep the script's way unless you'd like it.
-6. **The robbers' laugh.** Shall I ask the Part Three Claude to add it?
+- **The long sentences:** use the shorter versions.
+- **The ogre:** big, foolish, arrogant and short-term minded. Scary enough to chase off the old lord, but too dumb to manage that part of the kingdom.
+- **The rain:** it falls that same afternoon, with the king there. He'll review it once it's drawn.
+- **The title:** "The Road North".
+- **Jokes on the road:** none needed. The story is allowed to be serious; it isn't meant to be goofy. A joke goes in only if its payoff is worth it.
+- **Page 5:** rework it to fit Part Three. Don't edit Part Three.
+- **How to work:** build the pages two at a time, and take the time to get each picture right on the first pass.
 
 ## Build order
 
 The first two steps come before any story page. Then three batches, each published with a contact sheet and the live link.
 
-1. **Skeleton.** Copy Part Three and strip it. Put in all 31 pages of words and check that every second picture has room.
-2. **The cast sheet.** Draw everything in the "new drawings" table on one sheet for Aaron: the ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room. No story page starts until he likes them.
+1. **Skeleton (done).** All 31 pages of words on Part Three's engine, trimmed to what Part Four uses. Every second picture has room at seven screen sizes.
+2. **The cast sheets (done, waiting for Aaron).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room. No story page starts until he likes them.
 3. **Batch one: the robbers,** pages 1 to 7.
 4. **Batch two: the windmill and the field,** pages 8 to 18.
 5. **Batch three: Boots and the ogre,** pages 19 to 31, gags last.
 6. **Finish:** the cover, the Autumn page, the end page and the links.
+
+Within a batch, pages are built two at a time. Both are checked up close, big picture and second picture, before the next two are started.
 
 In every batch the second pictures come first, on one still sheet at real tablet size, because they carry the serious pages.
 
