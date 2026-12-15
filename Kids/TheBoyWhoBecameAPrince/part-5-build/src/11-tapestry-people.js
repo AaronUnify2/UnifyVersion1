@@ -19,7 +19,8 @@
 //    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'bite' | 'windup' |
 //    'show' | 'beckon' | 'push' | 'stamp' | 'stamped'), stride (0 standing, 1 a
 //    long step), lean (degrees forward), crouch (0 to 1, bending low),
-//    tiptoe (the back heel up), bend (degrees forward at the waist), eyes
+//    tiptoe (the back heel up), kneel (down on the back knee, the front
+//    knee up), bend (degrees forward at the waist), eyes
 //    ('open' | 'shut' | 'big'), mouth ('smile' | 'o' | 'line' | 'sad'),
 //    hold (drawn at the near hand), farHold (at the far hand, behind), load
 //    (drawn on the back when carrying).
@@ -68,7 +69,7 @@ function tpArms(sp, arms = 'down') {
   return { S, far: POSE[0], near: POSE[1] };
 }
 // How far a crouch lowers the body.
-function tpDrop(sp, o) { return (o.crouch || 0) * sp.H * .16; }
+function tpDrop(sp, o) { return o.kneel ? sp.H * .14 : (o.crouch || 0) * sp.H * .16; }
 // A point on a person drawn with tpAt(x, y, tpPerson(sp, o), 1, k), in the
 // picture's own coordinates. drop: tpDrop(sp, o), for points on the body.
 function tpPointAt(x, y, k, lean, [px, py], drop = 0) {
@@ -99,7 +100,13 @@ function tpPerson(sp, o = {}) {
   // legs in hose, the back one first, and shoes. A crouch bends the knees
   // forward; on tiptoe the back heel lifts.
   let legs = '';
-  for (const [i, hx, fx, kx] of [[0, -4, -st * 20 - 4, -10], [1, 8, st * 24 + 8, 16]]) {
+  if (o.kneel) {
+    // down on the back knee, its shin flat along the ground and the toes
+    // tucked under; the front knee up and that foot flat
+    const lw = sp.thin ? 10 : 12, hipY = hy - 8 + drop;
+    legs += tpLimb(`M-4 ${f(hipY)} L-8 -12 L-38 -10`, lw, sp.hose) + ell(-42, -11, 10, 6, TP.walnut[0], 2.6, TP.ink, { transform: 'rotate(-62 -42 -11)' });
+    legs += tpLimb(`M8 ${f(hipY)} L34 ${f(hipY - 2)} L36 -7`, lw, sp.hose) + ell(43, -5, 12, 6.5, TP.walnut[0], 2.6, TP.ink);
+  } else for (const [i, hx, fx, kx] of [[0, -4, -st * 20 - 4, -10], [1, 8, st * 24 + 8, 16]]) {
     const ky = -H * .13 + drop * .2, kxx = kx + drop * 1.1;
     legs += tpLimb(`M${hx} ${f(hy - 8 + drop)} Q${f(kxx)} ${f(ky)} ${f(fx)} -7`, sp.thin ? 10 : 12, sp.hose);
     legs += i === 0 && o.tiptoe ? ell(fx + 6, -10, 11, 6, TP.walnut[0], 2.6, TP.ink, { transform: `rotate(-38 ${f(fx)} -7)` }) : ell(fx + 7, -5, 12, 6.5, TP.walnut[0], 2.6, TP.ink);

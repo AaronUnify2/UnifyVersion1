@@ -10,7 +10,11 @@
                        hills, the mountain, the forest, a few huts
      stage 1, page 5:  the first store by the river, hungry huts on every
                        hill with an arrow to the store, a notch of a quarry
-   Later stages (the walls, the lake, the tower, the golden chains) are
+     stage 2, page 12: the walls round the town, farms all round them,
+                       and the first lords' and ladies' houses on the
+                       hills, each flying its flag and joined to the town
+                       by a thin golden chain
+   Later stages (the lake, the tower, the golden chains everywhere) are
    added as their pages are drawn.
    ===================================================================== */
 
@@ -96,6 +100,41 @@ function p5MapStore(x, y, isNew) {
     pth(`M${f(x - 19)} ${f(y - 14)} L${f(x - 10)} ${f(y - 30)} L${f(x + 10)} ${f(y - 30)} L${f(x + 19)} ${f(y - 14)}Z`, p5Ink(isNew, '#8a6040'), 1.6, SEPIA) +
     pth(`M${f(x - 5)} ${f(y)} L${f(x - 5)} ${f(y - 9)} Q${f(x)} ${f(y - 14)} ${f(x + 5)} ${f(y - 9)} L${f(x + 5)} ${f(y)}Z`, isNew ? '#e8c25a' : 'none', 1.2, SEPIA);
 }
+// The town's walls, for the map: a ring of stone with little towers, round
+// the store and the first homes. Centre and size in the map's own units.
+const P5_WALLS = { c: [664, 500], rx: 92, ry: 76 };
+function p5MapWalls(isNew) {
+  const [cx, cy] = p5M(...P5_WALLS.c), rx = P5_WALLS.rx * P5M.k, ry = P5_WALLS.ry * P5M.k;
+  let s = ell(cx, cy, rx, ry, 'none', 8, SEPIA) + ell(cx, cy, rx, ry, 'none', 5, p5Ink(isNew, '#d8cba8'));
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4 + Math.PI / 8, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry;
+    s += rct(x - 4.5, y - 4.5, 9, 9, p5Ink(isNew, '#e9dfc6'), 1.4, SEPIA);
+  }
+  return s;
+}
+// A lord's or lady's house, for the map: a hall with a steep roof and a
+// flag on a pole. Foot at (x, y), in the sheet's units.
+function p5MapHall(x, y, flag, isNew) {
+  return pth(`M${f(x - 10)} ${f(y)} L${f(x - 10)} ${f(y - 10)} L${f(x + 10)} ${f(y - 10)} L${f(x + 10)} ${f(y)}Z`, p5Ink(isNew, '#f2e8d0'), 1.4, SEPIA) +
+    pth(`M${f(x - 13)} ${f(y - 9)} L${f(x - 4)} ${f(y - 20)} L${f(x + 4)} ${f(y - 20)} L${f(x + 13)} ${f(y - 9)}Z`, p5Ink(isNew, '#8a6040'), 1.4, SEPIA) +
+    ln(x + 6, y - 18, x + 6, y - 34, SEPIA, 1.4) + pth(`M${f(x + 6)} ${f(y - 34)} L${f(x + 20)} ${f(y - 31)} L${f(x + 15)} ${f(y - 28)} L${f(x + 20)} ${f(y - 25)} L${f(x + 6)} ${f(y - 26)}Z`, p5Ink(isNew, flag), 1.2, SEPIA);
+}
+// A thin golden chain from (x0, y0) to (x1, y1): links one way, then the
+// other, all along.
+function p5MapChain(x0, y0, x1, y1) {
+  const d = Math.hypot(x1 - x0, y1 - y0), n = Math.floor(d / 7), a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+  let s = '';
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+    s += i % 2 ? ell(x, y, 4.4, 2.4, 'none', 1.8, '#b8860b', { transform: `rotate(${f(a)} ${f(x)} ${f(y)})` })
+      : ln(x - Math.cos(a * Math.PI / 180) * 4, y - Math.sin(a * Math.PI / 180) * 4, x + Math.cos(a * Math.PI / 180) * 4, y + Math.sin(a * Math.PI / 180) * 4, '#e6b422', 2.6);
+  }
+  return s;
+}
+// The first lords' and ladies' houses on the hills, with their flags'
+// colours (the two given on page 12 are the red and the blue).
+const P5_HALLS = [[372, 214, '#b03a2c'], [1040, 404, '#2d5a87'], [872, 660, '#d4a22a'], [520, 690, '#62804a']];
+
 // The frame round the map, and the compass in the corner, the same on
 // every stage.
 function p5MapFrame() {
@@ -139,6 +178,27 @@ function p5KingdomMap(stage) {
     // the one full store, by the river
     s += p5MapStore(sx, sy, at(1));
   }
+  if (stage >= 2) {
+    // farms all round the walls: little fields of corn, grass and earth,
+    // but none in the river
+    const r = rng(512), cols = ['#e8cc6a', '#a9c27a', '#b58d5c', '#d9b860'];
+    for (let i = 0; i < 22; i++) {
+      const a = i / 22 * Math.PI * 2 + r() * .2, rad = 1.3 + r() * .5;
+      const mx = P5_WALLS.c[0] + Math.cos(a) * P5_WALLS.rx * rad, my = P5_WALLS.c[1] + Math.sin(a) * P5_WALLS.ry * rad;
+      if (P5_RIVER.some(([x, y]) => Math.hypot(x - mx, y - my) < 34)) continue;
+      const [x, y] = p5M(mx, my), rot = f(a * 180 / Math.PI + 90);
+      s += g(`translate(${f(x)},${f(y)}) rotate(${rot})`, rct(-8, -5.5, 16, 11, p5Ink(at(2), cols[i % 4]), 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
+    }
+    s += p5MapWalls(at(2));
+    // the first lords' and ladies' houses, each joined to the town by a
+    // thin golden chain
+    for (const [mx, my, flag] of P5_HALLS) {
+      const [x, y] = p5M(mx, my), [cx, cy] = p5M(...P5_WALLS.c);
+      const a = Math.atan2(y - 6 - cy, x - cx), ex = cx + Math.cos(a) * P5_WALLS.rx * P5M.k * 1.08, ey = cy + Math.sin(a) * P5_WALLS.ry * P5M.k * 1.08;
+      if (at(2)) s += p5MapChain(ex, ey, x - Math.cos(a) * 12, y - 6 - Math.sin(a) * 12);
+      s += p5MapHall(x, y, flag, at(2));
+    }
+  }
   s += '</g>' + p5MapFrame();
   // the names: only what this page is about
   if (at(0)) {
@@ -151,6 +211,13 @@ function p5KingdomMap(stage) {
     const [sx, sy] = p5M(...P5_STORE);
     s += p5MapLabel(sx - 22, sy + 6, 'the store', 22, 'end') + p5MapLabel(548, 362, 'hungry homes', 22, 'end');
     s += p5MapLabel(...p5M(640, 762), 'quarry', 20, 'middle');
+  }
+  if (at(2)) {
+    const [cx, cy] = p5M(...P5_WALLS.c);
+    s += p5MapLabel(cx + 4, cy - P5_WALLS.ry * P5M.k - 10, 'the walls', 20, 'middle');
+    s += p5MapLabel(...p5M(260, 300), 'the first lords and ladies', 20, 'start');
+    s += p5MapLabel(...p5M(870, 560), 'golden chain', 20, 'start');
+    s += p5MapLabel(...p5M(520, 600), 'farms', 20, 'end');
   }
   return s;
 }
@@ -165,4 +232,10 @@ function p5Vig3() {
 // hungry huts on every hill, each with an arrow pointing at it.
 function p5Vig5() {
   return vigSheet('Everyone Wants the Store', 505, 30) + p5KingdomMap(1);
+}
+// Beside page 12: the walls round the town, farms all round them, and the
+// first lords' and ladies' houses out on the hills, each joined to the
+// town by a thin golden chain: the golden chain beginning.
+function p5Vig12() {
+  return vigSheet('The Golden Chain Begins', 512, 30) + p5KingdomMap(2);
 }

@@ -21,9 +21,11 @@ const TP = {
   snow: ['#f8f5ec', '#d9dfe2'],
   // lime-wash, for the cottage walls: a warm white, so they still show up
   // against the snow
-  lime: ['#f2e8d0', '#e1d3b2']
+  lime: ['#f2e8d0', '#e1d3b2'],
+  // storm grey, for rain clouds
+  slate: ['#6f7782', '#a3aab2']
 };
-const TP_DYES = ['madder', 'woad', 'weld', 'walnut', 'sage', 'oat', 'snow', 'lime'];
+const TP_DYES = ['madder', 'woad', 'weld', 'walnut', 'sage', 'oat', 'snow', 'lime', 'slate'];
 // Skin, in three tones, so the people of long ago are all sorts.
 const TP_SKIN = ['#f0d6b4', '#d8a274', '#a46c45'];
 const TP_TOP = 58, TP_BOTTOM = 742;

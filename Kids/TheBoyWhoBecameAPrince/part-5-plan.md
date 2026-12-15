@@ -5,10 +5,9 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 11, with their taps and second pictures. All of them are on
-`main`; pages 10 and 11 (paying in coins, and a coin going from hand to
-hand) are waiting for Aaron's review. Next, pages 12 and 13. The margin
-Boots is still the stand-in paw prints.
+pages 3 to 13, with their taps and second pictures, all on `main`.
+Aaron will review them all together once every page is drawn. Next,
+pages 14 and 15. The margin Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -375,6 +374,19 @@ the tapestry, he is a woven robin.
   the first noble houses with little flags, each joined to the city by a
   thin golden chain.
 - **Taps:** the flag waves; the raider says "me?".
+- **As drawn:** in front of the walled town (page 7's walls, small and far
+  off), the king holds out a little red flag with a fish on it, and a
+  raider in his furs, down on one knee, reaches up to take it. A lady who
+  was a raider too, in a long blue gown and her furs, holds her blue flag
+  with a sheaf of corn high, and the youngest looks on. A basket holds
+  more flags still to give, with the robin on its rim. Behind, fields all
+  round the walls, a new farmer sowing his field, and on the hill the
+  lady's new house flying her blue flag. Tap a flag: it flutters,
+  "flutter!". Tap the kneeling raider: he looks up, "me?", and the king,
+  "yes, you!". The second picture is the map's third stage: the walls in
+  a ring round the town, little fields all round them, and four lords'
+  and ladies' houses out on the hills (the red and blue flags among them),
+  each joined to the walls by a thin golden chain.
 
 **13. The quarry becomes the Great Lake**
 - **Picture:** the empty quarry, a huge hole with stepped stone sides, the
@@ -386,6 +398,20 @@ the tapestry, he is a woven robin.
     Boots finds it in Part Two.
 - **Taps:** the clouds: rain pours, and the water creeps up the steps (from
   the Doc).
+- **As drawn:** the quarry cut through, so you see down into it: stone
+  steps down each side and the far side going down in grey stone ledges
+  to the floor, with a little spring at the bottom. One worker climbs the
+  steps with the last stones in a basket on his back, one is on a ladder,
+  one walks home with his pick over his shoulder, and a barrow of stone
+  goes off to the town far away. Grey clouds gather (a new storm-grey
+  dye). The robin sits on a block left on the rim. Tap the clouds: rain
+  pours, "pitter patter!", the water creeps up two steps, "drip...
+  drip...", then it's dry again. Tap the spring: it bubbles, "blub blub!".
+  The second picture is called "A Hole Becomes a Lake": the same cut
+  through quarry three times, one under another, numbered with arrows
+  between: "empty"; "rain and springs" (a cloud raining into it and the
+  spring bubbling up, half full); and "the Great Lake" (full to the brim,
+  ducks, reeds and the river running out).
 
 ### The third king: pages 14 to 21 (border: waves, then books)
 
