@@ -1,0 +1,17 @@
+# Part Four: how it is built
+
+`part-4.html` is one self-contained file, like the other parts. These are the
+sources it is put together from, kept here so any session can carry on.
+
+- `src/`: everything new in Part Four, one file per subject. Each also appears
+  in `part-4.html`, between `PART FOUR FILE` markers.
+- `dev/`: drawings used only for checking (the review sheets). Never built
+  into the book.
+- `borrow.json`: pieces taken from Parts One and Two, and their new names.
+- `build.mjs`: reads `part-3.html` for the engine and shared drawings, adds the
+  above, and leaves out everything nothing uses. Needs `acorn`, `acorn-walk`
+  and `postcss` (`npm i`). The paths at the top are for the workspace it was
+  written in.
+- `check.py`: turns every page at seven screen sizes and measures the second
+  pictures.
+- `draw.py`: renders one drawing to a picture, to look at it up close.

@@ -1,0 +1,138 @@
+/* =====================================================================
+   THE PAGES OF PART FOUR
+   kind:   cover | chapter | end (story pages have none)
+   theme:  the border and paper (see THEMES)
+   margin: what Boots is doing in the margin ('away' until page 19)
+   art:    the scene function for the big picture
+   vig:    the second picture beside the words (600 × 500), never tapped
+   robin:  where the little crowned robin is standing [x, y, size, facing left]
+   taps:   what happens when something in the picture is tapped
+   shout:  a word in the sentence set large, in red
+   Pages without a scene yet show the picture note as a sketch.
+   The pages follow the script in the Google Doc one for one, with Aaron's
+   changes of 15 December 2026: shorter sentences on pages 10, 11, 12, 14
+   and 15, and page 5 reworked so that it matches Part Three.
+   One day, told twice: the turnip farm in the morning (1–7; page 7 looks
+   ahead to that night), the windmill at midday (8–12), the muddy field in
+   the afternoon, with a shower of rain (13–18), and, that same afternoon,
+   Boots at the ogre's house (19–31).
+   ===================================================================== */
+
+THEMES.manor = { paper: '#eeddbf', back: '#211526', orn: 'hearth', boss: 'candle' };
+
+// A second picture still to be drawn: its title on its sheet, so the page
+// can be laid out around it.
+function vigSketch(title, seed) {
+  return vigSheet(title, seed, 30) + note(300, 290, 'picture to come', 30, 'middle');
+}
+
+const PAGES = [
+  { kind: 'cover', theme: 'royal', margin: 'away',
+    note: 'The gold medallion with its crown: the carriage on the north road, Boots racing far ahead, and the old house small at the foot of the bare mountain, one window lit with the shape of a wide hat in it.' },
+  { kind: 'chapter', title: 'Autumn', theme: 'autumn', margin: 'away',
+    note: 'The north road in late autumn: falling leaves, geese flying south, and a log cart creaking down from the bare mountain.' },
+
+  /* ---- the turnip farm: morning ---- */
+  // page 1
+  { text: 'The golden carriage rolled on into the northern lands, with Boots racing far ahead.', theme: 'autumn', margin: 'away', vig: () => vigSketch('The Road North', 401),
+    note: 'Morning. The carriage big and near, just past the bridge, the king, the princess and the prince at its windows, a campfire still smoking on the verge, and the road curling away round the foot of the bare mountain to a tiny Boots.' },
+  // page 2
+  { text: 'Soon they came to a little farm, where a very tired farmer had just caught two robbers in his turnip patch.', theme: 'farm', margin: 'away', vig: () => vigSketch('Round and Round the Turnips', 402),
+    note: 'The two bareheaded robbers frozen mid-tiptoe, their arms full of turnips; the farmer yawning behind them in his nightcap, his lantern still lit; and the carriage pulling up beyond the hedge.' },
+  // page 3
+  { text: '“Every night, as soon as I fall asleep, somebody steals from my field,” yawned the farmer. “I’m so tired I can hardly stand.”', theme: 'farm', margin: 'away', vig: () => vigSketch('The Farmer’s Night', 403),
+    note: 'Close on the farmer, propping one eyelid open with a finger, his dog snoring on his feet, and the king listening from the carriage step.' },
+  // page 4
+  { text: '“We only steal because we’re hungry,” grumbled the robbers.', theme: 'farm', margin: 'away', vig: () => vigSketch('Why They Steal', 404),
+    note: 'The robbers sitting back to back on an upturned basket, sulking, tummies rumbling; behind them, cut off by the top of the picture, a royal robe and the hem of a crimson cape.' },
+  // page 5
+  { text: 'The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.', theme: 'royal', margin: 'away', vig: () => vigSketch('The Same Young Man', 405),
+    note: 'Looking up, as the robbers see it: the prince and the king standing tall against the sky, the robbers clutching their bare heads, and a round picture of the splash at the bridge.' },
+  // page 6
+  { text: 'So the prince made a deal: the robbers would guard the farm by night and help work it by day, and the farmer would feed them in return.', theme: 'farm', margin: 'away', vig: () => vigSketch('A Fair Swap', 406),
+    note: 'The prince in the very middle, the farmer on one side and the robbers on the other, shaking hands across him.' },
+  // page 7
+  { text: 'And from that night on, the farmer slept like a log, and not a single turnip went missing.', theme: 'twilight', margin: 'away', vig: () => vigSketch('The Farmer’s Night', 407),
+    note: 'That night, the cottage wall cut away: the farmer snoring in bed, the robbers outside keeping watch by lantern light and munching their supper, and the fox slinking away from the henhouse.' },
+
+  /* ---- the windmill: midday ---- */
+  // page 8
+  { text: 'Further on, they found a windmill whose sails were turning, but whose great saw stood still.', theme: 'engineer', margin: 'away', vig: () => vigSketch('How a Windmill Saws', 408),
+    note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw.' },
+  // page 9
+  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', vig: () => vigSketch('Nothing Gets Through', 409),
+    note: 'Two woodcutters holding up a cog as big as a cartwheel, its teeth snapped off, their pockets hanging inside out.' },
+  // page 10
+  { text: '“But you’ve cut down half the mountain!” said the prince. “The foreman sold it all for next to nothing,” they mumbled.', theme: 'autumn', margin: 'away', vig: () => vigSketch('Coins In, Coins Needed', 410),
+    note: 'From behind them all, looking up the slope: the prince’s arm sweeping across rows and rows of stumps, the woodcutters shuffling their feet, and the seller’s tiny price sign leaning on a post.' },
+  // page 11
+  { text: '“Sell timber for a fair price, and plant a tree for every one you cut,” said the prince, “and I’ll mend your mill.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('The Prince’s Way', 411),
+    note: 'Close on two hands about to meet, the prince’s and the biggest woodcutter’s, with the others peering between them.' },
+  // page 12
+  { text: 'So the prince carved a brand-new cog, the great saw sang again, and soon there were coins in the woodcutters’ pockets once more.', theme: 'engineer', margin: 'away', vig: () => vigSketch('Where the Coins Go', 412),
+    note: 'Inside the mill, from the same angle as Part One, page 24: the prince on a crate fitting a freshly carved cog, the saw spinning, the woodcutters cheering, the king impressed and the princess smiling.' },
+
+  /* ---- the muddy field: a rainy afternoon ---- */
+  // page 13
+  { text: 'That afternoon, they came to a farmer standing in a field of nothing but mud.', theme: 'autumn', margin: 'away', vig: () => vigSketch('Before and After the Rain', 413),
+    note: 'One small farmer in a huge brown field cut into channels, holding an empty seed sack upside down, and one dark cloud on the mountain.' },
+  // page 14
+  { text: '“Every time it rains,” said the farmer, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('Two Mountains in the Rain', 414),
+    note: 'Looking up past the farmer’s pointing arm to the bare slope, the cloud darker now, and the king leaning out of the carriage window.' },
+  // page 15
+  { text: 'The prince remembered his books. “Dig long, level ditches across the hill, called swales, to catch the rain.”', theme: 'autumn', margin: 'away', vig: () => vigSketch('A Swale, Cut in Half', 415),
+    note: 'Down at ground level: the prince’s stick scratching one level line right across the picture, the farmer’s family gathered behind it with their spades, and the cloud overhead.' },
+  // page 16
+  { text: 'When the next rain came, the swales caught the water, and it soaked slowly into the ground instead of washing the field away.', theme: 'river', margin: 'away', vig: () => vigSketch('Without and With', 416),
+    note: 'From high up, in the rain: the swales lying across the hill like long silver ribbons, and the farmer’s family dancing.' },
+  // page 17
+  { text: 'Along the banks they planted bushes, so the roots would hold the soil, and the king nodded slowly to himself.', theme: 'clear', margin: 'away', vig: () => vigSketch('Under the Bank', 417),
+    note: 'After the rain, everything shining: the family planting bushes along the banks, the king nodding in the carriage, and the princess looking at the prince, not at the field.' },
+  // page 18
+  { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'away', vig: () => vigSketch('Three Troubles', 418),
+    note: 'Inside the carriage as it rolls on: the king thoughtful, the princess blushing, and the prince gazing out at the mountain.' },
+
+  /* ---- the ogre's house: that same afternoon ---- */
+  // page 19
+  { text: 'Meanwhile, Boots had reached a grand old house at the foot of the mountain, where the foreman of the woodcutters now lived.', theme: 'autumn', margin: 'prints', vig: () => vigSketch('Boots Gets There First', 419),
+    note: 'A handsome old manor half buried in logs, its garden trampled, its flagpole empty and a crooked KEEP OUT sign on the gate; Boots on the path, tail high; and through a window, muddy boots on a polished table and a crooked portrait.' },
+  // page 20
+  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'stand', vig: () => vigSketch('Seen That Hat Before?', 420),
+    note: 'The long room, seen over Boots’s shoulder: the sneaky seller at the far end of a long table behind walls of coins, one candle lit, and rain at the window.' },
+  // page 21
+  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('The Foreman, Measured', 421),
+    note: 'From Boots’s height, looking up: the foreman swollen into a huge, lumpy ogre, his coat bursting at the seams and his hat perched on top like a thimble; Boots looking up, unimpressed.' },
+  // page 22
+  { text: '“Where is the lord of this house?” asked Boots. The ogre laughed. “He was clever, but he wasn’t strong. One roar, and away he ran!”', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('Clever and Strong', 422),
+    note: 'The ogre roaring at the old lord’s crooked portrait, and in a round picture the old lord hurrying off down the road, clutching his books.' },
+  // page 23
+  { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'stand', vig: () => vigSketch('Who Do You Ask?', 423),
+    note: 'Boots, ears going back; and, big in a round picture, the old lord behind a haystack, red to the ears, with the king’s palace small and far away.' },
+  // page 24
+  { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('The Broken Step', 424),
+    note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
+  // page 25
+  { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'stand', vig: () => vigSketch('Two Ways to Harvest a Forest', 425),
+    note: 'Over the ogre’s shoulder, out of the big window: the woodlot, nothing but stumps, and the axes working their way up the mountain.' },
+  // page 26
+  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('Trees Left', 426),
+    note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
+  // page 27
+  { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Even a lion?”', theme: 'manor', margin: 'stand', vig: () => vigSketch('A Lion and a Cat', 427),
+    note: 'Boots sitting politely, his tail curled round his boots, and the enormous ogre puffing out his chest.' },
+  // page 28
+  { text: 'ROAR! In a puff of smoke, the ogre became an enormous lion, and Boots shot straight up the curtains.', shout: 'ROAR!', theme: 'manor', margin: 'away', vig: () => vigSketch('How High Can a Cat Jump?', 428),
+    note: 'A huge lion with a thin moustache in the middle of the room, the ogre’s coat and tiny hat on the floor, and Boots clinging to the curtain rail with his fur on end.' },
+  // page 29
+  { text: '“Very good,” said Boots, climbing down, “but I bet you can’t turn into something tiny, like a mouse.”', theme: 'manor', margin: 'stand', vig: () => vigSketch('A Mouse and a Paw', 429),
+    note: 'Boots strolling down the curtain with his eyes half closed, as if he doesn’t care at all, and the lion looking offended.' },
+  // page 30
+  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('Smaller and Smaller', 430),
+    note: 'A little grey mouse with a thin moustache in the middle of a great empty floor, very pleased with itself, and Boots’s eyes going wide.' },
+  // page 31
+  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('The House’s Troubles', 431),
+    note: 'The long room again, empty and golden: Boots sitting on the ogre’s coat and hat, licking his paw.' },
+  { kind: 'end', theme: 'twilight', margin: 'stand', vig: () => vigSketch('One Hat, Four Times', 432),
+    note: 'Boots settled on the doorstep in the golden evening, the KEEP OUT sign gone, and the carriage’s lamps a speck far down the road.' }
+];
+PAGES.forEach((p, i) => p.n = i);
