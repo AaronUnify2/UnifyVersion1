@@ -19,6 +19,18 @@ as it stood that day.
   - We agree on the late-afternoon house, the cover, the end page and the
     staircase of faces.
   - It raises questions this brief doesn't, so read its section 8 too.
+- **Since then, the Part Four Claude has started.** Its `part-4-plan.md`
+  (with Aaron's answers) is newer than this brief and wins where they
+  differ. The Part One Claude's `part-4-brief-from-part-one.md` is here too.
+
+**Aaron's answers to this brief's questions (15 December 2026):**
+1. **Long words:** shorten them. The doc now has shorter words for pages 10,
+   11, 12, 14 and 15, the versions in `part-4-plan.md`, which Aaron approved.
+2. **The house, pages 19–31:** late afternoon, turning golden. Not night.
+3. **The staircase of faces (pages 23 and 24):** the old lord takes the
+   lady's step. Keep everything else identical to Part Two's drawing.
+4. **Page 1:** an overnight stop just past the bridge is only a suggestion.
+   The Part Four Claude decides.
 
 ## 1. What Part Four is now
 
@@ -141,9 +153,8 @@ picture at three tablet sizes. In the landscape tablet (1180 × 820):
 
 On the larger tablet (1366 × 1024), page 12's drops to half.
 
-**Show Aaron this before building.** His words are used exactly, so it's his
-call to shorten them or accept smaller diagrams. Measure again once the pages
-exist.
+**Decided:** Aaron said to shorten them, and the doc has the shorter words
+now. Measure again once the pages exist.
 
 ## 4. Who is where, and when
 
@@ -172,7 +183,7 @@ redrawn.
 - **Pages 19–31:** the doc doesn't say. Part Five's carriage is at sunset and
   reaches the house as night falls, with Boots already on the doorstep. So I
   suggest late afternoon light, turning golden, at the house. Not candlelit
-  night, which my old brief said. Ask Aaron.
+  night, which my old brief said. Aaron agreed on 15 December.
 - **The mountain:** bare all through Part Four. Use Part Three's last stage
   exactly: `northMountain(…, CUTTING.later, { wash: true })`. That is
   "half the mountain" cleared, as page 10's words say. Don't invent a barer
@@ -228,8 +239,8 @@ faces from Part Two, page 12. Part Four's pages 23 and 24 need it. Copy it
 across with what it uses: `FARMWIFE`, `MILLER`, `LADY_CONE`, `KING`, `head`
 and `bigMark`. Note that its four steps are the farmer, the miller, **the
 lady** and the king. The doc's page 23 says "farmer, miller, lord, king", with
-the old lord's step left empty. Ask Aaron whether the old lord takes the
-lady's step, or the staircase gains a lord.
+the old lord's step left empty. **Aaron's answer:** the old lord takes the
+lady's step. Everything else stays as Part Two draws it.
 
 **Only in `part-1.html`:** Part One, page 24, the boy on a crate fitting a
 freshly carved cog (`sceneP21`, `vigP21`), for Part Four, page 12. Part One's
@@ -348,10 +359,11 @@ only what to reuse, what must match, and things to check.
 **1. The carriage over the bridge.**
 - Use `bridgeScene` and `royalCarriage`. Since Part Three, page 31, the
   horse is properly harnessed, with a driver on the box.
-- **Check with Aaron:** Part Three's last pages already have the carriage
-  past the bridge at dusk. For it to be "just over the bridge" in the
-  morning, they must have stopped for the night just past it. A small sign of
-  that (the horse at a nosebag, a dying campfire) would make it read right.
+- **A suggestion (Aaron leaves it to you):** Part Three's last pages already
+  have the carriage past the bridge at dusk. For it to be "just over the
+  bridge" in the morning, they must have stopped for the night just past it.
+  A small sign of that (the horse at a nosebag, a dying campfire) would make
+  it read right.
 - **2nd:** the flat map of the north (section 5).
 
 **2–4. The robbers in the turnip patch.**
