@@ -35,6 +35,14 @@ js3 = must(js3, 'Part Three: Meanwhile, Back on the Farm</h2>', 'Part Four: The 
 js3 = must(js3, 'a bedtime tale in four parts · swipe', 'a bedtime tale in seven parts · swipe');
 js3 = must(js3, '<h1>End of Part Three</h1>', '<h1>End of Part Four</h1>');
 js3 = must(js3, '<h2>Next: Part Four</h2>', '<h2>Next: Part Five, The Tale of the Three Kings</h2>');
+// The page number goes in the web address, but a preview inside a chat app has
+// no address of its own and refuses. That must never stop the page turning.
+js3 = must(js3, "  history.replaceState(null, '', '#' + i);", "  try { history.replaceState(null, '', '#' + i); } catch (e) { /* no address here (a preview): carry on */ }");
+// The same for keeping the screen awake: a preview isn't allowed to, so don't
+// keep asking, or it reports an error at every touch.
+js3 = must(js3, "  if (wakeLock || wakeAsking || !('wakeLock' in navigator)) return;", "  if (wakeLock || wakeAsking || wakeRefused || !('wakeLock' in navigator)) return;\n  if (document.featurePolicy && !document.featurePolicy.allowsFeature('screen-wake-lock')) return;");
+js3 = must(js3, "wakeAsking = false;\nasync function", "wakeAsking = false, wakeRefused = false;\nasync function");
+js3 = must(js3, "} catch (e) { /* not allowed here: the screen may dim as usual */ }", "} catch (e) { wakeRefused = window !== window.top; /* not allowed here: the screen may dim as usual */ }");
 // A shout that opens the sentence ("ROAR!") stands in for the painted capital.
 js3 = must(js3, "  let text = p.text, quote = false;", "  if (p.shout && p.text.startsWith(p.shout)) return `<div class=\"wtext\"><p class=\"cont\">${loud(p.text)}</p></div>` + vig;\n  let text = p.text, quote = false;");
 

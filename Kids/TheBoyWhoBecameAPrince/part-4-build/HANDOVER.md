@@ -100,7 +100,8 @@ anything has changed. Change the Doc only when he asks, and only Part Four.
 4. Crop in close at double size: hands, faces, overlaps, anything cut off.
 5. Add the taps. Run `taps.py` and look at the film strips, not only the
    "back where it started" lines.
-6. Run `check.py`. It has to end with `OK`.
+6. Run `check.py`. It has to end with `OK`. Then run `preview.py`, which has to say `OK` too
+   (the chat's preview once jammed the page turning).
 7. Look at the real page on a sideways tablet (1180x820) and a phone (390x844).
 8. Build with `--save`, commit, push to `part-4`.
 9. Send Aaron a picture of each page, a way to tap through them, and a short

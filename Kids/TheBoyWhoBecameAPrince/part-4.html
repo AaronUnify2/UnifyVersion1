@@ -6039,7 +6039,7 @@ function show(i, dir) {
   document.getElementById('pageno').textContent = pageLabel(p);
   document.getElementById('prev').disabled = i === 0;
   document.getElementById('next').disabled = i === PAGES.length - 1;
-  history.replaceState(null, '', '#' + i);
+  try { history.replaceState(null, '', '#' + i); } catch (e) { /* no address here (a preview): carry on */ }
   if (p.kind === 'end') { bookmark = 0; writeStore(BOOKMARK_KEY, null); }
   else if (p.kind !== 'cover') { bookmark = i; writeStore(BOOKMARK_KEY, String(i)); }
   if (animate) turning = { old, el, timer: setTimeout(finishTurn, 820) };
@@ -6212,15 +6212,16 @@ if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
   document.addEventListener('webkitfullscreenchange', markFullScreen);
 }
 
-let wakeLock = null, wakeWanted = false, wakeAsking = false;
+let wakeLock = null, wakeWanted = false, wakeAsking = false, wakeRefused = false;
 async function keepAwake() {
   wakeWanted = true;
-  if (wakeLock || wakeAsking || !('wakeLock' in navigator)) return;
+  if (wakeLock || wakeAsking || wakeRefused || !('wakeLock' in navigator)) return;
+  if (document.featurePolicy && !document.featurePolicy.allowsFeature('screen-wake-lock')) return;
   wakeAsking = true;
   try {
     wakeLock = await navigator.wakeLock.request('screen');
     wakeLock.addEventListener('release', () => { wakeLock = null; });
-  } catch (e) { /* not allowed here: the screen may dim as usual */ }
+  } catch (e) { wakeRefused = window !== window.top; /* not allowed here: the screen may dim as usual */ }
   wakeAsking = false;
 }
 document.addEventListener('visibilitychange', () => {
