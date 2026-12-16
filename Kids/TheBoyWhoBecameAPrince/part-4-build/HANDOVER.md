@@ -27,7 +27,7 @@ gags in. Next, Aaron reads it through with his son.
 | Page 31 and the end page | Done and sent to Aaron. He said to carry on |
 | Cover, Autumn page | Done and sent to Aaron. He hasn't commented yet |
 | The five gags (pages 19, 21, 24, 28, 31) | Done, and the whole book sent to Aaron on 16 December. Waiting for his read-through |
-| On the live site | Nothing. Part Four is only on the branch `part-4` |
+| On the live site | Yes, since 16 December, with a link from the contents page. Aaron said to put it on `main` |
 
 **No handover is needed for now.** Aaron decided on 15 December that the same
 Claude carries on, since it can push here itself. This file is kept up to date
@@ -237,9 +237,7 @@ Every picture is drawn now. The house and its cast are in `src/60-house.js` to
 ## 9. Waiting on Aaron
 
 1. His read-through with his son, and anything they'd like changed.
-2. When Part Four should go live. Everything is in now; ask him after the read-through.
-3. Part Three's end page will need a link to Part Four, and the contents page
-   a link in place of "coming soon". (The "seven parts" wording is done: it
-   came in from `main` on 16 December, with Part Five's first pages.)
-4. Parts One to Three jam in the Claude app's preview because of one line
+2. Part Three's end page has no link to Part Four yet. Aaron doesn't want Part
+   Three edited from here, so it goes through him.
+3. Parts One to Three jam in the Claude app's preview because of one line
    (`history.replaceState`). Harmless on the live site; `build.mjs` shows the fix.
