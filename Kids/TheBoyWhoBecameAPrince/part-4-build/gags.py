@@ -53,6 +53,22 @@ swap('back', [(0, 3.36)])
 swap('front', [(3.36, 4.0)])
 k('sway', [(0, tr(''))] + [(round(2.5 + i * .16, 2), tr(f'rotate({(-5, 5)[i % 2]}deg) translateY({(-3, 0)[i % 2]}px)')) for i in range(6)] + [(3.36, tr('')), (6.6, tr(''))], origin='0 0')
 
+# ---- page 21 ----
+# "RAAAH!" A button flies off his coat, hits the ceiling, and bounces over to
+# Boots, who is yawning. He stretches, and bats it straight back: "plink!"
+gag(421, 4.8, 'the flying button')
+k('shake', [(0, tr(''))] + [(round(.08 + i * .08, 2), tr(('translate(-5px, 2px) rotate(-.6deg)', 'translate(5px, -2px) rotate(.6deg)')[i % 2])) for i in range(12)] + [(1.1, tr('')), (2.78, tr(''), 'ease-out'), (2.86, tr('translate(5px, 2px) rotate(.8deg)')), (3.05, tr('')), (4.8, tr(''))])
+swap('roarface', [(0.02, 1.1)]); swap('downface', [(2.95, 4.5)])
+swap('hole', [(.36, 2.78)]); swap('fly', [(.36, 2.78)])
+k('flyx', [(0, tr('translateX(652px)')), (.36, tr('translateX(652px)')), (1.2, tr('translateX(430px)')), (2.38, tr('translateX(298px)')), (2.78, tr('translateX(652px)')), (4.8, tr('translateX(652px)'))], ease='linear')
+UP, DOWN = 'cubic-bezier(.2, .6, .4, 1)', 'cubic-bezier(.6, 0, .8, .4)'
+k('flyy', [(0, tr('translateY(357px)')), (.36, tr('translateY(357px)'), UP), (.72, tr('translateY(44px)'), DOWN), (1.2, tr('translateY(772px)'), UP), (1.6, tr('translateY(570px)'), DOWN), (2.0, tr('translateY(772px)'), UP), (2.38, tr('translateY(640px)'), UP), (2.66, tr('translateY(330px)'), DOWN), (2.78, tr('translateY(357px)')), (4.8, tr('translateY(357px)'))])
+k('spin', [(0, tr('scale(.5)')), (.36, tr('scale(.5)')), (.6, tr('rotate(-200deg) scale(1.1)')), (2.38, tr('rotate(-900deg) scale(1.1)')), (2.6, tr('rotate(-500deg) scale(1)')), (2.78, tr('rotate(0deg) scale(.5)')), (4.8, tr('scale(.5)'))], ease='linear')
+swap('still', [(1.1, 3.6)], out=True); swap('yawn', [(1.1, 3.6)])
+swap('armsA', [(1.1, 2.3), (3.3, 3.6)]); swap('armsB', [(2.3, 2.46), (3.16, 3.3)]); swap('armsC', [(2.46, 3.16)])
+k('nod', [(0, tr('')), (1.1, tr('')), (1.6, tr('rotate(-9deg) translateY(-1px)')), (2.3, tr('rotate(-9deg) translateY(-1px)')), (2.5, tr('rotate(7deg) translateY(-3px)')), (3.1, tr('rotate(7deg) translateY(-3px)')), (3.55, tr('')), (4.8, tr(''))], origin='0 -108px')
+k('maw', [(0, tr('scale(.5, .1)')), (1.1, tr('scale(.5, .1)')), (1.6, tr('scale(.9, .8)')), (2.3, tr('scale(1, 1)')), (2.5, tr('scale(1.2, 1.2)')), (3.1, tr('scale(1.2, 1.2)')), (3.55, tr('scale(.5, .1)')), (4.8, tr('scale(.5, .1)'))], origin='0 -121px')
+
 css = '  /* gags: written by gags.py; change the times there, not here */\n' + '\n'.join(OUT) + '\n  /* end of gags */\n'
 p = 'src/style.css'; s = open(p).read()
 if '/* gags: written' in s: s = re.sub(r'  /\* gags: written.*?/\* end of gags \*/\n', lambda m: css, s, flags=re.S)

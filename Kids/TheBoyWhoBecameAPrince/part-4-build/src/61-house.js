@@ -25,6 +25,21 @@ function bigPuff4() {
     list.slice(0, 7).map(([x, y, r]) => pth(`M${f(x - r * .5)} ${f(y + r * .1)} q${f(r * .4)} ${f(-r * .5)} ${f(r * .9)} ${f(-r * .1)}`, 'none', 2, '#c3ad84')).join('');
 }
 const OGRE421 = { x: 664, y: 782, k: 1.28 };
+// His coat button, 36 across, for when it comes off.
+function coatButton4() {
+  return circ(0, 0, 18, GOLD, 2.8) + circ(0, 0, 12.5, 'none', 1.6, '#8a6420') + [[-4, -4], [4, -4], [-4, 4], [4, 4]].map(([x, y]) => circ(x, y, 2.2, INK, 0, 'none')).join('') + pth('M-13 -7 Q-9 -14 -2 -15', 'none', 2.4, '#fff3c0', { 'stroke-linecap': 'round' });
+}
+// Boots standing with his arms anywhere: [elbow, paw] for his left-hand side of
+// the picture and for his right. And without a head, for one that moves.
+function bootsArms4(L, R) {
+  BOOTS_POSES.arms4 = Object.assign({}, BOOTS_POSES.stand, { arms: [[[-16, -98], ...L], [[16, -98], ...R]] });
+  return bootsUp('arms4').replace(/<g class="chead">.*?<\/g>/s, '');
+}
+// His head in the middle of an enormous yawn, in the same place as bootsUp's.
+function bootsYawnHead4(n) {
+  return catHead(0, -127, 22, 'closed') + `<g class="maw${n}">` + pth('M-12 -121 C-15 -100 -9 -93 0 -93 C9 -93 15 -100 12 -121Z', CAT.white, 2) + pth('M-8.5 -119.5 C-11 -103 -6 -97 0 -97 C6 -97 11 -103 8.5 -119.5 Q0 -124 -8.5 -119.5Z', '#6e2222', 1.6) +
+    pth('M-6 -102 Q0 -110 6 -102 Q3 -98 0 -98 Q-3 -98 -6 -102Z', CAT.pink, .8) + pth('M-7 -120.4 L-5 -114 L-3.2 -121.6 M7 -120.4 L5 -114 L3.2 -121.6', '#fff', .8) + '</g>' + pth('M-3 -124 L3 -124 L0 -120.6Z', CAT.pink, .9);
+}
 // Page 21: But when he stood up, he grew, and grew, and grew… for the foreman
 // was really an ogre! We are down on the floor beside Boots, looking up. The
 // page opens on the sneaky seller on his feet; a puff, and he is bigger;
@@ -58,14 +73,22 @@ function p4Page21() {
   s += `<g class="small421">${g(`translate(${x},${y - 10}) scale(${k})`, ell(0, 2, 60, 8, 'rgba(20,12,8,.3)', 0, 'none') + person(SELLER, { arms: { L: 'down', R: 'twirl' }, face: Object.assign({ look: -1 }, SELLER_FACE), legs: 0 }))}</g>`;
   // and after
   const big = ogre({ arms: { L: 'hip', R: 'brace' }, eyes: 'side', look: -1, down: 4, mouth: 'boast', tilt: -7, noHat: true });
-  s += `<g class="big421"><g data-tap="roar421" data-px="${x}" data-py="200">${g(`translate(${x},${y}) scale(${k})`, `<g class="shake421">${big}${g('translate(-6,-566) rotate(-6) scale(1.06,.72)', sellerHatOnly(21))}</g>`)}</g>`;
+  s += `<g class="big421"><g data-tap="roar421" data-px="${x}" data-py="200">${g(`translate(${x},${y}) scale(${k})`, `<g class="shake421">${big}` +
+    // for the joke: where the button was, and two more faces for him
+    `<g class="hole421">${circ(-9, -332, 8.4, OGRE.shirt, 0, 'none')}${pth('M-9 -356 C8 -346 8 -326 -9 -315 C-25 -326 -25 -346 -9 -356Z', OGRE.skin, 2.2)}</g>` +
+    `<g class="roarface421">${g('translate(0,-470)', ogreHead({ eyes: 'cross', mouth: 'roar', tilt: -7, noHat: true }))}</g><g class="downface421">${g('translate(0,-470)', ogreHead({ eyes: 'side', look: -.2, down: 7, mouth: 'small', tilt: -7, noHat: true }))}</g>` +
+    `${g('translate(-6,-566) rotate(-6) scale(1.06,.72)', sellerHatOnly(21))}</g>`)}</g>`;
   // what is left of a sock
   s += g('translate(916,786) rotate(6)', pth('M-24 -4 L-18 -22 L-10 -16 L-4 -26 L4 -17 L12 -24 L14 -8 Q34 -8 34 2 Q10 8 -22 5Z', '#b9b2a4', 2.2) + pth('M-20 -12 L14 -12', 'none', 3.6, '#8d2f36'));
   s += `<g data-tap="feet421" data-px="${x}" data-py="640">${rct(x - 210, 642, 420, 158, 'transparent', 0, 'none')}</g></g>`;
   // the three puffs of smoke
   s += `<g class="puffs421">${[[1, x, 548, 1.9, 2.6], [2, x, 505, 2.8, 3], [3, 694, 400, 4, 4.3]].map(([n, a, b, kx, ky]) => g(`translate(${a},${b}) scale(${kx},${ky})`, `<g class="puff421 p${n}">${fineLines(bigPuff4(), .4)}</g>`)).join('')}</g>`;
   // Boots, not at all impressed
-  s += ell(196, 786, 76, 10, 'rgba(20,12,8,.35)', 0, 'none') + `<g data-tap="huh421" data-px="196" data-py="520">${rct(120, 530, 160, 260, 'transparent', 0, 'none')}${g('translate(196,786) scale(1.6)', fineLines(bootsUp('stand', { eyes: 'upRight', altEyes: 'half' }), .85))}</g>`;
+  s += ell(196, 786, 76, 10, 'rgba(20,12,8,.35)', 0, 'none') + `<g data-tap="huh421" data-px="196" data-py="520">${rct(120, 530, 160, 260, 'transparent', 0, 'none')}<g class="still421">${g('translate(196,786) scale(1.6)', fineLines(bootsUp('stand', { eyes: 'upRight' }), .85))}</g>`;
+  // and yawning: hands on hips, then one great stretch
+  const [hipL, hipR] = BOOTS_POSES.stand.arms.map(a => a.slice(1));
+  s += `<g class="yawn421">${g('translate(196,786) scale(1.6)', fineLines(`<g class="armsA421">${bootsArms4(hipL, hipR)}</g><g class="armsB421">${bootsArms4([[-36, -98], [-55, -92]], [[36, -98], [55, -92]])}</g><g class="armsC421">${bootsArms4([[-35, -110], [-42, -136]], [[35, -110], [42, -136]])}</g><g class="nod421">${bootsYawnHead4(421)}</g>`, .85))}</g></g>`;
+  s += `<g class="fly421" style="pointer-events:none"><g class="flyx421"><g class="flyy421"><g class="spin421">${coatButton4()}</g></g></g></g>`;
   return s;
 }
 // Small, bigger, bigger still, and then the ogre.
@@ -85,13 +108,26 @@ function start421(c) {
   grow421(c);
 }
 function tapFeet421(c) {
-  if (c.pg.classList.contains('pre421')) return;
+  if (c.pg.classList.contains('pre421') || c.pg.classList.contains('gag421')) return;
   if (reduceMotion.matches) return;
   grow421(c);
 }
+// The second joke. He roars so hard that a button flies off his coat. It
+// bounces over to Boots, who is in the middle of a yawn, and as he stretches
+// he bats it straight back where it came from. The times are in gags.py.
 function tapRoar421(c) {
-  c.once(c.el, 'roaring421', 1300);
+  const p = c.pg.classList;
+  if (p.contains('pre421') || p.contains('gag421')) return;
   c.pop(330, 250, 'RAAAH!', 70);
+  if (reduceMotion.matches) return;
+  c.once(c.pg, 'gag421', 4850);
+  c.pop(500, 430, 'ping!', 46, 380);
+  c.pop(232, 492, 'aaaaah…', 46, 1150);
+  c.pop(384, 600, 'bap!', 48, 2400);
+  c.pop(730, 330, 'plink!', 44, 2790);
+  c.later(() => c.sparks(652, 357, 10, ['#f0c94e', '#fff3c0', '#d9c8a2'], 90, 2), 2790);
+  c.pop(890, 300, 'huh?', 48, 3150);
+  c.pop(220, 500, 'hmph.', 38, 3700);
 }
 function tapBeam421(c) {
   c.once(c.pg, 'creaking421', 1700);
@@ -101,10 +137,7 @@ function tapJump421(c) {
   c.once(c.el, 'jumping421', 1000);
   c.pop(1010, 476, 'jingle!', 34);
 }
-function tapHuh421(c) {
-  c.once(c.el, 'winking', 900);
-  c.pop(210, 500, 'hmph.', 38);
-}
+const tapHuh421 = tapRoar421;
 
 // Page 21, beside the words: the foreman, measured in cats. Four Bootses,
 // standing one on top of another, and a line across at every ear-tip.
