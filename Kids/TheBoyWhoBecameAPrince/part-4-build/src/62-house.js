@@ -153,8 +153,9 @@ function ogreSole4(inn) {
 // on its back, and a cobweb. Foot at 0,0.
 const BOOKS424 = [['Roads and Bridges', '#8e2f2a', 334, 62], ['Good Farming', '#4f7d3a', 306, 56], ['Mills and Cogs', '#2b4a8b', 322, 60], ['Rain and Rivers', '#2f6b6b', 300, 56], ['All About Trees', '#8a5a24', 316, 60], ['The King’s Law', '#6b3f7e', 308, 60]];
 function bigBooks424() {
-  // (the dark inside the pile shows when one is pulled out)
-  let s = ell(0, 2, 200, 14, 'rgba(20,12,8,.35)', 0, 'none') + rct(-140, -330, 284, 326, '#2a1d18', 0, 'none'), y = 0;
+  // three parts, so that one can be pulled out from under the others: the ones
+  // below it (with the dark of the gap), the one itself, and the ones above
+  let low = ell(0, 2, 200, 14, 'rgba(20,12,8,.35)', 0, 'none') + rct(-140, -238, 284, 62, '#2a1d18', 0, 'none'), mid = '', s = '', y = 0;
   const shift = [4, -8, 10, -4, 8, -6];
   BOOKS424.forEach(([t, col, w, h], i) => {
     const x = shift[i];
@@ -163,12 +164,31 @@ function bigBooks424() {
     b += `<text x="${x}" y="${f(y - h / 2 + 10)}" font-family="${HAND}" font-size="31" fill="#f6e3a8" text-anchor="middle">${t}</text>`;
     // the dust along the top of each
     b += pth(`M${x - w / 2 + 8} ${y - h} q12 -6 24 0 q16 -7 30 0 M${x + w / 2 - 70} ${y - h} q14 -6 28 0 q12 -5 22 0`, 'none', 2.6, 'rgba(240,236,224,.75)');
-    s += `<g class="book424${i === 3 ? ' pull424' : ''}">${b}</g>`;
+    if (i < 3) low += b; else if (i === 3) mid = `<g class="pull424"><g class="book424">${b}</g></g>`; else s += b;
     y -= h;
   });
   // a cobweb, from the pile to the leg of the chair
   s += pth('M158 -250 L198 -206 M158 -250 L208 -150 M158 -250 L212 -96 M158 -250 L166 -118 M180 -225 Q176 -206 178 -210 Q172 -196 162 -202 M190 -214 Q184 -186 187 -192 Q176 -168 163 -176 M198 -206 Q196 -172 198 -170 Q184 -140 165 -146', 'none', 1.5, 'rgba(240,238,230,.7)');
-  return { art: s, top: y };
+  return { low, mid, high: s, top: y };
+}
+// Boots sitting on the floor in his little glasses, reading the book about
+// rain and rivers. shh: looking up over it, with a paw to his lips.
+function bootsRead4(shh) {
+  const body = bootsCat('read', { boots: true }).split('<g class="chead">')[0], W = CAT.white;
+  return body + catHead(0, -74, 22, shh ? 'upRight' : 'down', true) + g('translate(0,-34)', openBook(25, '#2f6b6b')) + circ(-27, -36, 6.4, W, 1.8) +
+    (shh ? limb('M21 -44 L34 -42 L13 -59', 9, CAT.fur) + circ(9, -62, 6.4, W, 1.8) + limb('M8 -62 L6 -69', 4.6, W) : circ(27, -36, 6.4, W, 1.8));
+}
+// The ogre's legs with his feet on the floor, as we see them from in front:
+// X is the middle of him and G is the floor.
+function ogreLegsDown4(X, G) {
+  let s = '';
+  for (const k of [-1, 1]) {
+    const x = X + k * 214;
+    s += ell(x, G + 6, 112, 9, 'rgba(20,12,8,.35)', 0, 'none') + limb(`M${x} ${G - 120} L${x} ${G - 46}`, 66, OGRE.skin);
+    s += pth(`M${x - 62} ${G - 208} C${x - 64} ${G - 278} ${x + 64} ${G - 278} ${x + 62} ${G - 208} L${x + 58} ${G - 96}${tornEdge(x + 58, G - 96, x - 58, G - 96, 4, 20)}Z`, OGRE.trousers, 3) + pth(`M${x - 30} ${G - 232} q28 -14 58 2 M${x - 22} ${G - 216} q20 -8 42 1`, 'none', 2, '#120e12');
+    s += g(`translate(${x},${G}) scale(1.28)`, ogreFoot(0, k));
+  }
+  return s;
 }
 // Page 24: “Don’t you ask the king for help either?” asked Boots. “Me? I know
 // best!” boomed the ogre. From down on the floor. The soles of the ogre's
@@ -179,7 +199,7 @@ function bigBooks424() {
 // reading the backs of the books. Tap the books and one slides out; tap a
 // foot and the toes wiggle; tap the ogre and he booms; tap Boots.
 function p4Page24() {
-  let s = lowRoom421('rain', -20);
+  let s = '<g class="jolt424">' + lowRoom421('rain', -20);
   const X = 706, G = 776;
   // the old lord's chair, tipped right back, with the ogre filling it
   s += pth(`M${X - 190} 530 L${X - 226} 752 L${X - 204} 752 L${X - 160} 540Z M${X + 190} 530 L${X + 226} 752 L${X + 204} 752 L${X + 160} 540Z`, '#4c301e', 3);
@@ -189,23 +209,40 @@ function p4Page24() {
   for (const k of [-1, 1]) s += pth(`M${X + k * 60} 330 C${X + k * 150} 320 ${X + k * 250} 250 ${X + k * 262} 190 C${X + k * 262} 150 ${X + k * 220} 140 ${X + k * 190} 160 L${X + k * 70} 210Z`, SELLER_PLUM, 3.2);
   s += pth(`M${X - 190} 420 C${X - 190} 300 ${X - 110} 250 ${X} 250 C${X + 110} 250 ${X + 190} 300 ${X + 190} 420 C${X + 190} 540 ${X + 110} 590 ${X} 590 C${X - 110} 590 ${X - 190} 540 ${X - 190} 420Z`, OGRE.shirt, 3.4);
   for (const k of [-1, 1]) s += pth(`M${X + k * 70} 262 C${X + k * 150} 280 ${X + k * 210} 340 ${X + k * 212} 430 C${X + k * 214} 520 ${X + k * 204} 610 ${X + k * 226} 690 L${X + k * 170} 676 L${X + k * 158} 700 L${X + k * 130} 560 C${X + k * 150} 460 ${X + k * 130} 340 ${X + k * 70} 262Z`, SELLER_PLUM, 3.2);
-  s += `<g class="best424">${g(`translate(${X},176) scale(.98)`, ogreHead({ eyes: 'smug', mouth: 'boast', tilt: -3 }))}</g></g>`;
+  s += `<g class="best424">${g(`translate(${X},176) scale(.98)`, ogreHead({ eyes: 'smug', mouth: 'boast', tilt: -3 }) + `<g class="cross424">${ogreHead({ eyes: 'cross', mouth: 'flat', tilt: -3 })}</g><g class="hush424">${ogreHead({ eyes: 'wide', mouth: 'small', tilt: -3 })}</g>`)}</g></g>`;
   // the books, the letter and the feet
   const pile = bigBooks424(), top = G + pile.top;
-  s += `<g data-tap="books424" data-px="${X}" data-py="560">${g(`translate(${X},${G})`, pile.art)}</g>`;
-  s += g(`translate(${X + 4},${f(top + 24)}) rotate(4)`, unsentLetter4(116));
-  for (const k of [-1, 1]) s += `<g data-tap="toes424" data-px="${X + k * 150}" data-py="180">${g(`translate(${X + k * 92},${f(top - 6)}) rotate(${k * 19})`, `<g class="foot424">${ogreSole4(-k)}${k > 0 ? g('translate(-24,-118) rotate(20)', ell(0, 0, 15, 14, '#f0c94e', 2.2) + ell(0, 0, 10, 9, 'none', 1.4, '#b8902e')) : g('translate(26,-92) rotate(30)', pth('M0 -16 C12 -10 12 8 0 18 C-12 8 -12 -10 0 -16Z', '#d0702c', 2) + ln(0, -12, 0, 24, '#8a4318', 1.8))}</g>`)}</g>`;
+  const at = d => g(`translate(${X},${G})`, d);
+  s += `<g data-tap="books424" data-px="${X}" data-py="560">${at(pile.low)}${at(pile.mid)}<g class="up424">${at(pile.high)}</g></g>`;
+  s += `<g class="up424">${g(`translate(${X + 4},${f(top + 24)}) rotate(4)`, unsentLetter4(116))}<g class="soles424">`;
+  for (const k of [-1, 1]) s += `<g data-tap="toes424" data-px="${X + k * 150}" data-py="180">${g(`translate(${X + k * 92},${f(top - 6)}) rotate(${k * 19})`, `<g class="foot${k < 0 ? 'L' : 'R'}424">${ogreSole4(-k)}${k > 0 ? g('translate(-24,-118) rotate(20)', ell(0, 0, 15, 14, '#f0c94e', 2.2) + ell(0, 0, 10, 9, 'none', 1.4, '#b8902e')) : g('translate(26,-92) rotate(30)', pth('M0 -16 C12 -10 12 8 0 18 C-12 8 -12 -10 0 -16Z', '#d0702c', 2) + ln(0, -12, 0, 24, '#8a4318', 1.8))}</g>`)}</g>`;
+  // in the joke, his feet come down on the floor
+  s += `</g></g><g class="legs424"><g class="land424">${ogreLegsDown4(X, G)}</g></g>`;
   // the table, with his boots and his coins, over by the cold fireplace
   let coins = '';
   for (const [a, n, sil] of [[664, 11, 0], [698, 15, 1], [732, 9, 0]]) coins += coinStack(a, 526, n, 16, !!sil);
-  s += g('translate(522,140) scale(.85)', longTable({ noCoins: true }) + g('translate(566,524) scale(1.16)', muddyBoots4()) + coins);
+  s += g('translate(522,140) scale(.85)', longTable({ noCoins: true }) + g('translate(566,524) scale(1.16)', muddyBoots4()) + coins) + '</g>';
   // Boots, up on his toes to read them
-  s += ell(404, 780, 64, 8, 'rgba(20,12,8,.35)', 0, 'none') + `<g data-tap="read424" data-px="400" data-py="470">${rct(330, 460, 190, 320, 'transparent', 0, 'none')}${g('translate(394,796) scale(2)', fineLines(bootsUp('reach', { eyes: 'bright', altEyes: 'down' }), .75))}</g>`;
+  s += `<g class="tiptoe424"><g class="step424">${ell(404, 780, 64, 8, 'rgba(20,12,8,.35)', 0, 'none')}<g data-tap="read424" data-px="400" data-py="470">${rct(330, 460, 190, 320, 'transparent', 0, 'none')}${g('translate(394,796) scale(2)', fineLines(bootsUp('reach', { eyes: 'bright', altEyes: 'down' }), .75))}</g></g></g>`;
+  // and, in the joke, sitting down with one of them
+  const sat = d => g('translate(286,788) scale(2.4)', fineLines(d, .75));
+  s += `<g class="sat424" style="pointer-events:none">${ell(292, 786, 110, 10, 'rgba(20,12,8,.35)', 0, 'none')}<g class="hop424"><g class="reading424">${sat(bootsRead4())}</g><g class="shh424">${sat(bootsRead4(true))}</g></g></g>`;
   return s;
 }
+// The third joke. Boots slides out the book he wants and sits down with it,
+// and everything above drops into the gap and wobbles, until the ogre's feet
+// come down: THUMP! Boots says "shh", as you would in a library, and puts the
+// book back. The times are in gags.py.
 function tapBooks424(c) {
-  c.once(c.el, 'pulling424', 2200);
-  c.pop(236, 500, 'ooh!', 40);
+  if (c.pg.classList.contains('gag424')) return;
+  c.pop(250, 500, 'ooh!', 46);
+  if (reduceMotion.matches) return;
+  c.once(c.pg, 'gag424', 6450);
+  c.pop(990, 420, 'wobble…', 42, 950);
+  c.pop(440, 470, 'wobble…', 42, 1650);
+  c.pop(706, 420, 'THUMP!', 88, 2880);
+  c.pop(330, 520, 'shh.', 50, 3700);
+  c.pop(706, 400, 'hmph!', 52, 5450);
 }
 function tapToes424(c) {
   c.once(c.pg, 'wiggling424', 1400);

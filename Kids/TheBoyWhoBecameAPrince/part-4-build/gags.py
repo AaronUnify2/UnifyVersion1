@@ -69,6 +69,27 @@ swap('armsA', [(1.1, 2.3), (3.3, 3.6)]); swap('armsB', [(2.3, 2.46), (3.16, 3.3)
 k('nod', [(0, tr('')), (1.1, tr('')), (1.6, tr('rotate(-9deg) translateY(-1px)')), (2.3, tr('rotate(-9deg) translateY(-1px)')), (2.5, tr('rotate(7deg) translateY(-3px)')), (3.1, tr('rotate(7deg) translateY(-3px)')), (3.55, tr('')), (4.8, tr(''))], origin='0 -108px')
 k('maw', [(0, tr('scale(.5, .1)')), (1.1, tr('scale(.5, .1)')), (1.6, tr('scale(.9, .8)')), (2.3, tr('scale(1, 1)')), (2.5, tr('scale(1.2, 1.2)')), (3.1, tr('scale(1.2, 1.2)')), (3.55, tr('scale(.5, .1)')), (4.8, tr('scale(.5, .1)'))], origin='0 -121px')
 
+# ---- page 24 ----
+# Boots slides a book out ("ooh!") and reads it, while the rest drop into the
+# gap and wobble. The ogre's feet come down, THUMP! "Shh," says Boots, and puts
+# the book back. Up go the feet again: "hmph!"
+gag(424, 6.4, 'the wobbling books')
+k('step', [(0, tr('')), (.14, tr('translate(30px, 0) rotate(2deg)')), (.55, tr('translate(-96px, 0)')), (4.5, tr('translate(-96px, 0)')), (4.95, tr('translate(26px, 0) rotate(2deg)')), (5.2, tr('')), (6.4, tr(''))], origin='394px 790px')
+swap('tiptoe', [(.55, 4.5)], out=True); swap('sat', [(.55, 4.5)])
+swap('reading', [(0, 3.65)]); swap('shh', [(3.65, 4.5)])
+k('hop', [(0, tr('')), (2.9, tr(''), 'ease-out'), (3.05, tr('translateY(-40px)'), 'ease-in'), (3.2, tr(''), 'ease-out'), (3.27, tr('translateY(-9px)'), 'ease-in'), (3.34, tr('')), (6.4, tr(''))])
+k('pull', [(0, tr('')), (.14, tr('')), (.55, tr('translate(-400px, 110px) rotate(-12deg) scale(.45)')), (4.5, tr('translate(-400px, 110px) rotate(-12deg) scale(.45)')), (4.95, tr('')), (6.4, tr(''))], origin='50% 50%', box=1)
+swap('book', [(.55, 4.5)], out=True)
+D = 'translateY(56px) '
+k('up', [(0, tr('')), (.42, tr(''), 'ease-in'), (.56, tr(D)), (.64, tr('translateY(47px)')), (.72, tr(D)), (1.0, tr(D + 'rotate(-2.5deg)')), (1.35, tr(D + 'rotate(3deg)')), (1.7, tr(D + 'rotate(-4deg)')), (2.05, tr(D + 'rotate(5deg)')), (2.4, tr(D + 'rotate(-6deg)')), (2.75, tr(D + 'rotate(3deg)')), (4.6, tr(D + 'rotate(3deg)')), (4.78, tr('translateY(-10px)')), (4.95, tr('translateY(-10px)'), 'ease-in'), (5.05, tr('')), (5.48, tr('')), (5.54, tr('scale(1.01, .98)')), (5.66, tr('')), (6.4, tr(''))], origin='706px 598px')
+swap('soles', [(2.82, 5.22)], out=True); swap('legs', [(2.82, 5.22)])
+for side, q in (('L', -1), ('R', 1)):
+    away = f'translate({q * 90}px, 150px) rotate({q * 24}deg) scale(.9, .42)'
+    k(f'foot{side}', [(0, tr('')), (2.5, tr('')), (2.66, tr('translateY(-24px)'), 'ease-in'), (2.82, tr(away)), (5.22, tr(away), 'ease-out'), (5.4, tr('translateY(-26px)'), 'ease-in'), (5.5, tr('scale(1.04, .95)')), (5.64, tr('')), (6.4, tr(''))], origin='0 0')
+k('land', [(0, tr('')), (2.82, tr('translateY(-70px)'), 'ease-in'), (2.9, tr('scale(1.03, .93)')), (3.06, tr('')), (5.08, tr(''), 'ease-in'), (5.22, tr('translateY(-70px)')), (6.4, tr('translateY(-70px)'))], origin='706px 780px')
+k('jolt', [(0, tr('')), (2.88, tr('')), (2.93, tr('translateY(9px)')), (3.02, tr('translateY(-8px)')), (3.11, tr('translateY(5px)')), (3.2, tr('translateY(-3px)')), (3.3, tr('')), (6.4, tr(''))])
+swap('cross', [(2.88, 3.7)]); swap('hush', [(3.7, 5.22)])
+
 css = '  /* gags: written by gags.py; change the times there, not here */\n' + '\n'.join(OUT) + '\n  /* end of gags */\n'
 p = 'src/style.css'; s = open(p).read()
 if '/* gags: written' in s: s = re.sub(r'  /\* gags: written.*?/\* end of gags \*/\n', lambda m: css, s, flags=re.S)

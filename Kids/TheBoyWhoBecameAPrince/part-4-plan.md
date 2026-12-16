@@ -336,7 +336,7 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** from floor level, so the soles of the ogre's feet are the biggest things on the page. They rest on a stack of unopened books with the unsent letter on top. Boots stands beside the stack, reading the spines.
 - **Second:** "The Broken Step". The same staircase with a clear gap at the ogre's step. Gold links come down from the king and stop there, and the lands below are grey.
 - **Taps:** the books (gag); the ogre thumps his chest.
-- **As drawn:** the books have their names on their backs, and they are the very things this part is about: "All About Trees", "Rain and Rivers", "Mills and Cogs", "Good Farming", "Roads and Bridges" and, half hidden by the letter, "The King's Law". A book slides out and goes back for now; the gag comes last.
+- **As drawn:** the books have their names on their backs, and they are the very things this part is about: "All About Trees", "Rain and Rivers", "Mills and Cogs", "Good Farming", "Roads and Bridges" and, half hidden by the letter, "The King's Law". The joke is in, and lasts 6.4 seconds: the book is "Rain and Rivers", Boots sits down with it in his little glasses, and the ogre is so surprised to be shushed that he forgets to boast.
 
 **25. Every tree in the woodlot**
 
