@@ -21,5 +21,8 @@ commands, what Aaron has decided, and notes for the next pages.
 - `preview.py`: opens the book the way a chat app's preview does (a frame with
   no web address of its own) and flips right through it and back. Run it before
   sending Aaron a file to try: the preview refuses things a browser allows
+- `gags.py`: the timing of the five jokes with Boots, in seconds. Run it after a
+  change, then build.
+- `film.py`: one tap, pictured at exact moments with the clock stopped.
 - `taps.py`: taps everything on a page, films it, measures how big each thing
   is to tap on a phone, and checks that it all goes back to where it started.
