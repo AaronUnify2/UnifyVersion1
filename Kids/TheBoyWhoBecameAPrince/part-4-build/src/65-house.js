@@ -1,0 +1,155 @@
+/* ---------- page 29 ---------- */
+// Hanging by one paw, ankles crossed, the other paw held up so that he can
+// see whether his claws want filing. The paw he hangs by is at (26, -158).
+BOOTS_POSES.dangle4 = {
+  facing: 0, H: [0, -56], S: [0, -104], wh: 24, ws: 18, head: [-7, -128, -9],
+  legs: [[[10, -56], [6, -32], [-7, -10]], [[-10, -56], [-4, -33], [12, -13]]],
+  arms: [[[-16, -98], [-38, -82], [-44, -108]], [[16, -98], [31, -124], [26, -156]]],
+  tail: 'M16 -46 C40 -40 60 -54 60 -78 C60 -96 46 -98 46 -86'
+};
+function bootsDangle4() {
+  let s = bootsUp('dangle4', { eyes: 'smug', altEyes: 'closed' });
+  // the claws he is looking at
+  return s + pth('M-51 -113 l-3 -6 M-46.5 -116 l-1 -7 M-41 -115.5 l1.5 -6.6 M-37 -112 l4 -5', 'none', 1.5);
+}
+// Page 29: “Very good,” said Boots, climbing down, “but I bet you can’t turn
+// into something tiny, like a mouse.” Closer in. Boots is coming down the
+// curtain by one paw, in no hurry at all, his ankles crossed and his eyes half
+// shut, looking at his claws. The lion, who has just given the best roar of
+// his life, is deeply offended. Tap the lion and he harrumphs; tap Boots and
+// he polishes a claw; tap the curtain and it sways.
+function p4Page29() {
+  const K = 2, at = (x, y) => [x * K + 34, y * K - 62];
+  let s = g(`translate(34,-62) scale(${K})`, fineLines(longRoom({ light: 'clear', noTable: true, noPortrait: true }), .72)).replace('<g class="curtains">', '<g class="curtains29" data-tap="sway429" data-px="260" data-py="640">');
+  // all the way down the curtain, the rips from his claws
+  const [cx] = at(92, 0);
+  s += clawMarks4(cx - 34, 700, 156, 4291, '#2b4e57') + clawMarks4(cx - 34, 812, 800, 4293, '#2b4e57') + clawMarks4(cx + 22, 250, 160, 4292, '#2b4e57');
+  // the lion
+  s += `<g data-tap="offended429" data-px="880" data-py="140"><g class="lion429">${g('translate(1290,1130) scale(-2.1,2.1)', fineLines(lion({ mouth: 'hmph', eyes: 'aside', look: 1, tilt: 7 }), .68))}</g></g>`;
+  // Boots
+  s += `<g data-tap="claws429" data-px="250" data-py="200">${rct(120, 190, 260, 420, 'transparent', 0, 'none')}<g class="dangle429">${g(`translate(${cx - 66},600) scale(2.5)`, fineLines(bootsDangle4(), .72))}</g></g>`;
+  return s;
+}
+function tapOffended429(c) {
+  c.once(c.el, 'huffing429', 1900);
+  c.pop(870, 730, 'HARRUMPH!', 70);
+}
+function tapClaws429(c) {
+  c.once(c.el, 'polishing429', 1900);
+  c.once(c.el, 'winking', 900);
+  c.pop(62, 292, '✦', 60, 250);
+  c.pop(300, 170, 'something tiny…', 36);
+}
+function tapSway429(c) {
+  c.once(c.pg, 'swaying429', 2400);
+  c.pop(330, 700, 'swish…', 36);
+}
+// Page 29, beside the words: a mouse and a paw, to scale. A mouse is about
+// eight centimetres long without its tail, and a cat's paw about three across;
+// and at twenty-odd grams, it takes two hundred of them to weigh as much as
+// one cat.
+function p4Vig29() {
+  let s = vigSheet('A Mouse and a Paw', 429, 32);
+  const gy = 304;
+  s += ln(60, gy, 540, gy, SEPIA, 2.4);
+  // the paw, reaching down from the top of the sheet, soft side towards us
+  s += `<clipPath id="paw429"><rect x="60" y="96" width="480" height="212"/></clipPath><g clip-path="url(#paw429)">` + limb('M206 70 L206 250', 62, CAT.fur) + pth('M178 120 q14 8 28 8 M176 160 q14 8 30 8 M236 140 q-14 8 -26 8', 'none', 4, CAT.dark) + '</g>';
+  s += pth('M160 262 C150 222 262 222 252 262 C254 296 238 304 206 304 C174 304 158 296 160 262Z', CAT.white, 2.6);
+  for (const [x, y, r] of [[174, 264, 9], [194, 254, 10], [218, 254, 10], [238, 264, 9]]) s += ell(x, y, r * .8, r, CAT.pink, 1.6);
+  s += pth('M188 284 C190 272 222 272 224 284 C226 296 214 294 206 294 C198 294 186 296 188 284Z', CAT.pink, 1.6);
+  s += g(`translate(400,${gy}) scale(1.12)`, mouse());
+  s += ln(84, 100, 84, gy, SEPIA, 0);
+  s += note(300, 346, 'one cat weighs as much as two hundred mice:', 24, 'middle');
+  // two hundred mice: ears, face and nose
+  let ears = '', face = '', nose = '';
+  for (let i = 0; i < 200; i++) {
+    const x = 66 + (i % 25) * 19.5, y = 372 + Math.floor(i / 25) * 13.4, c = (a, b, r) => `M${f(a - r)} ${f(b)} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+    ears += c(x - 4, y - 3.6, 2.9) + c(x + 4, y - 3.6, 2.9); face += c(x, y, 4.4); nose += c(x, y + 2.4, 1);
+  }
+  return s + pth(ears, MOUSE.pink, 1, SEPIA) + pth(face, MOUSE.fur, 1, SEPIA) + pth(nose, SEPIA, 0, 'none');
+}
+
+/* ---------- page 30 ---------- */
+// Page 30: “Easy!” squeaked the ogre, and there on the floor sat a tiny
+// mouse… We are right down on the boards. In the middle of a great bare floor,
+// in a patch of sun, stands the mouse, paws on hips and very pleased with
+// himself, with the same thin moustache. He hasn't looked behind him. Behind
+// him, filling the whole top of the page, is Boots, and the mouse is in both
+// his eyes. Tap the mouse and he bows; tap Boots's eyes and they grow rounder
+// still; tap his whiskers and they twitch.
+function p4Page30() {
+  const hy = 300;
+  // the wall, with the foot of the curtain and the books on one side and the
+  // cold hearth on the other
+  let s = rct(-10, -10, 1220, hy + 20, '#7a5a3d', 0, 'none');
+  for (let x = -40; x < 1220; x += 176) s += rct(x, -10, 132, hy - 62, 'none', 3, '#5a412c') + rct(x + 12, -10, 108, hy - 76, 'none', 1.8, 'rgba(0,0,0,.25)');
+  s += rct(-10, hy - 46, 1220, 50, '#5a412c', 3);
+  s += rct(1010, -10, 220, hy + 4, '#b9ab93', 3) + rct(1062, -10, 180, hy + 4, '#2a211c', 3);
+  // the floor
+  s += rct(-10, hy, 1220, 520, '#a57d50', 3);
+  for (let i = -16; i <= 16; i++) s += ln(600 + i * 70, hy, 600 + i * 232, 810, '#5b4632', 2.4);
+  const q = rng(430);
+  for (let i = 0; i < 22; i++) { const k = Math.floor(q() * 18) - 9, t = .08 + q() * .9, y = hy + t * 510, X = n => 600 + n * (70 + 162 * t); s += ln(X(k), y, X(k + 1), y, '#5b4632', 2.2); }
+  // a patch of sun, and he has found the middle of it
+  for (const [a, b, c, d] of [[.02, .31, .03, .42], [.35, .64, .03, .42], [.68, .97, .03, .42], [.02, .31, .5, .97], [.35, .64, .5, .97], [.68, .97, .5, .97]]) {
+    const P = (u, v) => `${f(250 + u * 600 + v * 150 - (1 - v) * 20 + (u - .5) * v * 190)} ${f(560 + v * 214)}`;
+    s += pth(`M${P(a, c)} L${P(b, c)} L${P(b, d)} L${P(a, d)}Z`, 'rgba(255,240,180,.5)', 0, 'none');
+  }
+  // what is left of the ogre and the lion
+  s += g('translate(1030,470) scale(1.1)', ogreClothes4()) + g('translate(110,430) scale(1.35)', fineLines(unopenedBooks(), .85));
+  // Boots, right behind him
+  const R = 262, X = 600, Y = 196;
+  s += ell(X, 470, 350, 26, 'rgba(40,25,15,.28)', 0, 'none');
+  s += `<g data-tap="eyes430" data-px="600" data-py="90">${catHead(X, Y, R, 'open').replace(/<line[^>]*>/g, '').replace(new RegExp(`stroke="${INK}" stroke-width="([\\d.]+)"`, 'g'), (m, w) => `stroke="${INK}" stroke-width="${f(Math.max(4.5, w * .25))}"`)}`;
+  for (const k of [-1, 1]) {
+    const ex = X + k * R * .4, ey = Y - R * .08;
+    s += ell(ex, ey, 66, 72, CAT.eye, 6) + `<clipPath id="eye430${k > 0 ? 'b' : 'a'}"><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="63" ry="69"/></clipPath><g clip-path="url(#eye430${k > 0 ? 'b' : 'a'})">` + ell(ex, ey - 8, 60, 56, 'rgba(255,255,220,.22)', 0, 'none');
+    s += `<g class="pupil430">${ell(ex - k * 4, ey + 12, 38, 50, '#1b1310', 0, 'none')}</g>`;
+    // the mouse, in his eye
+    s += `<g class="mouse430">${g(`translate(${f(ex - k * 4)},${f(ey + 46)}) scale(.46)`, fineLines(mouse(), .9))}</g>` + circ(ex + 20, ey - 26, 13, '#fff', 0, 'none') + circ(ex - 24, ey + 30, 6, 'rgba(255,255,255,.8)', 0, 'none') + '</g>';
+  }
+  s += '</g>';
+  // his paws, quite still
+  for (const k of [-1, 1]) s += ell(X + k * 214, 452, 78, 44, CAT.white, 6) + pth(`M${X + k * 214 - 28} 494 q-6 -22 0 -36 M${X + k * 214 + 2} 496 q-4 -22 1 -38 M${X + k * 214 + 32} 493 q0 -20 4 -34`, 'none', 4);
+  s += `<g data-tap="twitch430" data-px="300" data-py="300">${rct(216, 220, 170, 160, 'transparent', 0, 'none')}${rct(814, 220, 170, 160, 'transparent', 0, 'none')}<g class="whisk430">`;
+  for (const k of [-1, 1]) for (let i = 0; i < 3; i++) s += pth(`M${X + k * 108} ${272 + i * 18} Q${X + k * 230} ${236 + i * 40} ${X + k * 372} ${238 + i * 56}`, 'none', 3.4, '#2a1c14');
+  s += '</g></g>';
+  // and the mouse
+  s += `<g class="mouse430"><g data-tap="bow430" data-px="606" data-py="560">${rct(530, 560, 170, 150, 'transparent', 0, 'none')}<g class="bow430">${g('translate(606,690) scale(.98)', mouse())}</g></g></g>`;
+  return s + `<g class="puffs421">${g('translate(606,600) scale(3.4,2.5)', `<g class="puff421 p430">${fineLines(bigPuff4(), .4)}</g>`)}</g>`;
+}
+function start430(c) {
+  if (reduceMotion.matches) { c.pg.classList.remove('pre430'); return; }
+  c.pg.classList.add('pre430');
+  c.later(() => { const e = c.pg.querySelector('.p430'); if (e) c.once(e, 'go', 900); }, 250);
+  c.later(() => c.pg.classList.remove('pre430'), 560);
+}
+function tapBow430(c) {
+  c.once(c.el, 'bowing430', 1700);
+  c.pop(720, 600, 'squeak!', 34);
+}
+function tapEyes430(c) {
+  c.once(c.el, 'staring430', 2200);
+}
+function tapTwitch430(c) {
+  c.once(c.pg, 'twitching430', 1500);
+  c.pop(300, 520, 'twitch', 32);
+}
+// Page 30, beside the words: smaller and smaller. An ogre, a lion and a mouse;
+// and look who it was, all along.
+function p4Vig30() {
+  let s = vigSheet('Smaller and Smaller', 430, 33);
+  const gy = 372;
+  s += ln(36, gy, 564, gy, SEPIA, 2.4);
+  s += g(`translate(146,${gy}) scale(.44)`, fineLines(ogre({ arms: { L: 'down', R: 'down' }, eyes: 'smug', mouth: 'smirk' }), 1.1));
+  s += g(`translate(348,${gy}) scale(.29)`, fineLines(lion({ mouth: 'smile', eyes: 'aside', look: 1 }), 1.35));
+  s += g(`translate(512,${gy}) scale(.3)`, fineLines(mouse(), 1.3));
+  // a magnifying glass on the mouse
+  const mx = 500, my = 190, R = 62;
+  s += pth(`M${mx + 6} ${my + R} L512 ${gy - 34}`, 'none', 2, SEPIA, { 'stroke-dasharray': '5 5' }) + ln(mx + 44, my - 48, mx + 66, my - 84, SEPIA, 13) + ln(mx + 44, my - 48, mx + 66, my - 84, '#a8713a', 9);
+  s += `<clipPath id="lens430"><circle cx="${mx}" cy="${my}" r="${R}"/></clipPath>` + circ(mx, my, R, '#fffaf0', 0, 'none') + `<g clip-path="url(#lens430)">${g(`translate(${mx},${my + 108}) scale(1.36)`, mouse())}</g>` + circ(mx, my, R, 'none', 9, SEPIA) + circ(mx, my, R, 'none', 5.4, '#c9a04b');
+  [146, 340, 512].forEach((x, i) => { s += stepTag(x, gy + 28, i + 1); });
+  // the same moustache, every time
+  s += thinMoustache(196, 456, 92, 5.4) + note(266, 458, 'one moustache, every time', 25);
+  return s;
+}

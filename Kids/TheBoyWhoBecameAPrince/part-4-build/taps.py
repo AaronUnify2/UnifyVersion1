@@ -23,6 +23,7 @@ async def main():
         async def settle():
             pre="()=>[...document.querySelector('.page.current').classList].some(c=>/^pre/.test(c))"
             if await pg.evaluate(pre): await pg.wait_for_function('!('+pre+')()'); await pg.wait_for_timeout(2300)
+            await pg.wait_for_function("()=>!document.querySelector('.page.current .go')")
         if len(sys.argv)>4: keys=[k for k in keys if k in sys.argv[4].split(',')]
         await settle(); await still(); await pg.wait_for_timeout(300); rows=[]
         for k in keys:

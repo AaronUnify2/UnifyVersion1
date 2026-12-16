@@ -369,12 +369,14 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** Boots strolls down the curtain, eyes half closed, not caring at all. The lion looks deeply offended.
 - **Second:** "A Mouse and a Paw", to scale.
 - **Taps:** the lion goes "harrumph"; Boots inspects his claws.
+- **As drawn:** Boots hangs by one paw with his ankles crossed, looking at his claws. The chart uses checked sizes: a mouse is about 8 cm long and a little over 20 g, a cat's paw about 3 cm across, and a cat about 4.5 kg, so one cat weighs as much as two hundred mice (all two hundred are drawn).
 
 **30. "Easy!"**
 
 - **Picture:** the mouse tiny in the middle of a great empty floor, very proud. Boots's enormous eyes fill the top of the page. The sentence runs over the page turn, so nothing else happens.
 - **Second:** "Smaller and Smaller": ogre, lion, mouse, one moustache.
 - **Taps:** the mouse bows; Boots's eyes widen; his whiskers twitch.
+- **As drawn:** Boots is behind the mouse, who hasn't noticed, and the mouse is reflected in both his eyes. A small puff of smoke clears as the page opens. The chart puts a magnifying glass on the mouse: "one moustache, every time".
 
 **31. …and GULP!**
 

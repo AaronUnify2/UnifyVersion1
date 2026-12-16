@@ -152,10 +152,12 @@ const PAGES = [
     taps: { roar428: tapRoar428, sway428: tapSway428, smoke428: tapSmoke428, coat428: tapCoat428 },
     note: 'A huge lion with a thin moustache in the middle of the room, the ogre’s coat and tiny hat on the floor, and Boots clinging to the curtain rail with his fur on end.' },
   // page 29
-  { text: '“Very good,” said Boots, climbing down, “but I bet you can’t turn into something tiny, like a mouse.”', theme: 'manor', margin: 'stand', vig: () => vigSketch('A Mouse and a Paw', 429),
+  { text: '“Very good,” said Boots, climbing down, “but I bet you can’t turn into something tiny, like a mouse.”', theme: 'manor', margin: 'stand', art: p4Page29, vig: p4Vig29, robin: [440, 50, 1, true],
+    taps: { offended429: tapOffended429, claws429: tapClaws429, sway429: tapSway429 },
     note: 'Boots strolling down the curtain with his eyes half closed, as if he doesn’t care at all, and the lion looking offended.' },
   // page 30
-  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('Smaller and Smaller', 430),
+  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'sitBoots', art: p4Page30, vig: p4Vig30, cls: 'pre430', onShow: start430, robin: [1110, 394, 1, true],
+    taps: { bow430: tapBow430, eyes430: tapEyes430, twitch430: tapTwitch430 },
     note: 'A little grey mouse with a thin moustache in the middle of a great empty floor, very pleased with itself, and Boots’s eyes going wide.' },
   // page 31
   { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('The House’s Troubles', 431),
