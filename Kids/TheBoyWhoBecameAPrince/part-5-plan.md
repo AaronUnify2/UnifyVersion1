@@ -5,9 +5,10 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 1 to 23, with their taps and second pictures, all on `main`.
+pages 1 to 25, with their taps and second pictures, all on `main`.
 Aaron will review them all together once every page is drawn. Next,
-pages 24 to 27. The margin Boots is still the stand-in paw prints.
+pages 26 and 27. The margin Boots is still the stand-in paw prints (sitting,
+from page 24).
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -96,28 +97,32 @@ One.
 
 ## What Part Five borrows from Part Four
 
-Part Four is being built now, on its own branch. These pieces are drawn there,
-and Part Five must use the very same drawings:
+Part Four was built on its own branch and is now on `main`. These pieces are
+drawn there, and Part Five must use the very same drawings:
 
 | Part Five page | What it needs | Part Four's function | Part Four's state today |
 | --- | --- | --- | --- |
-| 1, 24 | The flat map of the north, with the troubles and the paw prints | `northMap` | In use on page 1 |
+| 1, 24 | The flat map of the north, with the troubles and the paw prints | `northMap` | In use on pages 1 and 24 |
 | 1 | The carriage on the north road, the old lord's house, the bare mountain, the evening sky | `northCoach`, `manorHouse`, `bareMountain`, `eveningSky4` | In use on page 1 |
 | 2, 22, 23 | Inside the carriage | `coachInside4`, `velvetSeat4`, `coachWindow4`, `longHair4`, `princeCapeSeated4`, `fineLines` | In use on pages 2, 22 and 23 |
 | 7 | The market balance | `p4Balance` (from Part One's `vigP9`) | Not yet (its page 6) |
 | 17 | The windmill and the ditches | `windmillMill`, `p4SwaleCut`, `p4Field` | The windmill is on a cast sheet |
 | 23 | The three troubles, and the prince looking out | No `p4Troubles` exists. The thought cloud draws them as Part Four's page 18 second picture does, with `ROBBER_TALL_BARE`, `ROBBER_SHORT_BARE` and `windmillMill`; the prince's turned head is `princeTurned4` | In use on page 23 |
-| 24–27 | The manor, its gate and KEEP OUT sign, and the long room | `manorHouse`, `manorGate`, `longRoom` | On cast sheets |
-| 25 | The ogre, the bare mountain and the cheap sign | Part Four's ogre; Part Three's `northMountain`, `priceBoard` | On a cast sheet |
+| 24–27 | The manor, its gate and KEEP OUT sign, and the long room | `manorHouse`, `manorGate`, `keepOutSign`, `longRoom` | In use on pages 24 and 25 |
+| 24 | The carriage pulling up at night | `northCoach`, `bareMountain` | In use on page 24 |
+| 25 | The ogre's coat and hat in the corner, the princess's hair | `ogreClothes4`, `sellerHatOnly`, `longHair4` | In use on page 25 |
+| 25 | The ogre, the old lord running away, the bare mountain and the cheap sign | `ogreHead`, `ranAway422`, `bareMountain`; Part Three's `priceBoard` and `boardHeap` | In use on page 25 |
 
-**How the borrowing works (since pages 1 and 2).** Part Four is still only
-on its own branch, so Part Five can't read its drawings from `main`.
-`part-5-build/tools/borrow4.mjs` copies the functions Part Five names, and
-everything they need that Part Three doesn't have, from a build of the
-`part-4` branch into `part-5-build/borrowed/part-4.js`, which says at the
-top which commit it came from. The copy is never edited by hand. When
-Part Four changes, or reaches `main`, run the tool again (the names in the
-file's first lines) and rebuild. Two things to know:
+**How the borrowing works.** `part-5-build/tools/borrow4.mjs` copies the
+functions Part Five names, and everything they need that Part Three doesn't
+have, from `part-4.html` into `part-5-build/borrowed/part-4.js`, which says
+at the top which commit it came from. Until pages 22 and 23 it read a build
+of the `part-4` branch; since pages 24 and 25 it reads `../part-4.html` on
+`main` (commit 466521c). The copy is never edited by hand, and Part Five
+keeps a copy rather than reading Part Four live, so its pages only change
+when the copy is made again and checked. When Part Four changes, run the
+tool again (the names in the file's first lines) and rebuild. Two things to
+know:
 - the names are Part Four's real ones, which differ from what this plan
   first guessed: `northMap` (not `p4NorthMap`) and `coachInside4` (not
   `p4CoachInside`);
@@ -791,6 +796,24 @@ the tapestry, he is a woven robin.
   Boots's paw prints at the house.
 - **Gag:** tap the sign. It flips over to show WELCOME, chalked by Boots, and
   then flips back.
+- **As drawn (24):** the old lord's house from the road, as on Part Four's
+  page 19, but as night falls: a deep blue sky going pink at the bottom,
+  the first stars, a new moon over the bare mountain, and the logs still
+  heaped against the walls. The whole scene is darkened and has a soft
+  dark edge; only the lights are warm. The carriage has pulled up on the
+  left with its lamps lit: the king smiling at the front window, the
+  prince and princess at the back one. The front door stands open with the
+  hall lit and a rug inside, and on the top step, in the light, Boots bows
+  low with his eyes shut. The gate stands open. A lantern hangs on the
+  right gatepost, and in its light the KEEP OUT sign is back on its nail on
+  the open gate. The robin sits on the wall to the right. Tap the sign: it
+  turns edge-on, then shows its back, WELCOME in chalk, underlined, with a
+  paw print for Boots's name ("flip!"), and after a moment turns back
+  ("flop!"). With reduced motion it simply shows WELCOME for the moment.
+  The second picture, "Journey's End", is Part Four's map of the north
+  with Boots's paw prints all the way to the old house, Boots sitting
+  there (bright eyed, in his boots) instead of dashing, and the carriage a
+  little smaller on its dotted road so it doesn't cover him.
 
 **25. "I have dealt with him"**
 - **Picture:** in the long room, Boots tells the king plainly while the king
@@ -801,6 +824,27 @@ the tapestry, he is a woven robin.
   - the cheap pile and its sign.
 - **Gag:** tap Boots: he pats his round tummy and hiccups a tiny "squeak!".
   Tapping the king raising an eyebrow sets it off too **(extra)**.
+- **As drawn (25):** Part Four's long room at night, darkened, with a
+  soft dark edge: the new moon, the stars and the bare mountain in the
+  tall window, the portrait still crooked, the hearth cold, and the light
+  from two candles on the mantel and the prince's lantern. Boots stands on
+  the left, front on, up straight, with a round tummy: one paw up as he
+  explains, the other resting on his tummy, his eyes turned up to the king.
+  The king listens gravely in the middle, one hand on his beard. Behind
+  him on the right are the princess, her hands together, worried, and the
+  prince holding up his lantern. In the far corner lies the ogre's plum
+  coat with the little hat squashed on top: all that is left of him. The
+  robin is up on the curtain rail. Tap Boots, or the king: Boots pats his
+  tummy twice ("pat, pat…"), then hops, his eyes go wide, a "squeak!"
+  bubble floats up, and the king raises an eyebrow, his eyes wide; then
+  all settle. With reduced motion the bubble, the wide eyes and the
+  eyebrow simply show for the moment. The second picture, "What the Ogre
+  Did", has the ogre's smug head at the top with three arrows down to three
+  round pictures: Part Four's own picture of the old lord running away,
+  "chased the old lord away" (in place of the ogre at the table, which
+  says less); the bare mountain with its stumps and an axe left in one,
+  "cut down the mountain"; and the heap of boards under the sign "a whole
+  pile, one coin!", "sold the timber cheap".
 
 **26. "Nobody is too grand to ask"**
 - **Picture:** the king looking up at the old lord's crooked portrait, the

@@ -1,9 +1,122 @@
 /* =====================================================================
-   BORROWED FROM PART FOUR: a copy, made by tools/borrow4.mjs from the
-   part-4 branch at commit d9143ec. Do not edit it here: Part Four is
-   where these are drawn. Taken for Part Five: northCoach, bareMountain, longShadow, mist, northMap, coachInside4, velvetSeat4, coachWindow4, longHair4, princeCapeSeated4, fineLines, manorHouse, eveningSky4, windmillMill, swaleField4, ROBBER_TALL_BARE, ROBBER_SHORT_BARE, princeTurned4, princeBack4, and what
+   BORROWED FROM PART FOUR: a copy, made by tools/borrow4.mjs from
+   part-4.html at commit 466521c. Do not edit it here: Part Four is
+   where these are drawn. Taken for Part Five: northCoach, bareMountain, longShadow, mist, northMap, coachInside4, velvetSeat4, coachWindow4, longHair4, princeCapeSeated4, fineLines, manorHouse, eveningSky4, windmillMill, swaleField4, ROBBER_TALL_BARE, ROBBER_SHORT_BARE, princeTurned4, princeBack4, keepOutSign, manorGate, longRoom, ogreHead, ogreClothes4, sellerHatOnly, logHeap4, ranAway422, and what
    they need that Part Three doesn't already have.
    ===================================================================== */
+/* =====================================================================
+   PART FOUR · the ogre, the lion and the mouse
+   All three are the sneaky seller. Whatever he turns into, he keeps his
+   thin moustache, drawn here just as sellerHead draws it, so children can
+   always tell it's him.
+   ===================================================================== */
+
+const SELLER_INK = '#1f1a1c', SELLER_PLUM = '#45324f', SELLER_HAT = '#2a2430';
+
+// His thin moustache, curling up at both ends, centred at (x, y). r is the
+// size of the face it is on: the seller's own is drawn with r = 21.
+function thinMoustache(x, y, r, sw) {
+  let s = '';
+  for (const k of [-1, 1]) {
+    s += pth(`M${f(x)} ${f(y)} C${f(x + k * r * .22)} ${f(y - r * .1)} ${f(x + k * r * .46)} ${f(y + r * .02)} ${f(x + k * r * .54)} ${f(y - r * .14)} C${f(x + k * r * .58)} ${f(y - r * .26)} ${f(x + k * r * .48)} ${f(y - r * .32)} ${f(x + k * r * .42)} ${f(y - r * .24)}`, 'none', sw || Math.max(1.6, r * .1), SELLER_INK);
+  }
+  return s;
+}
+
+// His hat on its own, the middle of its brim at 0,0. r as for a head; the
+// seller's is r = 21. It never changes size, so on the ogre it is a thimble.
+function sellerHatOnly(r) {
+  return ell(0, 0, r * 1.5, r * .3, SELLER_HAT, 2.2) +
+    pth(`M${f(-r * .8)} 0 C${f(-r * .86)} ${f(-r * .9)} ${f(-r * .5)} ${f(-r * 1.06)} 0 ${f(-r * 1.02)} C${f(r * .5)} ${f(-r * 1.06)} ${f(r * .86)} ${f(-r * .9)} ${f(r * .8)} 0 Q0 ${f(r * .14)} ${f(-r * .8)} 0Z`, SELLER_HAT, 2.2) +
+    pth(`M${f(-r * .8)} ${f(-r * .04)} Q0 ${f(r * .1)} ${f(r * .8)} ${f(-r * .04)} L${f(r * .78)} ${f(-r * .26)} Q0 ${f(-r * .12)} ${f(-r * .78)} ${f(-r * .26)}Z`, '#8e2430', 1.4) +
+    pth(`M${f(r * .5)} ${f(-r * .2)} C${f(r * .9)} ${f(-r * .5)} ${f(r * 1.3)} ${f(-r * .7)} ${f(r * 1.6)} ${f(-r * .62)} C${f(r * 1.3)} ${f(-r * .5)} ${f(r * .9)} ${f(-r * .26)} ${f(r * .5)} ${f(-r * .12)}Z`, '#c23a2e', 1.2);
+}
+
+/* ---------- the ogre ----------
+   Big, foolish, arrogant and short-sighted: a great barrel of a body on
+   short legs and enormous flat feet, a heavy jaw with two tusks, a very
+   small forehead with a very small hat on it, and his chin always in the
+   air. Big enough to frighten an old lord out of his own house; not clever
+   enough to look after one. About 560 tall to the top of his head, feet at
+   0,0, when the seller beside him is 304. */
+const OGRE = { skin: '#9aa69a', shade: '#7c897f', light: '#b4beb0', nose: '#b58d84', nail: '#d8d2b8', shirt: '#dccda6', trousers: '#2a2430' };
+
+// A torn edge between two points: zigzag teeth pointing down (or up).
+function tornEdge(x0, y0, x1, y1, n, depth) {
+  let d = '';
+  for (let i = 1; i <= n; i++) {
+    const t = (i - .5) / n, u = i / n, k = i % 2 ? 1 : .6;
+    d += ` L${f(x0 + (x1 - x0) * t)} ${f(y0 + (y1 - y0) * t + depth * k)} L${f(x0 + (x1 - x0) * u)} ${f(y0 + (y1 - y0) * u)}`;
+  }
+  return d;
+}
+
+// His head, its middle at 0,0, about 150 wide at the jaw and 150 tall: small
+// on top, heavy below. eyes: smug | cross | wide | closed | side; mouth:
+// smirk | roar | boast | flat | small; tilt is how far back his chin goes.
+function ogreHead(o = {}) {
+  const S = OGRE.skin, eyes = o.eyes || 'smug', mouth = o.mouth || 'smirk';
+  let s = '';
+  // ears: long, notched and drooping, each with a tuft of hair
+  for (const k of [-1, 1]) {
+    s += pth(`M${k * 62} -24 C${k * 92} -52 ${k * 128} -46 ${k * 136} -18 L${k * 118} -14 L${k * 124} 2 C${k * 104} 14 ${k * 78} 10 ${k * 66} 4Z`, S, 3);
+    s += pth(`M${k * 74} -16 C${k * 92} -32 ${k * 110} -30 ${k * 118} -20 C${k * 104} -8 ${k * 88} -2 ${k * 74} -4Z`, OGRE.nose, 0, 'none', { opacity: .7 });
+    s += pth(`M${k * 78} -8 l${k * 14} -12 M${k * 80} -6 l${k * 18} -6`, 'none', 2, SELLER_INK);
+  }
+  // the skull: a very small forehead and a very large jaw
+  s += pth('M-34 -84 C-58 -78 -64 -48 -70 -18 C-92 2 -96 46 -70 66 C-48 84 48 84 70 66 C96 46 92 2 70 -18 C64 -48 58 -78 34 -84 C14 -92 -14 -92 -34 -84Z', S, 3.2);
+  s += pth('M-78 18 C-84 44 -66 64 -42 70 C-62 54 -70 36 -66 14Z', OGRE.shade, 0, 'none', { opacity: .45 });
+  s += pth('M30 -80 C52 -70 58 -44 62 -20 C52 -34 46 -58 30 -80Z', OGRE.light, 0, 'none', { opacity: .6 });
+  // warts and lumps
+  for (const [x, y, r] of [[50, 30, 5], [-56, 6, 4], [-30, -62, 4.5], [58, 14, 3]]) s += circ(x, y, r, OGRE.light, 1.5, OGRE.shade);
+  // the mouth, below the moustache
+  const my = 40;
+  if (mouth === 'roar') {
+    s += pth('M-54 30 C-40 20 40 20 54 30 C62 56 40 84 0 84 C-40 84 -62 56 -54 30Z', '#5a1f22', 3);
+    s += pth('M-30 70 C-20 52 22 52 32 70 C18 82 -18 82 -30 70Z', '#c8656a', 1.6);
+    for (const x of [-34, -18, 18, 34]) s += pth(`M${x - 7} 26 L${x} 38 L${x + 7} 25Z`, '#f4ecd2', 1.6);
+    for (const k of [-1, 1]) s += pth(`M${k * 46} 66 C${k * 50} 48 ${k * 46} 38 ${k * 40} 34 C${k * 34} 44 ${k * 32} 58 ${k * 34} 72Z`, '#f4ecd2', 2);
+  } else if (mouth === 'boast') {
+    s += pth('M-50 34 Q0 46 52 28 C50 58 28 70 0 70 C-28 70 -46 58 -50 34Z', '#5a1f22', 2.8);
+    s += pth('M-46 36 Q0 48 48 31 L46 42 Q0 58 -43 46Z', '#f4ecd2', 1.6) + pth('M-24 43 v8 M-4 45 v9 M18 43 v8 M34 38 v7', 'none', 1.4, '#8a7a5a');
+    s += pth('M-16 66 C-8 56 14 56 20 66Z', '#c8656a', 1.2);
+    for (const k of [-1, 1]) s += pth(`M${k * 44 - 6} 50 L${k * 46} 26 L${k * 44 + 8} 48Z`, '#f4ecd2', 1.8);
+  } else if (mouth === 'flat') {
+    s += pth('M-40 46 Q-14 40 0 46 T40 44', 'none', 4);
+    for (const k of [-1, 1]) s += pth(`M${k * 32 - 7} 45 L${k * 33} 24 L${k * 32 + 7} 45Z`, '#f4ecd2', 1.8);
+  } else if (mouth === 'small') {
+    s += ell(0, my + 12, 12, 10, '#5a1f22', 2.6);
+    for (const k of [-1, 1]) s += pth(`M${k * 28 - 6} 50 L${k * 29} 32 L${k * 28 + 6} 50Z`, '#f4ecd2', 1.8);
+  } else {
+    // a crooked, self-satisfied smirk
+    s += pth('M-46 42 C-22 58 22 60 54 30', 'none', 4) + pth('M54 30 q8 -4 10 -12', 'none', 3);
+    for (const [x, y, k] of [[-30, 52, 1], [32, 49, 1.15]]) s += pth(`M${x - 8} ${y} L${x + 1} ${f(y - 24 * k)} L${x + 8} ${y - 1}Z`, '#f4ecd2', 1.8);
+  }
+  // the little pointed beard he has always had
+  s += pth('M-9 74 L1 102 L11 74Z', SELLER_INK, 1.6);
+  // eyes: small and close together, under one heavy ridge of brow
+  for (const k of [-1, 1]) {
+    const x = k * 25, y = -26;
+    if (eyes === 'closed') s += pth(`M${x - 13} ${y} Q${x} ${y + 9} ${x + 13} ${y}`, 'none', 3.4);
+    else {
+      const big = eyes === 'wide' ? 1.25 : 1, px = eyes === 'side' ? (o.look || -1) * 5 : 0, py = eyes === 'smug' ? 3 : eyes === 'side' ? o.down || 0 : 0;
+      s += ell(x, y, 13 * big, 12 * big, '#f3edc8', 2.4) + circ(x + px, y + py, eyes === 'wide' ? 4 : 5.2, INK, 0, 'none') + circ(x + px + 1.8, y + py - 2, 1.6, '#fff', 0, 'none');
+      if (eyes === 'smug' || eyes === 'side') s += pth(`M${x - 15} ${y + 1} Q${x} ${y - 20} ${x + 15} ${y + 1} Q${x} ${y - 5} ${x - 15} ${y + 1}Z`, OGRE.shade, 2);
+      s += pth(`M${x - 9} ${y + 15} q9 5 18 0`, 'none', 1.6, OGRE.shade);
+    }
+  }
+  if (eyes === 'cross') s += pth('M-46 -48 Q-24 -46 -6 -32 M46 -48 Q24 -46 6 -32', 'none', 9, SELLER_INK);
+  else if (eyes === 'wide') s += pth('M-44 -54 Q-26 -62 -10 -54 M44 -56 Q26 -66 10 -56', 'none', 8, SELLER_INK);
+  else s += pth('M-44 -42 Q-24 -50 -8 -42 M8 -50 Q28 -66 48 -52', 'none', 8, SELLER_INK);
+  // the nose: round and red as a radish; then the moustache
+  s += thinMoustache(0, 25, 92, 5.4);
+  s += circ(0, 4, 21, OGRE.nose, 3) + ell(-6, -4, 6, 4, 'rgba(255,255,255,.4)', 0, 'none') + pth('M-12 14 q4 5 8 1 M12 14 q-4 5 -8 1', 'none', 2, '#7d544e');
+  // slicked-down hair, and his hat, no bigger than it ever was
+  s += pth('M-44 -66 C-40 -90 -16 -96 0 -95 C16 -96 40 -90 44 -66 C30 -78 14 -80 0 -78 C-14 -80 -30 -78 -44 -66Z', SELLER_INK, 2);
+  if (!o.noHat) s += g('translate(6,-90) rotate(-9)', sellerHatOnly(21 * (o.hatK || 1)));
+  return g(o.tilt ? `rotate(${o.tilt})` : '', s);
+}
+
 /* =====================================================================
    PART FOUR · the new people
    All of them are specs for person(), like everyone else in the book, with
@@ -20,6 +133,55 @@ function owlBadge(x, y, k) {
   return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`,
     pth('M-9 -10 L-6 -5 L0 -7 L6 -5 L9 -10 C12 0 10 12 0 14 C-10 12 -12 0 -9 -10Z', GOLD, 1.6) +
     circ(-4, -1, 3.4, '#fbf3dc', 1) + circ(4, -1, 3.4, '#fbf3dc', 1) + circ(-4, -1, 1.2, INK, 0, 'none') + circ(4, -1, 1.2, INK, 0, 'none') + pth('M-1.6 2.4 L0 5 L1.6 2.4Z', '#b07f27', .8));
+}
+// The wig, askew: powdered and parted in the middle, swept up off his brow
+// in two soft puffs, with a pair of rolled curls at each side and a black
+// ribbon behind.
+function silverWig(cx, cy, r) {
+  const W = '#e6e7e6', D = '#a3a8ad', at = (x, y) => `${f(cx + x * r)} ${f(cy + y * r)}`;
+  let s = '';
+  // the rolled curls over his ears, each with its spiral
+  for (const k of [-1, 1]) for (const [y, q] of [[.5, .3], [.04, .34]]) {
+    const x = k * 1.16;
+    s += ell(cx + x * r, cy + y * r, r * q * 1.08, r * q * .8, W, 2.2);
+    s += pth(`M${at(x - k * q * .7, y + .02)} C${at(x - k * q * .6, y - q * .62)} ${at(x + k * q * .75, y - q * .5)} ${at(x + k * q * .6, y + .04)} C${at(x + k * q * .46, y + q * .42)} ${at(x - k * q * .2, y + q * .36)} ${at(x - k * q * .12, y + .02)}`, 'none', 1.3, D);
+  }
+  // the two puffs, meeting at the parting
+  for (const k of [-1, 1]) {
+    s += pth(`M${at(k * .02, -.62)} C${at(k * .3, -.5)} ${at(k * .72, -.5)} ${at(k * .98, -.1)} C${at(k * 1.2, -.12)} ${at(k * 1.42, -.5)} ${at(k * 1.3, -.92)} C${at(k * 1.18, -1.44)} ${at(k * .5, -1.72)} ${at(k * .02, -1.34)}Z`, W, 2.4);
+    // combed back from his brow in long sweeps
+    for (const [x0, y0, x1, y1] of [[.2, -.6, .5, -1.4], [.48, -.52, .92, -1.2], [.76, -.36, 1.16, -.86]]) s += pth(`M${at(k * x0, y0)} Q${at(k * (x0 + .02), (y0 + y1) / 2 - .16)} ${at(k * x1, y1)}`, 'none', 1.3, D);
+  }
+  return s;
+}
+const OLD_LORD = {
+  H: 250, headR: 22, torso: .31, skin: '#f0d3b4', hair: '#dfe0de', hairStyle: 'bald',
+  shirt: LORD_GREEN, vest: LORD_GREEN, coat: true, pants: '#c9b98a', breeches: true, socks: '#f4efe2', shoes: '#3a2a1e',
+  more: (cx, cy, r, e) => (e && e.red ? circ(cx - r * .52, cy + r * .32, r * .27, '#e0564a', 0, 'none', { opacity: .55 }) + circ(cx + r * .52, cy + r * .32, r * .27, '#e0564a', 0, 'none', { opacity: .55 }) : '') + g(`rotate(-9 ${f(cx)} ${f(cy)})`, silverWig(cx, cy, r)),
+  back: G => { const y = G.headCY + G.r * .7; return pth(`M${f(G.r * .7)} ${f(y)} C${f(G.r * 1.5)} ${f(y + G.r * .3)} ${f(G.r * 1.5)} ${f(y + G.r * 1.6)} ${f(G.r * 1.1)} ${f(y + G.r * 2.1)} C${f(G.r * .9)} ${f(y + G.r * 1.4)} ${f(G.r * .7)} ${f(y + G.r * .9)} ${f(G.r * .3)} ${f(y + G.r * .5)}Z`, '#e6e7e6', 2) + pth(`M${f(G.r * 1.0)} ${f(y + G.r * .42)} l${f(G.r * .7)} ${f(-G.r * .26)} l${f(-G.r * .1)} ${f(G.r * .5)}Z M${f(G.r * 1.0)} ${f(y + G.r * .42)} l${f(G.r * .52)} ${f(G.r * .62)} l${f(-G.r * .42)} ${f(-G.r * .02)}Z`, SELLER_INK, 1.4); },
+  front: G => {
+    // the lace cravat, and his owl
+    let s = pth(`M${f(-G.shW * .34)} ${f(G.shY - G.H * .012)} Q0 ${f(G.shY + G.H * .02)} ${f(G.shW * .34)} ${f(G.shY - G.H * .012)} L${f(G.shW * .26)} ${f(G.shY + G.H * .1)} l-4 -4 l-4 6 l-4 -5 l-4 5 l-4 -6 L${f(-G.shW * .26)} ${f(G.shY + G.H * .1)}Z`, '#fbf6ea', 1.8);
+    return s + owlBadge(G.shW * .58, G.shY + G.H * .12, G.H / 300);
+  }
+};
+const LORD_KIND = { eyes: 'open', brows: 'normal', mouth: 'smile', specs: true, old: true };
+let LP_USES = 0;
+function lordPortrait(w, o = {}) {
+  const h = w * 1.26, id = 'lp' + (++LP_USES), k = w / 190;
+  let s = ln(0, 0, -w * .3, 26 * k, '#5a4630', 2.4) + ln(0, 0, w * .3, 26 * k, '#5a4630', 2.4) + circ(0, 0, 4 * k, '#6d777e', 1.6);
+  let q = rct(-w / 2, 0, w, h, '#a87a2a', 3) + rct(-w / 2 + 5 * k, 5 * k, w - 10 * k, h - 10 * k, GOLD, 2) + rct(-w / 2 + 17 * k, 17 * k, w - 34 * k, h - 34 * k, '#3b4636', 2.6);
+  q += `<clipPath id="${id}"><rect x="${f(-w / 2 + 17 * k)}" y="${f(17 * k)}" width="${f(w - 34 * k)}" height="${f(h - 34 * k)}"/></clipPath>`;
+  let pic = rct(-w / 2, 0, w, h, '#566049', 0, 'none') + circ(-w * .1, h * .4, w * .42, '#7c8463', 0, 'none', { opacity: .6 });
+  // a shelf of books behind him
+  pic += rct(-w / 2, h * .2, w, 4 * k, '#4a3420', 0, 'none');
+  const r = rng(77), cols = ['#8e2f2a', '#2b4a8b', '#b8862f', '#6b3f7e', '#2f6b6b'];
+  for (let x = -w * .42; x < w * .42;) { const bw = (7 + r() * 6) * k, bh = (18 + r() * 12) * k; pic += rct(x, h * .2 - bh, bw, bh, cols[Math.floor(r() * 5)], 1, '#2c2416'); x += bw; }
+  pic += g(`translate(0,${f(h * .52 + OLD_LORD.H * 1.36 * k)}) scale(${f(1.7 * k)})`, person(o.who || OLD_LORD, { face: o.face || LORD_KIND, arms: { L: 'book', R: 'book' }, between: g('translate(0,-150)', closedBook(44, 54, '#8e2f2a')) }));
+  q += `<g clip-path="url(#${id})">${pic}${rct(-w / 2, 0, w, h, 'rgba(90,60,20,.06)', 0, 'none')}</g>`;
+  q += owlBadge(0, -4 * k, 1.5 * k);
+  for (const [x, y] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) q += circ(x * (w / 2 - 6 * k), 6 * k + y * (h - 12 * k), 7 * k, GOLD, 1.8);
+  return s + g(`translate(0,${f(26 * k)})`, q);
 }
 
 /* ---------- the robbers without their hats ----------
@@ -246,6 +408,180 @@ function manorHouse(o = {}) {
       for (let x = a + 12; x < b - 8; x += 13) { const y = -4 - 11 * Math.sin((x - a) / (b - a) * Math.PI) - q() * 8; s += ln(x, 2, x, y, '#3f6a2c', 2) + circ(x, y, 5 + q() * 2, ['#d9534a', '#f0c04a', '#f4ecd6', '#8d6bb0'][Math.floor(q() * 4)], 1.5) + circ(x, y, 1.8, '#f6d24a', 0, 'none'); }
     }
   }
+  return s;
+}
+
+// The front gate and garden wall, with the sign on it. (0,0) is the middle
+// of the gateway at ground level. o.sign: the KEEP OUT sign, hanging by one
+// nail (its group is .keepout, so it can creak); o.reach: how far the wall
+// runs to each side; o.open: the gates standing open, and one of them broken.
+function keepOutSign() {
+  return circ(-44, -22, 4, '#6d777e', 1.6) + `<g class="keepout" style="transform-origin:-44px -22px">${g('rotate(13 -44 -22)', rct(-66, -34, 132, 62, '#c9a46c', 3, INK, { rx: 3 }) + pth('M-60 -14 h118 M-58 10 h114', 'none', 1.4, '#94713f') +
+    `<text x="0" y="-6" text-anchor="middle" font-family="${HAND}" font-weight="bold" font-size="25" fill="#7b1f1c">KEEP</text><text x="0" y="20" text-anchor="middle" font-family="${HAND}" font-weight="bold" font-size="25" fill="#7b1f1c">OUT!</text>` + circ(-44, -22, 3.4, '#4d555b', 1) + circ(46, -24, 2.6, '#2c2016', 0, 'none'))}</g>`;
+}
+function manorGate(o = {}) {
+  const R = o.reach || 620, w = 96;
+  let s = '';
+  for (const k of [-1, 1]) {
+    s += rct(k < 0 ? -R : w + 20, -62, R - w - 20, 64, '#b7ab90', 3) + rct(k < 0 ? -R : w + 20, -62, R - w - 20, 64, 'url(#ashlar)', 0, 'none', { opacity: .6 }) + rct(k < 0 ? -R - 4 : w + 16, -72, R - w - 12, 13, '#d3c8ae', 2.6);
+    // gateposts, each with a stone owl
+    s += rct(k * (w + 22) - 24, -190, 48, 192, '#c6ba9d', 3) + rct(k * (w + 22) - 24, -190, 48, 192, 'url(#ashlar)', 0, 'none', { opacity: .35 }) + rct(k * (w + 22) - 31, -200, 62, 14, '#ddd2b8', 2.8) + rct(k * (w + 22) - 29, -8, 58, 12, '#ddd2b8', 2.6);
+    s += g(`translate(${k * (w + 22)},-230)`, pth('M-17 30 C-24 4 -20 -18 -15 -28 L-9 -18 L0 -22 L9 -18 L15 -28 C20 -18 24 4 17 30Z', '#cfc4aa', 2.8) + circ(-7, -8, 6, '#e8dfca', 1.8) + circ(7, -8, 6, '#e8dfca', 1.8) + circ(-7, -8, 2, INK, 0, 'none') + circ(7, -8, 2, INK, 0, 'none') + pth('M-3 -1 L0 4 L3 -1Z', '#9a8e72', 1.4) + pth('M-8 12 q4 4 8 0 q4 4 8 0 M-6 20 q3 3 6 0 q3 3 6 0', 'none', 1.6, '#8f8468'));
+  }
+  // the wooden gates, shut, with a good gap underneath: just right for a cat
+  const gap = o.gap === undefined ? 52 : o.gap;
+  if (o.open) {
+    // standing open: the right-hand one swung back against the wall, and the
+    // left-hand one hanging by its bottom hinge
+    for (const k of [-1, 1]) {
+      let t = '';
+      for (let i = 0; i < 5; i++) { const x = k * (8 + i * 9), h = 122 + (4 - i) * 8; t += pth(`M${x - 4} -14 L${x - 4} ${-h} L${x} ${-h - 9} L${x + 4} ${-h} L${x + 4} -14Z`, '#7d6142', 2.4); }
+      t += pth(`M${k * 2} -30 L${k * 50} -30 M${k * 2} -108 L${k * 50} -108`, 'none', 10, INK, { 'stroke-linecap': 'butt' }) + pth(`M${k * 2} -30 L${k * 50} -30 M${k * 2} -108 L${k * 50} -108`, 'none', 6, '#94744c', { 'stroke-linecap': 'butt' });
+      s += g(`translate(${k * (w + 4)},0) ${k < 0 ? 'rotate(13)' : ''} scale(${k < 0 ? -1 : 1},1)`, k < 0 ? g('scale(-1,1)', g('scale(-1,1)', t)) : g('scale(-1,1)', t));
+    }
+    return s;
+  }
+  for (const k of [-1, 1]) {
+    for (let i = 0; i < 5; i++) { const x = k * (9 + i * 18), h = 122 + i * 8; s += pth(`M${x - 7} ${-gap} L${x - 7} ${-h} L${x} ${-h - 10} L${x + 7} ${-h} L${x + 7} ${-gap}Z`, '#7d6142', 2.4); }
+    const a = -gap - 14, d = `M${k * 4} ${a} L${k * (w - 3)} ${a} M${k * 4} -112 L${k * (w - 3)} -112 M${k * 8} ${a} L${k * (w - 8)} -112`;
+    s += pth(d, 'none', 10, INK, { 'stroke-linecap': 'butt' }) + pth(d, 'none', 6, '#94744c', { 'stroke-linecap': 'butt' });
+    s += rct(k * (w - 4) - 5, a - 6, 10, 12, '#4d555b', 1.6) + rct(k * (w - 4) - 5, -118, 10, 12, '#4d555b', 1.6);
+  }
+  if (o.sign) s += g('translate(8,-98)', keepOutSign());
+  return s;
+}
+
+/* =====================================================================
+   PART FOUR · the long room
+   One room, always the same, for pages 20 to 31: from the left, the tall
+   window with its long curtains; the stack of books nobody has opened; the
+   old lord's portrait, hanging crooked; the long polished table; and the
+   great fireplace, stone cold. Only the light and what is going on in it
+   change. (Part Five comes back to it, in front of the portrait.)
+   o.light: 'rain' (a grey, wet afternoon), 'clear' (the rain is over) or
+   'gold' (the low evening sun pouring in); o.view: what is outside, drawn
+   in the picture's own coordinates; o.behind: anything that stands between
+   the table and the wall; o.noTable, o.noCoins, o.noBooks, o.noPortrait; o.portrait: options
+   for lordPortrait; o.swing: how it hangs (-8, crooked).
+   ===================================================================== */
+const ROOM = { floor: 566, win: [116, 92, 300, 400], rail: 70, portrait: [640, 92, 168], table: [520, 1092, 520], hearth: [910, 1150], books: [452, 712] };
+
+// Outside the long room: the mountain, bare halfway up, the woodlot gone to
+// stumps, and the farmer's muddy field far below.
+function roomView(light) {
+  const gold = light === 'gold', rain = light === 'rain';
+  let s = rct(60, 60, 420, 470, gold ? 'url(#skyGold)' : rain ? '#93a1ae' : 'url(#skyDay)', 0, 'none');
+  if (!gold) for (const [x, y, w] of rain ? [[170, 130, 150], [330, 118, 170], [250, 160, 150]] : [[360, 150, 90]]) s += rain ? cloud(x, y, w).replace(/#fdfdfb/g, '#75838f').replace(/#8fa6c4/g, '#55626e').replace(/#b8c8dc/g, '#5f6d79') : cloud(x, y, w);
+  s += northMountain(300, 404, 470, 250, CUTTING.later, { wash: true, track: true });
+  s += pth('M40 400 C140 384 300 396 480 386 L480 560 L40 560Z', gold ? '#c2a95c' : '#a9a064', 2.4, '#6a6234');
+  const q = rng(12);
+  for (let i = 0; i < 26; i++) { const x = 100 + q() * 340, y = 410 + q() * 84, k = .5 + (y - 400) / 130; s += rct(x - 7 * k, y - 9 * k, 14 * k, 10 * k, '#7a5636', 1.4, '#4a2e18') + ell(x, y - 9 * k, 7 * k, 3 * k, '#e3c08a', 1.2, '#4a2e18'); }
+  if (rain) { let d = ''; for (let i = 0; i < 46; i++) { const x = 90 + q() * 350, y = 80 + q() * 400; d += `M${f(x)} ${f(y)} l-5 20`; } s += pth(d, 'none', 1.8, 'rgba(225,238,248,.75)'); }
+  return s;
+}
+
+let LR_USES = 0;
+function longRoom(o = {}) {
+  const light = o.light || 'rain', gold = light === 'gold', dim = light === 'rain', F = ROOM.floor, id = 'lr' + (++LR_USES);
+  const [wx, wy, ww, wh] = ROOM.win;
+  const wall = gold ? '#dcc190' : dim ? '#a2937f' : '#bfae8f', oak = gold ? '#8f6238' : dim ? '#65503f' : '#7a5a3d', oakD = gold ? '#6d4726' : dim ? '#493a2f' : '#5a412c';
+  let s = rct(-200, -200, 1600, F + 200, wall, 0, 'none');
+  // faded paper, with the old lord's owls on it, peeling in one corner
+  for (let y = 100; y < 350; y += 62) for (let x = 20 + (y % 124 ? 46 : 0); x < 1200; x += 92) s += g(`translate(${x},${y}) scale(.9)`, pth('M-9 -10 L-6 -5 L0 -7 L6 -5 L9 -10 C12 0 10 12 0 14 C-10 12 -12 0 -9 -10Z', 'none', 1.8, gold ? '#b79555' : dim ? '#8a7b68' : '#a6946f', { opacity: .7 }));
+  // oak panelling up to the height of a man's chest, and the skirting
+  s += rct(-200, 374, 1600, F - 374, oak, 2.6) + rct(-200, 366, 1600, 12, oakD, 2.4) + rct(-200, F - 24, 1600, 26, oakD, 2.6);
+  for (let x = 12; x < 1200; x += 88) s += rct(x, 396, 66, F - 440, 'none', 2.4, oakD) + rct(x + 7, 403, 52, F - 454, 'none', 1.4, 'rgba(0,0,0,.28)');
+  // the ceiling beam
+  s += rct(-200, -20, 1600, 58, oakD, 3) + ln(-200, 30, 1400, 30, 'rgba(0,0,0,.3)', 6);
+  for (const x of [34, 560, 880, 1170]) s += pth(`M${x - 17} 36 L${x - 17} 64 Q${x - 17} 88 ${x} 92 Q${x + 17} 88 ${x + 17} 64 L${x + 17} 36Z`, oak, 2.6);
+  // the floor: wide old boards, running away from us
+  s += rct(-200, F, 1600, 800 - F + 200, gold ? '#b98548' : dim ? '#7f664c' : '#9b7750', 2.8);
+  for (let i = -9; i <= 9; i++) s += ln(600 + i * 74, F, 600 + i * 152, 800, gold ? '#85592c' : '#5b4632', 2);
+  const q = rng(3);
+  for (let i = 0; i < 18; i++) { const k = Math.floor(q() * 18) - 9, t = q(), y = F + 14 + t * 200, xa = 600 + k * (74 + 78 * (y - F) / (800 - F)), xb = 600 + (k + 1) * (74 + 78 * (y - F) / (800 - F)); s += ln(xa, y, xb, y, gold ? '#85592c' : '#5b4632', 1.8); }
+  // the evening sun: a soft beam, and the window lying across the floor
+  if (gold) {
+    const P = (u, v) => [430 + u * 330 + v * 150, F + 26 + v * 176];
+    s += `<linearGradient id="${id}b" gradientUnits="userSpaceOnUse" x1="${wx + ww * .5}" y1="${wy + wh * .4}" x2="680" y2="${F + 120}"><stop offset="0" stop-color="#ffedb0" stop-opacity=".7"/><stop offset="1" stop-color="#ffedb0" stop-opacity=".1"/></linearGradient>`;
+    s += pth(`M${wx} ${wy} L${wx + ww} ${wy} L${pt(P(1, 0))} L${pt(P(1, 1))} L${pt(P(0, 1))} L${wx} ${wy + wh}Z`, `url(#${id}b)`, 0, 'none');
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) {
+      const u0 = i / 3 + .02, u1 = (i + 1) / 3 - .02, v0 = j ? .4 : .02, v1 = j ? .98 : .34;
+      s += pth(`M${pt(P(u0, v0))} L${pt(P(u1, v0))} L${pt(P(u1, v1))} L${pt(P(u0, v1))}Z`, 'rgba(255,240,178,.62)', 0, 'none');
+    }
+  }
+  // ---- the window ----
+  s += rct(wx - 22, wy - 22, ww + 44, wh + 44, MANOR.trim, 3) + `<clipPath id="${id}"><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}"/></clipPath><g clip-path="url(#${id})">${o.view || roomView(light)}</g>`;
+  s += rct(wx, wy, ww, wh, 'url(#leaded)', 0, 'none', { opacity: .16 }) + rct(wx, wy, ww, wh, 'none', 3);
+  for (let i = 1; i < 3; i++) s += rct(wx + ww * i / 3 - 6, wy, 12, wh, MANOR.trim, 2.2);
+  s += rct(wx, wy + wh * .34 - 6, ww, 12, MANOR.trim, 2.2) + rct(wx - 36, wy + wh + 14, ww + 72, 16, MANOR.trim, 2.6);
+  // ---- the fireplace, cold, with a heap of ash and the ogre's rubbish ----
+  const [hx, hx1] = ROOM.hearth, hm = (hx + hx1) / 2;
+  s += rct(hx, 246, hx1 - hx, F - 246, '#b9ab93', 3) + rct(hx, 246, hx1 - hx, F - 246, 'url(#ashlar)', 0, 'none', { opacity: .55 }) + rct(hx - 18, 228, hx1 - hx + 36, 24, '#d3c7ad', 3);
+  s += pth(`M${hx + 42} ${F} L${hx + 42} 380 Q${hx + 42} 330 ${hm} 326 Q${hx1 - 42} 330 ${hx1 - 42} 380 L${hx1 - 42} ${F}Z`, '#2a211c', 3) + pth(`M${hx + 60} ${F} Q${hm} ${F - 44} ${hx1 - 60} ${F}Z`, '#857d74', 2.4);
+  s += g(`translate(${hm},286)`, owlBadge(0, 0, 1.7)) + pth(`M${hx + 52} 350 L${hx + 78} 336 M${hx + 46} 372 L${hx + 92} 336 M${hx + 48} 350 Q${hx + 62} 356 ${hx + 70} 342`, 'none', 1.3, 'rgba(235,235,230,.6)');
+  s += rct(hx - 34, F - 4, hx1 - hx + 68, 22, '#a3967f', 2.8);
+  // ---- the portrait ----
+  const [px, py, pw] = ROOM.portrait;
+  if (!o.noPortrait) s += `<g class="portrait">${g(`translate(${px},${py}) rotate(${o.swing === undefined ? -8 : o.swing})`, lordPortrait(pw, o.portrait || {}))}</g>`;
+  // ---- the curtains: rail, rings, and two long falls of faded teal ----
+  s += `<g class="curtains">${longCurtains(gold, dim)}</g>`;
+  if (o.behind) s += o.behind;
+  if (!o.noTable) s += longTable(o);
+  if (!o.noBooks) s += g(`translate(${ROOM.books[0]},${ROOM.books[1]})`, unopenedBooks());
+  // the light: grey and flat in the rain, pouring in across the floor later
+  if (dim) s += rct(-200, -200, 1600, 1300, 'rgba(38,34,56,.2)', 0, 'none', { 'pointer-events': 'none' });
+  return s;
+}
+function longCurtains(gold, dim) {
+  const C = gold ? '#5e8f97' : dim ? '#43636c' : '#4f7c86', D = gold ? '#417078' : dim ? '#2f4b54' : '#386069', y = ROOM.rail, [wx, , ww] = ROOM.win;
+  let s = `<g class="rail4">${ln(48, y, 486, y, INK, 13) + ln(48, y, 486, y, '#8a6038', 8.6) + circ(44, y, 10, GOLD, 2.4) + circ(490, y, 10, GOLD, 2.4)}</g>`;
+  for (const [a, b, k] of [[58, 134, 1], [398, 476, -1]]) {
+    const L = 590, waist = 400, m = k > 0 ? a : b, tie = m + k * 34;
+    const x0 = k > 0 ? a : b, x1 = k > 0 ? b : a;
+    let d = `M${x0} ${y + 8} L${x1} ${y + 8} C${x1 - k * 2} ${y + 130} ${tie + k * 22} ${waist - 70} ${tie} ${waist} C${tie + k * 14} ${waist + 60} ${tie + k * 22} ${L - 40} ${tie + k * 26} ${L}`;
+    for (let i = 0; i < 3; i++) d += ` q${-k * 10} 9 ${-k * 20} 0`;
+    s += `<g class="fall4">` + pth(d + ` L${x0} ${L} Z`, C, 3);
+    for (const [u, v] of [[.28, .3], [.56, .56], [.82, .84]]) s += pth(`M${f(x0 + (x1 - x0) * u)} ${y + 12} C${f(x0 + (x1 - x0) * u)} ${y + 150} ${f(x0 + k * 34 * v)} ${waist - 70} ${f(x0 + k * 34 * v)} ${waist} C${f(x0 + k * 40 * v)} ${waist + 60} ${f(x0 + k * 56 * v)} ${L - 60} ${f(x0 + k * 58 * v)} ${L}`, 'none', 2.2, D);
+    s += pth(`M${x0 - k * 3} ${waist - 9} Q${f(x0 + k * 18)} ${waist + 9} ${tie + k * 4} ${waist - 7} L${tie + k * 4} ${waist + 8} Q${f(x0 + k * 18)} ${waist + 23} ${x0 - k * 3} ${waist + 6}Z`, GOLD, 2.2) + '</g>';
+    for (let i = 0; i < 4; i++) { const x = a + 8 + (b - a - 16) * i / 3; s += `<g class="ring4">${circ(x, y, 9.5, 'none', 5, INK) + circ(x, y, 9.5, 'none', 2.6, '#d9b25a')}</g>`; }
+  }
+  return s;
+}
+// A tall stack of the old lord's books, never opened since, with a letter
+// to the king on top, never sent. Its foot at 0,0; o.n books.
+function unopenedBooks(o = {}) {
+  const r = rng(14), cols = ['#8e2f2a', '#2b4a8b', '#4f7d3a', '#b8862f', '#6b3f7e', '#2f6b6b'], n = o.n || 8;
+  let s = ell(0, 2, 62, 8, 'rgba(30,20,10,.25)', 0, 'none'), y = 0;
+  for (let i = 0; i < n; i++) {
+    const w = 92 + r() * 22 - i * 1.5, h = 15 + r() * 8, dx = (r() - .5) * 14;
+    s += rct(dx - w / 2, y - h, w, h, cols[i % 6], 2.2, INK, { rx: 2 }) + rct(dx + w / 2 - 12, y - h + 3, 10, h - 6, '#f4ecd6', 1) + rct(dx - w / 2 + 12, y - h + 2, 5, h - 4, GOLD, 0, 'none') + rct(dx - w / 2 + 24, y - h * .64, w * .36, 3, GOLD, 0, 'none');
+    y -= h;
+  }
+  // dust, a cobweb, and the letter
+  s += pth(`M-40 ${f(y)} q10 -5 20 0 q12 -6 24 0 q10 -4 20 0`, 'none', 2, 'rgba(240,238,230,.8)');
+  if (!o.noLetter) s += g(`translate(6,${f(y - 5)}) rotate(-5)`, rct(-34, -9, 68, 12, '#fbf6e6', 2) + pth('M-34 -9 L0 -1 L34 -9', 'none', 1.5) + circ(2, -1, 6, '#b5342a', 1.6));
+  return s;
+}
+// The long table, seen from the side, its top at y = ROOM.table[2].
+function longTable(o = {}) {
+  const [x0, x1, y] = ROOM.table, T = '#7d4d2c', D = '#56331c';
+  let s = ell((x0 + x1) / 2, 752, (x1 - x0) * .56, 16, 'rgba(25,15,8,.3)', 0, 'none');
+  for (const x of [x0 + 46, x1 - 46]) {
+    s += pth(`M${x - 13} ${y + 34} L${x - 13} ${y + 62} Q${x - 34} ${y + 96} ${x - 15} ${y + 132} Q${x - 26} ${y + 166} ${x - 13} ${y + 196} L${x - 22} 748 L${x + 22} 748 L${x + 13} ${y + 196} Q${x + 26} ${y + 166} ${x + 15} ${y + 132} Q${x + 34} ${y + 96} ${x + 13} ${y + 62} L${x + 13} ${y + 34}Z`, T, 3);
+    s += pth(`M${x - 17} ${y + 62} h34 M${x - 15} ${y + 132} h30 M${x - 13} ${y + 196} h26`, 'none', 3, D);
+  }
+  s += rct(x0 + 40, y + 200, x1 - x0 - 80, 14, T, 2.6);
+  s += rct(x0 + 18, y + 14, x1 - x0 - 36, 30, D, 2.8) + pth(`M${x0 - 14} ${y} L${x1 + 14} ${y} L${x1 + 8} ${y + 18} L${x0 - 8} ${y + 18}Z`, '#95603a', 3) + ln(x0, y + 5, x1, y + 5, 'rgba(255,230,180,.4)', 3);
+  if (!o.noCoins) s += tableCoins(o);
+  return s;
+}
+// What is on it: coins in towers and drifts, and one candle.
+function tableCoins(o = {}) {
+  const [x0, x1, y] = ROOM.table, r = rng(6);
+  let s = '';
+  for (const [x, n, q, silver] of [[x0 + 30, 11, 15, 0], [x0 + 62, 15, 15, 1], [x0 + 95, 8, 15, 0], [x0 + 128, 5, 15, 1], [x1 - 40, 13, 15, 0], [x1 - 73, 17, 15, 0], [x1 - 106, 9, 15, 1], [x1 - 138, 6, 15, 0]]) s += coinStack(x, y + 5, n, q, !!silver);
+  for (const [cx, w, n] of [[x0 + 196, 44, 20], [x1 - 196, 48, 24]]) for (let i = 0; i < n; i++) { const t = i / n, sp = w * (1 - t); s += coinTilt(cx + (r() - .5) * 2 * sp, y + 1 - t * 34 - r() * 4, 12, (r() - .5) * 60); }
+  s += g(`translate(${x1 - 4},${y + 2})`, rct(-17, -7, 34, 7, GOLD, 2) + rct(-6, -46, 12, 40, '#f4ecd6', 2) + pth('M-6 -42 q-5 12 0 20 M6 -44 q5 8 1 18', 'none', 2.4, '#e2d6b4') + `<g class="flicker">${pth('M0 -46 C-9 -56 -3 -64 0 -74 C3 -64 9 -56 0 -46Z', '#ffcf5a', 1.8)}</g>` + circ(0, -60, 46, 'url(#glowWarm)', 0, 'none'));
   return s;
 }
 // A long cool morning shadow on the ground, falling away to the left.
@@ -525,6 +861,50 @@ function longHair4(sp, cy) {
 // His cape, spread on the seat behind him.
 function princeCapeSeated4() {
   return pth('M-34 -186 C-58 -160 -64 -120 -66 -92 L66 -92 C64 -120 58 -160 34 -186Z', '#a3243a', 2.5) + pth('M-64 -96 Q0 -86 64 -96', 'none', 4, GOLD);
+}
+// The old lord leaving home: a running step, his arms round a pile of books.
+function runningLord4() {
+  const pile = g('translate(0,-146)', rct(-27, 6, 54, 12, '#8e2f2a', 2) + rct(-24, -6, 50, 12, '#2b4a8b', 2) + rct(-28, -18, 52, 12, '#b8862f', 2) + rct(18, 9, 8, 6, '#f4ecd6', 0, 'none') + rct(16, -3, 8, 6, '#f4ecd6', 0, 'none') + rct(14, -15, 8, 6, '#f4ecd6', 0, 'none'));
+  return person(OLD_LORD, { face: { eyes: 'wide', brows: 'worried', mouth: 'small', specs: true, old: true }, arms: { L: 'book', R: 'book' }, legs: 'stride', between: pile });
+}
+function ranAway422(cx, cy, R) {
+  let s = rct(-R, -R, R * 2, R * 2, 'url(#skyDay)', 0, 'none') + cloud(-60, -118, 70);
+  s += g('translate(60,14) scale(.5)', northMountain(0, 0, 520, 250));
+  s += pth(`M${-R} 18 C-80 0 20 14 ${R} 2 L${R} ${R} L${-R} ${R}Z`, '#b3b060', 2.2, '#7a7a3a');
+  for (const [x, y, h] of [[-140, 26, 62], [-112, 20, 50], [132, 22, 66]]) s += autumnTree4(x, y, h);
+  s += g('translate(58,38) scale(.19)', fineLines(manorHouse({ flag: true }), 1.5));
+  s += pth(`M52 40 L64 40 C70 62 10 74 -30 96 C-70 118 -120 120 ${-R - 6} 122 L${-R - 6} ${R} L60 ${R} C90 120 80 80 52 40Z`, '#e3cf9e', 2.2, '#a8894e');
+  // a book on the road behind him, and puffs of dust at his heels
+  s += `<g class="drop422">${g('translate(34,136) rotate(-12)', rct(-15, -5, 30, 10, '#2f6b4a', 1.8) + rct(8, -3, 5, 6, '#f4ecd6', 0, 'none'))}</g>`;
+  s += `<g class="ran422">${g('translate(-34,140) rotate(-6) scale(-.78,.78)', fineLines(`<g class="nod">${runningLord4()}</g>`, .9))}</g>`;
+  for (const [x, y, r] of [[24, 120, 8], [42, 112, 6], [58, 106, 4.4]]) s += circ(x, y, r, '#f3e6c4', 1.6, '#a8894e');
+  return g(`translate(${cx},${cy})`, `<clipPath id="ran422c"><circle cx="0" cy="0" r="${R}"/></clipPath><g clip-path="url(#ran422c)">${s}</g>` + circ(0, 0, R + 5, 'none', 11, GOLD) + circ(0, 0, R + 11, 'none', 2, INK) + circ(0, 0, R - 1, 'none', 2, INK));
+}
+// A small round tree turning gold.
+function autumnTree4(x, y, h) {
+  return rct(x - h * .05, y - h * .4, h * .1, h * .4, '#7a4d2b', 1.6) + circ(x, y - h * .62, h * .34, '#d98b35', 2) + circ(x - h * .16, y - h * .5, h * .18, '#c9702c', 0, 'none') + circ(x + h * .12, y - h * .74, h * .12, '#e9ae4e', 0, 'none');
+}
+// Some logs, end on, stacked in a heap: n of them, its foot at (x, y).
+function logHeap4(x, y, n, r) {
+  let s = '', left = n, w = 1;
+  while (w * (w + 1) / 2 < n) w++;
+  const rows = []; for (let k = w; left > 0; k--) { rows.push(Math.min(k, left)); left -= k; }
+  rows.forEach((m, j) => { for (let i = 0; i < m; i++) { const X = x + (i - (m - 1) / 2) * r * 2.06 + (m < w - j ? -(w - j - m) * r * 1.03 : 0), Y = y - r - j * r * 1.78; s += circ(X, Y, r, '#e3c08a', 1.8, SEPIA) + circ(X, Y, r * .5, 'none', 1.2, '#a87a42'); } });
+  return s;
+}
+
+/* ---------- page 28 ---------- */
+// What the ogre leaves on the floor: his long coat in a heap, his belt, and
+// (unless o.noHat) his hat, still no bigger than it ever was. Its foot at 0,0, about 250 wide.
+function ogreClothes4(o = {}) {
+  const P = SELLER_PLUM, D = '#2c2033';
+  let s = ell(0, 2, 140, 12, 'rgba(40,25,15,.28)', 0, 'none');
+  s += pth(`M-128 0 C-136 -18 -112 -34 -92 -30 C-84 -54 -46 -66 -22 -56 C4 -76 52 -70 64 -48 C92 -54 124 -32 120 -14 C134 -10 136 2 122 4${tornEdge(122, 4, -128, 2, 9, 9)}Z`, P, 3);
+  s += pth('M-92 -30 C-70 -24 -60 -10 -62 2 M-22 -56 C-30 -34 -18 -14 -24 2 M64 -48 C46 -34 46 -14 56 0 M20 -60 C10 -40 24 -24 14 -4', 'none', 2.2, D);
+  s += pth('M-60 -42 C-48 -56 -18 -60 -4 -50 C-14 -38 -42 -32 -60 -42Z', OGRE.shirt, 2.2) + pth('M-70 -38 L-46 -58 L-34 -44 L-56 -30Z', '#5c4569', 2.2);
+  s += pth('M70 -30 C92 -36 120 -22 136 -6 C140 2 130 4 126 -2 C112 -16 92 -24 72 -18Z', '#5a3a24', 2.2) + g('translate(72,-24) rotate(-8)', rct(-9, -10, 18, 20, GOLD, 2, INK, { rx: 3 }));
+  for (const [x, y] of [[-92, -10], [98, -4]]) s += circ(x, y, 5, GOLD, 1.6);
+  return o.noHat ? s : s + g('translate(26,-66) rotate(-7)', sellerHatOnly(21));
 }
 
 /* ---------- the end ---------- */

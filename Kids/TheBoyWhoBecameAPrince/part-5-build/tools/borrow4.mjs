@@ -1,11 +1,12 @@
 // Copies the drawings Part Five takes from Part Four into one file,
 // borrowed/part-4.js, with everything they need that Part Three doesn't
-// already have. Part Four is still only on its own branch (part-4), so Part
-// Five can't read part-4.html from the repo the way it reads part-3.html.
-// Build Part Four from that branch first (its part-4-build/build.mjs), then:
-//   node tools/borrow4.mjs PATH/TO/part-4.html COMMIT name1 name2 …
-// Once Part Four is on main, delete borrowed/part-4.js and take these names
-// from ../part-4.html through borrow.json instead.
+// already have. Part Four is on main now, so copy from its page:
+//   node tools/borrow4.mjs ../part-4.html COMMIT name1 name2 …
+// where COMMIT is the commit part-4.html is at (git log -1 ../part-4.html).
+// Part Five keeps a copy, rather than reading ../part-4.html through
+// borrow.json, so that its pages only change when someone makes the copy
+// again and checks them; and because the copy also takes the lines that
+// add to Part Four's objects (X.prop = …), which borrow.json leaves out.
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -48,8 +49,8 @@ while (again) {
 }
 const body = p4.filter(c => take.has(c)).map(c => c.text).join('').replace(/\/\* ==== (END )?PART FOUR FILE: [^*]*==== \*\/\n?/g, '').replace(/\n{3,}/g, '\n\n');
 const head = `/* =====================================================================
-   BORROWED FROM PART FOUR: a copy, made by tools/borrow4.mjs from the
-   part-4 branch at commit ${commit}. Do not edit it here: Part Four is
+   BORROWED FROM PART FOUR: a copy, made by tools/borrow4.mjs from
+   part-4.html at commit ${commit}. Do not edit it here: Part Four is
    where these are drawn. Taken for Part Five: ${want.join(', ')}, and what
    they need that Part Three doesn't already have.
    ===================================================================== */
