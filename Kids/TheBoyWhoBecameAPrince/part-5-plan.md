@@ -5,9 +5,9 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 15, with their taps and second pictures, all on `main`.
+pages 3 to 17, with their taps and second pictures, all on `main`.
 Aaron will review them all together once every page is drawn. Next,
-pages 16 and 17. The margin Boots is still the stand-in paw prints.
+pages 18 and 19. The margin Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -120,6 +120,11 @@ both Claudes go by the function names.
   copy.
 - Until then, the balance is built from Part One's `vigP9`, with the same
   options as `p4Balance`, and swapped in when Part Four's exists.
+- Page 17 is the same: Part Four is still only on its own branch, so its
+  second picture draws its own ink windmill and ditched hill, in Part
+  Four's colours and shapes, to swap for `windmillMill` and `p4SwaleCut`
+  once Aaron approves Part Four. Its trees are Part One's own `bigStump`,
+  `sapling` and `leafyTree`, called straight from their code.
 
 **Pieces Part Five builds for Parts Six and Seven:** the three kings, the
 growing kingdom map, the golden chain map, the ship, and the tower in its
@@ -191,7 +196,7 @@ Four), and the old lord's portrait (Part Four).
 | **The raiders** | 5–12 | Thin, hungry and shaggy in furs, with big eyes and empty sacks: hungry rather than wicked, sneaky rather than scary. The one who kneels on page 12 keeps his furs. |
 | **The smiths** | 9 | Leather aprons, one at the bellows, one with the hammer. |
 | **The sailors** | 14–18 | Striped tops and caps; a few always dozing. |
-| **People of the far-off lands** | 17 | Invented lands, each with its own hills, houses and clothes. Gentle, with no real country copied or made fun of. |
+| **People of the far-off lands** | 17 | Invented lands, each with its own hills, houses and clothes. Gentle, with no real country copied or made fun of. As drawn: a miller with a square beard, a weld cap, an oat apron and rolled sleeves; a farmer in a weld gown and a red kerchief, with a spade; and a forester with a long red beard, a walnut cap and rolled sleeves (`TP_MILLER`, `TP_DITCHER`, `TP_FORESTER`). |
 | **Animals** | Throughout | Dolphins, fish, a seagull, ducks on the lake, and friendly farm animals peering out of crates on page 18 (goats, geese, a donkey), but no carp. |
 
 The colours match Part Two's King's Arms (red and blue, "a crown for
@@ -480,6 +485,26 @@ the tapestry, he is a woven robin.
   - the North Star above, and a compass.
 - **Taps:** the ship bobs. The rope: the king lets out the knotted rope and
   counts the knots (from the Doc).
+- **As drawn:** night, the sky deep blue, with a big full moon rising
+  behind the king and its light a broken path of stitches on the water.
+  The North Star shines high up, and the two end stars of the Plough
+  point to it. The same ship rolls over big waves, with three dolphins
+  leaping in front of it. The king stands on the castle at the stern, a
+  compass in one hand, pointing up at the stars with the other; the
+  lookout points ahead from the forecastle, one sailor dozes with his
+  chin on his hand, and a lantern hangs on a pole by a little sand-glass.
+  A coil of rope with a float hangs on the castle, and the robin sits on
+  the end of the yard. The border is waves. Tap the sea: a wave lifts
+  the ship, "whoosh!", it rocks and settles, and the dolphins leap,
+  "splash!". Tap the king: he turns the sand-glass and pays the knotted
+  rope out behind the ship, the float running further back, "one
+  knot… two knots… three knots!", then he takes it back in. The second
+  picture, "The Whole Wide World", is a flat map: the kingdom's land and
+  castle in the top right corner, the far-off lands down the west with a
+  little windmill, a ditched hill and trees, and a giant loop of current
+  arrows round the ocean, going the way the clock's hands go, "out" down
+  one side and "home" along the other, with a ship on each. A compass
+  rose is in the middle and the North Star at the top.
 
 **17. Far-off lands**
 - **Picture:** three invented lands in little scenes. The king watches a
@@ -490,6 +515,27 @@ the tapestry, he is a woven robin.
   - Part Four's ditches across the hillside;
   - Part One's "cut one, plant one".
 - **Taps:** the windmill's sails turn; a forester hands the king a sapling.
+- **As drawn:** three little scenes in a row, split by tall tapestry
+  trees, like page 5. First, the land of windmills: a great windmill
+  (Part Four's shape and sizes, in the tapestry) beside an open saw shed,
+  with a stack of boards, the miller beckoning and the king watching,
+  chin in hand. Second, the land of ditches: a hill under a rain cloud,
+  with four ditches dug across it holding water and bushes along their
+  banks, a turf-roofed house on top, the farmer holding out her spade and
+  the king kneeling, pointing. Third, the land of trees: a deep wood, a
+  stump with the axe still in it, the robin, a hole with its earth heaped
+  beside it, the forester handing the king a young tree with its roots in
+  sacking, and the king kneeling to take it. The border is sheaves. Tap
+  the windmill: the sails whirl, "whoosh, whoosh!", and the saw in the
+  shed spins, "whirrr!". Tap the forester: "one for every tree we cut!",
+  the king takes the young tree and plants it, the earth goes round it,
+  "pat, pat!", then all is as it was. The second picture, "What He
+  Learned", has three rows, each with a word beside it: "wind" / "turns
+  the saw" (a windmill, wind arrows, the sails turning a saw in a shed);
+  "ditches" / "catch the rain" (a hill cut through, rain falling, two
+  ditches holding water level); "trees" / "cut one, plant one" (Part
+  One's stump, sapling and tree, with arrows). The windmill and the hill
+  are stand-ins until Part Four is approved (see above).
 
 **18. Home with the books**
 - **Picture:** the ship home in the harbour, low in the water. Sailors pass

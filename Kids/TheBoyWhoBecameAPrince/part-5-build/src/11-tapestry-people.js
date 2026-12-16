@@ -19,7 +19,7 @@
 // o: arms ('down' | 'carry' | 'haul' | 'lift' | 'pick' | 'point' | 'give' |
 //    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'bite' | 'windup' |
 //    'show' | 'beckon' | 'push' | 'stamp' | 'stamped' | 'wave' | 'wave2' |
-//    'chin'), stride (0 standing, 1 a
+//    'chin' | 'skyward' | 'payout'), stride (0 standing, 1 a
 //    long step), lean (degrees forward), crouch (0 to 1, bending low),
 //    tiptoe (the back heel up), kneel (down on the back knee, the front
 //    knee up), bend (degrees forward at the waist), eyes
@@ -72,7 +72,13 @@ function tpArms(sp, arms = 'down') {
     wave: [[-3, sy + 48, -1, sy + 86], [22, sy - 6, 30, sy - 50]],
     wave2: [[-3, sy + 48, -1, sy + 86], [28, sy - 2, 52, sy - 36]],
     // the near hand propped under the chin, nodding off
-    chin: [[-3, sy + 48, -1, sy + 86], [26, sy + 40, cx + r * .9, cy + r * 1.16]]
+    chin: [[-3, sy + 48, -1, sy + 86], [26, sy + 40, cx + r * .9, cy + r * 1.16]],
+    // the far hand held in front at the belt (holding a compass), the near
+    // one raised, pointing up at the sky with one finger
+    skyward: [[18, sy + 44, 34, sy + 60], [32, sy + 4, 56, sy - 34]],
+    // the far hand the same, the near one held out in front at the chest,
+    // letting a rope run out through it
+    payout: [[18, sy + 44, 34, sy + 60], [26, sy + 30, 54, sy + 30]]
   }[arms];
   return { S, far: POSE[0], near: POSE[1] };
 }
@@ -179,6 +185,11 @@ function tpPerson(sp, o = {}) {
     s += tpLimb(`M${f(-r * 1.6)} ${f(sy + 4)} Q${f(-r * .3)} ${f(sy - 18)} ${f(POSE[1][2] + 2)} ${f(POSE[1][3] - 2)}`, 9, o.loadDye || 'oat');
   }
   s += arm(POSE[1]);
+  if (arms === 'skyward') {
+    // the pointing finger, straight on along the forearm
+    const [ex, ey, hx, hy2] = POSE[1], l = Math.hypot(hx - ex, hy2 - ey), fx = hx + (hx - ex) / l * r * .7, fy = hy2 + (hy2 - ey) / l * r * .7;
+    s += tpLimb(`M${f(hx)} ${f(hy2)} L${f(fx)} ${f(fy)}`, 3.6, 'oat') + pth(`M${f(hx)} ${f(hy2)} L${f(fx)} ${f(fy)}`, 'none', 3.6, sp.skin) + circ(hx, hy2, 6.5, sp.skin, 2.6, TP.ink);
+  }
   if (arms === 'shush') s += tpLimb(`M${f(POSE[1][2])} ${f(POSE[1][3])} L${f(POSE[1][2] + 1)} ${f(POSE[1][3] - r * .62)}`, 3.6, 'oat') + pth(`M${f(POSE[1][2])} ${f(POSE[1][3])} L${f(POSE[1][2] + 1)} ${f(POSE[1][3] - r * .62)}`, 'none', 3.6, sp.skin);
   if (o.hold) s += g(`translate(${POSE[1][2]},${POSE[1][3]})`, o.hold);
   // a bend at the waist turns the body forward about the hips
