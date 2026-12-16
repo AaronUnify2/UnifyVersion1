@@ -81,16 +81,16 @@ function longRoom(o = {}) {
 }
 function longCurtains(gold, dim) {
   const C = gold ? '#5e8f97' : dim ? '#43636c' : '#4f7c86', D = gold ? '#417078' : dim ? '#2f4b54' : '#386069', y = ROOM.rail, [wx, , ww] = ROOM.win;
-  let s = ln(48, y, 486, y, INK, 13) + ln(48, y, 486, y, '#8a6038', 8.6) + circ(44, y, 10, GOLD, 2.4) + circ(490, y, 10, GOLD, 2.4);
+  let s = `<g class="rail4">${ln(48, y, 486, y, INK, 13) + ln(48, y, 486, y, '#8a6038', 8.6) + circ(44, y, 10, GOLD, 2.4) + circ(490, y, 10, GOLD, 2.4)}</g>`;
   for (const [a, b, k] of [[58, 134, 1], [398, 476, -1]]) {
     const L = 590, waist = 400, m = k > 0 ? a : b, tie = m + k * 34;
     const x0 = k > 0 ? a : b, x1 = k > 0 ? b : a;
     let d = `M${x0} ${y + 8} L${x1} ${y + 8} C${x1 - k * 2} ${y + 130} ${tie + k * 22} ${waist - 70} ${tie} ${waist} C${tie + k * 14} ${waist + 60} ${tie + k * 22} ${L - 40} ${tie + k * 26} ${L}`;
     for (let i = 0; i < 3; i++) d += ` q${-k * 10} 9 ${-k * 20} 0`;
-    s += pth(d + ` L${x0} ${L} Z`, C, 3);
+    s += `<g class="fall4">` + pth(d + ` L${x0} ${L} Z`, C, 3);
     for (const [u, v] of [[.28, .3], [.56, .56], [.82, .84]]) s += pth(`M${f(x0 + (x1 - x0) * u)} ${y + 12} C${f(x0 + (x1 - x0) * u)} ${y + 150} ${f(x0 + k * 34 * v)} ${waist - 70} ${f(x0 + k * 34 * v)} ${waist} C${f(x0 + k * 40 * v)} ${waist + 60} ${f(x0 + k * 56 * v)} ${L - 60} ${f(x0 + k * 58 * v)} ${L}`, 'none', 2.2, D);
-    s += pth(`M${x0 - k * 3} ${waist - 9} Q${f(x0 + k * 18)} ${waist + 9} ${tie + k * 4} ${waist - 7} L${tie + k * 4} ${waist + 8} Q${f(x0 + k * 18)} ${waist + 23} ${x0 - k * 3} ${waist + 6}Z`, GOLD, 2.2);
-    for (let i = 0; i < 4; i++) { const x = a + 8 + (b - a - 16) * i / 3; s += circ(x, y, 9.5, 'none', 5, INK) + circ(x, y, 9.5, 'none', 2.6, '#d9b25a'); }
+    s += pth(`M${x0 - k * 3} ${waist - 9} Q${f(x0 + k * 18)} ${waist + 9} ${tie + k * 4} ${waist - 7} L${tie + k * 4} ${waist + 8} Q${f(x0 + k * 18)} ${waist + 23} ${x0 - k * 3} ${waist + 6}Z`, GOLD, 2.2) + '</g>';
+    for (let i = 0; i < 4; i++) { const x = a + 8 + (b - a - 16) * i / 3; s += `<g class="ring4">${circ(x, y, 9.5, 'none', 5, INK) + circ(x, y, 9.5, 'none', 2.6, '#d9b25a')}</g>`; }
   }
   return s;
 }

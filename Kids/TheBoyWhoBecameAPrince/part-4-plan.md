@@ -364,7 +364,7 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** the lion fills the page, with "ROAR!" set large and red like "SPLAT!". Boots clings to the curtain rail, fur on end. The coat and tiny hat lie where the ogre stood.
 - **Second:** "How High Can a Cat Jump?", in cat-lengths: a jump line most of the way up, then claw marks for the rest.
 - **Taps:** the curtains (gag); the lion roars; the smoke drifts.
-- **As drawn:** the page opens just as page 27 ended, then the puff of smoke, the lion, and Boots going up the curtain. Tapping the empty coat plays it again. A cat can jump five or six times its own height, so on the chart the jump is six cats high and the rail is nine. The coat, belt and hat lie at `PLACE427.clothes`, and stay there on 29, 30 and 31.
+- **As drawn:** the page opens just as page 27 ended, then the puff of smoke, the lion, and Boots going up the curtain. The joke is in, and lasts 5 seconds: the rail droops at Boots's end like a fishing rod, and really bends. Tapping him or the curtain starts it. Tapping the empty coat plays it again. A cat can jump five or six times its own height, so on the chart the jump is six cats high and the rail is nine. The coat, belt and hat lie at `PLACE427.clothes`, and stay there on 29, 30 and 31.
 
 **29. "Something tiny, like a mouse"**
 

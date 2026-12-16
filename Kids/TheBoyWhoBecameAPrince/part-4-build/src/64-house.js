@@ -140,6 +140,15 @@ function clawMarks4(x, y0, y1, seed, col = '#24424b') {
 }
 // Smoke, in rolls along the floor.
 const floorSmoke4 = list => list.map(([x, y, kx, ky]) => g(`translate(${x},${y}) scale(${kx},${ky})`, fineLines(bigPuff4(), .8 / Math.max(kx, ky)))).join('');
+// The curtain rail, with its left-hand end drooping by a: like a fishing rod,
+// it is held fast only at the far end.
+const droop428 = x => (Math.max(0, 400 - x) / 356) ** 1.7;
+function railBend428(a) {
+  const y = x => f(ROOM.rail + a * droop428(x));
+  let d = `M48 ${y(48)}`;
+  for (let x = 78; x <= 486; x += 34) d += ` L${x} ${y(x)}`;
+  return pth(d, 'none', 13, INK, { 'stroke-linecap': 'butt' }) + pth(d, 'none', 8.6, '#8a6038', { 'stroke-linecap': 'butt' }) + circ(44, y(44), 10, GOLD, 2.4) + circ(490, ROOM.rail, 10, GOLD, 2.4);
+}
 // Page 28: ROAR! In a puff of smoke, the ogre became an enormous lion, and
 // Boots shot straight up the curtains. The page opens just as page 27 left
 // them; then a great puff, and there is the lion, as big as the room, with
@@ -149,7 +158,8 @@ const floorSmoke4 = list => list.map(([x, y, kx, ky]) => g(`translate(${x},${y})
 // sways; tap the smoke and it drifts; tap the empty coat and it all happens
 // again.
 function p4Page28() {
-  let s = longRoom({ light: 'clear', noTable: true }).replace('<g class="curtains">', '<g class="curtains" data-tap="sway428" data-px="150" data-py="330">');
+  let s = longRoom({ light: 'clear', noTable: true }).replace('<g class="curtains">', '<g class="curtains" data-tap="sway428" data-px="150" data-py="330">')
+    .replace('<g class="rail4">', `<g class="bend428">${railBend428(0)}</g><g class="rail4">`);
   // before
   s += `<g class="before428">${ogreHere427()}${bootsHere427()}</g>`;
   // after
@@ -158,7 +168,7 @@ function p4Page28() {
   s += `<g data-tap="roar428" data-px="520" data-py="560"><g class="lion428">${g('translate(806,770) scale(-1.5,1.5)', fineLines(lion({ mouth: 'roar', eyes: 'cross', tilt: 5 }), .85))}</g></g>`;
   s += floorSmoke4([[1150, 776, .72, .42], [420, 790, .6, .28]]);
   s += `<g data-tap="coat428" data-px="830" data-py="690">${rct(690, 650, 290, 148, 'transparent', 0, 'none')}${g(`translate(${PLACE427.clothes})`, ogreClothes4())}</g>`;
-  s += clawMarks4(78, 566, 250, 4283) + `<g class="up428">${g('translate(98,74) scale(1.16)', fineLines(bootsCling4(), .95))}</g>`;
+  s += `<g class="marks428" style="pointer-events:none">${clawMarks4(78, 566, 250, 4283)}</g><g data-tap="sway428" data-hint="no" data-px="150" data-py="330"><g class="up428"><g class="hang428">${g('translate(98,74) scale(1.16)', fineLines(bootsCling4(), .95) + `<g class="shut428">${fineLines(bootsCling4('closed'), .95)}</g>`)}</g></g></g>`;
   s += '</g>';
   return s + `<g class="puffs421">${g('translate(800,430) scale(5.2,4.5)', `<g class="puff421 p428">${fineLines(bigPuff4(), .34)}</g>`)}</g>`;
 }
@@ -172,15 +182,53 @@ function start428(c) {
   change428(c);
 }
 function tapCoat428(c) {
-  if (!reduceMotion.matches && !c.pg.classList.contains('pre428')) change428(c);
+  if (!reduceMotion.matches && !c.pg.classList.contains('pre428') && !c.pg.classList.contains('gag428')) change428(c);
 }
 function tapRoar428(c) {
   c.once(c.pg, 'roaring428', 1500);
   c.pop(560, 640, 'ROOOAR!', 92);
 }
+// The fourth joke. The rail sags under Boots, "creeeak…"; he swings to and fro
+// on the end of it; and then it springs straight, BOING! He clings on tighter.
+// The rail really bends, so this one is worked out here as it goes, t seconds
+// after the tap, and not in gags.py (which only shuts his eyes).
+function swing428(t) {
+  const ease = (a, b) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+  const after = t - 3.2, turn = Math.PI * 2;
+  if (after >= 0) {
+    const calm = 1 - ease(4.6, 5);
+    const wave = Math.exp(-3.4 * after) * Math.cos(turn * 2.7 * after) * calm, tight = ease(4, 4.25) * (1 - ease(4.7, 5));
+    return { a: 124 * wave * (wave < 0 ? .75 : 1), deg: -15 * Math.exp(-2.6 * after) * Math.sin(turn * 2.1 * after) * calm, tall: 1 - .3 * Math.exp(-3.6 * after) * Math.sin(turn * 2.7 * after) * calm - .1 * tight, shake: tight * 2.4 * Math.sin(turn * 9 * t) };
+  }
+  const go = ease(.8, 1.3) * (1 - ease(2.9, 3.2));
+  return { a: 78 * ease(0, .85) + 8 * ease(.85, 1) * Math.sin(turn * 3 * (t - .85)) * (1 - ease(2.8, 3)) + 46 * ease(2.75, 3.12), deg: 21 * go * Math.sin(turn * (t - .8) / .7), tall: 1 + .05 * ease(0, .85) + .05 * ease(2.75, 3.12), shake: 0 };
+}
+function pose428(pg, t) {
+  const q = sel => pg.querySelectorAll(sel), m = t === null ? null : swing428(t), all = (list, fn) => list.forEach((e, i) => { if (m) e.setAttribute('transform', fn(i)); else e.removeAttribute('transform'); });
+  if (!q('.hang428').length) return;
+  q('.bend428')[0].innerHTML = railBend428(m ? m.a : 0);
+  const x = 98, at = v => m.a * droop428(v), tilt = m ? Math.atan2(at(130) - at(66), 64) * 180 / Math.PI : 0, late = m ? swing428(Math.max(0, t - .12)).deg : 0;
+  all(q('.hang428'), () => `translate(${f(m.shake)},${f(at(x))}) rotate(${f(tilt * .6 + m.deg)} ${x} 72) translate(0,72) scale(1,${m.tall.toFixed(3)}) translate(0,-72)`);
+  const cloth = () => `translate(0,${f(at(x))}) rotate(${f(late * .42)} ${x} 78) translate(${x},0) skewY(${f(tilt)}) translate(${-x},0)`;
+  all([q('.fall4')[0], q('.marks428')[0]], cloth);
+  all([...q('.ring4')].slice(0, 4), i => `translate(0,${f(at(66 + i * 20))})`);
+}
 function tapSway428(c) {
-  c.once(c.pg, 'swaying428', 2400);
-  c.pop(190, 330, 'eek!', 38);
+  const p = c.pg.classList;
+  if (p.contains('pre428') || p.contains('gag428')) return;
+  c.pop(260, 170, 'creeeak…', 42);
+  if (reduceMotion.matches) return;
+  c.once(c.pg, 'gag428', 5050);
+  c.pop(232, 400, 'whoa-whoa-whoa!', 40, 1050);
+  c.pop(360, 170, 'BOING!', 84, 3180);
+  c.pop(236, 330, 'mrrow.', 42, 4200);
+  const t0 = performance.now();
+  const step = () => {
+    const t = (performance.now() - t0) / 1000, on = t < 5 && c.pg.isConnected && p.contains('gag428');
+    pose428(c.pg, on ? t : null);
+    if (on) requestAnimationFrame(step);
+  };
+  step();
 }
 function tapSmoke428(c) {
   c.once(c.el, 'drifting428', 3000);

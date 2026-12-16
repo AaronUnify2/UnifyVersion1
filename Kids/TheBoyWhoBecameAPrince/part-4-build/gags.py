@@ -90,6 +90,12 @@ k('land', [(0, tr('')), (2.82, tr('translateY(-70px)'), 'ease-in'), (2.9, tr('sc
 k('jolt', [(0, tr('')), (2.88, tr('')), (2.93, tr('translateY(9px)')), (3.02, tr('translateY(-8px)')), (3.11, tr('translateY(5px)')), (3.2, tr('translateY(-3px)')), (3.3, tr('')), (6.4, tr(''))])
 swap('cross', [(2.88, 3.7)]); swap('hush', [(3.7, 5.22)])
 
+# ---- page 28 ----
+# The rail sags, Boots swings on it, and it springs straight: BOING! (The
+# bending is in swing428, in src/64-house.js.)
+gag(428, 5, 'the swinging curtains')
+swap('shut', [(3.2, 3.75), (4.2, 4.95)])
+
 css = '  /* gags: written by gags.py; change the times there, not here */\n' + '\n'.join(OUT) + '\n  /* end of gags */\n'
 p = 'src/style.css'; s = open(p).read()
 if '/* gags: written' in s: s = re.sub(r'  /\* gags: written.*?/\* end of gags \*/\n', lambda m: css, s, flags=re.S)
