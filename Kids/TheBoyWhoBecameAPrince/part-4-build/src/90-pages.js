@@ -27,9 +27,11 @@ function vigSketch(title, seed) {
 }
 
 const PAGES = [
-  { kind: 'cover', theme: 'royal', margin: 'away',
+  { kind: 'cover', theme: 'royal', margin: 'away', art: p4Cover, robin: [884, 252, 1.4, false],
+    taps: { windowC4: tapWindowC4, coachC4: tapCoachC4, dashC4: tapDashC4, hatC4: tapHatC4 },
     note: 'The gold medallion with its crown: the carriage on the north road, Boots racing far ahead, and the old house small at the foot of the bare mountain, one window lit with the shape of a wide hat in it.' },
-  { kind: 'chapter', title: 'Autumn', theme: 'autumn', margin: 'away',
+  { kind: 'chapter', title: 'Autumn', theme: 'autumn', margin: 'away', art: p4Autumn, robin: [914, 543, 1, true],
+    taps: { geese4: tapGeese4, cartA4: tapCartA4, leavesA4: tapLeavesA4 },
     note: 'The north road in late autumn: falling leaves, geese flying south, and a log cart creaking down from the bare mountain.' },
 
   /* ---- the turnip farm: morning ---- */

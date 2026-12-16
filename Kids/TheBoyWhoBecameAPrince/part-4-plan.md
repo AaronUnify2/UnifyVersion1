@@ -162,6 +162,8 @@ Each page lists the picture and its camera, the second picture (with a working t
 
 - **Cover:** the gold medallion with its crown. Inside, the carriage is on the north road with Boots racing far ahead, and the old house sits small at the foot of the bare mountain. One window is lit, with the shape of a wide hat in it. Tap the window: the shape twirls its moustache.
 - **Autumn:** the arched blue frame, like the other season pages. The north road under falling leaves, geese flying south, a log cart creaking downhill, and no Boots. Taps: the geese honk, the leaves swirl, the cart rolls.
+- **As drawn, the cover:** the shape in the lit window wears the Ogre's tall hat and curly moustache, under a dark cloud that stops over his roof. A turnip and the hat seller's own hat sit either side of the medallion, for the farm and the market. Taps: the window, the carriage, Boots (who dashes for the house) and the hat.
+- **As drawn, the Autumn page:** the slopes are all stumps, with one big orange tree left near us, and the robin sits on a signpost that says "North". The ox and its logs come down as the geese go over, both heading south.
 
 ### The turnip farm: pages 1 to 7, morning
 

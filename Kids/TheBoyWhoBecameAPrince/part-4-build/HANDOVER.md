@@ -1,8 +1,8 @@
 # Part Four, "The Road North": handover
 
 For the Claude taking over as chief animator of Part Four. Written on
-15 December 2026, with all 31 story pages and the end page drawn. Still to do: the Autumn page, the
-cover and the five gags. Then Aaron reads it through with his son.
+15 December 2026, brought up to date on 16 December, with every picture in the book drawn. Still to
+do: the five gags. Then Aaron reads it through with his son.
 
 ## 1. Where things stand
 
@@ -24,13 +24,14 @@ cover and the five gags. Then Aaron reads it through with his son.
 | Pages 25 and 26 | Done and sent to Aaron. He said to carry on |
 | Pages 27 and 28 | Done and sent to Aaron. He said to carry on |
 | Pages 29 and 30 | Done and sent to Aaron. He said to carry on |
-| Page 31 and the end page | Done and sent to Aaron. He hasn't commented yet |
-| Cover, Autumn page | Sketches |
+| Page 31 and the end page | Done and sent to Aaron. He said to carry on |
+| Cover, Autumn page | Done and sent to Aaron. He hasn't commented yet |
+| The five gags (pages 19, 21, 24, 28, 31) | Not started. Those pages have simple taps for now |
 | On the live site | Nothing. Part Four is only on the branch `part-4` |
 
 **No handover is needed for now.** Aaron decided on 15 December that the same
 Claude carries on, since it can push here itself. This file is kept up to date
-in case that changes. **Next: the Autumn page and the cover, then the gags.** Aaron wants every page drawn before he reads it through with his son.
+in case that changes. **Next: the five gags** (the table in `part-4-plan.md`). Then the book is ready for Aaron to read through with his son.
 
 - The branch is **`part-4`**. `main` goes live within a minute or two of a
   push, so nothing unfinished goes there.
@@ -184,39 +185,20 @@ Each has a comment above it in `src/` saying what its options are. To see the
 approved cast sheets again, look at `dev/96-review.js` and render them with
 `draw.py`.
 
-**Still to draw:** the field in its five states, a swale cut in half, two
-mountains in the rain, the three troubles, the staircase, the inside of the
-carriage, the inside of the windmill, and the cover, Autumn and end pages.
+Every picture is drawn now. The house and its cast are in `src/60-house.js` to
+`src/66-house.js`, and the cover and the Autumn page in `src/70-front.js`.
 
-## 7. Notes for the next two pages
+## 7. Notes for the gags
 
-**Page 7, "Slept like a log".** That same night. The cottage wall is cut away
-and the farmer snores in bed. Outside, the robbers keep watch by lantern light
-with their supper, and Part Three's `fox()` slinks off from the henhouse.
-
-- **The second picture is ready:** `nightClock4('The Farmer’s Night', 407, false)`.
-  Page 3's clock was dark and candle-bright by turns; this one is dark all the
-  way round. Same size and place, so a child can compare them.
-- Keep the farm's order from left to right: cottage, henhouse, hedge and road.
-- `sleepyDog()` never once wakes up, on any page. Keep that going.
-- The carriage has gone. The king, the prince and the princess aren't here.
-- It is the first night picture in this part. `northMountain` takes
-  `{ night: true }`, and Part Three's end page shows the dusk colours.
-- Taps in the plan: the farmer snores, the fox tiptoes away, a robber munches.
-
-**Page 8, "The saw that stood still".** Back to the same day, at midday: a hard
-blue sky and bleached timber, so it feels like a new place after the farm.
-
-- Very wide, from low down, so `windmillMill({ sawing: false })` towers. The
-  sails whirl; the saw is still.
-- The second picture, "How a Windmill Saws", starts a pair with page 9, where
-  the cog is broken. Write it as one function with a `broken` option, so the two
-  differ only there. Arrows all in one colour, four numbered steps.
-- Measure the speed before adding detail. The sails turn all the time.
-
-**Check early:** page 12 wants Part One's 3D mill with a windmill's upright
-shaft. Nobody has tried that yet. If it fights back, draw a fresh interior at
-the same angle.
+- What each one does is in `../part-4-plan.md`, under "The five gags", and
+  beside its page under "As drawn".
+- Each of the five pages works already, with a simple tap where its gag will
+  go. Swap that tap for the gag and leave the page's other taps alone.
+- Every gag ends back where it started, and tapping quickly three times must
+  not break it. `taps.py` takes a list of moments and tap names, so it can film
+  one gag from start to finish.
+- With reduced motion on, a gag should do nothing that jumps about: add its
+  classes to the list at the end of `src/style.css`.
 
 ## 8. What caught me out
 
@@ -242,8 +224,8 @@ the same angle.
 
 ## 9. Waiting on Aaron
 
-1. The go-ahead for the Autumn page and the cover.
-2. When Part Four should go live. He wants every page drawn first.
+1. The go-ahead for the five gags.
+2. When Part Four should go live. Every page is drawn now; ask him once the gags are in.
 3. Part Three's end page will need a link to Part Four, and the contents page
    a link in place of "coming soon". (The "seven parts" wording is done: it
    came in from `main` on 16 December, with Part Five's first pages.)
