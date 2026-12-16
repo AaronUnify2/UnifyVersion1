@@ -4,6 +4,17 @@ function bootsLick4() {
   const leg = ln(-9, -34, -9, -3, INK, 11);
   return bootsCat('lick').replace(leg, sitBoot(-1) + sitBoot(1) + leg);
 }
+// Boots again, for the joke: his head and his paw can change, and the ogre's
+// moustache can turn up on his lip.
+function bootsHic431() {
+  const [body, rest] = bootsLick4().split('<g class="chead">'), F = CAT.fur, W = CAT.white;
+  const leg = ln(9, -34, 9, -3, INK, 11) + ln(9, -34, 9, -3, F, 7.5) + ln(9, -14, 9, -3, W, 7.5) + ln(7, -1, 7, -5, INK, 1) + ln(11, -1, 11, -5, INK, 1);
+  const head = e => catHead(0, -74, 22, e);
+  const paw = limb('M12 -40 C24 -44 22 -56 13 -63', 8, F) + ell(11, -64, 7.8, 6.8, W, 1.6) + pth('M7 -68 l0 -3 M11 -69 l0 -3 M15 -68 l0 -3', 'none', 1, INK);
+  return body + `<g class="licks431"><g class="chead">${rest}</g>` +
+    `<g class="wide431">${leg}${head('wide')}</g><g class="vain431">${leg}${head('smug')}</g><g class="polite431">${leg}<g class="nod431">${head('closed')}</g></g><g class="wipe431">${head('down')}</g>` +
+    `<g class="lip431"><g class="tache431">${thinMoustache(0, -65, 40, 2.9)}</g></g><g class="wipe431"><g class="sweep431">${paw}</g></g>`;
+}
 // Page 31: …and GULP! That was the end of the ogre. The long room again, as we
 // saw it from the doorway on page 20; but the rain has gone, and the low sun
 // is pouring in across the floor. There is nobody in it but Boots, who is
@@ -25,18 +36,24 @@ function p4Page31() {
   // the coat, and Boots on it
   const [x, y] = PLACE427.clothes;
   s += g(`translate(${x - 106},${y - 18}) scale(1.22)`, ogreClothes4({ noHat: true }));
-  s += `<g data-tap="lick431" data-px="${x - 110}" data-py="500">${rct(x - 196, 520, 150, 210, 'transparent', 0, 'none')}${g(`translate(${x - 118},${y - 72}) scale(1.82)`, fineLines(`<g class="lick431">${bootsLick4()}</g>`, .8))}</g>`;
-  s += `<g data-tap="hat431" data-px="${x - 6}" data-py="650">${rct(x - 44, 640, 150, 150, 'transparent', 0, 'none')}<g class="hat431">${g(`translate(${x - 2},${y - 52}) rotate(17) scale(1.2,.92)`, sellerHatOnly(21))}</g></g>`;
+  s += `<g data-tap="lick431" data-px="${x - 110}" data-py="500">${rct(x - 196, 520, 150, 210, 'transparent', 0, 'none')}${g(`translate(${x - 118},${y - 72}) scale(1.82)`, fineLines(`<g class="hic431"><g class="lick431">${bootsHic431()}</g></g>`, .8))}</g>`;
+  s += `<g data-tap="hat431" data-px="${x - 6}" data-py="650">${rct(x - 44, 640, 150, 150, 'transparent', 0, 'none')}${g(`translate(${x - 2},${y - 60})`, `<g class="hat431">${g('translate(0,8) rotate(17) scale(1.2,.92)', sellerHatOnly(21))}</g>`)}</g>`;
+  // the last there ever was of the ogre: a squeak in a bubble
+  s += g(`translate(${x - 118},${y - 72})`, `<g class="bubble431" style="pointer-events:none">${circ(0, 0, 54, 'rgba(255,252,240,.82)', 2.6, '#7fa3ae') + pth('M-40 -18 C-34 -34 -22 -42 -8 -44', 'none', 4, '#ffffff', { 'stroke-linecap': 'round' }) + pth('M36 24 C30 32 24 36 16 39', 'none', 2.6, '#ffffff', { 'stroke-linecap': 'round' })}<text y="9" text-anchor="middle" font-family="${HAND}" font-style="italic" font-size="29" fill="${SEPIA}">squeak!</text></g>`);
   return s;
 }
+// The fifth joke. Lick, lick… HIC! Out comes one tiny squeak, and the hat
+// jumps; and there on Boots's lip is the ogre's moustache. He rather likes it;
+// then he wipes it off. "Pardon me." The times are in gags.py.
 function tapLick431(c) {
-  c.once(c.el, 'licking431', 1800);
-  c.pop(736, 520, 'lick, lick…', 36);
+  if (c.pg.classList.contains('gag431')) return;
+  c.pop(736, 500, 'lick, lick…', 40);
+  if (reduceMotion.matches) return;
+  c.once(c.pg, 'gag431', 6350);
+  c.pop(540, 500, 'HIC!', 88, 1500);
+  c.pop(736, 500, 'pardon me.', 44, 4800);
 }
-function tapHat431(c) {
-  c.once(c.el, 'hopping431', 900);
-  c.pop(846, 650, 'pff.', 34);
-}
+const tapHat431 = tapLick431;
 function tapDust431(c) {
   c.once(c.el, 'twinkling431', 2400);
   c.sparks(480, 360, 16, ['#fff6cf', '#ffe9a0', '#ffffff'], 190, true);

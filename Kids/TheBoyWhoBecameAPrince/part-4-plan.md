@@ -393,7 +393,7 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 
 ## The five gags
 
-Each lasts 4.8 seconds and has a sound word on every beat. Something other than Boots moves first, so a child sees the cause. The last beat puts everything back, ready for the next tap.
+Each lasts about five or six seconds and has a sound word on every beat. (The plan said 4.8, but the ones with more to see needed a little longer to read.) All five are in; their timing is in `part-4-build/gags.py`. Something other than Boots moves first, so a child sees the cause. The last beat puts everything back, ready for the next tap.
 
 | Page | What sets it off | What Boots does | The payoff, and how it resets |
 | --- | --- | --- | --- |
@@ -401,7 +401,7 @@ Each lasts 4.8 seconds and has a sound word on every beat. Something other than 
 | **21** | Tap the ogre or Boots: "RAAAH!" and a coat button pings off | A huge, slow yawn: "aaaaah…" | The button rolls to his paws. Still yawning, he swats it, and it lands back on the coat: "plink!" |
 | **24** | Tap the books: one slides out, "ooh!" | Reads it while the stack goes "wobble… wobble…" | The ogre's feet come down: "THUMP!" "Shh," says Boots, and slides it back. The feet swing up again: "hmph!" |
 | **28** | Tap the curtains: the rail sags, "creeeak…" | Swings to and fro: "whoa-whoa-whoa!" | The rail springs straight: "BOING!" He clings on tighter: "mrrow." |
-| **31** | Tap Boots or the hat: "lick, lick" | "Hic!" and out pops a tiny "squeak!". The hat jumps. | The ogre's thin moustache appears on Boots's lip. He wipes it away: "pardon me." |
+| **31** | Tap Boots or the hat: "lick, lick" | "Hic!" and out pops a tiny "squeak!", in a bubble. The hat jumps. | The ogre's thin moustache appears on Boots's lip. He wipes it away: "pardon me." |
 
 ## Built once here, copied by later parts
 

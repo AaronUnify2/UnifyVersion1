@@ -96,6 +96,21 @@ swap('cross', [(2.88, 3.7)]); swap('hush', [(3.7, 5.22)])
 gag(428, 5, 'the swinging curtains')
 swap('shut', [(3.2, 3.75), (4.2, 4.95)])
 
+# ---- page 31 ----
+# Lick, lick… HIC! Out comes a squeak in a bubble, and the hat jumps. The
+# ogre's moustache is on Boots's lip. He admires it, and wipes it off.
+gag(431, 6.3, 'the hiccup')
+swap('licks', [(1.15, 6)], out=True)
+swap('wide', [(1.15, 2.65), (3.8, 4)]); swap('vain', [(2.65, 3.8)]); swap('wipe', [(4, 4.7)]); swap('polite', [(4.7, 6)])
+k('hic', [(0, tr('')), (1.15, tr('')), (1.44, tr('scale(1.05, .9)'), 'ease-out'), (1.6, tr('translateY(-30px) scale(.95, 1.1)'), 'ease-in'), (1.8, tr('scale(1.07, .88)')), (1.95, tr('')), (2.2, tr(''), 'ease-out'), (2.28, tr('translateY(-5px)')), (2.38, tr('')), (6.3, tr(''))], origin='0 0')
+k('hat', [(0, tr('')), (1.5, tr(''), 'ease-out'), (1.84, tr('translate(16px, -170px) rotate(200deg)'), 'ease-in'), (2.14, tr('rotate(360deg)'), 'ease-out'), (2.24, tr('translateY(-14px) rotate(360deg)'), 'ease-in'), (2.34, tr('rotate(360deg)')), (6.3, tr('rotate(360deg)'))], origin='0 0')
+OUT.append('  .bubble431 { opacity: 0; }')
+k('bubble', [(0, 'opacity: 0; transform: translate(10px, -168px) scale(.1)'), (1.54, 'opacity: 0; transform: translate(10px, -168px) scale(.1)'), (1.56, 'opacity: 1; transform: translate(10px, -168px) scale(.1)', 'ease-out'), (1.85, 'opacity: 1; transform: translate(92px, -196px) scale(1)'), (2.3, 'opacity: 1; transform: translate(116px, -218px) scale(.96)'), (2.8, 'opacity: 1; transform: translate(106px, -262px) scale(1.02)', 'ease-out'), (2.92, 'opacity: 0; transform: translate(106px, -266px) scale(1.3)'), (6.3, 'opacity: 0; transform: translate(10px, -168px) scale(.1)')], origin='0 0')
+swap('lip', [(2.2, 4.6)])
+k('tache', [(0, tr('scale(0)')), (2.2, tr('scale(0)'), 'ease-out'), (2.36, tr('scale(1.35)')), (2.48, tr('scale(1)')), (2.75, tr('')), (2.85, tr('rotate(-9deg)')), (2.95, tr('rotate(8deg)')), (3.05, tr('rotate(-7deg)')), (3.15, tr('')), (4.12, tr('')), (4.3, tr('translate(-20px, 2px) rotate(-28deg)')), (4.6, tr('translate(-48px, 40px) rotate(-120deg)')), (6.3, tr('scale(0)'))], origin='0 -65px')
+k('sweep', [(0, tr('')), (4.0, tr('rotate(8deg) scale(1, .9)')), (4.12, tr('')), (4.3, tr('rotate(-42deg) scale(1.2)')), (4.45, tr('')), (4.58, tr('rotate(-36deg) scale(1.2)')), (4.7, tr('rotate(6deg) scale(1, .85)')), (6.3, tr(''))], origin='12px -40px')
+k('nod', [(0, tr('')), (4.9, tr('')), (5.15, tr('translateY(7px)')), (5.5, tr('translateY(7px)')), (5.8, tr('')), (6.3, tr(''))])
+
 css = '  /* gags: written by gags.py; change the times there, not here */\n' + '\n'.join(OUT) + '\n  /* end of gags */\n'
 p = 'src/style.css'; s = open(p).read()
 if '/* gags: written' in s: s = re.sub(r'  /\* gags: written.*?/\* end of gags \*/\n', lambda m: css, s, flags=re.S)
