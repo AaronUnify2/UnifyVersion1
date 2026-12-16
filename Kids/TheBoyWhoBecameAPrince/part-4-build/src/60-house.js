@@ -1,0 +1,207 @@
+/* =====================================================================
+   THE OGRE'S HOUSE · pages 19 and 20
+   ===================================================================== */
+
+/* ---------- the foreman's muddy boots ----------
+   A tall black pair, caked with mud and standing on somebody else's polished
+   table. The table's top at y = 0; about 110 wide. */
+function muddyBoots4() {
+  const one = (x, k, lean) => g(`translate(${x},0) rotate(${lean}) scale(${k})`, pth('M-17 -78 C-18 -50 -15 -34 -18 -16 L-18 -4 L34 -4 C38 -18 28 -26 14 -28 C12 -44 16 -60 17 -78Z', '#2c2730', 2.6) + pth('M-19 -84 Q0 -92 19 -84 L17 -70 Q0 -62 -17 -70Z', '#463f4c', 2.4) + ell(0, -84, 18, 5, '#15121a', 1.8) + rct(-20, -6, 57, 7, '#1a1410', 1.8, INK, { rx: 2 }) +
+    pth('M-19 -22 C-8 -30 2 -18 12 -24 C24 -28 36 -20 37 -6 L-19 -6Z', '#7a5632', 1.6, '#4a2f1a') + pth('M-12 -40 q5 -5 9 1 q-2 8 -9 -1 M4 -52 q5 -3 7 2 q-3 5 -7 -2', '#7a5632', 1.4, '#4a2f1a') + pth('M-11 -74 C-12 -58 -10 -46 -12 -34', 'none', 2.2, 'rgba(255,255,255,.3)'));
+  let s = pth('M-52 4 C-62 -3 -34 -8 -16 -5 C6 -9 34 -8 50 -4 C66 -2 62 6 44 7 C10 10 -36 10 -52 4Z', '#7a5632', 1.8, '#4a2f1a');
+  s += one(-24, 1, -3) + one(22, .98, 4);
+  return s + pth('M-40 7 C-42 16 -36 22 -35 12 M30 7 C28 20 35 26 35 12', '#7a5632', 1.4, '#4a2f1a');
+}
+// Boots's little prints, one behind the other, from far to near.
+function bootPrints4(list) {
+  return list.map(([x, y, k, a]) => g(`translate(${x},${y}) rotate(${a}) scale(${k})`, pth('M-5 -9 C-6 -16 6 -16 5 -9 L4 -1 H-4Z M-3.6 2 H3.6 L3.4 7 Q0 9 -3.4 7Z', 'rgba(70,45,20,.55)', 0, 'none'))).join('');
+}
+
+/* ---------- page 19 ---------- */
+const LOG419 = { x: 226, y: 590, r: 30 };
+// Page 19: Meanwhile, Boots had reached a grand old house at the foot of the
+// mountain, where the foreman of the woodcutters now lived. Straight on from
+// the gate, under a sky that is clouding over. It is a handsome old place, with
+// gables and tall chimneys and a stone owl on each gatepost; but logs are
+// heaped up to its windows, the flower beds are trampled flat and a sign says
+// KEEP OUT. There is no flag on the flagpole. Boots marches up the path, tail
+// high. In a round gold picture, what he can see through the window: muddy
+// boots standing on a polished table, and a portrait hanging crooked. Tap the
+// sign and it creaks; tap the window and the portrait tips; tap the logs and
+// the top one rolls off; tap Boots.
+function p4Page19() {
+  const r = rng(4190);
+  let s = greySky4('skyP4p19', .42, 440);
+  s += northMountain(640, 470, 1280, 440) + rainCloud4(330, 64, 300, 0) + rainCloud4(1060, 100, 330, 0);
+  s += bareSlope4(x => 330 - 34 * Math.sin(Math.max(0, Math.min(1, x / 1200)) * Math.PI) + 6 * Math.sin(x / 58), 480, 4191);
+  // what used to be the lawn, all ruts and mud, and a few poor flowers
+  s += pth('M-10 474 C260 458 520 470 760 462 C960 458 1100 466 1210 456 L1210 810 L-10 810Z', '#9d9a62', 2.4, '#6f6c40');
+  for (const [x, y, w, k] of [[170, 606, 150, 1], [1010, 598, 170, -1], [330, 640, 90, 1], [900, 636, 110, -1]]) s += pth(`M${x - w} ${y + 6} q${w} ${-16 * k} ${w * 2} ${-4 * k} M${x - w + 12} ${y + 22} q${w} ${-16 * k} ${w * 2} ${-4 * k}`, 'none', 6, '#7d6138', { opacity: .5, 'stroke-linecap': 'round' });
+  s += g('translate(600,572) scale(.98)', manorHouse({ ogre: true }));
+  // the path, from the steps to the gate and out to us
+  s += pth('M556 576 L644 576 L690 740 L510 740Z', '#cdb98a', 2.2, '#9a8658');
+  // garden wall and gates
+  s += pth('M-10 742 C300 734 900 734 1210 742 L1210 810 L-10 810Z', '#a7a26a', 2.2, '#6f6c40') + pth('M498 742 L702 742 L790 812 L410 812Z', '#d8c596', 2.2, '#9a8658');
+  // Boots on the far side of the gate, going and coming back: only in the joke
+  s += `<g class="in419"><g class="path419">${ell(0, 0, 36, 5, 'rgba(40,30,10,.3)', 0, 'none')}<g class="sway419"><g class="back419">${g('scale(1.18)', bootsBehind4())}</g><g class="front419">${bootsUp('stand', { eyes: 'wide' })}</g></g></g></g>`;
+  s += g('translate(600,744) scale(1.12)', manorGate({ reach: 620 }));
+  s += `<g data-tap="sign419" data-px="600" data-py="560">${rct(512, 572, 180, 150, 'transparent', 0, 'none')}${g('translate(609,634) scale(1.12)', keepOutSign().replace('class="keepout"', 'class="keepout sign419"'))}</g>`;
+  // what is left of the flowers by the gate, trodden flat
+  for (const [x, y, c, d] of [[392, 776, '#d9534a', 1], [424, 792, '#f0c04a', -1], [366, 794, '#f4ecd6', 1], [716, 778, '#8d6bb0', 1], [744, 796, '#f0c04a', 1], [926, 762, '#d9534a', -1], [970, 758, '#f4ecd6', 1]])
+    s += pth(`M${x} ${y} q${d * 8} -15 ${d * 24} -9 M${x} ${y} q${-d * 8} -8 ${-d * 15} -3`, 'none', 3.2, '#4f6130', { 'stroke-linecap': 'round' }) + g(`translate(${x + d * 28},${y - 6})`, [0, 72, 144, 216, 288].map(a => g(`rotate(${a})`, ell(0, -6, 3.8, 5, c, 1.4))).join('') + circ(0, 0, 3.2, '#f6d24a', 1));
+  // the logs stacked outside, with one on top that isn't at all steady
+  const end = (x, y, q) => circ(x, y, q, '#7a5230', 3) + circ(x, y, q * .8, '#dcae6e', 1.8) + circ(x, y, q * .54, 'none', 1.5, '#a7783f') + circ(x, y, q * .26, 'none', 1.4, '#a7783f') + ln(x, y, x + q * .62, y - q * .24, '#a7783f', 1.5);
+  const q0 = LOG419.r;
+  s += ell(196, 796, 190, 12, 'rgba(40,30,10,.3)', 0, 'none');
+  s += `<g data-tap="log419" data-px="200" data-py="560">${rct(30, 556, 330, 240, 'transparent', 0, 'none')}`;
+  for (const [x, y] of [[58, 766], [118, 766], [178, 766], [238, 766], [298, 766], [88, 714], [148, 714], [208, 714], [268, 714], [118, 662], [178, 662], [238, 662]]) s += end(x, y, q0);
+  s += `<g class="log419">${g(`translate(208,610)`, `<g class="logspin419">${end(0, 0, q0)}</g>`)}</g></g>`;
+  // an axe in a stump, and chips all round it
+  s += ell(1066, 790, 70, 9, 'rgba(40,30,10,.3)', 0, 'none') + g('translate(0,0)', stump(1066, 788, 44)) + g('translate(1070,742) rotate(28)', ln(0, 4, 0, -92, INK, 11) + ln(0, 4, 0, -92, '#a87a4a', 7) + pth('M-8 2 L-10 -22 L10 -22 L26 -28 C32 -14 32 4 24 14 L10 0Z', 'url(#steel)', 2.4));
+  for (let i = 0; i < 12; i++) s += g(`translate(${f(968 + r() * 190)},${f(780 + r() * 22)}) rotate(${f(r() * 180)})`, rct(-7, -3, 14, 6, '#e3c08a', 1.3, SEPIA));
+  // Boots, marching up to it, with his prints behind him
+  s += bootPrints4([[1010, 776, 1, -78], [972, 784, 1, -80], [934, 776, 1, -78], [898, 784, 1, -80]]);
+  const at = d => g('translate(824,788) scale(-1.16,1.16)', d);
+  s += `<g class="gone419"><g class="go419">${ell(826, 788, 44, 7, 'rgba(40,30,10,.35)', 0, 'none')}<g data-tap="boots419" data-px="820" data-py="610">${rct(764, 604, 124, 190, 'transparent', 0, 'none')}<g class="duck419">` +
+    `<g class="walkA419">${at(`<g class="strut419"><g class="tilt419">${bootsUp('march', { eyes: 'bright' })}</g><g class="look419">${bootsUp('march', { eyes: 'wide' })}</g></g>`)}</g><g class="walkB419">${at(bootsUp('marchB', { eyes: 'bright' }))}</g><g class="reach419">${at(bootsUp('reach', { eyes: 'bright' }))}</g></g></g></g></g>`;
+  // through the window
+  const cx = 128, cy = 140, R = 112, k = .43;
+  s += pth(`M273 365 L${cx + 10} ${cy + R} M367 365 L${cx + R - 5} ${cy + 36}`, 'none', 5, INK) + pth(`M273 365 L${cx + 10} ${cy + R} M367 365 L${cx + R - 5} ${cy + 36}`, 'none', 2.4, '#e9c766');
+  s += `<g data-tap="peer419" data-px="${cx}" data-py="${cy + 60}"><clipPath id="peer419"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#peer419)">${g(`translate(${cx},${cy}) scale(${k}) translate(-634,-336)`, longRoom({ light: 'rain', noBooks: true, noCoins: true }) + g('translate(566,524) scale(1.3)', muddyBoots4()) + [[672, 9], [704, 13], [736, 6], [820, 10]].map(([x, n]) => coinStack(x, 526, n, 16, x === 704)).join(''))}</g>`;
+  s += circ(cx, cy, R + 5, 'none', 11, GOLD) + circ(cx, cy, R + 11, 'none', 2, INK) + circ(cx, cy, R - 1, 'none', 2, INK) + '</g>';
+  return s;
+}
+// The first joke. The sign creaks; Boots reads it, strolls in under the gate
+// all the same, and then comes back, because he can't leave it crooked. The
+// times are in gags.py. A tap while it is playing is ignored.
+function tapSign419(c) {
+  if (c.pg.classList.contains('gag419')) return;
+  c.pop(600, 570, 'creeeak…', 38);
+  if (reduceMotion.matches) return;
+  c.once(c.pg, 'gag419', 6650);
+  c.pop(812, 590, 'hmm?', 38, 750);
+  c.pop(592, 486, 'la la la…', 38, 2450);
+  c.pop(690, 566, 'oh!', 42, 3400);
+  c.pop(770, 600, 'there.', 38, 4800);
+  c.pop(600, 570, 'creeeak…', 38, 5850);
+}
+function tapPeer419(c) {
+  c.once(c.el, 'tipping419', 2200);
+  c.pop(140, 290, 'clonk!', 36, 350);
+}
+function tapLog419(c) {
+  c.once(c.el, 'rolling419', 3400);
+  c.pop(250, 560, 'rumble…', 34);
+  c.pop(420, 700, 'bonk!', 36, 1050);
+}
+function tapBoots419(c) {
+  c.once(c.el, 'strutting419', 1800);
+  c.pop(826, 600, 'mrrow!', 34);
+}
+// Page 19, beside the words: page 1's map again. The paw prints have reached
+// the old house; the carriage has only got as far as the field.
+function p4Vig19() {
+  return northMap('Boots Gets There First', 419, { coach: .7, boots: .95 });
+}
+
+/* ---------- page 20 ---------- */
+// Page 20: Boots marched straight in, and there sat the foreman, counting his
+// coins: the very same sneaky seller from the market! We have come in at the
+// door behind Boots, and are looking over his shoulder down the whole long
+// room. Grey rain runs down the tall window; nobody has lit the fire. At the
+// far end, behind great walls of coins, with one candle, sits a thin man in a
+// tall black hat and a plum-coloured coat, holding a coin up to the light. We
+// have seen that moustache before. Tap the coins and they clink; tap him and
+// he twirls it; tap the candle and it gutters; tap Boots and his ears go up.
+function p4Page20() {
+  // the foreman, between the table and the wall
+  const X = 834, seller = person(SELLER, { arms: { L: 'coin420', R: 'twirl' }, face: Object.assign({ look: -1 }, SELLER_FACE), altFace: { eyes: 'down', brows: 'cross', mouth: 'grin' } });
+  const hand = armAt(SELLER, 'coin420', -1)[1];
+  let behind = `<g data-tap="twirl420" data-px="${X}" data-py="230">${rct(X - 100, 250, 200, 270, 'transparent', 0, 'none')}`;
+  // the old lord's carved chair, much too grand for him
+  for (const x of [X - 72, X + 72]) behind += pth(`M${x - 9} 590 L${x - 6} 728 L${x + 6} 728 L${x + 9} 590Z`, '#4c301e', 2.6);
+  behind += pth(`M${X - 86} 600 L${X - 86} 288 Q${X - 86} 238 ${X} 224 Q${X + 86} 238 ${X + 86} 288 L${X + 86} 600Z`, '#5d3c26', 3) + pth(`M${X - 68} 590 L${X - 68} 296 Q${X - 66} 258 ${X} 246 Q${X + 66} 258 ${X + 68} 296 L${X + 68} 590Z`, '#7b3440', 2.4) + g(`translate(${X},222)`, owlBadge(0, 0, 1.5));
+  for (const [x, y] of [[-34, 320], [34, 320], [0, 290]]) behind += circ(X + x, y, 3.4, '#c9a04b', 1.4);
+  // he sits in it in his socks: his boots are on the table
+  for (const d of [-1, 1]) behind += limb(`M${X + d * 25} 596 L${X + d * 27} 700`, 30, '#2a2430') + pth(`M${X + d * 27 - 12} 690 L${X + d * 27 + 12} 690 L${X + d * 27 + 14} 716 Q${X + d * 27} 728 ${X + d * 27 - 14} 716Z`, '#b9b2a4', 2.4) + ln(X + d * 27 - 12, 698, X + d * 27 + 12, 698, '#8d2f36', 4);
+  behind += circ(X + 31, 715, 4.4, '#ecd2b4', 1.6);
+  behind += pth(`M${X - 62} 540 L${X - 66} 606 Q${X - 34} 626 ${X} 606 Q${X + 34} 626 ${X + 66} 606 L${X + 62} 540Z`, '#45324f', 2.6) + ln(X, 560, X, 606, INK, 1.6) + rct(X - 88, 602, 176, 15, '#6e482d', 2.6, INK, { rx: 4 });
+  behind += `<clipPath id="sit420"><rect x="500" y="100" width="700" height="470"/></clipPath><g clip-path="url(#sit420)">` + g(`translate(${X},776) scale(1.46)`, fineLines(`<g class="nod">${seller}</g>` + g(`translate(${f(hand[0] - 2)},${f(hand[1] - 13)})`, circ(0, 0, 9.5, '#f0c94e', 1.8) + circ(0, 0, 6.2, 'none', 1.2, '#b8902e') + star4(8, -8, 7, '#fff8d8')), .8)) + '</g></g>';
+  let s = longRoom({ light: 'rain', behind, noCoins: true });
+  // his walls of coins, and the one candle
+  const T = ROOM.table[2] + 6, rr = rng(420);
+  let wall = '';
+  const stack = [[640, 13], [672, 20], [704, 15], [736, 7], [932, 7], [964, 14], [996, 22], [1028, 17]];
+  stack.forEach(([x, n], i) => { wall += `<g class="stack420" style="animation-delay:${i * 60}ms">${coinStack(x, T, n, 16, i % 3 === 1)}</g>`; });
+  for (const cx of [786, 882]) for (let i = 0; i < 13; i++) { const t = i / 13; wall += coinTilt(cx + (rr() - .5) * 60 * (1 - t), T - 4 - t * 22 - rr() * 3, 11, (rr() - .5) * 50); }
+  s += circ(1074, 452, 210, 'url(#glowWarm)', 0, 'none', { opacity: .8 });
+  s += `<g data-tap="clink420" data-px="690" data-py="400">${rct(624, 410, 126, 120, 'transparent', 0, 'none')}${rct(916, 400, 126, 130, 'transparent', 0, 'none')}${wall}</g>`;
+  // his muddy boots, as we saw them through the window
+  s += g('translate(566,524) scale(1.16)', muddyBoots4());
+  s += `<g data-tap="candle420" data-px="1076" data-py="400">${rct(1012, 372, 160, 160, 'transparent', 0, 'none')}${g('translate(1078,524) scale(1.3)', rct(-17, -7, 34, 7, GOLD, 2) + rct(-6, -46, 12, 40, '#f4ecd6', 2) + pth('M-6 -42 q-5 12 0 20 M6 -44 q5 8 1 18', 'none', 2.4, '#e2d6b4') + `<g class="flame420">${pth('M0 -46 C-9 -56 -3 -64 0 -76 C3 -64 9 -56 0 -46Z', '#ffcf5a', 1.8)}</g>`)}</g>`;
+  // Boots, close to us, from behind
+  s += ell(238, 786, 150, 16, 'rgba(10,6,16,.45)', 0, 'none');
+  s += `<g data-tap="ears420" data-px="240" data-py="440">${g('translate(238,790) scale(3.02)', fineLines(bootsBehind4(), .62))}</g>`;
+  return s;
+}
+// Counting: one hand up by his shoulder with a coin between finger and thumb.
+EXTRA_POSES.coin420 = ({ sx, sy, side, H }) => [[sx + side * H * .1, sy + H * .1], [sx + side * H * .1, sy - H * .06]];
+// Boots standing on two legs, seen from behind, looking a little to the right:
+// tall ears, a broad striped back, his tail up, and his boots. About 124 tall.
+function bootsBehind4() {
+  const F = CAT.fur, D = CAT.dark;
+  let s = limb('M14 -34 C40 -30 52 -54 44 -78 C40 -92 28 -92 30 -80', 10, F) + pth('M28 -39 L31 -29.5 M38.5 -50 L47 -45 M41 -66 L50.6 -67 M36 -80 L43 -86', 'none', 2.6, D);
+  // his legs, in their boots
+  for (const x of [-12, 12]) s += limb(`M${x} -40 L${x} -20`, 12, F) + limb(`M${x} -22 L${x} -8`, 14, LEATHER.boot) + ell(x, -4, 11, 5.4, LEATHER.boot, 2.4) + pth(`M${x - 11} -30 L${x + 11} -30 L${x + 8} -19 L${x - 8} -19Z`, LEATHER.cuff, 2.2);
+  // his back, with its stripes, and his arms, paws on hips
+  s += limb('M-18 -82 L-31 -64 L-18 -52', 9.4, F) + limb('M18 -82 L31 -64 L18 -52', 9.4, F);
+  s += pth('M-17 -90 C-24 -78 -27 -52 -24 -40 Q0 -28 24 -40 C27 -52 24 -78 17 -90Z', F, 2.4) + pth('M-8 -78 Q0 -72 8 -78 M-12 -66 Q0 -59 12 -66 M-13 -53 Q0 -46 13 -53', 'none', 2.6, D);
+  // the back of his head, his ears and a glimpse of whisker
+  let h = '';
+  for (const d of [-1, 1]) h += `<g class="ear420">${pth(`M${d * 21} -106 L${d * 21.5} -134 L${d * 4} -119Z`, F, 2.3) + pth(`M${d * 19.6} -121 L${d * 13} -116`, 'none', 2.2, D)}</g>`;
+  h += pth('M24 -97 l16 -4 M24 -94 l17 1 M23 -91 l15 6 M-23 -95 l-13 -3 M-23 -92 l-13 3', 'none', 1.2, '#fbf6ea') + pth('M18 -102 C27 -102 31 -95 26 -90 Q22 -86 14 -88Z', '#fbf6ea', 2) + ell(0, -103, 24, 21, F, 2.4) + pth('M-9 -120 Q0 -113 9 -120 M-13 -110 Q0 -101 13 -110 M-11 -99 Q0 -91 11 -99', 'none', 2.6, D);
+  return s + h;
+}
+function tapClink420(c) {
+  c.once(c.el, 'clinking420', 1300);
+  c.pop(606, 396, 'clink, clink!', 32);
+}
+function tapTwirl420(c) {
+  c.once(c.el, 'cheer', 2200);
+  c.pop(838, 216, 'all mine…', 32);
+}
+function tapCandle420(c) {
+  c.once(c.el, 'guttering420', 1600);
+  c.pop(1060, 400, 'fffft…', 30);
+}
+function tapEars420(c) {
+  c.once(c.el, 'pricking420', 1500);
+  c.pop(300, 400, 'prrp?', 38);
+}
+
+// The places he has been seen in, each about 170 wide round 0,0, with his hat
+// ringed in red.
+const hatHim4 = (k, x, y, o) => g(`translate(${x},${y}) scale(${k})`, person(SELLER, o));
+const hatRing4 = (x, y) => ell(x, y, 30, 25, 'none', 4.4, '#c0302a');
+// the market, where he sold a whole pile for one coin
+const hatMarket4 = () => rct(-90, -90, 180, 160, '#bfe0ee', 0, 'none') + rct(-90, 30, 180, 60, '#d9c79a', 1.6, SEPIA) + boardHeap(6, 54, 74, 6, 10, 2001) + hatHim4(.37, -36, 64, { arms: { L: 'down', R: 'gesture' }, face: SELLER_FACE }) + hatRing4(-36, -46);
+// the mountain, where he pointed at the next tree
+const hatMountain4 = () => rct(-90, -90, 180, 160, '#cfe6f2', 0, 'none') + pth('M-90 70 L-90 0 L-30 -50 L20 -20 L90 -70 L90 70Z', '#a796ab', 1.8, '#5a5270') + pth('M-90 70 L-90 30 Q0 -6 90 14 L90 70Z', '#c9ab78', 1.8, '#8a6a3c') + fir(-52, 40, 92) + stump(66, 58, 10) + stump(-14, 64, 9) + hatHim4(.37, 34, 64, { arms: { L: 'point', R: 'down' }, face: SELLER_FACE }) + hatRing4(34, -46);
+
+// Page 20, beside the words: seen that hat before? The three places, pinned
+// up and joined with red string, and in each of them the same tall hat,
+// ringed in red.
+function p4Vig20() {
+  let s = vigSheet('Seen That Hat Before?', 420, 32);
+  s += rct(34, 96, 532, 374, '#c99f68', 3, SEPIA, { rx: 6 }) + rct(34, 96, 532, 374, 'url(#hatchFine)', 0, 'none', { opacity: .2 }) + rct(44, 106, 512, 354, 'none', 1.6, '#9a7440', { rx: 4 });
+  const card = (x, y, w, h, rot, inner, label, id) => g(`translate(${x},${y}) rotate(${rot})`, rct(-w / 2 + 4, -h / 2 + 5, w, h, 'rgba(60,35,10,.3)', 0, 'none') + rct(-w / 2, -h / 2, w, h, '#fffaf0', 2, SEPIA) + `<clipPath id="hat4${id}"><rect x="${-w / 2 + 8}" y="${-h / 2 + 8}" width="${w - 16}" height="${h - 44}"/></clipPath><g clip-path="url(#hat4${id})">${inner}</g>` + rct(-w / 2 + 8, -h / 2 + 8, w - 16, h - 44, 'none', 1.8, SEPIA) + note(0, h / 2 - 12, label, 25, 'middle'));
+  const him = hatHim4, ring = hatRing4, market = hatMarket4(), mountain = hatMountain4();
+  // and this house
+  const house = rct(-90, -90, 180, 160, '#8f8270', 0, 'none') + rct(-90, 24, 180, 60, '#65503f', 1.6, SEPIA) + him(.38, 4, 80, { arms: { L: 'hold', R: 'twirl' }, face: SELLER_FACE }) + rct(-80, 34, 160, 12, '#95603a', 1.8, SEPIA) + coinStack(-52, 36, 7, 12, false) + coinStack(-26, 36, 4, 12, true) + coinStack(54, 36, 8, 12, false) + ring(4, -33);
+  s += card(134, 208, 170, 176, -4, market, 'the market', 'a') + card(466, 208, 170, 176, 4, mountain, 'the mountain', 'b') + card(300, 366, 166, 180, 1, house, 'this house', 'c');
+  // the string, from pin to pin
+  const pins = [[128, 124], [472, 124], [300, 280]];
+  s += pth(`M${pins[0]} Q300 150 ${pins[1]} M${pins[1]} Q392 222 ${pins[2]} M${pins[2]} Q206 224 ${pins[0]}`.replace(/,/g, ' '), 'none', 3.6, '#c0302a');
+  for (const [x, y] of pins) s += circ(x + 1.5, y + 2.5, 7, 'rgba(60,35,10,.4)', 0, 'none') + circ(x, y, 7.4, '#e2483e', 1.8, SEPIA) + circ(x - 2.2, y - 2.4, 2, '#ffd9d2', 0, 'none');
+  return s;
+}

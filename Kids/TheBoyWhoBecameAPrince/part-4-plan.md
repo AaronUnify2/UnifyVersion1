@@ -162,6 +162,8 @@ Each page lists the picture and its camera, the second picture (with a working t
 
 - **Cover:** the gold medallion with its crown. Inside, the carriage is on the north road with Boots racing far ahead, and the old house sits small at the foot of the bare mountain. One window is lit, with the shape of a wide hat in it. Tap the window: the shape twirls its moustache.
 - **Autumn:** the arched blue frame, like the other season pages. The north road under falling leaves, geese flying south, a log cart creaking downhill, and no Boots. Taps: the geese honk, the leaves swirl, the cart rolls.
+- **As drawn, the cover:** the shape in the lit window wears the Ogre's tall hat and curly moustache, under a dark cloud that stops over his roof. A turnip and the hat seller's own hat sit either side of the medallion, for the farm and the market. Taps: the window, the carriage, Boots (who dashes for the house) and the hat.
+- **As drawn, the Autumn page:** the slopes are all stumps, with one big orange tree left near us, and the robin sits on a signpost that says "North". The ox and its logs come down as the geese go over, both heading south.
 
 ### The turnip farm: pages 1 to 7, morning
 
@@ -222,26 +224,27 @@ Bleached timber, sawdust gold and a hard blue sky. The woodcutters' tents from P
 **9. The broken cog**
 
 - **Picture:** medium close. Two woodcutters hold up a cog as big as a cartwheel, its teeth snapped off. Their pockets hang inside out.
-- **Second:** "Nothing Gets Through". Page 8's picture exactly, with Part One's snapped tooth. The arrows are coloured up to the broken cog and missing after it.
-- **Taps:** a loose tooth wobbles; a moth flutters out of a pocket.
+- **Second:** "Nothing Gets Through". Page 8's picture exactly, with Part One's snapped tooth. The arrows are coloured up to the broken cog and missing after it, and a red ring shows the snapped teeth up close.
+- **Taps:** a loose tooth wobbles; a moth flutters out of a pocket; the youngest shakes his empty purse.
 
 **10. Half the mountain**
 
 - **Picture:** from behind the group, looking up the slope. The prince's arm sweeps across rows and rows of stumps. The seller's tiny price sign leans on a post.
-- **Second:** "Coins In, Coins Needed". On the left, a whole pile of boards and one coin. On the right, a new cog and a tall stack of coins. Both drawn big, because this page has the least room.
+- **Second:** "Coins In, Coins Needed". On the left, a whole pile of boards and one coin. On the right, a new cog and a tall stack of twelve. Dashes over the one coin show how many are missing. Both drawn big, because this page has the least room.
 - **Taps:** the price sign swings; the woodcutters shuffle; a far tree topples.
 
 **11. The prince's way**
 
 - **Picture:** close on two hands about to meet, the prince's and the biggest woodcutter's, with the others peering between them.
 - **Second:** "The Prince's Way". A short list with pictures: a fair price, and cut one, plant one.
-- **Taps:** they shake; heads nod along the row.
+- **Taps:** they shake; heads nod along the row; a gust spins the mill's sails.
+- **As drawn:** the hands are in the middle, with the mill waiting behind them.
 
 **12. The great saw sang**
 
-- **Picture:** inside the mill, matching Part One's page 24: the same angle, crate, pose and glowing cog. Tap the cog to fit it, and the saw starts. The king looks impressed and the princess smiles.
+- **Picture:** inside the mill, laid out like Part One's page 24: the crate, the cog held up high, the glow, the dashed "here", the lantern and the tools. It is drawn flat and closer, in this part's own style, so the cog is as big as on page 9 and every face can be seen. The old cog leans on the wall. Tap the cog to fit it, and the saw starts. The king looks impressed and the princess smiles.
 - **Second:** "Where the Coins Go". A fair price, then coins to the woodcutters, then to the baker, the smith and the market. Coins sit along every arrow, so the still picture shows which way they go.
-- **Taps:** fit the cog; the woodcutters cheer; sawdust flies.
+- **Taps:** fit the cog, and tap again to take it off; the woodcutters cheer; sawdust flies; the king and princess nod.
 
 ### The muddy field: pages 13 to 18, afternoon
 
@@ -251,37 +254,43 @@ Brown and grey at first, silver in the rain, then washed clean and bright.
 
 - **Picture:** the emptiest page in the book. One small farmer in a huge brown field, holding an empty sack upside down. One cloud sits on the mountain.
 - **Second:** "Before and After the Rain". The same field twice: neat rows of seeds, then muddy channels with the seeds heaped at the bottom. The mountain runs along the top of both, with a "downhill" arrow.
-- **Taps:** one last seed falls from the sack; the mud goes "blorp"; a worm looks out.
+- **Taps:** one last seed falls from the sack; the mud goes "blorp"; a worm looks out; the cloud grumbles.
+- **As drawn:** the gullies start up among the stumps and run straight down into the field, and his seeds lie in a heap at the bottom, so the picture matches the second one.
 
 **14. Where the water comes from**
 
 - **Picture:** looking up past the farmer's pointing arm to the bare slope, the cloud darker now. The king leans out of the carriage window.
 - **Second:** "Two Mountains in the Rain". Part One's way of drawing rain: dashed blue arrows soaking in under the trees, and one solid band rushing off the bare side with soil and seeds. Part Six copies this one and adds hay.
-- **Taps:** a far trickle runs down; the cloud grumbles; the king strokes his beard.
+- **Taps:** water runs down every gully, from the stumps to the field; the cloud grumbles; the king strokes his beard.
+- **For Part Six:** the second picture is `rainyMountain4(x, trees)` in `src/50-field.js`.
 
 **15. Swales**
 
 - **Picture:** down at ground level. The prince's stick scratches one level line right across the page, with the family and their spades behind it.
 - **Second:** "A Swale, Cut in Half". The ditch, level across the hill, with the bank on its downhill side and a tiny table standing on the dashed level line.
 - **Taps:** the line draws itself; a child digs; the first drop of rain lands.
+- **As drawn:** a round gold picture shows the book he is remembering, open at a swale.
 
 **16. The swales caught the water**
 
 - **Picture:** high up, looking down on the field. The swales lie across the hill like silver ribbons, and the family dances in the rain.
 - **Second:** "Without and With". Page 15's slope with page 14's arrows: one washed away, one with a pool sinking in at every ditch.
-- **Taps:** the rain falls harder; light runs along a ribbon; the family jumps.
+- **Taps:** the rain falls harder; light runs along the ribbons; the family jumps; the king feels the rain.
+- **As drawn:** the king holds his hand out of the carriage window, on the farm track, and the prince watches from the bank. Seeds lie in neat rows between the swales. The field is `swaleField4()` in `src/52-field.js`, ready for page 17's bushes and for Parts Five to Seven.
 
 **17. Roots to hold the soil**
 
 - **Picture:** medium, after the rain, everything shining. The family plants bushes on the banks. The king nods in the carriage, and the princess looks at the prince, not the field.
 - **Second:** "Under the Bank". Roots gripping the soil like fingers.
 - **Taps:** a bush springs up; the king nods; the princess looks away quickly when caught.
+- **As drawn:** a rainbow on the mountain, and the rain cloud going off to the right. Every bank behind has its row of bushes already.
 
 **18. "Very wise indeed"**
 
 - **Picture:** inside the rocking carriage. The king is thoughtful and the princess blushes. The prince gazes out at the mountain and hears none of it.
 - **Second:** "Three Troubles". Boots's plan scroll from Part Two, with the robbers, the windmill and the field ticked.
-- **Taps:** her cheeks glow; the king strokes his beard; the carriage sways.
+- **Taps:** her cheeks glow; the king leans in to say it again; the carriage sways and its lamp swings.
+- **For Part Five:** the carriage's inside is `coachInside4()`, `velvetSeat4()` and `coachWindow4()` in `src/54-carriage.js`.
 
 ### The ogre's house: pages 19 to 31, afternoon into gold
 
@@ -292,86 +301,99 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** straight on from the gate. A handsome old manor is half buried in logs, its flowerbeds trampled and its KEEP OUT sign crooked. An empty flagpole stands by the door, which Part Five needs. Boots is on the path, tail high. Through a window: muddy boots on a polished table, and the crooked portrait.
 - **Second:** "Boots Gets There First". Page 1's map again, with the paw prints at the house and the carriage still at the field.
 - **Taps:** the sign (gag); the portrait tips; a log rolls off the pile.
+- **As drawn:** the window is a round gold picture, top left. The boots on the table are the foreman's own, left standing in mud (`muddyBoots4()`). The joke is in, and lasts 6.6 seconds: he ducks under the gate and is halfway to the door (seen from behind, over the top of the gate) before the sign bothers him too much. With reduced motion on, the sign only says "creeeak…".
 
 **20. The very same sneaky seller**
 
 - **Picture:** the whole long room, seen from the doorway over Boots's shoulder. The seller sits at the far end behind walls of coins, one candle lit. This angle comes back on page 31.
 - **Second:** "Seen That Hat Before?". A detective's board: the market, the mountain and this house, joined by red string, with the hat circled in each.
 - **Taps:** coins clink; he twirls his moustache; the candle flickers.
+- **As drawn:** he sits in the old lord's carved chair in his socks, because his muddy boots are on the end of the table, just where page 19 showed them. Coins are stacked either side of him, the candle is at the far right, and Boots stands large at the left, from behind (`bootsBehind4()`). Page 31 should keep the same places.
 
 **21. He grew, and grew, and grew**
 
 - **Picture:** from Boots's height, looking up. The page opens on the seller standing. He swells in three jumps, one for each "grew", each hidden in a puff, until his head meets the ceiling beam.
 - **Second:** "The Foreman, Measured". The foreman and the ogre against a ladder of cat-lengths.
 - **Taps:** the ogre or Boots (gag); the ceiling beam creaks; the coins jump.
+- **As drawn:** as each puff bursts the words come up beside him, "he grew…", "and grew…", "and GREW!". Tapping his feet makes him do it all again. Boots measures 160 tall and the foreman 304, so the chart reads "2 cats" and "3½ cats!". The joke is in, and lasts 4.8 seconds: the button hits the ceiling and bounces over, and Boots bats it back with the stretch at the end of his yawn, eyes shut, never knowing he did it. Tapping him or the ogre starts it.
 
 **22. "One roar, and away he ran"**
 
 - **Picture:** side view. The ogre roars at the portrait, and its painted wig blows back a little. An inset shows the old lord trotting off down the road, clutching his books.
 - **Second:** "Clever and Strong". Page 6's balance, tipped: a pile of books in the "clever" pan, and a dashed outline marked "help" in the empty "strong" one.
 - **Taps:** the portrait trembles; the old lord drops a book and goes back for it.
+- **As drawn:** close in, with Boots standing on the table and pointing at the portrait. The mountain still has its trees in the round picture, because that was before the woodcutters came.
 
 **23. Too embarrassed to ask**
 
 - **Picture:** close on Boots, ears going back. Most of the page is the inset: the old lord behind a haystack, red to the ears, with the palace tiny and far away.
 - **Second:** "Who Do You Ask?", Part Two's staircase, with a dashed face and a "?" on the old lord's step.
 - **Taps:** he peeps out and ducks down; Boots's ears twitch.
+- **As drawn:** the ogre looms over Boots and points into the round picture as he tells it. The old lord is hugging the letter to the king that he never sent: the same letter that lies on the books on page 24.
 
 **24. "I know best!"**
 
 - **Picture:** from floor level, so the soles of the ogre's feet are the biggest things on the page. They rest on a stack of unopened books with the unsent letter on top. Boots stands beside the stack, reading the spines.
 - **Second:** "The Broken Step". The same staircase with a clear gap at the ogre's step. Gold links come down from the king and stop there, and the lands below are grey.
 - **Taps:** the books (gag); the ogre thumps his chest.
+- **As drawn:** the books have their names on their backs, and they are the very things this part is about: "All About Trees", "Rain and Rivers", "Mills and Cogs", "Good Farming", "Roads and Bridges" and, half hidden by the letter, "The King's Law". The joke is in, and lasts 6.4 seconds: the book is "Rain and Rivers", Boots sits down with it in his little glasses, and the ogre is so surprised to be shushed that he forgets to boast.
 
 **25. Every tree in the woodlot**
 
 - **Picture:** over the ogre's shoulder, through the big window. Stumps in every direction, then axes climbing the mountain. The rain is just clearing far off.
 - **Second:** "Two Ways to Harvest a Forest", Part Three's page 24, run on for more years.
 - **Taps:** "chop, chop" and a tree falls; the ogre points harder.
+- **As drawn:** the window is thrown wide open, and Boots has jumped up on to the sill to see. The chart runs to years 1, 2, 5 and 10: one log a year and always four trees, against four logs once and never any more.
 
 **26. The shrug**
 
 - **Picture:** dead centre and very still. The ogre shrugs among his coins, with the bare mountain framed behind his head like a question. The quietest page in the house.
 - **Second:** "Trees Left". Columns of little trees, fewer each year, and at the end a lone stump with a "?".
 - **Taps:** the ogre shrugs; a coin slides off the heap, and nobody picks it up.
+- **As drawn:** mountain, ogre and Boots in one line down the middle, with Boots seen from behind, waiting for an answer.
 
 **27. "Even a lion?"**
 
 - **Picture:** two profiles facing each other, one enormous and one tiny. Boots sits beautifully, tail curled round his boots.
 - **Second:** "A Lion and a Cat", to scale.
 - **Taps:** the ogre's chest puffs up; Boots's tail tip flicks; Boots says "even a lion?"
+- **As drawn:** the portrait hangs between the two of them. The chart uses checked sizes: a male lion is about 1.2 m at the shoulder and 190 kg, a cat about 25 cm and 4.5 kg, so five cats high and about forty cats heavy.
 
 **28. ROAR!**
 
 - **Picture:** the lion fills the page, with "ROAR!" set large and red like "SPLAT!". Boots clings to the curtain rail, fur on end. The coat and tiny hat lie where the ogre stood.
 - **Second:** "How High Can a Cat Jump?", in cat-lengths: a jump line most of the way up, then claw marks for the rest.
 - **Taps:** the curtains (gag); the lion roars; the smoke drifts.
+- **As drawn:** the page opens just as page 27 ended, then the puff of smoke, the lion, and Boots going up the curtain. The joke is in, and lasts 5 seconds: the rail droops at Boots's end like a fishing rod, and really bends. Tapping him or the curtain starts it. Tapping the empty coat plays it again. A cat can jump five or six times its own height, so on the chart the jump is six cats high and the rail is nine. The coat, belt and hat lie at `PLACE427.clothes`, and stay there on 29, 30 and 31.
 
 **29. "Something tiny, like a mouse"**
 
 - **Picture:** Boots strolls down the curtain, eyes half closed, not caring at all. The lion looks deeply offended.
 - **Second:** "A Mouse and a Paw", to scale.
 - **Taps:** the lion goes "harrumph"; Boots inspects his claws.
+- **As drawn:** Boots hangs by one paw with his ankles crossed, looking at his claws. The chart uses checked sizes: a mouse is about 8 cm long and a little over 20 g, a cat's paw about 3 cm across, and a cat about 4.5 kg, so one cat weighs as much as two hundred mice (all two hundred are drawn).
 
 **30. "Easy!"**
 
 - **Picture:** the mouse tiny in the middle of a great empty floor, very proud. Boots's enormous eyes fill the top of the page. The sentence runs over the page turn, so nothing else happens.
 - **Second:** "Smaller and Smaller": ogre, lion, mouse, one moustache.
 - **Taps:** the mouse bows; Boots's eyes widen; his whiskers twitch.
+- **As drawn:** Boots is behind the mouse, who hasn't noticed, and the mouse is reflected in both his eyes. A small puff of smoke clears as the page opens. The chart puts a magnifying glass on the mouse: "one moustache, every time".
 
 **31. …and GULP!**
 
 - **Picture:** page 20's angle again, but now the room is empty, golden and peaceful. Boots sits on the coat and hat, licking a paw. The portrait is still crooked, because the king looks up at it in Part Five.
 - **Second:** "The House's Troubles": muddy floor, broken gate, too many logs, ogre. Only "ogre" is crossed out.
 - **Taps:** Boots or the empty hat (gag); dust twinkles in the light.
+- **As drawn:** there are still claw marks all the way up the curtain. The list beside the words has tick boxes, and only the ogre's is ticked.
 
 ### End page
 
-"End of Part Four. Next: Part Five, The Tale of the Three Kings." Boots settles on the doorstep in the golden evening, the KEEP OUT sign gone, with the carriage's lamps a speck far down the road. The second picture is the seller's hat through the book: at the market, on the mountain, on the ogre, under the cat.
+"End of Part Four. Next: Part Five, The Tale of the Three Kings." Boots settles on the doorstep in the golden evening, the KEEP OUT sign gone, with the carriage's lamps a speck far down the road. The second picture is the seller's hat through the book: at the market, on the mountain, on the ogre, under the cat. As drawn, you can see the whole day from the step: the turnip farm with its lights on, the windmill, and the silver swales on the far hillside.
 
 ## The five gags
 
-Each lasts 4.8 seconds and has a sound word on every beat. Something other than Boots moves first, so a child sees the cause. The last beat puts everything back, ready for the next tap.
+Each lasts about five or six seconds and has a sound word on every beat. (The plan said 4.8, but the ones with more to see needed a little longer to read.) All five are in; their timing is in `part-4-build/gags.py`. Something other than Boots moves first, so a child sees the cause. The last beat puts everything back, ready for the next tap.
 
 | Page | What sets it off | What Boots does | The payoff, and how it resets |
 | --- | --- | --- | --- |
@@ -379,7 +401,7 @@ Each lasts 4.8 seconds and has a sound word on every beat. Something other than 
 | **21** | Tap the ogre or Boots: "RAAAH!" and a coat button pings off | A huge, slow yawn: "aaaaah…" | The button rolls to his paws. Still yawning, he swats it, and it lands back on the coat: "plink!" |
 | **24** | Tap the books: one slides out, "ooh!" | Reads it while the stack goes "wobble… wobble…" | The ogre's feet come down: "THUMP!" "Shh," says Boots, and slides it back. The feet swing up again: "hmph!" |
 | **28** | Tap the curtains: the rail sags, "creeeak…" | Swings to and fro: "whoa-whoa-whoa!" | The rail springs straight: "BOING!" He clings on tighter: "mrrow." |
-| **31** | Tap Boots or the hat: "lick, lick" | "Hic!" and out pops a tiny "squeak!". The hat jumps. | The ogre's thin moustache appears on Boots's lip. He wipes it away: "pardon me." |
+| **31** | Tap Boots or the hat: "lick, lick" | "Hic!" and out pops a tiny "squeak!", in a bubble. The hat jumps. | The ogre's thin moustache appears on Boots's lip. He wipes it away: "pardon me." |
 
 ## Built once here, copied by later parts
 
@@ -436,7 +458,7 @@ The first two steps come before any story page. Then three batches, each publish
 
 1. **Skeleton (done).** All 31 pages of words on Part Three's engine, trimmed to what Part Four uses. Every second picture has room at seven screen sizes.
 2. **The cast sheets (done, and Aaron approved them).** The ogre, lion, mouse, old lord, both farmers, the windmill, the manor and the long room.
-3. **Batch one: the robbers,** pages 1 to 7. Pages 1 to 6 are drawn, on the branch `part-4`.
+3. **Batch one: the robbers,** pages 1 to 7. All seven are drawn, and so is all of batch two, on the branch `part-4`.
 4. **Batch two: the windmill and the field,** pages 8 to 18.
 5. **Batch three: Boots and the ogre,** pages 19 to 31, gags last.
 6. **Finish:** the cover, the Autumn page, the end page and the links.
