@@ -1,7 +1,7 @@
 /* =====================================================================
    BORROWED FROM PART FOUR: a copy, made by tools/borrow4.mjs from the
-   part-4 branch at commit 128c564. Do not edit it here: Part Four is
-   where these are drawn. Taken for Part Five: northCoach, bareMountain, longShadow, mist, northMap, coachInside4, velvetSeat4, coachWindow4, longHair4, princeCapeSeated4, fineLines, manorHouse, eveningSky4, and what
+   part-4 branch at commit d9143ec. Do not edit it here: Part Four is
+   where these are drawn. Taken for Part Five: northCoach, bareMountain, longShadow, mist, northMap, coachInside4, velvetSeat4, coachWindow4, longHair4, princeCapeSeated4, fineLines, manorHouse, eveningSky4, windmillMill, swaleField4, ROBBER_TALL_BARE, ROBBER_SHORT_BARE, princeTurned4, princeBack4, and what
    they need that Part Three doesn't already have.
    ===================================================================== */
 /* =====================================================================
@@ -20,6 +20,125 @@ function owlBadge(x, y, k) {
   return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`,
     pth('M-9 -10 L-6 -5 L0 -7 L6 -5 L9 -10 C12 0 10 12 0 14 C-10 12 -12 0 -9 -10Z', GOLD, 1.6) +
     circ(-4, -1, 3.4, '#fbf3dc', 1) + circ(4, -1, 3.4, '#fbf3dc', 1) + circ(-4, -1, 1.2, INK, 0, 'none') + circ(4, -1, 1.2, INK, 0, 'none') + pth('M-1.6 2.4 L0 5 L1.6 2.4Z', '#b07f27', .8));
+}
+
+/* ---------- the robbers without their hats ----------
+   The same pair, bareheaded since the bridge. Standing still, the tall
+   one's last few hairs are combed neatly over, which fools nobody. */
+function combOver(cx, cy, r) {
+  let s = '';
+  for (const [y, b] of [[-.66, .42], [-.8, .34], [-.9, .2]]) s += pth(`M${f(cx - r * .74)} ${f(cy + r * (y + .18))} Q${f(cx)} ${f(cy + r * (y - b))} ${f(cx + r * .62)} ${f(cy + r * (y + .12))}`, 'none', 1.9, '#6a4a2a');
+  return s + pth(`M${f(cx + r * .5)} ${f(cy - r * .82)} q${f(r * .3)} ${f(-r * .3)} ${f(r * .5)} ${f(-r * .16)}`, 'none', 1.7, '#6a4a2a');
+}
+const ROBBER_TALL_BARE = Object.assign({}, ROBBER_TALL, { hairStyle: 'bald', more: (cx, cy, r) => tallRobberFace(cx, cy, r) + combOver(cx, cy, r) });
+const ROBBER_SHORT_BARE = RUNNER_SHORT;
+
+/* =====================================================================
+   PART FOUR · the windmill sawmill
+   The woodcutters' mill on the lower slopes of the mountain: a tall tower
+   of weathered timber on a stone foot, with four great cloth sails and an
+   open saw shed built on to its side. Nothing like the kingdom's little
+   red-capped grain mills. Parts Five and Six copy it.
+   Foot of the tower at 0,0; about 560 tall to the tips of the sails' hub,
+   the shed reaching out to the right as far as x = 400.
+   o.still: the sails don't turn (a page with the class gusting48 whirls them); o.sawing: the saw turns and throws dust;
+   o.broken: a tooth is gone from the cog in the open doorway; o.nocog: the
+   cog has been taken out (page 9, which also needs a plain wall behind it); o.angle: how
+   far round the sails have got (degrees).
+   ===================================================================== */
+const MILL4 = { hub: [0, -452], R: 262, saw: [268, -96], sawR: 66, cog: [0, -62] };
+const TIMBER4 = { board: '#b39a7c', dark: '#8f7860', line: '#6f5c49', cap: '#57493f', beam: '#7c5f43' };
+
+// One sail, pointing along +x from the hub: a lattice of laths on a long
+// spar, with sailcloth laced over most of it, patched here and there.
+function millSail(R, patched) {
+  const x0 = R * .2, w = R * .2;
+  let s = '';
+  // the lattice
+  s += rct(x0, 3, R - x0, w, '#e9ddc0', 2.4);
+  for (let i = 1; i < 9; i++) s += ln(x0 + (R - x0) * i / 9, 3, x0 + (R - x0) * i / 9, w + 3, TIMBER4.line, 2);
+  s += ln(x0, w * .52, R, w * .52, TIMBER4.line, 2);
+  // the cloth, a little short of the tip and sagging between its ties
+  let d = `M${f(x0 + 8)} 6 L${f(R - 26)} 6 L${f(R - 22)} ${f(w - 4)}`;
+  for (let i = 0; i < 6; i++) { const a = R - 22 - (R - x0 - 30) * i / 6, b = R - 22 - (R - x0 - 30) * (i + 1) / 6; d += ` Q${f((a + b) / 2)} ${f(w - 13)} ${f(b)} ${f(w - 4)}`; }
+  s += pth(d + 'Z', '#f3ead2', 2.2);
+  for (let i = 1; i < 6; i++) s += ln(x0 + (R - x0) * i / 6.2, 10, x0 + (R - x0) * i / 6.2 - 3, w - 12, '#cdbf9c', 1.4);
+  if (patched) s += g(`translate(${f(R * .62)},${f(w * .48)}) rotate(8)`, rct(-14, -11, 28, 22, '#c9a46a', 1.6) + rct(-11, -8, 22, 16, 'none', 1, SEPIA, { 'stroke-dasharray': '3 3' }));
+  // the spar
+  s += rct(0, -6, R + 4, 11, TIMBER4.beam, 2.4) + ln(8, 1.5, R, 1.5, 'rgba(30,18,8,.35)', 3);
+  return s;
+}
+function millSails(o = {}) {
+  let s = circ(0, 0, MILL4.R + 8, 'none', 0, 'none');
+  for (let i = 0; i < 4; i++) s += g(`rotate(${i * 90 + (o.angle === undefined ? 22 : o.angle)})`, millSail(MILL4.R, i === 1));
+  s += circ(0, 0, 21, TIMBER4.cap, 3) + circ(0, 0, 9, GOLD, 2);
+  return `<g class="gust4">${circ(0, 0, MILL4.R + 8, 'none', 0, 'none')}<g class="${o.still ? '' : 'p4sails'}">${s}</g></g>`;
+}
+
+// The woodcutters' saw: a great round blade half sunk in its bench.
+function millSaw(o = {}) {
+  const [x, y] = MILL4.saw, R = MILL4.sawR;
+  let s = g(`translate(${x},${y})`, `<g class="${o.sawing ? 'p4saw' : 'sawstill4'}">${sawBlade(R)}</g>`);
+  // the bench in front of its lower half, and a log waiting on its rollers
+  s += timber(146, y - 6, 250, 18, '#a88456');
+  for (const px of [164, 372]) s += timber(px - 8, y + 12, 16, -y - 12, '#93734a');
+  s += ln(164, -30, 372, -30, INK, 10) + ln(164, -30, 372, -30, '#93734a', 6);
+  s += rct(312, y - 42, 118, 36, '#8a5a34', 2.8, INK, { rx: 16 }) + pth(`M326 ${y - 32} h70 M336 ${y - 20} h74`, 'none', 1.6, '#5f3d22') + ell(318, y - 24, 12, 18, '#e0b878', 2.6) + ell(318, y - 24, 7, 11, 'none', 1.2, '#a7783f') + circ(318, y - 24, 2.4, '#a7783f', 0, 'none');
+  if (o.sawing) s += pth(`M220 0 Q262 -44 306 0Z`, '#ecd09a', 2);
+  return s;
+}
+
+let MILL_USES = 0;
+function windmillMill(o = {}) {
+  const T = TIMBER4, w0 = 118, w1 = 70, top = -404;
+  const side = (k, y) => k * (w0 + (w1 - w0) * (y + 44) / (top + 44));
+  let s = ell(130, 4, 320, 18, 'rgba(40,40,20,.18)', 0, 'none');
+  // ---- the saw shed, behind the tower's edge: posts, a plank roof ----
+  s += pth('M96 -230 L416 -196 L416 0 L96 0Z', '#4b382a', 2.4);
+  for (let x = 132; x < 416; x += 34) s += ln(x, -222 + (x - 96) * .1, x, 0, '#3a2a1e', 2);
+  s += rct(96, -22, 322, 24, '#8d8676', 2.4) + pth('M150 -22 v24 M214 -22 v24 M282 -22 v24 M350 -22 v24', 'none', 1.6, '#5f594c');
+  s += millSaw(o);
+  for (const x of [128, 404]) s += timber(x - 8, -216 + (x > 300 ? 22 : 0), 16, 216 - (x > 300 ? 22 : 0), T.beam);
+  // the shaft that brings the turning out to the saw
+  s += rct(84, -70, 184, 12, '#9a7146', 2.2) + rct(84, -64, 184, 6, 'url(#hatch)', 0, 'none', { opacity: .8 });
+  s += g('translate(268,-64)', circ(0, 0, 13, '#6d777e', 2.2) + circ(0, 0, 5, INK, 0, 'none'));
+  s += pth('M74 -262 L438 -216 L444 -190 L74 -232Z', '#7b6a58', 3);
+  for (let x = 96; x < 440; x += 27) s += ln(x, -259 + (x - 74) * .126, x + 1, -230 + (x - 74) * .113, '#4f4338', 1.6);
+  // ---- the tower ----
+  s += pth(`M${-w0} -44 L${-w1} ${top} L${w1} ${top} L${w0} -44Z`, T.board, 3.2);
+  s += pth(`M${f(w1 * .34)} ${top} L${w1} ${top} L${w0} -44 L${f(w0 * .34)} -44Z`, T.dark, 0, 'none', { opacity: .55 });
+  for (let y = -62, i = 0; y > top + 6; y -= 17, i++) {
+    s += ln(side(-1, y), y, side(1, y), y, T.line, 1.8);
+    for (const k of [-.62, -.1, .5]) { const x = side(1, y) * (k + (i % 3) * .13); s += ln(x, y, x * .995, y + 17, T.line, 1.2, { opacity: .7 }); }
+  }
+  for (const k of [-.34, .34]) s += ln(w0 * k, -44, w1 * k, top, T.line, 3);
+  s += pth(`M${-w0} -44 L${-w1} ${top} M${w1} ${top} L${w0} -44`, 'none', 3.2);
+  // its stone foot
+  s += pth(`M${-w0 - 12} 2 L${-w0 - 4} -48 L${w0 + 4} -48 L${w0 + 12} 2Z`, '#a8a08e', 3);
+  for (let i = 0; i < 2; i++) for (let x = -w0 + (i % 2) * 24 - 6; x < w0; x += 48) s += pth(`M${x} ${-48 + i * 25} v25`, 'none', 1.6, '#6f6959');
+  s += ln(-w0 - 8, -23, w0 + 8, -23, '#6f6959', 1.8);
+  // the open doorway, with the great cog inside it
+  s += pth('M-54 0 L-54 -108 Q-54 -134 0 -136 Q54 -134 54 -108 L54 0Z', '#2f2219', 3);
+  s += rct(-5, -134, 10, 134, '#9a7146', 2) + (o.nocog ? '' : g(`translate(${MILL4.cog[0]},${MILL4.cog[1]})`, g('scale(1.35)', cog(26, 12, WOOD, o.broken ? 8 : -1))));
+  s += pth('M-60 0 L-60 -110 Q-60 -142 0 -144 Q60 -142 60 -110 L60 0', 'none', 11, INK) + pth('M-60 0 L-60 -110 Q-60 -142 0 -144 Q60 -142 60 -110 L60 0', 'none', 6.4, T.beam);
+  // windows
+  for (const [y, w] of o.nocog ? [[-342, 12]] : [[-272, 15], [-342, 12]]) s += rct(-w - 4, y - 4, w * 2 + 8, w * 2.6 + 8, T.beam, 2.4) + rct(-w, y, w * 2, w * 2.6, '#3b4a56', 1.8) + ln(0, y, 0, y + w * 2.6, T.beam, 3) + ln(-w, y + w * 1.3, w, y + w * 1.3, T.beam, 3);
+  // the gallery round its middle
+  const gy = -168, gx = side(1, gy) + 34;
+  for (const x of [-gx + 14, -gx * .5, gx * .5, gx - 14]) s += pth(`M${f(x)} ${gy} L${f(x * .72)} ${gy + 38}`, 'none', 9, INK) + pth(`M${f(x)} ${gy} L${f(x * .72)} ${gy + 38}`, 'none', 5.4, T.beam);
+  s += rct(-gx, gy - 8, gx * 2, 12, T.beam, 2.6);
+  for (let i = 0; i <= 8; i++) s += ln(-gx + 5 + (gx * 2 - 10) * i / 8, gy - 8, -gx + 5 + (gx * 2 - 10) * i / 8, gy - 38, INK, 6) + ln(-gx + 5 + (gx * 2 - 10) * i / 8, gy - 8, -gx + 5 + (gx * 2 - 10) * i / 8, gy - 38, '#a88456', 3.2);
+  s += ln(-gx, gy - 38, gx, gy - 38, INK, 8) + ln(-gx, gy - 38, gx, gy - 38, '#a88456', 4.6);
+  // the cap: shingled, like an upturned boat
+  s += pth(`M${-w1 - 16} ${top + 8} C${-w1 - 12} ${top - 64} -34 ${top - 104} 0 ${top - 106} C34 ${top - 104} ${w1 + 12} ${top - 64} ${w1 + 16} ${top + 8} Q0 ${top + 24} ${-w1 - 16} ${top + 8}Z`, T.cap, 3.2);
+  s += `<clipPath id="capClip${++MILL_USES}"><path d="M${-w1 - 14} ${top + 8} C${-w1 - 10} ${top - 64} -34 ${top - 102} 0 ${top - 104} C34 ${top - 102} ${w1 + 10} ${top - 64} ${w1 + 14} ${top + 8} Q0 ${top + 22} ${-w1 - 14} ${top + 8}Z"/></clipPath>`;
+  let sh = '';
+  for (let i = 0; i < 6; i++) { let d = `M${-w1 - 18 - (i % 2) * 7} ${top + 4 - i * 18}`; for (let x = -w1 - 18; x < w1 + 26; x += 14) d += ' q7 8 14 0'; sh += pth(d, 'none', 1.8, '#392f28'); }
+  s += `<g clip-path="url(#capClip${MILL_USES})">${sh}</g>`;
+  s += ln(0, top - 106, 0, top - 126, INK, 5) + circ(0, top - 130, 7, GOLD, 2);
+  // the sails
+  s += g(`translate(${MILL4.hub[0]},${MILL4.hub[1]})`, circ(0, 0, 30, T.beam, 3) + millSails(o));
+  return s;
 }
 
 /* =====================================================================
@@ -253,6 +372,102 @@ function fineLines(svg, k) {
 }
 
 /* =====================================================================
+   THE WINDMILL · page 10, half the mountain
+   ===================================================================== */
+
+/* ---------- the prince from behind ----------
+   Standing with his back to us in his crimson cape, his head turned to the
+   right far enough to see his cheek, one eye and the end of his nose. arms:
+   { L: [elbow, hand], R: [elbow, hand] }, in his own units. Feet at 0,0. */
+function princeBack4(arms) {
+  const sp = PRINCE, H = sp.H, r = sp.headR, cy = -H + r * 1.15, neckY = cy + r * .92, shY = neckY + H * .03, shW = H * .14, w = H * .06;
+  let s = '';
+  // legs and shoes
+  for (const k of [-1, 1]) s += limb(`M${f(k * shW * .4)} ${f(-H * .34)} L${f(k * shW * .5)} ${f(-H * .03)}`, H * .07, sp.socks) + ell(k * shW * .52, -H * .016, H * .046, H * .028, sp.shoes, 2.5);
+  s += pth(`M${f(-shW * .95)} ${f(shY + H * .1)} L${f(shW * .95)} ${f(shY + H * .1)} L${f(shW * 1.08)} ${f(-H * .26)} Q0 ${f(-H * .24)} ${f(-shW * 1.08)} ${f(-H * .26)}Z`, sp.vest, 2.5);
+  // the arms come out from under the cape
+  for (const k of [-1, 1]) {
+    const [e, h] = k < 0 ? arms.L : arms.R, sx = k * shW * .84, sy = shY + H * .035;
+    const arm = limb(`M${f(sx)} ${f(sy)} L${f(e[0])} ${f(e[1])} L${f(h[0])} ${f(h[1])}`, w * 1.08, sp.shirt);
+    let hand = '';
+    const a = Math.atan2(h[1] - e[1], h[0] - e[0]);
+    for (const b of [-.42, -.1, .22]) hand += limb(`M${f(h[0])} ${f(h[1])} L${f(h[0] + Math.cos(a + b) * w * 1.25)} ${f(h[1] + Math.sin(a + b) * w * 1.25)}`, w * .34, sp.skin);
+    hand += limb(`M${f(h[0])} ${f(h[1])} L${f(h[0] + Math.cos(a - 1.1) * w * .95)} ${f(h[1] + Math.sin(a - 1.1) * w * .95)}`, w * .34, sp.skin) + circ(h[0], h[1], w * .6, sp.skin, 2.2);
+    s += arm + hand;
+  }
+  // the neck, and the cape from his shoulders to his heels, with its gold hem
+  s += rct(-r * .34, neckY - r * .3, r * .68, r * .6, sp.skin, 2.5);
+  const b = -H * .055, W = shW * 1.75;
+  s += pth(`M${f(-shW * .62)} ${f(shY - H * .03)} Q${f(-shW * 1.12)} ${f(shY - H * .02)} ${f(-shW * 1.14)} ${f(shY + H * .05)} C${f(-shW * 1.2)} ${f(-H * .5)} ${f(-W * .92)} ${f(-H * .24)} ${f(-W)} ${f(b)} Q${f(-W * .5)} ${f(b + H * .035)} 0 ${f(b + H * .02)} Q${f(W * .5)} ${f(b + H * .04)} ${f(W)} ${f(b - H * .004)} C${f(W * .92)} ${f(-H * .24)} ${f(shW * 1.2)} ${f(-H * .5)} ${f(shW * 1.14)} ${f(shY + H * .05)} Q${f(shW * 1.12)} ${f(shY - H * .02)} ${f(shW * .62)} ${f(shY - H * .03)} Q0 ${f(shY + H * .01)} ${f(-shW * .62)} ${f(shY - H * .03)}Z`, '#a3243a', 2.5);
+  s += pth(`M${f(-W + 3)} ${f(b - 4)} Q${f(-W * .5)} ${f(b + H * .018)} 0 ${f(b + H * .003)} Q${f(W * .5)} ${f(b + H * .022)} ${f(W - 3)} ${f(b - 5)}`, 'none', 4, GOLD);
+  for (const [x0, x1, k] of [[-.5, -.95, 1], [-.12, -.3, .8], [.26, .42, 1], [.6, 1.16, .9]]) s += pth(`M${f(shW * x0)} ${f(shY + H * .06)} C${f(shW * x0)} ${f(-H * .5)} ${f(shW * x1)} ${f(-H * .34)} ${f(shW * x1)} ${f(b - H * .05)}`, 'none', 2 * k, 'rgba(70,10,24,.6)');
+  s += pth(`M${f(-shW * .66)} ${f(shY - H * .026)} Q0 ${f(shY + H * .026)} ${f(shW * .66)} ${f(shY - H * .026)} L${f(shW * .5)} ${f(shY - H * .058)} Q0 ${f(shY - H * .02)} ${f(-shW * .5)} ${f(shY - H * .058)}Z`, '#8a1c30', 2.2) + pth(`M${f(-shW * .62)} ${f(shY - H * .024)} Q0 ${f(shY + H * .028)} ${f(shW * .62)} ${f(shY - H * .024)}`, 'none', 2.6, GOLD);
+  // his head, turned to the right: a cheek, an eye and the tip of a nose
+  const X = u => f(u * r), Y = v => f(cy + v * r);
+  let hd = pth(`M${X(.55)} ${Y(-.86)} C${X(.86)} ${Y(-.6)} ${X(.94)} ${Y(-.34)} ${X(.96)} ${Y(-.06)} Q${X(1.2)} ${Y(.1)} ${X(1.14)} ${Y(.2)} Q${X(1.08)} ${Y(.28)} ${X(.96)} ${Y(.25)} C${X(.98)} ${Y(.5)} ${X(.86)} ${Y(.86)} ${X(.5)} ${Y(.97)} C${X(.1)} ${Y(1.08)} ${X(-.5)} ${Y(.9)} ${X(-.7)} ${Y(.6)} L${X(-.4)} ${Y(-.7)}Z`, sp.skin, 2.5);
+  hd += circ(r * .58, cy + r * .38, r * .18, '#e88f7e', 0, 'none', { opacity: .45 });
+  hd += ell(r * .74, cy + r * .02, r * .13, r * .16, '#fff', 1.4) + ell(r * .8, cy + r * .02, r * .075, r * .11, INK, 0, 'none') + pth(`M${X(.58)} ${Y(-.3)} Q${X(.74)} ${Y(-.42)} ${X(.88)} ${Y(-.27)}`, 'none', 1.8) + pth(`M${X(.66)} ${Y(.6)} Q${X(.78)} ${Y(.52)} ${X(.9)} ${Y(.55)}`, 'none', 1.8);
+  hd += pth(`M${X(.94)} ${Y(-.34)} L${X(.76)} ${Y(-.5)} L${X(.62)} ${Y(-.28)} L${X(.5)} ${Y(-.46)} L${X(.42)} ${Y(.06)} L${X(.26)} ${Y(-.06)} C${X(.1)} ${Y(.1)} ${X(.14)} ${Y(.5)} ${X(.2)} ${Y(.62)} L${X(.06)} ${Y(.82)} L${X(-.06)} ${Y(.7)} L${X(-.22)} ${Y(.98)} L${X(-.36)} ${Y(.78)} L${X(-.56)} ${Y(.96)} L${X(-.66)} ${Y(.66)} L${X(-.92)} ${Y(.62)} C${X(-1.26)} ${Y(-.1)} ${X(-1.1)} ${Y(-1.04)} ${X(-.34)} ${Y(-1.24)} L${X(-.2)} ${Y(-1.36)} L${X(-.04)} ${Y(-1.25)} C${X(.5)} ${Y(-1.28)} ${X(1.02)} ${Y(-.9)} ${X(.94)} ${Y(-.34)}Z`, sp.hair, 2.5);
+  hd += pth(`M${X(-.62)} ${Y(-.7)} q${X(.3)} ${f(-r * .34)} ${X(.7)} ${f(-r * .26)} M${X(-.78)} ${Y(-.1)} q${X(.04)} ${f(r * .3)} ${X(.2)} ${f(r * .5)} M${X(-.3)} ${Y(-.2)} q${X(-.04)} ${f(r * .34)} ${X(.08)} ${f(r * .6)} M${X(.1)} ${Y(-.86)} q${X(.3)} ${f(r * .06)} ${X(.44)} ${f(r * .3)}`, 'none', 1.5, '#5a3418');
+  hd += ell(r * .3, cy + r * .2, r * .16, r * .22, sp.skin, 2) + pth(`M${X(.27)} ${Y(.12)} q${X(.1)} ${f(r * .06)} ${X(.03)} ${f(r * .18)}`, 'none', 1.3, 'rgba(120,60,30,.7)');
+  return s + hd;
+}
+
+/* ---------- mud, and the water's way down it ----------
+   A channel the rain has cut: it follows the points, from w0 wide at the top
+   to w1 at the bottom, with a little brown water still lying in it. */
+const MUD4 = { far: '#a57f50', near: '#805a35', dark: '#5f4126', edge: '#4a2f1a', wet: '#94795a', shine: '#e6dcc2' };
+// Seeds, lying here and there: [x, y] each, k: their size.
+function seeds4(list, k = 1) {
+  return pth(list.map(([x, y]) => `M${f(x - 4.2 * k)} ${f(y)} q${f(4.2 * k)} ${f(-4.6 * k)} ${f(8.4 * k)} 0 q${f(-4.2 * k)} ${f(4.6 * k)} ${f(-8.4 * k)} 0Z`).join(''), '#f4d98c', 1.4 * Math.min(1, k), '#8a5e22');
+}
+
+/* =====================================================================
+   THE MUDDY FIELD · page 16, the swales catch the rain
+   ===================================================================== */
+
+/* ---------- the field with its swales ----------
+   The hillside seen from high up. Five long ditches run right across it,
+   following the hill, each with its bank on the downhill side.
+   SWALES4: [how far down the picture, how much the hill bulges, how wide]. */
+const SWALES4 = [[286, 34, 13], [358, 42, 18], [448, 50, 24], [562, 58, 31], [706, 66, 40]];
+function swaleLine4(j, dy = 0) {
+  const [y0, b] = SWALES4[j], pts = [];
+  for (let x = -40; x <= 1240; x += 64) pts.push([x, y0 + dy - b * Math.sin(Math.max(0, Math.min(1, (x + 40) / 1280)) * Math.PI) + (4 + j * 1.6) * Math.sin(x / (120 + j * 14) + j * 1.9)]);
+  return pts;
+}
+// The middle of swale j, at x.
+function swaleAt4(j, x) {
+  const [y0, b] = SWALES4[j];
+  return y0 - b * Math.sin(Math.max(0, Math.min(1, (x + 40) / 1280)) * Math.PI) + (4 + j * 1.6) * Math.sin(x / (120 + j * 14) + j * 1.9);
+}
+// o.full: the ditches brimming with silver water; o.rows: neat rows sown on
+// the ground between them; o.from: where the rows start on the ground
+// below the fourth swale, if something is standing at its left-hand end.
+function swaleField4(o = {}) {
+  let s = '';
+  for (let j = 0; j < SWALES4.length; j++) {
+    const w = SWALES4[j][2], mid = smooth(swaleLine4(j)), bank = smooth(swaleLine4(j, w * 1.02));
+    // the damp soil below, where the water is soaking in
+    if (o.full) s += pth(smooth(swaleLine4(j, w * 1.9)), 'none', w * 1.9, '#5f4128', { opacity: .5 });
+    // the bank, the ditch, and the water in it
+    s += pth(bank, 'none', w * 1.12 + 5, MUD4.edge) + pth(bank, 'none', w * 1.12, '#b98f5e') + pth(smooth(swaleLine4(j, w * .84)), 'none', w * .26, '#d0a975');
+    s += pth(mid, 'none', w + 5, MUD4.edge) + pth(mid, 'none', w, o.full ? '#8fb1c6' : MUD4.dark);
+    if (o.full) s += pth(smooth(swaleLine4(j, -w * .06)), 'none', w * .64, '#c9dde8') + pth(smooth(swaleLine4(j, -w * .14)), 'none', w * .2, '#f4fafc', { 'stroke-dasharray': `${f(w * 4.4)} ${f(w * 1.6)} ${f(w * 1.8)} ${f(w * 2.4)}` });
+    if (o.rows && j < SWALES4.length) {
+      const gap = (j + 1 < SWALES4.length ? SWALES4[j + 1][0] : 860) - SWALES4[j][0], n = j < 2 ? 1 : 2;
+      for (let q = 0; q < n; q++) {
+        const dy = w * 1.75 + (gap - w * 2.6) * (q + .8) / (n + .5), line = swaleLine4(j, dy);
+        s += pth(smooth(line), 'none', 3 + j, '#6b4728', { opacity: .75 });
+        const dots = []; for (let x = Math.max(20 + j * 9 + q * 13, o.from && j === 3 ? o.from : 0); x < 1200; x += 30 + j * 9) dots.push([x, swaleAt4(j, x) + dy - 1]);
+        s += seeds4(dots, .62 + j * .2);
+      }
+    }
+  }
+  return s;
+}
+
+/* =====================================================================
    INSIDE THE CARRIAGE · page 18 (and Part Five uses it again)
    Purple velvet seats, facing each other, as on Part Three's page 38: the
    king on the left, the princess and the prince side by side on the right.
@@ -290,6 +505,16 @@ function coachInside4() {
   for (const x of [200, 400, 600, 800, 1000]) s += pth(`M${x} 100 Q${x + (x - 600) * .02} 136 ${x + (x - 600) * .04} 168`, 'none', 6, '#b5842f');
   s += pth('M-10 700 C300 690 900 690 1210 700 L1210 810 L-10 810Z', '#4d3a6b', 3) + pth('M-10 722 C300 712 900 712 1210 722', 'none', 5, '#d9a844') + pth('M-10 734 C300 724 900 724 1210 734', 'none', 2, '#d9a844');
   return s;
+}
+
+/* ---------- page 18 ---------- */
+// The prince's head, turned right away to the window: the same as from
+// behind, on page 10, put on his shoulders as he sits.
+function princeTurned4(seatH, arms) {
+  const sp = PRINCE, face = { eyes: 'open', mouth: 'smile' }, r = sp.headR, cy = -sp.H + r * 1.15;
+  const plain = seated(sp, { arms, face }, seatH), usual = head(sp, 0, cy, r, face);
+  const from = princeBack4({ L: [[0, 0], [0, 0]], R: [[0, 0], [0, 0]] }), turned = from.slice(from.lastIndexOf('<path', from.indexOf('#e88f7e'))).replace(/M([\d.-]+) ([\d.-]+) Q([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+)" fill="none" stroke="#3a2617" stroke-width="1.8"([^>]*)>(?!.*stroke-width="1.8")/, (m, a, b, c, e, g1, h) => `M${a} ${f(+b - 2)} Q${c} ${f(+e + 4.4)} ${g1} ${f(+h - 2)}" fill="none" stroke="#3a2617" stroke-width="1.8"/>`);
+  return plain.replace(usual, turned);
 }
 // Long hair, falling behind the shoulders of someone sitting down (cy: the
 // middle of her head), as person() draws it for someone standing.

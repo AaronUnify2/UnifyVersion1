@@ -5,9 +5,9 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 1 to 21, with their taps and second pictures, all on `main`.
+pages 1 to 23, with their taps and second pictures, all on `main`.
 Aaron will review them all together once every page is drawn. Next,
-pages 22 to 27. The margin Boots is still the stand-in paw prints.
+pages 24 to 27. The margin Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -103,10 +103,10 @@ and Part Five must use the very same drawings:
 | --- | --- | --- | --- |
 | 1, 24 | The flat map of the north, with the troubles and the paw prints | `northMap` | In use on page 1 |
 | 1 | The carriage on the north road, the old lord's house, the bare mountain, the evening sky | `northCoach`, `manorHouse`, `bareMountain`, `eveningSky4` | In use on page 1 |
-| 2, 22, 23 | Inside the carriage | `coachInside4`, `velvetSeat4`, `coachWindow4`, `longHair4`, `princeCapeSeated4`, `fineLines` | In use on page 2 |
+| 2, 22, 23 | Inside the carriage | `coachInside4`, `velvetSeat4`, `coachWindow4`, `longHair4`, `princeCapeSeated4`, `fineLines` | In use on pages 2, 22 and 23 |
 | 7 | The market balance | `p4Balance` (from Part One's `vigP9`) | Not yet (its page 6) |
 | 17 | The windmill and the ditches | `windmillMill`, `p4SwaleCut`, `p4Field` | The windmill is on a cast sheet |
-| 23 | The three troubles | `p4Troubles` | Not yet (its page 18) |
+| 23 | The three troubles, and the prince looking out | No `p4Troubles` exists. The thought cloud draws them as Part Four's page 18 second picture does, with `ROBBER_TALL_BARE`, `ROBBER_SHORT_BARE` and `windmillMill`; the prince's turned head is `princeTurned4` | In use on page 23 |
 | 24–27 | The manor, its gate and KEEP OUT sign, and the long room | `manorHouse`, `manorGate`, `longRoom` | On cast sheets |
 | 25 | The ogre, the bare mountain and the cheap sign | Part Four's ogre; Part Three's `northMountain`, `priceBoard` | On a cast sheet |
 
@@ -743,6 +743,44 @@ the tapestry, he is a woven robin.
     Four's, so both are already familiar.
 - **Taps:** each thought bubble pops in turn; the princess looks from one to
   the other.
+- **As drawn (22):** the same carriage as page 2, nearer (about a third
+  closer), at dusk. The sun has gone down: the window is deep blue with
+  the last orange glow along the dark fields and the first star out, the
+  lamp is lit and brighter, and the corners of the carriage go dark round
+  its light. The king holds up his hand with three fingers up, the thumb
+  holding the little finger down, against the window and clear of his
+  beard; the hand is drawn a little larger than life so it can be counted.
+  The princess smiles at him and the prince listens, all ears. The robin
+  stands on the window sill. Tap the king: he counts again, one finger at
+  a time, "food…", "coins…", "and wisdom!", and ends on three. (The plan
+  said "one", "two", "three"; the gifts' own names say more.) The second
+  picture: the three kings in gold medallions along the top; under each a
+  woven panel of what he built (the grain store; a stretch of the walls
+  with a tower and an open bag of coins; the tower of books between two
+  trees); an arrow down from each to what it keeps safe, a sack and a
+  loaf, three coins, an open book, labelled "food", "favours" and
+  "knowledge"; and along the bottom, "all kept safe for later".
+- **As drawn (23):** the carriage at dusk, laid out as on page 2. The
+  prince has turned to the far window to look at the dark mountain going
+  by (Part Four's turned head). The king, his hand on his beard, looks at
+  him, thinking, and from his crown three little bubbles rise to a thought
+  cloud along the top of the picture with four round pictures in it, drawn
+  as Part Four drew them: the two robbers at night under the moon, the
+  tall one holding up a lantern; the windmill and its saw shed; the field
+  with its swales full of water and bushes along them; and Boots asleep on
+  the grain sacks, "z z". The princess looks at her father. The robin is
+  on the far window's sill. Tap the cloud: the four pictures swell one
+  after another, "the robbers…", "the windmill…", "the muddy field…",
+  "and Boots!". Tap the princess: she looks from her father to the prince
+  and back, twice, "?". The second picture, "Just Like the Kings": four
+  pairs, each joined by an "=", Part Four's picture on the left in a plain
+  ring and the tale's, woven, in a gold medallion on the right, in a two
+  by two grid: the robbers keeping watch = a raider digging in the
+  quarry, "work for food"; Boots on the sacks = the first grain store,
+  "grain kept safe"; the windmill with the woodcutters' gold coins = the
+  first coin, "coins for work"; the swales, with the prince's open book =
+  the tower of books, "wisdom from books". The top row is food, the
+  bottom coins and wisdom, in the order of page 22.
 
 ### At the house as night falls: pages 24 to 27
 
