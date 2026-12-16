@@ -66,6 +66,14 @@ const ownCss = fs.existsSync('src/style.css') ? fs.readFileSync('src/style.css',
 const c3 = chunks(js3), have = new Set(c3.list.flatMap(c => c.names));
 let borrowed = '';
 for (const [part, map] of Object.entries(borrow)) {
+  if (part.endsWith('.js')) {
+    // a ready-made copy, already cut down to what Part Five needs
+    // (borrowed/part-4.js, made by tools/borrow4.mjs): taken whole
+    const text = fs.readFileSync(part, 'utf8');
+    borrowed += `\n/* ==== BORROWED: ${part} ==== */\n${text.trim()}\n/* ==== END BORROWED ==== */\n`;
+    for (const c of chunks(text).list) for (const n of c.names) have.add(n);
+    continue;
+  }
   const src = chunks(scriptOf(part)).list, by = new Map(src.flatMap(c => c.names.map(n => [n, c])));
   const todo = Object.keys(map), done = new Set(), rename = new Map(Object.entries(map));
   while (todo.length) {

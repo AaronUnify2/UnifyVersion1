@@ -9,8 +9,14 @@ tools are adapted from Part Four's (`part-4-build/`, on the `part-4` branch).
   page list, with the words exactly as in the Google Doc.
 - `dev/`: drawings used only for checking (review sheets). Never built into
   the book.
-- `borrow.json`: pieces taken from Parts One, Two and Four, and their new
-  names.
+- `borrow.json`: pieces taken from other parts. Today that is one file,
+  `borrowed/part-4.js`.
+- `borrowed/part-4.js`: a copy of the Part Four drawings Part Five uses (the
+  carriage on the north road, the old lord's house, the bare mountain, the
+  map of the north, the inside of the carriage), cut down to just those and
+  what they need. Part Four lives on its own branch until it is finished, so
+  the copy is made from that branch, and its first lines say from which
+  commit. Don't edit it by hand: make it again with `tools/borrow4.mjs`.
 - `build.mjs`: reads `part-3.html` for the engine and shared drawings, adds the
   above, and leaves out everything nothing uses. It needs `acorn`,
   `acorn-walk` and `postcss`, installed outside the book:
@@ -27,5 +33,15 @@ tools are adapted from Part Four's (`part-4-build/`, on the `part-4` branch).
 - `tools/shot.mjs`: a picture of one page of the book, exactly as it is seen.
 - `tools/draw.mjs`: renders one drawing from the dev build, to look at it up
   close.
+- `tools/borrow4.mjs`: makes `borrowed/part-4.js` again from a build of Part
+  Four (its `out/part-4.html`, built from the `part-4` branch's sources):
+
+  ```
+  node tools/borrow4.mjs /path/to/part-4.html COMMIT northCoach manorHouse …
+  ```
+
+  It takes the functions named, and everything they use that Part Three
+  doesn't already have. The names in use today are listed in the file's
+  first lines.
 
 The tools use the Playwright that comes installed with Chromium.

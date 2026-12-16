@@ -5,10 +5,9 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 21, with their taps and second pictures, all on `main`.
+pages 1 to 21, with their taps and second pictures, all on `main`.
 Aaron will review them all together once every page is drawn. Next,
-pages 1 and 2, then 22 to 27. The margin Boots is still the stand-in paw
-prints.
+pages 22 to 27. The margin Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -102,13 +101,34 @@ and Part Five must use the very same drawings:
 
 | Part Five page | What it needs | Part Four's function | Part Four's state today |
 | --- | --- | --- | --- |
-| 1, 24 | The flat map of the north, with the troubles and the paw prints | `p4NorthMap` | Drawn for its page 1 |
-| 2, 22, 23 | Inside the carriage | `p4CoachInside` | Not yet (its page 18) |
+| 1, 24 | The flat map of the north, with the troubles and the paw prints | `northMap` | In use on page 1 |
+| 1 | The carriage on the north road, the old lord's house, the bare mountain, the evening sky | `northCoach`, `manorHouse`, `bareMountain`, `eveningSky4` | In use on page 1 |
+| 2, 22, 23 | Inside the carriage | `coachInside4`, `velvetSeat4`, `coachWindow4`, `longHair4`, `princeCapeSeated4`, `fineLines` | In use on page 2 |
 | 7 | The market balance | `p4Balance` (from Part One's `vigP9`) | Not yet (its page 6) |
 | 17 | The windmill and the ditches | `windmillMill`, `p4SwaleCut`, `p4Field` | The windmill is on a cast sheet |
 | 23 | The three troubles | `p4Troubles` | Not yet (its page 18) |
 | 24–27 | The manor, its gate and KEEP OUT sign, and the long room | `manorHouse`, `manorGate`, `longRoom` | On cast sheets |
 | 25 | The ogre, the bare mountain and the cheap sign | Part Four's ogre; Part Three's `northMountain`, `priceBoard` | On a cast sheet |
+
+**How the borrowing works (since pages 1 and 2).** Part Four is still only
+on its own branch, so Part Five can't read its drawings from `main`.
+`part-5-build/tools/borrow4.mjs` copies the functions Part Five names, and
+everything they need that Part Three doesn't have, from a build of the
+`part-4` branch into `part-5-build/borrowed/part-4.js`, which says at the
+top which commit it came from. The copy is never edited by hand. When
+Part Four changes, or reaches `main`, run the tool again (the names in the
+file's first lines) and rebuild. Two things to know:
+- the names are Part Four's real ones, which differ from what this plan
+  first guessed: `northMap` (not `p4NorthMap`) and `coachInside4` (not
+  `p4CoachInside`);
+- page 1 takes the house's own flagpole and rope off and draws them again
+  bigger, and stops with an error if Part Four ever changes them, so the
+  check tools will catch it.
+
+**The KEEP OUT sign.** Part Four's end page has the sign gone from the gate,
+with only its nail left. Part Five's margin has Boots chalking WELCOME on
+its back, and page 24 flips it over. They fit together if Boots took the
+sign down to chalk it: page 24 should show it hung back up on that nail.
 
 Part Four's plan lists Part Five's windmill and troubles on pages 16 and 22.
 In the Doc they are now pages 17 and 23. That needs no change, as long as
@@ -226,6 +246,26 @@ the tapestry, he is a woven robin.
   marked by small pictures (turnips, windmill, field), and a dashed ring
   round them and the house. It's plain they are all the old lord's lands.
 - **Taps:** the king's "hmm…"; the flagpole's rope flaps; the robin.
+- **As drawn:** book style, not the tapestry. The sun is going down on the
+  left, behind the carriage (it is heading east, to the house), under a
+  sky like Part Four's end page, with pink-and-gold clouds and the first
+  two stars. The carriage is Part Four's (`northCoach`), big on the road,
+  its lamps lit and the whole of it warmed by the evening light; its long
+  shadow runs on ahead. The king, at the front window, looks down and out
+  at the fields with worried brows and a flat mouth; the princess and the
+  prince are at the back window, smiling quietly. All round are stumps,
+  muddy fields with the sunset in their puddles, and a broken-down fence.
+  Far off, at the foot of the bare mountain, the old lord's house
+  (`manorHouse({ ogre: true })`, in the evening haze), its windows dark,
+  logs heaped against it, and its flagpole empty. The pole is drawn again
+  bigger than the house would draw it, so it shows from so far away. The
+  robin is on a stump in the front corner. Tap the carriage: the king
+  looks back the other way, puzzled, "hmm…". Tap the house or its pole:
+  the empty rope swings, "clink… clink…". The second picture is Part
+  Four's map of the north (`northMap`) with the carriage nearly at the
+  house. The farm, the windmill and the field are ringed in red and
+  numbered 1, 2 and 3, a dashed ring goes round them and the old house,
+  labelled "the old lord's lands", and a red "?" stands by the house.
 
 **2. "Do you know how my family came to be kings?"**
 - **Picture:** inside the carriage. The king turns to the prince, and the
@@ -236,6 +276,22 @@ the tapestry, he is a woven robin.
   kings between.
 - **Taps:** the princess mouths "long, long ago…" along with him **(extra)**;
   the prince leans in.
+- **As drawn:** Part Four's carriage inside (its page 18): the red padded
+  walls, the purple velvet seats, and the lamp lit. Through the middle
+  window go stumps and mud under the setting sun, whose light comes
+  slanting in gold across the carriage; through the far one is the bare
+  mountain. The king, on the left, leans in to ask, hands on his knees,
+  his mouth open and his eyes on the prince. The princess, in the middle,
+  smiles with her eyes shut. The prince, on the right, has turned to the
+  king to listen. The robin stands on the far window's curtain rail. Tap
+  the princess: her mouth opens and closes, "long, long ago…". Tap the
+  prince: he leans in, "how?". The second picture: three gold medallions
+  along the top for the first, second and third kings, woven as in the
+  tale and facing on along the line, with a sack, a coin and an open book;
+  arrows between them; then a dotted line down the side and back along
+  the bottom, with five little crowns on it, "and many more", to a fourth
+  medallion: the king today, drawn the book's way. The third king is the
+  old one, with his books.
 
 ### The first king: pages 3 to 5 (border: reeds, then sheaves)
 

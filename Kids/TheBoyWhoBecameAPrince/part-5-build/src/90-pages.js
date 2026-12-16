@@ -25,11 +25,13 @@ const PAGES = [
 
   /* ---- the carriage at sunset ---- */
   // page 1
-  { text: 'At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, their lord must be missing.', theme: 'autumn', margin: 'away', vig: () => vigSketch('All Close to the House', 501),
-    note: 'The carriage in the low golden light, the king gazing out at stumps and muddy fields, and the old lord’s flag missing from its pole in the distance. Beside it, the map, with the three troubles on the road marked, all close to the old lord’s house.' },
+  { text: 'At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, their lord must be missing.', theme: 'autumn', margin: 'away', art: p5Page1, vig: p5Vig1, robin: [1104, 724, .9, true],
+    taps: { hmm1: tapHmm1, clink1: tapClink1 },
+    note: 'The golden carriage in the low evening light, with its lamps lit. The sun is going down behind it, and long shadows stretch ahead along the road. At the front window the king looks out, quiet and a little worried, at stumps and muddy fields with the sunset in their puddles, and a broken fence. Far off, at the foot of the bare mountain, stands the old lord’s house, its windows dark and logs heaped against its walls, and its flagpole empty. Beside it, Part Four’s map of the north: the farm, the windmill and the field, ringed in red and numbered one, two, three, and a dashed ring round them and the old house, labelled “the old lord’s lands”, with a red question mark by the house.' },
   // page 2
-  { text: '“Do you know how my family came to be kings?” he asked the prince.', theme: 'twilight', margin: 'away', vig: () => vigSketch('The Line of Kings', 502),
-    note: 'Inside the carriage, the king turning to the prince, and the princess smiling because she has heard this story many times. Beside it, the line of kings, from the first king down to this one.' },
+  { text: '“Do you know how my family came to be kings?” he asked the prince.', theme: 'royal', margin: 'away', art: p5Page2, vig: p5Vig2, robin: [1100, 66, 1, true],
+    taps: { mouth2: tapMouth2, lean2: tapLean2 },
+    note: 'Inside the carriage, as in Part Four: red padded walls, purple velvet seats, and a lamp lit. Gold light from the setting sun comes slanting in through the window, where stumps and mud go by; through the far window is the bare mountain. The king leans in to ask, his mouth open, his eyes on the prince. The princess, between them, smiles with her eyes shut: she has heard this story many, many times. The prince turns to the king, listening. Beside it, the line of kings: three gold medallions in a row for the first, second and third kings, woven as in the tale, with a sack of grain, a coin and a book; then a dotted line of little crowns, “and many more”, back along the bottom to the king today.' },
 
   /* ---- the first king (the tale, long ago) ---- */
   // page 3
