@@ -144,10 +144,12 @@ const PAGES = [
     taps: { shrug426: tapShrug426, roll426: tapRoll426, wait426: tapWait426 },
     note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
   // page 27
-  { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Even a lion?”', theme: 'manor', margin: 'stand', vig: () => vigSketch('A Lion and a Cat', 427),
+  { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Even a lion?”', theme: 'manor', margin: 'stand', art: p4Page27, vig: p4Vig27, robin: [1130, 206, 1, true],
+    taps: { puff427: tapPuff427, polite427: tapPolite427, tip427: tapTip427 },
     note: 'Boots sitting politely, his tail curled round his boots, and the enormous ogre puffing out his chest.' },
   // page 28
-  { text: 'ROAR! In a puff of smoke, the ogre became an enormous lion, and Boots shot straight up the curtains.', shout: 'ROAR!', theme: 'manor', margin: 'away', vig: () => vigSketch('How High Can a Cat Jump?', 428),
+  { text: 'ROAR! In a puff of smoke, the ogre became an enormous lion, and Boots shot straight up the curtains.', shout: 'ROAR!', theme: 'manor', margin: 'away', art: p4Page28, vig: p4Vig28, cls: 'pre428', onShow: start428, robin: [1130, 206, 1, true],
+    taps: { roar428: tapRoar428, sway428: tapSway428, smoke428: tapSmoke428, coat428: tapCoat428 },
     note: 'A huge lion with a thin moustache in the middle of the room, the ogre’s coat and tiny hat on the floor, and Boots clinging to the curtain rail with his fur on end.' },
   // page 29
   { text: '“Very good,” said Boots, climbing down, “but I bet you can’t turn into something tiny, like a mouse.”', theme: 'manor', margin: 'stand', vig: () => vigSketch('A Mouse and a Paw', 429),

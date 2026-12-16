@@ -123,11 +123,17 @@ function p4Vig21() {
 }
 
 /* ---------- page 22 ---------- */
-// His head from the side, facing left, roaring. The middle of his skull at
-// 0,0; the same size as ogreHead.
-function ogreRoarSide4() {
-  const S = OGRE.skin, L = OGRE.light, D = OGRE.shade;
+// His head from the side, facing left. The middle of his skull at 0,0; the
+// same size as ogreHead. o.mouth: 'roar', or else shut in a smug smile, looking
+// down his nose.
+function ogreSideHead4(o = {}) {
+  const S = OGRE.skin, L = OGRE.light, D = OGRE.shade, roar = o.mouth === 'roar';
   let s = '';
+  if (!roar) {
+    // the jaw, shut, with one tusk up over his lip and the little beard
+    s += pth('M-70 14 C-84 34 -88 58 -76 78 C-58 98 -8 102 34 88 C70 74 86 40 78 2Z', S, 3.2) + pth('M-76 66 C-56 90 10 90 48 66 C66 54 72 40 74 24 C76 66 40 90 0 94 C-40 98 -70 88 -76 66Z', D, 0, 'none', { opacity: .4 });
+    s += pth('M-78 82 L-92 112 L-54 94Z', SELLER_INK, 1.8);
+  } else {
   // the far ear, and inside of his mouth
   s += pth('M-70 12 L10 18 L26 52 L-4 92 L-62 92 C-40 70 -44 40 -70 12Z', '#5a1f22', 3);
   s += pth('M-50 84 C-44 58 -14 50 8 62 C10 76 -2 90 -20 94 L-52 94Z', '#c8656a', 2);
@@ -136,18 +142,21 @@ function ogreRoarSide4() {
   s += pth('M30 30 C30 62 14 84 -14 88 C-34 90 -56 86 -70 80 C-80 90 -78 108 -62 116 C-30 128 22 126 52 104 C80 84 88 40 76 0 L40 0Z', S, 3.2);
   s += pth('M-60 112 C-28 120 18 118 46 98 C62 86 72 66 74 40 C64 66 50 82 24 92 C0 102 -40 106 -66 98Z', D, 0, 'none', { opacity: .4 });
   s += pth('M-66 84 C-72 64 -66 50 -56 42 C-52 56 -46 70 -44 86Z', '#f4ecd2', 2.2) + pth('M-28 88 l6 -12 l7 12Z M-8 86 l5 -10 l7 8Z', '#f4ecd2', 1.8);
+  }
   // the skull: a very small forehead, a ridge of brow, and the upper lip curled up
   s += pth('M82 20 C88 -26 76 -66 40 -84 C18 -94 -12 -92 -28 -82 C-44 -74 -52 -62 -58 -50 C-74 -46 -78 -34 -68 -26 C-66 -20 -66 -12 -70 -4 C-84 2 -92 14 -84 24 C-70 32 -54 22 -38 24 C-16 28 0 34 14 44 C28 54 44 52 56 44Z', S, 3.2);
   s += pth('M30 -80 C58 -66 72 -36 72 -4 C60 -30 48 -56 30 -80Z', L, 0, 'none', { opacity: .55 });
-  for (const x of [-74, -56, -34, -14]) s += pth(`M${x - 6} ${x < -60 ? 24 : 23} L${x} ${x === -56 ? 42 : 37} L${x + 7} ${x < -60 ? 24 : 25}Z`, '#f4ecd2', 1.8);
+  if (roar) for (const x of [-74, -56, -34, -14]) s += pth(`M${x - 6} ${x < -60 ? 24 : 23} L${x} ${x === -56 ? 42 : 37} L${x + 7} ${x < -60 ? 24 : 25}Z`, '#f4ecd2', 1.8);
+  else s += pth('M-66 20 C-52 32 -30 44 4 40 C18 38 26 30 28 20', 'none', 3.6) + pth('M28 20 q7 -2 10 -8', 'none', 2.6) + pth('M-58 40 C-60 24 -56 10 -48 2 C-44 14 -42 28 -42 42Z', '#f4ecd2', 2.2);
   // creases from the roar
-  s += pth('M-44 8 C-30 2 -16 6 -6 20 M-50 -8 q10 -6 18 -2 M24 48 q10 -2 14 -12', 'none', 2.2, D);
+  s += pth(roar ? 'M-44 8 C-30 2 -16 6 -6 20 M-50 -8 q10 -6 18 -2 M24 48 q10 -2 14 -12' : 'M30 34 q12 4 18 14 M-50 -8 q10 -6 18 -2', 'none', 2.2, D);
   for (const [x, y, r] of [[34, -26, 4.5], [22, 22, 3.6], [56, 64, 5], [4, -64, 4]]) s += circ(x, y, r, L, 1.5, D);
   // the little pointed beard
-  s += pth('M-70 108 L-84 138 L-46 118Z', SELLER_INK, 1.8);
+  if (roar) s += pth('M-70 108 L-84 138 L-46 118Z', SELLER_INK, 1.8);
   // eye and brow
-  s += ell(-34, -30, 12.5, 12, '#f3edc8', 2.4) + circ(-39, -30, 5, INK, 0, 'none') + circ(-37.4, -32, 1.6, '#fff', 0, 'none') + pth('M-46 -18 q12 8 24 2', 'none', 1.8, D);
-  s += pth('M-62 -36 Q-38 -44 -8 -62', 'none', 10, SELLER_INK);
+  if (roar) s += ell(-34, -30, 12.5, 12, '#f3edc8', 2.4) + circ(-39, -30, 5, INK, 0, 'none') + circ(-37.4, -32, 1.6, '#fff', 0, 'none') + pth('M-46 -18 q12 8 24 2', 'none', 1.8, D);
+  else s += ell(-34, -30, 12.5, 12, '#f3edc8', 2.4) + circ(-40, -25, 5, INK, 0, 'none') + circ(-38.6, -27, 1.6, '#fff', 0, 'none') + pth('M-49 -29 Q-34 -50 -20 -29 Q-34 -34 -49 -29Z', D, 2) + pth('M-44 -16 q10 6 20 0', 'none', 1.8, D);
+  s += pth(roar ? 'M-62 -36 Q-38 -44 -8 -62' : 'M-60 -50 Q-40 -66 -10 -54', 'none', roar ? 10 : 9, SELLER_INK);
   // moustache, its curl blown back; then the nose
   s += pth('M-74 12 C-54 2 -34 14 -14 4 C0 -4 2 -18 -8 -20 C-16 -20 -16 -10 -10 -9', 'none', 6, SELLER_INK);
   s += circ(-76, -8, 21, OGRE.nose, 3) + ell(-82, -16, 6, 4, 'rgba(255,255,255,.4)', 0, 'none') + pth('M-70 6 q6 2 9 -4', 'none', 2.2, '#7d544e');
@@ -156,6 +165,7 @@ function ogreRoarSide4() {
   s += `<g class="ear422">${pth('M34 -22 C54 -50 96 -62 132 -50 L118 -40 L130 -28 C110 -6 72 10 42 8 C30 2 28 -12 34 -22Z', S, 3) + pth('M48 -16 C62 -34 88 -44 108 -42 C98 -26 72 -8 52 -4Z', OGRE.nose, 0, 'none', { opacity: .7 }) + pth('M50 -8 l16 -10 M52 -5 l20 -6', 'none', 2, SELLER_INK)}</g>`;
   return s + `<g class="hat422">${g('translate(8,-92) rotate(14)', sellerHatOnly(21))}</g>`;
 }
+const ogreRoarSide4 = () => ogreSideHead4({ mouth: 'roar' });
 // Page 22: “Where is the lord of this house?” asked Boots. The ogre laughed.
 // “He was clever, but he wasn’t strong. One roar, and away he ran!” Up
 // beside the portrait. Boots has climbed on to the table and points to it; and
