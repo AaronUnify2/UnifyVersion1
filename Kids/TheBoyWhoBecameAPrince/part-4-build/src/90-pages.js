@@ -136,10 +136,12 @@ const PAGES = [
     taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
     note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
   // page 25
-  { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'stand', vig: () => vigSketch('Two Ways to Harvest a Forest', 425),
+  { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'stand', art: p4Page25, vig: p4Vig25, robin: [402, 577, 1, true],
+    taps: { chop425: tapChop425, proud425: tapProud425, sill425: tapSill425 },
     note: 'Over the ogre’s shoulder, out of the big window: the woodlot, nothing but stumps, and the axes working their way up the mountain.' },
   // page 26
-  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('Trees Left', 426),
+  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'sitBoots', art: p4Page26, vig: p4Vig26, robin: [1160, 570, 1, true],
+    taps: { shrug426: tapShrug426, roll426: tapRoll426, wait426: tapWait426 },
     note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
   // page 27
   { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Even a lion?”', theme: 'manor', margin: 'stand', vig: () => vigSketch('A Lion and a Cat', 427),

@@ -61,14 +61,18 @@ function ogreHand(x, y, side, kind) {
   let s = '';
   if (kind === 'point') s += limb(`M${f(x)} ${f(y - 4)} L${f(x + side * 56)} ${f(y - 16)}`, 19, S) + ell(x + side * 60, y - 18, 6, 5, OGRE.nail, 1.3);
   if (kind === 'claw') for (const [dx, dy] of [[-30, -38], [-11, -50], [12, -50], [32, -36]]) s += limb(`M${f(x + dx * .5)} ${f(y - 12)} L${f(x + dx)} ${f(y + dy)}`, 17, S) + ell(x + dx * 1.08, y + dy - 6, 5, 7, OGRE.nail, 1.2);
-  if (kind === 'open') for (const [dx, dy] of [[26, -22], [38, -8], [42, 8], [34, 22]]) s += limb(`M${f(x + side * 8)} ${f(y + dy * .4)} L${f(x + side * dx)} ${f(y + dy - 6)}`, 15, S);
+  // palm up, with nothing in it: the fingers spread out to the side
+  if (kind === 'open') {
+    for (const [dx, dy] of [[46, -40], [66, -24], [72, -4], [62, 14]]) s += limb(`M${f(x + side * 10)} ${f(y + dy * .2)} L${f(x + side * dx)} ${f(y + dy)}`, 18, S) + ell(x + side * (dx + 5), y + dy - 3, 6, 5, OGRE.nail, 1.2);
+    s += limb(`M${f(x - side * 14)} ${f(y - 8)} L${f(x - side * 22)} ${f(y - 38)}`, 18, S) + ell(x, y, 37, 26, S, 3) + ell(x + side * 10, y - 1, 24, 18, S, 0, 'none');
+    return s + pth(`M${f(x - 20)} ${f(y - 4)} q20 13 42 -2 M${f(x - side * 12)} ${f(y - 16)} q${f(side * 8)} 10 ${f(side * 4)} 24`, 'none', 2, OGRE.shade);
+  }
   s += circ(x, y, 31, S, 3);
   if (kind === 'fist' || !kind || kind === 'point') {
     for (let i = 0; i < (kind === 'point' ? 3 : 4); i++) s += ell(x + side * (4 - i * 2) - 20 + i * 13, y + 15 + (i === 0 || i === 3 ? -3 : 0), 8.5, 12, S, 2.2);
     s += limb(`M${f(x - side * 22)} ${f(y - 8)} L${f(x - side * 2)} ${f(y + 2)}`, 15, S);
   }
   if (kind === 'claw') s += circ(x, y - 8, 24, S, 0, 'none') + pth(`M${f(x - 16)} ${f(y - 2)} q16 12 32 -2 M${f(x - 12)} ${f(y + 10)} q12 6 24 0`, 'none', 1.8, OGRE.shade) + limb(`M${f(x - side * 24)} ${f(y + 4)} L${f(x - side * 42)} ${f(y - 14)}`, 15, S) + circ(x - side * 16, y + 4, 12, S, 0, 'none');
-  if (kind === 'open') s += limb(`M${f(x - side * 8)} ${f(y - 14)} L${f(x - side * 2)} ${f(y - 42)}`, 15, S) + pth(`M${f(x - 12)} ${f(y + 2)} q12 8 24 0`, 'none', 1.8, OGRE.shade);
   return s;
 }
 
@@ -209,7 +213,7 @@ function ogre(o = {}) {
   }
   if (o.behindHead) s += o.behindHead;
   // an arm held across his chest goes in front of him; the rest go at his sides
-  s += ogreArm(-1, arms.L) + ogreArm(1, arms.R);
+  s += `<g class="ogrearm">${ogreArm(-1, arms.L)}</g><g class="ogrearm">${ogreArm(1, arms.R)}</g>`;
   s += g('translate(0,-470)', `<g class="ogrehead">${ogreHead(o)}</g>`);
   return s;
 }

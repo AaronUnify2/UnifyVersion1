@@ -341,12 +341,14 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** over the ogre's shoulder, through the big window. Stumps in every direction, then axes climbing the mountain. The rain is just clearing far off.
 - **Second:** "Two Ways to Harvest a Forest", Part Three's page 24, run on for more years.
 - **Taps:** "chop, chop" and a tree falls; the ogre points harder.
+- **As drawn:** the window is thrown wide open, and Boots has jumped up on to the sill to see. The chart runs to years 1, 2, 5 and 10: one log a year and always four trees, against four logs once and never any more.
 
 **26. The shrug**
 
 - **Picture:** dead centre and very still. The ogre shrugs among his coins, with the bare mountain framed behind his head like a question. The quietest page in the house.
 - **Second:** "Trees Left". Columns of little trees, fewer each year, and at the end a lone stump with a "?".
 - **Taps:** the ogre shrugs; a coin slides off the heap, and nobody picks it up.
+- **As drawn:** mountain, ogre and Boots in one line down the middle, with Boots seen from behind, waiting for an answer.
 
 **27. "Even a lion?"**
 
