@@ -47,12 +47,14 @@ const P5_SAIL = {
 // The ship in two layers, so people can stand on board between them:
 // back (the rigging, the mast, the lookout's basket, the sail and the
 // streamer) and front (the hull, the castles, the rudder and the anchor).
-// o: id (for its clip paths), sail ('full' | 'slack'), sailClass and
-// penClass (classes for the sail and the streamer, for the taps), and
-// lookout (drawn in the basket, between the mast and the basket's front),
-// behind (drawn behind the sail, such as a rope hauled from the yard).
+// o: id (for its clip paths), sail ('full' | 'slack' | 'furled', rolled
+// up along the yard, in harbour), sailClass and penClass (classes for the
+// sail and the streamer, for the taps), and lookout (drawn in the basket,
+// between the mast and the basket's front), behind (drawn behind the
+// sail, such as a rope hauled from the yard), noAnchor (leave the anchor
+// out, for a page that draws its own).
 function p5Ship(o) {
-  const M = P5S.mast, full = o.sail !== 'slack';
+  const M = P5S.mast, furled = o.sail === 'furled', full = o.sail !== 'slack' && !furled;
   let back = '';
   // the shrouds, from high on the mast down to the rail, and the stays to
   // the bow and the stern
@@ -71,7 +73,14 @@ function p5Ship(o) {
     : tpShape(`M${M + 4} ${P5S.top + 4} C${M + 12} ${P5S.top + 26} ${M + 2} ${P5S.top + 44} ${M + 10} ${P5S.top + 66} L${M + 2} ${P5S.top + 60} L${M - 2} ${P5S.top + 72} C${M - 8} ${P5S.top + 48} ${M + 4} ${P5S.top + 28} ${M - 4} ${P5S.top + 6}Z`, 'madder', 'c', 2.4);
   back += `<g class="${o.penClass || ''}">${pen}</g>`;
   // the yard, and the sail: stripes of white and woad, and the king's
-  // crown in gold on a white roundel
+  // crown in gold on a white roundel; or, in harbour, the sail rolled up
+  // tight along the yard and tied
+  if (furled) {
+    let roll = tpShape('M-188 -398 C-190 -380 -176 -370 -160 -372 C-60 -366 40 -366 132 -372 C150 -370 160 -380 150 -398Z', 'snow', 'a', 3);
+    for (const x of [-120, -40, 40, 110]) roll += pth(`M${x} -394 C${x + 14} -386 ${x + 14} -378 ${x + 6} -370`, 'none', 7, TP.woad[0]);
+    for (const x of [-150, -84, -2, 76, 128]) roll += tpLimb(`M${x} -402 L${x + 4} -368`, 2.6, 'oat1');
+    back += `<g class="${o.sailClass || ''}">${roll}</g>` + tpLimb(`M-196 ${P5S.yard} L156 ${P5S.yard}`, 8, 'walnut');
+  }
   const S = P5_SAIL[full ? 'full' : 'slack'];
   let stripes = '';
   for (let i = 0; i < 9; i++) stripes += rct(-254 + i * 52, -420, 52, 240, tpFill(i % 2 ? 'woad' : 'snow', i % 2 ? 'c' : 'a'), 0, 'none');
@@ -86,8 +95,10 @@ function p5Ship(o) {
   const ry = full ? -300 : -302;
   sail += circ(M, ry, 38, tpFill('snow', 'b'), 3, TP.ink);
   sail += tpShape(`M${M - 24} ${ry + 14} L${M - 26} ${ry - 16} L${M - 13} ${ry - 2} L${M} ${ry - 22} L${M + 13} ${ry - 2} L${M + 26} ${ry - 16} L${M + 24} ${ry + 14}Z`, 'weld', 'c', 2.6);
-  back += `<g class="${o.sailClass || ''}">${sail}</g>`;
-  back += tpLimb(`M-196 ${P5S.yard} L156 ${P5S.yard}`, 8, 'walnut');
+  if (!furled) {
+    back += `<g class="${o.sailClass || ''}">${sail}</g>`;
+    back += tpLimb(`M-196 ${P5S.yard} L156 ${P5S.yard}`, 8, 'walnut');
+  }
 
   let front = '';
   // the rudder, hung on the stern post
@@ -114,7 +125,7 @@ function p5Ship(o) {
   };
   front += castle(-266, -142, -92, -86) + castle(154, 288, -84, -104);
   // the anchor, hanging at the bow
-  front += tpLimb('M232 -84 L232 -72', 3, 'oat1') + p5TpAnchor(232, -16, 1);
+  if (!o.noAnchor) front += tpLimb('M232 -84 L232 -72', 3, 'oat1') + p5TpAnchor(232, -16, 1);
   return { back, front };
 }
 // An iron anchor: the ring at the top and the crown, with its two curved

@@ -15,11 +15,11 @@
 //     hairStyle ('shaggy'),
 //     thin (a narrower body), ragged (a torn hem), fur (a dye, for a
 //     shaggy cape over the shoulders), stripes (a dye, for a sailor's
-//     striped top).
+//     striped top), specs (little round spectacles).
 // o: arms ('down' | 'carry' | 'haul' | 'lift' | 'pick' | 'point' | 'give' |
 //    'dig' | 'creep' | 'shush' | 'clutch' | 'rub' | 'bite' | 'windup' |
 //    'show' | 'beckon' | 'push' | 'stamp' | 'stamped' | 'wave' | 'wave2' |
-//    'chin' | 'skyward' | 'payout'), stride (0 standing, 1 a
+//    'chin' | 'skyward' | 'payout' | 'read'), stride (0 standing, 1 a
 //    long step), lean (degrees forward), crouch (0 to 1, bending low),
 //    tiptoe (the back heel up), kneel (down on the back knee, the front
 //    knee up), bend (degrees forward at the waist), eyes
@@ -78,7 +78,9 @@ function tpArms(sp, arms = 'down') {
     skyward: [[18, sy + 44, 34, sy + 60], [32, sy + 4, 56, sy - 34]],
     // the far hand the same, the near one held out in front at the chest,
     // letting a rope run out through it
-    payout: [[18, sy + 44, 34, sy + 60], [26, sy + 30, 54, sy + 30]]
+    payout: [[18, sy + 44, 34, sy + 60], [26, sy + 30, 54, sy + 30]],
+    // both hands up in front of the chest, holding a book open to read
+    read: [[16, sy + 40, 34, sy + 36], [22, sy + 42, 44, sy + 34]]
   }[arms];
   return { S, far: POSE[0], near: POSE[1] };
 }
@@ -250,6 +252,12 @@ function tpHead(sp, cx, cy, r, o = {}) {
     s += pth(`M${f(cx + r * .22)} ${f(cy - r * .5)} Q${f(cx + r * .46)} ${f(cy - r * .66)} ${f(cx + r * .7)} ${f(cy - r * .5)}`, 'none', 2.4, TP.ink);
   } else if (o.eyes === 'shut') s += pth(`M${f(cx + r * .34)} ${f(cy - r * .1)} Q${f(cx + r * .5)} ${f(cy + r * .02)} ${f(cx + r * .66)} ${f(cy - r * .1)}`, 'none', 2.6, TP.ink);
   else s += circ(cx + r * .5, cy - r * .12, r * .13, TP.ink, 0, 'none');
+  if (sp.specs) {
+    // little round spectacles: a lens over the eye, a bridge to the nose,
+    // and an arm back to the ear
+    s += circ(cx + r * .52, cy - r * .12, r * .26, TP.snow[0], 2.2, TP.ink, { 'fill-opacity': .45 });
+    s += pth(`M${f(cx + r * .78)} ${f(cy - r * .16)} L${f(cx + r * .9)} ${f(cy - r * .2)} M${f(cx + r * .26)} ${f(cy - r * .14)} L${f(cx - r * .2)} ${f(cy - r * .06)}`, 'none', 2, TP.ink);
+  }
   const m = o.mouth || 'line';
   if (m === 'o') s += circ(cx + r * .72, cy + r * .5, r * .12, TP.ink, 0, 'none');
   else if (m === 'sad') s += pth(`M${f(cx + r * .48)} ${f(cy + r * .58)} Q${f(cx + r * .66)} ${f(cy + r * .42)} ${f(cx + r * .84)} ${f(cy + r * .56)}`, 'none', 2.6, TP.ink);

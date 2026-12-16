@@ -5,9 +5,9 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 17, with their taps and second pictures, all on `main`.
+pages 3 to 19, with their taps and second pictures, all on `main`.
 Aaron will review them all together once every page is drawn. Next,
-pages 18 and 19. The margin Boots is still the stand-in paw prints.
+pages 20 and 21. The margin Boots is still the stand-in paw prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -191,13 +191,14 @@ Four), and the old lord's portrait (Part Four).
 | **The first king** | 4–5, then 2 and 22 | Stout and strong, sleeves rolled up, a short brown beard and a plain iron band for a crown. Walnut brown and weld yellow. He holds a sack of grain. |
 | **The second king** | 6–12, then 2 and 22 | Tall, with a square red beard and a crown of little towers, like the walls. Madder red. He holds a coin. |
 | **The third king, young** | 14–18 | Slim, with no beard, quick and curious. Woad blue, with the same crown in gold. He holds a spyglass, then a compass. |
-| **The third king, older** | 19–21, then 2 and 22 | The same blue, the same crown, a long grey beard and little spectacles. He holds a book. |
+| **The third king, older** | 19–21, then 2 and 22 | The same blue, the same crown, a long grey beard and little spectacles. He holds a book. As drawn: white hair, a long white beard and round spectacles (`TP_KING3_OLD`, the young king with those three changes). |
 | **The first people** | 3–4 | Plain tunics, sticks for digging. |
 | **The raiders** | 5–12 | Thin, hungry and shaggy in furs, with big eyes and empty sacks: hungry rather than wicked, sneaky rather than scary. The one who kneels on page 12 keeps his furs. |
 | **The smiths** | 9 | Leather aprons, one at the bellows, one with the hammer. |
 | **The sailors** | 14–18 | Striped tops and caps; a few always dozing. |
+| **The builders** | 19 | As drawn: a mason with a short beard, a white cap, an oat tunic, a brown apron and rolled sleeves (`TP_MASON`), with a hammer and chisel; the man hauling on the rope is one of the townsfolk. |
 | **People of the far-off lands** | 17 | Invented lands, each with its own hills, houses and clothes. Gentle, with no real country copied or made fun of. As drawn: a miller with a square beard, a weld cap, an oat apron and rolled sleeves; a farmer in a weld gown and a red kerchief, with a spade; and a forester with a long red beard, a walnut cap and rolled sleeves (`TP_MILLER`, `TP_DITCHER`, `TP_FORESTER`). |
-| **Animals** | Throughout | Dolphins, fish, a seagull, ducks on the lake, and friendly farm animals peering out of crates on page 18 (goats, geese, a donkey), but no carp. |
+| **Animals** | Throughout | Dolphins, fish, a seagull, ducks on the lake, and friendly farm animals peering out of crates on page 18 (goats, geese, a donkey), but no carp. As drawn: a goat and a goose in slatted crates on the quay, and a donkey looking over the ship's side, who pulls the cart of books on page 19. |
 
 The colours match Part Two's King's Arms (red and blue, "a crown for
 leading, a book for knowing"): the second king is red, and the third, with
@@ -547,6 +548,26 @@ the tapestry, he is a woven robin.
   - an arrow and "heavy goes low, so the ship stays steady".
 - **Taps:** the anchor: SPLOOSH, a startled fish leaps and the ship stops
   (from the Doc).
+- **As drawn:** the ship (pages 14 to 16's, now with her sail rolled up
+  on the yard) tied up at a stone quay, the bay and a green bank behind
+  her with cottages and people waving. Her deck is piled high with crates,
+  some open with books in them, and the donkey looks over the side. A
+  sailor carries a crate down the gangplank above his head, and the
+  lookout waves from the top of the mast. On the quay, from the left: a
+  woman, a child pointing and a man waving; the goat and the goose in
+  their crates; sacks of seeds, one open; crates of books; and the young
+  king holding a pile of books. The robin sits on the post the ship is
+  tied to, and the border is waves. Tap the anchor: it drops from the
+  bow, the rope runs out, "SPLOOSH!", a startled fish leaps over the
+  splash, and the ripples spread. Tap the goat and the goose (added, a
+  small one): they stretch up out of their crates, "maa!", "honk!". The
+  second picture, "Inside the Ship", is the ship cut through: hammocks
+  under the deck (one sailor asleep, "z z"), barrels on the middle deck,
+  and two rows of crates of books low in the hold, each labelled; under
+  it, two little ships seen from the front, one tipping over with its
+  load up high ("wobbly", with a curved arrow) and one upright with its
+  load down low ("steady"), and between them "heavy goes low, so the ship
+  stays steady".
 
 **19. The tower**
 - **Picture:** the tower going up in the middle of the walls, beside the old
@@ -555,6 +576,27 @@ the tapestry, he is a woven robin.
   the middle, the Great Lake, and farms and noble houses reaching the
   mountains. It now matches Part Two's map.
 - **Taps:** a mason's hammer goes "tap, tap"; a book flaps open.
+- **As drawn:** inside the town walls (page 7's, with a corner tower and
+  its red flag), the old grain store on the left with ivy up its wall, and
+  in the middle the tall round tower, its stone shaft with slit windows
+  and a door, a room on top with one great arch, and a roof still bare
+  rafters. In the arch the third king, older from here on, reads a book
+  among shelves and piles of books. A hoist beam with a pulley sticks out
+  from the room: a man hauls on the rope and a crate of books rises.
+  Right of the tower, a wooden scaffold with two ladders, and the mason
+  at the top chiselling the stone; further right the donkey and a cart of
+  crates. The robin sits on the end of the store's hoist beam, and the
+  border is books. Tap the mason: his hammer goes up and down, "tap,
+  tap!", and chips of stone fly. Tap the room: the top book on a pile
+  opens and shuts like wings, "flap, flap!", and ends open. The second
+  picture, "The Tower at the Centre", is the map's fourth stage: the
+  tower in the middle of the walls, the Great Lake below it, six new
+  noble houses with their flags, and farms filling the land up to the
+  mountains, with the labels "the tower", "the Great Lake" and "farms up
+  to the mountains". The tower is drawn by `tpTallTower` in
+  `part-5-build/src/46-home.js`: with `building: true` it has the bare
+  rafters, and without it a finished blue roof with a gold ball and a
+  pennant, ready for pages 20 and 21.
 
 **20. The wisest of all**
 - **Picture:** four scenes left to right: the third king mending a mill,

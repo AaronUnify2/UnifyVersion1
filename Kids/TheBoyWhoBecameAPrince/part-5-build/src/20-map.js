@@ -14,8 +14,13 @@
                        and the first lords' and ladies' houses on the
                        hills, each flying its flag and joined to the town
                        by a thin golden chain
-   Later stages (the lake, the tower, the golden chains everywhere) are
-   added as their pages are drawn.
+     stage 3, page 19: the Great Lake filling the old quarry, with the
+                       river running out of it; the tower in the middle
+                       of the walls, beside the old store; farms all the
+                       way to the mountains, and more lords' and ladies'
+                       houses
+   Later stages (the golden chains everywhere) are added as their pages
+   are drawn.
    ===================================================================== */
 
 // Part Two's map is 1200 × 800; this one sits in the second picture's
@@ -134,6 +139,29 @@ function p5MapChain(x0, y0, x1, y1) {
 // The first lords' and ladies' houses on the hills, with their flags'
 // colours (the two given on page 12 are the red and the blue).
 const P5_HALLS = [[372, 214, '#b03a2c'], [1040, 404, '#2d5a87'], [872, 660, '#d4a22a'], [520, 690, '#62804a']];
+// The lords' and ladies' houses that came after, by page 19.
+const P5_HALLS2 = [[930, 300, '#7da2c5'], [1124, 372, '#d9806b'], [1110, 640, '#e6b422'], [430, 600, '#6a4327'], [792, 238, '#a6b97c'], [960, 770, '#b03a2c']];
+// The Great Lake, where the quarry was, as in Part Two (MAP.lake and
+// MAP_LAKE): its middle, and how far it reaches.
+const P5_LAKE = { c: [676, 694], rx: 112, ry: 46 };
+function p5LakeShore() {
+  const pts = [];
+  for (let i = 0; i < 72; i++) {
+    const a = i / 72 * Math.PI * 2, wob = 1 + .05 * Math.sin(3 * a + .7) + .035 * Math.sin(5 * a + 2);
+    pts.push(p5M(P5_LAKE.c[0] + P5_LAKE.rx * Math.cos(a) * wob, P5_LAKE.c[1] + P5_LAKE.ry * Math.sin(a) * wob));
+  }
+  return pts;
+}
+// The king's tall tower, for the map: a round shaft, the library room on
+// top, a blue roof and the king's red flag. Foot at (x, y), in the
+// sheet's units.
+function p5MapTower(x, y, isNew) {
+  return pth(`M${f(x - 5)} ${f(y)} L${f(x - 4)} ${f(y - 30)} L${f(x + 4)} ${f(y - 30)} L${f(x + 5)} ${f(y)}Z`, p5Ink(isNew, '#e9dfc6'), 1.4, SEPIA) +
+    pth(`M${f(x - 7)} ${f(y - 30)} L${f(x - 7)} ${f(y - 40)} L${f(x + 7)} ${f(y - 40)} L${f(x + 7)} ${f(y - 30)}Z`, p5Ink(isNew, '#e9dfc6'), 1.4, SEPIA) +
+    rct(x - 3, y - 38, 6, 6, isNew ? '#ffcf6a' : 'none', 1, SEPIA) +
+    pth(`M${f(x - 9)} ${f(y - 40)} L${f(x)} ${f(y - 54)} L${f(x + 9)} ${f(y - 40)}Z`, p5Ink(isNew, '#56708c'), 1.4, SEPIA) +
+    ln(x, y - 54, x, y - 64, SEPIA, 1.2) + pth(`M${f(x)} ${f(y - 64)} L${f(x + 11)} ${f(y - 61)} L${f(x)} ${f(y - 58)}Z`, p5Ink(isNew, '#b03a2c'), 1, SEPIA);
+}
 
 // The frame round the map, and the compass in the corner, the same on
 // every stage.
@@ -156,13 +184,24 @@ function p5KingdomMap(stage) {
   const at = n => stage === n;
   let s = `<clipPath id="p5mapclip"><rect x="${P5M.x}" y="${P5M.y}" width="520" height="${f(800 * P5M.k)}"/></clipPath><g clip-path="url(#p5mapclip)">`;
   // the land, there from the start
-  s += p5MapForest(at(0)) + p5MapHills(at(0)) + p5MapMountains(at(0)) + p5MapRiver(at(0), true);
+  s += p5MapForest(at(0)) + p5MapHills(at(0)) + p5MapMountains(at(0)) + p5MapRiver(at(0), stage < 3);
   // the first people's huts by the river
   for (const [x, y] of [[704, 468], [730, 500], [708, 532]]) s += p5MapHut(...p5M(x, y), at(0), .9);
-  if (stage >= 1) {
+  if (stage >= 3) {
+    // the Great Lake, filling the old quarry: the river now runs out of it
+    const shore = p5LakeShore(), d = smooth(shore, true);
+    s += pth(d, '#6a9fd0', 2, SEPIA);
+    for (const [x, y] of [[640, 690], [700, 706], [676, 674], [724, 684]]) {
+      const [rx, ry] = p5M(x, y);
+      s += pth(`M${f(rx - 6)} ${f(ry)} q3 -2 6 0 q3 2 6 0`, 'none', 1.2, '#2f5f8f');
+    }
+  }
+  if (stage >= 1 && stage < 3) {
     // the quarry, a little notch cut into the southern hills by the springs
     const [qx, qy] = p5M(640, 708);
     s += pth(`M${f(qx - 12)} ${f(qy - 8)} L${f(qx - 8)} ${f(qy + 6)} L${f(qx + 8)} ${f(qy + 6)} L${f(qx + 12)} ${f(qy - 8)}Z`, at(1) ? '#d9c9a4' : 'none', 1.6, SEPIA) + ln(qx - 7, qy - 1, qx + 7, qy - 1, SEPIA, 1);
+  }
+  if (stage >= 1) {
     // hungry huts on every hill, each with an arrow to the store
     const [sx, sy] = p5M(...P5_STORE);
     for (const [x, y] of P5_HUNGRY) {
@@ -199,6 +238,36 @@ function p5KingdomMap(stage) {
       s += p5MapHall(x, y, flag, at(2));
     }
   }
+  if (stage >= 3) {
+    // farms everywhere now, all the way up to the mountains: little fields
+    // wherever there is open land (not in the forest, the river, the lake,
+    // the town, or on top of anything already there)
+    const r = rng(519), cols = ['#e8cc6a', '#a9c27a', '#b58d5c', '#d9b860', '#c9d68a'];
+    const segDist = (px, py, pts) => {
+      let best = 1e9;
+      for (let i = 1; i < pts.length; i++) {
+        const [ax, ay] = pts[i - 1], [bx, by] = pts[i], dx = bx - ax, dy = by - ay;
+        const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+        best = Math.min(best, Math.hypot(px - ax - dx * t, py - ay - dy * t));
+      }
+      return best;
+    };
+    const taken = P5_HALLS.concat(P5_HALLS2).map(([x, y]) => [x, y - 10, 40]).concat(P5_HUNGRY.map(([x, y]) => [x, y - 4, 34]));
+    for (const [x, y, w] of [[480, 760, 90], [580, 724, 80], [800, 740, 96], [930, 700, 84], [1060, 750, 90], [960, 470, 70], [1080, 520, 80], [1010, 420, 60], [300, 168, 60], [720, 270, 66], [850, 268, 56]]) taken.push([x, y - w * .3, w * .75]);
+    for (let gy = 206; gy < 790; gy += 30) for (let gx = 20 + (gy % 60 ? 18 : 0); gx < 1190; gx += 40) {
+      const mx = gx + (r() - .5) * 14, my = gy + (r() - .5) * 10;
+      const forest = my > 290 && mx < 345 + (my - 300) * .16 + Math.sin(my * .045) * 16;
+      const wall = ((mx - P5_WALLS.c[0]) / P5_WALLS.rx) ** 2 + ((my - P5_WALLS.c[1]) / P5_WALLS.ry) ** 2;
+      const lake = ((mx - P5_LAKE.c[0]) / (P5_LAKE.rx + 26)) ** 2 + ((my - P5_LAKE.c[1]) / (P5_LAKE.ry + 22)) ** 2 < 1;
+      if (forest || lake || wall < 4.2 || my < 236 && mx < 600 || segDist(mx, my, P5_RIVER) < 30 || segDist(mx, my, P5_CREEK) < 20 || taken.some(([tx, ty, tr]) => Math.hypot(mx - tx, my - ty) < tr)) { r(); r(); continue; }
+      const [x, y] = p5M(mx, my), rot = f((r() - .5) * 50), c = cols[Math.floor(r() * cols.length)];
+      s += g(`translate(${f(x)},${f(y)}) rotate(${rot})`, rct(-8, -5.5, 16, 11, p5Ink(at(3), c), 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
+    }
+    // more lords' and ladies' houses
+    for (const [mx, my, flag] of P5_HALLS2) s += p5MapHall(...p5M(mx, my), flag, at(3));
+    // the tower, in the middle of the walls, just beside the old store
+    s += p5MapTower(...p5M(674, 508), at(3));
+  }
   s += '</g>' + p5MapFrame();
   // the names: only what this page is about
   if (at(0)) {
@@ -211,6 +280,12 @@ function p5KingdomMap(stage) {
     const [sx, sy] = p5M(...P5_STORE);
     s += p5MapLabel(sx - 22, sy + 6, 'the store', 22, 'end') + p5MapLabel(548, 362, 'hungry homes', 22, 'end');
     s += p5MapLabel(...p5M(640, 762), 'quarry', 20, 'middle');
+  }
+  if (at(3)) {
+    const [tx, ty] = p5M(674, 508), [lx, ly] = p5M(...P5_LAKE.c);
+    s += p5MapLabel(tx + 12, ty - 52, 'the tower', 22, 'start');
+    s += p5MapLabel(lx, ly + 8, 'the Great Lake', 20, 'middle');
+    s += p5MapLabel(...p5M(1100, 214), 'farms up to the mountains', 18, 'end');
   }
   if (at(2)) {
     const [cx, cy] = p5M(...P5_WALLS.c);
@@ -238,4 +313,10 @@ function p5Vig5() {
 // town by a thin golden chain: the golden chain beginning.
 function p5Vig12() {
   return vigSheet('The Golden Chain Begins', 512, 30) + p5KingdomMap(2);
+}
+// Beside page 19: the tower in the middle of the walls, the Great Lake
+// where the quarry was, and farms and lords' and ladies' houses all the
+// way to the mountains. It now matches Part Two's map.
+function p5Vig19() {
+  return vigSheet('The Tower at the Centre', 519, 30) + p5KingdomMap(3);
 }
