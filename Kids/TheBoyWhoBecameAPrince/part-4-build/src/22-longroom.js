@@ -8,7 +8,7 @@
    o.light: 'rain' (a grey, wet afternoon), 'clear' (the rain is over) or
    'gold' (the low evening sun pouring in); o.view: what is outside, drawn
    in the picture's own coordinates; o.behind: anything that stands between
-   the table and the wall; o.noTable, o.noCoins, o.noBooks; o.portrait: options
+   the table and the wall; o.noTable, o.noCoins, o.noBooks, o.noPortrait; o.portrait: options
    for lordPortrait; o.swing: how it hangs (-8, crooked).
    ===================================================================== */
 const ROOM = { floor: 566, win: [116, 92, 300, 400], rail: 70, portrait: [640, 92, 168], table: [520, 1092, 520], hearth: [910, 1150], books: [452, 712] };
@@ -69,7 +69,7 @@ function longRoom(o = {}) {
   s += rct(hx - 34, F - 4, hx1 - hx + 68, 22, '#a3967f', 2.8);
   // ---- the portrait ----
   const [px, py, pw] = ROOM.portrait;
-  s += `<g class="portrait">${g(`translate(${px},${py}) rotate(${o.swing === undefined ? -8 : o.swing})`, lordPortrait(pw, o.portrait || {}))}</g>`;
+  if (!o.noPortrait) s += `<g class="portrait">${g(`translate(${px},${py}) rotate(${o.swing === undefined ? -8 : o.swing})`, lordPortrait(pw, o.portrait || {}))}</g>`;
   // ---- the curtains: rail, rings, and two long falls of faded teal ----
   s += `<g class="curtains">${longCurtains(gold, dim)}</g>`;
   if (o.behind) s += o.behind;

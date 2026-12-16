@@ -327,12 +327,14 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** close on Boots, ears going back. Most of the page is the inset: the old lord behind a haystack, red to the ears, with the palace tiny and far away.
 - **Second:** "Who Do You Ask?", Part Two's staircase, with a dashed face and a "?" on the old lord's step.
 - **Taps:** he peeps out and ducks down; Boots's ears twitch.
+- **As drawn:** the ogre looms over Boots and points into the round picture as he tells it. The old lord is hugging the letter to the king that he never sent: the same letter that lies on the books on page 24.
 
 **24. "I know best!"**
 
 - **Picture:** from floor level, so the soles of the ogre's feet are the biggest things on the page. They rest on a stack of unopened books with the unsent letter on top. Boots stands beside the stack, reading the spines.
 - **Second:** "The Broken Step". The same staircase with a clear gap at the ogre's step. Gold links come down from the king and stop there, and the lands below are grey.
 - **Taps:** the books (gag); the ogre thumps his chest.
+- **As drawn:** the books have their names on their backs, and they are the very things this part is about: "All About Trees", "Rain and Rivers", "Mills and Cogs", "Good Farming", "Roads and Bridges" and, half hidden by the letter, "The King's Law". A book slides out and goes back for now; the gag comes last.
 
 **25. Every tree in the woodlot**
 

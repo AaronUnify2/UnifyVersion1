@@ -128,10 +128,12 @@ const PAGES = [
     taps: { frame422: tapFrame422, ran422: tapRan422, roar422: tapRoar422, ask422: tapAsk422 },
     note: 'The ogre roaring at the old lord’s crooked portrait, and in a round picture the old lord hurrying off down the road, clutching his books.' },
   // page 23
-  { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'stand', vig: () => vigSketch('Who Do You Ask?', 423),
+  { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'stand', art: p4Page23, vig: p4Vig23, robin: [1000, 78, 1, true],
+    taps: { duck423: tapDuck423, flat423: tapFlat423, heh423: tapHeh423 },
     note: 'Boots, ears going back; and, big in a round picture, the old lord behind a haystack, red to the ears, with the king’s palace small and far away.' },
   // page 24
-  { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('The Broken Step', 424),
+  { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'sitBoots', art: p4Page24, vig: p4Vig24, robin: [1060, 333, 1, true],
+    taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
     note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
   // page 25
   { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'stand', vig: () => vigSketch('Two Ways to Harvest a Forest', 425),

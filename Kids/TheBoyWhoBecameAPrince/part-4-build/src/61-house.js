@@ -2,9 +2,9 @@
 OGRE_ARMS.brace = [[268, -412], [262, -540], 'claw'];
 // The long room from Boots's height: the floor a thin strip, the wall going
 // up and up, and the beams of the ceiling running out over our heads.
-function lowRoom421() {
-  const dx = 60, dy = 128, vx = 600, vy = 700;
-  let s = g(`translate(${dx},${dy})`, longRoom({ light: 'rain', noTable: true, noBooks: true }));
+function lowRoom421(light = 'rain', dx = 60) {
+  const dy = 128, vx = 600, vy = 700;
+  let s = g(`translate(${dx},${dy})`, longRoom({ light, noTable: true, noBooks: true }));
   // the ceiling boards
   const out = (x, y0, y1) => vx + (x - vx) * (vy - y1) / (vy - y0);
   s += rct(-10, -10, 1220, 120, '#4a3c33', 0, 'none');
