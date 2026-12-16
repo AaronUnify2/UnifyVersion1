@@ -42,8 +42,10 @@ function p4Page19() {
   s += pth('M556 576 L644 576 L690 740 L510 740Z', '#cdb98a', 2.2, '#9a8658');
   // garden wall and gates
   s += pth('M-10 742 C300 734 900 734 1210 742 L1210 810 L-10 810Z', '#a7a26a', 2.2, '#6f6c40') + pth('M498 742 L702 742 L790 812 L410 812Z', '#d8c596', 2.2, '#9a8658');
+  // Boots on the far side of the gate, going and coming back: only in the joke
+  s += `<g class="in419"><g class="path419">${ell(0, 0, 36, 5, 'rgba(40,30,10,.3)', 0, 'none')}<g class="sway419"><g class="back419">${g('scale(1.18)', bootsBehind4())}</g><g class="front419">${bootsUp('stand', { eyes: 'wide' })}</g></g></g></g>`;
   s += g('translate(600,744) scale(1.12)', manorGate({ reach: 620 }));
-  s += `<g data-tap="sign419" data-px="600" data-py="560">${rct(512, 572, 180, 150, 'transparent', 0, 'none')}${g('translate(609,634) scale(1.12)', keepOutSign())}</g>`;
+  s += `<g data-tap="sign419" data-px="600" data-py="560">${rct(512, 572, 180, 150, 'transparent', 0, 'none')}${g('translate(609,634) scale(1.12)', keepOutSign().replace('class="keepout"', 'class="keepout sign419"'))}</g>`;
   // what is left of the flowers by the gate, trodden flat
   for (const [x, y, c, d] of [[392, 776, '#d9534a', 1], [424, 792, '#f0c04a', -1], [366, 794, '#f4ecd6', 1], [716, 778, '#8d6bb0', 1], [744, 796, '#f0c04a', 1], [926, 762, '#d9534a', -1], [970, 758, '#f4ecd6', 1]])
     s += pth(`M${x} ${y} q${d * 8} -15 ${d * 24} -9 M${x} ${y} q${-d * 8} -8 ${-d * 15} -3`, 'none', 3.2, '#4f6130', { 'stroke-linecap': 'round' }) + g(`translate(${x + d * 28},${y - 6})`, [0, 72, 144, 216, 288].map(a => g(`rotate(${a})`, ell(0, -6, 3.8, 5, c, 1.4))).join('') + circ(0, 0, 3.2, '#f6d24a', 1));
@@ -59,7 +61,9 @@ function p4Page19() {
   for (let i = 0; i < 12; i++) s += g(`translate(${f(968 + r() * 190)},${f(780 + r() * 22)}) rotate(${f(r() * 180)})`, rct(-7, -3, 14, 6, '#e3c08a', 1.3, SEPIA));
   // Boots, marching up to it, with his prints behind him
   s += bootPrints4([[1010, 776, 1, -78], [972, 784, 1, -80], [934, 776, 1, -78], [898, 784, 1, -80]]);
-  s += ell(826, 788, 44, 7, 'rgba(40,30,10,.35)', 0, 'none') + `<g data-tap="boots419" data-px="820" data-py="610">${rct(764, 604, 124, 190, 'transparent', 0, 'none')}${g('translate(824,788) scale(-1.16,1.16)', `<g class="strut419">${bootsUp('march', { eyes: 'bright', altEyes: 'squint' })}</g>`)}</g>`;
+  const at = d => g('translate(824,788) scale(-1.16,1.16)', d);
+  s += `<g class="gone419"><g class="go419">${ell(826, 788, 44, 7, 'rgba(40,30,10,.35)', 0, 'none')}<g data-tap="boots419" data-px="820" data-py="610">${rct(764, 604, 124, 190, 'transparent', 0, 'none')}<g class="duck419">` +
+    `<g class="walkA419">${at(`<g class="strut419"><g class="tilt419">${bootsUp('march', { eyes: 'bright' })}</g><g class="look419">${bootsUp('march', { eyes: 'wide' })}</g></g>`)}</g><g class="walkB419">${at(bootsUp('marchB', { eyes: 'bright' }))}</g><g class="reach419">${at(bootsUp('reach', { eyes: 'bright' }))}</g></g></g></g></g>`;
   // through the window
   const cx = 128, cy = 140, R = 112, k = .43;
   s += pth(`M273 365 L${cx + 10} ${cy + R} M367 365 L${cx + R - 5} ${cy + 36}`, 'none', 5, INK) + pth(`M273 365 L${cx + 10} ${cy + R} M367 365 L${cx + R - 5} ${cy + 36}`, 'none', 2.4, '#e9c766');
@@ -67,9 +71,19 @@ function p4Page19() {
   s += circ(cx, cy, R + 5, 'none', 11, GOLD) + circ(cx, cy, R + 11, 'none', 2, INK) + circ(cx, cy, R - 1, 'none', 2, INK) + '</g>';
   return s;
 }
+// The first joke. The sign creaks; Boots reads it, strolls in under the gate
+// all the same, and then comes back, because he can't leave it crooked. The
+// times are in gags.py. A tap while it is playing is ignored.
 function tapSign419(c) {
-  c.once(c.el, 'creaking419', 2400);
+  if (c.pg.classList.contains('gag419')) return;
   c.pop(600, 570, 'creeeak…', 38);
+  if (reduceMotion.matches) return;
+  c.once(c.pg, 'gag419', 6650);
+  c.pop(812, 590, 'hmm?', 38, 750);
+  c.pop(592, 486, 'la la la…', 38, 2450);
+  c.pop(690, 566, 'oh!', 42, 3400);
+  c.pop(770, 600, 'there.', 38, 4800);
+  c.pop(600, 570, 'creeeak…', 38, 5850);
 }
 function tapPeer419(c) {
   c.once(c.el, 'tipping419', 2200);

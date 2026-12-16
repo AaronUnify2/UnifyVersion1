@@ -301,7 +301,7 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** straight on from the gate. A handsome old manor is half buried in logs, its flowerbeds trampled and its KEEP OUT sign crooked. An empty flagpole stands by the door, which Part Five needs. Boots is on the path, tail high. Through a window: muddy boots on a polished table, and the crooked portrait.
 - **Second:** "Boots Gets There First". Page 1's map again, with the paw prints at the house and the carriage still at the field.
 - **Taps:** the sign (gag); the portrait tips; a log rolls off the pile.
-- **As drawn:** the window is a round gold picture, top left. The boots on the table are the foreman's own, left standing in mud (`muddyBoots4()`). The sign only creaks for now; its gag comes last.
+- **As drawn:** the window is a round gold picture, top left. The boots on the table are the foreman's own, left standing in mud (`muddyBoots4()`). The joke is in, and lasts 6.6 seconds: he ducks under the gate and is halfway to the door (seen from behind, over the top of the gate) before the sign bothers him too much. With reduced motion on, the sign only says "creeeak…".
 
 **20. The very same sneaky seller**
 
