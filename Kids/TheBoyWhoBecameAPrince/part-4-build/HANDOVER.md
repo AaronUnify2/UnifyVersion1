@@ -25,7 +25,6 @@ cover and the five gags. Then Aaron reads it through with his son.
 | Pages 27 and 28 | Done and sent to Aaron. He said to carry on |
 | Pages 29 and 30 | Done and sent to Aaron. He said to carry on |
 | Page 31 and the end page | Done and sent to Aaron. He hasn't commented yet |
-| Page 31 | Words and layout only. Each shows its picture note as a sketch |
 | Cover, Autumn page | Sketches |
 | On the live site | Nothing. Part Four is only on the branch `part-4` |
 
