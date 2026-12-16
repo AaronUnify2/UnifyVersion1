@@ -1,8 +1,8 @@
 # Part Four, "The Road North": handover
 
 For the Claude taking over as chief animator of Part Four. Written on
-15 December 2026, with pages 1 to 30 drawn (the whole road, and the ogre's house as far as the mouse)
-and only page 31 still to do, then the gags, the cover, the Autumn page and the end page.
+15 December 2026, with all 31 story pages and the end page drawn. Still to do: the Autumn page, the
+cover and the five gags. Then Aaron reads it through with his son.
 
 ## 1. Where things stand
 
@@ -23,14 +23,15 @@ and only page 31 still to do, then the gags, the cover, the Autumn page and the 
 | Pages 23 and 24 | Done and sent to Aaron. He said to carry on |
 | Pages 25 and 26 | Done and sent to Aaron. He said to carry on |
 | Pages 27 and 28 | Done and sent to Aaron. He said to carry on |
-| Pages 29 and 30 | Done and sent to Aaron. He hasn't commented yet |
+| Pages 29 and 30 | Done and sent to Aaron. He said to carry on |
+| Page 31 and the end page | Done and sent to Aaron. He hasn't commented yet |
 | Page 31 | Words and layout only. Each shows its picture note as a sketch |
-| Cover, Autumn page, end page | Sketches |
+| Cover, Autumn page | Sketches |
 | On the live site | Nothing. Part Four is only on the branch `part-4` |
 
 **No handover is needed for now.** Aaron decided on 15 December that the same
 Claude carries on, since it can push here itself. This file is kept up to date
-in case that changes. **Next: page 31 and the end page.** Aaron wants every page drawn before he reads it through with his son.
+in case that changes. **Next: the Autumn page and the cover, then the gags.** Aaron wants every page drawn before he reads it through with his son.
 
 - The branch is **`part-4`**. `main` goes live within a minute or two of a
   push, so nothing unfinished goes there.
@@ -173,6 +174,7 @@ second picture you borrow. Part Three's drawings are already there to call.
 | `muddyBoots4`, `bootsBehind4`, pose `coin420` | The foreman's boots on the table; Boots from behind | 19, 20, 31 |
 | `p4Staircase`, `goldChain4`, `unsentLetter4`, `hayHeap4`, `bigBooks424`, `ogreSole4`, `bootsEarsBack4`, `lowRoom421(light, dx)` | Part Two's staircase with any third step; a golden chain; the letter to the king; a haycock; the books with their names; the sole of his foot; Boots cross; the room from the floor | 21, 23, 24 |
 | `PLACE427`, `ogreSide4`, `ogreSideHead4`, `bootsSitSide4`, `bootsCling4`, `ogreClothes4`, `clawMarks4`, `floorSmoke4`, `tinyCat4` | Where everything stands from page 27 on; the ogre and Boots from the side; Boots up the curtain; the empty coat and hat; claw marks; smoke | 27 to 31 |
+| `bootsLick4`, `hatMarket4`, `hatMountain4`, `eveningSky4`, `manorGate({ open: true })` | Boots licking a paw, in his boots; the hat pictures; the evening sky; the gate open and broken | 20, 31, end |
 | `bootsDangle4`, pose `dangle4` | Boots hanging by one paw | 29 |
 | `ogreBack4`, `cutView425`, `logHeap4` | The ogre from behind; the cut-down woodlot and mountain; logs end on | 25 |
 | `ogreRoarSide4`, `ogreArmAt`, `bigPuff4`, `runningLord4`, `BLOWN_LORD` | The ogre's head from the side, roaring; his arm from anywhere; a puff of smoke; the old lord running | 21, 22, 29 |
@@ -241,7 +243,7 @@ the same angle.
 
 ## 9. Waiting on Aaron
 
-1. The go-ahead for page 31 and the end page.
+1. The go-ahead for the Autumn page and the cover.
 2. When Part Four should go live. He wants every page drawn first.
 3. Part Three's end page will need a link to Part Four, and the contents page
    a link in place of "coming soon". (The "seven parts" wording is done: it

@@ -93,8 +93,8 @@ function p4Vig27() {
 
 /* ---------- page 28 ---------- */
 // What the ogre leaves on the floor: his long coat in a heap, his belt, and
-// his hat, still no bigger than it ever was. Its foot at 0,0, about 250 wide.
-function ogreClothes4() {
+// (unless o.noHat) his hat, still no bigger than it ever was. Its foot at 0,0, about 250 wide.
+function ogreClothes4(o = {}) {
   const P = SELLER_PLUM, D = '#2c2033';
   let s = ell(0, 2, 140, 12, 'rgba(40,25,15,.28)', 0, 'none');
   s += pth(`M-128 0 C-136 -18 -112 -34 -92 -30 C-84 -54 -46 -66 -22 -56 C4 -76 52 -70 64 -48 C92 -54 124 -32 120 -14 C134 -10 136 2 122 4${tornEdge(122, 4, -128, 2, 9, 9)}Z`, P, 3);
@@ -102,7 +102,7 @@ function ogreClothes4() {
   s += pth('M-60 -42 C-48 -56 -18 -60 -4 -50 C-14 -38 -42 -32 -60 -42Z', OGRE.shirt, 2.2) + pth('M-70 -38 L-46 -58 L-34 -44 L-56 -30Z', '#5c4569', 2.2);
   s += pth('M70 -30 C92 -36 120 -22 136 -6 C140 2 130 4 126 -2 C112 -16 92 -24 72 -18Z', '#5a3a24', 2.2) + g('translate(72,-24) rotate(-8)', rct(-9, -10, 18, 20, GOLD, 2, INK, { rx: 3 }));
   for (const [x, y] of [[-92, -10], [98, -4]]) s += circ(x, y, 5, GOLD, 1.6);
-  return s + g('translate(26,-66) rotate(-7)', sellerHatOnly(21));
+  return o.noHat ? s : s + g('translate(26,-66) rotate(-7)', sellerHatOnly(21));
 }
 // A ring of fur standing on end, round an ellipse: n spikes of length L.
 function spiky4(cx, cy, rx, ry, n, L, seed, col, sw) {

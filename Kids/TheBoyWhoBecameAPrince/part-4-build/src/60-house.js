@@ -165,6 +165,15 @@ function tapEars420(c) {
   c.pop(300, 400, 'prrp?', 38);
 }
 
+// The places he has been seen in, each about 170 wide round 0,0, with his hat
+// ringed in red.
+const hatHim4 = (k, x, y, o) => g(`translate(${x},${y}) scale(${k})`, person(SELLER, o));
+const hatRing4 = (x, y) => ell(x, y, 30, 25, 'none', 4.4, '#c0302a');
+// the market, where he sold a whole pile for one coin
+const hatMarket4 = () => rct(-90, -90, 180, 160, '#bfe0ee', 0, 'none') + rct(-90, 30, 180, 60, '#d9c79a', 1.6, SEPIA) + boardHeap(6, 54, 74, 6, 10, 2001) + hatHim4(.37, -36, 64, { arms: { L: 'down', R: 'gesture' }, face: SELLER_FACE }) + hatRing4(-36, -46);
+// the mountain, where he pointed at the next tree
+const hatMountain4 = () => rct(-90, -90, 180, 160, '#cfe6f2', 0, 'none') + pth('M-90 70 L-90 0 L-30 -50 L20 -20 L90 -70 L90 70Z', '#a796ab', 1.8, '#5a5270') + pth('M-90 70 L-90 30 Q0 -6 90 14 L90 70Z', '#c9ab78', 1.8, '#8a6a3c') + fir(-52, 40, 92) + stump(66, 58, 10) + stump(-14, 64, 9) + hatHim4(.37, 34, 64, { arms: { L: 'point', R: 'down' }, face: SELLER_FACE }) + hatRing4(34, -46);
+
 // Page 20, beside the words: seen that hat before? The three places, pinned
 // up and joined with red string, and in each of them the same tall hat,
 // ringed in red.
@@ -172,12 +181,7 @@ function p4Vig20() {
   let s = vigSheet('Seen That Hat Before?', 420, 32);
   s += rct(34, 96, 532, 374, '#c99f68', 3, SEPIA, { rx: 6 }) + rct(34, 96, 532, 374, 'url(#hatchFine)', 0, 'none', { opacity: .2 }) + rct(44, 106, 512, 354, 'none', 1.6, '#9a7440', { rx: 4 });
   const card = (x, y, w, h, rot, inner, label, id) => g(`translate(${x},${y}) rotate(${rot})`, rct(-w / 2 + 4, -h / 2 + 5, w, h, 'rgba(60,35,10,.3)', 0, 'none') + rct(-w / 2, -h / 2, w, h, '#fffaf0', 2, SEPIA) + `<clipPath id="hat4${id}"><rect x="${-w / 2 + 8}" y="${-h / 2 + 8}" width="${w - 16}" height="${h - 44}"/></clipPath><g clip-path="url(#hat4${id})">${inner}</g>` + rct(-w / 2 + 8, -h / 2 + 8, w - 16, h - 44, 'none', 1.8, SEPIA) + note(0, h / 2 - 12, label, 25, 'middle'));
-  const him = (k, x, y, o) => g(`translate(${x},${y}) scale(${k})`, person(SELLER, o));
-  const ring = (x, y) => ell(x, y, 30, 25, 'none', 4.4, '#c0302a');
-  // the market, where he sold a whole pile for one coin
-  const market = rct(-90, -90, 180, 160, '#bfe0ee', 0, 'none') + rct(-90, 30, 180, 60, '#d9c79a', 1.6, SEPIA) + boardHeap(6, 54, 74, 6, 10, 2001) + him(.37, -36, 64, { arms: { L: 'down', R: 'gesture' }, face: SELLER_FACE }) + ring(-36, -46);
-  // the mountain, where he pointed at the next tree
-  const mountain = rct(-90, -90, 180, 160, '#cfe6f2', 0, 'none') + pth('M-90 70 L-90 0 L-30 -50 L20 -20 L90 -70 L90 70Z', '#a796ab', 1.8, '#5a5270') + pth('M-90 70 L-90 30 Q0 -6 90 14 L90 70Z', '#c9ab78', 1.8, '#8a6a3c') + fir(-52, 40, 92) + stump(66, 58, 10) + stump(-14, 64, 9) + him(.37, 34, 64, { arms: { L: 'point', R: 'down' }, face: SELLER_FACE }) + ring(34, -46);
+  const him = hatHim4, ring = hatRing4, market = hatMarket4(), mountain = hatMountain4();
   // and this house
   const house = rct(-90, -90, 180, 160, '#8f8270', 0, 'none') + rct(-90, 24, 180, 60, '#65503f', 1.6, SEPIA) + him(.38, 4, 80, { arms: { L: 'hold', R: 'twirl' }, face: SELLER_FACE }) + rct(-80, 34, 160, 12, '#95603a', 1.8, SEPIA) + coinStack(-52, 36, 7, 12, false) + coinStack(-26, 36, 4, 12, true) + coinStack(54, 36, 8, 12, false) + ring(4, -33);
   s += card(134, 208, 170, 176, -4, market, 'the market', 'a') + card(466, 208, 170, 176, 4, mountain, 'the mountain', 'b') + card(300, 366, 166, 180, 1, house, 'this house', 'c');

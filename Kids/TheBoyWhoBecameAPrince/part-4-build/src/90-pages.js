@@ -160,9 +160,11 @@ const PAGES = [
     taps: { bow430: tapBow430, eyes430: tapEyes430, twitch430: tapTwitch430 },
     note: 'A little grey mouse with a thin moustache in the middle of a great empty floor, very pleased with itself, and Boots’s eyes going wide.' },
   // page 31
-  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', vig: () => vigSketch('The House’s Troubles', 431),
+  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', art: p4Page31, vig: p4Vig31, robin: [1120, 206, 1, true],
+    taps: { lick431: tapLick431, hat431: tapHat431, dust431: tapDust431 },
     note: 'The long room again, empty and golden: Boots sitting on the ogre’s coat and hat, licking his paw.' },
-  { kind: 'end', theme: 'twilight', margin: 'stand', vig: () => vigSketch('One Hat, Four Times', 432),
+  { kind: 'end', theme: 'twilight', margin: 'stand', art: p4EndScene, vig: p4VigEnd, robin: [691, 448, .9, false],
+    taps: { coachE4: tapCoachE4, sailsE4: tapSailsE4, purrE4: tapPurrE4 },
     note: 'Boots settled on the doorstep in the golden evening, the KEEP OUT sign gone, and the carriage’s lamps a speck far down the road.' }
 ];
 PAGES.forEach((p, i) => p.n = i);

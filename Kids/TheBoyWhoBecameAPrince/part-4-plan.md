@@ -383,10 +383,11 @@ Plum, dusty brown and coin gold. The room starts gloomy, with rain at the window
 - **Picture:** page 20's angle again, but now the room is empty, golden and peaceful. Boots sits on the coat and hat, licking a paw. The portrait is still crooked, because the king looks up at it in Part Five.
 - **Second:** "The House's Troubles": muddy floor, broken gate, too many logs, ogre. Only "ogre" is crossed out.
 - **Taps:** Boots or the empty hat (gag); dust twinkles in the light.
+- **As drawn:** there are still claw marks all the way up the curtain. The list beside the words has tick boxes, and only the ogre's is ticked.
 
 ### End page
 
-"End of Part Four. Next: Part Five, The Tale of the Three Kings." Boots settles on the doorstep in the golden evening, the KEEP OUT sign gone, with the carriage's lamps a speck far down the road. The second picture is the seller's hat through the book: at the market, on the mountain, on the ogre, under the cat.
+"End of Part Four. Next: Part Five, The Tale of the Three Kings." Boots settles on the doorstep in the golden evening, the KEEP OUT sign gone, with the carriage's lamps a speck far down the road. The second picture is the seller's hat through the book: at the market, on the mountain, on the ogre, under the cat. As drawn, you can see the whole day from the step: the turnip farm with its lights on, the windmill, and the silver swales on the far hillside.
 
 ## The five gags
 
