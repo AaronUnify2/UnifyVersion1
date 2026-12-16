@@ -19,8 +19,11 @@
                        of the walls, beside the old store; farms all the
                        way to the mountains, and more lords' and ladies'
                        houses
-   Later stages (the golden chains everywhere) are added as their pages
-   are drawn.
+     stage 4, page 21: the golden chain everywhere: every farm to a wise
+                       neighbour, every neighbour to a lord's or lady's
+                       house, every house to the tower, with questions
+                       going up and answers coming down
+   Page 26's map (the old lord's link mended) is added when it is drawn.
    ===================================================================== */
 
 // Part Two's map is 1200 × 800; this one sits in the second picture's
@@ -126,13 +129,13 @@ function p5MapHall(x, y, flag, isNew) {
 }
 // A thin golden chain from (x0, y0) to (x1, y1): links one way, then the
 // other, all along.
-function p5MapChain(x0, y0, x1, y1) {
-  const d = Math.hypot(x1 - x0, y1 - y0), n = Math.floor(d / 7), a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+function p5MapChain(x0, y0, x1, y1, k = 1) {
+  const d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.floor(d / (7 * k))), a = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
   let s = '';
   for (let i = 0; i <= n; i++) {
     const t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-    s += i % 2 ? ell(x, y, 4.4, 2.4, 'none', 1.8, '#b8860b', { transform: `rotate(${f(a)} ${f(x)} ${f(y)})` })
-      : ln(x - Math.cos(a * Math.PI / 180) * 4, y - Math.sin(a * Math.PI / 180) * 4, x + Math.cos(a * Math.PI / 180) * 4, y + Math.sin(a * Math.PI / 180) * 4, '#e6b422', 2.6);
+    s += i % 2 ? ell(x, y, 4.4 * k, 2.4 * k, 'none', 1.8 * k, '#b8860b', { transform: `rotate(${f(a)} ${f(x)} ${f(y)})` })
+      : ln(x - Math.cos(a * Math.PI / 180) * 4 * k, y - Math.sin(a * Math.PI / 180) * 4 * k, x + Math.cos(a * Math.PI / 180) * 4 * k, y + Math.sin(a * Math.PI / 180) * 4 * k, '#e6b422', 2.6 * k);
   }
   return s;
 }
@@ -178,6 +181,137 @@ function p5MapLabel(x, y, text, size, anchor = 'start') {
   return note(x, y, text, size, anchor).replace('<text ', '<text paint-order="stroke" stroke="#f7edd3" stroke-width="7" stroke-linejoin="round" ');
 }
 
+// The farms by page 19: little fields wherever there is open land, all
+// the way up to the mountains (not in the forest, the river, the lake,
+// the town, or on top of anything already there). Each is { mx, my } in
+// the map's units, { x, y } in the sheet's, and its turn and colour.
+function p5MapFarms() {
+  const r = rng(519), cols = ['#e8cc6a', '#a9c27a', '#b58d5c', '#d9b860', '#c9d68a'], farms = [];
+  const taken = P5_HALLS.concat(P5_HALLS2).map(([x, y]) => [x, y - 10, 40]).concat(P5_HUNGRY.map(([x, y]) => [x, y - 4, 34]));
+  for (const [x, y, w] of [[480, 760, 90], [580, 724, 80], [800, 740, 96], [930, 700, 84], [1060, 750, 90], [960, 470, 70], [1080, 520, 80], [1010, 420, 60], [300, 168, 60], [720, 270, 66], [850, 268, 56]]) taken.push([x, y - w * .3, w * .75]);
+  for (let gy = 206; gy < 790; gy += 30) for (let gx = 20 + (gy % 60 ? 18 : 0); gx < 1190; gx += 40) {
+    const mx = gx + (r() - .5) * 14, my = gy + (r() - .5) * 10;
+    if (!p5MapOpen(mx, my) || taken.some(([tx, ty, tr]) => Math.hypot(mx - tx, my - ty) < tr)) { r(); r(); continue; }
+    const [x, y] = p5M(mx, my), rot = f((r() - .5) * 50), c = cols[Math.floor(r() * cols.length)];
+    farms.push({ mx, my, x, y, rot, c });
+  }
+  return farms;
+}
+// How far the point (px, py) is from a line through pts.
+function p5SegDist(px, py, pts) {
+  let best = 1e9;
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1], [bx, by] = pts[i], dx = bx - ax, dy = by - ay;
+    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+    best = Math.min(best, Math.hypot(px - ax - dx * t, py - ay - dy * t));
+  }
+  return best;
+}
+// Is (mx, my), in the map's units, open land for a farm: not in the
+// forest, the lake, the town, the river or the creek, nor under the
+// mountains?
+function p5MapOpen(mx, my) {
+  const forest = my > 290 && mx < 345 + (my - 300) * .16 + Math.sin(my * .045) * 16;
+  const wall = ((mx - P5_WALLS.c[0]) / P5_WALLS.rx) ** 2 + ((my - P5_WALLS.c[1]) / P5_WALLS.ry) ** 2;
+  const lake = ((mx - P5_LAKE.c[0]) / (P5_LAKE.rx + 26)) ** 2 + ((my - P5_LAKE.c[1]) / (P5_LAKE.ry + 22)) ** 2 < 1;
+  return !(forest || lake || wall < 4.2 || my < 236 && mx < 600 || p5SegDist(mx, my, P5_RIVER) < 30 || p5SegDist(mx, my, P5_CREEK) < 20);
+}
+
+// The wise neighbours, by page 21: the people everyone near them took
+// their hard questions to. In the map's units, each with the lord's or
+// lady's house it is chained to (its place in P5_HALLS, then P5_HALLS2).
+const P5_WISE = [[300, 284, 0], [385, 323, 0], [1113, 456, 1], [960, 643, 2], [874, 750, 2], [430, 692, 3], [579, 758, 3], [982, 347, 4], [854, 252, 4], [1060, 300, 5],
+  [1144, 723, 6], [1150, 560, 6], [382, 524, 7], [516, 627, 7], [822, 344, 8], [711, 277, 8], [1032, 716, 9]];
+// Where the tower stands, in the map's units.
+const P5_TOWER = [674, 508];
+
+// The golden chain everywhere, by page 21: every farm joined to its
+// nearest wise neighbour by a fine chain, every wise neighbour to the
+// nearest lord's or lady's house, and every house to the king's tower by
+// a big one. On a few links, a question goes up (a red "?") and on
+// others an answer comes back down (a scroll), each with an arrow the
+// way it is going.
+function p5MapGoldenChain() {
+  const halls = P5_HALLS.concat(P5_HALLS2), near = (pts, x, y) => pts.reduce((b, p) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(b[0] - x, b[1] - y) ? p : b);
+  const [tx, ty] = p5M(...P5_TOWER), tower = [tx, ty - 22];
+  // a link from a to b, stopping short of each end by ea and eb
+  const link = (a, b, ea, eb, k) => {
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d;
+    return p5MapChain(a[0] + ux * ea, a[1] + uy * ea, b[0] - ux * eb, b[1] - uy * eb, k);
+  };
+  let s = '';
+  // every farm to its wise neighbour, by a fine golden thread
+  for (const m of p5MapFarms()) {
+    const w = p5M(...near(P5_WISE, m.mx, m.my));
+    s += ln(m.x, m.y, w[0], w[1] - 6, '#d4a22a', 1.3);
+  }
+  // every wise neighbour to its lord or lady
+  for (const [mx, my, i] of P5_WISE) {
+    const w = p5M(mx, my), h = p5M(...halls[i]);
+    s += link([w[0], w[1] - 6], [h[0], h[1] - 10], 11, 13, .8);
+  }
+  // every lord's and lady's house to the king's tower
+  for (const [mx, my] of halls) {
+    const h = p5M(mx, my);
+    s += link([h[0], h[1] - 10], tower, 13, 22, 1.15);
+  }
+  // the houses and the tower again, in colour, on top of their chains;
+  // and the wise neighbours' cottages, each in a golden ring
+  for (const [mx, my, flag] of halls) s += p5MapHall(...p5M(mx, my), flag, true);
+  s += p5MapTower(tx, ty, true);
+  for (const [mx, my] of P5_WISE) {
+    const [x, y] = p5M(mx, my);
+    s += circ(x, y - 6, 12, '#fbf0c8', 1.8, '#b8860b') + p5MapHut(x, y, true, .9);
+  }
+  // questions going up, answers coming down
+  for (const [i, t, up] of P5_ASKS) {
+    const h = p5M(...halls[i]), hall = [h[0], h[1] - 10];
+    s += up ? p5MapAsk(hall, tower, t) : p5MapAnswer(tower, hall, t);
+  }
+  return s;
+}
+// Where the questions and answers are, on their way between a lord's or
+// lady's house and the tower: [the house, how far along, going up?]. Two
+// questions go up to the tower from houses in the west; two answers come
+// back down from it to houses in the east.
+const P5_ASKS = [[7, .55, true], [0, .5, true], [2, .55, false], [5, .62, false]];
+// A question on its way: a red "?" in a little white bubble, part way
+// from a to b, with a red arrow pointing on toward b.
+function p5MapAsk(a, b, t) {
+  const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+  return p5MapArrowHead(x, y, b, '#9e2b2f') + circ(x, y, 10, '#fbf6ea', 1.6, SEPIA) +
+    `<text x="${f(x)}" y="${f(y + 6.5)}" font-family="${HAND}" font-size="19" font-weight="bold" fill="#9e2b2f" text-anchor="middle">?</text>`;
+}
+// An answer on its way: a little scroll tied with red, part way from a to
+// b, with an arrow pointing on toward b.
+function p5MapAnswer(a, b, t) {
+  const x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+  return p5MapArrowHead(x, y, b, '#2d5a87') + p5MapScroll(x, y);
+}
+function p5MapScroll(x, y) {
+  return rct(x - 10, y - 5, 20, 10, '#fbf6ea', 1.5, SEPIA) + ell(x - 10, y, 2.8, 5, '#e9dcc0', 1.4, SEPIA) + ell(x + 10, y, 2.8, 5, '#e9dcc0', 1.4, SEPIA) + rct(x - 2, y - 5, 4, 10, '#9e2b2f', 0, 'none');
+}
+// A little arrow head, just beyond (x, y) on the way to b.
+function p5MapArrowHead(x, y, b, colour) {
+  const d = Math.hypot(b[0] - x, b[1] - y), ux = (b[0] - x) / d, uy = (b[1] - y) / d, cx = x + ux * 17, cy = y + uy * 17;
+  return pth(`M${f(cx + ux * 15)} ${f(cy + uy * 15)} L${f(cx - uy * 6.5)} ${f(cy + ux * 6.5)} L${f(cx + uy * 6.5)} ${f(cy - ux * 6.5)}Z`, colour, 1.2, SEPIA);
+}
+// The names on the golden chain map, and the key under it.
+function p5MapChainNames() {
+  const [tx, ty] = p5M(...P5_TOWER);
+  let s = p5MapLabel(tx + 12, ty - 52, 'the king', 22, 'start');
+  // in the forest, where there is room: a wise neighbour, and a lord's or
+  // lady's house, each with a line to the one it names
+  const [wx, wy] = p5M(382, 524), [hx, hy] = p5M(430, 600);
+  s += p5MapLabel(56, 300, 'wise neighbours', 18, 'start') + ln(176, 304, wx - 14, wy - 8, SEPIA, 1.4);
+  s += p5MapLabel(58, 376, 'lords and ladies', 18, 'start') + ln(190, 370, hx - 14, hy - 12, SEPIA, 1.4);
+  s += p5MapLabel(...p5M(1100, 214), 'every farm', 18, 'end');
+  // the key
+  s += p5MapAsk([66, 466], [96, 466], 0) + note(110, 472, 'a question, going up', 18);
+  s += p5MapAnswer([326, 466], [356, 466], 0) + note(370, 472, 'the answer, coming down', 18);
+  return s;
+}
+
 // The map at a stage. Returns the drawing for the second picture's sheet
 // (without the sheet itself).
 function p5KingdomMap(stage) {
@@ -190,10 +324,10 @@ function p5KingdomMap(stage) {
   if (stage >= 3) {
     // the Great Lake, filling the old quarry: the river now runs out of it
     const shore = p5LakeShore(), d = smooth(shore, true);
-    s += pth(d, '#6a9fd0', 2, SEPIA);
+    s += pth(d, p5Ink(at(3), '#6a9fd0'), 2, SEPIA);
     for (const [x, y] of [[640, 690], [700, 706], [676, 674], [724, 684]]) {
       const [rx, ry] = p5M(x, y);
-      s += pth(`M${f(rx - 6)} ${f(ry)} q3 -2 6 0 q3 2 6 0`, 'none', 1.2, '#2f5f8f');
+      s += pth(`M${f(rx - 6)} ${f(ry)} q3 -2 6 0 q3 2 6 0`, 'none', 1.2, at(3) ? '#2f5f8f' : SEPIA);
     }
   }
   if (stage >= 1 && stage < 3) {
@@ -239,35 +373,14 @@ function p5KingdomMap(stage) {
     }
   }
   if (stage >= 3) {
-    // farms everywhere now, all the way up to the mountains: little fields
-    // wherever there is open land (not in the forest, the river, the lake,
-    // the town, or on top of anything already there)
-    const r = rng(519), cols = ['#e8cc6a', '#a9c27a', '#b58d5c', '#d9b860', '#c9d68a'];
-    const segDist = (px, py, pts) => {
-      let best = 1e9;
-      for (let i = 1; i < pts.length; i++) {
-        const [ax, ay] = pts[i - 1], [bx, by] = pts[i], dx = bx - ax, dy = by - ay;
-        const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
-        best = Math.min(best, Math.hypot(px - ax - dx * t, py - ay - dy * t));
-      }
-      return best;
-    };
-    const taken = P5_HALLS.concat(P5_HALLS2).map(([x, y]) => [x, y - 10, 40]).concat(P5_HUNGRY.map(([x, y]) => [x, y - 4, 34]));
-    for (const [x, y, w] of [[480, 760, 90], [580, 724, 80], [800, 740, 96], [930, 700, 84], [1060, 750, 90], [960, 470, 70], [1080, 520, 80], [1010, 420, 60], [300, 168, 60], [720, 270, 66], [850, 268, 56]]) taken.push([x, y - w * .3, w * .75]);
-    for (let gy = 206; gy < 790; gy += 30) for (let gx = 20 + (gy % 60 ? 18 : 0); gx < 1190; gx += 40) {
-      const mx = gx + (r() - .5) * 14, my = gy + (r() - .5) * 10;
-      const forest = my > 290 && mx < 345 + (my - 300) * .16 + Math.sin(my * .045) * 16;
-      const wall = ((mx - P5_WALLS.c[0]) / P5_WALLS.rx) ** 2 + ((my - P5_WALLS.c[1]) / P5_WALLS.ry) ** 2;
-      const lake = ((mx - P5_LAKE.c[0]) / (P5_LAKE.rx + 26)) ** 2 + ((my - P5_LAKE.c[1]) / (P5_LAKE.ry + 22)) ** 2 < 1;
-      if (forest || lake || wall < 4.2 || my < 236 && mx < 600 || segDist(mx, my, P5_RIVER) < 30 || segDist(mx, my, P5_CREEK) < 20 || taken.some(([tx, ty, tr]) => Math.hypot(mx - tx, my - ty) < tr)) { r(); r(); continue; }
-      const [x, y] = p5M(mx, my), rot = f((r() - .5) * 50), c = cols[Math.floor(r() * cols.length)];
-      s += g(`translate(${f(x)},${f(y)}) rotate(${rot})`, rct(-8, -5.5, 16, 11, p5Ink(at(3), c), 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
-    }
+    // farms everywhere now, all the way up to the mountains
+    for (const m of p5MapFarms()) s += g(`translate(${f(m.x)},${f(m.y)}) rotate(${m.rot})`, rct(-8, -5.5, 16, 11, p5Ink(at(3), m.c), 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
     // more lords' and ladies' houses
     for (const [mx, my, flag] of P5_HALLS2) s += p5MapHall(...p5M(mx, my), flag, at(3));
     // the tower, in the middle of the walls, just beside the old store
     s += p5MapTower(...p5M(674, 508), at(3));
   }
+  if (stage >= 4) s += p5MapGoldenChain();
   s += '</g>' + p5MapFrame();
   // the names: only what this page is about
   if (at(0)) {
@@ -287,6 +400,7 @@ function p5KingdomMap(stage) {
     s += p5MapLabel(lx, ly + 8, 'the Great Lake', 20, 'middle');
     s += p5MapLabel(...p5M(1100, 214), 'farms up to the mountains', 18, 'end');
   }
+  if (at(4)) s += p5MapChainNames();
   if (at(2)) {
     const [cx, cy] = p5M(...P5_WALLS.c);
     s += p5MapLabel(cx + 4, cy - P5_WALLS.ry * P5M.k - 10, 'the walls', 20, 'middle');
@@ -319,4 +433,10 @@ function p5Vig12() {
 // way to the mountains. It now matches Part Two's map.
 function p5Vig19() {
   return vigSheet('The Tower at the Centre', 519, 30) + p5KingdomMap(3);
+}
+// Beside page 21: the golden chain everywhere: every farm to a wise
+// neighbour, every neighbour to a lord's or lady's house, and every house
+// to the king's tower, with questions going up and answers coming down.
+function p5Vig21() {
+  return vigSheet('The Golden Chain', 521, 30) + p5KingdomMap(4);
 }

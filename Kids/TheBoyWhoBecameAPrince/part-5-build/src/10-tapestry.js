@@ -102,6 +102,12 @@ function tpMotif(kind, i) {
   if (kind === 'waves') {
     return tpLine('M-22 4 C-14 -10 -6 -10 0 2 C6 14 14 14 22 0', 3) + pth('M-14 -2 C-10 -8 -6 -8 -4 -2', 'none', 2, TP.woad[1]);
   }
+  if (kind === 'chain') {
+    // three links of a golden chain: one lying flat, one on its edge, one flat
+    let s = '';
+    for (const x of [-15, 15]) s += ell(x, 0, 11, 7, 'none', 7, TP.ink) + ell(x, 0, 11, 7, 'none', 3.4, TP.weld[0]);
+    return s + pth('M-6 0 L6 0', 'none', 8, TP.ink) + pth('M-6 0 L6 0', 'none', 3.6, TP.weld[1]);
+  }
   if (kind === 'books') {
     const cols = ['madder', 'woad', 'sage'];
     return tpShape('M-18 16 L-18 -12 L-6 -12 L-6 16Z', cols[i % 3], 'c', 2) + tpShape('M-5 16 L-5 -16 L6 -16 L6 16Z', cols[(i + 1) % 3], 'c', 2) + tpShape('M7 16 L11 -10 L21 -8 L17 17Z', cols[(i + 2) % 3], 'c', 2);

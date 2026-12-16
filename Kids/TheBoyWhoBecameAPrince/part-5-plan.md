@@ -5,9 +5,10 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 3 to 19, with their taps and second pictures, all on `main`.
+pages 3 to 21, with their taps and second pictures, all on `main`.
 Aaron will review them all together once every page is drawn. Next,
-pages 20 and 21. The margin Boots is still the stand-in paw prints.
+pages 1 and 2, then 22 to 27. The margin Boots is still the stand-in paw
+prints.
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -38,7 +39,8 @@ Six choices shape the pictures:
      - river reeds before any king (page 3);
      - wheat sheaves for the first king (4 and 5);
      - stones, then coins, for the second (6 to 13);
-     - waves, then books, for the third (14 to 21).
+     - waves, then books, for the third (14 to 20), and a golden chain on
+       page 21.
    - A small sun in the border's corner sinks a little on each page, because
      the king is still talking in the carriage at sunset **(extra)**.
 3. **One map, growing.**
@@ -197,6 +199,7 @@ Four), and the old lord's portrait (Part Four).
 | **The smiths** | 9 | Leather aprons, one at the bellows, one with the hammer. |
 | **The sailors** | 14–18 | Striped tops and caps; a few always dozing. |
 | **The builders** | 19 | As drawn: a mason with a short beard, a white cap, an oat tunic, a brown apron and rolled sleeves (`TP_MASON`), with a hammer and chisel; the man hauling on the rope is one of the townsfolk. |
+| **The people of the golden chain** | 20–21 | As drawn: a wise old woman with white hair under a white kerchief, in a sage gown with a red hem (`TP_GRANNY`); and a lord with a short beard, a red tunic trimmed with gold and a pale fur cape, who carries his red flag with a gold star (`TP_LORD`). The farmer is one of the townsfolk. On page 20 the king's crowd is a child, a woman, a sailor, a baker and the mason. |
 | **People of the far-off lands** | 17 | Invented lands, each with its own hills, houses and clothes. Gentle, with no real country copied or made fun of. As drawn: a miller with a square beard, a weld cap, an oat apron and rolled sleeves; a farmer in a weld gown and a red kerchief, with a spade; and a forester with a long red beard, a walnut cap and rolled sleeves (`TP_MILLER`, `TP_DITCHER`, `TP_FORESTER`). |
 | **Animals** | Throughout | Dolphins, fish, a seagull, ducks on the lake, and friendly farm animals peering out of crates on page 18 (goats, geese, a donkey), but no carp. As drawn: a goat and a goose in slatted crates on the quay, and a donkey looking over the ship's side, who pulls the cart of books on page 19. |
 
@@ -419,7 +422,7 @@ the tapestry, he is a woven robin.
   spring bubbling up, half full); and "the Great Lake" (full to the brim,
   ducks, reeds and the river running out).
 
-### The third king: pages 14 to 21 (border: waves, then books)
+### The third king: pages 14 to 21 (border: waves, then books, then the golden chain)
 
 **14. The great wooden ship**
 - **Picture:** the ship with billowing sails leaving the harbour at the mouth
@@ -604,6 +607,24 @@ the tapestry, he is a woven robin.
 - **Second, "What the Third King Knew":** four little pictures: a cog, an
   ear of wheat, a tree and a circle of friends.
 - **Taps:** one gentle movement in each scene.
+- **As drawn:** four scenes left to right, split by tall tapestry trees,
+  the third king old in each. At a whitewashed mill with a slate roof he
+  knocks a new paddle into the water wheel with a mallet, the cracked old
+  paddle on the bank; the robin sits on the mill's ridge. In ripe wheat,
+  by a thatched cottage, he holds up an ear, eyes wide. In the forest, by
+  a stump, he kneels with a red water pot beside a young tree he has just
+  planted. Outside the town walls, with his finished tower behind them,
+  he shakes hands with a farmer while a crowd waves. The border is books.
+  Tap the mill: the mallet goes up and down, "tonk, tonk!", then the wheel
+  turns once round, "splish, splosh!". Tap the wheat: a breeze runs
+  through it from left to right, "whoosh…". Tap the young tree: he tips
+  the pot, three drops fall, "drip, drip!", and the tree stretches up.
+  Tap the crowd: they all wave, "hello, Your Majesty!". The second
+  picture, "What He Knew", has the old king's face in a gold ring in the
+  middle, "the wisest of all", and four pictures round him, each with an
+  arrow in to him: two cogs ("machines"), ears of wheat ("crops"), a tree
+  and a young one ("forests"), and a ring of friends holding hands
+  ("everyone").
 
 **21. Up the golden chain**
 - **Picture:** a question passing up a line of people, from a farmer to a
@@ -615,6 +636,31 @@ the tapestry, he is a woven robin.
   - small "?" bubbles on the way up, small scrolls on the way down, and an
     arrow beside each.
 - **Taps:** the question passes up the line, and the answer comes back down.
+- **As drawn:** a road winds up a green hill to the town walls and the
+  finished tower. At the bottom a farmer stands by his field, its furrows
+  full of puddles, holding up his question, a little note with a red "?".
+  Golden arrows, each with a red "?" like Part Two's, lead up the hill:
+  to the wise old woman on the road (her cottage is just below it, with
+  the robin on its ridge); she points on up to the lord, who holds his
+  flag high and points up at the tower; and at the tower's window the old
+  king stands among his books, holding a scroll, the answer. The border
+  is a golden chain. Tap the farmer: his note goes up from hand to hand to
+  the king, "hmm…", then the scroll comes all the way back down to the
+  farmer, "thank you!", and both go back to where they were. The second
+  picture, "The Golden Chain", is the map's fifth stage (stage 4 in the
+  code): everything from before in faded ink, and in colour the network.
+  Every farm is joined by a fine golden thread to the nearest wise
+  neighbour, whose cottage sits in a golden ring; every neighbour by a
+  middling chain to a lord's or lady's house (now in colour again, with
+  its flag); and every house by a big chain to the king's tower. Two red
+  "?" bubbles go up towards the tower and two scrolls come down from it,
+  each with an arrow the way it is going. Labels: "the king", "wise
+  neighbours" and "lords and ladies" (in the forest, with a line to one
+  of each), and "every farm"; under the map a key: "a question, going up"
+  and "the answer, coming down". It is drawn by `p5MapGoldenChain` in
+  `part-5-build/src/20-map.js`. The wise neighbours and the house each is
+  chained to are in `P5_WISE`; for page 26, the old lord's link can be
+  drawn broken or mended there.
 
 ### Back in the carriage at dusk: pages 22 and 23
 
