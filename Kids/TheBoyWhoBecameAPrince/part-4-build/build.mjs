@@ -18,7 +18,8 @@ const BOOK = '../';
 const read = p => fs.readFileSync(BOOK + p, 'utf8');
 const must = (s, a, b) => { if (!s.includes(a)) throw new Error('not found: ' + a.slice(0, 80)); return s.split(a).join(b); };
 
-const html3 = read('part-3.html');
+// PART3_HTML lets a build use a frozen copy of Part Three while Part Three is being edited.
+const html3 = process.env.PART3_HTML ? fs.readFileSync(process.env.PART3_HTML, 'utf8') : read('part-3.html');
 const cssAt = html3.indexOf('<style>') + 7, cssEnd = html3.indexOf('</style>');
 const jsAt = html3.indexOf('<script>') + 8, jsEnd = html3.lastIndexOf('</script>');
 let css3 = html3.slice(cssAt, cssEnd), js3 = html3.slice(jsAt, jsEnd);
