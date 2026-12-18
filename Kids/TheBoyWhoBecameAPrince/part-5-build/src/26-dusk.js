@@ -247,40 +247,43 @@ function tapGlance23(c) {
   c.once(c.el, 'glancing23', 3000);
   c.pop(716, 296, '?', 40);
 }
-// Page 23, beside the words: just like the kings. Three pairs, one for
-// each of the three gifts on page 22, in the same order, each joined by an
-// "=": on the left, what the prince did on his journey, drawn as in Part
-// Four; on the right, the same gift in the tale, woven. Boots asleep on the
-// grain he saved = the first king's store: grain kept safe. The windmill
-// and the woodcutters' coins = the first coin: coins for work. The swales,
-// from the prince's books = the tower of books: wisdom from books.
-// (Polished: three pairs instead of four, so each can be bigger, with its
-// name at 26; the robbers and the raiders, the fourth pair, are left out,
-// and so are the little z's over Boots.)
+// Page 23, beside the words: just like the kings. Four pairs, each joined
+// by an "=": on the left of each, what the prince did on his journey, drawn
+// as in Part Four; on the right, the same thing in the tale, woven. The
+// robbers keeping watch = the raiders digging in the quarry: work for food
+// (the prince's deal with the robbers, Part Four page 6, is the second
+// king's deal with the raiders). Boots asleep on the grain he saved = the
+// first king's store: grain kept safe. The windmill and the woodcutters'
+// coins = the first coin: coins for work. The swales, from the prince's
+// books = the tower of books: wisdom from books. (Polished: each name at
+// 26, and no little z's over Boots, who is a little bigger.)
 function dv5Vig23() {
   let s = vigSheet('Just Like the Kings', 523, 30);
-  const r = 52, rows = [140, 264, 388], a = 120, b = 262, mid = (a + b) / 2;
+  const r = 56, rows = [160, 344], cols = [159, 441];
   const woven = [
+    // a raider digging in the quarry, his pickaxe up
+    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 30, 2 * r, r, tpFill('oat1', 'b'), 0, 'none') + tpRock(26, 14, 60, 'oat1', 'b') + tpRock(40, -18, 40, 'oat', 'c') +
+      tpAt(-20, 46, tpPerson(TP_DIGGERS[0], { arms: 'pick', stride: .5, hold: g('rotate(-38)', tpPickaxe(66)) }), 1, .34),
     // the first grain store
-    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 34, 2 * r, r, tpFill('sage', 'a'), 0, 'none') + g(`translate(${-165 * .21},38) scale(.21)`, tpStore(0, 0, 330, { hoist: false, beam: false })),
+    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 36, 2 * r, r, tpFill('sage', 'a'), 0, 'none') + g(`translate(${-165 * .23},40) scale(.23)`, tpStore(0, 0, 330, { hoist: false, beam: false })),
     // the first coin
-    rct(-r, -r, 2 * r, 2 * r, tpFill('oat1', 'a'), 0, 'none') + tpCoin(34),
+    rct(-r, -r, 2 * r, 2 * r, tpFill('oat1', 'a'), 0, 'none') + tpCoin(36),
     // the tower of books
-    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 38, 2 * r, r, tpFill('sage', 'a'), 0, 'none') + g('translate(0,42) scale(.13)', tpTallTower(0, 0, { id: 'dt23' }))
+    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 40, 2 * r, r, tpFill('sage', 'a'), 0, 'none') + g('translate(0,44) scale(.14)', tpTallTower(0, 0, { id: 'dt23' }))
   ];
-  const pairs = [['boots', 'grain kept safe'], ['windmill', 'coins for work'], ['field', 'wisdom from books']];
+  const pairs = [['robbers', 'work for food'], ['boots', 'grain kept safe'], ['windmill', 'coins for work'], ['field', 'wisdom from books']];
   pairs.forEach(([kind, words], i) => {
-    const y = rows[i];
+    const cx = cols[i % 2], cy = rows[i >> 1], a = cx - 71, b = cx + 71;
     let mem = kind === 'boots' ? dv5BootsOnGrain('dj23m' + i, r) : p5Memory(kind, 'dj23m' + i, r);
     // the woodcutters' coins, with the windmill
-    if (kind === 'windmill') mem += p5GoldCoin(22, 28, 10) + p5GoldCoin(37, 22, 10) + p5GoldCoin(30, 11, 10);
+    if (kind === 'windmill') mem += p5GoldCoin(24, 30, 11) + p5GoldCoin(40, 24, 11) + p5GoldCoin(32, 12, 11);
     // and the book the prince learned about swales from
-    if (kind === 'field') mem += g('translate(-2,30) rotate(-8) scale(.74)', openBook(28, '#2b4a8b'));
-    s += g(`translate(${a},${y})`, mem) + circ(a, y, r, 'none', 3, SEPIA);
-    s += p5Medal('dj23k' + i, b, y, r, 'none', g(`translate(${b},${y})`, woven[i]));
-    s += note(mid, y + 13, '=', 42, 'middle') + note(336, y + 9, words, 28, 'start');
+    if (kind === 'field') mem += g('translate(-2,32) rotate(-8) scale(.8)', openBook(28, '#2b4a8b'));
+    s += g(`translate(${a},${cy})`, mem) + circ(a, cy, r, 'none', 3, SEPIA);
+    s += p5Medal('dj23k' + i, b, cy, r, 'none', g(`translate(${b},${cy})`, woven[i]));
+    s += note(cx, cy + 13, '=', 42, 'middle') + note(cx, cy + r + 34, words, 27, 'middle');
   });
-  for (const y of [202, 326]) s += ln(48, y, 552, y, SEPIA, 1, { 'stroke-dasharray': '2 6' });
+  s += ln(300, 100, 300, 456, SEPIA, 1, { 'stroke-dasharray': '2 6' }) + ln(48, 262, 552, 262, SEPIA, 1, { 'stroke-dasharray': '2 6' });
   return s;
 }
 // Boots asleep on the grain sacks he saved from the rats, as p5Memory draws

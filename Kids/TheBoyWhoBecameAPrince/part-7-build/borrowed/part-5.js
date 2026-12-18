@@ -1,21 +1,22 @@
 /* =====================================================================
    BORROWED FROM PART FIVE: a copy, made by tools/borrow.mjs from
-   part-5.html at commit 75281fe, on 2026-12-18.
+   part-5.html at commit c37c102, on 2026-12-18.
    Do not edit it here: Part Five is where these are drawn. To change what
    is taken, edit borrow.json and run: node tools/borrow.mjs part-5.html
    Asked for:
-     p5KingdomMap, p5Vig21, p5Princess, p5NightSky, p5Moon
+     p5KingdomMap, p5Princess, p5NightSky, p5Moon
    Taken with them:
-     longHair4, p5MapChainNames, p5MapAnswer, p5MapScroll,
-     p5MapArrowHead, p5MapAsk, p5MapLabel, P5_TOWER, p5M, P5M, P5_LAKE,
-     p5MapFrame, p5MapGoldenChain, P5_ASKS, p5MapHut, p5Ink, p5MapTower,
-     p5MapHall, P5_WISE, p5MapFarms, p5MapOpen, P5_CREEK, P5_RIVER,
-     p5SegDist, P5_WALLS, P5_HUNGRY, P5_HALLS2, P5_HALLS, p5MapChain,
+     longHair4, p5MapMendedNames, p5MapChain, p5MapLabel, P5_TOWER,
+     P5_OLD_LORD, p5M, P5M, P5_HALLS2, P5_HALLS, p5MapChainNames,
+     p5MapAnswer, p5MapScroll, p5MapArrowHead, p5MapAsk, P5_LAKE,
+     p5MapFrame, p5MapMended, p5MapTower, p5Ink, p5MapHall, p5MapHut,
+     p5MapLink, p5MapFarms, p5MapOpen, P5_CREEK, P5_RIVER, p5SegDist,
+     P5_WALLS, P5_HUNGRY, P5_WISE, p5MapGoldenChain, P5_ASKS,
      p5MapWalls, p5MapStore, P5_STORE, p5LakeShore, p5MapRiver,
      p5MapPath, p5MPath, p5MapMountains, p5MapHills, p5MapForest
    Shared with an earlier copy:
      fineLines
-   want: {"p5KingdomMap":"p5KingdomMap","p5Vig21":"p5Vig21","p5Princess":"p5Princess","p5NightSky":"p5NightSky","p5Moon":"p5Moon"}
+   want: {"p5KingdomMap":"p5KingdomMap","p5Princess":"p5Princess","p5NightSky":"p5NightSky","p5Moon":"p5Moon"}
    ===================================================================== */
 // Long hair, falling behind the shoulders of someone sitting down (cy: the
 // middle of her head), as person() draws it for someone standing.
@@ -49,7 +50,10 @@ function longHair4(sp, cy) {
                        neighbour, every neighbour to a lord's or lady's
                        house, every house to the tower, with questions
                        going up and answers coming down
-   Page 26's map (the old lord's link mended) is added when it is drawn.
+     stage 5, page 26: stage 4 again, all in faded ink now, and in
+                       colour only the old lord's house under the
+                       mountains, his wise neighbours, and the big chain
+                       from his house to the tower, newly mended
    ===================================================================== */
 
 // Part Two's map is 1200 × 800; this one sits in the second picture's
@@ -336,6 +340,64 @@ function p5MapChainNames() {
   return s;
 }
 
+// The old lord's house: the one under the mountains in the north (its
+// place in P5_HALLS, then P5_HALLS2).
+const P5_OLD_LORD = 8;
+// A link of the chain from a to b, stopping short of each end by ea and eb.
+function p5MapLink(a, b, ea, eb, k) {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d;
+  return p5MapChain(a[0] + ux * ea, a[1] + uy * ea, b[0] - ux * eb, b[1] - uy * eb, k);
+}
+// Page 26: the old lord was too grand to ask, so his link to the tower
+// broke; now it is mended. Everything from page 21 is washed over, faded,
+// and drawn again in colour are only the old lord's house, his wise
+// neighbours with their threads to his farms, and the big chain from his
+// house to the king's tower: brighter and bolder than the rest, glowing,
+// with a sparkle where it was mended.
+function p5MapMended() {
+  const halls = P5_HALLS.concat(P5_HALLS2), [hmx, hmy, flag] = halls[P5_OLD_LORD];
+  const near = (x, y) => P5_WISE.reduce((b, p) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(b[0] - x, b[1] - y) ? p : b);
+  const [hx, hy] = p5M(hmx, hmy), hall = [hx, hy - 10];
+  const [tx, ty] = p5M(...P5_TOWER), tower = [tx, ty - 22];
+  // the wash that fades the rest
+  let s = rct(P5M.x, P5M.y, 520, f(800 * P5M.k), '#f7eed8', 0, 'none', { opacity: .72 });
+  // his farms, each with its thread to his wise neighbours
+  for (const m of p5MapFarms()) {
+    const w = near(m.mx, m.my);
+    if (w[2] !== P5_OLD_LORD) continue;
+    const [wx, wy] = p5M(w[0], w[1]);
+    s += ln(m.x, m.y, wx, wy - 6, '#d4a22a', 1.3) + g(`translate(${f(m.x)},${f(m.y)}) rotate(${m.rot})`, rct(-8, -5.5, 16, 11, m.c, 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
+  }
+  // his wise neighbours, each chained to his house
+  for (const [mx, my, i] of P5_WISE) {
+    if (i !== P5_OLD_LORD) continue;
+    const w = p5M(mx, my);
+    s += p5MapLink([w[0], w[1] - 6], hall, 11, 13, .8) + circ(w[0], w[1] - 6, 12, '#fbf0c8', 1.8, '#b8860b') + p5MapHut(w[0], w[1], true, .9);
+  }
+  // the mended link, glowing, from his house to the tower
+  s += ln(hall[0], hall[1], tower[0], tower[1], '#ffe98a', 14, { opacity: .55, 'stroke-linecap': 'round' });
+  s += p5MapLink(hall, tower, 13, 22, 1.5);
+  s += p5MapHall(hx, hy, flag, true) + p5MapTower(tx, ty, true);
+  const mx = (hall[0] + tower[0]) / 2, my = (hall[1] + tower[1]) / 2;
+  s += star4(mx + 4, my - 4, 13, '#fff6c8') + star4(mx + 18, my - 18, 6, '#fff6c8') + star4(mx - 12, my + 10, 5, '#fff6c8');
+  return s;
+}
+// The names on page 26's map, and the key under it: a broken link, too
+// grand to ask, and the same link mended.
+function p5MapMendedNames() {
+  const halls = P5_HALLS.concat(P5_HALLS2), [hx, hy] = p5M(...halls[P5_OLD_LORD]), [tx, ty] = p5M(...P5_TOWER);
+  let s = p5MapLabel(tx - 18, ty - 34, 'the king', 22, 'end');
+  s += p5MapLabel(hx + 26, hy - 12, 'the old lord', 22, 'start');
+  // the key: a broken link, its two ends hanging apart, and the mended one
+  const dull = t => t.replace(/#e6b422/g, '#b9a27a').replace(/#b8860b/g, '#8f7a58');
+  s += dull(p5MapChain(56, 462, 84, 468, 1.3) + p5MapChain(102, 468, 130, 462, 1.3));
+  s += note(144, 472, 'too grand to ask', 20);
+  s += arrow(296, 466, 336, 466, 2.4);
+  s += ln(352, 465, 420, 465, '#ffe98a', 12, { opacity: .55, 'stroke-linecap': 'round' }) + p5MapChain(352, 465, 420, 465, 1.3) + star4(386, 454, 8, '#fff6c8');
+  s += note(434, 472, 'mended', 20);
+  return s;
+}
+
 // The map at a stage. Returns the drawing for the second picture's sheet
 // (without the sheet itself).
 function p5KingdomMap(stage) {
@@ -405,6 +467,7 @@ function p5KingdomMap(stage) {
     s += p5MapTower(...p5M(674, 508), at(3));
   }
   if (stage >= 4) s += p5MapGoldenChain();
+  if (stage === 5) s += p5MapMended();
   s += '</g>' + p5MapFrame();
   // the names: only what this page is about
   if (at(0)) {
@@ -425,6 +488,7 @@ function p5KingdomMap(stage) {
     s += p5MapLabel(...p5M(1100, 214), 'farms up to the mountains', 18, 'end');
   }
   if (at(4)) s += p5MapChainNames();
+  if (at(5)) s += p5MapMendedNames();
   if (at(2)) {
     const [cx, cy] = p5M(...P5_WALLS.c);
     s += p5MapLabel(cx + 4, cy - P5_WALLS.ry * P5M.k - 10, 'the walls', 20, 'middle');
@@ -433,12 +497,6 @@ function p5KingdomMap(stage) {
     s += p5MapLabel(...p5M(520, 600), 'farms', 20, 'end');
   }
   return s;
-}
-// Beside page 21: the golden chain everywhere: every farm to a wise
-// neighbour, every neighbour to a lord's or lady's house, and every house
-// to the king's tower, with questions going up and answers coming down.
-function p5Vig21() {
-  return vigSheet('The Golden Chain', 521, 30) + p5KingdomMap(4);
 }
 // The princess and the prince on their seat, as on page 2 (xs: where each
 // sits), the princess with her hair down. Faces: theirs, and o.alt, a second

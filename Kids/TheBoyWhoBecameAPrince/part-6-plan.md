@@ -110,13 +110,20 @@ snow for Part Seven.
   pegged down. Built from the ogre's felled logs that were heaped against
   the manor walls **(extra)**.
 - **The top:** a frame of two A-shaped trestles holds a fat log drum across
-  the head of the tracks. One long rope is wound three times round the drum.
-  One end leaves the top of the drum and runs down to one cart; the other end
-  leaves the underneath and runs down to the other cart. So turning the drum
-  winds one cart up and lets the other down.
-- **The winding wheel:** a spoked wheel, taller than a man, on the end of
-  the drum's axle, with handles round its rim. A wooden pawl drops into a
-  ring of teeth beside it ("click, click"), so a loaded cart can't run back.
+  the head of the tracks. One long rope is wound about three and a half times
+  round the drum (the half turn is what lets the two ends leave opposite
+  sides). One end leaves the top of the drum and runs down the left-hand
+  track (facing uphill) to one cart; the other end leaves the underneath and
+  runs down the right-hand track to the other cart. So turning the drum
+  winds one cart up and lets the other down. Rollers between the rails keep
+  the rope off the ground. Drawn by `incline6` (see the track sheet).
+- **The winding wheel:** a spoked wheel, taller than a man, on the
+  right-hand end of the drum's axle (facing uphill), with handles round its
+  rim. So it is on the left when we look down the track from the top (page
+  3), and the near end when we see the track from its right-hand side (page
+  2). A wooden pawl drops into a ring of teeth beside it ("click, click"),
+  so a loaded cart can't run back. The pawl rocks on a pin and can be turned
+  over, because the loads go up the two tracks in turn.
 - **The carts:** two the same, low and four-wheeled, with a front board. One
   is always full (Part Three's `grainSack`, with the town's wheat-sheaf
   mark, or hay), the other empty.
@@ -131,7 +138,9 @@ snow for Part Seven.
   scale.
 - **The prince:** `PRINCE`, with the cape and coat off for work: his cream
   shirt with the sleeves rolled up, the blue waistcoat and the crimson
-  breeches. The cape hangs on a peg or lies folded on a stump. Cape on only
+  breeches, with a plain brown belt (the gold belt goes with the coat). The
+  cape hangs on a peg or lies folded on a stump. Drawn by `PRINCE_WORK6`,
+  `princeAtWork6` and `princeKneel6` (see the cast sheet). Cape on only
   on page 10 (the princess is coming) and the cover. He needs a new arm with
   a rolled sleeve.
 - **The princess:** as Part Five draws her at the house (`p5Princess`), long
@@ -276,9 +285,13 @@ that still differs from its neighbours.
 - **Picture:** from the top meadow, looking down the track, so the valley
   and the manor are small far below. The winding wheel in the left
   foreground, with two woodcutters turning it hand over hand. The foreman
-  chalks a tally of loads on a board. The full cart is climbing on the right
-  track, Boots riding on top of the sacks **(extra)**, and the empty cart is
-  coming down on the left. They are about to pass halfway. Drawn to echo Part
+  chalks a tally of loads on a board. The full cart is climbing on the track
+  on the right as seen on page 3 (the left-hand track facing uphill, whose
+  rope leaves the top of the drum), Boots riding on top of the sacks
+  **(extra)**, and the empty cart is coming down on the track on the left as
+  seen. They are about to pass halfway. The track here is drawn shorter
+  (about 30 m, `incline6` view `top`, `L: 30`), so the carts at halfway are
+  big enough to read: looking straight down a long slope squashes it. Drawn to echo Part
   One, page 11: the same slant of rope, the same hauling pose.
 - **Robin:** on the tally board.
 - **Margin:** `sitBoots`.

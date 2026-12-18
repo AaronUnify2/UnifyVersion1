@@ -41,13 +41,16 @@ const PAGES = [
   { text: 'By the time the mountain was covered in tall trees again, the prince and the princess were married.', theme: 'ever', margin: 'sit', vig: () => vigSketch7('The Mountain, Then and Now', 704),
     note: 'A wedding on the green mountainside, with the king and queen, the brothers and their old father, the farmer, the woodcutters and the robbers in their best clothes, and Boots carrying the rings. Beside it, the mountain at the start of Part Four and the mountain now, side by side.' },
   // page 5
-  { text: 'And before long, there were little princes and princesses running all over the house.', theme: 'summer', margin: 'sit', vig: () => vigSketch7('The Family Tree', 705),
+  { text: 'And before long, there were little princes and princesses running all over the house.', theme: 'spring', margin: 'prints', art: p7Page5, vig: p7Vig5, robin: [640, 612, .8, true],
+    taps: { ride75: tapRide75, gobble75: tapGobble75, chase75: tapChase75 },
     note: 'Three small children tumbling through the house and garden, one riding a turkey and one chasing Boots. Beside it, the family tree: the old farmer and his three sons, the king and queen, and the prince and princess with their three children.' },
   // page 6
-  { text: 'Every evening, the prince read to his children and told them all sorts of stories, while Boots slept nearby.', theme: 'hearth', margin: 'curl', vig: () => vigSketch7('The Prince’s Bookshelf', 706),
+  { text: 'Every evening, the prince read to his children and told them all sorts of stories, while Boots slept nearby.', theme: 'hearth', margin: 'curl', art: p7Page6, vig: p7Vig6, robin: [1128, 229, .9, true],
+    taps: { fire76: tapFire76, candle76: tapCandle76, book76: tapBook76, dream76: tapDream76 },
     note: 'A cosy room by the fire, the children snuggled around the prince with a big book, and Boots asleep on his velvet cushion (Part Two, page 30). Beside it, the prince’s bookshelf, from his very first book from the merchant’s wagon to the stories he reads now.' },
   // page 7
-  { text: 'One night, the littlest princess tiptoed over to Boots and whispered a question in his ear. Boots opened one eye, and smiled.', theme: 'hearth', margin: 'smug', vig: () => vigSketch7('The Smallest Link', 707),
+  { text: 'One night, the littlest princess tiptoed over to Boots and whispered a question in his ear. Boots opened one eye, and smiled.', theme: 'hearth', margin: 'smug', art: p7Page7, vig: p7Vig7, robin: [716, 432, .9, true],
+    taps: { psst77: tapPsst77 },
     note: 'The littlest princess on tiptoe beside the sleeping cat, Boots’s one green eye open and a tiny smile on his face, and the prince watching from his chair with a knowing look. Beside it, the golden chain one last time, with its very smallest link: a child asking a cat.' },
   // page 8
   { text: 'And that is the story of how a boy became a prince.', theme: 'winter', margin: 'curl', vig: () => vigSketch7('The Whole Journey', 708),
