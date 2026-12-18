@@ -1,25 +1,26 @@
 /* =====================================================================
    BORROWED FROM PART FOUR: a copy, made by tools/borrow.mjs from
-   part-4.html at commit 466521c, on 2026-12-18.
+   part-4.html at commit 63097db, on 2026-12-18.
    Do not edit it here: Part Four is where these are drawn. To change what
    is taken, edit borrow.json and run: node tools/borrow.mjs part-4.html
    Asked for:
      bareMountain, manorHouse, manorGate, longRoom, goldChain4,
      windmillMill, CUTTERS4, CUTTER_BIG, CUTTER_THIN, CUTTER_YOUNG,
      ROBBER_TALL_BARE, ROBBER_SHORT_BARE, FIELD_FARMER, FIELD_WIFE,
-     swaleField4, northMap, fineLines
+     swaleField4, northMap, fineLines, TURNIP_FARMER, FIELD_GIRL,
+     FIELD_BOY
    Taken with them:
-     pawTrail, pawPrint, alongCurve, MINI, NORTH_ROAD, seeds4, swaleAt4,
-     SWALES4, MUD4, swaleLine4, headscarf, feltHat, combOver, millSails,
-     TIMBER4, millSail, MILL4, MILL_USES, millSaw, unopenedBooks,
-     longTable, tableCoins, ROOM, longCurtains, lordPortrait, owlBadge,
-     LORD_KIND, OLD_LORD, SELLER_INK, SELLER_PLUM, SELLER_HAT,
-     silverWig, LORD_GREEN, LP_USES, roomView, MANOR, LR_USES,
-     keepOutSign, longLog, manorIvy, manorGable, manorWindow,
-     MANOR_USES, manorChimney
+     stripyCap, EYE_USES, pawTrail, pawPrint, alongCurve, MINI,
+     NORTH_ROAD, seeds4, swaleAt4, SWALES4, MUD4, swaleLine4, headscarf,
+     feltHat, combOver, millSails, TIMBER4, millSail, MILL4, MILL_USES,
+     millSaw, unopenedBooks, longTable, tableCoins, ROOM, longCurtains,
+     lordPortrait, owlBadge, LORD_KIND, OLD_LORD, SELLER_INK,
+     SELLER_PLUM, SELLER_HAT, silverWig, LORD_GREEN, LP_USES, roomView,
+     MANOR, LR_USES, keepOutSign, longLog, manorIvy, manorGable,
+     manorWindow, MANOR_USES, manorChimney
    Note: styled as Part Three styles them, not as in part-4.html:
      .flicker, .swing, .creak, .beam, .pouring
-   want: {"bareMountain":"bareMountain","manorHouse":"manorHouse","manorGate":"manorGate","longRoom":"longRoom","goldChain4":"goldChain4","windmillMill":"windmillMill","CUTTERS4":"CUTTERS4","CUTTER_BIG":"CUTTER_BIG","CUTTER_THIN":"CUTTER_THIN","CUTTER_YOUNG":"CUTTER_YOUNG","ROBBER_TALL_BARE":"ROBBER_TALL_BARE","ROBBER_SHORT_BARE":"ROBBER_SHORT_BARE","FIELD_FARMER":"FIELD_FARMER","FIELD_WIFE":"FIELD_WIFE","swaleField4":"swaleField4","northMap":"northMap","fineLines":"fineLines"}
+   want: {"bareMountain":"bareMountain","manorHouse":"manorHouse","manorGate":"manorGate","longRoom":"longRoom","goldChain4":"goldChain4","windmillMill":"windmillMill","CUTTERS4":"CUTTERS4","CUTTER_BIG":"CUTTER_BIG","CUTTER_THIN":"CUTTER_THIN","CUTTER_YOUNG":"CUTTER_YOUNG","ROBBER_TALL_BARE":"ROBBER_TALL_BARE","ROBBER_SHORT_BARE":"ROBBER_SHORT_BARE","FIELD_FARMER":"FIELD_FARMER","FIELD_WIFE":"FIELD_WIFE","swaleField4":"swaleField4","northMap":"northMap","fineLines":"fineLines","TURNIP_FARMER":"TURNIP_FARMER","FIELD_GIRL":"FIELD_GIRL","FIELD_BOY":"FIELD_BOY"}
    ===================================================================== */
 /* =====================================================================
    PART FOUR · the ogre, the lion and the mouse
@@ -97,6 +98,51 @@ function lordPortrait(w, o = {}) {
   return s + g(`translate(0,${f(26 * k)})`, q);
 }
 
+/* ---------- the turnip farmer ----------
+   Round and worn out: a nightshirt tucked into his breeches, boots on the
+   wrong feet, a red-striped nightcap with a bobble, and bags under his
+   eyes. (The brothers' old father has a blue nightcap; this one's is red.) */
+function stripyCap(cx, cy, r) {
+  const at = (x, y) => `${f(cx + x * r)} ${f(cy + y * r)}`;
+  const d = `M${at(-1.08, -.26)} C${at(-1.0, -1.3)} ${at(-.2, -1.74)} ${at(.7, -1.5)} C${at(1.5, -1.3)} ${at(1.86, -.6)} ${at(1.7, .2)} C${at(1.5, -.3)} ${at(1.3, -.5)} ${at(1.06, -.3)} Q${at(0, -.66)} ${at(-1.08, -.26)}Z`;
+  let s = pth(d, '#f4ecd8', 2.4);
+  s += pth(`M${at(-.98, -.72)} Q${at(0, -1.12)} ${at(1.16, -.62)} L${at(1.24, -.84)} Q${at(.1, -1.36)} ${at(-.88, -.98)}Z M${at(-.66, -1.22)} Q${at(.2, -1.5)} ${at(1.38, -.94)} L${at(1.5, -.68)} L${at(1.62, -.82)} Q${at(1.3, -1.3)} ${at(.5, -1.54)} Q${at(-.2, -1.58)} ${at(-.66, -1.22)}Z`, '#b5392f', 0, 'none');
+  s += pth(d, 'none', 2.4);
+  s += pth(`M${at(-1.1, -.22)} Q${at(0, -.6)} ${at(1.08, -.24)} L${at(1.06, -.48)} Q${at(0, -.84)} ${at(-1.06, -.46)}Z`, '#f4ecd8', 2);
+  return s + circ(cx + r * 1.7, cy + r * .34, r * .24, '#f4ecd8', 2) + pth(`M${at(1.6, .28)} l${f(r * .1)} ${f(r * .1)} M${at(1.76, .24)} l${f(r * .04)} ${f(r * .14)}`, 'none', 1.2, '#b9a878');
+}
+const TURNIP_FARMER = {
+  H: 226, headR: 26, torso: .35, skin: '#f0c09a', hair: '#b9854e', hairStyle: 'short', tum: true,
+  shirt: '#f4ecd8', pants: '#7a6a4a', breeches: true, socks: '#b9b09a', shoes: '#4a3524',
+  more: (cx, cy, r, e = {}) => {
+    let s = '';
+    // bags under his eyes, and a stubbly chin
+    for (const k of [-1, 1]) s += pth(`M${f(cx + k * r * .36 - r * .17)} ${f(cy + r * .16)} q${f(r * .17)} ${f(r * .15)} ${f(r * .34)} 0`, 'none', 1.5, '#a8705a');
+    const q = rng(19);
+    for (let i = 0; i < 20; i++) { const a = .62 + q() * 1.9, d = .78 + q() * .16; s += circ(cx + Math.cos(a) * r * d, cy + Math.sin(a) * r * d, .9, '#8a5f36', 0, 'none', { opacity: .7 }); }
+    // a huge yawn (yawn: how wide), with his tongue showing
+    if (e.yawn) s += pth(`M${f(cx - r * .3)} ${f(cy + r * .42)} C${f(cx - r * .34)} ${f(cy + r * .22)} ${f(cx + r * .34)} ${f(cy + r * .22)} ${f(cx + r * .3)} ${f(cy + r * .42)} C${f(cx + r * .34)} ${f(cy + r * (.46 + .5 * e.yawn))} ${f(cx - r * .34)} ${f(cy + r * (.46 + .5 * e.yawn))} ${f(cx - r * .3)} ${f(cy + r * .42)}Z`, '#6e2420', 2) + ell(cx, cy + r * (.42 + .3 * e.yawn), r * .17, r * .11, '#d9776c', 0, 'none');
+    // one eye propped wide open with a finger (the finger is propHand4)
+    if (e.prop) {
+      const ex = cx - r * .37, ey = cy - r * .02, id = 'eye' + (++EYE_USES);
+      s += `<clipPath id="${id}"><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(r * .21)}" ry="${f(r * .27)}"/></clipPath>` + ell(ex, ey, r * .21, r * .27, '#fffdf6', 1.8);
+      s += `<g clip-path="url(#${id})">` + pth(`M${f(ex - r * .2)} ${f(ey + r * .08)} l${f(r * .09)} ${f(-r * .04)} M${f(ex + r * .2)} ${f(ey + r * .1)} l${f(-r * .08)} ${f(-r * .05)} M${f(ex - r * .16)} ${f(ey - r * .12)} l${f(r * .07)} ${f(r * .05)}`, 'none', 1, '#d2614f') + circ(ex + r * .05, ey + r * .04, r * .1, INK, 0, 'none') + circ(ex + r * .085, ey, r * .032, '#fff', 0, 'none');
+      s += `<g class="lid43">${ell(ex, ey - r * .62, r * .34, r * .4, '#e2ac84', 1.8)}</g></g>` + ell(ex, ey, r * .21, r * .27, 'none', 1.8);
+    }
+    return s + stripyCap(cx, cy, r);
+  },
+  front: G => {
+    // a good round middle, then braces over the nightshirt, and its collar
+    const top = G.shY + G.H * .07, b = G.waistY + G.H * .02, w = G.tw * 1.72;
+    let s = pth(`M${f(-G.shW * .98)} ${f(top)} C${f(-w * 1.06)} ${f(top + G.H * .08)} ${f(-w * 1.12)} ${f(b - G.H * .06)} ${f(-w * .86)} ${f(b)} Q0 ${f(b + G.H * .05)} ${f(w * .86)} ${f(b)} C${f(w * 1.12)} ${f(b - G.H * .06)} ${f(w * 1.06)} ${f(top + G.H * .08)} ${f(G.shW * .98)} ${f(top)}`, '#f4ecd8', 2.5);
+    s += pth(`M${f(-G.shW * .9)} ${f(top - 3)} L${f(G.shW * .9)} ${f(top - 3)} L${f(G.shW * .9)} ${f(top + 5)} L${f(-G.shW * .9)} ${f(top + 5)}Z`, '#f4ecd8', 0, 'none');
+    for (const k of [-1, 1]) s += pth(`M${f(k * G.shW * .56)} ${f(G.shY - G.H * .008)} Q${f(k * G.tw * 1.2)} ${f(G.waistY - G.H * .12)} ${f(k * G.tw * .9)} ${f(G.waistY + G.H * .01)}`, 'none', 7, INK, { 'stroke-linecap': 'butt' }) + pth(`M${f(k * G.shW * .56)} ${f(G.shY - G.H * .008)} Q${f(k * G.tw * 1.2)} ${f(G.waistY - G.H * .12)} ${f(k * G.tw * .9)} ${f(G.waistY + G.H * .01)}`, 'none', 4, '#8a4a34', { 'stroke-linecap': 'butt' });
+    s += pth(`M${f(-G.shW * .4)} ${f(G.shY - G.H * .01)} L0 ${f(G.shY + G.H * .04)} L${f(G.shW * .4)} ${f(G.shY - G.H * .01)} L${f(G.shW * .3)} ${f(G.shY + G.H * .05)} L0 ${f(G.shY + G.H * .05)} L${f(-G.shW * .3)} ${f(G.shY + G.H * .05)}Z`, '#fffaf0', 1.6);
+    return s + pth(`M${f(-G.tw * 1.5)} ${f(G.waistY + G.H * .006)} Q0 ${f(G.waistY + G.H * .058)} ${f(G.tw * 1.5)} ${f(G.waistY + G.H * .006)} L${f(G.tw * 1.36)} ${f(G.waistY + G.H * .05)} Q0 ${f(G.waistY + G.H * .1)} ${f(-G.tw * 1.36)} ${f(G.waistY + G.H * .05)}Z`, '#7a6a4a', 2);
+  }
+};
+let EYE_USES = 0;
+
 /* ---------- the muddy-field farmer and his family ----------
    Tall, thin and weathered: a wide brown felt hat with an ear of wheat in
    the band, an ochre waistcoat, a red neckerchief and a chin-beard the
@@ -134,6 +180,15 @@ const FIELD_WIFE = {
   H: 258, headR: 21, torso: .31, skin: '#e8b58c', hair: '#5a3a22', hairStyle: 'short',
   shirt: '#4f7f86', rolled: true, dress: true, sash: '#f4ecd6', apronCol: '#efe3c6', pants: '#4f7f86', shoes: '#4a3524',
   more: headscarf('#c9772f')
+};
+const FIELD_GIRL = {
+  H: 168, headR: 21, torso: .31, skin: '#ecb990', hair: '#9c5a30', hairStyle: 'short',
+  shirt: '#c9772f', dress: true, sash: '#f4ecd6', pants: '#c9772f', shoes: '#4a3524',
+  more: (cx, cy, r) => [-1, 1].map(k => limb(`M${f(cx + k * r * .94)} ${f(cy + r * .1)} C${f(cx + k * r * 1.4)} ${f(cy + r * .5)} ${f(cx + k * r * 1.3)} ${f(cy + r * .9)} ${f(cx + k * r * 1.36)} ${f(cy + r * 1.2)}`, r * .3, '#9c5a30') + circ(cx + k * r * 1.36, cy + r * 1.1, r * .15, '#4f7f86', 1.4)).join('')
+};
+const FIELD_BOY = {
+  H: 140, headR: 20, torso: .31, skin: '#ecb990', hair: '#9c5a30', hairStyle: 'tousled',
+  shirt: '#ece0c4', vest: '#5b6550', pants: '#8a6a44', breeches: true, socks: '#c9bd9c', shoes: '#4a3524'
 };
 
 /* ---------- the robbers without their hats ----------

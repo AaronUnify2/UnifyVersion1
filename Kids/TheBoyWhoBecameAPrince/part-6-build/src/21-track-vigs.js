@@ -43,8 +43,11 @@ function p6Vig2() {
   // labels
   const coil = q([-.4, D[1] + INC6.drumR + .05, D[2]]);
   s += ln(coil[0] - 4, coil[1] - 2, 300, 122, SEPIA, 1.2) + note(294, 128, 'one rope round the drum', 24, 'end');
-  s += ln(w[0] + 6, w[1] + wr + 4, 548, 404, SEPIA, 1.2) + note(570, 428, 'the winding wheel', 24, 'end');
-  s += note(300, 472, 'Wind one way, and one cart climbs as the other comes down.', 21, 'middle');
+  // the wheel's label above it, to the right of the arrow, with a short
+  // leader down to its rim
+  const rim = [w[0] + wr * Math.cos(-Math.PI / 6), w[1] + wr * Math.sin(-Math.PI / 6)];
+  s += ln(rim[0] + 2, rim[1] - 3, rim[0] + 4, 114, SEPIA, 1.2) + note(574, 106, 'the winding wheel', 24, 'end');
+  s += note(300, 472, 'Wind one way: one cart up, one cart down.', 24, 'middle');
   return s;
 }
 
@@ -52,6 +55,7 @@ function p6Vig2() {
 // end, level, and a sack of grain on the left one: a woodcutter's hand lifts
 // that end easily. The empty carts weigh the same, so they cancel out, and
 // only the grain has to be lifted, as on Part One's "Pull four, lift one".
+// The caption says so; the story already says "like a see-saw".
 function p6Vig3() {
   let s = vigSheet('The Carts Balance', 603, 30);
   const cx = 330, by = 300, gy = 384;  // the beam's middle, the ground
@@ -77,9 +81,8 @@ function p6Vig3() {
   s += pth(`M${hx - 66} ${hy + 76} L${hx - 30} ${hy + 22} L${hx - 4} ${hy + 40} L${hx - 40} ${hy + 92}Z`, '#7a6a52', 2, SEPIA);
   s += pth(`M${hx - 30} ${hy + 22} C${hx - 26} ${hy + 8} ${hx - 14} ${hy} ${hx + 2} ${hy} L${hx + 30} ${hy} C${hx + 38} ${hy + 2} ${hx + 36} ${hy + 12} ${hx + 26} ${hy + 13} L${hx + 6} ${hy + 15} C${hx + 4} ${hy + 26} ${hx} ${hy + 34} ${hx - 4} ${hy + 40}Z`, '#e8c49a', 2, SEPIA);
   s += arrow(hx - 44, hy + 30, hx - 44, hy - 18, 3);
-  // labels
-  s += ln(xL + 30, by - 112, 392, 128, SEPIA, 1.2) + note(398, 134, 'you only lift', 24) + note(398, 162, 'the grain', 24);
-  s += note(cx, 418, 'the empty carts weigh the same,', 24, 'middle') + note(cx, 444, 'so they cancel out', 24, 'middle');
-  s += note(300, 476, 'Like a see-saw: the carts balance, so the wheel only lifts the grain.', 19, 'middle');
+  // the label under the beam; the hand and its arrow show the lift
+  s += note(cx, 428, 'the two empty carts weigh the same', 24, 'middle');
+  s += note(300, 474, 'The empty carts cancel out, so you only lift the grain.', 24, 'middle');
   return s;
 }

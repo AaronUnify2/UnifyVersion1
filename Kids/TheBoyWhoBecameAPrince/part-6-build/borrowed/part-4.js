@@ -1,6 +1,6 @@
 /* =====================================================================
    BORROWED FROM PART FOUR: a copy, made by tools/borrow.mjs from
-   part-4.html at commit 466521c, on 2026-12-18.
+   part-4.html at commit 7660a3d, on 2026-12-18.
    Do not edit it here: Part Four is where these are drawn. To change what
    is taken, edit borrow.json and run: node tools/borrow.mjs part-4.html
    Asked for:
@@ -8,16 +8,19 @@
      CUTTERS4, CUTTER_BIG, CUTTER_THIN, CUTTER_YOUNG, ROBBER_TALL_BARE,
      ROBBER_SHORT_BARE, FIELD_FARMER, FIELD_WIFE, FIELD_GIRL, FIELD_BOY,
      spade, swaleField4, rainyMountain4, p4Vig14, northMap,
-     princeTurned4, princeBack4, fineLines
+     princeTurned4, princeBack4, fineLines, bankBush4, TURNIP_FARMER,
+     sleepyDog, turnipRow, turnipCottage, henHouse, farmHedge
    Taken with them:
-     pawTrail, pawPrint, alongCurve, MINI, NORTH_ROAD, seeds4,
-     rainDrop4, rainCloud4, swaleAt4, SWALES4, MUD4, swaleLine4,
-     headscarf, feltHat, combOver, millSails, TIMBER4, millSail, MILL4,
-     MILL_USES, millSaw, keepOutSign, longLog, LORD_GREEN, manorIvy,
-     owlBadge, manorGable, MANOR, manorWindow, MANOR_USES, manorChimney
+     HEN_USES, TURNIP_P, TURNIP_W, COTTAGE4, turnipPlant, LEAF_G,
+     turnipLeaf, turnipHole, stripyCap, EYE_USES, pawTrail, pawPrint,
+     alongCurve, MINI, NORTH_ROAD, seeds4, rainDrop4, rainCloud4,
+     swaleAt4, SWALES4, MUD4, swaleLine4, headscarf, feltHat, combOver,
+     millSails, TIMBER4, millSail, MILL4, MILL_USES, millSaw,
+     keepOutSign, longLog, LORD_GREEN, manorIvy, owlBadge, manorGable,
+     MANOR, manorWindow, MANOR_USES, manorChimney
    Note: styled as Part Three styles them, not as in part-4.html:
      .flap, .creak, .beam, .pouring
-   want: {"bareMountain":"bareMountain","manorHouse":"manorHouse","manorGate":"manorGate","windmillMill":"windmillMill","cuttersTent":"cuttersTent","CUTTERS4":"CUTTERS4","CUTTER_BIG":"CUTTER_BIG","CUTTER_THIN":"CUTTER_THIN","CUTTER_YOUNG":"CUTTER_YOUNG","ROBBER_TALL_BARE":"ROBBER_TALL_BARE","ROBBER_SHORT_BARE":"ROBBER_SHORT_BARE","FIELD_FARMER":"FIELD_FARMER","FIELD_WIFE":"FIELD_WIFE","FIELD_GIRL":"FIELD_GIRL","FIELD_BOY":"FIELD_BOY","spade":"spade","swaleField4":"swaleField4","rainyMountain4":"rainyMountain4","p4Vig14":"p4Vig14","northMap":"northMap","princeTurned4":"princeTurned4","princeBack4":"princeBack4","fineLines":"fineLines"}
+   want: {"bareMountain":"bareMountain","manorHouse":"manorHouse","manorGate":"manorGate","windmillMill":"windmillMill","cuttersTent":"cuttersTent","CUTTERS4":"CUTTERS4","CUTTER_BIG":"CUTTER_BIG","CUTTER_THIN":"CUTTER_THIN","CUTTER_YOUNG":"CUTTER_YOUNG","ROBBER_TALL_BARE":"ROBBER_TALL_BARE","ROBBER_SHORT_BARE":"ROBBER_SHORT_BARE","FIELD_FARMER":"FIELD_FARMER","FIELD_WIFE":"FIELD_WIFE","FIELD_GIRL":"FIELD_GIRL","FIELD_BOY":"FIELD_BOY","spade":"spade","swaleField4":"swaleField4","rainyMountain4":"rainyMountain4","p4Vig14":"p4Vig14","northMap":"northMap","princeTurned4":"princeTurned4","princeBack4":"princeBack4","fineLines":"fineLines","bankBush4":"bankBush4","TURNIP_FARMER":"TURNIP_FARMER","sleepyDog":"sleepyDog","turnipRow":"turnipRow","turnipCottage":"turnipCottage","henHouse":"henHouse","farmHedge":"farmHedge"}
    ===================================================================== */
 /* =====================================================================
    PART FOUR · the new people
@@ -35,6 +38,68 @@ function owlBadge(x, y, k) {
   return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`,
     pth('M-9 -10 L-6 -5 L0 -7 L6 -5 L9 -10 C12 0 10 12 0 14 C-10 12 -12 0 -9 -10Z', GOLD, 1.6) +
     circ(-4, -1, 3.4, '#fbf3dc', 1) + circ(4, -1, 3.4, '#fbf3dc', 1) + circ(-4, -1, 1.2, INK, 0, 'none') + circ(4, -1, 1.2, INK, 0, 'none') + pth('M-1.6 2.4 L0 5 L1.6 2.4Z', '#b07f27', .8));
+}
+
+/* ---------- the turnip farmer ----------
+   Round and worn out: a nightshirt tucked into his breeches, boots on the
+   wrong feet, a red-striped nightcap with a bobble, and bags under his
+   eyes. (The brothers' old father has a blue nightcap; this one's is red.) */
+function stripyCap(cx, cy, r) {
+  const at = (x, y) => `${f(cx + x * r)} ${f(cy + y * r)}`;
+  const d = `M${at(-1.08, -.26)} C${at(-1.0, -1.3)} ${at(-.2, -1.74)} ${at(.7, -1.5)} C${at(1.5, -1.3)} ${at(1.86, -.6)} ${at(1.7, .2)} C${at(1.5, -.3)} ${at(1.3, -.5)} ${at(1.06, -.3)} Q${at(0, -.66)} ${at(-1.08, -.26)}Z`;
+  let s = pth(d, '#f4ecd8', 2.4);
+  s += pth(`M${at(-.98, -.72)} Q${at(0, -1.12)} ${at(1.16, -.62)} L${at(1.24, -.84)} Q${at(.1, -1.36)} ${at(-.88, -.98)}Z M${at(-.66, -1.22)} Q${at(.2, -1.5)} ${at(1.38, -.94)} L${at(1.5, -.68)} L${at(1.62, -.82)} Q${at(1.3, -1.3)} ${at(.5, -1.54)} Q${at(-.2, -1.58)} ${at(-.66, -1.22)}Z`, '#b5392f', 0, 'none');
+  s += pth(d, 'none', 2.4);
+  s += pth(`M${at(-1.1, -.22)} Q${at(0, -.6)} ${at(1.08, -.24)} L${at(1.06, -.48)} Q${at(0, -.84)} ${at(-1.06, -.46)}Z`, '#f4ecd8', 2);
+  return s + circ(cx + r * 1.7, cy + r * .34, r * .24, '#f4ecd8', 2) + pth(`M${at(1.6, .28)} l${f(r * .1)} ${f(r * .1)} M${at(1.76, .24)} l${f(r * .04)} ${f(r * .14)}`, 'none', 1.2, '#b9a878');
+}
+const TURNIP_FARMER = {
+  H: 226, headR: 26, torso: .35, skin: '#f0c09a', hair: '#b9854e', hairStyle: 'short', tum: true,
+  shirt: '#f4ecd8', pants: '#7a6a4a', breeches: true, socks: '#b9b09a', shoes: '#4a3524',
+  more: (cx, cy, r, e = {}) => {
+    let s = '';
+    // bags under his eyes, and a stubbly chin
+    for (const k of [-1, 1]) s += pth(`M${f(cx + k * r * .36 - r * .17)} ${f(cy + r * .16)} q${f(r * .17)} ${f(r * .15)} ${f(r * .34)} 0`, 'none', 1.5, '#a8705a');
+    const q = rng(19);
+    for (let i = 0; i < 20; i++) { const a = .62 + q() * 1.9, d = .78 + q() * .16; s += circ(cx + Math.cos(a) * r * d, cy + Math.sin(a) * r * d, .9, '#8a5f36', 0, 'none', { opacity: .7 }); }
+    // a huge yawn (yawn: how wide), with his tongue showing
+    if (e.yawn) s += pth(`M${f(cx - r * .3)} ${f(cy + r * .42)} C${f(cx - r * .34)} ${f(cy + r * .22)} ${f(cx + r * .34)} ${f(cy + r * .22)} ${f(cx + r * .3)} ${f(cy + r * .42)} C${f(cx + r * .34)} ${f(cy + r * (.46 + .5 * e.yawn))} ${f(cx - r * .34)} ${f(cy + r * (.46 + .5 * e.yawn))} ${f(cx - r * .3)} ${f(cy + r * .42)}Z`, '#6e2420', 2) + ell(cx, cy + r * (.42 + .3 * e.yawn), r * .17, r * .11, '#d9776c', 0, 'none');
+    // one eye propped wide open with a finger (the finger is propHand4)
+    if (e.prop) {
+      const ex = cx - r * .37, ey = cy - r * .02, id = 'eye' + (++EYE_USES);
+      s += `<clipPath id="${id}"><ellipse cx="${f(ex)}" cy="${f(ey)}" rx="${f(r * .21)}" ry="${f(r * .27)}"/></clipPath>` + ell(ex, ey, r * .21, r * .27, '#fffdf6', 1.8);
+      s += `<g clip-path="url(#${id})">` + pth(`M${f(ex - r * .2)} ${f(ey + r * .08)} l${f(r * .09)} ${f(-r * .04)} M${f(ex + r * .2)} ${f(ey + r * .1)} l${f(-r * .08)} ${f(-r * .05)} M${f(ex - r * .16)} ${f(ey - r * .12)} l${f(r * .07)} ${f(r * .05)}`, 'none', 1, '#d2614f') + circ(ex + r * .05, ey + r * .04, r * .1, INK, 0, 'none') + circ(ex + r * .085, ey, r * .032, '#fff', 0, 'none');
+      s += `<g class="lid43">${ell(ex, ey - r * .62, r * .34, r * .4, '#e2ac84', 1.8)}</g></g>` + ell(ex, ey, r * .21, r * .27, 'none', 1.8);
+    }
+    return s + stripyCap(cx, cy, r);
+  },
+  front: G => {
+    // a good round middle, then braces over the nightshirt, and its collar
+    const top = G.shY + G.H * .07, b = G.waistY + G.H * .02, w = G.tw * 1.72;
+    let s = pth(`M${f(-G.shW * .98)} ${f(top)} C${f(-w * 1.06)} ${f(top + G.H * .08)} ${f(-w * 1.12)} ${f(b - G.H * .06)} ${f(-w * .86)} ${f(b)} Q0 ${f(b + G.H * .05)} ${f(w * .86)} ${f(b)} C${f(w * 1.12)} ${f(b - G.H * .06)} ${f(w * 1.06)} ${f(top + G.H * .08)} ${f(G.shW * .98)} ${f(top)}`, '#f4ecd8', 2.5);
+    s += pth(`M${f(-G.shW * .9)} ${f(top - 3)} L${f(G.shW * .9)} ${f(top - 3)} L${f(G.shW * .9)} ${f(top + 5)} L${f(-G.shW * .9)} ${f(top + 5)}Z`, '#f4ecd8', 0, 'none');
+    for (const k of [-1, 1]) s += pth(`M${f(k * G.shW * .56)} ${f(G.shY - G.H * .008)} Q${f(k * G.tw * 1.2)} ${f(G.waistY - G.H * .12)} ${f(k * G.tw * .9)} ${f(G.waistY + G.H * .01)}`, 'none', 7, INK, { 'stroke-linecap': 'butt' }) + pth(`M${f(k * G.shW * .56)} ${f(G.shY - G.H * .008)} Q${f(k * G.tw * 1.2)} ${f(G.waistY - G.H * .12)} ${f(k * G.tw * .9)} ${f(G.waistY + G.H * .01)}`, 'none', 4, '#8a4a34', { 'stroke-linecap': 'butt' });
+    s += pth(`M${f(-G.shW * .4)} ${f(G.shY - G.H * .01)} L0 ${f(G.shY + G.H * .04)} L${f(G.shW * .4)} ${f(G.shY - G.H * .01)} L${f(G.shW * .3)} ${f(G.shY + G.H * .05)} L0 ${f(G.shY + G.H * .05)} L${f(-G.shW * .3)} ${f(G.shY + G.H * .05)}Z`, '#fffaf0', 1.6);
+    return s + pth(`M${f(-G.tw * 1.5)} ${f(G.waistY + G.H * .006)} Q0 ${f(G.waistY + G.H * .058)} ${f(G.tw * 1.5)} ${f(G.waistY + G.H * .006)} L${f(G.tw * 1.36)} ${f(G.waistY + G.H * .05)} Q0 ${f(G.waistY + G.H * .1)} ${f(-G.tw * 1.36)} ${f(G.waistY + G.H * .05)}Z`, '#7a6a4a', 2);
+  }
+};
+let EYE_USES = 0;
+
+// His dog: a big shaggy hound, fast asleep, whatever happens. Lying along
+// the ground, chin at the left; the middle of him at 0,0. About 190 long.
+function sleepyDog() {
+  const F = '#8f6b48', D = '#6b4d32', W = '#f1e6d2';
+  let s = ell(6, 2, 104, 9, 'rgba(40,40,20,.2)', 0, 'none');
+  s += limb('M84 -22 C112 -24 118 -8 132 -10', 9, F);
+  s += `<g class="dogbreath">${pth('M-44 0 C-60 -34 -20 -58 22 -58 C70 -60 104 -38 100 -8 C98 0 90 0 84 0Z', F, 2.8)}${pth('M26 -56 C48 -60 76 -50 84 -34 C66 -24 40 -28 26 -56Z', D, 0, 'none')}${pth('M-10 -50 l5 8 l5 -8 l5 8 l5 -9 M50 -30 q8 8 4 20 M-20 -30 l5 8 l5 -8', 'none', 1.8, D)}</g>`;
+  // paws, stretched out
+  s += pth('M78 2 C70 -12 88 -18 100 -12 C110 -8 110 2 106 2Z', W, 2.2) + limb('M-34 -10 L-74 -5', 11, F) + ell(-80, -4, 12, 7, W, 2.2) + pth('M-86 -5 l0 4 M-80 -6 l0 5', 'none', 1.4);
+  // head, flat on the floor, with long ears
+  let h = pth('M-44 -42 C-66 -54 -92 -44 -100 -28 C-124 -26 -136 -14 -132 -4 C-122 4 -84 4 -62 0 C-42 -4 -34 -24 -44 -42Z', F, 2.8);
+  h += pth('M-98 -28 C-124 -26 -136 -14 -132 -4 C-122 4 -100 4 -84 2 C-84 -12 -88 -22 -98 -28Z', W, 0, 'none') + pth('M-44 -42 C-66 -54 -92 -44 -100 -28 C-124 -26 -136 -14 -132 -4 C-122 4 -84 4 -62 0 C-42 -4 -34 -24 -44 -42Z', 'none', 2.8);
+  h += ell(-131, -15, 8, 6.5, INK, 0, 'none') + pth('M-122 -4 q14 5 28 0', 'none', 2) + pth('M-98 -27 q8 6 15 1', 'none', 2.6) + pth('M-102 -38 q8 -6 15 -2', 'none', 2, D);
+  h += pth('M-62 -46 C-44 -54 -30 -40 -34 -18 C-38 2 -54 8 -62 -4 C-68 -18 -70 -38 -62 -46Z', D, 2.6);
+  return s + h;
 }
 
 /* ---------- the muddy-field farmer and his family ----------
@@ -462,6 +527,111 @@ function northMap(title, seed, o = {}) {
   return s;
 }
 
+/* =====================================================================
+   THE TURNIP FARM · pages 2 to 7
+   Everything here is drawn once and stands in the same place on every page:
+   the cottage on the left, the henhouse beside it, a hedge with the road
+   behind it, and the turnip patch in front.
+   - turnips: pulled up, growing, and seen from above
+   - the cottage, the henhouse, the hedge and the patch
+   - the robbers creeping on tiptoe, with their arms full
+   - page 2
+   ===================================================================== */
+
+/* ---------- turnips ---------- */
+const TURNIP_P = '#9c4f92', TURNIP_W = '#f8f2e4';
+// One turnip leaf, its foot at 0,0, growing straight up, about 56 long.
+function turnipLeaf(col, rib = '#dfe8b8') {
+  return pth('M-1.6 0 C-3 -8 -3 -14 -3 -18 C-8 -17 -11 -21 -9 -25 C-15 -27 -16 -35 -11 -38 C-13 -46 -6 -55 0 -58 C6 -55 13 -46 11 -38 C16 -35 15 -27 9 -25 C11 -21 8 -17 3 -18 C3 -14 3 -8 1.6 0Z', col, 1.8) + pth('M0 -2 C1 -20 0 -36 0 -50 M0 -28 l-6 -5 M0 -28 l6 -5 M0 -38 l-6 -5 M0 -38 l6 -5', 'none', 1.3, rib);
+}
+const LEAF_G = ['#4f8a3c', '#62a046', '#78b254', '#57923f', '#6ca84c'];
+// A turnip growing: its purple shoulders above the soil, the ground at 0.
+function turnipPlant(seed) {
+  const r = rng(seed), lean = (r() - .5) * 8;
+  let s = ell(0, 1, 27, 7, '#5d3d22', 0, 'none');
+  const fan = [[-58, .74, 3], [56, .76, 0], [-36, .94, 1], [34, .92, 4], [-12, 1.06, 2], [13, 1.0, 0]];
+  for (const [a, k, c] of fan) s += g(`translate(${f(a * .05)},-15) rotate(${f(a + lean + (r() - .5) * 10)}) scale(${f((k + (r() - .5) * .14) * 100) / 100})`, turnipLeaf(LEAF_G[(c + Math.floor(r() * 2)) % 5]));
+  s += pth('M-20 2 C-24 -12 -12 -19 0 -18 C12 -19 24 -12 20 2 Q0 8 -20 2Z', TURNIP_W, 2.2) + pth('M-21 -3 C-22 -14 -12 -19 0 -18 C12 -19 22 -14 21 -3 C14 0 10 -4 4 -2 C-2 1 -8 -4 -21 -3Z', TURNIP_P, 0, 'none');
+  s += pth('M-20 2 C-24 -12 -12 -19 0 -18 C12 -19 24 -12 20 2', 'none', 2.2) + pth('M-13 -10 q4 -4 9 -4', 'none', 2.2, 'rgba(255,255,255,.55)', { 'stroke-linecap': 'round' });
+  return s + pth('M-28 3 q7 -5 13 0 t13 0 t13 0 t15 0 L24 8 L-24 8Z', '#7a5230', 0, 'none');
+}
+// Where a turnip was: a hole, with the soil thrown up round it.
+function turnipHole() {
+  return pth('M-30 4 C-28 -5 -12 -8 0 -7 C14 -8 28 -4 30 4 C20 9 -20 9 -30 4Z', '#8f6238', 1.6, '#4f331c') + ell(0, 0, 18, 4.6, '#3d2614', 0, 'none') + circ(-34, 5, 3, '#8f6238', 1, '#4f331c') + circ(36, 3, 2.4, '#8f6238', 1, '#4f331c');
+}
+
+/* ---------- the farm, piece by piece ---------- */
+// The turnip farmer's cottage: low and whitewashed, its straw roof patched
+// and pulled down over its eyes, with a round-topped green door and a
+// crooked chimney. Its middle at 0 and the ground at 0; about 270 wide and
+// 230 high. o.smoke: smoke from the chimney; o.lit: a light in the window.
+const COTTAGE4 = { w: 112, wall: 92, ridge: 196 };
+function turnipCottage(o = {}) {
+  const W = COTTAGE4.w, H = COTTAGE4.wall;
+  let s = '';
+  if (o.smoke !== false) s += `<g class="smoke4">${pth('M62 -236 C50 -256 80 -270 66 -294 C54 -314 84 -328 72 -352', 'none', 10, 'rgba(240,238,232,.8)', { 'stroke-linecap': 'round' })}</g>`;
+  s += pth('M44 -150 L48 -226 L78 -224 L80 -140Z', '#b9ad98', 2.6) + pth('M43 -226 L82 -223 L81 -234 L44 -237Z', '#9d917d', 2.2) + pth('M47 -204 h30 M46 -184 h32 M60 -204 v20 M54 -226 v22', 'none', 1.2, '#857a68');
+  s += rct(-W, -H, W * 2, H, '#f3ead6', 2.8);
+  // the stones showing through where the whitewash has worn away
+  for (const [x, y] of [[-104, -18], [-78, -12], [74, -14], [98, -22], [-98, -72], [90, -74]]) s += rct(x - 11, y - 7, 24, 12, '#d6c8ab', 1.2, '#a8987a', { rx: 4 });
+  s += pth(`M${-W} -8 Q0 -3 ${W} -8 L${W} 0 L${-W} 0Z`, '#8f9a5c', 0, 'none');
+  // the door, its top half open, and the window with turnip-purple shutters
+  s += pth('M-52 0 L-52 -60 Q-30 -88 -8 -60 L-8 0Z', '#6b4a2e', 2.4) + pth('M-47 0 L-47 -58 Q-30 -80 -13 -58 L-13 0Z', '#2f2018', 2) + rct(-47, -34, 34, 34, '#5b7f4a', 2) + ln(-36, -34, -36, 0, '#3f5c34', 1.4) + ln(-25, -34, -25, 0, '#3f5c34', 1.4) + circ(-18, -18, 2.4, GOLD, 1);
+  s += rct(-60, -3, 60, 8, '#a9a08e', 2, INK, { rx: 3 });
+  s += rct(34, -66, 40, 36, o.lit ? 'url(#winLight)' : '#56708c', 2.4) + ln(54, -66, 54, -30, INK, 2.2) + ln(34, -48, 74, -48, INK, 2.2) + (o.lit ? '' : pth('M39 -36 L50 -62', 'none', 2, 'rgba(255,255,255,.45)'));
+  for (const x of [18, 76]) s += rct(x, -68, 14, 40, TURNIP_P, 2) + ln(x + 4, -58, x + 10, -58, '#6f3468', 1.4) + ln(x + 4, -40, x + 10, -40, '#6f3468', 1.4);
+  // the roof: old straw, sagging a little in the middle, with two patches
+  const roof = `M${-W - 24} -80 C${-W + 6} -128 -84 -180 -66 -${COTTAGE4.ridge} Q0 -184 64 -${COTTAGE4.ridge - 2} C86 -178 ${W - 4} -128 ${W + 24} -80 Q${W * .5} -94 0 -86 Q${-W * .5} -94 ${-W - 24} -80Z`;
+  s += pth(roof, '#cfa957', 3);
+  let straw = '';
+  for (let i = 1; i < 16; i++) { const t = i / 16; straw += `M${f(-62 + t * 124)} -188 Q${f(-92 + t * 184)} -140 ${f(-W - 16 + t * (W * 2 + 32))} -90 `; }
+  s += pth(straw, 'none', 1.3, '#a17f38') + pth('M-68 -194 Q0 -182 66 -193 L72 -180 Q0 -168 -74 -180Z', '#b48f43', 2.2) + pth('M-58 -186 l8 8 l8 -8 l8 9 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -9 l8 8 l8 -8 l8 8', 'none', 1.4, '#7d5f28');
+  s += g('translate(-62,-124) rotate(-10)', rct(-17, -13, 34, 26, '#e3c678', 1.6) + pth('M-10 -13 v26 M-2 -13 v26 M6 -13 v26', 'none', 1, '#a17f38')) + g('translate(88,-112) rotate(16)', rct(-12, -10, 24, 20, '#e3c678', 1.6) + pth('M-5 -10 v20 M3 -10 v20', 'none', 1, '#a17f38'));
+  s += pth(`M${-W - 24} -80 Q${-W * .5} -94 0 -86 Q${W * .5} -94 ${W + 24} -80`, 'none', 7, '#b48f43') + pth(`M${-W - 24} -77 Q${-W * .5} -90 0 -82 Q${W * .5} -90 ${W + 24} -77`, 'none', 2.2);
+  return s;
+}
+// The henhouse: a wooden box on legs with a little ramp. Ground at 0, its
+// middle at 0; about 110 wide and 104 high.
+function henHouse(o = {}) {
+  let s = ell(4, 2, 62, 7, 'rgba(48,56,104,.15)', 0, 'none');
+  for (const x of [-38, 38]) s += timber(x - 4, -30, 8, 30, '#6e4c2c');
+  s += rct(-48, -76, 96, 48, '#a9794a', 2.6);
+  for (let x = -36; x < 48; x += 12) s += ln(x, -75, x, -29, SEPIA, 1.1, { opacity: .6 });
+  s += pth('M-58 -70 L-6 -104 L58 -72 L54 -64 L-6 -93 L-54 -62Z', '#8d4a36', 2.4) + pth('M-50 -66 L-6 -96 L50 -68 L48 -60 L-48 -60Z', '#a9794a', 0, 'none') + pth('M-24 -80 V-62 M-12 -88 V-62 M0 -88 V-62 M12 -84 V-62 M24 -78 V-62', 'none', 1.1, SEPIA, { opacity: .6 }) + pth('M-58 -70 L-6 -104 L58 -72 L54 -64 L-6 -93 L-54 -62Z', '#8d4a36', 2.4);
+  s += pth('M-20 -29 L-20 -52 Q-8 -66 4 -52 L4 -29Z', '#3a261a', 2) + (o.hen === false ? '' : `<clipPath id="hh${++HEN_USES}"><path d="M-20 -29 L-20 -52 Q-8 -66 4 -52 L4 -29Z"/></clipPath><g clip-path="url(#hh${HEN_USES})">${hen(-11, -29, .74, false)}</g>`);
+  s += rct(20, -58, 18, 14, '#3a261a', 1.8) + ln(29, -58, 29, -44, '#a9794a', 2);
+  s += pth('M-20 -29 L2 -29 L-30 2 L-54 2Z', '#b98a55', 2.2) + pth('M-23 -22 L-3 -22 M-32 -13 L-13 -13 M-41 -5 L-22 -5', 'none', 2.2, '#7a5630');
+  return s;
+}
+let HEN_USES = 0;
+// The hedge along the road: hawthorn, turning for autumn, with red berries.
+function farmHedge(x0, x1, gy, h, seed) {
+  const r = rng(seed), bl = [];
+  for (let x = x0; x <= x1; x += h * .3) bl.push([x + (r() - .5) * 6, gy - h * (.62 + r() * .16), h * (.28 + r() * .08)], [x + h * .12, gy - h * (.3 + r() * .08), h * (.3 + r() * .06)]);
+  bl.sort((a, b) => a[1] - b[1]);
+  const id = 'hdg' + seed; let s = `<clipPath id="${id}"><rect x="${f(x0 - h)}" y="${f(gy - h * 2)}" width="${f(x1 - x0 + h * 2)}" height="${f(h * 2)}"/></clipPath><g clip-path="url(#${id})">`;
+  for (const [x, y, q] of bl) s += circ(x, y, q + 2.6, INK, 0, 'none');
+  s += rct(x0, gy - h * .4, x1 - x0, h * .4, '#4c6e34', 0, 'none');
+  bl.forEach(([x, y, q], i) => { const c = i % 7 === 3 ? ['#a8652c', '#c98a3a'] : i % 5 === 1 ? ['#6f7a30', '#97a046'] : ['#4c6e34', '#6f9447']; s += circ(x, y, q, c[0], 0, 'none') + circ(x - q * .25, y - q * .28, q * .5, c[1], 0, 'none'); });
+  for (const [x, y, q] of bl) { const a = r() * 6.3; if (r() < .55) s += circ(x + Math.cos(a) * q * .5, y + Math.sin(a) * q * .5, h * .035 + 1.2, '#c4302b', .8, '#6e1c1e'); s += pth(`M${f(x - 4)} ${f(y + q * .3)} q4 4 8 0`, 'none', 1.4, '#334d24'); }
+  return s + '</g>';
+}
+// The turnip patch: ridges of dark soil running across, nearer and bigger
+// towards us, with turnips growing along them. rows: [ground, size, seed,
+// [the places along the row that have been robbed]], x from x0 to x1.
+function turnipRow(y, k, seed, gone = [], x0 = -20, x1 = 1220) {
+  const step = 66 * k, r = rng(seed); let s = '', n = Math.ceil((x1 - x0) / step);
+  // the ridge, lit along its top
+  let top = `M${f(x0)} ${f(y + 3 * k)}`;
+  for (let i = 0; i < n; i++) top += ` q${f(step * .5)} ${f(-9 * k)} ${f(step)} 0`;
+  s += pth(top + ` L${f(x1 + step)} ${f(y + 24 * k)} L${f(x0)} ${f(y + 24 * k)}Z`, '#8a5c34', 1.6, '#5a3a20') + pth(top, 'none', 3 * k, '#a87a4a', { transform: `translate(0,${f(4 * k)})` });
+  for (let i = 0; i < n; i++) {
+    const x = x0 + step * (i + .5) + (r() - .5) * step * .14;
+    s += g(`translate(${f(x)},${f(y)}) scale(${k})`, gone.includes(i) ? turnipHole() : turnipPlant(seed * 31 + i));
+  }
+  return s;
+}
+
 /* ---------- coming in close ---------- */
 // The people are drawn with ink lines that look right at ordinary size. Seen
 // from close up the lines would come out much too fat, so this thins every
@@ -645,6 +815,26 @@ function swaleField4(o = {}) {
       }
     }
   }
+  return s;
+}
+
+/* =====================================================================
+   THE MUDDY FIELD · page 17, bushes on the banks
+   ===================================================================== */
+
+/* ---------- a bush for the bank ----------
+   Round and leafy, with red berries, its foot at 0,0 and about 100 tall.
+   o.ball: its roots wrapped up in sacking, ready to be planted; o.seed. */
+function bankBush4(o = {}) {
+  const r = rng(o.seed || 7), blobs = [[-30, -34, 22], [28, -32, 23], [-18, -60, 22], [18, -62, 23], [0, -40, 26], [0, -80, 18]];
+  let s = limb('M0 2 L-2 -26', 7, '#7a5230') + limb('M0 -10 L-18 -34 M0 -10 L18 -34', 5, '#7a5230');
+  for (const [x, y, q] of blobs) s += circ(x, y, q + 2.6, INK, 0, 'none');
+  for (const [x, y, q] of blobs) s += circ(x, y, q, '#5f9440', 0, 'none') + circ(x - q * .24, y - q * .26, q * .6, '#86b956', 0, 'none');
+  let leaves = '';
+  for (let i = 0; i < 12; i++) { const a = r() * 6.28, d = 8 + r() * 30; leaves += `M${f(Math.cos(a) * d - 5)} ${f(-50 + Math.sin(a) * d * .9)} q5 5 10 0`; }
+  s += pth(leaves, 'none', 2, '#39632a');
+  for (let i = 0; i < 9; i++) { const a = i * .74 + r(), d = 14 + r() * 24; s += circ(Math.cos(a) * d, -50 + Math.sin(a) * d * .95, 3.8, '#c8392f', 1.2); }
+  if (o.ball) s += pth('M-24 0 C-30 22 -18 34 0 34 C18 34 30 22 24 0 Q0 -8 -24 0Z', '#c9a871', 2.4) + pth('M-22 2 Q0 10 22 2', 'none', 3.4, '#8a6a3a') + pth('M-14 12 h7 M2 18 h8 M-8 24 h7 M10 10 h6', 'none', 1.5, '#8a6a3a');
   return s;
 }
 
