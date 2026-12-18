@@ -106,23 +106,42 @@ function tapSway418(c) {
   c.pop(600, 110, 'rumble, rumble…', 36);
 }
 
-// Page 18, beside the words: Boots's plan from Part Two, on its scroll, but
-// now with the three troubles on it, every one of them ticked: the robbers,
-// the windmill and the field.
-function p4Vig18() {
-  let s = vigSheet('Three Troubles', 418, 32);
-  s += rct(46, 112, 508, 350, '#f7e8c0', 2.2, SEPIA) + pth('M60 124 H540 M60 450 H540', 'none', 1.4, SEPIA, { opacity: .5 });
-  for (const x of [42, 558]) s += rct(x - 13, 100, 26, 374, '#d9c39a', 2.2, SEPIA, { rx: 11 }) + ell(x, 101, 13, 5, '#c9b088', 1.8, SEPIA);
-  const at = [138, 300, 462], R = 66, y = 214;
-  const pic = (i, inner, t) => `<clipPath id="tt4${i}"><circle cx="${at[i]}" cy="${y}" r="${R}"/></clipPath><g clip-path="url(#tt4${i})">${inner}</g>` + circ(at[i], y, R, 'none', 3, SEPIA) + note(at[i], 316, t, 26, 'middle') + g(`translate(${at[i]},${384}) scale(1.5)`, ruleTick4(0, 0)) + (i < 2 ? arrow(at[i] + 72, y, at[i + 1] - 72, y, 2.4) : '');
-  // the robbers, standing guard
-  const bob = (sp, x, k, o) => g(`translate(${x},${y + 72}) scale(${k})`, person(sp, o));
-  s += pic(0, rct(60, 140, 156, 150, '#3d5078', 0, 'none') + circ(176, 176, 11, '#f6e7a8', 1.6, SEPIA) + bob(ROBBER_TALL_BARE, 116, .375, { face: { eyes: 'open', mouth: 'smile' }, arms: { L: 'down', R: 'down' } }) + bob(ROBBER_SHORT_BARE, 162, .4, { face: { eyes: 'open', mouth: 'smile' }, arms: { L: 'hip', R: 'down' } }), 'robbers');
-  // the windmill, sawing
-  s += pic(1, rct(220, 140, 160, 150, '#a9d3ea', 0, 'none') + rct(220, 262, 160, 40, '#d9c48f', 1.8, SEPIA) + g('translate(292,274) scale(.2)', fineLines(windmillMill({ still: true, angle: 30 }), 2.4)), 'windmill');
-  // the field, with its swales and its bushes
-  let field = rct(390, 140, 150, 150, '#8a6339', 0, 'none') + rct(390, 140, 150, 34, '#cbe2ee', 0, 'none') + pth('M390 176 Q462 160 540 176', 'none', 3, SEPIA);
-  for (const [j, yy] of [[0, 192], [1, 222], [2, 256]]) { field += pth(`M390 ${yy + 8} Q462 ${yy - 8} 540 ${yy + 8}`, 'none', 13, SEPIA) + pth(`M390 ${yy + 8} Q462 ${yy - 8} 540 ${yy + 8}`, 'none', 9, '#a9cfe4'); for (let x = 400 + j * 6; x < 536; x += 22) field += circ(x, yy + 12 - 8 * Math.sin((x - 390) / 150 * Math.PI), 7, '#5f9440', 1.8, SEPIA); }
-  s += pic(2, field, 'field');
-  return s;
+// Page 18, beside the words: why cheeks go pink. The princess twice, calm
+// and then shy and pleased; and under each, her cheek seen close up, cut
+// through: the tiny blood tubes under the skin are thin, and then they open
+// wide, so more blood comes near the skin and shows through it, pink.
+// Blushing is the small blood vessels in the face widening.
+function dv4SkinLens(cx, cy, R, wide, id) {
+  const w = wide ? 9 : 3;
+  // the skin, cut through: air, the outer skin, and the soft layer under it
+  let s = rct(cx - R, cy - R, 2 * R, 2 * R, '#f8e2d2', 0, 'none') + rct(cx - R, cy - R, 2 * R, R * .42, '#fffaf0', 0, 'none');
+  const top = `M${cx - R} ${f(cy - R * .56)} Q${f(cx - R * .5)} ${f(cy - R * .66)} ${cx} ${f(cy - R * .56)} T${cx + R} ${f(cy - R * .56)}`;
+  s += pth(`${top} L${cx + R} ${f(cy - R * .22)} Q${f(cx + R * .5)} ${f(cy - R * .3)} ${cx} ${f(cy - R * .2)} T${cx - R} ${f(cy - R * .22)}Z`, '#f2cba8', 0, 'none') + pth(top, 'none', 2.4, SEPIA);
+  if (wide) s += rct(cx - R, cy - R * .6, 2 * R, R * .9, '#e2483e', 0, 'none', { opacity: .22 });
+  // the blood tubes: one along the bottom, and loops reaching up towards the skin
+  const d = `M${cx - R} ${f(cy + R * .42)} C${f(cx - R * .5)} ${f(cy + R * .32)} ${f(cx - R * .2)} ${f(cy + R * .5)} ${cx} ${f(cy + R * .4)} S${f(cx + R * .6)} ${f(cy + R * .32)} ${cx + R} ${f(cy + R * .44)}` +
+    [-.6, -.05, .5].map(x => ` M${f(cx + R * (x - .1))} ${f(cy + R * .36)} C${f(cx + R * (x - .14))} ${f(cy + R * .05)} ${f(cx + R * (x - .1))} ${f(cy - R * .14)} ${f(cx + R * x)} ${f(cy - R * .14)} C${f(cx + R * (x + .1))} ${f(cy - R * .14)} ${f(cx + R * (x + .14))} ${f(cy + R * .05)} ${f(cx + R * (x + .1))} ${f(cy + R * .34)}`).join('');
+  s += pth(d, 'none', w + 3.4, '#7a1f1a') + pth(d, 'none', w, wide ? '#d8392f' : '#c8584c');
+  return `<clipPath id="dv4lens${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#dv4lens${id})">${s}</g>` + circ(cx, cy, R, 'none', 9, SEPIA) + circ(cx, cy, R, 'none', 5.4, '#c9a04b');
+}
+// Her head and shoulders in a round frame, R across; blush: her cheeks glow.
+function dv4PrincessFace(cx, cy, R, blush, id) {
+  const k = 2.3, fy = cy + 202 * k + 8;
+  const look = blush ? { eyes: 'down', brows: 'normal', mouth: 'grin' } : { eyes: 'open', brows: 'normal', mouth: 'smile' };
+  let head = rct(cx - R, cy - R, 2 * R, 2 * R, '#efe1f2', 0, 'none') + g(`translate(${cx},${f(fy)}) scale(${k})`, fineLines(longHair4(PRINCESS, -202) + royalSeated(PRINCESS, { arms: 'lap', face: look }), .6) +
+    [-1, 1].map(q => blush ? circ(q * 12.6, -194.8, 6.2, '#e2483e', 0, 'none', { opacity: .55 }) : circ(q * 12.6, -194.6, 4.6, PRINCESS.skin, 0, 'none')).join(''));
+  return `<clipPath id="dv4face${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#dv4face${id})">${head}</g>` + circ(cx, cy, R, 'none', 3, SEPIA);
+}
+function dv4Blush() {
+  let s = vigSheet('Why Cheeks Go Pink', 418, 32);
+  const fy = 152, ly = 322, R = 80, k = 2.3;
+  for (const [x, blush, id] of [[150, false, 'a'], [450, true, 'b']]) {
+    // from her cheek down to the close-up
+    const chx = x + 12.6 * k, chy = fy + 8 + 7.2 * k;
+    s += dv4PrincessFace(x, fy, 58, blush, id) + circ(chx, chy, 9, 'none', 2.4, SEPIA);
+    s += pth(`M${f(x - R * .74)} ${f(ly - R * .68)} L${f(chx - 6)} ${f(chy + 7)} M${f(chx + 4)} ${f(chy + 8)} L${f(x + R * .74)} ${f(ly - R * .68)}`, 'none', 2.2, SEPIA, { 'stroke-dasharray': '6 6' }) + dv4SkinLens(x, ly, R, blush, id);
+  }
+  s += straightArrow4(222, fy + 14, 378, fy + 14, 7) + note(300, fy - 10, 'shy or pleased', 24, 'middle');
+  s += haloNote(126, ly - 22, 'skin', 24) + note(150, ly + R + 34, 'tiny blood tubes', 24, 'middle') + note(450, ly + R + 34, 'they open wide', 24, 'middle');
+  return s + note(300, 470, 'More blood near the skin: pink!', 24, 'middle');
 }

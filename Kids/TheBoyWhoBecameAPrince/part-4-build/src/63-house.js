@@ -170,17 +170,51 @@ function tapWait426(c) {
   c.once(c.el, 'pricking420', 1500);
   c.pop(600, 540, 'well?', 38);
 }
-// Page 26, beside the words: how many trees there are left. Fewer every year;
-// and then?
-function p4Vig26() {
-  let s = vigSheet('Trees Left', 426, 34);
-  const gy = 420;
-  s += ln(40, gy, 560, gy, SEPIA, 2.4);
-  [6, 4, 2, 1, 0].forEach((n, i) => {
-    const x = 92 + i * 104;
-    for (let j = n - 1; j >= 0; j--) s += fir(x, gy - 1 - j * 50, 46);
-    if (!n) s += stump(x, gy, 17) + bigMark(x, gy - 44, '?', 76);
-    s += note(x, gy + 36, `year ${i + 1}`, 25, 'middle');
-  });
-  return s;
+// Page 26, beside the words: soil is slow. On the left, the ground under
+// trees, cut through: a thin dark layer of topsoil, made slowly from rock,
+// fallen leaves and worms, on paler subsoil and rock. A finger's depth of it
+// takes hundreds of years to make. On the right, the same ground with the
+// trees cut down, in one storm: the dark layer is washing down the slope into
+// a brown river. So what happens when all the trees are gone.
+function dv4Worm(x, y, k = 1) {
+  const d = `M${x} ${y} q${8 * k} -7 ${16 * k} 0 t${16 * k} 0 t${14 * k} -2`;
+  return pth(d, 'none', 9, SEPIA) + pth(d, 'none', 6, '#e8a6a0') + circ(x + 45 * k, y - 2, 1.3, INK, 0, 'none');
+}
+function dv4SoilSlow() {
+  let s = vigSheet('Soil Is Slow', 426, 34);
+  const gy = 232, ts = 268, ss = 328, by = 384, R = rng(4261);
+  s += ln(300, 100, 300, 440, SEPIA, 1.6, { 'stroke-dasharray': '7 7', opacity: .6 });
+  // ---- under the trees: the ground cut through ----
+  const L0 = 40, L1 = 286;
+  s += rct(L0, ss, L1 - L0, by - ss, '#a9a597', 2.2, SEPIA) + rct(L0, ss, L1 - L0, by - ss, 'url(#hatch)', 0, 'none', { opacity: .3 });
+  s += pth(`M${L0} 356 L86 350 L120 362 L170 352 L214 360 L${L1} 354 M96 ${ss} L90 350 M160 353 L166 ${by} M232 ${ss} L238 357`, 'none', 1.8, SEPIA);
+  s += rct(L0, ts, L1 - L0, ss - ts, '#c79f66', 2.2, SEPIA);
+  for (let i = 0; i < 14; i++) s += ell(L0 + 10 + R() * (L1 - L0 - 20), ts + 10 + R() * 44, 3 + R() * 4, 2 + R() * 3, '#9e8a6e', 1, SEPIA);
+  s += rct(L0, gy, L1 - L0, ts - gy, '#4e3420', 2.4, SEPIA);
+  // the tree's roots, down through it all
+  s += pth('M80 236 C78 262 66 290 70 318 M82 238 C92 262 108 276 114 300 M76 238 C66 252 54 262 48 276', 'none', 3, '#7a5634');
+  s += dv4Worm(196, 260, 1) + note(130, 258, 'topsoil', 24, 'middle').replace(`fill="${SEPIA}"`, 'fill="#f6e7c8"');
+  // the tree, and its leaves falling onto the ground
+  s += leafyTree(80, gy, 108, 4262, 'autumn');
+  for (const [x, y, r, c] of [[150, 214, 30, '#c8702a'], [190, 228, -60, '#d9a23a'], [240, 226, 80, '#b8562a'], [124, 228, 10, '#d9a23a'], [264, 230, -20, '#c8702a'], [176, 174, 50, '#d9a23a']]) s += g(`translate(${x},${y}) rotate(${r}) scale(.9)`, autumnLeaf(c));
+  // how deep, and how long
+  s += pth(`M${L1 - 8} ${gy + 1} h8 v${ts - gy - 2} h-8`, 'none', 2.6, SEPIA) + pth(`M${L1} ${f((gy + ts) / 2)} C${L1 + 8} 200 ${L1 - 4} 196 ${L1 - 14} 194`, 'none', 1.6, SEPIA);
+  s += note(L1 - 4, 130, 'a finger deep:', 24, 'end') + note(L1 - 4, 158, 'hundreds', 24, 'end') + note(L1 - 4, 186, 'of years', 24, 'end');
+  // ---- bare ground, in a storm ----
+  const R0 = 314, R1 = 562, top = y => 212 + (y - R0) * .36;
+  s += rainCloud4(392, 126, 118, 1);
+  for (let i = 0; i < 9; i++) { const x = 346 + i * 18; s += ln(x, 156 + (i % 2) * 8, x - 8, 182 + (i % 2) * 8, '#4a6f8e', 2.2, { opacity: .75 }); }
+  s += note(R1 - 6, 130, 'one storm', 24, 'end');
+  const rv = 486, slope = `M${R0} ${top(R0)} L${rv} ${f(top(rv))}`;
+  s += rct(R0, 300, R1 - R0, by - 300, '#a9a597', 2.2, SEPIA) + rct(R0, 300, R1 - R0, by - 300, 'url(#hatch)', 0, 'none', { opacity: .3 });
+  s += pth(`${slope} L${rv} 300 L${R0} 300Z`, '#c79f66', 2.2, SEPIA);
+  for (let i = 0; i < 9; i++) { const x = R0 + 10 + R() * (rv - R0 - 20); s += ell(x, f(top(x) + 14 + R() * (300 - top(x) - 20)), 3 + R() * 3, 2 + R() * 2, '#9e8a6e', 1, SEPIA); }
+  // only scraps of topsoil left, washing off down the slope
+  s += pth(`M${R0} ${f(top(R0))} L${rv} ${f(top(rv))} L${rv} ${f(top(rv) + 6)} L${R0 + 120} ${f(top(R0 + 120) + 5)} L${R0 + 60} ${f(top(R0 + 60) + 10)} L${R0} ${f(top(R0) + 14)}Z`, '#4e3420', 1.8, SEPIA);
+  for (const x of [344, 410]) s += stump(x, top(x) + 2, 13);
+  for (const [x0, x1] of [[330, 390], [380, 446], [430, 480]]) s += pth(`M${x0} ${f(top(x0) - 4)} Q${(x0 + x1) / 2} ${f(top((x0 + x1) / 2) - 10)} ${x1} ${f(top(x1) - 4)}`, 'none', 6, '#7a5634') + arrowHead(x1 + 4, top(x1) - 3, Math.atan(.36), 12, 3.4);
+  // the brown river at the bottom, thick with it
+  s += vigWater(rv, R1, top(rv) + 4, by, true).replace(/#949680/, '#8c6a46') + pth(`M${rv + 12} ${f(top(rv) + 26)} q14 -8 26 0 t26 0 M${rv + 20} ${f(top(rv) + 50)} q12 -8 24 0 q12 8 24 0`, 'none', 3, '#5e3e24', { opacity: .8 }) + rct(rv, f(top(rv) + 4), R1 - rv, f(by - top(rv) - 4), 'none', 2.2, SEPIA);
+  s += note(163, 414, 'under trees', 24, 'middle') + note(437, 414, 'bare ground', 24, 'middle');
+  return s + note(300, 462, 'Slow to make, quick to wash away.', 24, 'middle');
 }

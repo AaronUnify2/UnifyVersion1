@@ -58,27 +58,42 @@ function tapDust431(c) {
   c.once(c.el, 'twinkling431', 2400);
   c.sparks(480, 360, 16, ['#fff6cf', '#ffe9a0', '#ffffff'], 190, true);
 }
-// Page 31, beside the words: the house's troubles. Four of them this morning;
-// and now only three, which is what Part Five is for.
-function p4Vig31() {
-  let s = vigSheet('The House’s Troubles', 431, 32);
-  const card = (x, y, inner, label, id) => g(`translate(${x},${y})`, `<clipPath id="tr431${id}"><rect x="-112" y="-82" width="224" height="122" rx="6"/></clipPath>` + rct(-112, -82, 224, 122, '#fffaf0', 0, 'none', { rx: 6 }) + `<g clip-path="url(#tr431${id})">${inner}</g>` + rct(-112, -82, 224, 122, 'none', 2.2, SEPIA, { rx: 6 }) + rct(-104, 50, 24, 24, '#fffaf0', 2.2, SEPIA, { rx: 3 }) + note(-68, 71, label, 26));
-  // muddy floor
-  let mud = rct(-112, -82, 224, 122, '#c79a64', 0, 'none');
-  for (let i = -6; i <= 6; i++) mud += ln(i * 22, -82, i * 46, 40, '#8a6238', 1.8);
-  for (const [x, y, k, a] of [[-84, 14, 1.15, 74], [-42, -16, 1.08, 74], [0, 6, 1.02, 74], [38, -26, .95, 74], [74, -6, .9, 74]]) mud += g(`translate(${x},${y}) rotate(${a}) scale(${k})`, pth('M-9 -22 C-12 -38 12 -38 10 -22 L7 -4 H-6Z M-6 2 H7 L6 12 Q0 17 -5 12Z', '#6a4526', 1.4, '#4a2f1a'));
-  // broken gate
-  let gate = rct(-112, -82, 224, 122, '#dbe6ea', 0, 'none') + rct(-112, 16, 224, 30, '#a9a868', 0, 'none');
-  for (const k of [-1, 1]) gate += rct(k * 74 - 13, -56, 26, 78, '#c6ba9d', 2.4) + rct(k * 74 - 18, -64, 36, 11, '#ddd2b8', 2.2);
-  const leaf = [0, 1, 2, 3].map(i => rct(i * 15, -44 - (i % 2) * 4, 9, 60, '#8b6a45', 2)).join('') + rct(-3, -34, 62, 8, '#a5804f', 2) + rct(-3, 0, 62, 8, '#a5804f', 2);
-  gate += g('translate(-56,6) rotate(19)', leaf) + g('translate(10,30) rotate(-4) scale(1,.42)', leaf);
-  // too many logs
-  let logs = rct(-112, -82, 224, 122, '#e7dfc4', 0, 'none') + rct(-112, 26, 224, 20, '#a9a868', 0, 'none') + logHeap4(0, 34, 21, 10.6) + logHeap4(-84, 34, 6, 10.6) + logHeap4(84, 34, 6, 10.6);
-  const ogreCard = rct(-112, -82, 224, 122, '#cfc3ac', 0, 'none') + g('translate(0,-16) scale(.56)', ogreHead({ eyes: 'smug', mouth: 'smirk' }));
-  s += card(168, 190, mud, 'muddy floor', 'a') + card(432, 190, gate, 'broken gate', 'b') + card(168, 382, logs, 'too many logs', 'c') + card(432, 382, ogreCard, 'ogre', 'd');
-  // and one of them is dealt with
-  s += pth('M336 312 L528 410 M528 312 L336 410', 'none', 9, '#c0302a', { opacity: .88 }) + pth('M332 446 L340 455 L356 430', 'none', 5.4, '#2f7d3a');
-  return s + ln(362, 448, 420, 448, '#c0302a', 4);
+// Page 31, beside the words: a cat's tongue is a comb. After the gulp, Boots
+// licks his paw clean. Seen close up, his tongue is covered in tiny hooks,
+// hard like his claws and all pointing back towards his throat, so that when
+// he licks they pull through his fur like the teeth of a comb.
+// One of the tongue's hooks, its foot at 0,0, its tip curving back (left).
+function dv4Hook(k = 1) {
+  return g(`scale(${k})`, pth('M-9 0 C-8 -8 -9 -15 -17 -20 C-5 -20 5 -12 9 0Z', '#f7ecdc', 1.6, '#8a4a44') + pth('M-3 -2 C-3 -8 -6 -13 -11 -16', 'none', 1.2, '#d8b8a8'));
+}
+// A comb, its back along y = 0 and its teeth hanging down, w wide.
+function dv4Comb(w) {
+  let s = '';
+  for (let x = -w / 2 + 6; x <= w / 2 - 6; x += 9) s += rct(x - 2.6, 10, 5.2, 36, '#c9a06a', 1.4, SEPIA, { rx: 2.4 });
+  return s + rct(-w / 2, -8, w, 22, '#b98a52', 2.2, SEPIA, { rx: 6 }) + ln(-w / 2 + 10, -1, w / 2 - 10, -1, '#e0bf8a', 2.4);
+}
+function dv4CatTongue() {
+  let s = vigSheet('A Cat’s Tongue Is a Comb', 431, 30);
+  // Boots, licking his paw: his tongue at tx, ty
+  const k = 2.1, bx = 128, by = 434, tx = bx + 4.6 * k, ty = by - 62 * k;
+  const tongue = pth('M1.4 -62.6 C2.4 -59 6.6 -58.4 8.4 -61.4 C7.8 -64.6 3.4 -65.2 1.4 -62.6Z', '#e8858a', 1.1, INK) + pth('M3 -62 Q5 -61 7 -62', 'none', .7, '#b5585e');
+  s += ell(bx, by, 70, 8, 'rgba(40,25,15,.18)', 0, 'none') + g(`translate(${bx},${by}) scale(${k})`, fineLines(bootsLick4() + tongue, .75));
+  // up close: the tongue's top, all hooks
+  const cx = 420, cy = 196, R = 96;
+  s += pth(`M${f(tx + 6)} ${f(ty - 9)} L${f(cx - R * .8)} ${f(cy - R * .6)} M${f(tx + 8)} ${f(ty + 6)} L${f(cx - R * .5)} ${f(cy + R * .87)}`, 'none', 2.2, SEPIA, { 'stroke-dasharray': '6 6' }) + circ(tx, ty, 11, 'none', 2.4, SEPIA);
+  let in_ = rct(cx - R, cy - R, 2 * R, 2 * R, '#e48f8a', 0, 'none');
+  for (let row = 0; row < 7; row++) for (let i = 0; i < 9; i++) {
+    const x = cx - R + 4 + i * 26 + (row % 2) * 13, y = cy - R + 30 + row * 27;
+    in_ += ell(x - 2, y + 1, 11, 3.4, '#c86e6a', 0, 'none') + g(`translate(${x},${y})`, dv4Hook(1.05));
+  }
+  s += `<clipPath id="dv4tongue"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#dv4tongue)">${in_}</g>` + circ(cx, cy, R, 'none', 9, SEPIA) + circ(cx, cy, R, 'none', 5.4, '#c9a04b');
+  s += note(cx, cy + R + 34, 'tiny hooks, all pointing back', 24, 'middle');
+  // and a comb, pulling through fur the same way
+  let fur = '';
+  for (let i = 0; i < 15; i++) { const x = 388 + i * 11; fur += pth(`M${x} 438 C${x - 4} 420 ${x + 6} 410 ${x - 2} 392`, 'none', 7, CAT.dark) + pth(`M${x} 438 C${x - 4} 420 ${x + 6} 410 ${x - 2} 392`, 'none', 4, CAT.fur); }
+  s += fur + g('translate(466,370)', dv4Comb(146)) + arrow(546, 370, 568, 370, 2.4);
+  s += note(262, 404, 'like a comb', 24, 'start');
+  return s + note(300, 472, 'His tongue combs his fur clean.', 24, 'middle');
 }
 
 /* ---------- the end ---------- */
@@ -151,12 +166,48 @@ function tapPurrE4(c) {
   c.once(c.el, 'winking', 900);
   c.pop(420, 400, 'prrrrr…', 40);
 }
-// The end, beside the words: one hat, four times.
-function p4VigEnd() {
-  let s = vigSheet('One Hat, Four Times', 432, 32);
-  const card = (x, y, rot, inner, label, id) => g(`translate(${x},${y}) rotate(${rot})`, rct(-100, -82, 208, 172, 'rgba(60,35,10,.25)', 0, 'none') + rct(-104, -87, 208, 172, '#fffaf0', 2, SEPIA) + `<clipPath id="hatE${id}"><rect x="-95" y="-78" width="190" height="126"/></clipPath><g clip-path="url(#hatE${id})">${inner}</g>` + rct(-95, -78, 190, 126, 'none', 1.8, SEPIA) + note(0, 75, label, 26, 'middle'));
-  const ogreHat = rct(-100, -90, 200, 160, '#a2937f', 0, 'none') + g('translate(0,26) scale(.74)', ogreHead({ eyes: 'smug', mouth: 'smirk' })) + hatRing4(4, -52);
-  const under = rct(-100, -90, 200, 160, '#dcc190', 0, 'none') + rct(-100, 18, 200, 60, '#b98548', 1.8, SEPIA) + g('translate(-14,44) scale(.62)', ogreClothes4({ noHat: true })) + g('translate(-22,18) scale(.86)', fineLines(bootsLick4(), 1.1)) + g('translate(44,20) rotate(17) scale(.95,.74)', sellerHatOnly(21)) + hatRing4(46, 14);
-  s += card(166, 188, -2, g('scale(1.06)', hatMarket4()), 'at the market', 'a') + card(434, 188, 2, g('scale(1.06)', hatMountain4()), 'on the mountain', 'b') + card(166, 382, 2, ogreHat, 'on the ogre', 'c') + card(434, 382, -2, under, 'under the cat', 'd');
-  return s;
+// The end, beside the words: red sky at night. The end picture is a glowing
+// sunset. Here is why it glows. A shepherd on a hill, under the thin skin of
+// air round the curve of the land. At noon the sun's light comes straight down
+// through only a little air: some of its blue is scattered about, and that is
+// the blue sky. At sunset it comes in from the side, on a long trip through
+// the air: by the time it reaches him the blue has all been scattered away,
+// and only the orange and red get through. (In England the weather mostly
+// comes from the west, so a red sunset means clear skies coming: shepherd's
+// delight.)
+// A small sheep, facing right, its feet at 0,0.
+function dv4Sheep() {
+  let s = '';
+  for (const x of [-9, -3, 7, 12]) s += ln(x, -10, x, 0, INK, 3);
+  for (const [x, y, r] of [[-12, -16, 7], [-4, -20, 8], [5, -19, 8], [12, -15, 7], [-6, -12, 7], [6, -11, 7]]) s += circ(x, y, r, '#f4efe2', 1.6, SEPIA);
+  return s + ell(19, -18, 5, 6.4, '#3a2c26', 1.4, INK) + ell(15, -22, 3, 1.6, '#3a2c26', 0, 'none');
+}
+function dv4RedSky() {
+  let s = vigSheet('Red Sky at Night', 432, 32);
+  const C = [300, 720], Rg = 420, Ra = 500, hy = 300, ey = 266, base = 404;
+  const yAt = (r, x) => C[1] - Math.sqrt(r * r - (x - C[0]) ** 2);
+  const arc = (r, x0, x1) => { let d = ''; for (let x = x0; x <= x1; x += 8) d += `${d ? 'L' : 'M'}${x} ${f(yAt(r, x))}`; return d; };
+  // the thin skin of air over the curve of the land (much thicker than it
+  // really is, so that it can be seen)
+  s += pth(`${arc(Ra, 36, 564)} L564 ${base} L36 ${base}Z`, '#d9eaf6', 2, '#7fa7c9');
+  s += pth(`${arc(Rg, 36, 564)} L564 ${base} L36 ${base}Z`, '#a3ad6c', 2.4, SEPIA) + pth(arc(Rg - 14, 60, 540), 'none', 1.6, '#7f8a4c', { opacity: .7 });
+  s += note(78, 352, 'air', 24, 'middle').replace(`fill="${SEPIA}"`, 'fill="#3f6c96"');
+  s += `<linearGradient id="dv4noon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#fff1b8"/></linearGradient><linearGradient id="dv4dusk" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffd66a"/><stop offset=".65" stop-color="#f2913c"/><stop offset="1" stop-color="#d8412c"/></linearGradient>`;
+  // noon: the sun straight overhead, a short trip down through the air
+  s += circ(300, 116, 24, '#ffe27a', 2.4, '#c9902a');
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += ln(300 + Math.cos(a) * 30, 116 + Math.sin(a) * 30, 300 + Math.cos(a) * 40, 116 + Math.sin(a) * 40, '#c9902a', 2.6); }
+  s += rct(293, 146, 14, ey - 152, 'url(#dv4noon)', 1.6, '#c9902a');
+  for (const [x, y] of [[278, 234], [322, 230], [280, 256]]) s += circ(x, y, 4, '#4f7fb0', 0, 'none');
+  s += note(278, 170, 'noon:', 24, 'end') + note(278, 196, 'a short trip', 24, 'end');
+  // sunset: the sun low in the west, a long trip in from the side, losing its
+  // blue all the way
+  s += circ(548, ey, 18, '#f7b04a', 2.4, '#c06a2a') + pth(`M530 ${ey - 7} L312 ${ey - 7} L312 ${ey + 7} L530 ${ey + 7}Z`, 'url(#dv4dusk)', 1.6, '#c06a2a');
+  for (const [x, a] of [[500, -1], [476, 1], [450, -1], [424, 1], [398, -1], [372, 1]]) { const y = ey + a * 20; s += circ(x, y, 4, '#4f7fb0', 0, 'none') + arrowHead(x, y + a * 10, a * Math.PI / 2, 7, 2); }
+  s += note(560, 196, 'sunset: a long trip,', 24, 'end') + note(560, 222, 'its blue scatters away', 24, 'end');
+  // the shepherd and his sheep on the hill, in the red light
+  s += g(`translate(${hy - 4},${hy + 1}) scale(.17)`, person(FIELD_FARMER, { face: { eyes: 'open', mouth: 'smile' }, arms: { L: 'down', R: 'down' } }));
+  s += pth(`M${hy + 9} ${hy + 1} L${hy + 9} ${hy - 50} Q${hy + 9} ${hy - 58} ${hy + 15} ${hy - 58} Q${hy + 21} ${hy - 58} ${hy + 20} ${hy - 52}`, 'none', 2.6, '#6a4a2c');
+  s += g('translate(236,306) scale(1.1)', dv4Sheep()) + g('translate(262,303) scale(1)', dv4Sheep());
+  s += note(300, 354, 'red gets through', 24, 'middle');
+  return s + note(300, 440, 'Red sky at night, shepherd’s delight:', 24, 'middle') + note(300, 468, 'clear skies in the west, coming our way.', 24, 'middle');
 }

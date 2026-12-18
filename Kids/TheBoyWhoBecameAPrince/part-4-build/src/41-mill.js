@@ -151,6 +151,56 @@ function tapPurse49(c) {
   c.once(c.el, 'shaking49', 1500);
   c.pop(1080, 340, 'empty…', 34);
 }
-function p4Vig9() {
-  return millChain4('Nothing Gets Through', 409, true);
+// Page 9, beside the words: a cog tooth you can replace. A piece of the
+// great wheel's rim, seen face on. Its teeth are separate pieces of wood, each
+// with a long tail that goes right through a square hole in the rim and is
+// pegged on the inside. The broken one has been knocked out, and a new one,
+// carved from hard wood with the grain running along it, slides into its hole.
+// Old mill wheels were made this way (mortise wheels, with teeth of hornbeam
+// or apple), so you mend one tooth, not the whole wheel.
+const DV4_RIM = { cx: 300, cy: 1730, R: 1400, T: 62 };
+// One tooth, pointing up from 0,0 (where it leaves the rim): a rounded head,
+// and a narrower tail as long as the rim is deep, and a little more.
+// o.col: its wood; o.snapped: the head broken off, all splinters.
+function dv4Cog(o = {}) {
+  const T = DV4_RIM.T, col = o.col || WOOD, tail = T + 24, top = o.snapped ? -30 : -70;
+  const head = o.snapped ? 'L-23 -30 L-14 -38 L-8 -27 L-1 -44 L5 -31 L12 -40 L17 -29 L23 -34' : 'L-22 -58 Q-20 -80 0 -81 Q20 -80 22 -58';
+  let s = pth(`M-26 0 ${head} L26 0 L15 0 L15 ${tail} L-15 ${tail} L-15 0Z`, col, 2.6, INK);
+  // shade on the right, and the grain running all along it
+  s += pth(`M7 ${top - 4} Q18 ${top} 20 ${top + 14} L24 0 L15 0 L15 ${tail} L7 ${tail}Z`, 'url(#hatch)', 0, 'none', { opacity: .5 });
+  for (const x of [-11, -2, 7]) s += pth(`M${x} ${top + 6} Q${x + 4} ${f(top / 2)} ${x} 0 T${x} ${tail - 5}`, 'none', 1.4, 'rgba(90,50,20,.55)');
+  if (o.snapped) s += pth('M-23 -30 L-14 -38 L-8 -27 L-1 -44 L5 -31 L12 -40 L17 -29 L23 -34 L22 -24 L-22 -22Z', '#f4dfae', 1.6, '#b98a4a') + pth('M-1 -30 L4 -16 L-3 -6 L2 6', 'none', 2.4, INK);
+  // the hole for its peg, low on the tail
+  return s + circ(0, T + 12, 4, '#5a3a1e', 0, 'none');
+}
+// Where a tooth sits on the rim: k teeth along it from the middle, 100 apart.
+function dv4RimAt(k) {
+  const { cx, cy, R } = DV4_RIM, a = k * 100 / R;
+  return { x: cx + Math.sin(a) * R, y: cy - Math.cos(a) * R, deg: a * 180 / Math.PI };
+}
+function dv4CogTooth() {
+  let s = vigSheet('A Cog Tooth You Can Replace', 409, 30);
+  const { cx, cy, R, T } = DV4_RIM, Ri = R - T, a0 = -250 / R, a1 = 250 / R;
+  const P = (r, a) => `${f(cx + Math.sin(a) * r)} ${f(cy - Math.cos(a) * r)}`;
+  const at = (k, inner) => { const p = dv4RimAt(k); return g(`translate(${f(p.x)},${f(p.y)}) rotate(${f(p.deg)})`, inner); };
+  // the teeth in the rim, drawn first so that the rim hides their tails
+  for (const k of [-2, -1, 1, 2]) s += at(k, dv4Cog());
+  // the rim: a band of wood, cut off at both ends, with its grain and its shade
+  s += pth(`M${P(R, a0)} A${R} ${R} 0 0 1 ${P(R, a1)} L${P(Ri, a1)} A${Ri} ${Ri} 0 0 0 ${P(Ri, a0)}Z`, WOOD, 2.8, INK);
+  s += pth(`M${P(Ri + 24, a0)} A${Ri + 24} ${Ri + 24} 0 0 1 ${P(Ri + 24, a1)} L${P(Ri, a1)} A${Ri} ${Ri} 0 0 0 ${P(Ri, a0)}Z`, 'url(#hatch)', 0, 'none', { opacity: .6 });
+  for (const [r, b0, b1] of [[R - 14, -.16, -.06], [R - 28, .02, .15], [R - 40, -.15, -.03], [R - 18, .07, .12], [R - 34, -.05, .01]]) s += pth(`M${P(r, b0)} A${r} ${r} 0 0 1 ${P(r, b1)}`, 'none', 1.3, 'rgba(90,50,20,.5)');
+  // the pegs that hold each tail in, on the inside of the rim
+  for (const k of [-2, -1, 1, 2]) s += at(k, rct(-24, T + 7, 48, 10, '#8a6038', 2, INK, { rx: 5 }));
+  // the empty hole in the middle, where the broken one came out
+  s += at(0, rct(-15, 0, 30, T, '#4a3020', 2.4, INK) + rct(-15, 0, 30, 9, 'rgba(0,0,0,.35)', 0, 'none'));
+  const m = dv4RimAt(0);
+  // the broken one, knocked out
+  s += ell(150, 244, 74, 7, 'rgba(70,50,20,.2)', 0, 'none') + g('translate(118,212) rotate(-82)', dv4Cog({ snapped: true, col: '#c99f63' }));
+  s += note(46, 124, 'the broken one,', 24) + note(60, 152, 'knocked out', 24);
+  // the new one, carved from hard wood, sliding into the hole
+  s += g(`translate(${m.x},${m.y - 112})`, dv4Cog({ col: '#efd8a6' }));
+  s += straightArrow4(m.x, m.y - 20, m.x, m.y + 30, 7);
+  s += note(372, 132, 'a new one, of', 24) + note(372, 160, 'hard wood', 24);
+  s += note(372, 216, 'the grain runs', 24) + note(372, 244, 'along it', 24) + pth(`M366 222 Q336 214 ${m.x + 6} 196`, 'none', 1.6, SEPIA);
+  return s + note(300, 470, 'Mend one tooth, not the whole wheel.', 24, 'middle');
 }
