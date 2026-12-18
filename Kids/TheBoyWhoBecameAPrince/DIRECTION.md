@@ -176,3 +176,40 @@ published).
 - Contact sheets: `/tmp/claude-0/s/651394954239/scratchpad/sheet-part-N.png`.
 - How Parts Four and Five are built: `part-4-build/HANDOVER.md`,
   `part-5-build/README.md`, `part-4-plan.md`, `part-5-plan.md`.
+
+## 9. Rules for diagram artists (redrawing second pictures in Parts 1–5)
+
+Work from `diagram-review.md`: its numbered proposals (e.g. **3-21**) and its
+POLISH notes. The director gives each artist a batch.
+
+- **Your file only.** Part Two and Part Three: edit `part-2.html` or
+  `part-3.html` directly (they have no build sources). Part Four: edit
+  `part-4-build/src/`, then build with `--save`; never edit `part-4.html` by
+  hand. Part Four builds against a frozen copy of Part Three while Part
+  Three is being edited:
+  `git show HEAD:Kids/TheBoyWhoBecameAPrince/part-3.html > <your scratch>/part-3-frozen.html`
+  and `PART3_HTML=<that file>` when you build.
+- **Don't break other parts.** Parts Four to Seven are built from Part
+  Three's file, and Parts Six and Seven borrow from every part. Before you
+  change any existing function, search for its name in every `part-*.html`
+  and every `part-*-build/` folder. If anything else uses it, leave it alone
+  and make a new one.
+- **A replacement is a new function.** Name it `dv` + part number + a short
+  name (`dv3Gizzard`), so no two parts ever clash, and point the page's
+  `vig:` at it. Delete the old function only if nothing anywhere uses it.
+- **Never change shared helpers** (`vigSheet`, `note`, `person`, colours,
+  ink helpers). Add what you need beside your diagram, with the same
+  prefix.
+- **The standard** is section 3. Labels at 24 or more. Draw real objects in
+  the book's ink style; look at Part One's best for the look. Nothing to
+  tap. Check every fact.
+- **The look.** Render each diagram at 600 x 500 at double scale, look at
+  it, list what is wrong, fix it; expect two or three rounds. Then look at
+  it about 350 pixels wide (its size on a sideways tablet in the new
+  layout) and check every label reads.
+- **Check the whole part still works:** load it, step through every
+  screen with `show(i); finishTurn();`, and make sure there are no
+  errors and every second picture draws.
+- **Report** with a before-and-after sheet (old and new side by side, one
+  row per diagram) saved in your scratch folder, and a line per diagram:
+  what it teaches and anything you weren't sure of. Don't commit.
