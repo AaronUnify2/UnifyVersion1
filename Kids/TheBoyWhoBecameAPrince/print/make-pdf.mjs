@@ -194,13 +194,15 @@ function checkSheet(i) {
     if (el && out(el.getBoundingClientRect())) bad.push(`the ${what} is outside the safe area`);
   }
   // Boots and his paw prints must keep off the words and the second
-  // picture's sheet of paper (drawn 3% inside its 600 x 500 box)
+  // picture's sheet of paper (drawn 3% inside its 600 x 500 drawing, which
+  // is centred in its box)
   const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
   const words = txt.getBoundingClientRect(), sv = pg.querySelector('.vig svg');
   let paper = null;
   if (sv) {
-    const r = sv.getBoundingClientRect();
-    paper = { left: r.left + r.width * .03, right: r.right - r.width * .03, top: r.top + r.height * .032, bottom: r.bottom - r.height * .032 };
+    const r = sv.getBoundingClientRect(), dw = Math.min(r.width, r.height * 1.2), dh = dw / 1.2;
+    const x = r.left + (r.width - dw) / 2, y = r.top + (r.height - dh) / 2;
+    paper = { left: x + dw * .03, right: x + dw * .97, top: y + dh * .032, bottom: y + dh * .968 };
   }
   const cat = pg.querySelector('.mboots .mb');
   if (cat && hit(cat.getBoundingClientRect(), words)) bad.push('Boots is on the words');
