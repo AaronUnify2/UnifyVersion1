@@ -29,8 +29,8 @@ the **standard for second pictures**.
 - **Diagram review: replace recaps, polish the rest.** A second picture that
   only retells the story gets a new real-world diagram tied to that page.
   Good ones stay. The rest get polished: bolder and clearer at tablet size.
-- **Farm jobs in old-world versions.** Aaron's real farm calendar (section 5)
-  is a source of ideas. Keep the real idea, but draw it as it would have been
+- **Farm jobs in old-world versions.** Real farm jobs (section 5) are
+  a source of ideas. Keep the real idea, but draw it as it would have been
   done before the industrial revolution, in an English countryside.
 - **One early check-in.** Aaron sees, in one go: layout mockups, the diagram
   keep/polish/replace list, and the plans for Parts Six and Seven. Work keeps
@@ -123,7 +123,7 @@ Echoes of earlier diagrams are welcome when they teach something new.
 
 ## 4. Sources for new diagrams
 
-- **Aaron's farm calendar** (section 5), translated into old-world versions.
+- **Real farm jobs** (section 5), in old-world versions.
 - **Aaron's earlier prose draft**, "Puss in Boots draft" in his Google Drive.
   The director has a plain-text copy at
   `/tmp/claude-0/s/651394954239/scratchpad/puss_clean.txt`. Good ideas in it:
@@ -136,34 +136,34 @@ Echoes of earlier diagrams are welcome when they teach something new.
   drop wild seeds; weeds in cracks between bricks hold ground.
 - **Real nature and engineering** that the page touches.
 
-## 5. Aaron's farm calendar, and old-world versions
+## 5. Real farm jobs, in old-world versions
 
-His calendar's months don't match the book's English seasons, so use the
-jobs, not the months. The full text is at
-`/tmp/claude-0/s/651394954239/scratchpad/farm-calendar.txt` (private: never
-copy it, or the prose draft, into the repo, because the whole repo is
-published).
+Aaron gave us real farm jobs as a source of ideas. The source is private
+and stays in the director's scratch folder: never copy it, or the prose
+draft, into the repo, because the whole repo is published. Use the jobs, not
+the months: they don't match the book's English seasons. Below are the
+old-world versions only.
 
-| His job | Old-world version | A diagram it could make |
-| --- | --- | --- |
-| Egg mobile follows the cattle by 2 or 3 days | A hen house on wheels, pulled along behind the cows | Hens scratch the cowpats apart and eat the fly grubs, just before they hatch |
-| Move cattle and sheep daily; shrink paddocks as grass thickens; don't overgraze | Hurdles moved each day | Grass bitten once and left to rest grows back thicker; bitten again too soon, it dies |
-| Hoop house deep bedding, shovelled into compost | A barn with deep straw or wood-chip bedding | Bedding warms as it rots, keeps the animals warm, then feeds the garden |
-| Pigs moved to the pond to plug holes | The same | Pigs trample the pond floor into a seal that holds water |
-| Dig and maintain ponds | The same | Ponds catch the run-off, slow the flood and keep water for dry times |
-| Bug light over a tub before dawn | A lantern over a tub of water | Moths fly to the light, fall in, and the hens eat them in the morning |
-| Black soldier fly bin, worm farm | A worm heap fed with kitchen scraps | Scraps become worms, worms become eggs |
-| Grit from the dry creek for the chickens | The same | A hen has no teeth: little stones in her gizzard grind her food |
-| Sorghum and sunflowers for winter hen feed | The same | Seeds grown in summer feed the hens in winter |
-| Check the bees have enough honey for winter | Skep or log hive | A hive lives on its stored honey all winter; take only the spare |
-| Firewood: split, stack off the ground, cover the top, sides open; under 20% moisture | Knock two pieces together: dry wood rings, wet wood thuds; cracks in the ends | Wood dries from the ends; a year in a covered, open-sided stack |
-| After storms, cut fallen branches for firewood | The same | Green wood is easier to cut; clearing it means less fuel for a fire |
-| Take cuttings in winter, plant in spring | The same | A twig in damp soil grows its own roots |
-| Prune fruit trees in winter | The same | Cut out crossing and dead branches so light and air reach the fruit |
-| Ram in autumn, lambs in spring | The same | About five months from autumn to spring lambs |
-| Broilers on pasture, moved daily | Coops on runners | Fresh grass every day, and the field is fed as they go |
-| Scout dead trees for winter lumber; bandsaw boards; split posts; chip for mulch | Saw pit and froe | One log: boards from the middle, posts split, chips for mulch |
-| Flush creek water into tanks for winter | Cisterns and a water butt | Store water when there is plenty for when there is none |
+| Old-world job | A diagram it could make |
+| --- | --- |
+| A hen house on wheels, pulled along a few days behind the cows | Hens scratch the cowpats apart and eat the fly grubs, just before they hatch |
+| Hurdles moved each day, so the animals graze a fresh patch | Grass bitten once and left to rest grows back thicker; bitten again too soon, it dies |
+| A barn with deep straw bedding | Bedding warms as it rots, keeps the animals warm, then feeds the garden |
+| Pigs on a new pond | Pigs trample the pond floor into a seal that holds water |
+| Digging and keeping ponds | Ponds catch the run-off, slow the flood and keep water for dry times |
+| A lantern over a tub of water | Moths fly to the light, fall in, and the birds eat them in the morning |
+| A worm heap fed with kitchen scraps | Scraps become worms, worms become eggs |
+| Grit for the hens | A hen has no teeth: little stones in her gizzard grind her food |
+| Seed crops grown for the hens' winter food | Seeds grown in summer feed the hens in winter |
+| A skep or log hive | A hive lives on its stored honey all winter; take only the spare |
+| Firewood split, stacked off the ground, covered on top, open at the sides | Wood dries from the ends; dry wood rings and wet wood thuds |
+| Cutting up branches after a storm | Green wood is easier to cut; clearing it means less fuel for a fire |
+| Cuttings taken in winter, planted in spring | A twig in damp soil grows its own roots |
+| Pruning fruit trees in winter | Cut out crossing and dead branches so light and air reach the fruit |
+| The ram in autumn, lambs in spring | About five months from autumn to spring lambs |
+| Coops on runners, moved each day | Fresh grass every day, and the field is fed as they go |
+| A dead tree turned to timber with a saw pit and a froe | One log: boards from the middle, posts split, chips for mulch |
+| Cisterns and a water butt | Store water when there is plenty for when there is none |
 
 ## 6. Who touches what
 

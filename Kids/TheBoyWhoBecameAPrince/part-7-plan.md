@@ -374,7 +374,7 @@ to tap.
 
 - Fly grubs in a cowpat grow for a few days before they turn into flies;
   hens following the herd by about three days eat them and spread the dung.
-  True (it is how Aaron's egg mobile works).
+  True (the idea behind a mobile hen house).
 - Felling with a notch on the falling side and a back cut a little higher,
   leaving a hinge, steers the tree. True, and old: done with an axe long
   before saws were used for felling.
