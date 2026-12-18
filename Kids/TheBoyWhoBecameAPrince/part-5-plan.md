@@ -5,10 +5,11 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 1 to 25, with their taps and second pictures, all on `main`.
-Aaron will review them all together once every page is drawn. Next,
-pages 26 and 27. The margin Boots is still the stand-in paw prints (sitting,
-from page 24).
+pages 1 to 27, with their taps and second pictures. The cover and the
+end page are being drawn by two helpers (fresh Claude sessions) at the
+same time, from the plan below, and checked and merged here. Aaron will
+review them all together once every page is drawn. The margin Boots is
+still the stand-in paw prints (sitting, from page 24).
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -112,6 +113,8 @@ drawn there, and Part Five must use the very same drawings:
 | 24 | The carriage pulling up at night | `northCoach`, `bareMountain` | In use on page 24 |
 | 25 | The ogre's coat and hat in the corner, the princess's hair | `ogreClothes4`, `sellerHatOnly`, `longHair4` | In use on page 25 |
 | 25 | The ogre, the old lord running away, the bare mountain and the cheap sign | `ogreHead`, `ranAway422`, `bareMountain`; Part Three's `priceBoard` and `boardHeap` | In use on page 25 |
+| 26, 27 | The long room at night again, the portrait (turned by its own `portrait` class), the coat and hat | `longRoom`, `ogreClothes4`, `sellerHatOnly`, `longHair4` | In use on pages 26 and 27 |
+| 27 | The real house and mountain, beside Part Two's dream farm | `manorHouse`, `bareMountain`; Part Two's `dreamFarm`, already in Part Three | In use on page 27 |
 
 **How the borrowing works.** `part-5-build/tools/borrow4.mjs` copies the
 functions Part Five names, and everything they need that Part Three doesn't
@@ -853,6 +856,28 @@ the tapestry, he is a woven robin.
   old lord's link is mended, in brighter gold with a small sparkle.
 - **Gag:** tap the portrait. Boots hops up and nudges it straight, and it
   slowly tips crooked again as he hops down.
+- **As drawn (26):** the long room again, the same night, the same view as
+  page 25, lit by the candles on the mantel and the prince's lantern. The
+  king stands under the old lord's crooked portrait and looks up at it,
+  his hand on his beard, sorry for him (he is drawn facing the other way,
+  so his eyes go up to the left). The prince stands beside him with his
+  lantern, eyes shut, nodding, with two little nod marks either side of
+  his head; the princess listens by the cold hearth, her hands together.
+  Boots sits on the pile of unopened books under the portrait, looking up
+  at it too. The ogre's coat is still in the corner, and the robin sits on
+  the mantel between the candles. Tap the portrait, or Boots: Boots hops
+  up and bumps the bottom corner of the frame with his head ("boop!"), the
+  portrait swings straight, and as he drops back onto the books it slowly
+  tips crooked again ("creak…"). With reduced motion the portrait simply
+  hangs straight for the moment. The second picture, "The Chain Mended",
+  is the map's last stage (stage 5 in the code): page 21's golden chain
+  map, all washed over and faded, and in colour only the old lord's house
+  under the mountains (the one with the pale green flag), his farms with
+  their threads, his two wise neighbours in their golden rings, and the
+  big chain from his house to the king's tower, bolder than the rest,
+  glowing, with a sparkle where it was mended. Labels: "the old lord" and
+  "the king". Under the map, a key: a broken link, dull, "too grand to
+  ask", an arrow, and the same link mended, bright, "mended".
 
 **27. "This house is yours"**
 - **Picture:** the king handing the prince a big iron key, the princess
@@ -861,6 +886,25 @@ the tapestry, he is a woven robin.
   with its sign of 100, beside the real house, at the same scale.
 - **Gag:** tap Boots: he purrs so loudly that the key rattles in the king's
   hand.
+- **As drawn (27):** the long room again, the same night. The king, in the
+  middle, smiles and holds out the big iron key of the house, black, with
+  a red ribbon tied through its ring; the prince, astonished, eyes wide
+  and mouth open, puts up his hands, and the key's end is right at his
+  hand. He has set his lantern down on the floor. The princess claps by
+  the hearth, eyes shut, grinning, with clap marks round her hands. Boots
+  sits on the floor at the front, eyes shut, purring, with purr marks
+  either side of him. The robin sits on top of the crooked portrait. Tap
+  Boots: he purrs his loudest ("PRRRRR!"), shaking, with more purr marks,
+  and the key rattles in the king's hand ("rattle, rattle!"); then all is
+  still again. With reduced motion the extra purr and rattle marks simply
+  show for the moment. The second picture, "More Than He Dreamed", is side
+  by side: on the left, Part Two's dream farm (`dreamFarm`, which Part
+  Three already has) in its thought cloud, with the sign of 100 and the
+  gold coin, "what he dreamed of: a little farm"; on the right, in a
+  rounded frame, Part Four's house under the bare mountain, "what he was
+  given: this house, and the mountain too". The two houses are drawn at
+  the same scale (their doors are the same size), so the great house is
+  about twice the little farmhouse, and the mountain towers over both.
 
 **Cover** (suggestion): a medallion, like the other parts. The carriage at
 sunset, with a tapestry banner above showing the three kings and their gifts.
@@ -894,7 +938,7 @@ Part One brief's.
 | 2 | 12 | The walls, the farms outside them, the first noble houses and thin golden chains |
 | 3 | 19 | The tower, the Great Lake where the quarry was, and farms to the mountains |
 | 4 | 21 | The golden chains, linking every farm |
-| 4, mended | 26 | The old lord's link, newly mended |
+| 5 (4, mended) | 26 | The old lord's link, newly mended |
 
 It is drawn flat and simple, as a second picture must be, but laid out like
 Part Two's map. Children who know that map will recognise the city, the lake
