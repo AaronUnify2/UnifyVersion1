@@ -18,11 +18,10 @@ function night7(svg, k = 1) {
 }
 
 // Out of the tall window on a winter night: the mountain behind the house,
-// dark with its forest, snow on its peak and on the ground. o.moon: a full
+// thick with the forest planted in Part Six (mountain6 at its forest
+// stage, snowed on, as on page 8), snow on the ground. o.moon: a full
 // moon (the same shape seen from anywhere on Earth) and stars; otherwise
 // snow falling. In the picture's own coordinates, for longRoom's o.view.
-// (Part Six's mountain6 at its forest stage can take the mountain's place
-// here once Part Six is in the book.)
 function nightView7(o = {}) {
   const [wx, wy, ww, wh] = ROOM.win, id = 'nv7' + (o.moon ? 'm' : 's');
   let s = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${wy}" x2="0" y2="${wy + wh}"><stop offset="0" stop-color="#101634"/><stop offset=".6" stop-color="#26305e"/><stop offset="1" stop-color="#46507e"/></linearGradient>`;
@@ -31,7 +30,7 @@ function nightView7(o = {}) {
     s += circ(338, 160, 70, 'url(#glowWarm)', 0, 'none', { opacity: .35 }) + circ(338, 160, 21, '#fbf4d8', 1.6, '#c9b46a') + circ(332, 154, 5, 'rgba(200,190,150,.45)', 0, 'none') + circ(344, 166, 3.6, 'rgba(200,190,150,.4)', 0, 'none');
     for (const [x, y, r] of [[160, 130, 2.4], [214, 176, 1.8], [262, 118, 2], [394, 236, 1.6], [180, 232, 1.6], [300, 214, 1.4]]) s += star4(x, y, r * 1.6, '#fff6d0');
   }
-  s += night7(northMountain(300, 420, 470, 260, null, { night: true }), .45);
+  s += snowyMountain7({ cx: 250, by: 476, w: 700, noTrack: true });
   // the snowy fields below it, and the garden wall
   s += pth(`M${wx - 10} 404 C180 396 300 410 ${wx + ww + 10} 398 L${wx + ww + 10} ${wy + wh + 10} L${wx - 10} ${wy + wh + 10}Z`, '#c9d2e8', 1.6, '#7c88aa');
   s += pth(`M${wx - 10} 452 C200 444 320 456 ${wx + ww + 10} 448 L${wx + ww + 10} ${wy + wh + 10} L${wx - 10} ${wy + wh + 10}Z`, '#dfe5f2', 1.6, '#8e98b8');

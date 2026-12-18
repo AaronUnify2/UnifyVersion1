@@ -1,6 +1,6 @@
 /* =====================================================================
    BORROWED FROM PART FOUR: a copy, made by tools/borrow.mjs from
-   part-4.html at commit 466521c, on 2026-12-18.
+   part-4.html at commit 63097db, on 2026-12-18.
    Do not edit it here: Part Four is where these are drawn. To change what
    is taken, edit borrow.json and run: node tools/borrow.mjs part-4.html
    Asked for:
@@ -8,7 +8,7 @@
      CUTTERS4, CUTTER_BIG, CUTTER_THIN, CUTTER_YOUNG, ROBBER_TALL_BARE,
      ROBBER_SHORT_BARE, FIELD_FARMER, FIELD_WIFE, FIELD_GIRL, FIELD_BOY,
      spade, swaleField4, rainyMountain4, p4Vig14, northMap,
-     princeTurned4, princeBack4, fineLines
+     princeTurned4, princeBack4, fineLines, bankBush4
    Taken with them:
      pawTrail, pawPrint, alongCurve, MINI, NORTH_ROAD, seeds4,
      rainDrop4, rainCloud4, swaleAt4, SWALES4, MUD4, swaleLine4,
@@ -17,7 +17,7 @@
      owlBadge, manorGable, MANOR, manorWindow, MANOR_USES, manorChimney
    Note: styled as Part Three styles them, not as in part-4.html:
      .flap, .creak, .beam, .pouring
-   want: {"bareMountain":"bareMountain","manorHouse":"manorHouse","manorGate":"manorGate","windmillMill":"windmillMill","cuttersTent":"cuttersTent","CUTTERS4":"CUTTERS4","CUTTER_BIG":"CUTTER_BIG","CUTTER_THIN":"CUTTER_THIN","CUTTER_YOUNG":"CUTTER_YOUNG","ROBBER_TALL_BARE":"ROBBER_TALL_BARE","ROBBER_SHORT_BARE":"ROBBER_SHORT_BARE","FIELD_FARMER":"FIELD_FARMER","FIELD_WIFE":"FIELD_WIFE","FIELD_GIRL":"FIELD_GIRL","FIELD_BOY":"FIELD_BOY","spade":"spade","swaleField4":"swaleField4","rainyMountain4":"rainyMountain4","p4Vig14":"p4Vig14","northMap":"northMap","princeTurned4":"princeTurned4","princeBack4":"princeBack4","fineLines":"fineLines"}
+   want: {"bareMountain":"bareMountain","manorHouse":"manorHouse","manorGate":"manorGate","windmillMill":"windmillMill","cuttersTent":"cuttersTent","CUTTERS4":"CUTTERS4","CUTTER_BIG":"CUTTER_BIG","CUTTER_THIN":"CUTTER_THIN","CUTTER_YOUNG":"CUTTER_YOUNG","ROBBER_TALL_BARE":"ROBBER_TALL_BARE","ROBBER_SHORT_BARE":"ROBBER_SHORT_BARE","FIELD_FARMER":"FIELD_FARMER","FIELD_WIFE":"FIELD_WIFE","FIELD_GIRL":"FIELD_GIRL","FIELD_BOY":"FIELD_BOY","spade":"spade","swaleField4":"swaleField4","rainyMountain4":"rainyMountain4","p4Vig14":"p4Vig14","northMap":"northMap","princeTurned4":"princeTurned4","princeBack4":"princeBack4","fineLines":"fineLines","bankBush4":"bankBush4"}
    ===================================================================== */
 /* =====================================================================
    PART FOUR · the new people
@@ -645,6 +645,26 @@ function swaleField4(o = {}) {
       }
     }
   }
+  return s;
+}
+
+/* =====================================================================
+   THE MUDDY FIELD · page 17, bushes on the banks
+   ===================================================================== */
+
+/* ---------- a bush for the bank ----------
+   Round and leafy, with red berries, its foot at 0,0 and about 100 tall.
+   o.ball: its roots wrapped up in sacking, ready to be planted; o.seed. */
+function bankBush4(o = {}) {
+  const r = rng(o.seed || 7), blobs = [[-30, -34, 22], [28, -32, 23], [-18, -60, 22], [18, -62, 23], [0, -40, 26], [0, -80, 18]];
+  let s = limb('M0 2 L-2 -26', 7, '#7a5230') + limb('M0 -10 L-18 -34 M0 -10 L18 -34', 5, '#7a5230');
+  for (const [x, y, q] of blobs) s += circ(x, y, q + 2.6, INK, 0, 'none');
+  for (const [x, y, q] of blobs) s += circ(x, y, q, '#5f9440', 0, 'none') + circ(x - q * .24, y - q * .26, q * .6, '#86b956', 0, 'none');
+  let leaves = '';
+  for (let i = 0; i < 12; i++) { const a = r() * 6.28, d = 8 + r() * 30; leaves += `M${f(Math.cos(a) * d - 5)} ${f(-50 + Math.sin(a) * d * .9)} q5 5 10 0`; }
+  s += pth(leaves, 'none', 2, '#39632a');
+  for (let i = 0; i < 9; i++) { const a = i * .74 + r(), d = 14 + r() * 24; s += circ(Math.cos(a) * d, -50 + Math.sin(a) * d * .95, 3.8, '#c8392f', 1.2); }
+  if (o.ball) s += pth('M-24 0 C-30 22 -18 34 0 34 C18 34 30 22 24 0 Q0 -8 -24 0Z', '#c9a871', 2.4) + pth('M-22 2 Q0 10 22 2', 'none', 3.4, '#8a6a3a') + pth('M-14 12 h7 M2 18 h8 M-8 24 h7 M10 10 h6', 'none', 1.5, '#8a6a3a');
   return s;
 }
 

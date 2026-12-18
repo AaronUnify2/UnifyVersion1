@@ -34,24 +34,28 @@ const PAGES = [
   // page 3: a long sentence, set a little smaller (big) so the second picture still fits sideways
   { text: 'Load by load, the woodcutters turned the winding wheel. As each full cart rolled up, an empty one rolled down on the other end of the rope, and the two balanced like a see-saw.', big: 0.88, theme: 'engineer', margin: 'sitBoots', art: p6Page3, vig: p6Vig3, robin: ROBIN63,
     taps: { wheel63: tapWheel63, board63: tapBoard63, ride63: tapRide63 },
-    note: 'From the top meadow, looking down the track to the valley far below: two woodcutters turn the winding wheel, the foreman chalks a tally of loads, and a cart piled with grain sacks, Boots riding on top, climbs as the empty cart comes down to pass it halfway. Beside it, two carts on a see-saw: the empty carts balance each other, so only the grain has to be lifted.' },
+    note: 'On the top meadow beside the head of the track: two woodcutters turn the great winding wheel and the foreman chalks a tally of loads, while the track tips over the edge and falls away steeply to the valley far below. A cart piled with grain sacks, Boots riding on top, is just coming up over the edge, and the empty cart rolls down towards the foot. Beside it, two carts on a see-saw: the empty carts balance each other, so only the grain has to be lifted.' },
   // page 4
-  { text: 'They scattered the seeds all over the bare ground and tucked them in under a thick blanket of hay.', theme: 'autumn', margin: 'sit', vig: () => vigSketch6('A Blanket for the Seeds', 604),
-    note: 'The prince, the woodcutters and Boots spreading seeds and hay across the mountaintop, like making a giant bed. Beside it, the ground cut in half: bare earth, then seeds, then the hay blanket on top, just like the mulch round the apple tree in Part One.' },
+  { text: 'They scattered the seeds all over the bare ground and tucked them in under a thick blanket of hay.', theme: 'autumn', margin: 'stretch', art: p6Page4, vig: p6Vig4, robin: ROBIN64,
+    taps: { sow64: tapSow64, fork64: tapFork64, boots64: tapBoots64 },
+    note: 'Halfway up the mountain in the low gold evening light, looking across the slope: the hay lies over the upper half like a quilt with its edge turned down, and the lower slope is still bare. The prince sows grain from a basket on a strap, the woodcutters fork hay over it and carry up more bales, a plump bale lies like a pillow at the top of the bed, and Boots sits on the bare ground, watching. Beside it, the ground cut through: grain on the bare earth and hay on top, keeping off the frost, stopping the rain washing the seeds away, and keeping them damp.' },
 
   { kind: 'chapter', title: 'Spring', theme: 'spring', margin: 'sit',
     note: 'Spring on the mountain: soft rain falling on the hay-covered slopes, the first green showing through, and the swales below brimming with clear water.' },
 
   /* ---- spring: the rain, the green fuzz, roots and birds ---- */
   // page 5
-  { text: 'Then the rain came, and this time, it soaked in.', theme: 'thaw', margin: 'sit', vig: () => vigSketch6('Now It Soaks In', 605),
-    note: 'Gentle rain over the hay-covered mountain, with no mud running down, and the farmer’s swales far below brimming with clear water. Beside it, the two mountains in the rain from Part Four, page 14, with the hay-covered one now soaking up the rain too.' },
+  { text: 'Then the rain came, and this time, it soaked in.', theme: 'thaw', margin: 'tail', art: p6Page5, vig: p6Vig5, robin: ROBIN65,
+    taps: { sky65: tapSky65, swale65: tapSwale65, hay65: tapHay65 },
+    note: 'The whole mountain under its hay in a soft spring rain, with no mud running off it and the creek at its foot running clear. In front, the farmer’s field, its swales brimming with clear water and their bushes in blossom, and the farmer and his wife holding a sack up between them like a roof over the children, all of them smiling up at the rain. Beside it, Part Four’s two mountains in the rain again: bare, the rain runs off and the creek goes brown; under hay, it soaks in and the creek runs clear.' },
   // page 6
-  { text: 'For a while, nothing seemed to happen. Then one morning, the whole brown mountain had turned a soft, fuzzy green.', theme: 'spring', margin: 'sit', vig: () => vigSketch6('The Mountain’s Colours', 606),
-    note: 'The prince throwing open his bedroom shutters at dawn, Boots on the sill with his fur standing up in surprise, and the mountain glowing pale green in the early light. Tap the window to see it brown again, then green. Beside it, the mountain’s colours through the seasons: brown, a green fuzz, a patchwork of flowers, and one day a forest.' },
+  { text: 'For a while, nothing seemed to happen. Then one morning, the whole brown mountain had turned a soft, fuzzy green.', theme: 'spring', margin: 'peek', art: p6Page6, vig: p6Vig6, robin: ROBIN66,
+    taps: { window66: tapWindow66, sun66: tapSun66 },
+    note: 'The prince’s bedroom at the manor, early in the morning: he has flung open the wooden shutters in his nightshirt, his hair still sticking up from the pillow, one hand on a shutter and the other arm thrown up in delight. Boots stands on the deep stone sill with his back arched and his fur on end, and through the window, under a pink and gold sky, the mountain has turned a soft, pale green. His bed is behind him with the quilt thrown back and his red cape on the bedpost, and his drawing of the track is pinned on the wall. Beside it, who comes first: grass in a few weeks, then flowers in a summer, bushes in a few years and a forest in many years, the dark soil under each one getting deeper.' },
   // page 7
-  { text: 'The seeds sprouted, their roots took hold, and the hay slowly turned into rich, dark soil.', theme: 'farm', margin: 'sit', vig: () => vigSketch6('Hay into Soil', 607),
-    note: 'Green shoots pushing up through the hay, with a cutaway beneath showing roots and earthworms. Beside it, under the ground: roots gripping the soil, and worms helping the hay break down into new soil.' },
+  { text: 'The seeds sprouted, their roots took hold, and the hay slowly turned into rich, dark soil.', theme: 'farm', margin: 'lick', art: p6Page7, vig: p6Vig7, robin: ROBIN67,
+    taps: { worm67: tapWorm67, shoot67: tapShoot67 },
+    note: 'Close to the ground, with the soil cut away in front: shoots of grass, grain and clover wet with dew push up through the last thin layer of hay, and below them their white roots reach down into the soil, darkest at the top where the hay has turned into soil. Earthworms tunnel through it, one pulling a hay stalk down into its burrow, with little dark worm casts on top. The robin stands on an old stump, eyeing a worm poking out of the ground. Beside it, one big worm in its burrow pulls the hay down, eats it, and leaves dark soil on top, where the grass grows that will be hay one day.' },
   // page 8
   { text: 'The birds came to feast on the grain, and wherever they flew, they dropped wild seeds of every kind.', theme: 'spring', margin: 'sit', vig: () => vigSketch6('How Birds Plant Seeds', 608),
     note: 'Flocks of little birds swooping over the slopes, with tiny seeds falling behind them. Beside it, how birds plant seeds: a bird eats a berry in one place and drops the seed somewhere far away.' },

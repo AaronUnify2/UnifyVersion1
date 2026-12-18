@@ -292,7 +292,7 @@ function tallyBoard6(w, n = 13) {
 
 // A woodcutter at work, feet at (0, 0). who: a spec (CUTTER_BIG and so on);
 // job: 'hay' (forking hay), 'dig' (a spade), 'basket' (a basket of little
-// firs), 'wheel' (both hands on the wheel's handles, the wheel on his
+// firs), 'bale' (carrying a bale of hay), 'wheel' (both hands on the wheel's handles, the wheel on his
 // right: put him so his hands meet the rim), 'tally' (the
 // foreman's board and chalk).
 function cutterAtWork6(who, job, o = {}) {
@@ -304,6 +304,7 @@ function cutterAtWork6(who, job, o = {}) {
     return g(`translate(${f(top[0])},${f(top[1])}) rotate(${f(a)}) translate(0,${f(len * .5)})`, spade(len));
   }, }) + pth(`M${f(who.H * .07 - 34)} 2 Q${f(who.H * .07 - 20)} -16 ${f(who.H * .07)} -12 Q${f(who.H * .07 + 22)} -14 ${f(who.H * .07 + 36)} 2Z`, '#8a6a44', 2, INK);
   if (job === 'basket') return worker6(who, { arms: { L: 'carry', R: 'carry' }, face, tool: h => firBasket6(h.L, h.R) });
+  if (job === 'bale') return worker6(who, { arms: { L: 'carry', R: 'carry' }, face, tool: h => strawBale(h.L[0] - 16, h.L[1] + 34, h.R[0] - h.L[0] + 32, 58, 71) });
   if (job === 'wheel') return worker6(who, { arms: { L: 'gripAcross6', R: 'gripHigh6' }, face: o.face || { eyes: 'closed', mouth: 'grin' } });
   if (job === 'tally') return worker6(who, { arms: { L: 'book', R: 'chalk6' }, face, tool: h => g(`translate(${f(h.L[0] + who.H * .03)},${f(h.L[1] - who.H * .04)}) rotate(-6)`, tallyBoard6(who.H * .3)) });
   return person(who, { face });

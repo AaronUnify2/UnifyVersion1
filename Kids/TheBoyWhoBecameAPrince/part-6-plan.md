@@ -276,41 +276,45 @@ that still differs from its neighbours.
   the top of the drum down to one cart, and from underneath the drum down to
   the other. The winding wheel on the drum's end. Labels: "the winding
   wheel", "one rope round the drum". Arrows: turn the wheel this way, and
-  this cart comes up while that one goes down. Caption: "Wind one way, and
-  one cart climbs as the other comes down."
+  this cart comes up while that one goes down. Caption: "Wind one way: one
+  cart up, one cart down."
 - **Taps:** the drum: it swings on its rope and settles, "creak". The
   hauling woodcutters: "heave!". A mallet: "tock, tock".
 
 **3. "The two balanced like a see-saw"**
-- **Picture:** from the top meadow, looking down the track, so the valley
-  and the manor are small far below. The winding wheel in the left
-  foreground, with two woodcutters turning it hand over hand. The foreman
-  chalks a tally of loads on a board. The full cart is climbing on the track
-  on the right as seen on page 3 (the left-hand track facing uphill, whose
-  rope leaves the top of the drum), Boots riding on top of the sacks
-  **(extra)**, and the empty cart is coming down on the track on the left as
-  seen. They are about to pass halfway. The track here is drawn shorter
-  (about 30 m, `incline6` view `top`, `L: 30`), so the carts at halfway are
-  big enough to read: looking straight down a long slope squashes it. Drawn to echo Part
-  One, page 11: the same slant of rope, the same hauling pose.
-- **Robin:** on the tally board.
+- **Picture (as built):** from the side, on the top meadow beside the head
+  of the track. The track tips over the brow and falls away steeply to the
+  valley far below, misty with haze; the manor, the road and the
+  woodcutters' tents are small down there. Looking down a 24-degree slope
+  from behind its head always flattens it, so the side view shows the
+  drop instead. Two woodcutters, drawn big, turn the great winding wheel,
+  one each side of it, hand over hand. The foreman chalks a tally of loads
+  on a board. The full cart, piled with grain sacks and Boots riding on top
+  **(extra)**, is just coming up over the brow; the empty cart rolls down
+  towards the foot. The track is drawn about 30 m long (`L6`).
+- **Robin:** on the corner of the tally board.
 - **Margin:** `sitBoots`.
-- **Second, "The Carts Balance" (the Doc's, polished):** a see-saw with an
-  empty cart on each end, level. On one end, a sack of grain; a woodcutter's
-  hand lifts that end easily. Labels: "the empty carts weigh the same, so
-  they cancel out", "you only lift the grain". Caption: "Like a see-saw: the
-  carts balance, so the wheel only lifts the grain." Same parchment look as
+- **Second, "The Carts Balance" (the Doc's, polished):** a level see-saw
+  with an empty cart on each end and a sack of grain in the left one; a
+  woodcutter's hand lifts that end easily, with an arrow up. One label under
+  the beam: "the two empty carts weigh the same". Caption: "The empty carts
+  cancel out, so you only lift the grain." (The story already says "like a
+  see-saw", so the caption goes one step further.) Same parchment look as
   Part One's "Pull four, lift one".
 - **Taps:** the wheel: the bars go round, "click, click, click", the full
   cart creeps up and the empty one down, then both settle back. The board: a
   new chalk mark appears and fades.
 
 **4. "Tucked them in under a thick blanket of hay"**
-- **Picture:** halfway up, across the slope. The hay blanket spreads from
-  the left like a quilt over half the slope; the right half is still bare
-  and brown. The prince sows from a seed basket on a strap, his arm swinging
-  in an arc and the seed fanning out. Woodcutters fork hay from bales. A bale
-  at the top edge sits like a pillow **(extra)**. Gold late light, long
+- **Picture (as built):** halfway up, looking across the slope, uphill on
+  the left. The hay has been spread from the top down to just below us, so
+  it lies over the upper half, on the left, like a quilt with its edge
+  turned down; the lower slope on the right is still bare and brown, falling
+  away to the valley, with the sun going down over it. The prince sows the
+  bare ground from a seed basket on a strap, the seed fanning out. Two
+  woodcutters fork hay; the young one carries up a bale, and more wait
+  further up. A plump bale by us lies like a pillow at the top of the bed
+  **(extra)**. Rooks fly home to the old wood. Gold late light, long
   shadows: bedtime for the mountain.
 - **Robin:** on a stump poking through the hay.
 - **Margin:** `stretch`.
@@ -336,10 +340,13 @@ that still differs from its neighbours.
 ### Spring: the rain, the green and the birds
 
 **5. "This time, it soaked in"**
-- **Picture:** the whole mountain (hay stage) in soft rain, silver light.
-  No mud runs down; the creek is clear. In the foreground, the swales
-  brimming with clear water. The farmer's family huddle under a sack-hood,
-  smiling up at it, as in Part Four page 14 but happy now.
+- **Picture (as built):** the whole mountain (hay stage) in soft rain,
+  silver light. No mud runs down; the creek at its foot runs clear over its
+  stones. In front, the farmer's field, green with the new crop, its swales
+  brimming with clear water and their bushes in blossom. The farmer and his
+  wife hold an opened sack up between them like a roof over the two
+  children, all of them smiling up at the rain (in Part Four it washed their
+  seed away). A frog sits on a bank.
 - **Robin:** under a swale bush, out of the rain.
 - **Margin:** `tail`.
 - **Second, "Now It Soaks In" (the Doc's, polished):** Part Four's two
@@ -347,7 +354,10 @@ that still differs from its neighbours.
   bare: the rain runs off and carries brown mud into the creek. Right, under
   hay: the drops sink in and the creek runs clear. Caption: "Hay catches
   each drop and lets it sink in slowly." Make the brown and the clear water
-  bolder than Part Four's, so the difference reads small.
+  bolder than Part Four's, so the difference reads small. As built: drawn
+  again in Part Four's shape (`rainyMountain65`) with a creek at each foot;
+  labels "bare: it runs off, / the creek goes brown" and "under hay: it soaks
+  in, / the creek runs clear".
 - **Taps:** the sky: a heavier shower, the swales rise a little, then ease.
   A swale: rings, and a frog plops in. The hay: drops sparkle and sink.
 
@@ -366,6 +376,20 @@ that still differs from its neighbours.
   many years". Caption: "Each one makes the ground ready for the next."
 - **Taps:** the window: the mountain turns brown again, then green (the
   Doc's). The sun: rays fan out and fade.
+- **As built:** the room seen straight on, one camera (`room66`) so the
+  deep stone window, its sill and the two plank shutters recede together.
+  He stands left of the window, barefoot, his hair sticking up from the
+  pillow, one hand still on the left shutter's ring and the other arm flung
+  up; Boots (`bootsFurUp`, facing the view) on the sill. Through the
+  window: a pink and gold sky, the sun up over the mountain's right
+  shoulder, the mountain at the fuzz stage in dawn light, mist at its foot
+  and the fields in front. Behind him his bed with the quilt thrown back
+  and the cape on the bedpost; his drawing of the track (page 2) pinned on
+  the wall; a rag rug; a sunbeam slanting in. The second picture: four
+  little blocks of ground along the arrow, the band of dark soil on top
+  getting deeper and the roots longer from grass to forest; the labels as
+  above, each over two to four lines. The taps say "brown…", "green!" and
+  "good morning!".
 
 **7. "The hay slowly turned into rich, dark soil"**
 - **Picture:** close up. The top part: thinning hay with green shoots of
@@ -382,6 +406,21 @@ that still differs from its neighbours.
   and their tunnels let the rain and the roots in."
 - **Taps:** a worm: it pulls a stalk down and pops back up. A shoot: a new
   leaf unfurls, then folds.
+- **As built:** the old stump on the left with its old roots in the cut-away
+  soil, the robin on it facing a worm that pokes out of the ground beside
+  it. Tall shoots of grass, grain and clover with dew drops, over a thin
+  mat of straw-gold and grey hay; under the cut edge, broken bits of hay
+  going dark, white roots (the clover's with little root nodules), three
+  burrows and their worms, and worm casts at the burrow mouths. The worm
+  the tap moves is pulling a gold hay stalk into its burrow ("tug!",
+  "pop!"); the shoot is a grain seedling whose new leaf unfurls ("unfurl!").
+  The second picture's circle: the hay, an arrow down into the burrow
+  ("pulls the hay down"), the worm ("eats it"), an arrow up to its cast
+  ("leaves / dark soil"), a white arrow through the dark soil to the
+  grass's roots, and a dashed arrow from the grass back over to the hay;
+  one root grows down an old tunnel. Its caption is shortened to "Worms
+  make soil, and their tunnels let rain and roots in.", because the longer
+  one does not fit one line at 24.
 
 **8. "They dropped wild seeds of every kind"**
 - **Picture:** the slopes (fuzz stage) with the old firs above. A flock of

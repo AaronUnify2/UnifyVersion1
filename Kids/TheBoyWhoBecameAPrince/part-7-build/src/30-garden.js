@@ -12,6 +12,8 @@
 function youngLime7(h, seed = 7) {
   const r = rng(seed), w = h * .028, top = -h * .48;
   const bark = '#7a6a5a', barkD = '#5e5044';
+  // Part Six's lime sapling's green, with a lighter and a darker of it
+  const leafCol = '#7aaa48', leafLight = '#90bc61', leafDark = '#5d8137';
   // the trunk, flaring a little at the foot, and the three limbs above it
   let s = ell(0, 3, h * .2, h * .022, 'rgba(40,50,20,.22)', 0, 'none');
   s += pth(`M${f(-w * 1.5)} 0 Q${f(-w)} ${f(-h * .04)} ${f(-w)} ${f(-h * .12)} L${f(-w * .75)} ${f(top)} L${f(w * .75)} ${f(top)} L${f(w)} ${f(-h * .12)} Q${f(w)} ${f(-h * .04)} ${f(w * 1.5)} 0Z`, bark, 2.6);
@@ -30,12 +32,13 @@ function youngLime7(h, seed = 7) {
   blobs.push([0, cy, h * .13]);
   let crown = '';
   for (const [x, y, br] of blobs) crown += circ(x, y, br + 3.2, INK, 0, 'none');
-  for (const [x, y, br] of blobs) crown += circ(x, y, br, '#86b84e', 0, 'none');
+  for (const [x, y, br] of blobs) crown += circ(x, y, br, leafCol, 0, 'none');
   // light on the upper left of each clump, shade under the lower right
-  for (const [x, y, br] of blobs) if (y < cy + ry * .3) crown += circ(x - br * .25, y - br * .28, br * .55, '#a8d26a', 0, 'none');
-  for (const [x, y, br] of blobs) if (y > cy) crown += pth(`M${f(x - br * .7)} ${f(y + br * .35)} Q${f(x)} ${f(y + br * .95)} ${f(x + br * .7)} ${f(y + br * .35)}`, 'none', 1.6, '#5f8f36');
-  // a few heart-shaped leaves at the edge, so you can tell it is a lime
-  const leaf = (x, y, a, L) => g(`translate(${f(x)},${f(y)}) rotate(${f(a)})`, pth(`M0 0 C${f(-L * 1.1)} ${f(-L * .2)} ${f(-L * .9)} ${f(-L * 1.4)} 0 ${f(-L * 1.1)} C${f(L * .9)} ${f(-L * 1.4)} ${f(L * 1.1)} ${f(-L * .2)} 0 0Z`, '#9ccc5e', 1.4, SEPIA) + ln(0, 0, 0, -L * .9, '#5f8f36', 1));
+  for (const [x, y, br] of blobs) if (y < cy + ry * .3) crown += circ(x - br * .25, y - br * .28, br * .55, leafLight, 0, 'none');
+  for (const [x, y, br] of blobs) if (y > cy) crown += pth(`M${f(x - br * .7)} ${f(y + br * .35)} Q${f(x)} ${f(y + br * .95)} ${f(x + br * .7)} ${f(y + br * .35)}`, 'none', 1.6, leafDark);
+  // a few heart-shaped leaves at the edge, so you can tell it is a lime:
+  // the very leaf Part Six's sapling has, grown bigger
+  const leaf = (x, y, a, L) => g(`translate(${f(x)},${f(y)}) rotate(${f(a)})`, pth(`M0 0 C${f(-L * 1.1)} ${f(-L * .2)} ${f(-L * .9)} ${f(-L * 1.4)} 0 ${f(-L * 1.1)} C${f(L * .9)} ${f(-L * 1.4)} ${f(L * 1.1)} ${f(-L * .2)} 0 0Z`, leafCol, 1.4, SEPIA));
   for (let i = 0; i < 16; i++) {
     const a = i / 16 * Math.PI * 2 + .1, x = Math.cos(a) * rx * 1.04, y = cy + Math.sin(a) * ry * 1.02;
     crown += leaf(x, y, a * 180 / Math.PI + 90 + (r() - .5) * 30, h * .022);

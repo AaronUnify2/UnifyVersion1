@@ -193,9 +193,10 @@ function clipNear6(P, pts, near = .3) {
 }
 // The ground round the incline, for a view through camera P: the valley
 // floor at the foot, the slope, and the flat top meadow behind the head.
-// o.slope, o.meadow, o.valley: their colours.
+// o.slope, o.meadow, o.valley: their colours; o.W: how far they reach either
+// side of the track (80 m).
 function inclineHill6(P, L, o = {}) {
-  const top = slopePt6(0, L), W = 80;
+  const top = slopePt6(0, L), W = o.W || 80;
   const valley = [[-W, 0, 0], [W, 0, 0], [W, 0, -160], [-W, 0, -160]];
   const slope = [slopePt6(-W, 0), slopePt6(W, 0), slopePt6(W, L), slopePt6(-W, L)];
   const meadow = [[-W, top[1], top[2]], [W, top[1], top[2]], [W, top[1], top[2] + 60], [-W, top[1], top[2] + 60]];

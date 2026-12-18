@@ -174,13 +174,12 @@ function tapMallet62(c) {
 }
 
 /* ---------- page 3: the carts balance ---------- */
-// From the top meadow, behind the head and above it, looking down the
-// track: the wheel and its two men on the left, the drum, the carts passing
-// halfway, and the valley far below.
-const CAM63 = () => {
-  const D = drumAt6(L6), top = slopePt6(0, L6), men = [3.34, top[1], D[2] - .5], carts = slopePt6(0, 15, .5);
-  return cam6([D[0] - 1, D[1] + 7, D[2] + 8], men.map((v, i) => v + (carts[i] - v) * .6), 790, 600, 566);
-};
+// From the top meadow, standing beside the head and looking across the
+// track: the wheel close on the right with its two men turning it, the track
+// tipping over the brow and falling away steeply to the left, the full cart
+// (Boots on the sacks) coming up over the edge, and the valley far below in
+// the haze.
+const CAM63 = () => { const D = drumAt6(L6), top = slopePt6(0, L6); return cam6([9, top[1] + 2.4, D[2] + 2], [-5, top[1] - 3, 20.5], 680, 600, 460); };
 
 // The valley far below: the plain out to the far hills, fields in a
 // patchwork that fades into the haze, hedgerow trees in their autumn
@@ -209,26 +208,41 @@ function valley63(P) {
   for (const [X, Z] of [[9, -5], [14, -7], [-9, -6]]) s += at3d6(P, [X, 0, Z], cuttersTent(), .025);
   return s;
 }
-const CART63 = 1.35, BOOTS63 = 1.2;
+const BOOTS63 = 1.5;
+// where the foreman stands (a model point)
+const FORE63 = (() => { const D = drumAt6(L6), top = slopePt6(0, L6); return { at: [3.5, top[1], D[2] + 2.0] }; })();
 function p6Page3(P = CAM63()) {
   const L = L6, D = drumAt6(L), top = slopePt6(0, L);
-  // the horizon: where a far point at eye height falls
-  const hz = P([P.eye[0], P.eye[1], P.eye[2] - 4000])[1];
+  // the horizon: where a far point straight ahead, at eye height, falls
+  const fl = Math.hypot(P.fw[0], P.fw[2]), hz = P([P.eye[0] + P.fw[0] / fl * 4000, P.eye[1], P.eye[2] + P.fw[2] / fl * 4000])[1];
   let s = `<linearGradient id="sky63" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86a8cf"/><stop offset="1" stop-color="#e8e4d2"/></linearGradient>`;
   s += rct(-10, -10, 1220, hz + 30, 'url(#sky63)', 0, 'none') + cloud(240, hz - 90, 90) + cloud(900, hz - 120, 120);
   s += pth(`M-10 ${f(hz + 6)} C200 ${f(hz - 30)} 420 ${f(hz - 10)} 600 ${f(hz - 26)} C800 ${f(hz - 40)} 1000 ${f(hz - 12)} 1210 ${f(hz - 24)} L1210 ${f(hz + 30)} L-10 ${f(hz + 30)}Z`, '#a9a6b8', 2, '#7f7a92');
-  s += inclineHill6(P, L, { meadow: '#a7a46a', valley: '#a2a66e' });
+  // the valley far below, in the haze; then the mountain: the slope in
+  // shadow and the top meadow in the sun
   s += valley63(P);
-  s += slopeStumps6(P, L + 1, 70, 632, -30, 30);
-  // the incline, the carts about to pass halfway: the full one climbing on
-  // the right (as we see it), Boots on its sacks; the wheel turnable
-  const sF = L * .5 - 1.3, sE = L * .5 + 1.3;
-  // the two woodcutters turning the wheel: on its outer side, a little
-  // downhill of the hub, facing up the meadow, one hand high and one across
-  // on its handles. Drawn behind the wheel when it is nearer to us.
-  const wX = INC6.wheelX, mA = [wX + 1.25, top[1], D[2] - 1.05], mB = [wX + 1.95, top[1], D[2] - .35];
-  const men = at3d6(P, mB, worker6(CUTTER_YOUNG, { arms: { L: 'gripHigh6', R: 'gripAcross6' }, face: { eyes: 'closed', mouth: 'grin' } })) +
-    at3d6(P, mA, cutterAtWork6(WOODCUTTER, 'wheel'));
+  s += `<linearGradient id="haze63" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe4e6" stop-opacity=".75"/><stop offset="1" stop-color="#dfe4e6" stop-opacity=".1"/></linearGradient>`;
+  s += rct(-10, hz - 2, 1220, 812 - hz, 'url(#haze63)', 0, 'none');
+  s += inclineHill6(P, L, { W: 400, meadow: '#b3ae6c', valley: 'none', slope: '#9c8058' });
+  s += oldFirs6(P, L, 631, 14, 60, -80, 40);
+  s += slopeStumps6(P, L + 1, 80, 632, -30, 30);
+  // the brow: the plain edge of the top meadow, where the track tips over
+  { const a = P(slopePt6(-200, L)), b = P(slopePt6(9, L)); s += ln(a[0], a[1], b[0], b[1], '#6e5634', 3) + ln(a[0], a[1] - 2.5, b[0], b[1] - 2.5, '#d6cf8e', 2); }
+  // tufts of autumn grass on the top meadow, far ones first
+  { const r = rng(633), tufts = [];
+    while (tufts.length < 46) { const p = [-6 + r() * 16, top[1], top[2] + .5 + r() * 12]; if (Math.hypot(p[0] - INC6.wheelX, p[2] - D[2]) > 2.2 && Math.abs(p[0]) > 2.4) tufts.push(p); }
+    tufts.sort((a, b) => P(b)[2] - P(a)[2]).forEach((p, i) => { const q = P(p); if (q[2] > 1) s += grassTuft6(q[0], q[1], P.px(p) * .22, i % 3 ? '#9a9a52' : '#b0a35a', 640 + i, '#6a6a32'); }); }
+  // the incline: the full cart, Boots on its sacks, just coming up over the
+  // brow on the far track, the empty one far below near the foot
+  const sF = L - 4.2, sE = 4.2;
+  // the two woodcutters at the wheel, as on the cast sheet: one each side
+  // of it, facing us, their hands on its handles; the one further left
+  // faces right, the other is flipped
+  const wX = INC6.wheelX, [, hi] = armAt6(WOODCUTTER, 'gripHigh6', 1);
+  const dz = INC6.wheelR * .93 * Math.cos(Math.PI / 8) + hi[0] * M6;
+  const mA = [wX + .36, top[1], D[2] - dz], mB = [wX + .36, top[1], D[2] + dz];
+  const [mL, mR] = P(mA)[0] < P(mB)[0] ? [mA, mB] : [mB, mA];
+  const men = at3d6(P, mR, cutterAtWork6(CUTTER_YOUNG, 'wheel'), M6, true) + at3d6(P, mL, cutterAtWork6(WOODCUTTER, 'wheel'));
   const menInFront = P(mA)[2] < P([wX, D[1], D[2]])[2];
   const cartMove = side => { const X = INC6.tracks[side], ss = side ? sE : sF, a = P(slopePt6(X, ss)), b = P(slopePt6(X, ss + (side ? -1.2 : 1.2))); return [b[0] - a[0], b[1] - a[1]]; };
   s += inclineModel6(P, L, {
@@ -238,16 +252,11 @@ function p6Page3(P = CAM63()) {
       const [dx, dy] = cartMove(side);
       let rider = '';
       if (side === 0) { const p = slopePt6(INC6.tracks[0], cs + .1, 1.45), q = P(p), k = P.px(p) * M6 * .62 * BOOTS63; rider = `<g data-tap="ride63" data-px="${f(q[0])}" data-py="${f(q[1] - 70 * k)}">${rct(q[0] - 50, q[1] - 90 * k - 14, 100, 90 * k + 50, 'transparent', 0, 'none')}${g(`translate(${f(q[0])},${f(q[1])}) scale(${f(k)})`, bootsCat('sit', { boots: true }))}</g>`; }
-      // the carts drawn a little bigger than true, about where the rope
-      // meets them, so they read from the top of the slope
-      const a = P(slopePt6(INC6.tracks[side], cs + .84, .5));
-      return `<g class="cart63" style="--dx:${f(dx)}px;--dy:${f(dy)}px">${g(`translate(${f(a[0])},${f(a[1])}) scale(${CART63}) translate(${f(-a[0])},${f(-a[1])})`, c + rider)}</g>`;
+      return `<g class="cart63" style="--dx:${f(dx)}px;--dy:${f(dy)}px">${c}${rider}</g>`;
     }
   });
-  // the grain carried up so far, in a heap by the foreman
-  s += at3d6(P, [-5.2, top[1], D[2] - 1.2], sackHeap(6), .42 / 38);
-  // the foreman with his tally board, on the right
-  const fp = [-3.4, top[1], D[2] + .6], fq = P(fp), fk = P.px(fp) * M6;
+  // the foreman with his tally board, nearest us
+  const fp = FORE63.at, fq = P(fp), fk = P.px(fp) * M6;
   s += at3d6(P, fp, cutterAtWork6(FOREMAN, 'tally'));
   const [, bh] = armAt6(FOREMAN, 'book', -1), bx = fq[0] + (bh[0] + FOREMAN.H * .03) * fk, by = fq[1] + (bh[1] - FOREMAN.H * .04) * fk;
   s += `<g data-tap="board63" data-px="${f(bx)}" data-py="${f(by - 60 * fk)}">${rct(fq[0] - 70, fq[1] - FOREMAN.H * fk - 20, 140, FOREMAN.H * fk * .75, 'transparent', 0, 'none')}<g class="chalk63">${g(`translate(${f(bx)},${f(by)}) rotate(-6) scale(${f(fk)})`, pth('M36 -10 l1 22', 'none', 2.6, '#f2efe4', { 'stroke-linecap': 'round' }))}</g></g>`;
@@ -256,16 +265,16 @@ function p6Page3(P = CAM63()) {
 // The robin on the outer top corner of the tally board, clear of the
 // foreman's face, looking out over the valley.
 const ROBIN63 = (() => {
-  const P = CAM63(), D = drumAt6(L6), top = slopePt6(0, L6), fp = [-3.4, top[1], D[2] + .6], fq = P(fp), fk = P.px(fp) * M6;
+  const P = CAM63(), fp = FORE63.at, fq = P(fp), fk = P.px(fp) * M6;
   const [, bh] = armAt6(FOREMAN, 'book', -1), bx = fq[0] + (bh[0] + FOREMAN.H * .03) * fk, by = fq[1] + (bh[1] - FOREMAN.H * .04 - FOREMAN.H * .3 * .33) * fk;
   return [Math.round(bx - FOREMAN.H * .12 * fk), Math.round(by + 4 * fk - 22 * .9), .9, true];
 })();
 function tapWheel63(c) {
   c.once(c.pg.querySelector('.pic svg') || c.svg, 'turning63', 2600);
   const b = c.el.getBBox();
-  c.pop(b.x + b.width / 2, b.y - 10, 'click,', 30, 0);
-  c.pop(b.x + b.width / 2 + 30, b.y - 26, 'click,', 30, 600);
-  c.pop(b.x + b.width / 2 + 60, b.y - 42, 'click!', 30, 1200);
+  c.pop(b.x + b.width / 2 - 70, b.y - 6, 'click,', 30, 0);
+  c.pop(b.x + b.width / 2, b.y - 30, 'click,', 30, 600);
+  c.pop(b.x + b.width / 2 + 70, b.y - 54, 'click!', 30, 1200);
 }
 function tapBoard63(c) {
   c.once(c.el, 'chalking63', 2600);
