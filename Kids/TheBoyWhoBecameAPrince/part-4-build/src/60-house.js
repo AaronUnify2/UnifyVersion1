@@ -188,20 +188,45 @@ const hatMarket4 = () => rct(-90, -90, 180, 160, '#bfe0ee', 0, 'none') + rct(-90
 // the mountain, where he pointed at the next tree
 const hatMountain4 = () => rct(-90, -90, 180, 160, '#cfe6f2', 0, 'none') + pth('M-90 70 L-90 0 L-30 -50 L20 -20 L90 -70 L90 70Z', '#a796ab', 1.8, '#5a5270') + pth('M-90 70 L-90 30 Q0 -6 90 14 L90 70Z', '#c9ab78', 1.8, '#8a6a3c') + fir(-52, 40, 92) + stump(66, 58, 10) + stump(-14, 64, 9) + hatHim4(.37, 34, 64, { arms: { L: 'point', R: 'down' }, face: SELLER_FACE }) + hatRing4(34, -46);
 
-// Page 20, beside the words: seen that hat before? The three places, pinned
-// up and joined with red string, and in each of them the same tall hat,
-// ringed in red.
-function p4Vig20() {
-  let s = vigSheet('Seen That Hat Before?', 420, 32);
-  s += rct(34, 96, 532, 374, '#c99f68', 3, SEPIA, { rx: 6 }) + rct(34, 96, 532, 374, 'url(#hatchFine)', 0, 'none', { opacity: .2 }) + rct(44, 106, 512, 354, 'none', 1.6, '#9a7440', { rx: 4 });
-  const card = (x, y, w, h, rot, inner, label, id) => g(`translate(${x},${y}) rotate(${rot})`, rct(-w / 2 + 4, -h / 2 + 5, w, h, 'rgba(60,35,10,.3)', 0, 'none') + rct(-w / 2, -h / 2, w, h, '#fffaf0', 2, SEPIA) + `<clipPath id="hat4${id}"><rect x="${-w / 2 + 8}" y="${-h / 2 + 8}" width="${w - 16}" height="${h - 44}"/></clipPath><g clip-path="url(#hat4${id})">${inner}</g>` + rct(-w / 2 + 8, -h / 2 + 8, w - 16, h - 44, 'none', 1.8, SEPIA) + note(0, h / 2 - 12, label, 25, 'middle'));
-  const him = hatHim4, ring = hatRing4, market = hatMarket4(), mountain = hatMountain4();
-  // and this house
-  const house = rct(-90, -90, 180, 160, '#8f8270', 0, 'none') + rct(-90, 24, 180, 60, '#65503f', 1.6, SEPIA) + him(.38, 4, 80, { arms: { L: 'hold', R: 'twirl' }, face: SELLER_FACE }) + rct(-80, 34, 160, 12, '#95603a', 1.8, SEPIA) + coinStack(-52, 36, 7, 12, false) + coinStack(-26, 36, 4, 12, true) + coinStack(54, 36, 8, 12, false) + ring(4, -33);
-  s += card(134, 208, 170, 176, -4, market, 'the market', 'a') + card(466, 208, 170, 176, 4, mountain, 'the mountain', 'b') + card(300, 366, 166, 180, 1, house, 'this house', 'c');
-  // the string, from pin to pin
-  const pins = [[128, 124], [472, 124], [300, 280]];
-  s += pth(`M${pins[0]} Q300 150 ${pins[1]} M${pins[1]} Q392 222 ${pins[2]} M${pins[2]} Q206 224 ${pins[0]}`.replace(/,/g, ' '), 'none', 3.6, '#c0302a');
-  for (const [x, y] of pins) s += circ(x + 1.5, y + 2.5, 7, 'rgba(60,35,10,.4)', 0, 'none') + circ(x, y, 7.4, '#e2483e', 1.8, SEPIA) + circ(x - 2.2, y - 2.4, 2, '#ffd9d2', 0, 'none');
+// Page 20, beside the words: a true coin rings. Traders tested a coin by
+// dropping it on stone. Real silver rings, a long clear "ting"; a fake, made
+// of cheap metal with only a skin of silver, lands with a dull thud. That is
+// where "to ring true" comes from.
+// A coin seen at a slant, its face up: r across, t thick; tilt in degrees.
+function dv4Coin(x, y, r, tilt, o = {}) {
+  const ry = r * .5, t = o.t || 7, face = o.face || '#dfe3e7', edge = o.edge || '#9aa2aa';
+  let s = pth(`M${-r} 0 L${-r} ${t} A${r} ${ry} 0 0 0 ${r} ${t} L${r} 0Z`, edge, 2, SEPIA) + ell(0, 0, r, ry, face, 2.2, SEPIA);
+  // the king's crown stamped on it, squashed by the slant
+  s += ell(0, 0, r * .78, ry * .78, 'none', 1.4, SEPIA, { opacity: .55 }) + g(`scale(1,.5)`, pth(`M${f(-r * .38)} ${f(r * .2)} L${f(-r * .42)} ${f(-r * .22)} L${f(-r * .2)} 0 L0 ${f(-r * .3)} L${f(r * .2)} 0 L${f(r * .42)} ${f(-r * .22)} L${f(r * .38)} ${f(r * .2)}Z`, 'none', 2.2 * 1.4, SEPIA, { opacity: .7 }));
+  s += ell(-r * .34, -ry * .36, r * .26, ry * .16, 'rgba(255,255,255,.8)', 0, 'none');
+  return g(`translate(${f(x)},${f(y)}) rotate(${tilt})`, s);
+}
+// Sound going out both ways from x, y: n arcs, gap apart.
+function dv4Rings(x, y, n, gap, col) {
+  let s = '';
+  for (let i = 1; i <= n; i++) for (const k of [-1, 1]) {
+    const r = 34 + i * gap, a = 40 * Math.PI / 180;
+    s += pth(`M${f(x + k * Math.cos(a) * r)} ${f(y - Math.sin(a) * r)} A${r} ${r} 0 0 ${k > 0 ? 1 : 0} ${f(x + k * Math.cos(a) * r)} ${f(y + Math.sin(a) * r)}`, 'none', 3.4, col, { opacity: f(1 - i * .12) });
+  }
   return s;
+}
+function dv4CoinRing() {
+  let s = vigSheet('A True Coin Rings', 420, 32);
+  // the stone step: its worn top and its front, with chisel marks
+  s += pth('M30 330 L570 330 L566 346 L34 346Z', '#dcd6c8', 2.4, SEPIA) + rct(34, 346, 532, 52, '#bdb5a3', 2.4, SEPIA) + rct(34, 346, 532, 52, 'url(#hatch)', 0, 'none', { opacity: .35 });
+  for (const x of [120, 236, 352, 470]) s += ln(x, 346, x + 4, 398, SEPIA, 1.6, { opacity: .6 });
+  // real silver, just bouncing off it, ringing out
+  s += dv4Rings(160, 246, 4, 24, '#4f7fb0') + dv4Coin(160, 246, 44, -18);
+  s += pth('M138 326 l-10 -10 M160 324 v-13 M182 326 l10 -10', 'none', 2.4, SEPIA);
+  s += note(160, 140, 'ting-g-g-g!', 30, 'middle');
+  // a fake, flat on the step where it fell
+  s += dv4Coin(440, 322, 44, 0, { face: '#d7dadd', edge: '#8a8f96' });
+  s += pth('M384 316 h-20 M386 302 l-14 -8', 'none', 2.6, SEPIA) + note(430, 290, 'thud.', 30, 'middle');
+  // and the fake cut in half: only a skin of silver, cheap metal inside
+  const cx = 440, cy = 162, r = 66, t = 30;
+  s += pth(`M${cx - r} ${cy} A${r} ${r * .5} 0 0 1 ${cx + r} ${cy}Z`, '#d7dadd', 2.2, SEPIA) + pth(`M${cx - r * .78} ${cy} A${r * .78} ${r * .39} 0 0 1 ${cx + r * .78} ${cy}`, 'none', 1.4, SEPIA, { opacity: .55 });
+  s += rct(cx - r, cy, 2 * r, t, '#d7dadd', 2.2, SEPIA) + rct(cx - r + 6, cy + 5, 2 * r - 12, t - 10, '#7d7f80', 1.4, SEPIA) + rct(cx - r + 6, cy + 5, 2 * r - 12, t - 10, 'url(#hatch)', 0, 'none', { opacity: .5 });
+  s += note(cx - 8, cy + t + 32, 'cheap metal inside', 24, 'middle') + pth(`M${cx + r + 8} ${cy + 16} C${cx + r + 46} ${cy + 36} ${cx + r + 46} ${cy + 104} ${cx + r + 2} ${cy + 136}`, 'none', 2, SEPIA, { 'stroke-dasharray': '5 6' });
+  s += note(160, 432, 'real silver', 26, 'middle') + note(440, 432, 'a fake', 26, 'middle');
+  return s + note(300, 470, 'Drop it on stone: a true coin rings true.', 24, 'middle');
 }

@@ -139,20 +139,102 @@ function tapJump421(c) {
 }
 const tapHuh421 = tapRoar421;
 
-// Page 21, beside the words: the foreman, measured in cats. Four Bootses,
-// standing one on top of another, and a line across at every ear-tip.
-function p4Vig21() {
-  let s = vigSheet('The Foreman, Measured', 421, 30);
-  const gy = 438, k = .53, cat = 160 * k;
-  for (let i = 1; i <= 4; i++) s += ln(48, gy - i * cat, 556, gy - i * cat, SEPIA, 1.4, { opacity: .5, 'stroke-dasharray': '5 6' });
-  s += ln(34, gy, 566, gy, SEPIA, 2.4);
-  const mark = (x0, x1, h) => ln(x0, gy - h * k, x1, gy - h * k, '#b5342a', 3.6);
-  s += mark(164, 264, 320) + mark(340, 508, 562);
-  for (let i = 0; i < 4; i++) s += g(`translate(98,${f(gy - i * cat)}) scale(${k})`, fineLines(bootsUp('stand', { eyes: i === 3 ? 'wide' : 'open' }), 1.15)) + stepTag(46, gy - i * cat - cat * .5, i + 1);
-  s += g(`translate(214,${gy}) scale(${k})`, fineLines(person(SELLER, { arms: { L: 'down', R: 'twirl' }, face: SELLER_FACE }), 1.1));
-  s += g(`translate(424,${gy}) scale(${k})`, ogre({ arms: { L: 'hip', R: 'chest' }, eyes: 'smug', mouth: 'smirk' }));
-  s += note(214, 472, '2 cats', 26, 'middle') + note(424, 472, '3½ cats!', 26, 'middle');
+// Page 21, beside the words: looking bigger. The ogre grows to frighten; and
+// so do many animals, to scare off an enemy. Above, each one as it usually
+// is; below, the same animal, to the same scale, made big: a cat with its back
+// arched and its fur on end, a toad blown up with air and up on its toes (as
+// a common toad does at a grass snake), and an owl with its wings spread wide.
+// Each stands with its feet at 0,0, facing right, at about the walking cat's size.
+// A cat's head, facing us, hissing: ears flat out to the sides, eyes wide,
+// mouth open on its fangs.
+function dv4HissHead(hx, hy, r) {
+  const F = CAT.fur, D = CAT.dark, W = CAT.white;
+  let s = '';
+  for (const k of [-1, 1]) s += pth(`M${f(hx + k * r * .7)} ${f(hy - r * .66)} L${f(hx + k * r * 1.62)} ${f(hy - r * .5)} L${f(hx + k * r * .96)} ${f(hy - r * .06)}Z`, F, 2) + pth(`M${f(hx + k * r * .86)} ${f(hy - r * .52)} L${f(hx + k * r * 1.34)} ${f(hy - r * .44)} L${f(hx + k * r * .98)} ${f(hy - r * .22)}Z`, CAT.pink, 0, 'none');
+  s += ell(hx, hy, r, r * .86, F, 2.2) + pth(`M${f(hx)} ${f(hy - r * .84)} L${f(hx)} ${f(hy - r * .5)} M${f(hx - r * .3)} ${f(hy - r * .78)} L${f(hx - r * .22)} ${f(hy - r * .5)} M${f(hx + r * .3)} ${f(hy - r * .78)} L${f(hx + r * .22)} ${f(hy - r * .5)}`, 'none', 1.8, D);
+  s += pth(`M${f(hx - r * .56)} ${f(hy + r * .1)} C${f(hx - r * .6)} ${f(hy + r * .72)} ${f(hx + r * .6)} ${f(hy + r * .72)} ${f(hx + r * .56)} ${f(hy + r * .1)} Q${f(hx)} ${f(hy - r * .1)} ${f(hx - r * .56)} ${f(hy + r * .1)}Z`, W, 0, 'none');
+  for (const k of [-1, 1]) {
+    const ex = hx + k * r * .4, ey = hy - r * .1;
+    s += ell(ex, ey, r * .22, r * .2, CAT.eye, 1.2) + ell(ex, ey, r * .05, r * .17, INK, 0, 'none') + pth(`M${f(ex - r * .26)} ${f(ey - r * .2 - k * r * .04)} L${f(ex + r * .26)} ${f(ey - r * .2 + k * r * .04)}`, 'none', 2, INK);
+    s += pth(`M${f(hx + k * r * .42)} ${f(hy + r * .3)} l${f(k * r * .9)} ${f(-r * .1)} M${f(hx + k * r * .42)} ${f(hy + r * .38)} l${f(k * r * .9)} ${f(r * .12)}`, 'none', 1, INK, { opacity: .7 });
+  }
+  s += pth(`M${f(hx - r * .1)} ${f(hy + r * .14)} h${f(r * .2)} l${f(-r * .1)} ${f(r * .1)}Z`, CAT.pink, .8);
+  s += pth(`M${f(hx - r * .3)} ${f(hy + r * .32)} Q${f(hx)} ${f(hy + r * .24)} ${f(hx + r * .3)} ${f(hy + r * .32)} Q${f(hx + r * .2)} ${f(hy + r * .7)} ${f(hx)} ${f(hy + r * .7)} Q${f(hx - r * .2)} ${f(hy + r * .7)} ${f(hx - r * .3)} ${f(hy + r * .32)}Z`, '#8e2f2a', 1.6, INK);
+  for (const k of [-1, 1]) s += pth(`M${f(hx + k * r * .24)} ${f(hy + r * .33)} l${f(-k * r * .04)} ${f(r * .16)} l${f(-k * r * .06)} ${f(-r * .15)}Z`, '#fff', .8, INK);
   return s;
+}
+function dv4CatPuffed() {
+  const F = CAT.fur, D = CAT.dark, W = CAT.white;
+  // the tail, straight up and bristling like a bottle brush
+  let s = g('translate(-50,-110) rotate(-10)', spiky4(0, 0, 11, 40, 22, 8, 2141, F, 2.2) + pth('M-9 -18 l18 -3 M-10 2 l20 -2 M-9 22 l18 -2', 'none', 2.2, D));
+  // stiff straight legs, up on its toes
+  for (const [x0, x1, col] of [[-36, -42, D], [36, 40, D], [-26, -30, F], [46, 52, F]]) s += limb(`M${x0} -70 L${x1} -6`, 9, col) + ln(x1, -14, x1, -5, W, 8);
+  // the body, every hair on end, the back arched high
+  s += spiky4(4, -92, 48, 34, 30, 10, 2142, F, 2.4);
+  for (let i = 0; i < 4; i++) s += pth(`M${-28 + i * 16} -122 Q${-23 + i * 16} -110 ${-27 + i * 16} -98`, 'none', 2.2, D);
+  return s + dv4HissHead(58, -76, 19);
+}
+// A common toad, side on: o.puffed blows it up and stands it on its toes.
+function dv4Toad(o = {}) {
+  const B = '#9a7b4f', P = '#e6d6aa', E = '#d9a43a';
+  let s = '';
+  if (o.puffed) {
+    // legs straight, body high and round, head down towards the enemy
+    s += limb('M-30 -42 L-42 -4 L-54 -2', 10, B) + limb('M32 -40 L38 -4 L48 -2', 8, B);
+    s += pth('M-54 -62 C-58 -100 -20 -112 10 -108 C40 -104 60 -84 56 -56 C52 -38 30 -30 0 -30 C-30 -30 -52 -40 -54 -62Z', B, 2.4);
+    s += pth('M-40 -42 C-20 -32 20 -32 46 -42 C30 -30 -20 -28 -40 -42Z', P, 0, 'none');
+    s += limb('M-26 -46 L-36 -6 L-48 -4', 10, B) + limb('M26 -44 L30 -4 L40 -3', 8, B);
+    s += pth('M56 -56 Q44 -52 34 -58', 'none', 2, INK) + circ(42, -78, 9, E, 2) + ell(42, -78, 6, 2.6, INK, 0, 'none') + circ(44, -80, 1.6, '#fff', 0, 'none');
+    for (const [x, y, r] of [[-30, -84, 4], [-12, -96, 3.6], [8, -92, 4], [-38, -64, 3.4], [-16, -70, 3.6], [6, -66, 3], [22, -96, 3], [-44, -78, 2.6]]) s += circ(x, y, r, '#7d6038', 1, INK, { opacity: .8 });
+    return s;
+  }
+  // squatting low, legs folded under it
+  s += pth('M-52 -4 C-56 -26 -30 -46 6 -46 C32 -46 52 -32 50 -14 C48 -6 40 -4 30 -4Z', B, 2.4) + pth('M-44 -6 C-20 -2 20 -2 44 -8 C30 -4 -20 -2 -44 -6Z', P, 0, 'none');
+  // the folded back leg: a big thigh, and the foot tucked forward under it
+  s += pth('M-12 -4 L8 -3 M-4 -4 l10 -5 M0 -4 l12 -2', 'none', 6, B) + pth('M-12 -4 L8 -3 M-4 -4 l10 -5 M0 -4 l12 -2', 'none', 1.6, INK, { opacity: .55 });
+  s += g('translate(-26,-17) rotate(-14)', ell(0, 0, 19, 12, B, 2.2) + pth('M-10 -3 Q0 -8 10 -2', 'none', 1.5, INK, { opacity: .5 }));
+  // the front leg, its hand flat on the ground
+  s += limb('M26 -18 L30 -4', 6, B) + pth('M27 -3 l-6 2 M30 -3 l3 3 M32 -4 l7 1', 'none', 2.4, B) + pth('M27 -3 l-6 2 M30 -3 l3 3 M32 -4 l7 1', 'none', 1, INK, { opacity: .6 });
+  s += pth('M50 -16 Q40 -12 30 -16', 'none', 2, INK) + circ(34, -36, 8.4, E, 2) + ell(34, -36, 5.6, 2.4, INK, 0, 'none') + circ(36, -38, 1.5, '#fff', 0, 'none');
+  for (const [x, y, r] of [[-26, -34, 3.6], [-8, -38, 3.2], [10, -36, 3], [-36, -22, 3], [16, -22, 2.6]]) s += circ(x, y, r, '#7d6038', 1, INK, { opacity: .8 });
+  return s;
+}
+// A tawny owl on a branch, facing us: o.spread opens its wings wide and
+// fluffs it up.
+function dv4Owl(o = {}) {
+  const B = '#9a6a3c', L = '#c99a62', Fc = '#dfc08e', D = '#6a4424';
+  let s = limb('M-60 0 Q0 6 60 -2', 9, '#7a5634');
+  if (o.spread) {
+    for (const k of [-1, 1]) {
+      const w = `M${k * 20} -84 C${k * 48} -118 ${k * 84} -126 ${k * 100} -112 L${k * 94} -92 L${k * 100} -76 L${k * 92} -58 L${k * 96} -42 L${k * 84} -28 L${k * 82} -12 C${k * 60} -26 ${k * 34} -40 ${k * 20} -40Z`;
+      s += pth(w, B, 2.4) + pth(`M${k * 30} -88 C${k * 52} -100 ${k * 72} -104 ${k * 88} -100 M${k * 34} -70 C${k * 56} -76 ${k * 76} -76 ${k * 90} -72 M${k * 34} -52 C${k * 54} -54 ${k * 70} -48 ${k * 84} -36`, 'none', 1.8, D);
+      for (const [x, y] of [[54, -110], [72, -112], [62, -86], [80, -88], [60, -62], [76, -58]]) s += pth(`M${k * x - 4} ${y} l4 4 l4 -4`, 'none', 1.6, L);
+    }
+  }
+  const bw = o.spread ? 34 : 26;
+  s += ell(0, -44, bw, 42, B, 2.4) + ell(0, -40, bw * .62, 32, L, 0, 'none');
+  for (const [x, y] of [[-8, -52], [8, -52], [0, -40], [-12, -32], [12, -32], [0, -22], [-6, -62], [6, -62]]) s += pth(`M${x - 4} ${y} l4 5 l4 -5`, 'none', 1.8, D);
+  if (!o.spread) for (const k of [-1, 1]) s += pth(`M${k * 14} -76 C${k * 30} -70 ${k * 32} -36 ${k * 20} -8 C${k * 10} -26 ${k * 10} -56 ${k * 14} -76Z`, '#87592f', 2) + pth(`M${k * 22} -60 l${k * 4} 10 M${k * 22} -40 l${k * 3} 9`, 'none', 1.6, D);
+  // the head, its round face and dark eyes, and its little hooked beak
+  const hy = o.spread ? -86 : -90;
+  s += circ(0, hy, 25, B, 2.4) + pth(`M-6 ${hy - 25} q6 6 12 0`, 'none', 1.6, D);
+  for (const k of [-1, 1]) s += circ(k * 10.5, hy + 2, 12, Fc, 1.6, '#8a6038') + circ(k * 10.5, hy + 1, 5.4, INK, 0, 'none') + circ(k * 10.5 + 1.8, hy - 1, 1.6, '#fff', 0, 'none');
+  if (o.spread) for (const k of [-1, 1]) s += pth(`M${k * 3} ${hy - 13} L${k * 18} ${hy - 9}`, 'none', 2.2, INK);
+  s += pth(`M-4 ${hy + 6} L4 ${hy + 6} L0 ${hy + 15}Z`, '#e0b85a', 1.4, INK);
+  // its toes round the branch
+  for (const k of [-1, 1]) s += pth(`M${k * 10} -6 l${k * -3} 7 M${k * 10} -6 l0 8 M${k * 10} -6 l${k * 3} 7`, 'none', 2.6, '#8a7a62');
+  return s;
+}
+function dv4LookBigger() {
+  let s = vigSheet('Looking Bigger', 421, 32);
+  const top = 200, low = 394, k = .78, xs = [112, 300, 490];
+  s += ln(40, top, 560, top, SEPIA, 2) + ln(40, low, 560, low, SEPIA, 2.4);
+  s += g(`translate(${xs[0] - 4},${top}) scale(${k})`, fineLines(bootsCat('walk'), 1.2)) + g(`translate(${xs[0] - 6},${low}) scale(${k})`, fineLines(dv4CatPuffed(), 1.2));
+  s += g(`translate(${xs[1]},${top}) scale(${k * 1.1})`, dv4Toad()) + g(`translate(${xs[1]},${low}) scale(${k * 1.1})`, dv4Toad({ puffed: true }));
+  s += g(`translate(${xs[2]},${top - 3}) scale(${k})`, dv4Owl()) + g(`translate(${xs[2]},${low - 3}) scale(${k})`, dv4Owl({ spread: true }));
+  for (const x of xs) s += arrow(x, top + 14, x, top + 54, 2.6);
+  s += note(xs[0], low + 34, 'fur on end', 24, 'middle') + note(xs[1], low + 34, 'puffed up', 24, 'middle') + note(xs[2], low + 34, 'wings wide', 24, 'middle');
+  return s + note(300, 470, 'Many animals puff up to scare off an enemy.', 24, 'middle');
 }
 
 /* ---------- page 22 ---------- */

@@ -70,7 +70,7 @@ const PAGES = [
     taps: { gust48: tapGust48, clunk48: tapClunk48, scratch48: tapScratch48 },
     note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw.' },
   // page 9
-  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', art: p4Page9, vig: p4Vig9, robin: [600, 198, 1.1, true],
+  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', art: p4Page9, vig: dv4CogTooth, robin: [600, 198, 1.1, true],
     taps: { tooth49: tapTooth49, moth49: tapMoth49, purse49: tapPurse49 },
     note: 'Two woodcutters holding up a cog as big as a cartwheel, its teeth snapped off, their pockets hanging inside out.' },
   // page 10
@@ -108,7 +108,7 @@ const PAGES = [
     taps: { bush417: tapBush417, nod417: tapNod417, peek417: tapPeek417 },
     note: 'After the rain, everything shining: the family planting bushes along the banks, the king nodding in the carriage, and the princess looking at the prince, not at the field.' },
   // page 18
-  { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'away', art: p4Page18, vig: p4Vig18, robin: [416, 68, 1, false],
+  { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'away', art: p4Page18, vig: dv4Blush, robin: [416, 68, 1, false],
     taps: { glow418: tapGlow418, beard418: tapBeard418, sway418: tapSway418 },
     note: 'Inside the carriage as it rolls on: the king thoughtful, the princess blushing, and the prince gazing out at the mountain.' },
 
@@ -118,11 +118,11 @@ const PAGES = [
     taps: { sign419: tapSign419, peer419: tapPeer419, log419: tapLog419, boots419: tapBoots419 },
     note: 'A handsome old manor half buried in logs, its garden trampled, its flagpole empty and a crooked KEEP OUT sign on the gate; Boots on the path, tail high; and through a window, muddy boots on a polished table and a crooked portrait.' },
   // page 20
-  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'stand', art: p4Page20, vig: p4Vig20, robin: [1000, 208, 1, true],
+  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'stand', art: p4Page20, vig: dv4CoinRing, robin: [1000, 208, 1, true],
     taps: { clink420: tapClink420, twirl420: tapTwirl420, candle420: tapCandle420, ears420: tapEars420 },
     note: 'The long room, seen over Boots’s shoulder: the sneaky seller at the far end of a long table behind walls of coins, one candle lit, and rain at the window.' },
   // page 21
-  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', art: p4Page21, vig: p4Vig21, cls: 'pre421', onShow: start421, robin: [1076, 332, 1, true],
+  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', art: p4Page21, vig: dv4LookBigger, cls: 'pre421', onShow: start421, robin: [1076, 332, 1, true],
     taps: { roar421: tapRoar421, feet421: tapFeet421, beam421: tapBeam421, jump421: tapJump421, huh421: tapHuh421 },
     note: 'From Boots’s height, looking up: the foreman swollen into a huge, lumpy ogre, his coat bursting at the seams and his hat perched on top like a thimble; Boots looking up, unimpressed.' },
   // page 22
@@ -142,7 +142,7 @@ const PAGES = [
     taps: { chop425: tapChop425, proud425: tapProud425, sill425: tapSill425 },
     note: 'Over the ogre’s shoulder, out of the big window: the woodlot, nothing but stumps, and the axes working their way up the mountain.' },
   // page 26
-  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'sitBoots', art: p4Page26, vig: p4Vig26, robin: [1160, 570, 1, true],
+  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'sitBoots', art: p4Page26, vig: dv4SoilSlow, robin: [1160, 570, 1, true],
     taps: { shrug426: tapShrug426, roll426: tapRoll426, wait426: tapWait426 },
     note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
   // page 27
@@ -158,14 +158,14 @@ const PAGES = [
     taps: { offended429: tapOffended429, claws429: tapClaws429, sway429: tapSway429 },
     note: 'Boots strolling down the curtain with his eyes half closed, as if he doesn’t care at all, and the lion looking offended.' },
   // page 30
-  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'sitBoots', art: p4Page30, vig: p4Vig30, cls: 'pre430', onShow: start430, robin: [1110, 394, 1, true],
+  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'sitBoots', art: p4Page30, vig: dv4RoarSqueak, cls: 'pre430', onShow: start430, robin: [1110, 394, 1, true],
     taps: { bow430: tapBow430, eyes430: tapEyes430, twitch430: tapTwitch430 },
     note: 'A little grey mouse with a thin moustache in the middle of a great empty floor, very pleased with itself, and Boots’s eyes going wide.' },
   // page 31
-  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', art: p4Page31, vig: p4Vig31, robin: [1120, 206, 1, true],
+  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', art: p4Page31, vig: dv4CatTongue, robin: [1120, 206, 1, true],
     taps: { lick431: tapLick431, hat431: tapHat431, dust431: tapDust431 },
     note: 'The long room again, empty and golden: Boots sitting on the ogre’s coat and hat, licking his paw.' },
-  { kind: 'end', theme: 'twilight', margin: 'stand', art: p4EndScene, vig: p4VigEnd, robin: [691, 448, .9, false],
+  { kind: 'end', theme: 'twilight', margin: 'stand', art: p4EndScene, vig: dv4RedSky, robin: [691, 448, .9, false],
     taps: { coachE4: tapCoachE4, sailsE4: tapSailsE4, purrE4: tapPurrE4 },
     note: 'Boots settled on the doorstep in the golden evening, the KEEP OUT sign gone, and the carriage’s lamps a speck far down the road.' }
 ];

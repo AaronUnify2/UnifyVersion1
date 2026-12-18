@@ -135,21 +135,41 @@ function tapTwitch430(c) {
   c.once(c.pg, 'twitching430', 1500);
   c.pop(300, 520, 'twitch', 32);
 }
-// Page 30, beside the words: smaller and smaller. An ogre, a lion and a mouse;
-// and look who it was, all along.
-function p4Vig30() {
-  let s = vigSheet('Smaller and Smaller', 430, 33);
-  const gy = 372;
-  s += ln(36, gy, 564, gy, SEPIA, 2.4);
-  s += g(`translate(146,${gy}) scale(.44)`, fineLines(ogre({ arms: { L: 'down', R: 'down' }, eyes: 'smug', mouth: 'smirk' }), 1.1));
-  s += g(`translate(348,${gy}) scale(.29)`, fineLines(lion({ mouth: 'smile', eyes: 'aside', look: 1 }), 1.35));
-  s += g(`translate(512,${gy}) scale(.3)`, fineLines(mouse(), 1.3));
-  // a magnifying glass on the mouse
-  const mx = 500, my = 190, R = 62;
-  s += pth(`M${mx + 6} ${my + R} L512 ${gy - 34}`, 'none', 2, SEPIA, { 'stroke-dasharray': '5 5' }) + ln(mx + 44, my - 48, mx + 66, my - 84, SEPIA, 13) + ln(mx + 44, my - 48, mx + 66, my - 84, '#a8713a', 9);
-  s += `<clipPath id="lens430"><circle cx="${mx}" cy="${my}" r="${R}"/></clipPath>` + circ(mx, my, R, '#fffaf0', 0, 'none') + `<g clip-path="url(#lens430)">${g(`translate(${mx},${my + 108}) scale(1.36)`, mouse())}</g>` + circ(mx, my, R, 'none', 9, SEPIA) + circ(mx, my, R, 'none', 5.4, '#c9a04b');
-  [146, 340, 512].forEach((x, i) => { s += stepTag(x, gy + 28, i + 1); });
-  // the same moustache, every time
-  s += thinMoustache(196, 456, 92, 5.4) + note(266, 458, 'one moustache, every time', 25);
+// Page 30, beside the words: big roar, little squeak. The ogre's voice went
+// from ROAR to squeak as he shrank. Big animals make low sounds and small ones
+// high, because a big voice box shakes slowly and a small one fast; and bells
+// are the same. Each column: the animal, the shape of its sound (the same
+// width of time: a few slow waves, or many fast ones), and a bell that rings
+// at about that pitch.
+// One wave across w, n times over, h high, centred on x, y.
+function dv4Wave(x, y, w, n, h, col) {
+  let d = '';
+  for (let i = 0; i <= 120; i++) { const t = i / 120; d += `${i ? 'L' : 'M'}${f(x - w / 2 + t * w)} ${f(y - Math.sin(t * n * Math.PI * 2) * h)}`; }
+  return pth(d, 'none', 3.6, col);
+}
+// A bronze bell hanging from 0,0, about w wide.
+function dv4Bell(w) {
+  const h = w * .82, b = w / 2;
+  let s = pth(`M${f(-w * .1)} 0 V${f(-w * .08)} H${f(w * .1)} V0`, 'none', 3, SEPIA) + ln(0, 0, 0, w * .1, SEPIA, 3);
+  s += pth(`M${f(-b * .5)} ${f(w * .1)} C${f(-b * .58)} ${f(h * .5)} ${f(-b * .7)} ${f(h * .8)} ${f(-b)} ${f(h)} Q0 ${f(h * 1.06)} ${f(b)} ${f(h)} C${f(b * .7)} ${f(h * .8)} ${f(b * .58)} ${f(h * .5)} ${f(b * .5)} ${f(w * .1)} Q0 ${f(w * .02)} ${f(-b * .5)} ${f(w * .1)}Z`, '#d1a24e', 2.6, SEPIA);
+  s += pth(`M${f(b * .14)} ${f(w * .16)} C${f(b * .3)} ${f(h * .5)} ${f(b * .5)} ${f(h * .8)} ${f(b * .9)} ${f(h * .98)}`, 'none', w * .05, '#a87a2c', { opacity: .7 }) + pth(`M${f(-b * .3)} ${f(w * .2)} C${f(-b * .38)} ${f(h * .5)} ${f(-b * .5)} ${f(h * .7)} ${f(-b * .62)} ${f(h * .82)}`, 'none', w * .04, '#f4dc9a');
+  s += pth(`M${f(-b * .92)} ${f(h * .92)} Q0 ${f(h * .99)} ${f(b * .92)} ${f(h * .92)}`, 'none', 1.6, SEPIA) + circ(0, h * 1.08, w * .07, '#8a6a3a', 2, SEPIA);
   return s;
+}
+function dv4RoarSqueak() {
+  let s = vigSheet('Big Roar, Little Squeak', 430, 32);
+  const gy = 222, xs = [132, 328, 490], blue = '#4f7fb0';
+  s += ln(40, gy, 560, gy, SEPIA, 2.2);
+  // the three animals, biggest to smallest, and what each one says
+  s += g(`translate(${xs[0] + 14},${gy}) scale(.215)`, fineLines(lion({ mouth: 'roar', eyes: 'cross' }), 1.9));
+  s += g(`translate(${xs[1] - 4},${gy}) scale(.56)`, fineLines(bootsCat('walk'), 1.2));
+  s += g(`translate(${xs[2]},${gy}) scale(.3)`, fineLines(mouse({ eyes: 'open' }), 1.5));
+  s += note(xs[0] + 58, 118, 'ROAR!', 28, 'middle') + note(xs[1] + 4, 146, 'miaow', 26, 'middle') + note(xs[2] + 2, 174, 'squeak', 24, 'middle');
+  // the shape of each sound, over the same stretch of time
+  [[1.5, xs[0]], [3.5, xs[1]], [8, xs[2]]].forEach(([n, x]) => { s += dv4Wave(x, 258, 124, n, 17, blue); });
+  // bells, big to small, on one beam
+  s += rct(40, 290, 520, 12, '#8a6038', 2.2, SEPIA);
+  s += g(`translate(${xs[0]},302)`, dv4Bell(104)) + g(`translate(${xs[1]},302)`, dv4Bell(68)) + g(`translate(${xs[2]},302)`, dv4Bell(42));
+  s += note(xs[0], 438, 'big: low', 24, 'middle') + note(xs[2] - 6, 438, 'small: high', 24, 'middle') + arrow(214, 430, 404, 430, 2.4);
+  return s + note(300, 470, 'Big things sound low; small things, high.', 24, 'middle');
 }

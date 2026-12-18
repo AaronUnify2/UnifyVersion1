@@ -181,8 +181,10 @@
   .spin.fast { animation-duration: 1.1s; }
   .spin.mid { animation-duration: 4s; }
   .spin.t15 { animation-duration: 1.5s; }
+  .spin.slow { animation-duration: 40s; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .fall { animation: fall 22s linear infinite; }
+  .fall.quick { animation-duration: 13s; }
   @keyframes fall { from { transform: translateY(0); } to { transform: translateY(800px); } }
   .puff { transform-box: fill-box; transform-origin: center; opacity: 0; animation: puff 7s linear infinite; }
   @keyframes puff {
@@ -207,8 +209,6 @@
     0%, 100% { transform: scale(.4); opacity: .3; }
     50% { transform: scale(1.15); opacity: 1; }
   }
-  .bob { transform-box: fill-box; transform-origin: center; animation: bob 3.2s ease-in-out infinite alternate; }
-  @keyframes bob { from { transform: translateY(0) rotate(-26deg); } to { transform: translateY(-14px) rotate(-18deg); } }
   .creak { transform-box: fill-box; transform-origin: center; animation: creak 2.6s ease-in-out infinite; }
   @keyframes creak { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(5deg); } 42% { transform: rotate(2deg); } 58% { transform: rotate(5deg); } }
   .flap { transform-box: fill-box; transform-origin: center; animation: flap .45s ease-in-out infinite alternate; }
@@ -481,7 +481,7 @@
   .lampglow { transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: reduce) {
     .page.turn-away, .page.turn-in, .page .shade { animation: none !important; }
-    .spin, .fall, .drift, .bob, .twinkle, .flicker, .swing, .flap, .creak, .belt, .tick, .hintspark > *, .pennant, .twitch .ctail, .beam, .drip { animation: none !important; }
+    .spin, .fall, .drift, .twinkle, .flicker, .swing, .flap, .creak, .belt, .tick, .hintspark > *, .pennant, .twitch .ctail, .beam, .drip { animation: none !important; }
     .steam path { animation: none !important; opacity: .6; }
     .puff, .leaf, .dust { animation: none !important; opacity: 0; }
   }
@@ -2939,6 +2939,11 @@ function carp(o = {}) {
   return s;
 }
 
+// Water: a few wavy lines on its surface.
+function ripples(pts, col, sw = 2) {
+  return pts.map(([x, y, w]) => pth(`M${f(x - w / 2)} ${f(y)} q${f(w / 4)} -5 ${f(w / 2)} 0 t${f(w / 2)} 0`, 'none', sw, col)).join('');
+}
+
 /* ---------- the woodcutters ---------- */
 
 // Stern, busy men in dark clothes, and their foreman in a tall black hat.
@@ -3997,6 +4002,24 @@ function youngTree(x, gy, h, seed, season) {
 // pictures are shown.
 function stepTag(x, y, n) {
   return circ(x, y, 17, '#f7edd3', 1.6, SEPIA) + `<text x="${f(x)}" y="${f(y + 8)}" font-family="${HAND}" font-size="24" fill="${SEPIA}" text-anchor="middle">${n}</text>`;
+}
+
+// Water in a second picture: a wavy top edge, ripple marks, and a colour
+// of its own, so it never looks like the ground. From x0 to x1, top at
+// y0, down to y1. muddy: the creek's muddy blue-brown.
+function vigWater(x0, x1, y0, y1, muddy) {
+  const fill = muddy ? '#949680' : '#9fc3e8', edge = muddy ? '#5a5a44' : '#3f6c96', mark = muddy ? '#dfe6e0' : '#eef6fd';
+  const n = Math.max(2, Math.round((x1 - x0) / 34)), w = (x1 - x0) / n;
+  let top = `M${f(x0)} ${f(y0)}`;
+  for (let i = 0; i < n; i++) top += ` q${f(w / 4)} -5 ${f(w / 2)} 0 q${f(w / 4)} 5 ${f(w / 2)} 0`;
+  let s = pth(`${top} L${f(x1)} ${f(y1)} L${f(x0)} ${f(y1)}Z`, fill, 0, 'none') + pth(top, 'none', 2, edge);
+  let ripples = '';
+  const rows = Math.max(1, Math.floor((y1 - y0 - 8) / 16));
+  for (let r = 0; r < rows; r++) {
+    const y = y0 + 14 + r * 16;
+    for (let x = x0 + 14 + (r % 2) * 22; x < x1 - 24; x += 46) ripples += `M${f(x)} ${f(y)} q5 -3 10 0 q5 3 10 0`;
+  }
+  return s + pth(ripples, 'none', 1.6, mark, { 'stroke-linecap': 'round' });
 }
 
 /* ---------- the stranger's cheap timber ----------
@@ -6890,8 +6913,58 @@ function tapPurse49(c) {
   c.once(c.el, 'shaking49', 1500);
   c.pop(1080, 340, 'empty…', 34);
 }
-function p4Vig9() {
-  return millChain4('Nothing Gets Through', 409, true);
+// Page 9, beside the words: a cog tooth you can replace. A piece of the
+// great wheel's rim, seen face on. Its teeth are separate pieces of wood, each
+// with a long tail that goes right through a square hole in the rim and is
+// pegged on the inside. The broken one has been knocked out, and a new one,
+// carved from hard wood with the grain running along it, slides into its hole.
+// Old mill wheels were made this way (mortise wheels, with teeth of hornbeam
+// or apple), so you mend one tooth, not the whole wheel.
+const DV4_RIM = { cx: 300, cy: 1730, R: 1400, T: 62 };
+// One tooth, pointing up from 0,0 (where it leaves the rim): a rounded head,
+// and a narrower tail as long as the rim is deep, and a little more.
+// o.col: its wood; o.snapped: the head broken off, all splinters.
+function dv4Cog(o = {}) {
+  const T = DV4_RIM.T, col = o.col || WOOD, tail = T + 24, top = o.snapped ? -30 : -70;
+  const head = o.snapped ? 'L-23 -30 L-14 -38 L-8 -27 L-1 -44 L5 -31 L12 -40 L17 -29 L23 -34' : 'L-22 -58 Q-20 -80 0 -81 Q20 -80 22 -58';
+  let s = pth(`M-26 0 ${head} L26 0 L15 0 L15 ${tail} L-15 ${tail} L-15 0Z`, col, 2.6, INK);
+  // shade on the right, and the grain running all along it
+  s += pth(`M7 ${top - 4} Q18 ${top} 20 ${top + 14} L24 0 L15 0 L15 ${tail} L7 ${tail}Z`, 'url(#hatch)', 0, 'none', { opacity: .5 });
+  for (const x of [-11, -2, 7]) s += pth(`M${x} ${top + 6} Q${x + 4} ${f(top / 2)} ${x} 0 T${x} ${tail - 5}`, 'none', 1.4, 'rgba(90,50,20,.55)');
+  if (o.snapped) s += pth('M-23 -30 L-14 -38 L-8 -27 L-1 -44 L5 -31 L12 -40 L17 -29 L23 -34 L22 -24 L-22 -22Z', '#f4dfae', 1.6, '#b98a4a') + pth('M-1 -30 L4 -16 L-3 -6 L2 6', 'none', 2.4, INK);
+  // the hole for its peg, low on the tail
+  return s + circ(0, T + 12, 4, '#5a3a1e', 0, 'none');
+}
+// Where a tooth sits on the rim: k teeth along it from the middle, 100 apart.
+function dv4RimAt(k) {
+  const { cx, cy, R } = DV4_RIM, a = k * 100 / R;
+  return { x: cx + Math.sin(a) * R, y: cy - Math.cos(a) * R, deg: a * 180 / Math.PI };
+}
+function dv4CogTooth() {
+  let s = vigSheet('A Cog Tooth You Can Replace', 409, 30);
+  const { cx, cy, R, T } = DV4_RIM, Ri = R - T, a0 = -250 / R, a1 = 250 / R;
+  const P = (r, a) => `${f(cx + Math.sin(a) * r)} ${f(cy - Math.cos(a) * r)}`;
+  const at = (k, inner) => { const p = dv4RimAt(k); return g(`translate(${f(p.x)},${f(p.y)}) rotate(${f(p.deg)})`, inner); };
+  // the teeth in the rim, drawn first so that the rim hides their tails
+  for (const k of [-2, -1, 1, 2]) s += at(k, dv4Cog());
+  // the rim: a band of wood, cut off at both ends, with its grain and its shade
+  s += pth(`M${P(R, a0)} A${R} ${R} 0 0 1 ${P(R, a1)} L${P(Ri, a1)} A${Ri} ${Ri} 0 0 0 ${P(Ri, a0)}Z`, WOOD, 2.8, INK);
+  s += pth(`M${P(Ri + 24, a0)} A${Ri + 24} ${Ri + 24} 0 0 1 ${P(Ri + 24, a1)} L${P(Ri, a1)} A${Ri} ${Ri} 0 0 0 ${P(Ri, a0)}Z`, 'url(#hatch)', 0, 'none', { opacity: .6 });
+  for (const [r, b0, b1] of [[R - 14, -.16, -.06], [R - 28, .02, .15], [R - 40, -.15, -.03], [R - 18, .07, .12], [R - 34, -.05, .01]]) s += pth(`M${P(r, b0)} A${r} ${r} 0 0 1 ${P(r, b1)}`, 'none', 1.3, 'rgba(90,50,20,.5)');
+  // the pegs that hold each tail in, on the inside of the rim
+  for (const k of [-2, -1, 1, 2]) s += at(k, rct(-24, T + 7, 48, 10, '#8a6038', 2, INK, { rx: 5 }));
+  // the empty hole in the middle, where the broken one came out
+  s += at(0, rct(-15, 0, 30, T, '#4a3020', 2.4, INK) + rct(-15, 0, 30, 9, 'rgba(0,0,0,.35)', 0, 'none'));
+  const m = dv4RimAt(0);
+  // the broken one, knocked out
+  s += ell(150, 244, 74, 7, 'rgba(70,50,20,.2)', 0, 'none') + g('translate(118,212) rotate(-82)', dv4Cog({ snapped: true, col: '#c99f63' }));
+  s += note(46, 124, 'the broken one,', 24) + note(60, 152, 'knocked out', 24);
+  // the new one, carved from hard wood, sliding into the hole
+  s += g(`translate(${m.x},${m.y - 112})`, dv4Cog({ col: '#efd8a6' }));
+  s += straightArrow4(m.x, m.y - 20, m.x, m.y + 30, 7);
+  s += note(372, 132, 'a new one, of', 24) + note(372, 160, 'hard wood', 24);
+  s += note(372, 216, 'the grain runs', 24) + note(372, 244, 'along it', 24) + pth(`M366 222 Q336 214 ${m.x + 6} 196`, 'none', 1.6, SEPIA);
+  return s + note(300, 470, 'Mend one tooth, not the whole wheel.', 24, 'middle');
 }
 /* ==== END PART FOUR FILE: 41-mill.js ==== */
 
@@ -8095,25 +8168,44 @@ function tapSway418(c) {
   c.pop(600, 110, 'rumble, rumble…', 36);
 }
 
-// Page 18, beside the words: Boots's plan from Part Two, on its scroll, but
-// now with the three troubles on it, every one of them ticked: the robbers,
-// the windmill and the field.
-function p4Vig18() {
-  let s = vigSheet('Three Troubles', 418, 32);
-  s += rct(46, 112, 508, 350, '#f7e8c0', 2.2, SEPIA) + pth('M60 124 H540 M60 450 H540', 'none', 1.4, SEPIA, { opacity: .5 });
-  for (const x of [42, 558]) s += rct(x - 13, 100, 26, 374, '#d9c39a', 2.2, SEPIA, { rx: 11 }) + ell(x, 101, 13, 5, '#c9b088', 1.8, SEPIA);
-  const at = [138, 300, 462], R = 66, y = 214;
-  const pic = (i, inner, t) => `<clipPath id="tt4${i}"><circle cx="${at[i]}" cy="${y}" r="${R}"/></clipPath><g clip-path="url(#tt4${i})">${inner}</g>` + circ(at[i], y, R, 'none', 3, SEPIA) + note(at[i], 316, t, 26, 'middle') + g(`translate(${at[i]},${384}) scale(1.5)`, ruleTick4(0, 0)) + (i < 2 ? arrow(at[i] + 72, y, at[i + 1] - 72, y, 2.4) : '');
-  // the robbers, standing guard
-  const bob = (sp, x, k, o) => g(`translate(${x},${y + 72}) scale(${k})`, person(sp, o));
-  s += pic(0, rct(60, 140, 156, 150, '#3d5078', 0, 'none') + circ(176, 176, 11, '#f6e7a8', 1.6, SEPIA) + bob(ROBBER_TALL_BARE, 116, .375, { face: { eyes: 'open', mouth: 'smile' }, arms: { L: 'down', R: 'down' } }) + bob(ROBBER_SHORT_BARE, 162, .4, { face: { eyes: 'open', mouth: 'smile' }, arms: { L: 'hip', R: 'down' } }), 'robbers');
-  // the windmill, sawing
-  s += pic(1, rct(220, 140, 160, 150, '#a9d3ea', 0, 'none') + rct(220, 262, 160, 40, '#d9c48f', 1.8, SEPIA) + g('translate(292,274) scale(.2)', fineLines(windmillMill({ still: true, angle: 30 }), 2.4)), 'windmill');
-  // the field, with its swales and its bushes
-  let field = rct(390, 140, 150, 150, '#8a6339', 0, 'none') + rct(390, 140, 150, 34, '#cbe2ee', 0, 'none') + pth('M390 176 Q462 160 540 176', 'none', 3, SEPIA);
-  for (const [j, yy] of [[0, 192], [1, 222], [2, 256]]) { field += pth(`M390 ${yy + 8} Q462 ${yy - 8} 540 ${yy + 8}`, 'none', 13, SEPIA) + pth(`M390 ${yy + 8} Q462 ${yy - 8} 540 ${yy + 8}`, 'none', 9, '#a9cfe4'); for (let x = 400 + j * 6; x < 536; x += 22) field += circ(x, yy + 12 - 8 * Math.sin((x - 390) / 150 * Math.PI), 7, '#5f9440', 1.8, SEPIA); }
-  s += pic(2, field, 'field');
-  return s;
+// Page 18, beside the words: why cheeks go pink. The princess twice, calm
+// and then shy and pleased; and under each, her cheek seen close up, cut
+// through: the tiny blood tubes under the skin are thin, and then they open
+// wide, so more blood comes near the skin and shows through it, pink.
+// Blushing is the small blood vessels in the face widening.
+function dv4SkinLens(cx, cy, R, wide, id) {
+  const w = wide ? 9 : 3;
+  // the skin, cut through: air, the outer skin, and the soft layer under it
+  let s = rct(cx - R, cy - R, 2 * R, 2 * R, '#f8e2d2', 0, 'none') + rct(cx - R, cy - R, 2 * R, R * .42, '#fffaf0', 0, 'none');
+  const top = `M${cx - R} ${f(cy - R * .56)} Q${f(cx - R * .5)} ${f(cy - R * .66)} ${cx} ${f(cy - R * .56)} T${cx + R} ${f(cy - R * .56)}`;
+  s += pth(`${top} L${cx + R} ${f(cy - R * .22)} Q${f(cx + R * .5)} ${f(cy - R * .3)} ${cx} ${f(cy - R * .2)} T${cx - R} ${f(cy - R * .22)}Z`, '#f2cba8', 0, 'none') + pth(top, 'none', 2.4, SEPIA);
+  if (wide) s += rct(cx - R, cy - R * .6, 2 * R, R * .9, '#e2483e', 0, 'none', { opacity: .22 });
+  // the blood tubes: one along the bottom, and loops reaching up towards the skin
+  const d = `M${cx - R} ${f(cy + R * .42)} C${f(cx - R * .5)} ${f(cy + R * .32)} ${f(cx - R * .2)} ${f(cy + R * .5)} ${cx} ${f(cy + R * .4)} S${f(cx + R * .6)} ${f(cy + R * .32)} ${cx + R} ${f(cy + R * .44)}` +
+    [-.6, -.05, .5].map(x => ` M${f(cx + R * (x - .1))} ${f(cy + R * .36)} C${f(cx + R * (x - .14))} ${f(cy + R * .05)} ${f(cx + R * (x - .1))} ${f(cy - R * .14)} ${f(cx + R * x)} ${f(cy - R * .14)} C${f(cx + R * (x + .1))} ${f(cy - R * .14)} ${f(cx + R * (x + .14))} ${f(cy + R * .05)} ${f(cx + R * (x + .1))} ${f(cy + R * .34)}`).join('');
+  s += pth(d, 'none', w + 3.4, '#7a1f1a') + pth(d, 'none', w, wide ? '#d8392f' : '#c8584c');
+  return `<clipPath id="dv4lens${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#dv4lens${id})">${s}</g>` + circ(cx, cy, R, 'none', 9, SEPIA) + circ(cx, cy, R, 'none', 5.4, '#c9a04b');
+}
+// Her head and shoulders in a round frame, R across; blush: her cheeks glow.
+function dv4PrincessFace(cx, cy, R, blush, id) {
+  const k = 2.3, fy = cy + 202 * k + 8;
+  const look = blush ? { eyes: 'down', brows: 'normal', mouth: 'grin' } : { eyes: 'open', brows: 'normal', mouth: 'smile' };
+  let head = rct(cx - R, cy - R, 2 * R, 2 * R, '#efe1f2', 0, 'none') + g(`translate(${cx},${f(fy)}) scale(${k})`, fineLines(longHair4(PRINCESS, -202) + royalSeated(PRINCESS, { arms: 'lap', face: look }), .6) +
+    [-1, 1].map(q => blush ? circ(q * 12.6, -194.8, 6.2, '#e2483e', 0, 'none', { opacity: .55 }) : circ(q * 12.6, -194.6, 4.6, PRINCESS.skin, 0, 'none')).join(''));
+  return `<clipPath id="dv4face${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#dv4face${id})">${head}</g>` + circ(cx, cy, R, 'none', 3, SEPIA);
+}
+function dv4Blush() {
+  let s = vigSheet('Why Cheeks Go Pink', 418, 32);
+  const fy = 152, ly = 322, R = 80, k = 2.3;
+  for (const [x, blush, id] of [[150, false, 'a'], [450, true, 'b']]) {
+    // from her cheek down to the close-up
+    const chx = x + 12.6 * k, chy = fy + 8 + 7.2 * k;
+    s += dv4PrincessFace(x, fy, 58, blush, id) + circ(chx, chy, 9, 'none', 2.4, SEPIA);
+    s += pth(`M${f(x - R * .74)} ${f(ly - R * .68)} L${f(chx - 6)} ${f(chy + 7)} M${f(chx + 4)} ${f(chy + 8)} L${f(x + R * .74)} ${f(ly - R * .68)}`, 'none', 2.2, SEPIA, { 'stroke-dasharray': '6 6' }) + dv4SkinLens(x, ly, R, blush, id);
+  }
+  s += straightArrow4(222, fy + 14, 378, fy + 14, 7) + note(300, fy - 10, 'shy or pleased', 24, 'middle');
+  s += haloNote(126, ly - 22, 'skin', 24) + note(150, ly + R + 34, 'tiny blood tubes', 24, 'middle') + note(450, ly + R + 34, 'they open wide', 24, 'middle');
+  return s + note(300, 470, 'More blood near the skin: pink!', 24, 'middle');
 }
 /* ==== END PART FOUR FILE: 54-carriage.js ==== */
 
@@ -8308,22 +8400,47 @@ const hatMarket4 = () => rct(-90, -90, 180, 160, '#bfe0ee', 0, 'none') + rct(-90
 // the mountain, where he pointed at the next tree
 const hatMountain4 = () => rct(-90, -90, 180, 160, '#cfe6f2', 0, 'none') + pth('M-90 70 L-90 0 L-30 -50 L20 -20 L90 -70 L90 70Z', '#a796ab', 1.8, '#5a5270') + pth('M-90 70 L-90 30 Q0 -6 90 14 L90 70Z', '#c9ab78', 1.8, '#8a6a3c') + fir(-52, 40, 92) + stump(66, 58, 10) + stump(-14, 64, 9) + hatHim4(.37, 34, 64, { arms: { L: 'point', R: 'down' }, face: SELLER_FACE }) + hatRing4(34, -46);
 
-// Page 20, beside the words: seen that hat before? The three places, pinned
-// up and joined with red string, and in each of them the same tall hat,
-// ringed in red.
-function p4Vig20() {
-  let s = vigSheet('Seen That Hat Before?', 420, 32);
-  s += rct(34, 96, 532, 374, '#c99f68', 3, SEPIA, { rx: 6 }) + rct(34, 96, 532, 374, 'url(#hatchFine)', 0, 'none', { opacity: .2 }) + rct(44, 106, 512, 354, 'none', 1.6, '#9a7440', { rx: 4 });
-  const card = (x, y, w, h, rot, inner, label, id) => g(`translate(${x},${y}) rotate(${rot})`, rct(-w / 2 + 4, -h / 2 + 5, w, h, 'rgba(60,35,10,.3)', 0, 'none') + rct(-w / 2, -h / 2, w, h, '#fffaf0', 2, SEPIA) + `<clipPath id="hat4${id}"><rect x="${-w / 2 + 8}" y="${-h / 2 + 8}" width="${w - 16}" height="${h - 44}"/></clipPath><g clip-path="url(#hat4${id})">${inner}</g>` + rct(-w / 2 + 8, -h / 2 + 8, w - 16, h - 44, 'none', 1.8, SEPIA) + note(0, h / 2 - 12, label, 25, 'middle'));
-  const him = hatHim4, ring = hatRing4, market = hatMarket4(), mountain = hatMountain4();
-  // and this house
-  const house = rct(-90, -90, 180, 160, '#8f8270', 0, 'none') + rct(-90, 24, 180, 60, '#65503f', 1.6, SEPIA) + him(.38, 4, 80, { arms: { L: 'hold', R: 'twirl' }, face: SELLER_FACE }) + rct(-80, 34, 160, 12, '#95603a', 1.8, SEPIA) + coinStack(-52, 36, 7, 12, false) + coinStack(-26, 36, 4, 12, true) + coinStack(54, 36, 8, 12, false) + ring(4, -33);
-  s += card(134, 208, 170, 176, -4, market, 'the market', 'a') + card(466, 208, 170, 176, 4, mountain, 'the mountain', 'b') + card(300, 366, 166, 180, 1, house, 'this house', 'c');
-  // the string, from pin to pin
-  const pins = [[128, 124], [472, 124], [300, 280]];
-  s += pth(`M${pins[0]} Q300 150 ${pins[1]} M${pins[1]} Q392 222 ${pins[2]} M${pins[2]} Q206 224 ${pins[0]}`.replace(/,/g, ' '), 'none', 3.6, '#c0302a');
-  for (const [x, y] of pins) s += circ(x + 1.5, y + 2.5, 7, 'rgba(60,35,10,.4)', 0, 'none') + circ(x, y, 7.4, '#e2483e', 1.8, SEPIA) + circ(x - 2.2, y - 2.4, 2, '#ffd9d2', 0, 'none');
+// Page 20, beside the words: a true coin rings. Traders tested a coin by
+// dropping it on stone. Real silver rings, a long clear "ting"; a fake, made
+// of cheap metal with only a skin of silver, lands with a dull thud. That is
+// where "to ring true" comes from.
+// A coin seen at a slant, its face up: r across, t thick; tilt in degrees.
+function dv4Coin(x, y, r, tilt, o = {}) {
+  const ry = r * .5, t = o.t || 7, face = o.face || '#dfe3e7', edge = o.edge || '#9aa2aa';
+  let s = pth(`M${-r} 0 L${-r} ${t} A${r} ${ry} 0 0 0 ${r} ${t} L${r} 0Z`, edge, 2, SEPIA) + ell(0, 0, r, ry, face, 2.2, SEPIA);
+  // the king's crown stamped on it, squashed by the slant
+  s += ell(0, 0, r * .78, ry * .78, 'none', 1.4, SEPIA, { opacity: .55 }) + g(`scale(1,.5)`, pth(`M${f(-r * .38)} ${f(r * .2)} L${f(-r * .42)} ${f(-r * .22)} L${f(-r * .2)} 0 L0 ${f(-r * .3)} L${f(r * .2)} 0 L${f(r * .42)} ${f(-r * .22)} L${f(r * .38)} ${f(r * .2)}Z`, 'none', 2.2 * 1.4, SEPIA, { opacity: .7 }));
+  s += ell(-r * .34, -ry * .36, r * .26, ry * .16, 'rgba(255,255,255,.8)', 0, 'none');
+  return g(`translate(${f(x)},${f(y)}) rotate(${tilt})`, s);
+}
+// Sound going out both ways from x, y: n arcs, gap apart.
+function dv4Rings(x, y, n, gap, col) {
+  let s = '';
+  for (let i = 1; i <= n; i++) for (const k of [-1, 1]) {
+    const r = 34 + i * gap, a = 40 * Math.PI / 180;
+    s += pth(`M${f(x + k * Math.cos(a) * r)} ${f(y - Math.sin(a) * r)} A${r} ${r} 0 0 ${k > 0 ? 1 : 0} ${f(x + k * Math.cos(a) * r)} ${f(y + Math.sin(a) * r)}`, 'none', 3.4, col, { opacity: f(1 - i * .12) });
+  }
   return s;
+}
+function dv4CoinRing() {
+  let s = vigSheet('A True Coin Rings', 420, 32);
+  // the stone step: its worn top and its front, with chisel marks
+  s += pth('M30 330 L570 330 L566 346 L34 346Z', '#dcd6c8', 2.4, SEPIA) + rct(34, 346, 532, 52, '#bdb5a3', 2.4, SEPIA) + rct(34, 346, 532, 52, 'url(#hatch)', 0, 'none', { opacity: .35 });
+  for (const x of [120, 236, 352, 470]) s += ln(x, 346, x + 4, 398, SEPIA, 1.6, { opacity: .6 });
+  // real silver, just bouncing off it, ringing out
+  s += dv4Rings(160, 246, 4, 24, '#4f7fb0') + dv4Coin(160, 246, 44, -18);
+  s += pth('M138 326 l-10 -10 M160 324 v-13 M182 326 l10 -10', 'none', 2.4, SEPIA);
+  s += note(160, 140, 'ting-g-g-g!', 30, 'middle');
+  // a fake, flat on the step where it fell
+  s += dv4Coin(440, 322, 44, 0, { face: '#d7dadd', edge: '#8a8f96' });
+  s += pth('M384 316 h-20 M386 302 l-14 -8', 'none', 2.6, SEPIA) + note(430, 290, 'thud.', 30, 'middle');
+  // and the fake cut in half: only a skin of silver, cheap metal inside
+  const cx = 440, cy = 162, r = 66, t = 30;
+  s += pth(`M${cx - r} ${cy} A${r} ${r * .5} 0 0 1 ${cx + r} ${cy}Z`, '#d7dadd', 2.2, SEPIA) + pth(`M${cx - r * .78} ${cy} A${r * .78} ${r * .39} 0 0 1 ${cx + r * .78} ${cy}`, 'none', 1.4, SEPIA, { opacity: .55 });
+  s += rct(cx - r, cy, 2 * r, t, '#d7dadd', 2.2, SEPIA) + rct(cx - r + 6, cy + 5, 2 * r - 12, t - 10, '#7d7f80', 1.4, SEPIA) + rct(cx - r + 6, cy + 5, 2 * r - 12, t - 10, 'url(#hatch)', 0, 'none', { opacity: .5 });
+  s += note(cx - 8, cy + t + 32, 'cheap metal inside', 24, 'middle') + pth(`M${cx + r + 8} ${cy + 16} C${cx + r + 46} ${cy + 36} ${cx + r + 46} ${cy + 104} ${cx + r + 2} ${cy + 136}`, 'none', 2, SEPIA, { 'stroke-dasharray': '5 6' });
+  s += note(160, 432, 'real silver', 26, 'middle') + note(440, 432, 'a fake', 26, 'middle');
+  return s + note(300, 470, 'Drop it on stone: a true coin rings true.', 24, 'middle');
 }
 /* ==== END PART FOUR FILE: 60-house.js ==== */
 
@@ -8469,20 +8586,102 @@ function tapJump421(c) {
 }
 const tapHuh421 = tapRoar421;
 
-// Page 21, beside the words: the foreman, measured in cats. Four Bootses,
-// standing one on top of another, and a line across at every ear-tip.
-function p4Vig21() {
-  let s = vigSheet('The Foreman, Measured', 421, 30);
-  const gy = 438, k = .53, cat = 160 * k;
-  for (let i = 1; i <= 4; i++) s += ln(48, gy - i * cat, 556, gy - i * cat, SEPIA, 1.4, { opacity: .5, 'stroke-dasharray': '5 6' });
-  s += ln(34, gy, 566, gy, SEPIA, 2.4);
-  const mark = (x0, x1, h) => ln(x0, gy - h * k, x1, gy - h * k, '#b5342a', 3.6);
-  s += mark(164, 264, 320) + mark(340, 508, 562);
-  for (let i = 0; i < 4; i++) s += g(`translate(98,${f(gy - i * cat)}) scale(${k})`, fineLines(bootsUp('stand', { eyes: i === 3 ? 'wide' : 'open' }), 1.15)) + stepTag(46, gy - i * cat - cat * .5, i + 1);
-  s += g(`translate(214,${gy}) scale(${k})`, fineLines(person(SELLER, { arms: { L: 'down', R: 'twirl' }, face: SELLER_FACE }), 1.1));
-  s += g(`translate(424,${gy}) scale(${k})`, ogre({ arms: { L: 'hip', R: 'chest' }, eyes: 'smug', mouth: 'smirk' }));
-  s += note(214, 472, '2 cats', 26, 'middle') + note(424, 472, '3½ cats!', 26, 'middle');
+// Page 21, beside the words: looking bigger. The ogre grows to frighten; and
+// so do many animals, to scare off an enemy. Above, each one as it usually
+// is; below, the same animal, to the same scale, made big: a cat with its back
+// arched and its fur on end, a toad blown up with air and up on its toes (as
+// a common toad does at a grass snake), and an owl with its wings spread wide.
+// Each stands with its feet at 0,0, facing right, at about the walking cat's size.
+// A cat's head, facing us, hissing: ears flat out to the sides, eyes wide,
+// mouth open on its fangs.
+function dv4HissHead(hx, hy, r) {
+  const F = CAT.fur, D = CAT.dark, W = CAT.white;
+  let s = '';
+  for (const k of [-1, 1]) s += pth(`M${f(hx + k * r * .7)} ${f(hy - r * .66)} L${f(hx + k * r * 1.62)} ${f(hy - r * .5)} L${f(hx + k * r * .96)} ${f(hy - r * .06)}Z`, F, 2) + pth(`M${f(hx + k * r * .86)} ${f(hy - r * .52)} L${f(hx + k * r * 1.34)} ${f(hy - r * .44)} L${f(hx + k * r * .98)} ${f(hy - r * .22)}Z`, CAT.pink, 0, 'none');
+  s += ell(hx, hy, r, r * .86, F, 2.2) + pth(`M${f(hx)} ${f(hy - r * .84)} L${f(hx)} ${f(hy - r * .5)} M${f(hx - r * .3)} ${f(hy - r * .78)} L${f(hx - r * .22)} ${f(hy - r * .5)} M${f(hx + r * .3)} ${f(hy - r * .78)} L${f(hx + r * .22)} ${f(hy - r * .5)}`, 'none', 1.8, D);
+  s += pth(`M${f(hx - r * .56)} ${f(hy + r * .1)} C${f(hx - r * .6)} ${f(hy + r * .72)} ${f(hx + r * .6)} ${f(hy + r * .72)} ${f(hx + r * .56)} ${f(hy + r * .1)} Q${f(hx)} ${f(hy - r * .1)} ${f(hx - r * .56)} ${f(hy + r * .1)}Z`, W, 0, 'none');
+  for (const k of [-1, 1]) {
+    const ex = hx + k * r * .4, ey = hy - r * .1;
+    s += ell(ex, ey, r * .22, r * .2, CAT.eye, 1.2) + ell(ex, ey, r * .05, r * .17, INK, 0, 'none') + pth(`M${f(ex - r * .26)} ${f(ey - r * .2 - k * r * .04)} L${f(ex + r * .26)} ${f(ey - r * .2 + k * r * .04)}`, 'none', 2, INK);
+    s += pth(`M${f(hx + k * r * .42)} ${f(hy + r * .3)} l${f(k * r * .9)} ${f(-r * .1)} M${f(hx + k * r * .42)} ${f(hy + r * .38)} l${f(k * r * .9)} ${f(r * .12)}`, 'none', 1, INK, { opacity: .7 });
+  }
+  s += pth(`M${f(hx - r * .1)} ${f(hy + r * .14)} h${f(r * .2)} l${f(-r * .1)} ${f(r * .1)}Z`, CAT.pink, .8);
+  s += pth(`M${f(hx - r * .3)} ${f(hy + r * .32)} Q${f(hx)} ${f(hy + r * .24)} ${f(hx + r * .3)} ${f(hy + r * .32)} Q${f(hx + r * .2)} ${f(hy + r * .7)} ${f(hx)} ${f(hy + r * .7)} Q${f(hx - r * .2)} ${f(hy + r * .7)} ${f(hx - r * .3)} ${f(hy + r * .32)}Z`, '#8e2f2a', 1.6, INK);
+  for (const k of [-1, 1]) s += pth(`M${f(hx + k * r * .24)} ${f(hy + r * .33)} l${f(-k * r * .04)} ${f(r * .16)} l${f(-k * r * .06)} ${f(-r * .15)}Z`, '#fff', .8, INK);
   return s;
+}
+function dv4CatPuffed() {
+  const F = CAT.fur, D = CAT.dark, W = CAT.white;
+  // the tail, straight up and bristling like a bottle brush
+  let s = g('translate(-50,-110) rotate(-10)', spiky4(0, 0, 11, 40, 22, 8, 2141, F, 2.2) + pth('M-9 -18 l18 -3 M-10 2 l20 -2 M-9 22 l18 -2', 'none', 2.2, D));
+  // stiff straight legs, up on its toes
+  for (const [x0, x1, col] of [[-36, -42, D], [36, 40, D], [-26, -30, F], [46, 52, F]]) s += limb(`M${x0} -70 L${x1} -6`, 9, col) + ln(x1, -14, x1, -5, W, 8);
+  // the body, every hair on end, the back arched high
+  s += spiky4(4, -92, 48, 34, 30, 10, 2142, F, 2.4);
+  for (let i = 0; i < 4; i++) s += pth(`M${-28 + i * 16} -122 Q${-23 + i * 16} -110 ${-27 + i * 16} -98`, 'none', 2.2, D);
+  return s + dv4HissHead(58, -76, 19);
+}
+// A common toad, side on: o.puffed blows it up and stands it on its toes.
+function dv4Toad(o = {}) {
+  const B = '#9a7b4f', P = '#e6d6aa', E = '#d9a43a';
+  let s = '';
+  if (o.puffed) {
+    // legs straight, body high and round, head down towards the enemy
+    s += limb('M-30 -42 L-42 -4 L-54 -2', 10, B) + limb('M32 -40 L38 -4 L48 -2', 8, B);
+    s += pth('M-54 -62 C-58 -100 -20 -112 10 -108 C40 -104 60 -84 56 -56 C52 -38 30 -30 0 -30 C-30 -30 -52 -40 -54 -62Z', B, 2.4);
+    s += pth('M-40 -42 C-20 -32 20 -32 46 -42 C30 -30 -20 -28 -40 -42Z', P, 0, 'none');
+    s += limb('M-26 -46 L-36 -6 L-48 -4', 10, B) + limb('M26 -44 L30 -4 L40 -3', 8, B);
+    s += pth('M56 -56 Q44 -52 34 -58', 'none', 2, INK) + circ(42, -78, 9, E, 2) + ell(42, -78, 6, 2.6, INK, 0, 'none') + circ(44, -80, 1.6, '#fff', 0, 'none');
+    for (const [x, y, r] of [[-30, -84, 4], [-12, -96, 3.6], [8, -92, 4], [-38, -64, 3.4], [-16, -70, 3.6], [6, -66, 3], [22, -96, 3], [-44, -78, 2.6]]) s += circ(x, y, r, '#7d6038', 1, INK, { opacity: .8 });
+    return s;
+  }
+  // squatting low, legs folded under it
+  s += pth('M-52 -4 C-56 -26 -30 -46 6 -46 C32 -46 52 -32 50 -14 C48 -6 40 -4 30 -4Z', B, 2.4) + pth('M-44 -6 C-20 -2 20 -2 44 -8 C30 -4 -20 -2 -44 -6Z', P, 0, 'none');
+  // the folded back leg: a big thigh, and the foot tucked forward under it
+  s += pth('M-12 -4 L8 -3 M-4 -4 l10 -5 M0 -4 l12 -2', 'none', 6, B) + pth('M-12 -4 L8 -3 M-4 -4 l10 -5 M0 -4 l12 -2', 'none', 1.6, INK, { opacity: .55 });
+  s += g('translate(-26,-17) rotate(-14)', ell(0, 0, 19, 12, B, 2.2) + pth('M-10 -3 Q0 -8 10 -2', 'none', 1.5, INK, { opacity: .5 }));
+  // the front leg, its hand flat on the ground
+  s += limb('M26 -18 L30 -4', 6, B) + pth('M27 -3 l-6 2 M30 -3 l3 3 M32 -4 l7 1', 'none', 2.4, B) + pth('M27 -3 l-6 2 M30 -3 l3 3 M32 -4 l7 1', 'none', 1, INK, { opacity: .6 });
+  s += pth('M50 -16 Q40 -12 30 -16', 'none', 2, INK) + circ(34, -36, 8.4, E, 2) + ell(34, -36, 5.6, 2.4, INK, 0, 'none') + circ(36, -38, 1.5, '#fff', 0, 'none');
+  for (const [x, y, r] of [[-26, -34, 3.6], [-8, -38, 3.2], [10, -36, 3], [-36, -22, 3], [16, -22, 2.6]]) s += circ(x, y, r, '#7d6038', 1, INK, { opacity: .8 });
+  return s;
+}
+// A tawny owl on a branch, facing us: o.spread opens its wings wide and
+// fluffs it up.
+function dv4Owl(o = {}) {
+  const B = '#9a6a3c', L = '#c99a62', Fc = '#dfc08e', D = '#6a4424';
+  let s = limb('M-60 0 Q0 6 60 -2', 9, '#7a5634');
+  if (o.spread) {
+    for (const k of [-1, 1]) {
+      const w = `M${k * 20} -84 C${k * 48} -118 ${k * 84} -126 ${k * 100} -112 L${k * 94} -92 L${k * 100} -76 L${k * 92} -58 L${k * 96} -42 L${k * 84} -28 L${k * 82} -12 C${k * 60} -26 ${k * 34} -40 ${k * 20} -40Z`;
+      s += pth(w, B, 2.4) + pth(`M${k * 30} -88 C${k * 52} -100 ${k * 72} -104 ${k * 88} -100 M${k * 34} -70 C${k * 56} -76 ${k * 76} -76 ${k * 90} -72 M${k * 34} -52 C${k * 54} -54 ${k * 70} -48 ${k * 84} -36`, 'none', 1.8, D);
+      for (const [x, y] of [[54, -110], [72, -112], [62, -86], [80, -88], [60, -62], [76, -58]]) s += pth(`M${k * x - 4} ${y} l4 4 l4 -4`, 'none', 1.6, L);
+    }
+  }
+  const bw = o.spread ? 34 : 26;
+  s += ell(0, -44, bw, 42, B, 2.4) + ell(0, -40, bw * .62, 32, L, 0, 'none');
+  for (const [x, y] of [[-8, -52], [8, -52], [0, -40], [-12, -32], [12, -32], [0, -22], [-6, -62], [6, -62]]) s += pth(`M${x - 4} ${y} l4 5 l4 -5`, 'none', 1.8, D);
+  if (!o.spread) for (const k of [-1, 1]) s += pth(`M${k * 14} -76 C${k * 30} -70 ${k * 32} -36 ${k * 20} -8 C${k * 10} -26 ${k * 10} -56 ${k * 14} -76Z`, '#87592f', 2) + pth(`M${k * 22} -60 l${k * 4} 10 M${k * 22} -40 l${k * 3} 9`, 'none', 1.6, D);
+  // the head, its round face and dark eyes, and its little hooked beak
+  const hy = o.spread ? -86 : -90;
+  s += circ(0, hy, 25, B, 2.4) + pth(`M-6 ${hy - 25} q6 6 12 0`, 'none', 1.6, D);
+  for (const k of [-1, 1]) s += circ(k * 10.5, hy + 2, 12, Fc, 1.6, '#8a6038') + circ(k * 10.5, hy + 1, 5.4, INK, 0, 'none') + circ(k * 10.5 + 1.8, hy - 1, 1.6, '#fff', 0, 'none');
+  if (o.spread) for (const k of [-1, 1]) s += pth(`M${k * 3} ${hy - 13} L${k * 18} ${hy - 9}`, 'none', 2.2, INK);
+  s += pth(`M-4 ${hy + 6} L4 ${hy + 6} L0 ${hy + 15}Z`, '#e0b85a', 1.4, INK);
+  // its toes round the branch
+  for (const k of [-1, 1]) s += pth(`M${k * 10} -6 l${k * -3} 7 M${k * 10} -6 l0 8 M${k * 10} -6 l${k * 3} 7`, 'none', 2.6, '#8a7a62');
+  return s;
+}
+function dv4LookBigger() {
+  let s = vigSheet('Looking Bigger', 421, 32);
+  const top = 200, low = 394, k = .78, xs = [112, 300, 490];
+  s += ln(40, top, 560, top, SEPIA, 2) + ln(40, low, 560, low, SEPIA, 2.4);
+  s += g(`translate(${xs[0] - 4},${top}) scale(${k})`, fineLines(bootsCat('walk'), 1.2)) + g(`translate(${xs[0] - 6},${low}) scale(${k})`, fineLines(dv4CatPuffed(), 1.2));
+  s += g(`translate(${xs[1]},${top}) scale(${k * 1.1})`, dv4Toad()) + g(`translate(${xs[1]},${low}) scale(${k * 1.1})`, dv4Toad({ puffed: true }));
+  s += g(`translate(${xs[2]},${top - 3}) scale(${k})`, dv4Owl()) + g(`translate(${xs[2]},${low - 3}) scale(${k})`, dv4Owl({ spread: true }));
+  for (const x of xs) s += arrow(x, top + 14, x, top + 54, 2.6);
+  s += note(xs[0], low + 34, 'fur on end', 24, 'middle') + note(xs[1], low + 34, 'puffed up', 24, 'middle') + note(xs[2], low + 34, 'wings wide', 24, 'middle');
+  return s + note(300, 470, 'Many animals puff up to scare off an enemy.', 24, 'middle');
 }
 
 /* ---------- page 22 ---------- */
@@ -9061,19 +9260,53 @@ function tapWait426(c) {
   c.once(c.el, 'pricking420', 1500);
   c.pop(600, 540, 'well?', 38);
 }
-// Page 26, beside the words: how many trees there are left. Fewer every year;
-// and then?
-function p4Vig26() {
-  let s = vigSheet('Trees Left', 426, 34);
-  const gy = 420;
-  s += ln(40, gy, 560, gy, SEPIA, 2.4);
-  [6, 4, 2, 1, 0].forEach((n, i) => {
-    const x = 92 + i * 104;
-    for (let j = n - 1; j >= 0; j--) s += fir(x, gy - 1 - j * 50, 46);
-    if (!n) s += stump(x, gy, 17) + bigMark(x, gy - 44, '?', 76);
-    s += note(x, gy + 36, `year ${i + 1}`, 25, 'middle');
-  });
-  return s;
+// Page 26, beside the words: soil is slow. On the left, the ground under
+// trees, cut through: a thin dark layer of topsoil, made slowly from rock,
+// fallen leaves and worms, on paler subsoil and rock. A finger's depth of it
+// takes hundreds of years to make. On the right, the same ground with the
+// trees cut down, in one storm: the dark layer is washing down the slope into
+// a brown river. So what happens when all the trees are gone.
+function dv4Worm(x, y, k = 1) {
+  const d = `M${x} ${y} q${8 * k} -7 ${16 * k} 0 t${16 * k} 0 t${14 * k} -2`;
+  return pth(d, 'none', 9, SEPIA) + pth(d, 'none', 6, '#e8a6a0') + circ(x + 45 * k, y - 2, 1.3, INK, 0, 'none');
+}
+function dv4SoilSlow() {
+  let s = vigSheet('Soil Is Slow', 426, 34);
+  const gy = 232, ts = 268, ss = 328, by = 384, R = rng(4261);
+  s += ln(300, 100, 300, 440, SEPIA, 1.6, { 'stroke-dasharray': '7 7', opacity: .6 });
+  // ---- under the trees: the ground cut through ----
+  const L0 = 40, L1 = 286;
+  s += rct(L0, ss, L1 - L0, by - ss, '#a9a597', 2.2, SEPIA) + rct(L0, ss, L1 - L0, by - ss, 'url(#hatch)', 0, 'none', { opacity: .3 });
+  s += pth(`M${L0} 356 L86 350 L120 362 L170 352 L214 360 L${L1} 354 M96 ${ss} L90 350 M160 353 L166 ${by} M232 ${ss} L238 357`, 'none', 1.8, SEPIA);
+  s += rct(L0, ts, L1 - L0, ss - ts, '#c79f66', 2.2, SEPIA);
+  for (let i = 0; i < 14; i++) s += ell(L0 + 10 + R() * (L1 - L0 - 20), ts + 10 + R() * 44, 3 + R() * 4, 2 + R() * 3, '#9e8a6e', 1, SEPIA);
+  s += rct(L0, gy, L1 - L0, ts - gy, '#4e3420', 2.4, SEPIA);
+  // the tree's roots, down through it all
+  s += pth('M80 236 C78 262 66 290 70 318 M82 238 C92 262 108 276 114 300 M76 238 C66 252 54 262 48 276', 'none', 3, '#7a5634');
+  s += dv4Worm(196, 260, 1) + note(130, 258, 'topsoil', 24, 'middle').replace(`fill="${SEPIA}"`, 'fill="#f6e7c8"');
+  // the tree, and its leaves falling onto the ground
+  s += leafyTree(80, gy, 108, 4262, 'autumn');
+  for (const [x, y, r, c] of [[150, 214, 30, '#c8702a'], [190, 228, -60, '#d9a23a'], [240, 226, 80, '#b8562a'], [124, 228, 10, '#d9a23a'], [264, 230, -20, '#c8702a'], [176, 174, 50, '#d9a23a']]) s += g(`translate(${x},${y}) rotate(${r}) scale(.9)`, autumnLeaf(c));
+  // how deep, and how long
+  s += pth(`M${L1 - 8} ${gy + 1} h8 v${ts - gy - 2} h-8`, 'none', 2.6, SEPIA) + pth(`M${L1} ${f((gy + ts) / 2)} C${L1 + 8} 200 ${L1 - 4} 196 ${L1 - 14} 194`, 'none', 1.6, SEPIA);
+  s += note(L1 - 4, 130, 'a finger deep:', 24, 'end') + note(L1 - 4, 158, 'hundreds', 24, 'end') + note(L1 - 4, 186, 'of years', 24, 'end');
+  // ---- bare ground, in a storm ----
+  const R0 = 314, R1 = 562, top = y => 212 + (y - R0) * .36;
+  s += rainCloud4(392, 126, 118, 1);
+  for (let i = 0; i < 9; i++) { const x = 346 + i * 18; s += ln(x, 156 + (i % 2) * 8, x - 8, 182 + (i % 2) * 8, '#4a6f8e', 2.2, { opacity: .75 }); }
+  s += note(R1 - 6, 130, 'one storm', 24, 'end');
+  const rv = 486, slope = `M${R0} ${top(R0)} L${rv} ${f(top(rv))}`;
+  s += rct(R0, 300, R1 - R0, by - 300, '#a9a597', 2.2, SEPIA) + rct(R0, 300, R1 - R0, by - 300, 'url(#hatch)', 0, 'none', { opacity: .3 });
+  s += pth(`${slope} L${rv} 300 L${R0} 300Z`, '#c79f66', 2.2, SEPIA);
+  for (let i = 0; i < 9; i++) { const x = R0 + 10 + R() * (rv - R0 - 20); s += ell(x, f(top(x) + 14 + R() * (300 - top(x) - 20)), 3 + R() * 3, 2 + R() * 2, '#9e8a6e', 1, SEPIA); }
+  // only scraps of topsoil left, washing off down the slope
+  s += pth(`M${R0} ${f(top(R0))} L${rv} ${f(top(rv))} L${rv} ${f(top(rv) + 6)} L${R0 + 120} ${f(top(R0 + 120) + 5)} L${R0 + 60} ${f(top(R0 + 60) + 10)} L${R0} ${f(top(R0) + 14)}Z`, '#4e3420', 1.8, SEPIA);
+  for (const x of [344, 410]) s += stump(x, top(x) + 2, 13);
+  for (const [x0, x1] of [[330, 390], [380, 446], [430, 480]]) s += pth(`M${x0} ${f(top(x0) - 4)} Q${(x0 + x1) / 2} ${f(top((x0 + x1) / 2) - 10)} ${x1} ${f(top(x1) - 4)}`, 'none', 6, '#7a5634') + arrowHead(x1 + 4, top(x1) - 3, Math.atan(.36), 12, 3.4);
+  // the brown river at the bottom, thick with it
+  s += vigWater(rv, R1, top(rv) + 4, by, true).replace(/#949680/, '#8c6a46') + pth(`M${rv + 12} ${f(top(rv) + 26)} q14 -8 26 0 t26 0 M${rv + 20} ${f(top(rv) + 50)} q12 -8 24 0 q12 8 24 0`, 'none', 3, '#5e3e24', { opacity: .8 }) + rct(rv, f(top(rv) + 4), R1 - rv, f(by - top(rv) - 4), 'none', 2.2, SEPIA);
+  s += note(163, 414, 'under trees', 24, 'middle') + note(437, 414, 'bare ground', 24, 'middle');
+  return s + note(300, 462, 'Slow to make, quick to wash away.', 24, 'middle');
 }
 /* ==== END PART FOUR FILE: 63-house.js ==== */
 
@@ -9473,23 +9706,43 @@ function tapTwitch430(c) {
   c.once(c.pg, 'twitching430', 1500);
   c.pop(300, 520, 'twitch', 32);
 }
-// Page 30, beside the words: smaller and smaller. An ogre, a lion and a mouse;
-// and look who it was, all along.
-function p4Vig30() {
-  let s = vigSheet('Smaller and Smaller', 430, 33);
-  const gy = 372;
-  s += ln(36, gy, 564, gy, SEPIA, 2.4);
-  s += g(`translate(146,${gy}) scale(.44)`, fineLines(ogre({ arms: { L: 'down', R: 'down' }, eyes: 'smug', mouth: 'smirk' }), 1.1));
-  s += g(`translate(348,${gy}) scale(.29)`, fineLines(lion({ mouth: 'smile', eyes: 'aside', look: 1 }), 1.35));
-  s += g(`translate(512,${gy}) scale(.3)`, fineLines(mouse(), 1.3));
-  // a magnifying glass on the mouse
-  const mx = 500, my = 190, R = 62;
-  s += pth(`M${mx + 6} ${my + R} L512 ${gy - 34}`, 'none', 2, SEPIA, { 'stroke-dasharray': '5 5' }) + ln(mx + 44, my - 48, mx + 66, my - 84, SEPIA, 13) + ln(mx + 44, my - 48, mx + 66, my - 84, '#a8713a', 9);
-  s += `<clipPath id="lens430"><circle cx="${mx}" cy="${my}" r="${R}"/></clipPath>` + circ(mx, my, R, '#fffaf0', 0, 'none') + `<g clip-path="url(#lens430)">${g(`translate(${mx},${my + 108}) scale(1.36)`, mouse())}</g>` + circ(mx, my, R, 'none', 9, SEPIA) + circ(mx, my, R, 'none', 5.4, '#c9a04b');
-  [146, 340, 512].forEach((x, i) => { s += stepTag(x, gy + 28, i + 1); });
-  // the same moustache, every time
-  s += thinMoustache(196, 456, 92, 5.4) + note(266, 458, 'one moustache, every time', 25);
+// Page 30, beside the words: big roar, little squeak. The ogre's voice went
+// from ROAR to squeak as he shrank. Big animals make low sounds and small ones
+// high, because a big voice box shakes slowly and a small one fast; and bells
+// are the same. Each column: the animal, the shape of its sound (the same
+// width of time: a few slow waves, or many fast ones), and a bell that rings
+// at about that pitch.
+// One wave across w, n times over, h high, centred on x, y.
+function dv4Wave(x, y, w, n, h, col) {
+  let d = '';
+  for (let i = 0; i <= 120; i++) { const t = i / 120; d += `${i ? 'L' : 'M'}${f(x - w / 2 + t * w)} ${f(y - Math.sin(t * n * Math.PI * 2) * h)}`; }
+  return pth(d, 'none', 3.6, col);
+}
+// A bronze bell hanging from 0,0, about w wide.
+function dv4Bell(w) {
+  const h = w * .82, b = w / 2;
+  let s = pth(`M${f(-w * .1)} 0 V${f(-w * .08)} H${f(w * .1)} V0`, 'none', 3, SEPIA) + ln(0, 0, 0, w * .1, SEPIA, 3);
+  s += pth(`M${f(-b * .5)} ${f(w * .1)} C${f(-b * .58)} ${f(h * .5)} ${f(-b * .7)} ${f(h * .8)} ${f(-b)} ${f(h)} Q0 ${f(h * 1.06)} ${f(b)} ${f(h)} C${f(b * .7)} ${f(h * .8)} ${f(b * .58)} ${f(h * .5)} ${f(b * .5)} ${f(w * .1)} Q0 ${f(w * .02)} ${f(-b * .5)} ${f(w * .1)}Z`, '#d1a24e', 2.6, SEPIA);
+  s += pth(`M${f(b * .14)} ${f(w * .16)} C${f(b * .3)} ${f(h * .5)} ${f(b * .5)} ${f(h * .8)} ${f(b * .9)} ${f(h * .98)}`, 'none', w * .05, '#a87a2c', { opacity: .7 }) + pth(`M${f(-b * .3)} ${f(w * .2)} C${f(-b * .38)} ${f(h * .5)} ${f(-b * .5)} ${f(h * .7)} ${f(-b * .62)} ${f(h * .82)}`, 'none', w * .04, '#f4dc9a');
+  s += pth(`M${f(-b * .92)} ${f(h * .92)} Q0 ${f(h * .99)} ${f(b * .92)} ${f(h * .92)}`, 'none', 1.6, SEPIA) + circ(0, h * 1.08, w * .07, '#8a6a3a', 2, SEPIA);
   return s;
+}
+function dv4RoarSqueak() {
+  let s = vigSheet('Big Roar, Little Squeak', 430, 32);
+  const gy = 222, xs = [132, 328, 490], blue = '#4f7fb0';
+  s += ln(40, gy, 560, gy, SEPIA, 2.2);
+  // the three animals, biggest to smallest, and what each one says
+  s += g(`translate(${xs[0] + 14},${gy}) scale(.215)`, fineLines(lion({ mouth: 'roar', eyes: 'cross' }), 1.9));
+  s += g(`translate(${xs[1] - 4},${gy}) scale(.56)`, fineLines(bootsCat('walk'), 1.2));
+  s += g(`translate(${xs[2]},${gy}) scale(.3)`, fineLines(mouse({ eyes: 'open' }), 1.5));
+  s += note(xs[0] + 58, 118, 'ROAR!', 28, 'middle') + note(xs[1] + 4, 146, 'miaow', 26, 'middle') + note(xs[2] + 2, 174, 'squeak', 24, 'middle');
+  // the shape of each sound, over the same stretch of time
+  [[1.5, xs[0]], [3.5, xs[1]], [8, xs[2]]].forEach(([n, x]) => { s += dv4Wave(x, 258, 124, n, 17, blue); });
+  // bells, big to small, on one beam
+  s += rct(40, 290, 520, 12, '#8a6038', 2.2, SEPIA);
+  s += g(`translate(${xs[0]},302)`, dv4Bell(104)) + g(`translate(${xs[1]},302)`, dv4Bell(68)) + g(`translate(${xs[2]},302)`, dv4Bell(42));
+  s += note(xs[0], 438, 'big: low', 24, 'middle') + note(xs[2] - 6, 438, 'small: high', 24, 'middle') + arrow(214, 430, 404, 430, 2.4);
+  return s + note(300, 470, 'Big things sound low; small things, high.', 24, 'middle');
 }
 /* ==== END PART FOUR FILE: 65-house.js ==== */
 
@@ -9554,27 +9807,42 @@ function tapDust431(c) {
   c.once(c.el, 'twinkling431', 2400);
   c.sparks(480, 360, 16, ['#fff6cf', '#ffe9a0', '#ffffff'], 190, true);
 }
-// Page 31, beside the words: the house's troubles. Four of them this morning;
-// and now only three, which is what Part Five is for.
-function p4Vig31() {
-  let s = vigSheet('The House’s Troubles', 431, 32);
-  const card = (x, y, inner, label, id) => g(`translate(${x},${y})`, `<clipPath id="tr431${id}"><rect x="-112" y="-82" width="224" height="122" rx="6"/></clipPath>` + rct(-112, -82, 224, 122, '#fffaf0', 0, 'none', { rx: 6 }) + `<g clip-path="url(#tr431${id})">${inner}</g>` + rct(-112, -82, 224, 122, 'none', 2.2, SEPIA, { rx: 6 }) + rct(-104, 50, 24, 24, '#fffaf0', 2.2, SEPIA, { rx: 3 }) + note(-68, 71, label, 26));
-  // muddy floor
-  let mud = rct(-112, -82, 224, 122, '#c79a64', 0, 'none');
-  for (let i = -6; i <= 6; i++) mud += ln(i * 22, -82, i * 46, 40, '#8a6238', 1.8);
-  for (const [x, y, k, a] of [[-84, 14, 1.15, 74], [-42, -16, 1.08, 74], [0, 6, 1.02, 74], [38, -26, .95, 74], [74, -6, .9, 74]]) mud += g(`translate(${x},${y}) rotate(${a}) scale(${k})`, pth('M-9 -22 C-12 -38 12 -38 10 -22 L7 -4 H-6Z M-6 2 H7 L6 12 Q0 17 -5 12Z', '#6a4526', 1.4, '#4a2f1a'));
-  // broken gate
-  let gate = rct(-112, -82, 224, 122, '#dbe6ea', 0, 'none') + rct(-112, 16, 224, 30, '#a9a868', 0, 'none');
-  for (const k of [-1, 1]) gate += rct(k * 74 - 13, -56, 26, 78, '#c6ba9d', 2.4) + rct(k * 74 - 18, -64, 36, 11, '#ddd2b8', 2.2);
-  const leaf = [0, 1, 2, 3].map(i => rct(i * 15, -44 - (i % 2) * 4, 9, 60, '#8b6a45', 2)).join('') + rct(-3, -34, 62, 8, '#a5804f', 2) + rct(-3, 0, 62, 8, '#a5804f', 2);
-  gate += g('translate(-56,6) rotate(19)', leaf) + g('translate(10,30) rotate(-4) scale(1,.42)', leaf);
-  // too many logs
-  let logs = rct(-112, -82, 224, 122, '#e7dfc4', 0, 'none') + rct(-112, 26, 224, 20, '#a9a868', 0, 'none') + logHeap4(0, 34, 21, 10.6) + logHeap4(-84, 34, 6, 10.6) + logHeap4(84, 34, 6, 10.6);
-  const ogreCard = rct(-112, -82, 224, 122, '#cfc3ac', 0, 'none') + g('translate(0,-16) scale(.56)', ogreHead({ eyes: 'smug', mouth: 'smirk' }));
-  s += card(168, 190, mud, 'muddy floor', 'a') + card(432, 190, gate, 'broken gate', 'b') + card(168, 382, logs, 'too many logs', 'c') + card(432, 382, ogreCard, 'ogre', 'd');
-  // and one of them is dealt with
-  s += pth('M336 312 L528 410 M528 312 L336 410', 'none', 9, '#c0302a', { opacity: .88 }) + pth('M332 446 L340 455 L356 430', 'none', 5.4, '#2f7d3a');
-  return s + ln(362, 448, 420, 448, '#c0302a', 4);
+// Page 31, beside the words: a cat's tongue is a comb. After the gulp, Boots
+// licks his paw clean. Seen close up, his tongue is covered in tiny hooks,
+// hard like his claws and all pointing back towards his throat, so that when
+// he licks they pull through his fur like the teeth of a comb.
+// One of the tongue's hooks, its foot at 0,0, its tip curving back (left).
+function dv4Hook(k = 1) {
+  return g(`scale(${k})`, pth('M-9 0 C-8 -8 -9 -15 -17 -20 C-5 -20 5 -12 9 0Z', '#f7ecdc', 1.6, '#8a4a44') + pth('M-3 -2 C-3 -8 -6 -13 -11 -16', 'none', 1.2, '#d8b8a8'));
+}
+// A comb, its back along y = 0 and its teeth hanging down, w wide.
+function dv4Comb(w) {
+  let s = '';
+  for (let x = -w / 2 + 6; x <= w / 2 - 6; x += 9) s += rct(x - 2.6, 10, 5.2, 36, '#c9a06a', 1.4, SEPIA, { rx: 2.4 });
+  return s + rct(-w / 2, -8, w, 22, '#b98a52', 2.2, SEPIA, { rx: 6 }) + ln(-w / 2 + 10, -1, w / 2 - 10, -1, '#e0bf8a', 2.4);
+}
+function dv4CatTongue() {
+  let s = vigSheet('A Cat’s Tongue Is a Comb', 431, 30);
+  // Boots, licking his paw: his tongue at tx, ty
+  const k = 2.1, bx = 128, by = 434, tx = bx + 4.6 * k, ty = by - 62 * k;
+  const tongue = pth('M1.4 -62.6 C2.4 -59 6.6 -58.4 8.4 -61.4 C7.8 -64.6 3.4 -65.2 1.4 -62.6Z', '#e8858a', 1.1, INK) + pth('M3 -62 Q5 -61 7 -62', 'none', .7, '#b5585e');
+  s += ell(bx, by, 70, 8, 'rgba(40,25,15,.18)', 0, 'none') + g(`translate(${bx},${by}) scale(${k})`, fineLines(bootsLick4() + tongue, .75));
+  // up close: the tongue's top, all hooks
+  const cx = 420, cy = 196, R = 96;
+  s += pth(`M${f(tx + 6)} ${f(ty - 9)} L${f(cx - R * .8)} ${f(cy - R * .6)} M${f(tx + 8)} ${f(ty + 6)} L${f(cx - R * .5)} ${f(cy + R * .87)}`, 'none', 2.2, SEPIA, { 'stroke-dasharray': '6 6' }) + circ(tx, ty, 11, 'none', 2.4, SEPIA);
+  let in_ = rct(cx - R, cy - R, 2 * R, 2 * R, '#e48f8a', 0, 'none');
+  for (let row = 0; row < 7; row++) for (let i = 0; i < 9; i++) {
+    const x = cx - R + 4 + i * 26 + (row % 2) * 13, y = cy - R + 30 + row * 27;
+    in_ += ell(x - 2, y + 1, 11, 3.4, '#c86e6a', 0, 'none') + g(`translate(${x},${y})`, dv4Hook(1.05));
+  }
+  s += `<clipPath id="dv4tongue"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#dv4tongue)">${in_}</g>` + circ(cx, cy, R, 'none', 9, SEPIA) + circ(cx, cy, R, 'none', 5.4, '#c9a04b');
+  s += note(cx, cy + R + 34, 'tiny hooks, all pointing back', 24, 'middle');
+  // and a comb, pulling through fur the same way
+  let fur = '';
+  for (let i = 0; i < 15; i++) { const x = 388 + i * 11; fur += pth(`M${x} 438 C${x - 4} 420 ${x + 6} 410 ${x - 2} 392`, 'none', 7, CAT.dark) + pth(`M${x} 438 C${x - 4} 420 ${x + 6} 410 ${x - 2} 392`, 'none', 4, CAT.fur); }
+  s += fur + g('translate(466,370)', dv4Comb(146)) + arrow(546, 370, 568, 370, 2.4);
+  s += note(262, 404, 'like a comb', 24, 'start');
+  return s + note(300, 472, 'His tongue combs his fur clean.', 24, 'middle');
 }
 
 /* ---------- the end ---------- */
@@ -9647,14 +9915,50 @@ function tapPurrE4(c) {
   c.once(c.el, 'winking', 900);
   c.pop(420, 400, 'prrrrr…', 40);
 }
-// The end, beside the words: one hat, four times.
-function p4VigEnd() {
-  let s = vigSheet('One Hat, Four Times', 432, 32);
-  const card = (x, y, rot, inner, label, id) => g(`translate(${x},${y}) rotate(${rot})`, rct(-100, -82, 208, 172, 'rgba(60,35,10,.25)', 0, 'none') + rct(-104, -87, 208, 172, '#fffaf0', 2, SEPIA) + `<clipPath id="hatE${id}"><rect x="-95" y="-78" width="190" height="126"/></clipPath><g clip-path="url(#hatE${id})">${inner}</g>` + rct(-95, -78, 190, 126, 'none', 1.8, SEPIA) + note(0, 75, label, 26, 'middle'));
-  const ogreHat = rct(-100, -90, 200, 160, '#a2937f', 0, 'none') + g('translate(0,26) scale(.74)', ogreHead({ eyes: 'smug', mouth: 'smirk' })) + hatRing4(4, -52);
-  const under = rct(-100, -90, 200, 160, '#dcc190', 0, 'none') + rct(-100, 18, 200, 60, '#b98548', 1.8, SEPIA) + g('translate(-14,44) scale(.62)', ogreClothes4({ noHat: true })) + g('translate(-22,18) scale(.86)', fineLines(bootsLick4(), 1.1)) + g('translate(44,20) rotate(17) scale(.95,.74)', sellerHatOnly(21)) + hatRing4(46, 14);
-  s += card(166, 188, -2, g('scale(1.06)', hatMarket4()), 'at the market', 'a') + card(434, 188, 2, g('scale(1.06)', hatMountain4()), 'on the mountain', 'b') + card(166, 382, 2, ogreHat, 'on the ogre', 'c') + card(434, 382, -2, under, 'under the cat', 'd');
-  return s;
+// The end, beside the words: red sky at night. The end picture is a glowing
+// sunset. Here is why it glows. A shepherd on a hill, under the thin skin of
+// air round the curve of the land. At noon the sun's light comes straight down
+// through only a little air: some of its blue is scattered about, and that is
+// the blue sky. At sunset it comes in from the side, on a long trip through
+// the air: by the time it reaches him the blue has all been scattered away,
+// and only the orange and red get through. (In England the weather mostly
+// comes from the west, so a red sunset means clear skies coming: shepherd's
+// delight.)
+// A small sheep, facing right, its feet at 0,0.
+function dv4Sheep() {
+  let s = '';
+  for (const x of [-9, -3, 7, 12]) s += ln(x, -10, x, 0, INK, 3);
+  for (const [x, y, r] of [[-12, -16, 7], [-4, -20, 8], [5, -19, 8], [12, -15, 7], [-6, -12, 7], [6, -11, 7]]) s += circ(x, y, r, '#f4efe2', 1.6, SEPIA);
+  return s + ell(19, -18, 5, 6.4, '#3a2c26', 1.4, INK) + ell(15, -22, 3, 1.6, '#3a2c26', 0, 'none');
+}
+function dv4RedSky() {
+  let s = vigSheet('Red Sky at Night', 432, 32);
+  const C = [300, 720], Rg = 420, Ra = 500, hy = 300, ey = 266, base = 404;
+  const yAt = (r, x) => C[1] - Math.sqrt(r * r - (x - C[0]) ** 2);
+  const arc = (r, x0, x1) => { let d = ''; for (let x = x0; x <= x1; x += 8) d += `${d ? 'L' : 'M'}${x} ${f(yAt(r, x))}`; return d; };
+  // the thin skin of air over the curve of the land (much thicker than it
+  // really is, so that it can be seen)
+  s += pth(`${arc(Ra, 36, 564)} L564 ${base} L36 ${base}Z`, '#d9eaf6', 2, '#7fa7c9');
+  s += pth(`${arc(Rg, 36, 564)} L564 ${base} L36 ${base}Z`, '#a3ad6c', 2.4, SEPIA) + pth(arc(Rg - 14, 60, 540), 'none', 1.6, '#7f8a4c', { opacity: .7 });
+  s += note(78, 352, 'air', 24, 'middle').replace(`fill="${SEPIA}"`, 'fill="#3f6c96"');
+  s += `<linearGradient id="dv4noon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#fff1b8"/></linearGradient><linearGradient id="dv4dusk" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffd66a"/><stop offset=".65" stop-color="#f2913c"/><stop offset="1" stop-color="#d8412c"/></linearGradient>`;
+  // noon: the sun straight overhead, a short trip down through the air
+  s += circ(300, 116, 24, '#ffe27a', 2.4, '#c9902a');
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += ln(300 + Math.cos(a) * 30, 116 + Math.sin(a) * 30, 300 + Math.cos(a) * 40, 116 + Math.sin(a) * 40, '#c9902a', 2.6); }
+  s += rct(293, 146, 14, ey - 152, 'url(#dv4noon)', 1.6, '#c9902a');
+  for (const [x, y] of [[278, 234], [322, 230], [280, 256]]) s += circ(x, y, 4, '#4f7fb0', 0, 'none');
+  s += note(278, 170, 'noon:', 24, 'end') + note(278, 196, 'a short trip', 24, 'end');
+  // sunset: the sun low in the west, a long trip in from the side, losing its
+  // blue all the way
+  s += circ(548, ey, 18, '#f7b04a', 2.4, '#c06a2a') + pth(`M530 ${ey - 7} L312 ${ey - 7} L312 ${ey + 7} L530 ${ey + 7}Z`, 'url(#dv4dusk)', 1.6, '#c06a2a');
+  for (const [x, a] of [[500, -1], [476, 1], [450, -1], [424, 1], [398, -1], [372, 1]]) { const y = ey + a * 20; s += circ(x, y, 4, '#4f7fb0', 0, 'none') + arrowHead(x, y + a * 10, a * Math.PI / 2, 7, 2); }
+  s += note(560, 196, 'sunset: a long trip,', 24, 'end') + note(560, 222, 'its blue scatters away', 24, 'end');
+  // the shepherd and his sheep on the hill, in the red light
+  s += g(`translate(${hy - 4},${hy + 1}) scale(.17)`, person(FIELD_FARMER, { face: { eyes: 'open', mouth: 'smile' }, arms: { L: 'down', R: 'down' } }));
+  s += pth(`M${hy + 9} ${hy + 1} L${hy + 9} ${hy - 50} Q${hy + 9} ${hy - 58} ${hy + 15} ${hy - 58} Q${hy + 21} ${hy - 58} ${hy + 20} ${hy - 52}`, 'none', 2.6, '#6a4a2c');
+  s += g('translate(236,306) scale(1.1)', dv4Sheep()) + g('translate(262,303) scale(1)', dv4Sheep());
+  s += note(300, 354, 'red gets through', 24, 'middle');
+  return s + note(300, 440, 'Red sky at night, shepherd’s delight:', 24, 'middle') + note(300, 468, 'clear skies in the west, coming our way.', 24, 'middle');
 }
 /* ==== END PART FOUR FILE: 66-house.js ==== */
 
@@ -9878,7 +10182,7 @@ const PAGES = [
     taps: { gust48: tapGust48, clunk48: tapClunk48, scratch48: tapScratch48 },
     note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw.' },
   // page 9
-  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', art: p4Page9, vig: p4Vig9, robin: [600, 198, 1.1, true],
+  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'away', art: p4Page9, vig: dv4CogTooth, robin: [600, 198, 1.1, true],
     taps: { tooth49: tapTooth49, moth49: tapMoth49, purse49: tapPurse49 },
     note: 'Two woodcutters holding up a cog as big as a cartwheel, its teeth snapped off, their pockets hanging inside out.' },
   // page 10
@@ -9916,7 +10220,7 @@ const PAGES = [
     taps: { bush417: tapBush417, nod417: tapNod417, peek417: tapPeek417 },
     note: 'After the rain, everything shining: the family planting bushes along the banks, the king nodding in the carriage, and the princess looking at the prince, not at the field.' },
   // page 18
-  { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'away', art: p4Page18, vig: p4Vig18, robin: [416, 68, 1, false],
+  { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'away', art: p4Page18, vig: dv4Blush, robin: [416, 68, 1, false],
     taps: { glow418: tapGlow418, beard418: tapBeard418, sway418: tapSway418 },
     note: 'Inside the carriage as it rolls on: the king thoughtful, the princess blushing, and the prince gazing out at the mountain.' },
 
@@ -9926,11 +10230,11 @@ const PAGES = [
     taps: { sign419: tapSign419, peer419: tapPeer419, log419: tapLog419, boots419: tapBoots419 },
     note: 'A handsome old manor half buried in logs, its garden trampled, its flagpole empty and a crooked KEEP OUT sign on the gate; Boots on the path, tail high; and through a window, muddy boots on a polished table and a crooked portrait.' },
   // page 20
-  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'stand', art: p4Page20, vig: p4Vig20, robin: [1000, 208, 1, true],
+  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'stand', art: p4Page20, vig: dv4CoinRing, robin: [1000, 208, 1, true],
     taps: { clink420: tapClink420, twirl420: tapTwirl420, candle420: tapCandle420, ears420: tapEars420 },
     note: 'The long room, seen over Boots’s shoulder: the sneaky seller at the far end of a long table behind walls of coins, one candle lit, and rain at the window.' },
   // page 21
-  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', art: p4Page21, vig: p4Vig21, cls: 'pre421', onShow: start421, robin: [1076, 332, 1, true],
+  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', art: p4Page21, vig: dv4LookBigger, cls: 'pre421', onShow: start421, robin: [1076, 332, 1, true],
     taps: { roar421: tapRoar421, feet421: tapFeet421, beam421: tapBeam421, jump421: tapJump421, huh421: tapHuh421 },
     note: 'From Boots’s height, looking up: the foreman swollen into a huge, lumpy ogre, his coat bursting at the seams and his hat perched on top like a thimble; Boots looking up, unimpressed.' },
   // page 22
@@ -9950,7 +10254,7 @@ const PAGES = [
     taps: { chop425: tapChop425, proud425: tapProud425, sill425: tapSill425 },
     note: 'Over the ogre’s shoulder, out of the big window: the woodlot, nothing but stumps, and the axes working their way up the mountain.' },
   // page 26
-  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'sitBoots', art: p4Page26, vig: p4Vig26, robin: [1160, 570, 1, true],
+  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'sitBoots', art: p4Page26, vig: dv4SoilSlow, robin: [1160, 570, 1, true],
     taps: { shrug426: tapShrug426, roll426: tapRoll426, wait426: tapWait426 },
     note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
   // page 27
@@ -9966,14 +10270,14 @@ const PAGES = [
     taps: { offended429: tapOffended429, claws429: tapClaws429, sway429: tapSway429 },
     note: 'Boots strolling down the curtain with his eyes half closed, as if he doesn’t care at all, and the lion looking offended.' },
   // page 30
-  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'sitBoots', art: p4Page30, vig: p4Vig30, cls: 'pre430', onShow: start430, robin: [1110, 394, 1, true],
+  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'sitBoots', art: p4Page30, vig: dv4RoarSqueak, cls: 'pre430', onShow: start430, robin: [1110, 394, 1, true],
     taps: { bow430: tapBow430, eyes430: tapEyes430, twitch430: tapTwitch430 },
     note: 'A little grey mouse with a thin moustache in the middle of a great empty floor, very pleased with itself, and Boots’s eyes going wide.' },
   // page 31
-  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', art: p4Page31, vig: p4Vig31, robin: [1120, 206, 1, true],
+  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', art: p4Page31, vig: dv4CatTongue, robin: [1120, 206, 1, true],
     taps: { lick431: tapLick431, hat431: tapHat431, dust431: tapDust431 },
     note: 'The long room again, empty and golden: Boots sitting on the ogre’s coat and hat, licking his paw.' },
-  { kind: 'end', theme: 'twilight', margin: 'stand', art: p4EndScene, vig: p4VigEnd, robin: [691, 448, .9, false],
+  { kind: 'end', theme: 'twilight', margin: 'stand', art: p4EndScene, vig: dv4RedSky, robin: [691, 448, .9, false],
     taps: { coachE4: tapCoachE4, sailsE4: tapSailsE4, purrE4: tapPurrE4 },
     note: 'Boots settled on the doorstep in the golden evening, the KEEP OUT sign gone, and the carriage’s lamps a speck far down the road.' }
 ];
