@@ -98,10 +98,37 @@ function tapBoots419(c) {
   c.once(c.el, 'strutting419', 1800);
   c.pop(826, 600, 'mrrow!', 34);
 }
-// Page 19, beside the words: page 1's map again. The paw prints have reached
-// the old house; the carriage has only got as far as the field.
-function p4Vig19() {
-  return northMap('Boots Gets There First', 419, { coach: .7, boots: .95 });
+// Page 19, beside the words, polished: as the crow flies. The map of the
+// north again, bolder. The coach keeps to the road, round the foot of the
+// mountain, and stops three times (the farm, the windmill and the field).
+// Boots goes straight across country, and gets there first. Below, the two
+// ways measured off the map, as you would with a piece of string: a straight
+// line is the shortest way.
+function dv4Crow(k) {
+  return g(`scale(${k})`, pth('M-30 2 C-20 -6 -8 -4 0 0 C6 -16 20 -26 34 -26 C24 -18 16 -6 10 2 C18 2 26 6 30 10 C20 10 10 8 2 8 C-6 12 -20 10 -30 2Z', '#2a2a30', 2, INK) + pth('M0 0 C-4 -14 -12 -24 -24 -28 C-18 -16 -14 -6 -10 2Z', '#3a3a44', 2, INK) + circ(-22, 1, 1.8, '#f2d060', 0, 'none') + pth('M-30 2 L-38 4 L-30 6Z', '#c9a04b', 1, INK));
+}
+function dv4CrowFlies() {
+  let s = vigSheet('As the Crow Flies', 419, 30);
+  const B = [68, 270], H = [530, 258];
+  s += g('translate(300,226) scale(.84)', miniMountain(0, 0, true));
+  // the creek under the bridge
+  const creek = 'M74 246 C78 262 74 278 68 292 C62 320 70 334 64 356';
+  s += pth(creek, 'none', 12, '#5a5a44') + pth(creek, 'none', 8, '#949680');
+  // the road, round the foot of the mountain, and its three stops
+  const road = [B, [92, 306], [124, 340], [166, 356], [214, 346], [252, 362], [298, 378], [344, 370], [382, 350], [428, 360], [472, 346], [502, 308], H];
+  s += pth(smooth([[30, 264]].concat(road)), 'none', 17, SEPIA, { opacity: .55 }) + pth(smooth([[30, 264]].concat(road)), 'none', 13, '#ecd6a2');
+  s += g(`translate(${B[0]},${B[1]}) rotate(8)`, rct(-17, -12, 34, 24, '#b0844f', 2, SEPIA) + ln(-8, -12, -8, 12, SEPIA, 1.2) + ln(1, -12, 1, 12, SEPIA, 1.2) + ln(10, -12, 10, 12, SEPIA, 1.2) + ln(-20, -13, 20, -13, SEPIA, 3) + ln(-20, 13, 20, 13, SEPIA, 3));
+  s += g('translate(160,330) scale(.84)', MINI.farm() + g('translate(44,-6) scale(1.05)', MINI.turnip())) + g('translate(298,350) scale(.78)', MINI.mill()) + g('translate(436,336) scale(.8)', MINI.field());
+  s += stepTag(166, 358, 1) + stepTag(298, 380, 2) + stepTag(428, 362, 3) + g('translate(376,352) scale(.19)', royalCoach());
+  s += note(300, 422, 'the coach: by road, 3 stops', 25, 'middle');
+  // the old house, and Boots's way to it: straight across
+  s += g(`translate(${H[0]},${H[1]}) scale(1.05)`, MINI.house()) + note(570, 160, 'the old house', 24, 'end');
+  s += pth(`M${B[0] + 18} ${B[1] - 2} L${H[0] - 50} ${H[1] - 2}`, 'none', 3, '#b4551e', { 'stroke-dasharray': '2 8' });
+  s += pawTrail([[B[0] + 24, B[1] - 2], [(B[0] + H[0]) / 2 - 30, (B[1] + H[1]) / 2 - 3], [H[0] - 96, H[1] - 3]], () => 1.15, () => 22, 1, '#b4551e');
+  s += g(`translate(${H[0] - 66},${H[1] - 2}) scale(.26)`, bootsDash());
+  s += note(36, 212, 'Boots:', 25) + note(36, 240, 'straight across', 25);
+  s += g('translate(118,150) rotate(4) scale(-1,1)', dv4Crow(1.05));
+  return s + note(300, 474, 'A straight line is the shortest way.', 24, 'middle');
 }
 
 /* ---------- page 20 ---------- */

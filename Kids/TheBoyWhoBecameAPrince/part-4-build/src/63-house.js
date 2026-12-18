@@ -95,22 +95,37 @@ function logHeap4(x, y, n, r) {
   rows.forEach((m, j) => { for (let i = 0; i < m; i++) { const X = x + (i - (m - 1) / 2) * r * 2.06 + (m < w - j ? -(w - j - m) * r * 1.03 : 0), Y = y - r - j * r * 1.78; s += circ(X, Y, r, '#e3c08a', 1.8, SEPIA) + circ(X, Y, r * .5, 'none', 1.2, '#a87a42'); } });
   return s;
 }
-// Page 25, beside the words: Part Three's two ways, with the years let run on.
-// Four trees each. On the left, one log a year and always four trees; on the
-// right, four logs at once and never another one.
-function p4Vig25() {
+// Page 25, beside the words, polished: Part Three's two ways, as a chart of
+// the wood each year brings. Cut them all, and year one brings one big pile,
+// and after that nothing at all, only stumps. Cut one and plant one, and the
+// wood stays standing and brings a smaller pile every year, for ever. (No
+// counting of when the slow way catches up: real trees take many years to
+// grow back, so that would not be true.)
+function dv4TwoWays() {
   let s = vigSheet('Two Ways to Harvest a Forest', 425, 30);
-  s += note(182, 112, 'cut one, plant one', 25, 'middle') + note(456, 112, 'cut them all', 25, 'middle') + note(50, 146, 'year', 24, 'middle') + ln(322, 96, 322, 468, SEPIA, 1, { 'stroke-dasharray': '4 6' });
-  [[1, 202], [2, 288], [5, 374], [10, 460]].forEach(([n, y], i) => {
-    s += stepTag(50, y - 26, n) + ln(78, y, 308, y, SEPIA, 2) + ln(338, y, 566, y, SEPIA, 2);
-    // the left: three grown trees, and this year's young one
-    for (let j = 0; j < 4; j++) { const x = 100 + j * 37; s += j === (i + 1) % 4 ? youngTree(x, y, 34, 4260 + j, 'summer') : leafyTree(x, y, 56, 4250 + j, 'summer'); }
-    s += logHeap4(268, y, n, 9.2);
-    // the right: four stumps, every year, and the same four logs
-    for (let j = 0; j < 4; j++) s += stump(362 + j * 35, y, 11);
-    s += logHeap4(530, y, 4, 9.2);
+  const xs = [114, 200, 286, 372, 458], A = 236, Bg = 404;
+  // the years along the top
+  s += note(54, 112, 'year', 24, 'middle');
+  xs.forEach((x, i) => { s += stepTag(x, 104, i + 1); });
+  s += note(532, 112, 'and on', 24, 'middle');
+  for (const x of [157, 243, 329, 415, 501]) s += ln(x, 128, x, Bg + 6, SEPIA, 1.2, { 'stroke-dasharray': '3 6', opacity: .6 });
+  // cut them all: one big pile, then nothing but stumps
+  s += note(40, 152, 'cut them all', 26);
+  s += ln(76, A, 566, A, SEPIA, 2.4) + hatchFill(`M76 ${A} h490 v8 h-490Z`, 'hatch', .5);
+  xs.forEach((x, i) => { s += stump(x - 26, A, 14) + stump(x + 28, A, 13); if (i) s += stump(x, A, 12); });
+  s += stump(520, A, 13) + stump(548, A, 12);
+  s += logHeap4(xs[0], A - 1, 10, 9.4);
+  s += note(330, 206, 'then nothing, ever', 26, 'middle');
+  // cut one, plant one: the wood stays, and a pile every year
+  s += note(40, 286, 'cut one, plant one', 26);
+  s += ln(76, Bg, 566, Bg, SEPIA, 2.4) + hatchFill(`M76 ${Bg} h490 v8 h-490Z`, 'hatch', .5);
+  xs.forEach((x, i) => {
+    // two grown trees, this year's stump, and the little one planted by it
+    s += fir(x - 28, Bg, 92 - (i % 2) * 8) + fir(x + 4, Bg, 84 + (i % 2) * 8) + stump(x + 24, Bg, 12) + youngTree(x + 37, Bg, 36, 4260 + i, 'summer');
+    s += logHeap4(x - 8, Bg - 1, 3, 9.4);
   });
-  return s;
+  s += fir(518, Bg, 88) + fir(546, Bg, 76);
+  return s + note(300, 462, 'Cut one, plant one: wood every year, for ever.', 24, 'middle');
 }
 
 /* ---------- page 26 ---------- */

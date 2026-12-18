@@ -79,22 +79,73 @@ function tapMill411(c) {
   c.pop(414, 236, 'whoooosh!', 38);
 }
 
-// Page 11, beside the words: the prince's two rules, each with a tick. A fair
-// price: one board, one coin, as in Part One. And cut one, plant one: a stump,
-// a new little fir beside it, and one day a tall one again.
-function ruleTick4(x, y) {
-  return rct(x - 19, y - 19, 38, 38, '#fffaf0', 2.2, SEPIA, { rx: 5 }) + pth(`M${x - 11} ${y} L${x - 3} ${y + 10} L${x + 17} ${y - 18}`, 'none', 6, '#3f7d3a');
+// Page 11, beside the words: every part of a log. One log, end on, marked out
+// for sawing: the heart in the middle boxed into a square post, boards from
+// all round it, the curved slabs outside for firewood, and the bark for chips.
+// Every saw cut makes sawdust, and that is bedding for the hens. Each has its
+// coin beside it: never sell a tree for less than it's worth.
+function dv4LogEnd(R) {
+  // the log lying away from us, end on, its middle at 0,0: bark R deep
+  const W = R - 9, c = 58, h = 24, t = 17;
+  // its far end, and the side of the log between, as a short cylinder
+  const dx = R * .24, dy = -R * .15, L = Math.hypot(dx, dy), nx = -dy / L * R, ny = dx / L * R;
+  let s = circ(dx, dy, R, '#5e4028', 2.8, INK) + pth(`M${f(nx)} ${f(ny)} L${f(dx + nx)} ${f(dy + ny)} L${f(dx - nx)} ${f(dy - ny)} L${f(-nx)} ${f(-ny)}Z`, '#5e4028', 0, 'none');
+  s += pth(`M${f(dx - nx * .2)} ${f(dy - ny * .2 - R * .55)} l-${f(dx)} ${f(-dy)} M${f(dx + nx * .5)} ${f(dy + ny * .5)} l-${f(dx)} ${f(-dy)}`, 'none', 1.6, '#3e2817');
+  s += circ(0, 0, R, '#7a5634', 2.8, INK);
+  for (const a of [10, 52, 96, 140, 186, 232, 276, 320]) { const q = a * Math.PI / 180; s += ln(Math.cos(q) * (W + 2), Math.sin(q) * (W + 2), Math.cos(q + .1) * (R - 2), Math.sin(q + .1) * (R - 2), '#4a2e18', 1.6); }
+  // the wood: pale outside, darker heart, and its rings
+  s += circ(0, 0, W, '#efd29c', 2, SEPIA);
+  for (let r = 14; r < W; r += 11) s += circ(0, 0, r, 'none', 1.1, '#c79a5c', { opacity: .7 });
+  // the four curved slabs outside the square, shaded: they go for firewood
+  s += `<clipPath id="dv4slab"><circle r="${W}"/></clipPath>` + g('', pth(`M${-W} ${-W} H${W} V${W} H${-W}Z M${-c} ${-c} V${c} H${c} V${-c}Z`, '#dca668', 0, 'none', { 'fill-rule': 'evenodd' }) + pth(`M${-W} ${-W} H${W} V${W} H${-W}Z M${-c} ${-c} V${c} H${c} V${-c}Z`, 'url(#hatch)', 0, 'none', { 'fill-rule': 'evenodd', opacity: .45 }), { 'clip-path': 'url(#dv4slab)' });
+  // the heart, boxed into a square post
+  s += rct(-h, -h, h * 2, h * 2, '#c98d4e', 0, 'none') + circ(0, 0, 3, '#7a4a22', 0, 'none');
+  // the saw lines, all chalked on
+  const cut = { 'stroke-dasharray': '7 5' };
+  let d = `M${-c} ${-c} H${c} V${c} H${-c}Z M${-h} ${-h} H${h} V${h} H${-h}Z`;
+  d += ` M${-c} ${-c + t} H${c} M${-c} ${c - t} H${c} M${-c} ${-h} H${c} M${-c} ${h} H${c} M${-c + t} ${-h} V${h} M${c - t} ${-h} V${h}`;
+  return s + pth(d, 'none', 4.6, '#fff8e6', { 'stroke-linejoin': 'miter' }) + pth(d, 'none', 2.4, '#6b2a1e', Object.assign({ 'stroke-linejoin': 'miter' }, cut));
 }
-function p4Vig11() {
-  let s = vigSheet('The Prince’s Way', 411, 32);
-  s += ruleTick4(74, 122) + note(112, 131, 'a fair price', 30);
-  s += ln(52, 268, 548, 268, SEPIA, 1.6, { 'stroke-dasharray': '7 7', opacity: .55 });
-  s += ruleTick4(74, 306) + note(112, 315, 'cut one, plant one', 30);
-  // one board, one coin
-  s += plank(84, 186, 226, 34, '#e3c08a') + straightArrow4(334, 203, 398, 203) + marketCoin(456, 203, 35, 'silver');
-  // a stump, a little one planted, a tall one
-  const gy = 446;
-  s += ln(52, gy, 548, gy, SEPIA, 2.2) + hatchFill(`M52 ${gy} h496 v9 h-496Z`, 'hatch', .5);
-  s += bigStump(124, gy - 2, 34) + straightArrow4(196, gy - 34, 240, gy - 34) + ell(290, gy, 26, 7, '#7a5a3a', 1.6, SEPIA) + fir(290, gy - 2, 52) + straightArrow4(346, gy - 34, 390, gy - 34) + fir(466, gy, 152);
+// A heap of wood chips, its middle at 0 on the ground, w wide.
+function dv4Chips(w, seed) {
+  const r = rng(seed);
+  let s = pth(`M${-w / 2} 0 Q${-w * .3} ${-w * .36} 0 ${-w * .4} Q${w * .3} ${-w * .36} ${w / 2} 0Z`, '#a7774a', 2.2, SEPIA);
+  for (let i = 0; i < 26; i++) {
+    const u = r() * 2 - 1, x = u * w * .42, top = -w * .38 * (1 - u * u), y = top * (.15 + r() * .75);
+    s += g(`translate(${f(x)},${f(y)}) rotate(${f(r() * 180)})`, rct(-5, -2.2, 10, 4.4, ['#d9a868', '#7a5634', '#c48a4e'][i % 3], 1, SEPIA));
+  }
   return s;
 }
+// One sawn fence post, square, with a point to drive in: its foot at 0,0.
+function dv4Post(h) {
+  let s = pth(`M-15 ${-h} L15 ${-h} L15 -18 L0 0 L-15 -18Z`, '#c98d4e', 2.4, SEPIA);
+  s += pth(`M15 ${-h} L22 ${-h - 6} L22 -22 L15 -18Z`, '#a5703a', 2.2, SEPIA) + pth(`M-15 ${-h} L-8 ${-h - 6} L22 ${-h - 6} L15 ${-h}Z`, '#e0ae6e', 2.2, SEPIA);
+  for (const x of [-7, 2, 9]) s += pth(`M${x} ${-h + 10} Q${x + 3} ${f(-h / 2)} ${x} -20`, 'none', 1.2, 'rgba(90,50,20,.55)');
+  return s;
+}
+function dv4LogParts() {
+  let s = vigSheet('Every Part of a Log', 4111, 30);
+  const X = 300, Y = 252, R = 98, lead = (x0, y0, x1, y1) => pth(`M${x0} ${y0} L${x1} ${y1}`, 'none', 2, SEPIA) + circ(x0, y0, 4.5, SEPIA, 0, 'none');
+  // where each part goes, drawn first so the log sits over the lines' ends
+  s += lead(X - 30, Y - 50, 170, 188) + lead(X, Y, 452, 176) + lead(X - 76, Y + 12, 150, 340) + lead(X + 74, Y + 64, 456, 352);
+  s += g(`translate(${X},${Y})`, dv4LogEnd(R));
+  // the sawdust comes from every cut
+  s += lead(X + 36, Y + 58, 290, 372);
+  // the line ends, marked again on top of the log
+  for (const [x, y] of [[X - 30, Y - 50], [X, Y], [X - 76, Y + 12], [X + 74, Y + 64], [X + 36, Y + 58]]) s += circ(x, y, 6.5, '#6b2a1e', 2.4, '#fff8e6');
+  const coin = (x, y) => marketCoin(x, y, 14, 'silver');
+  // boards, top left
+  s += boardHeap(40, 186, 124, 4, 15, 4112) + note(98, 222, 'boards', 25, 'middle') + coin(190, 136);
+  // the heart: a post, top right
+  s += ell(486, 196, 34, 6, 'rgba(70,50,20,.2)', 0, 'none') + g('translate(478,196)', dv4Post(92)) + note(492, 232, 'a post', 25, 'middle') + coin(536, 150);
+  // the slabs: firewood, bottom left
+  s += g('translate(46,0)', logPile(0, 404, 17, 3).replace(/#7a5230/g, '#8a6038')) + note(96, 440, 'firewood', 25, 'middle') + coin(150, 316);
+  // the bark: chips for paths, bottom right
+  s += g('translate(506,404)', dv4Chips(112, 4113)) + note(500, 440, 'chips for paths', 25, 'middle') + coin(552, 348);
+  // the sawdust from every cut: bedding for the hens
+  let dust = pth('M244 406 Q300 362 356 406Z', '#efd8a6', 2, SEPIA);
+  const q = rng(4114); for (let i = 0; i < 30; i++) { const u = q() * 2 - 1; dust += circ(300 + u * 46, 404 - (1 - u * u) * 34 * q(), 1.6, '#b98a4a', 0, 'none'); }
+  s += dust + hen(314, 400, 1.15, true) + note(300, 440, 'sawdust for bedding', 25, 'middle') + coin(234, 378);
+  return s + note(300, 470, 'Use it all: one log, many coins.', 24, 'middle');
+}
+

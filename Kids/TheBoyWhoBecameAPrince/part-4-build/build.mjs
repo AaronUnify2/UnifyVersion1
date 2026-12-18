@@ -7,12 +7,18 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import * as acorn from 'acorn';
-import * as walk from 'acorn-walk';
-import postcss from 'postcss';
+import { createRequire } from 'module';
+// The helpers (acorn, acorn-walk, postcss) can be installed outside the book:
+// set BUILD_TOOLS to the folder that holds their node_modules. Without it,
+// they are found here, after `npm install`.
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const require = createRequire((process.env.BUILD_TOOLS || HERE) + '/x.js');
+const acorn = require('acorn');
+const walk = require('acorn-walk');
+const postcss = require('postcss');
 
 // this folder sits inside the book's folder, and everything is found from here
-process.chdir(path.dirname(fileURLToPath(import.meta.url)));
+process.chdir(HERE);
 fs.mkdirSync('out', { recursive: true });
 const BOOK = '../';
 const read = p => fs.readFileSync(BOOK + p, 'utf8');
@@ -36,7 +42,8 @@ js3 = must(js3, 'Part Three: Meanwhile, Back on the Farm</h2>', 'Part Four: The 
 // Part Three's own cover says seven parts now; older copies said four.
 if (!js3.includes('a bedtime tale in seven parts · swipe')) js3 = must(js3, 'a bedtime tale in four parts · swipe', 'a bedtime tale in seven parts · swipe');
 js3 = must(js3, '<h1>End of Part Three</h1>', '<h1>End of Part Four</h1>');
-js3 = must(js3, '<h2>Next: Part Four</h2>', '<h2>Next: Part Five, The Tale of the Three Kings</h2>');
+// The end page links on to Part Five, as Parts One and Two link to the next part.
+js3 = must(js3, '<h2>Next: Part Four</h2>', '<h2><a href="part-5.html" style="color:inherit;text-decoration-thickness:1px;text-underline-offset:5px">Next: Part Five, The Tale of the Three Kings</a></h2>');
 // The page number goes in the web address, but a preview inside a chat app has
 // no address of its own and refuses. That must never stop the page turning.
 js3 = must(js3, "  history.replaceState(null, '', '#' + i);", "  try { history.replaceState(null, '', '#' + i); } catch (e) { /* no address here (a preview): carry on */ }");

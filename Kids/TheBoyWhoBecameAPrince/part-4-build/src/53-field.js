@@ -94,22 +94,50 @@ function tapPeek417(c) {
   c.pop(800, 276, 'oh!', 38);
 }
 
-// Page 17, beside the words: under the bank. The bush on top, and its roots
-// wrapped round the soil below like the fingers of a hand.
-function p4Vig17() {
-  let s = vigSheet('Under the Bank', 417, 32);
-  const X = 150, W = 108, C = cutHill4(34, 190, 566, 344, 466, [X], W, 96), u = C.level[0], bx = X + W * 1.12;
-  s += pth(C.ground, SOIL4, 2.6, SEPIA) + hatchFill(C.ground, 'crossHatch', .14) + pth(C.banks[0], '#b98f5e', 2.2, SEPIA);
-  s += pth(C.pools[0], '#9cc3e0', 2.4, '#4a6f8e');
-  // the crumbs of soil that they are holding
-  const r = rng(417), crumbs = [[-58, 62, 17], [-24, 70, 19], [12, 64, 18], [48, 72, 19], [84, 84, 16], [-42, 106, 18], [-4, 112, 19], [34, 116, 18], [72, 122, 17], [-20, 148, 15], [22, 154, 16], [58, 158, 14]];
-  for (const [x, y, q] of crumbs) s += pth(smooth(Array.from({ length: 7 }, (_, i) => { const a = i / 7 * 6.28, k = q * (.82 + r() * .3); return [bx + x + Math.cos(a) * k * 1.12, u + y + Math.sin(a) * k * .84]; }), true), '#a3774a', 1.8, SEPIA);
-  // the roots
-  const root = (pts, w) => { const d = `M${pts.map(([x, y]) => `${f(bx + x)} ${f(u + y)}`).join(' C').replace(/ C([^C]*) C([^C]*) C([^C]*)/g, ' C$1 $2 $3')}`; return [d, w]; };
-  const R = [root([[0, -8], [-22, 26], [-56, 36], [-68, 80]], 9), root([[0, -8], [-20, 30], [-34, 60], [-64, 92]], 10), root([[0, -8], [-8, 40], [2, 80], [-26, 128]], 11), root([[0, -8], [8, 40], [32, 70], [14, 136]], 11), root([[0, -8], [22, 28], [60, 56], [54, 140]], 10), root([[0, -8], [30, 22], [88, 40], [98, 104]], 9),
-    root([[-64, 92], [-76, 108], [-70, 126], [-52, 128]], 8.4), root([[-26, 128], [-40, 146], [-38, 166], [-14, 168]], 9.2), root([[14, 136], [4, 156], [12, 176], [34, 174]], 9.2), root([[54, 140], [44, 160], [54, 178], [74, 172]], 8.4), root([[98, 104], [104, 122], [96, 136], [80, 138]], 7.5), root([[-68, 80], [-74, 92], [-68, 102], [-56, 100]], 7.5)];
-  for (const [d, w] of R) s += pth(d, 'none', w + 3.4, SEPIA); for (const [d, w] of R) s += pth(d, 'none', w, '#c08a55');
-  s += g(`translate(${f(bx)},${f(u - 8)}) scale(1.12)`, bankBush4({ seed: 41 }));
-  s += note(388, 222, 'the roots', 28) + note(388, 252, 'hold the soil', 28) + pth(`M434 264 Q420 290 ${f(bx + 88)} ${f(u + 62)}`, 'none', 2, SEPIA);
+// Page 17, beside the words, polished: under the bank. A bush, not a tree: a
+// clump of thin stems straight from the ground, low and wide, with the red
+// berries of the bushes in the big picture. Under it, a thick mat of fine
+// roots, spreading wider than the bush, holding the soil of the bank together
+// like a net, so the water in the swale can't wash it away.
+function dv4Bush17(seed) {
+  const r = rng(seed), tips = [];
+  let s = '', blobs = [];
+  // the stems, all from one clump at the ground, fanning out low and wide
+  for (const a of [-74, -56, -38, -20, -4, 12, 28, 46, 62, 78]) {
+    const q = a * Math.PI / 180, L = 58 + r() * 22 - Math.abs(a) * .12, x = Math.sin(q) * L * 1.25, y = -Math.cos(q) * L * .9;
+    s += limb(`M${f(a / 12)} 0 Q${f(x * .3)} ${f(y * .6)} ${f(x)} ${f(y)}`, 2.6, '#7a5230');
+    tips.push([x, y]);
+  }
+  // little clumps of leaves at the tips and along the stems, with gaps between
+  for (const [x, y] of tips) blobs.push([x, y, 12 + r() * 3], [x * .7 + (r() - .5) * 8, y * .66, 9 + r() * 3]);
+  for (const [x, y, q] of blobs) s += circ(x, y, q + 2.4, INK, 0, 'none');
+  for (const [x, y, q] of blobs) s += circ(x, y, q, '#5f9440', 0, 'none') + circ(x - q * .24, y - q * .26, q * .58, '#86b956', 0, 'none');
+  let leaves = '';
+  for (const [x, y] of blobs) leaves += `M${f(x - 4)} ${f(y + 1)} q4 4 8 0`;
+  s += pth(leaves, 'none', 1.8, '#39632a');
+  for (let i = 0; i < 12; i++) { const [x, y, q] = blobs[Math.floor(r() * blobs.length)]; s += circ(x + (r() - .5) * q, y + (r() - .5) * q, 3.6, '#c8392f', 1.2); }
   return s;
+}
+// Fine roots, branching and branching again, from x, y heading along ang.
+function dv4Roots17(x, y, ang, len, w, depth, r) {
+  const x1 = x + Math.cos(ang) * len, y1 = y + Math.sin(ang) * len, bend = (r() - .5) * len * .5;
+  let s = pth(`M${f(x)} ${f(y)} Q${f((x + x1) / 2 - Math.sin(ang) * bend)} ${f((y + y1) / 2 + Math.cos(ang) * bend)} ${f(x1)} ${f(y1)}`, 'none', w, '#b07a48');
+  if (depth > 0) for (const turn of [-.5, .45, depth > 2 ? 0 : null]) if (turn !== null) s += dv4Roots17(x1, y1, ang + turn + (r() - .5) * .5, len * (.62 + r() * .2), Math.max(1.2, w * .66), depth - 1, r);
+  return s;
+}
+function dv4UnderBank() {
+  let s = vigSheet('Under the Bank', 417, 30);
+  const X = 150, W = 108, C = cutHill4(34, 190, 566, 344, 450, [X], W, 96), u = C.level[0], bx = X + W * 1.12;
+  s += pth(C.ground, SOIL4, 2.8, SEPIA) + hatchFill(C.ground, 'crossHatch', .14) + pth(C.banks[0], '#b98f5e', 2.4, SEPIA);
+  s += pth(C.pools[0], '#9cc3e0', 2.6, '#4a6f8e');
+  // the mat of fine roots, held inside the ground
+  const r = rng(4171);
+  let roots = '';
+  for (const a of [.12, .5, .9, 1.3, 1.6, 1.95, 2.35, 2.75, 3.05]) roots += dv4Roots17(bx, u - 2, a, 40 + r() * 12, 3.6, 4, r);
+  s += `<clipPath id="dv4ground17"><path d="${C.ground}"/></clipPath>` + g('', pth(roots.replace(/<path d="([^"]*)"[^>]*\/>/g, '$1 '), 'none', 0, 'none') + roots.replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${f(Number(w) + 1.8)}"`).replace(/#b07a48/g, SEPIA) + roots, { 'clip-path': 'url(#dv4ground17)' });
+  s += g(`translate(${f(bx)},${f(u - 7)}) scale(1.05)`, dv4Bush17(41));
+  // what is what
+  s += note(404, 148, 'a bush:', 25) + note(404, 176, 'many stems', 25) + pth(`M398 168 Q368 166 ${f(bx + 52)} ${f(u - 40)}`, 'none', 2.2, SEPIA);
+  s += haloNote(330, 390, 'a net of fine roots', 25) + pth(`M384 368 Q380 336 ${f(bx + 76)} ${f(u + 66)}`, 'none', 2.2, SEPIA);
+  return s + note(300, 474, 'Fine roots hold the bank together.', 24, 'middle');
 }
