@@ -45,7 +45,8 @@ js3 = must(js3, '<h1>End of Part Three</h1>', '<h1>End of Part Five</h1>');
 // Part Three's end page links on to Part Four now; an older copy said only
 // "Next: Part Four". Either way, it is the line this build replaces.
 const P3_NEXT = js3.includes("<h2><a href=\"part-4.html\" style=\"color:inherit;text-decoration-thickness:1px;text-underline-offset:5px\">Next: Part Four, The Road North</a></h2>") ? "<h2><a href=\"part-4.html\" style=\"color:inherit;text-decoration-thickness:1px;text-underline-offset:5px\">Next: Part Four, The Road North</a></h2>" : "<h2>Next: Part Four</h2>";
-js3 = must(js3, P3_NEXT, '<h2>Next: Part Six, The Mountain Comes Back</h2>');
+// Part Five's end page links on to Part Six, as Part Three's links to Part Four.
+js3 = must(js3, P3_NEXT, '<h2><a href="part-6.html" style="color:inherit;text-decoration-thickness:1px;text-underline-offset:5px">Next: Part Six, The Mountain Comes Back</a></h2>');
 // Part Four's later engine fixes, made the same way as in part-4-build/build.mjs.
 // The page number goes in the web address, but a preview inside a chat app has
 // no address of its own and refuses. That must never stop the page turning.
