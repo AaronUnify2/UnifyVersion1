@@ -48,7 +48,10 @@ js3 = must(js3, 'Part Three: Meanwhile, Back on the Farm</h2>', `Part ${PART.wor
 // (Part Three's own cover says "seven parts" now; older copies said "four")
 js3 = js3.replace('a bedtime tale in four parts · swipe', 'a bedtime tale in seven parts · swipe');
 if (!js3.includes('a bedtime tale in seven parts · swipe')) throw new Error('not found: a bedtime tale in … parts');
-js3 = must(js3, '<h1>End of Part Three</h1>${flourishSVG(true)}<h2>Next: Part Four</h2>', END_BLOCK);
+// Part Three's end page links on to Part Four now; an older copy said only
+// "Next: Part Four". Either way, it is the line this build replaces.
+const P3_NEXT = js3.includes("<h2><a href=\"part-4.html\" style=\"color:inherit;text-decoration-thickness:1px;text-underline-offset:5px\">Next: Part Four, The Road North</a></h2>") ? "<h2><a href=\"part-4.html\" style=\"color:inherit;text-decoration-thickness:1px;text-underline-offset:5px\">Next: Part Four, The Road North</a></h2>" : "<h2>Next: Part Four</h2>";
+js3 = must(js3, '<h1>End of Part Three</h1>${flourishSVG(true)}' + P3_NEXT, END_BLOCK);
 // A shout that opens the sentence ("ROAR!") stands in for the painted capital.
 js3 = must(js3, "  let text = p.text, quote = false;", "  if (p.shout && p.text.startsWith(p.shout)) return `<div class=\"wtext\"><p class=\"cont\">${loud(p.text)}</p></div>` + vig;\n  let text = p.text, quote = false;");
 // The part's own border: charms for the vine and bosses for the corners,
