@@ -184,8 +184,10 @@ function tapRope16(c) {
 // up in its north-east corner, and a giant loop of current goes round and
 // round the ocean the way the clock's hands go: out down one side, past
 // the far-off lands, and home along the other. The North Star is at the
-// top, which is north, the way the compass points.
-function p5Vig16() {
+// top, which is north, straight above the compass's N, with a dotted line
+// from one to the other. (Polished: the names at 24 or more, the line from
+// N to the star, and under the map, what makes the star so useful.)
+function dv5Vig16() {
   let s = vigSheet('The Whole Wide World', 516, 30);
   const X0 = 40, Y0 = 92, X1 = 560, Y1 = 439;
   s += `<clipPath id="p5c16v"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath>`;
@@ -220,19 +222,24 @@ function p5Vig16() {
   // a ship going out, at the bottom, and one coming home, at the top
   const mapShip = (x, y, face) => g(`translate(${x},${y}) scale(${face * 1.3},1.3)`, pth('M-15 -1 L15 -1 L10 6 L-11 6Z', '#a87d53', 1.2, SEPIA) + ln(0, -1, 0, -24, '#6a4327', 1.6) + pth('M-9 -21 L8 -21 C11 -15 11 -8 8 -4 L-9 -4 C-6 -8 -6 -15 -9 -21Z', '#f7edd3', 1.2, SEPIA) + pth('M0 -24 L9 -22 L0 -20Z', '#b03a2c', .8, SEPIA));
   m += mapShip(...at(90).map(f), -1) + mapShip(...at(287).map(f), 1);
-  // the compass, in the middle, its north point up at the North Star
-  m += g(`translate(${C[0]},${C[1] + 8})`, compassRose(34, true)) + note(C[0], C[1] + 8 - 44, 'N', 20, 'middle');
+  // the compass, in the middle, its north point up at the North Star, and
+  // a line of golden dots from its N straight up to the star, either side
+  // of the current
+  m += g(`translate(${C[0]},${C[1] + 8})`, compassRose(34, true)) + note(C[0], C[1] + 8 - 46, 'N', 24, 'middle');
+  for (const dy of [-20, -11, 10, 20, 30, 40, 50]) m += circ(C[0], C[1] - RY + dy, 2.6, GOLD, 1.2, SEPIA);
   s += g('', m, { 'clip-path': 'url(#p5c16v)' });
   s += rct(X0, Y0, X1 - X0, Y1 - Y0, 'none', 2, SEPIA) + rct(X0 - 5, Y0 - 5, X1 - X0 + 10, Y1 - Y0 + 10, 'none', 1, SEPIA);
   // the North Star, at the top
-  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += ln(C[0] + Math.cos(a) * 15, 114 + Math.sin(a) * 15, C[0] + Math.cos(a) * 21, 114 + Math.sin(a) * 21, GOLD, 1.6); }
-  s += star4(C[0], 114, 13, GOLD);
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += ln(C[0] + Math.cos(a) * 17, 116 + Math.sin(a) * 17, C[0] + Math.cos(a) * 24, 116 + Math.sin(a) * 24, GOLD, 2); }
+  s += star4(C[0], 116, 15, GOLD);
   // the names
-  s += p5MapLabel(C[0] - 26, 121, 'North Star', 22, 'end');
-  s += p5MapLabel(512, 160, 'our kingdom', 22, 'end');
-  s += p5MapLabel(48, 124, 'far-off lands', 22);
-  s += p5MapLabel(at(0)[0] - 14, at(0)[1] + 8, 'out', 24, 'end');
-  s += p5MapLabel(at(300)[0] - 34, at(300)[1] + 32, 'home', 24, 'middle');
+  s += p5MapLabel(C[0] - 30, 125, 'North Star', 26, 'end');
+  s += p5MapLabel(514, 168, 'our kingdom', 24, 'end');
+  s += p5MapLabel(48, 424, 'far-off lands', 24);
+  s += p5MapLabel(at(0)[0] - 14, at(0)[1] + 9, 'out', 26, 'end');
+  s += p5MapLabel(at(300)[0] - 34, at(300)[1] + 34, 'home', 26, 'middle');
+  // and what makes it so useful
+  s += note(300, 474, 'the North Star always stays in the north', 24, 'middle');
   return s;
 }
 

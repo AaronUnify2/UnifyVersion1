@@ -305,8 +305,9 @@ function tapWave14(c) {
 // line: the wind fills the sail and pushes the ship along; the keel,
 // deep under the water, keeps it upright; and the rudder at the back
 // steers it. A little picture from above shows the rudder turned and the
-// ship turning the same way.
-function p5Vig14() {
+// ship turning the same way. (Polished: every name at 24, and the little
+// picture from above bigger, so its name can be too.)
+function dv5Vig14() {
   let s = vigSheet('How a Ship Sails', 514, 30);
   const WL = 336, X = 300, K = 1.5;
   s += rct(36, WL, 528, 130, '#8fb8dc', 0, 'none');
@@ -319,20 +320,20 @@ function p5Vig14() {
   s += pth(wl, 'none', 2, '#3f6e9a');
   // the wind, blowing into the back of the sail
   for (const y of [158, 196, 234]) s += arrow(66, y, 232, y, 2.4);
-  s += note(150, 140, 'wind', 24, 'middle');
+  s += note(150, 140, 'wind', 26, 'middle');
   // a big arrow out in front: the ship goes forward
   s += arrow(486, 304, 556, 304, 3);
   // labels
-  s += note(420, 170, 'sails', 24, 'start') + ln(414, 164, 378, 180, SEPIA, 1.4);
-  s += note(48, 318, 'rudder', 22, 'start') + ln(110, 322, 128, 346, SEPIA, 1.4);
-  s += note(330, 434, 'keel', 22, 'start') + ln(326, 426, 306, 374, SEPIA, 1.4);
+  s += note(420, 170, 'sails', 26, 'start') + ln(414, 164, 378, 180, SEPIA, 1.6);
+  s += note(46, 316, 'rudder', 24, 'start') + ln(112, 322, 128, 346, SEPIA, 1.6);
+  s += note(330, 436, 'keel', 24, 'start') + ln(326, 426, 306, 374, SEPIA, 1.6);
   // steering, seen from above: the rudder turned, and the ship turning
   // the same way
-  s += rct(44, 384, 180, 78, '#f6ead0', 1.6, SEPIA, { rx: 10 });
-  s += note(134, 404, 'steering, from above', 16, 'middle');
-  s += pth('M84 432 C96 420 150 418 172 432 C150 446 96 444 84 432Z', '#a87d53', 1.6, SEPIA) + circ(126, 432, 3, '#6a4327', 0, 'none');
-  s += ln(84, 432, 70, 444, '#8a6038', 4);
-  s += pth('M178 432 C194 432 204 440 208 452', 'none', 2, SEPIA, { 'stroke-dasharray': '4 4' }) + arrowHead(208, 452, Math.atan2(10, 3), 8, 2);
+  s += rct(42, 376, 224, 86, '#f6ead0', 1.6, SEPIA, { rx: 10 });
+  s += note(154, 402, 'steering, from above', 24, 'middle');
+  s += pth('M86 432 C100 418 164 416 190 432 C164 448 100 446 86 432Z', '#a87d53', 1.8, SEPIA) + circ(136, 432, 3.4, '#6a4327', 0, 'none');
+  s += ln(86, 432, 70, 448, '#8a6038', 5);
+  s += pth('M198 432 C218 432 230 442 236 454', 'none', 2.4, SEPIA, { 'stroke-dasharray': '5 4' }) + arrowHead(236, 454, Math.atan2(12, 4), 10, 2.4);
   return s;
 }
 
@@ -473,10 +474,11 @@ function tapFloat15(c) {
 // Beside page 15: how a ship goes, stops and drifts, in three little
 // pictures of the same ship, one under another: sail up, the wind blowing
 // into it; the anchor down, dug into the seabed; and sail hanging slack,
-// carried along by the current under the water.
-function p5Vig15() {
+// carried along by the current under the water. (Polished: the words
+// under each name, and the step numbers, at 24.)
+function dv5Vig15() {
   let s = vigSheet('Go, Stop and Drift', 515, 30);
-  const rows = [[92, 'go', 'wind in the sail'], [218, 'stop', 'anchor down'], [344, 'drift', 'carried by the current']];
+  const rows = [[92, 'go', ['wind in the sail']], [218, 'stop', ['anchor down']], [344, 'drift', ['carried by', 'the current']]];
   const W = 300, WL = 70, SB = 106;
   rows.forEach(([y, word, sub], i) => {
     let p = rct(0, WL, W, 48, '#8fb8dc', 0, 'none');
@@ -495,9 +497,9 @@ function p5Vig15() {
       // a leaf on the water, carried along with the ship
       p += pth('M252 68 C258 60 270 60 276 66 C270 72 258 72 252 68Z', '#6f9a4a', 1.2, SEPIA);
     }
-    s += tag(48, y + 12, i + 1, 13) + g(`translate(78,${y})`, p);
-    s += note(398, y + 58, word, 30, 'start') + note(398, y + 86, sub, 18, 'start');
-    if (i < 2) s += arrow(48, y + 30, 48, y + 108, 1.8);
+    s += tag(46, y + 20, i + 1, 20) + g(`translate(78,${y})`, p);
+    s += note(396, y + 56, word, 32, 'start') + sub.map((t, j) => note(396, y + 86 + j * 26, t, 24, 'start')).join('');
+    if (i < 2) s += arrow(46, y + 44, 46, y + 118, 2);
   });
   return s;
 }
