@@ -4,9 +4,10 @@
 stood on 18 December 2026: 15 pages, two season pages (Spring and Summer), a
 cover and an end page.
 
-**Status:** planned, not drawn. The skeleton is in `part-6-build/` (the words,
-a sketch for every picture, and page 1 and page 3 set a little smaller so
-their second pictures fit sideways).
+**Status:** drawn, December 2026. Every page is built in `part-6-build/` and
+saved as `part-6.html`; the "As built" bullets below say where a picture
+differs from this plan. (Pages 1 and 3 are set a little smaller so their
+second pictures fit sideways.)
 
 The Google Doc wins on the words. Where this plan changes a picture note or a
 second picture, the director updates the Doc to match. Read this beside
@@ -238,6 +239,18 @@ that still differs from its neighbours.
   wheel at the top meadow, the manor small at its foot with its new flag. The
   prince stands in front holding a little sapling.
 - **Margin:** `smug`.
+- **As built:** the gold medallion with its crown, wildflower vines either
+  side. Inside, a summer afternoon: the mountain in flower (red, blue,
+  yellow and white) with the wooden track straight up its middle, a cart
+  at each end, and the great wheel on the top meadow; the manor small at
+  its foot, flying the new lord's green flag, smoke curling from its
+  chimney. In front, among the wildflowers, the prince in his cape holds a
+  little fir in its ball of soil and holds his other hand out towards the
+  mountain. The **robin** perches on the medallion's gold rim. Outside the
+  medallion, a hay bale and a grain sack with the town's wheat sheaf on the
+  left **(extra)**, and a spade and a little fir ready to plant on the
+  right **(extra)**. Tap the track: the full cart rolls up as the empty one
+  rolls down ("click, click"); they meet halfway, and roll back.
 
 **1. "He sent for cartloads of grain"**
 - **Picture:** wide. On the left, close, the prince on the manor doorstep,
@@ -260,6 +273,21 @@ that still differs from its neighbours.
   grain store" retells Part Two; this says why the prince wants grain.
 - **Taps:** a hay cart: a wisp blows off and drifts down. A horse: it shakes
   its mane, "brrr". A sack: its wheat-sheaf mark glints.
+- **As built:** as planned. A late autumn morning, the sun low on the
+  left and mist lying in the valley. The prince, in his shirtsleeves, is
+  on the manor's porch, rolling up a sleeve and looking up at the bare
+  mountain; his cape hangs on a hook on the door, Boots sits on the step
+  beside him with his tail up, and the **robin** stands on the boot
+  scraper. The road curls away to the woodcutters' tents at the mountain's
+  foot, with the line of carts on it getting smaller and smaller: grain
+  carts piled with sacks marked with the wheat sheaf, and hay carts piled
+  with bales. The nearest, piled high with sacks, is driven by the farm
+  brother, and the sawmill brother waves from beside him. Taps: the hay
+  cart loses a wisp that drifts down; the horse tosses its mane ("brrr!");
+  the big sack at the back glints. The second picture as planned: the
+  grain big and cut in half beside an ear of wheat for size, its three
+  labels, and the arrows to a loaf ("eat it") and to a grain sprouting in
+  the soil ("sow it"). Its caption is set on two lines.
 
 **2. "A wooden track with two carts on one long rope"**
 - **Picture:** from low on the slope, looking up. The new track runs from
@@ -336,6 +364,18 @@ that still differs from its neighbours.
   full. The mountain behind is still hay brown, with grey rain clouds
   gathering on top. Keep it brown, so page 6's green is a surprise.
 - **Margin:** `curl`.
+- **As built:** early spring on a soft grey morning, in the arch, with a
+  sprig of blossom and a swallow in its roundels. The mountain is still
+  brown under its hay, with grey rain clouds gathering on its top. Below
+  it, the farmer's field is turning green, its swales full of water and
+  the bushes along their banks white and pink with blossom; the farmer and
+  his wife walk along a bank to look **(extra)**. The swallows are back,
+  swooping low. In front, lambs in the next field, and the two children
+  leaning on the fence to watch them **(extra)**. The **robin** sits on a
+  fence post. Taps: the lambs skip ("baa!"); the swallows swoop down and
+  round, and back. The arch's clip (`hoursClip`, from Part Three) is the
+  same id on Spring and Summer; only one page is on screen at a time, so
+  they never clash.
 
 ### Spring: the rain, the green and the birds
 
@@ -467,6 +507,14 @@ that still differs from its neighbours.
   The slope behind is soft and out of focus. Keep the whole mountain out of
   sight, so page 9 is the reveal.
 - **Margin:** `stretch`.
+- **As built:** as planned. High summer at noon, in the arch, with a poppy
+  and the sun in its roundels, seen from low down in the long grass at the
+  mountain's foot: a skylark rising high in the blue, singing; a bumblebee
+  on a clover head; a poppy just bursting out of its bud; buttercups,
+  daisies and cornflowers all round. The slope behind is soft and out of
+  focus, and the mountain itself stays out of sight. The **robin** sits on
+  an old stump. Taps: the lark sings ("tirra-lirra!"); the bee buzzes
+  ("bzzz…"); the poppy opens wide, then folds back into its bud.
 
 ### Summer: flowers, visits and the first saplings
 
@@ -772,6 +820,21 @@ that still differs from its neighbours.
   branches stay low." (Boots sits on that branch in Part Seven.)
 - **Taps:** the sapling: the princess pats the soil. A window: a candle
   flickers. The sky: the star twinkles.
+- **As built:** autumn dusk in the manor garden. The prince and the
+  princess plant a young lime on the lawn, its leaves gone gold: she
+  kneels and holds it straight, patting the soil round it, and he firms
+  the soil with his boot; Boots sits by them. The spade stands in the heap
+  of soil left over, with the **robin** on its handle. Behind, the
+  mountain at evening, dotted with saplings, with the track and the great
+  wheel; the manor's windows are lit, smoke curls from its chimney, and
+  the first star is out. Taps: the lime (the princess pats the soil, "pat,
+  pat"); the window over the door (its candle flickers); the star (it
+  twinkles). The second picture: the lime as it was planted, with a girl
+  beside it and its low branch at her shoulder (not at a child's knee, as
+  planned), and the same tree many years later, "taller from the top" and
+  "fatter all round", with a dashed line joining the two low branches:
+  "the same branch", "it never climbs". Caption as planned, set on two
+  lines.
 
 ---
 
