@@ -227,8 +227,9 @@ function p7End() {
   s += g(`translate(${Q.x},${Q.y}) scale(${Q.k})`, longHair4(Ms, mHeadCY - Ms.H * .1 - mWaist) + sitSkirt7(Ms, { arms: { L: 'lapbook7', R: 'lapbook7' }, face: { eyes: 'open', look: -1, lookDown: true, mouth: 'smile' } }));
   const Y = LITTLEST7;
   const flip = `<g class="flipE">${g('rotate(180)', pictureBook7(28, '#5f8fcf'))}</g>`;
-  const ybook = `<g data-tap="flipE" data-px="${Q.x - 8}" data-py="${Q.y - 130}">${g(`translate(0,${f(-Y.H + Y.headR * 2.07 + Y.H * .03 + Y.H * Y.torso - 18)})`, rct(-34, -26, 68, 50, 'transparent', 0, 'none') + flip)}</g>`;
-  s += g(`translate(${Q.x - 8},${Q.y + 14}) scale(${Q.k})`, perched7(Y, { arms: { L: 'lapbook7', R: 'lapbook7' }, between: ybook, face: { eyes: 'open', lookDown: true, mouth: 'smile' } }, 6, .08));
+  const ybook = g(`translate(0,${f(-Y.H + Y.headR * 2.07 + Y.H * .03 + Y.H * Y.torso - 18)})`, flip);
+  s += `<g data-tap="flipE" data-px="${Q.x - 8}" data-py="${Q.y - 130}">${rct(Q.x - 76, Q.y - 128, 136, 146, 'transparent', 0, 'none')}` +
+    g(`translate(${Q.x - 8},${Q.y + 14}) scale(${Q.k})`, perched7(Y, { arms: { L: 'lapbook7', R: 'lapbook7' }, between: ybook, face: { eyes: 'open', lookDown: true, mouth: 'smile' } }, 6, .08)) + '</g>';
   // the low branch, and Boots along it, reading over the prince's shoulder;
   // his plan waits in his boot (tap him)
   s += lowBranch7();

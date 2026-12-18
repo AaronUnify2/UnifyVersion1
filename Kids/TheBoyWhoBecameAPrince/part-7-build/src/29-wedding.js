@@ -136,9 +136,9 @@ function p7Page4() {
   // Boots, on his hind legs with the rings on their cushion; one ring can
   // roll off (see style.css, .plinking74)
   const cushion = g('translate(0,-62)', velvetCushion(68));
-  const boots = bootsUp('carry7', { eyes: 'smug', between: cushion }) + g('translate(-10,-88)', goldRing7(8));
+  const boots = bootsUp('carry7', { eyes: 'smug', between: cushion }) + g('translate(-12,-89)', goldRing7(10));
   s += ell(B.x, B.y + 3, 40, 6, 'rgba(40,60,20,.22)', 0, 'none');
-  s += `<g data-tap="rings74" data-px="${B.x}" data-py="${B.y - 120}">${rct(B.x - 50, B.y - 130, 100, 134, 'transparent', 0, 'none')}<g transform="translate(${B.x},${B.y}) scale(${B.k})"><g class="walk74">${boots}</g><g class="ring74" style="--gy:80px">${g('translate(10,-88)', goldRing7(8))}</g></g></g>`;
+  s += `<g data-tap="rings74" data-px="${B.x}" data-py="${B.y - 120}">${rct(B.x - 50, B.y - 130, 100, 134, 'transparent', 0, 'none')}<g transform="translate(${B.x},${B.y}) scale(${B.k})"><g class="walk74">${boots}</g><g class="ring74" style="--gy:80px">${g('translate(12,-89)', goldRing7(10))}</g></g></g>`;
   // petals, waiting to drift down when everyone cheers
   const r = rng(7407), cols = ['#f6c4d2', '#ffffff', '#d2352b', '#f3d23a', '#3f6fc6'];
   let petals = '';

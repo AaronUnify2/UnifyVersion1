@@ -18,15 +18,18 @@ function devPlaces7() {
 }
 
 // The lime, grown up: Part Six's sapling (summer and autumn) beside Part
-// Seven's youngLime7, so the leaf, the greens and the bark can be checked.
-//   node tools/draw.mjs l.png 1200x700 "devLime7()" 1 out/dev.html
+// Seven's youngLime7 (page 5) and bigLime7 (the end page), so the leaf, the
+// greens and the bark can be checked.
+//   node tools/draw.mjs l.png 1600x700 "devLime7()" 1 out/dev.html
 function devLime7() {
-  let s = rct(0, 0, 1200, 700, '#f6edd6', 0, 'none') + note(600, 56, 'The lime: Part Six’s sapling, and the same tree in Part Seven', 36, 'middle');
-  s += rct(20, 90, 1160, 520, '#e4ecd4', 1.6, SEPIA);
+  let s = rct(0, 0, 1600, 700, '#f6edd6', 0, 'none') + note(800, 56, 'The lime: Part Six’s sapling, and the same tree in Part Seven', 36, 'middle');
+  s += rct(20, 90, 1560, 520, '#e4ecd4', 1.6, SEPIA);
   s += sapling6('lime', 150, 560, 170, 'summer') + note(150, 600, 'Part Six, summer', 24, 'middle');
   s += sapling6('lime', 360, 560, 170, 'autumn') + note(360, 600, 'Part Six, autumn', 24, 'middle');
   s += g('translate(620,540) scale(3)', sapling6('lime', 0, 0, 60, 'summer')) + note(620, 600, 'Part Six, close up', 24, 'middle');
-  s += g('translate(950,560)', youngLime7(460)) + note(950, 600, 'Part Seven: youngLime7', 24, 'middle');
-  s += note(600, 660, 'leaf #7aaa48 (autumn #e0c048) · bark #7a6a5a · heart leaf, sepia edge', 24, 'middle');
+  s += g('translate(950,560)', youngLime7(460)) + note(950, 600, 'youngLime7 (page 5)', 24, 'middle');
+  const L = P7_LIME_E, k = .5;
+  s += g(`translate(${f(1330 - L.x * k)},${f(560 - L.y * k)}) scale(${k})`, bigLime7()) + note(1330, 600, 'bigLime7 (the end), half size', 24, 'middle');
+  s += note(800, 660, 'leaf #7aaa48 (autumn #e0c048) · bark #7a6a5a · heart leaf, sepia edge', 24, 'middle');
   return s;
 }
