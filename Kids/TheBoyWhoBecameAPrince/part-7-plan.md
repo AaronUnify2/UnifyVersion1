@@ -4,9 +4,10 @@
 on 18 December 2026: 8 pages, a season page (Years Later), a cover and an end
 page.
 
-**Status:** planned, not drawn. The skeleton is in `part-7-build/` (the
-words, a sketch for every picture, and page 3 set a little smaller so its
-second picture fits sideways).
+**Status:** drawn, December 2026. Every page is built in `part-7-build/` and
+saved as `part-7.html`; where a picture differs from this plan, its note in
+`part-7-build/src/90-pages.js` describes it as built. (Page 3 is set a little
+smaller so its second picture fits sideways.)
 
 The Google Doc wins on the words. Where this plan changes a picture note or a
 second picture, the director updates the Doc to match. Read it after
