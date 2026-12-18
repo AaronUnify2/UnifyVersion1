@@ -22,7 +22,7 @@ the **standard for second pictures**.
 
 ## 2. What Aaron decided (18 December 2026)
 
-- **Ownership.** The session "Part one/ part 5" is finishing Part Five
+- **Ownership (at the start).** The session "Part one/ part 5" was finishing Part Five
   (pages 26 and 27, the cover and the end page). Until it is done, nobody
   here edits `part-1.html`, `part-5.html` or anything in `part-5-build/`.
   Reading them is fine. After it finishes, this session owns the whole book.
@@ -47,6 +47,36 @@ the **standard for second pictures**.
   and Seven are built, the picture notes in the Doc are updated to match,
   with a dated "What changed" line. **Never change the story words** unless
   Aaron asks. Only the director edits the Doc.
+
+### After the check-in (18 December 2026)
+
+- **Part Five is finished and merged** (cover, pages 26–27, end page).
+  This session now owns every part, `part-1.html` and `part-5-build/`
+  included. Boots's margin in Part Five is still a paw-print placeholder.
+- **Layout: option C.** On a sideways tablet the picture and the second
+  picture sit side by side, with the words in a band across the bottom.
+  Phones, and phones held sideways, keep today's layout.
+- **Print: A4 portrait plus 3 mm bleed** for now (the size is one setting).
+  The PDF a print shop gets is **300 dpi page images**, one per page. Print
+  type is Palatino-style (TeX Gyre Pagella, embedded); the tablet keeps the
+  fonts it has.
+- **Second pictures.** Aaron took 9 of the 11 replacements offered against
+  his earlier choices: 2-13, 2-14, 2-17, 2-29, 2-31, 2-33, 2-36, 2-end and
+  4-11. He keeps his own two, **polished**: Part Four page 22 (the balance
+  tipped to "clever", with a dashed "help" in the empty pan) and page 24 (the
+  staircase with the ogre's broken step).
+- **Part One: replace all three** proposed (1-6, 1-19, 1-35).
+- **A wider idea bank.** Aaron asked for more kinds of real-world idea:
+  **cooking, contract law (a deal: when the king and the prince make one),
+  collecting eggs, and much more**. Don't let any one subject crowd the
+  book: there are already many cat facts and fish facts.
+- **Parts Six and Seven extras, all four accepted:** a wooden turkey on
+  wheels (Part 7 page 5); Boots's crown paid off (the king gives the prince
+  a slim gold circlet at the wedding, and Boots ticks "crown" on the last
+  page); the 15 second pictures swapped as planned; the new lord's flag
+  (green, with a gold sapling).
+- **Aaron welcomes suggestions**, even against things he has decided. Offer
+  them; don't just carry out.
 
 Earlier decisions still stand (see `part-4-build/HANDOVER.md` section 3 and
 the "Aaron's answers" sections of `part-4-plan.md` and `part-5-plan.md`):
@@ -137,8 +167,8 @@ published).
 
 ## 6. Who touches what
 
-- **Never edit** `part-1.html`, `part-5.html` or `part-5-build/` until the
-  director says the Part Five session has finished.
+- The Part Five session has finished: every part can now be assigned. Part
+  Five is built from `part-5-build/src/`; never edit `part-5.html` by hand.
 - **One helper per file at a time.** The parts are big single files. The
   director says which helper owns which file.
 - **Helpers do not commit or push.** They write files and report what they
