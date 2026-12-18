@@ -26,7 +26,8 @@ function chunks(code) {
 }
 const ids = code => { const s = new Set(); walk.full(acorn.parse(code, { ecmaVersion: 2022 }), x => { if (x.type === 'Identifier') s.add(x.name); }); return s; };
 
-const p3 = new Set(chunks(scriptOf(path.join(HERE, '..', '..', 'part-3.html'))).flatMap(c => c.names));
+// BOOK_DIR, as in build.mjs, reads Part Three from a frozen copy.
+const p3 = new Set(chunks(scriptOf(path.join(process.env.BOOK_DIR || path.join(HERE, '..', '..'), 'part-3.html'))).flatMap(c => c.names));
 const p4 = chunks(scriptOf(file)), by = new Map(p4.flatMap(c => c.names.map(n => [n, c])));
 const take = new Set(), todo = [...want];
 for (const n of want) if (!by.has(n)) throw new Error('Part Four has no ' + n);

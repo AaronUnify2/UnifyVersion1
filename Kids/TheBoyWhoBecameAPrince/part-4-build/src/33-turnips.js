@@ -103,27 +103,37 @@ function tapSplat45(c) {
   c.sparks(230, 270, 14, ['#8a6438', '#7a5632', '#a07a4a'], 120);
 }
 
-// Page 5's second picture: the same young man twice, drawn exactly the same
-// way, muddy and then a prince. In between, the three things the robbers can
-// see now that they couldn't see before.
-function p4Vig5() {
+
+// Page 5, beside the words, polished: the same young man twice, drawn exactly
+// the same way. On the bridge he was muddy, alone, and nobody knew who he was.
+// Now he wears a velvet cape, stands beside the king, and people speak well of
+// him. Each change is a thing you can see, and the three are spelt out below.
+// What people say about him, as a little cloud over his head.
+function dv4Bubble(x, y, inner) {
+  let s = '';
+  for (const [dx, dy, r] of [[-22, 4, 17], [-8, -12, 19], [14, -10, 18], [24, 6, 16], [2, 14, 18]]) s += circ(x + dx, y + dy, r + 2.4, SEPIA, 0, 'none');
+  for (const [dx, dy, r] of [[-22, 4, 17], [-8, -12, 19], [14, -10, 18], [24, 6, 16], [2, 14, 18]]) s += circ(x + dx, y + dy, r, '#fffaf0', 0, 'none');
+  return s + circ(x + 2, y + 1, 22, '#fffaf0', 0, 'none') + g(`translate(${x},${y})`, inner);
+}
+function dv4SameMan() {
   let s = vigSheet('The Same Young Man', 405, 30);
-  const dash = { 'stroke-dasharray': '7 7' }, pose = { arms: { L: 'down', R: 'down' } };
-  // on the left, alone on the muddy bridge; on the right, beside the king
-  s += ell(130, 290, 74, 11, '#8a6438', 1.8, '#5a3c22') + g('translate(130,288) scale(.84)', person(MUDMAN, Object.assign({ face: { eyes: 'wide', brows: 'normal', mouth: 'smile' } }, pose)));
-  s += ell(464, 290, 104, 10, 'rgba(90,60,30,.18)', 0, 'none') + g('translate(512,288) scale(.8)', person(KING, { face: { eyes: 'open', brows: 'normal', mouth: 'smile' }, arms: { L: 'down', R: 'down' } }));
-  s += g('translate(436,288) scale(.84)', person(PRINCE, Object.assign({ face: { eyes: 'wide', brows: 'normal', mouth: 'smile' } }, pose)));
-  s += note(285, 208, '=', 76, 'middle');
-  // the three things, down the middle: missing on the left, there on the right
-  const rows = [[324, 'clothes', g('scale(.4) translate(0,-2)', pth('M-28 -50 C-60 10 -66 30 -76 52 Q0 66 76 52 C66 30 60 10 28 -50Z', '#a3243a', 4) + pth('M-72 46 Q0 60 72 46', 'none', 8, GOLD) + circ(-20, -44, 9, GOLD, 3) + circ(20, -44, 9, GOLD, 3))],
-    [380, 'company', g('translate(0,5) scale(.62)', head(KING, 0, 0, 24, { eyes: 'open', brows: 'normal', mouth: 'smile' }))],
-    [436, 'good name', g('scale(.94)', rct(-15, -20, 30, 40, '#fffaf0', 1.8, SEPIA, { rx: 3 }) + pth('M-10 -11 l3 4 l5 -8 M-10 1 l3 4 l5 -8 M-10 13 l3 4 l5 -8', 'none', 2.8, '#3f7a3a') + pth('M2 -10 h9 M2 2 h9 M2 14 h9', 'none', 2, SEPIA))]];
-  for (const [y, label, pic] of rows) {
-    const yy = y + 4;
-    s += ln(166, yy, 206, yy, SEPIA, 1.4, { opacity: .5, 'stroke-dasharray': '3 5' }) + ln(366, yy, 400, yy, SEPIA, 1.4, { opacity: .5, 'stroke-dasharray': '3 5' });
-    s += circ(130, yy, 25, 'none', 2.2, SEPIA, dash) + circ(438, yy, 26, '#fbf3df', 2.2, SEPIA) + `<clipPath id="v45${y}"><circle cx="438" cy="${yy}" r="25"/></clipPath><g clip-path="url(#v45${y})">${g(`translate(438,${yy})`, pic)}</g>` + note(286, yy + 8, label, 26, 'middle');
-  }
-  return s;
+  const pose = { arms: { L: 'down', R: 'down' } }, gy = 296;
+  // on the left, alone on the muddy bridge
+  s += rct(40, gy - 2, 180, 14, '#8a6438', 2.4, SEPIA) + pth(`M70 ${gy + 12} v10 M190 ${gy + 12} v10`, 'none', 5, SEPIA) + ell(130, gy, 52, 8, '#6b4a2a', 0, 'none', { opacity: .5 });
+  s += g(`translate(130,${gy}) scale(.78)`, person(MUDMAN, Object.assign({ face: { eyes: 'wide', brows: 'normal', mouth: 'small' } }, pose)));
+  s += dv4Bubble(70, 118, bigMark(0, 15, '?', 42));
+  // on the right, beside the king, in his cape
+  s += ell(470, gy, 112, 10, 'rgba(90,60,30,.18)', 0, 'none') + g(`translate(520,${gy}) scale(.74)`, person(KING, { face: { eyes: 'open', brows: 'normal', mouth: 'smile' }, arms: { L: 'down', R: 'down' } }));
+  s += g(`translate(432,${gy}) scale(.78)`, person(PRINCE, Object.assign({ face: { eyes: 'wide', brows: 'normal', mouth: 'smile' } }, pose)));
+  s += dv4Bubble(356, 118, star4(0, 0, 19, GOLD, { stroke: '#7a5a12', 'stroke-width': 2 }));
+  s += note(276, 222, '=', 80, 'middle');
+  // what the robbers could see then, and what they can see now
+  const rows = [['muddy', 'a velvet cape'], ['all alone', 'beside the king'], ['a stranger', 'a good name']];
+  rows.forEach(([a, b], i) => {
+    const y = 360 + i * 36;
+    s += note(252, y, a, 25, 'end') + straightArrow4(266, y - 8, 318, y - 8, 4) + note(330, y, b, 25);
+  });
+  return s + note(300, 472, 'The same young man, seen differently.', 24, 'middle');
 }
 
 /* ---------- page 6 ---------- */

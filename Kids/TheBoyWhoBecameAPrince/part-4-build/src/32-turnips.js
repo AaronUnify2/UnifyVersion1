@@ -126,10 +126,8 @@ function bushel4() {
 
 /* ---------- the farmer's night, as a clock (pages 3 and 7) ---------- */
 // The farmhouse clock's face from Part One, page 3, with the night laid out
-// on it from bedtime (8) round to morning (6). Dark where he is asleep,
-// candle-bright where he is up again. broken: page 3, up twice in the night;
-// otherwise page 7, asleep all the way round. It is at the same place and
-// size on both pages. No hands: it shows a whole night, not a time.
+// on it (dv4NightClock, below). These are the farmer in it: tucked up in bed,
+// and up again with his candle.
 function inBed4(zz) {
   // the farmer tucked up, seen from the side: pillow left, feet right
   let s = rct(-54, -34, 8, 48, '#8a6038', 2) + rct(48, -12, 8, 26, '#8a6038', 2) + rct(-50, 0, 102, 10, '#a87a4a', 2);
@@ -142,35 +140,51 @@ function upAgain4() {
   const c = g('translate(2,0) scale(1.35)', candle(0, -2));
   return circ(22, -34, 46, 'url(#glowWarm)', 0, 'none') + g('translate(-4,48) scale(.44)', fineLines(person(TURNIP_FARMER, { face: { eyes: 'open', look: 1, brows: 'worried', mouth: 'frown' }, arms: { L: 'hip', R: 'hammer' }, held: { R: g('scale(1.5)', c) } }), 1));
 }
-function nightClock4(title, seed, broken) {
+// Pages 3 and 7, beside the words, polished: the farmer's night as a real
+// count. His clock face again, and the night from nine to six, which fills it
+// exactly: nine hours, each one marked off. The hours he is asleep are dark,
+// with z's; the hours he is up again, chasing robbers with his candle, are
+// candle-yellow. sleep: nine true or false, one for each hour from nine.
+function dv4NightClock(title, seed, sleep, caption) {
   let s = vigSheet(title, seed, 30);
-  const cx = 300, cy = 284, R = 186, r1 = 150, at = (h, d) => [cx + Math.sin(h / 6 * Math.PI) * d, cy - Math.cos(h / 6 * Math.PI) * d];
-  const wedge = (h0, h1, fill) => { const a = at(h0, r1), b = at(h1, r1); return pth(`M${cx} ${cy} L${f(a[0])} ${f(a[1])} A${r1} ${r1} 0 ${h1 - h0 > 6 ? 1 : 0} 1 ${f(b[0])} ${f(b[1])}Z`, fill, 1.8, SEPIA); };
+  const cx = 300, cy = 256, R = 156, r1 = 124, at = (h, d) => [cx + Math.sin(h / 6 * Math.PI) * d, cy - Math.cos(h / 6 * Math.PI) * d];
+  const wedge = (h0, h1, fill) => { const a = at(h0, r1), b = at(h1, r1); return pth(`M${cx} ${cy} L${f(a[0])} ${f(a[1])} A${r1} ${r1} 0 ${h1 - h0 > 6 ? 1 : 0} 1 ${f(b[0])} ${f(b[1])}Z`, fill, 2.4, SEPIA); };
+  const N = '#2c3f6b', C = '#f2c568';
   // the clock's face, as in the farmhouse
-  s += circ(cx, cy, R, '#c9962e', 2.6, SEPIA) + circ(cx, cy, R - 9, '#f7edd3', 2, SEPIA);
-  for (let i = 0; i < 60; i++) { const p = at(i / 5, 170), q = at(i / 5, i % 5 ? 170 : 160); if (i % 15) s += i % 5 ? circ(p[0], p[1], 1.5, SEPIA, 0, 'none') : ln(p[0], p[1], q[0], q[1], SEPIA, 3); }
-  for (const h of [12, 3, 6, 9]) { const p = at(h, 163); s += `<text x="${f(p[0])}" y="${f(p[1] + 9)}" font-family="Georgia,'Palatino Linotype',serif" font-size="26" fill="${SEPIA}" text-anchor="middle">${h}</text>`; }
-  // the night, from 8 round to 6, and the day in between
-  s += wedge(6, 8, '#f7d98a');
-  const N = '#2c3f6b', C = '#f2c568', parts = [[8, 10.5, 0], [10.5, 13, 1], [13, 15.5, 0], [15.5, 18, 1]];
-  if (broken) for (const [a, b, up] of parts) s += wedge(a, b, up ? C : N); else s += wedge(8, 18, N);
-  const r = rng(43), star = (h, d) => { const p = at(h, d); return star4(p[0], p[1], 5 + r() * 3, '#ffe9a8', { 'stroke-width': .6 }); };
-  for (const [h, d] of broken ? [[8.35, 128], [9.6, 138], [10.1, 60], [13.3, 132], [14.3, 138], [15.2, 130]] : [[8.35, 128], [9.6, 138], [10.7, 132], [12, 138], [13.2, 132], [14.4, 138], [16, 134], [17.4, 128]]) s += star(h, d);
-  // what he is doing, all through the night
-  const spot = { 0: [[9.25, 96, -4, 14], [14.25, 96, 0, 14]], 1: [[11.75, 84, -4, 2], [16.75, 98, 2, 0]] };
-  if (broken) {
-    for (const [h, d, dx, dy] of spot[0]) { const p = at(h, d); s += g(`translate(${f(p[0] + dx)},${f(p[1] + dy)}) scale(.92)`, inBed4(true)); }
-    for (const [h, d, dx, dy] of spot[1]) { const p = at(h, d); s += g(`translate(${f(p[0] + dx)},${f(p[1] + dy)})`, upAgain4()); }
-  } else for (const h of [9.25, 11.75, 14.25, 16.75]) { const p = at(h, 96); s += g(`translate(${f(p[0])},${f(p[1] + 14)}) scale(.92)`, inBed4(true)); }
-  s += circ(cx, cy, 9, GOLD, 2, SEPIA);
-  // the moon at bedtime and the sun in the morning
-  s += g('translate(74,336)', pth('M4 -20 A20 20 0 1 0 18 8 A16 16 0 1 1 4 -20Z', '#f2d060', 2, SEPIA)) + note(78, 392, 'bedtime', 25, 'middle');
-  let rays = ''; for (let i = 0; i < 10; i++) rays += ln(Math.cos(i * Math.PI / 5) * 17, Math.sin(i * Math.PI / 5) * 17, Math.cos(i * Math.PI / 5) * 25, Math.sin(i * Math.PI / 5) * 25, '#d08a1e', 3);
-  s += g(`translate(${f(at(7, 98)[0])},${f(at(7, 98)[1])}) scale(1.3)`, rays + circ(0, 0, 13, '#f7c948', 2, SEPIA)) + note(470, 466, 'morning', 25, 'middle') + pth('M418 462 Q366 478 312 462', 'none', 2, SEPIA, { 'stroke-dasharray': '4 5' });
-  return s;
+  s += circ(cx, cy, R, '#c9962e', 3, SEPIA) + circ(cx, cy, R - 10, '#f7edd3', 2.4, SEPIA);
+  // the day, from six round to nine, plain, with the sun in it
+  s += wedge(6, 9, '#fbeec4');
+  // the nine hours of night, one wedge each, run together where they match
+  let h = 9;
+  while (h < 18) { let e = h + 1; while (e < 18 && sleep[e - 9] === sleep[h - 9]) e++; s += wedge(h, e, sleep[h - 9] ? N : C); h = e; }
+  for (let k = 10; k < 18; k++) { const p = at(k, r1); s += ln(cx, cy, p[0], p[1], sleep[k - 9] && sleep[k - 10] ? '#7d8fb8' : SEPIA, sleep[k - 9] && sleep[k - 10] ? 1.6 : 2.4); }
+  // the hours round the edge, with a tick for every one
+  for (let i = 0; i < 12; i++) { const p = at(i, r1 + 4), q = at(i, r1 + 14); s += ln(p[0], p[1], q[0], q[1], SEPIA, 3.4); }
+  for (const k of [12, 3, 6, 9]) { const p = at(k, r1 + 4); s += circ(p[0], p[1], 15, '#f7edd3', 0, 'none') + `<text x="${f(p[0])}" y="${f(p[1] + 9)}" font-family="Georgia,'Palatino Linotype',serif" font-size="26" fill="${SEPIA}" text-anchor="middle">${k}</text>`; }
+  // what he is doing in each part of the night: up again first, so that
+  // the sleeping ones are drawn over the candle's glow
+  const r = rng(seed), runs = [];
+  for (let h = 9; h < 18;) { let e = h + 1; while (e < 18 && sleep[e - 9] === sleep[h - 9]) e++; runs.push([h, e, sleep[h - 9]]); h = e; }
+  for (const [h, e, z] of runs) if (!z) for (let k = h + 1; k < e; k += 2) { const p = at(k, 80); s += g(`translate(${f(p[0] - 4)},${f(p[1] - 6)}) scale(.7)`, upAgain4()); }
+  for (const [h, e, z] of runs) if (z) {
+    for (let k = h; k < e; k++) { const p = at(k + .2 + r() * .6, 112 - r() * 12); s += star4(p[0], p[1], 5 + r() * 2, '#ffe9a8', { 'stroke-width': .6 }); }
+    if (e - h >= 3) for (let k = h + 1.5; k < e; k += 3) { const p = at(k, 78); s += g(`translate(${f(p[0])},${f(p[1] + 14)}) scale(.86)`, inBed4(true)); }
+    else for (let k = h + .5; k < e; k++) { const p = at(k, 86); s += g(`translate(${f(p[0])},${f(p[1] + 4)}) scale(.5)`, head(TURNIP_FARMER, 0, 0, 26, { eyes: 'closed', brows: 'normal', mouth: 'smile' })) + note(p[0] + 12, p[1] - 14, 'z', 26).replace(SEPIA, '#fff3c8'); }
+  }
+  s += circ(cx, cy, 10, GOLD, 2.4, SEPIA);
+  let rays = ''; for (let i = 0; i < 10; i++) rays += ln(Math.cos(i * Math.PI / 5) * 15, Math.sin(i * Math.PI / 5) * 15, Math.cos(i * Math.PI / 5) * 22, Math.sin(i * Math.PI / 5) * 22, '#d08a1e', 3);
+  const sun = at(7.5, 76); s += g(`translate(${f(sun[0])},${f(sun[1])})`, rays + circ(0, 0, 12, '#f7c948', 2, SEPIA));
+  // bedtime at nine, morning at six
+  s += g('translate(82,214)', pth('M4 -20 A20 20 0 1 0 18 8 A16 16 0 1 1 4 -20Z', '#f2d060', 2.4, SEPIA)) + note(86, 268, 'bedtime', 25, 'middle') + pth('M118 258 Q132 258 140 256', 'none', 2.2, SEPIA);
+  s += note(420, 436, 'morning', 25, 'middle') + pth('M372 428 Q340 426 318 412', 'none', 2.2, SEPIA, { 'stroke-dasharray': '4 5' });
+  // how many hours of each
+  const slept = sleep.filter(Boolean).length;
+  s += rct(476, 132, 30, 30, N, 2.2, SEPIA, { rx: 5 }) + note(514, 156, slept === 9 ? 'all 9' : slept, 30) + note(476, 192, 'asleep', 24);
+  if (slept < 9) s += rct(476, 262, 30, 30, C, 2.2, SEPIA, { rx: 5 }) + note(514, 286, 9 - slept, 30) + note(476, 322, 'awake', 24);
+  return s + note(300, 474, caption, 24, 'middle');
 }
-function p4Vig3() {
-  return nightClock4('The Farmer’s Night', 403, true);
+function dv4Night3() {
+  return dv4NightClock('The Farmer’s Night', 403, [true, false, false, true, false, false, true, false, false], 'Nine hours of night, but only three asleep.');
 }
 
 /* ---------- page 4 ---------- */

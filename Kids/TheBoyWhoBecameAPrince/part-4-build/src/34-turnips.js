@@ -146,7 +146,8 @@ function tapFox47(c) {
   c.once(c.el, 'sneaking47', 3000);
   c.pop(1090, 600, 'tiptoe, tiptoe…', 26);
 }
-// Page 7's second picture: page 3's clock again, and not one waking.
-function p4Vig7() {
-  return nightClock4('The Farmer’s Night', 407, false);
+// Page 7, beside the words, polished: page 3's clock again, and all nine
+// hours of the night asleep.
+function dv4Night7() {
+  return dv4NightClock('The Farmer’s Night', 407, [true, true, true, true, true, true, true, true, true], 'Nine hours of night, and all nine asleep.');
 }

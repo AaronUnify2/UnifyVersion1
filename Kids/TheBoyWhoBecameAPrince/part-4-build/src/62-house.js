@@ -256,16 +256,35 @@ function tapRead424(c) {
   c.once(c.el, 'winking', 900);
   c.pop(380, 440, 'trees… rain…', 36);
 }
-// Page 24, beside the words: the same staircase, with a step fallen out of it.
-// The king's golden chain comes down as far as the gap, and stops.
-function p4Vig24() {
-  const third = (x, y) => {
-    let s = '';
-    // what is left of his step
-    for (const [a, b, w, h, q] of [[326, 440, 34, 24, -14], [372, 446, 44, 20, 8], [400, 428, 26, 22, 30], [346, 420, 24, 18, 40]]) s += g(`translate(${a},${b}) rotate(${q})`, rct(-w / 2, -h / 2, w, h, '#d8caa6', 2, SEPIA));
-    s += pth('M318 414 l-8 -10 M402 402 l8 -12 M360 404 l0 -14', 'none', 2, SEPIA);
-    return s + g(`translate(${x - 4},348) scale(.5)`, ogreHead({ eyes: 'smug', mouth: 'boast', tilt: -4 }));
-  };
-  const chain = goldChain4([[432, 198], [408, 216], [394, 240], [390, 270]], .95) + g('translate(388,288) rotate(84)', pth('M-9 0 a9 6 0 0 1 14 -5 M-9 2 a9 6 0 0 0 10 4', 'none', 5.4, '#7a5a12') + pth('M-9 0 a9 6 0 0 1 14 -5 M-9 2 a9 6 0 0 0 10 4', 'none', 2.8, '#f0c94e'));
-  return p4Staircase('The Broken Step', 424, { third, broken: true, extra: chain });
+// Page 24, beside the words, polished for a sideways tablet: Part Two's
+// staircase again, bigger and bolder, with the ogre's step fallen out of it.
+// The king knows the answer, and his golden chain of help comes down as far as
+// the gap, and stops. Below the gap, the farmer and the miller go grey: their
+// questions can't get up, and the help can't get down. (Aaron's idea.)
+function dv4BrokenStep() {
+  let s = vigSheet('The Broken Step', 424, 30);
+  const B = 444, run = 125, x0 = 40, tops = [392, 330, 268, 206], xs = [0, 1, 2, 3].map(i => x0 + i * run);
+  // the king's step, whole; the farmer's and the miller's, grey, broken off
+  s += pth(`M${xs[3] + 6} ${tops[3]} L560 ${tops[3]} L560 ${B} L${xs[3] - 4} ${B} L${xs[3] + 8} ${B - 26} L${xs[3] - 6} ${B - 52} L${xs[3] + 8} ${B - 84} L${xs[3] - 8} ${B - 116} L${xs[3] + 10} ${B - 150} L${xs[3] - 4} ${B - 182} L${xs[3] + 8} ${B - 206}Z`, '#eadcb8', 3, SEPIA);
+  s += pth(`M${x0} ${B} L${x0} ${tops[0]} L${xs[1]} ${tops[0]} L${xs[1]} ${tops[1]} L${xs[2] - 6} ${tops[1]} L${xs[2] + 6} ${tops[1] + 20} L${xs[2] - 8} ${tops[1] + 44} L${xs[2] + 8} ${tops[1] + 70} L${xs[2] - 6} ${tops[1] + 92} L${xs[2] + 6} ${B}Z`, '#cfcac0', 3, SEPIA);
+  // the rubble of the ogre's step, and two stones still falling
+  for (const [x, y, w, h, q] of [[316, 430, 44, 26, -12], [366, 433, 54, 22, 6], [398, 424, 28, 20, -26], [312, 392, 22, 16, 24], [404, 378, 18, 14, -30]]) s += g(`translate(${x},${y}) rotate(${q})`, rct(-w / 2, -h / 2, w, h, '#d8caa6', 2.6, SEPIA));
+  s += pth('M310 374 l-6 -12 M410 362 l6 -12', 'none', 2.6, SEPIA);
+  // the farmer and the miller, asking, in grey
+  let grey = '';
+  [[FARMWIFE, 'the farmer'], [MILLER, 'the miller']].forEach(([sp, name], i) => {
+    const x = xs[i] + run / 2, top = tops[i];
+    grey += head(sp, x, top - 44, 32, { eyes: 'open', brows: 'worried', mouth: 'small' }) + note(x, top + 36, name, 26, 'middle');
+    const ax = x + 36, ay = top - 90, bx = x + 100, by = top - 132;
+    grey += pth(`M${ax} ${ay} Q${ax + 24} ${by - 16} ${bx} ${by}`, 'none', 3, SEPIA, { 'stroke-dasharray': '5 7' }) + pth(`M${bx - 12} ${by - 8} L${bx} ${by} L${bx - 13} ${by + 6}`, 'none', 3, SEPIA) + bigMark(ax + 14, ay - 20, '?', 36);
+  });
+  s += g('', grey, { opacity: .5 });
+  // the ogre, where his step should be, very pleased with himself
+  s += g('translate(346,328) scale(.46)', ogreHead({ eyes: 'smug', mouth: 'boast', tilt: -4 })) + haloNote(300, 410, 'the ogre', 26);
+  // the king, who knows; and his golden chain, down to the gap and no further
+  const kx = xs[3] + 70;
+  s += head(KING, kx, tops[3] - 66, 32, { eyes: 'open', mouth: 'grin' }) + note(kx, tops[3] + 40, 'the king', 26, 'middle') + bigMark(kx + 60, tops[3] - 76, '!', 56);
+  s += goldChain4([[xs[3] + 30, tops[3] - 2], [xs[3] + 8, tops[3] + 14], [xs[3] - 6, tops[3] + 38], [xs[3] - 10, tops[3] + 62]], 1.35);
+  s += g(`translate(${xs[3] - 10},${tops[3] + 80}) rotate(84) scale(1.35)`, pth('M-9 0 a9 6 0 0 1 14 -5 M-9 2 a9 6 0 0 0 10 4', 'none', 5.4, '#7a5a12') + pth('M-9 0 a9 6 0 0 1 14 -5 M-9 2 a9 6 0 0 0 10 4', 'none', 2.8, '#f0c94e'));
+  return s + note(300, 474, 'The king’s help stops at the broken step.', 24, 'middle');
 }

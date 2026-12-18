@@ -356,11 +356,30 @@ function tapAsk422(c) {
   c.once(c.el, 'winking', 900);
   c.pop(420, 500, 'where is he?', 34);
 }
-// Page 22, beside the words: page 6's balance again, tipped right over.
-// Everything clever in one pan, and nothing at all in the other, where there
-// ought to have been some help.
-function p4Vig22() {
-  const books = g('translate(0,4) scale(1.02)', unopenedBooks({ n: 6, noLetter: true }));
-  const help = rct(-56, -62, 112, 60, 'none', 3, '#8a6a3c', { rx: 10, 'stroke-dasharray': '9 7' }) + note(0, -22, 'help', 32, 'middle');
-  return p4Balance('Clever and Strong', 422, { left: books, right: help, labels: ['clever', 'strong'], tip: -15 });
+// Page 22, beside the words, polished for a sideways tablet: page 6's balance
+// again, drawn bigger and bolder, and tipped right over to "clever". The old
+// lord's books fill that pan; the "strong" pan is empty but for a dashed
+// "help", where there ought to have been some. (Aaron's idea.)
+function dv4CleverBalance() {
+  let s = vigSheet('Clever and Strong', 422, 30);
+  const px = 300, py = 146, L = 160, hang = 168, w = 108, tip = -14, a = tip * Math.PI / 180;
+  const pan = (side, inner) => {
+    const x = px + side * L * Math.cos(a), y = py + side * L * Math.sin(a), b = y + hang;
+    return pth(`M${f(x)} ${f(y + 8)} L${f(x - w + 10)} ${f(b)} M${f(x)} ${f(y + 8)} L${f(x + w - 10)} ${f(b)}`, 'none', 3, SEPIA) + g(`translate(${f(x)},${f(b)})`, inner) +
+      pth(`M${f(x - w)} ${f(b)} Q${f(x)} ${f(b + 60)} ${f(x + w)} ${f(b)}Z`, '#c9b48a', 3, SEPIA) + hatchFill(`M${f(x)} ${f(b)} L${f(x + w)} ${f(b)} Q${f(x + 56)} ${f(b + 30)} ${f(x)} ${f(b + 29)}Z`, 'hatch', .5);
+  };
+  // the post and its foot
+  s += pth(`M${px - 80} 440 L${px + 80} 440 L${px + 58} 414 L${px - 58} 414Z`, WOOD, 3, SEPIA) + rct(px - 12, py, 24, 268, '#b0844f', 3, SEPIA) + hatchFill(`M${px} ${py} h12 v268 h-12Z`, 'hatch', .5);
+  // clever: the old lord's books, a whole pile of them
+  const books = g('translate(0,4) scale(1.1)', unopenedBooks({ n: 6, noLetter: true }));
+  // strong: nothing there at all, only where help should have been
+  const help = rct(-66, -78, 132, 72, 'rgba(255,250,236,.55)', 4, '#8a6a3c', { rx: 12, 'stroke-dasharray': '12 8' }) + note(0, -30, 'help', 40, 'middle');
+  s += pan(-1, books) + pan(1, help);
+  // the beam, tipped, with its pointer leaning towards "clever"
+  s += g(`translate(${px},${py}) rotate(${tip})`, rct(-L - 14, -9, L * 2 + 28, 18, '#8a6038', 3, SEPIA, { rx: 6 }) + circ(-L, 0, 7.5, '#6d777e', 2, SEPIA) + circ(L, 0, 7.5, '#6d777e', 2, SEPIA) + pth('M-11 -8 L0 -46 L11 -8Z', '#9e2b2f', 2.4, SEPIA) + circ(0, 0, 10, GOLD, 2.4, SEPIA));
+  s += pth(`M${px - 40} ${py - 38} Q${px} ${py - 62} ${px + 40} ${py - 38}`, 'none', 2.4, SEPIA) + ln(px, py - 56, px, py - 46, SEPIA, 3);
+  // what each pan holds
+  const lx = px - L * Math.cos(a), ly = py - L * Math.sin(a) + hang, rx = px + L * Math.cos(a), ry = py + L * Math.sin(a) + hang;
+  s += note(lx, ly + 62, 'clever', 32, 'middle') + note(rx, ry + 64, 'strong', 32, 'middle');
+  return s + note(300, 472, 'Help could have filled the empty pan.', 24, 'middle');
 }

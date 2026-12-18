@@ -30,6 +30,14 @@ tools are adapted from Part Four's (`part-4-build/`, on the `part-4` branch).
   ```
 
   Then copy `out/part-5.html` to `../part-5.html`.
+
+  While other parts are being edited, `BOOK_DIR` points the build (and
+  `tools/borrow4.mjs`) at a frozen copy of `part-1.html` to `part-4.html`
+  instead of the book's folder, e.g. one made with `git show`:
+
+  ```
+  BOOK_DIR=/some/frozen/folder BUILD_TOOLS=/some/tools/folder node build.mjs
+  ```
 - `tools/check.mjs`: turns every page at seven screen sizes and measures the
   second pictures.
 - `tools/shot.mjs`: a picture of one page of the book, exactly as it is seen.

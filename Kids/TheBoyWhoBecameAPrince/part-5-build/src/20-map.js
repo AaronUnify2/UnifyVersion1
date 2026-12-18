@@ -485,25 +485,157 @@ function p5Vig3() {
 function p5Vig5() {
   return vigSheet('Everyone Wants the Store', 505, 30) + p5KingdomMap(1);
 }
-// Beside page 12: the walls round the town, farms all round them, and the
-// first lords' and ladies' houses out on the hills, each joined to the
-// town by a thin golden chain: the golden chain beginning.
-function p5Vig12() {
-  return vigSheet('The Golden Chain Begins', 512, 30) + p5KingdomMap(2);
-}
-// Beside page 19: the tower in the middle of the walls, the Great Lake
-// where the quarry was, and farms and lords' and ladies' houses all the
-// way to the mountains. It now matches Part Two's map.
-function p5Vig19() {
-  return vigSheet('The Tower at the Centre', 519, 30) + p5KingdomMap(3);
-}
-// Beside page 21: the golden chain everywhere: every farm to a wise
-// neighbour, every neighbour to a lord's or lady's house, and every house
-// to the king's tower, with questions going up and answers coming down.
+// The first golden chain map, kept as it was because Part Seven borrows it
+// (page 21 now uses dv5Vig21, below).
 function p5Vig21() {
   return vigSheet('The Golden Chain', 521, 30) + p5KingdomMap(4);
 }
 // Beside page 26: the golden chain again, with the old lord's link mended.
 function p5Vig26() {
   return vigSheet('The Chain Mended', 526, 30) + p5KingdomMap(5);
+}
+
+/* ---------- pages 12, 19 and 21, polished ----------
+   The same growing map, with fewer names and bigger ones (24 or more), so
+   it reads at a glance on a small screen. p5KingdomMap draws each stage
+   with its own small names, and Part Seven borrows it, so it is left as it
+   was: dv5MapBody below is the same drawing without the names, and each
+   page puts on its own. Page 21's golden chain is also bolder, with fewer
+   wise neighbours, and one question and one answer on the move. */
+
+// The map at a stage (2 to 4), the same as p5KingdomMap draws it, but
+// without the names, and with page 21's bolder golden chain.
+function dv5MapBody(stage) {
+  const at = n => stage === n;
+  let s = `<clipPath id="dv5mapclip"><rect x="${P5M.x}" y="${P5M.y}" width="520" height="${f(800 * P5M.k)}"/></clipPath><g clip-path="url(#dv5mapclip)">`;
+  // the land, there from the start, and the first people's huts by the river
+  s += p5MapForest(false) + p5MapHills(false) + p5MapMountains(false) + p5MapRiver(false, stage < 3);
+  for (const [x, y] of [[704, 468], [730, 500], [708, 532]]) s += p5MapHut(...p5M(x, y), false, .9);
+  if (stage >= 3) {
+    // the Great Lake, filling the old quarry: the river now runs out of it
+    s += pth(smooth(p5LakeShore(), true), p5Ink(at(3), '#6a9fd0'), 2, SEPIA);
+    for (const [x, y] of [[640, 690], [700, 706], [676, 674], [724, 684]]) {
+      const [rx, ry] = p5M(x, y);
+      s += pth(`M${f(rx - 6)} ${f(ry)} q3 -2 6 0 q3 2 6 0`, 'none', 1.2, at(3) ? '#2f5f8f' : SEPIA);
+    }
+  } else {
+    // the quarry, a little notch cut into the southern hills by the springs
+    const [qx, qy] = p5M(640, 708);
+    s += pth(`M${f(qx - 12)} ${f(qy - 8)} L${f(qx - 8)} ${f(qy + 6)} L${f(qx + 8)} ${f(qy + 6)} L${f(qx + 12)} ${f(qy - 8)}Z`, 'none', 1.6, SEPIA) + ln(qx - 7, qy - 1, qx + 7, qy - 1, SEPIA, 1);
+  }
+  // the huts on every hill, and the first store by the river
+  const [sx, sy] = p5M(...P5_STORE);
+  for (const [x, y] of P5_HUNGRY) {
+    const [hx, hy] = p5M(x, y);
+    s += p5MapHut(hx - 7, hy, false, .8) + p5MapHut(hx + 7, hy + 2, false, .8);
+  }
+  s += p5MapStore(sx, sy, false);
+  // farms all round the walls (none in the river), the walls, and the
+  // first lords' and ladies' houses, each joined to the town by a thin
+  // golden chain on the page they are new
+  const r = rng(512), cols = ['#e8cc6a', '#a9c27a', '#b58d5c', '#d9b860'];
+  for (let i = 0; i < 22; i++) {
+    const a = i / 22 * Math.PI * 2 + r() * .2, rad = 1.3 + r() * .5;
+    const mx = P5_WALLS.c[0] + Math.cos(a) * P5_WALLS.rx * rad, my = P5_WALLS.c[1] + Math.sin(a) * P5_WALLS.ry * rad;
+    if (P5_RIVER.some(([x, y]) => Math.hypot(x - mx, y - my) < 34)) continue;
+    const [x, y] = p5M(mx, my), rot = f(a * 180 / Math.PI + 90);
+    s += g(`translate(${f(x)},${f(y)}) rotate(${rot})`, rct(-8, -5.5, 16, 11, p5Ink(at(2), cols[i % 4]), 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
+  }
+  s += p5MapWalls(at(2));
+  for (const [mx, my, flag] of P5_HALLS) {
+    const [x, y] = p5M(mx, my), [cx, cy] = p5M(...P5_WALLS.c);
+    const a = Math.atan2(y - 6 - cy, x - cx), ex = cx + Math.cos(a) * P5_WALLS.rx * P5M.k * 1.08, ey = cy + Math.sin(a) * P5_WALLS.ry * P5M.k * 1.08;
+    if (at(2)) s += p5MapChain(ex, ey, x - Math.cos(a) * 12, y - 6 - Math.sin(a) * 12, 1.3);
+    s += p5MapHall(x, y, flag, at(2));
+  }
+  if (stage >= 3) {
+    // farms everywhere now, all the way up to the mountains; more lords'
+    // and ladies' houses; and the tower, in the middle of the walls
+    for (const m of p5MapFarms()) s += g(`translate(${f(m.x)},${f(m.y)}) rotate(${m.rot})`, rct(-8, -5.5, 16, 11, p5Ink(at(3), m.c), 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
+    for (const [mx, my, flag] of P5_HALLS2) s += p5MapHall(...p5M(mx, my), flag, at(3));
+    s += p5MapTower(...p5M(...P5_TOWER), at(3));
+  }
+  if (stage >= 4) s += dv5MapGoldenChain();
+  return s + '</g>' + p5MapFrame();
+}
+
+// Page 21's wise neighbours: one for each lord's or lady's house, and two
+// for the old lord's (page 26 shows those two again). Their places in
+// P5_WISE.
+const DV5_WISE = [1, 2, 3, 5, 7, 9, 10, 12, 14, 15, 16].map(i => P5_WISE[i]);
+// Page 21's question and answer on the move: [the house, how far along,
+// going up?]. A question goes up to the tower from a house in the west;
+// an answer comes back down to a house in the east.
+const DV5_ASKS = [[0, .5, true], [5, .66, false]];
+
+// The golden chain everywhere, as p5MapGoldenChain draws it, but bolder
+// and plainer: every farm joined to its nearest wise neighbour by a fine
+// thread, every wise neighbour to its lord's or lady's house, and every
+// house to the king's tower by a big chain.
+function dv5MapGoldenChain() {
+  const halls = P5_HALLS.concat(P5_HALLS2), near = (pts, x, y) => pts.reduce((b, p) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(b[0] - x, b[1] - y) ? p : b);
+  const [tx, ty] = p5M(...P5_TOWER), tower = [tx, ty - 22];
+  let s = '';
+  for (const m of p5MapFarms()) {
+    const w = p5M(...near(DV5_WISE, m.mx, m.my));
+    s += ln(m.x, m.y, w[0], w[1] - 6, '#d9ad3c', .9, { opacity: .8 });
+  }
+  for (const [mx, my, i] of DV5_WISE) {
+    const w = p5M(mx, my), h = p5M(...halls[i]);
+    s += p5MapLink([w[0], w[1] - 6], [h[0], h[1] - 10], 12, 13, 1.05);
+  }
+  for (const [mx, my] of halls) {
+    const h = p5M(mx, my);
+    s += p5MapLink([h[0], h[1] - 10], tower, 13, 22, 1.45);
+  }
+  for (const [mx, my, flag] of halls) s += p5MapHall(...p5M(mx, my), flag, true);
+  s += p5MapTower(tx, ty, true);
+  for (const [mx, my] of DV5_WISE) {
+    const [x, y] = p5M(mx, my);
+    s += circ(x, y - 6, 12.5, '#fbf0c8', 2.2, '#b8860b') + p5MapHut(x, y, true, .9);
+  }
+  // a question going up, an answer coming down, a little bigger than
+  // p5MapAsk and p5MapAnswer draw them
+  for (const [i, t, up] of DV5_ASKS) {
+    const h = p5M(...halls[i]), hall = [h[0], h[1] - 10];
+    const [a, b] = up ? [hall, tower] : [tower, hall], x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+    s += g(`translate(${f(x)},${f(y)}) scale(1.3) translate(${f(-x)},${f(-y)})`, up ? p5MapAsk(a, b, t) : p5MapAnswer(a, b, t));
+  }
+  return s;
+}
+
+// Beside page 12: the walls round the town, farms all round them, and the
+// first lords' and ladies' houses out on the hills, each joined to the
+// town by a thin golden chain: the golden chain beginning.
+function dv5Vig12() {
+  let s = vigSheet('The Golden Chain Begins', 512, 30) + dv5MapBody(2);
+  s += p5MapLabel(...p5M(486, 612), 'farms', 24, 'end');
+  s += p5MapLabel(482, 234, 'lords and ladies', 24, 'end');
+  s += p5MapLabel(...p5M(856, 566), 'golden chain', 24, 'start');
+  return s;
+}
+// Beside page 19: the tower in the middle of the walls, the Great Lake
+// where the quarry was, and farms and lords' and ladies' houses all the
+// way to the mountains. It now matches Part Two's map.
+function dv5Vig19() {
+  const [tx, ty] = p5M(...P5_TOWER), [lx, ly] = p5M(...P5_LAKE.c);
+  let s = vigSheet('The Tower at the Centre', 519, 30) + dv5MapBody(3);
+  s += p5MapLabel(tx + 14, ty - 50, 'the tower', 28, 'start');
+  s += p5MapLabel(lx, ly + 9, 'the Great Lake', 24, 'middle');
+  return s;
+}
+// Beside page 21: the golden chain everywhere: every farm to a wise
+// neighbour, every neighbour to a lord's or lady's house, and every house
+// to the king's tower, with a question going up and an answer coming
+// down. The names, and the key under the map.
+function dv5Vig21() {
+  const [tx, ty] = p5M(...P5_TOWER), [wx, wy] = p5M(382, 524), [hx, hy] = p5M(430, 600);
+  let s = vigSheet('The Golden Chain', 521, 30) + dv5MapBody(4);
+  s += p5MapLabel(tx + 14, ty - 50, 'the king', 26, 'start');
+  s += p5MapLabel(46, 282, 'wise neighbours', 24, 'start') + ln(182, 290, wx - 9, wy - 15, SEPIA, 1.6);
+  s += p5MapLabel(46, 374, 'lords and ladies', 24, 'start') + ln(201, 364, hx - 11, hy - 10, SEPIA, 1.6);
+  s += p5MapLabel(...p5M(1100, 214), 'every farm', 24, 'end');
+  s += g('translate(66,466) scale(1.3) translate(-66,-466)', p5MapAsk([66, 466], [96, 466], 0)) + note(120, 474, 'questions go up', 24);
+  s += g('translate(318,466) scale(1.3) translate(-318,-466)', p5MapAnswer([318, 466], [348, 466], 0)) + note(370, 474, 'answers come down', 24);
+  return s;
 }

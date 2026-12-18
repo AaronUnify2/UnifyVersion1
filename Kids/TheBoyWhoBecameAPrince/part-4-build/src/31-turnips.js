@@ -240,7 +240,7 @@ function tapWhoa42(c) {
 }
 
 // Page 2's second picture: the patch from above, and whose feet have been
-// round and round it.
+// round and round it (dv4Tracks, below).
 // A print of a boot, its toe pointing along ang; k = 1 is about 30 long.
 function bootPrint4(x, y, ang, k, col, left) {
   return g(`translate(${f(x)},${f(y)}) rotate(${f(ang * 180 / Math.PI + 90)}) scale(${f((left ? -1 : 1) * k * 100) / 100},${k})`,
@@ -267,19 +267,30 @@ function turnipAbove(k, seed) {
   return g(`scale(${k})`, s + circ(0, 0, 10, TURNIP_P, 1.8) + circ(-2, -2, 2.4, 'rgba(255,255,255,.5)', 0, 'none'));
 }
 const TALL_PRINT = '#3c4a6b', SHORT_PRINT = '#8e2f22';
-function p4Vig2() {
+// Page 2, beside the words, polished: reading tracks. The patch from above,
+// and two rings of boot prints round it. The tall robber (336 tall, against
+// the short one's 214) has feet and steps about half as long again, so his
+// prints are bigger and further apart; the holes are where turnips were.
+function dv4RoundRect(x0, y0, x1, y1, c) {
+  return [[x0 + c, y0], [(x0 + x1) / 2, y0], [x1 - c, y0], [x1, y0 + c], [x1, (y0 + y1) / 2], [x1, y1 - c], [x1 - c, y1], [(x0 + x1) / 2, y1], [x0 + c, y1], [x0, y1 - c], [x0, (y0 + y1) / 2], [x0, y0 + c]];
+}
+function dv4Tracks() {
   let s = vigSheet('Round and Round the Turnips', 402, 30);
-  // the patch, from straight above
-  s += rct(50, 92, 500, 330, '#d3a772', 2.4, SEPIA, { rx: 16 });
-  for (let i = 0; i < 4; i++) s += pth(`M150 ${f(196 + i * 46)} q75 -5 150 0 t150 0`, 'none', 2, '#b5834c');
+  // the patch, from straight above, with its rows
+  s += rct(42, 84, 516, 284, '#d3a772', 3, SEPIA, { rx: 18 });
+  for (let i = 0; i < 4; i++) s += pth(`M138 ${f(160 + i * 46)} q81 -5 162 0 t162 0`, 'none', 2.2, '#b5834c');
   const gone = [1, 4, 7, 8, 12];
   for (let i = 0; i < 15; i++) {
-    const x = 176 + (i % 5) * 62, y = 197 + Math.floor(i / 5) * 60;
-    s += gone.includes(i) ? ell(x, y, 19, 16, '#b5834c', 1.6, '#7a5230') + ell(x, y + 2, 13, 10, '#5d3d22', 0, 'none') : g(`translate(${x},${y})`, turnipAbove(.9, 70 + i));
+    const x = 160 + (i % 5) * 70, y = 184 + Math.floor(i / 5) * 44;
+    s += gone.includes(i) ? ell(x, y, 19, 15, '#b5834c', 2, '#7a5230') + ell(x, y + 2, 13, 10, '#5d3d22', 0, 'none') : g(`translate(${x},${y})`, turnipAbove(.72, 70 + i));
   }
   // the tall one's big boots, outside; the short one's little ones, inside
-  s += bootTrack4([[92, 150], [130, 116], [300, 112], [470, 116], [510, 150], [516, 257], [510, 366], [470, 400], [300, 403], [130, 400], [92, 366], [85, 257]], 42, .95, TALL_PRINT, 8);
-  s += bootTrack4([[134, 176], [160, 154], [300, 150], [440, 154], [466, 176], [471, 257], [466, 340], [440, 360], [300, 364], [160, 360], [134, 340], [129, 257]], 25, .66, SHORT_PRINT, 6);
-  s += bootPrint4(110, 452, 0, .95, TALL_PRINT) + note(138, 460, 'the tall one', 25) + bootPrint4(342, 452, 0, .68, SHORT_PRINT) + note(362, 460, 'the short one', 25);
-  return s;
+  s += bootTrack4(dv4RoundRect(76, 114, 524, 338, 40), 54, 1.25, TALL_PRINT, 10);
+  s += bootTrack4(dv4RoundRect(110, 146, 490, 306, 30), 34, .8, SHORT_PRINT, 7);
+  // the key
+  // (each key is two steps, as far apart as in the patch)
+  s += bootPrint4(58, 403, 0, 1.25, TALL_PRINT) + bootPrint4(112, 393, 0, 1.25, TALL_PRINT, true) + note(150, 406, 'the tall one', 25);
+  s += bootPrint4(324, 402, 0, .8, SHORT_PRINT) + bootPrint4(358, 395, 0, .8, SHORT_PRINT, true) + note(390, 406, 'the short one', 25);
+  s += ell(186, 430, 19, 15, '#b5834c', 2, '#7a5230') + ell(186, 432, 13, 10, '#5d3d22', 0, 'none') + note(214, 438, 'where a turnip was', 25);
+  return s + note(300, 474, 'Bigger feet, longer steps.', 24, 'middle');
 }

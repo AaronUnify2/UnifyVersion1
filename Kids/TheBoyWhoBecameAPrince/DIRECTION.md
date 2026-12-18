@@ -121,6 +121,11 @@ comparisons (a lion weighs as much as forty cats), are fine.
 
 Echoes of earlier diagrams are welcome when they teach something new.
 
+**Both halves of the world.** The book is read south of the equator too.
+Name seasons, not months. A picture that teaches a child to read the real sky
+(the moon, the stars, the sun's path, day length) must be true everywhere, or
+say where it is true ("in England"). See `diagram-ideas-2.md` §5.
+
 ## 4. Sources for new diagrams
 
 - **Real farm jobs** (section 5), in old-world versions.

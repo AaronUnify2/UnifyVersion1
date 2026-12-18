@@ -272,6 +272,49 @@ function rainyMountain4(x, trees) {
   }
   return s;
 }
+// Page 14, beside the words, polished: the two mountains in the rain again,
+// smaller, each with a lens on its slope. Under the trees the ground is a
+// sponge: fallen leaves, moss, and dark crumbly soil full of roots, which
+// soak the rain in and hold it. On the bare slope the ground is hard and
+// smooth, and the rain runs straight off it, taking soil and seeds along.
+function dv4Lens14(cx, cy, R, trees, id) {
+  const r = rng(trees ? 1401 : 1402), slope = trees ? .12 : .3, top = x => -6 + x * slope;
+  let s = rct(-R, -R, R * 2, R * 2, '#dfe9ef', 0, 'none');
+  for (let i = 0; i < 9; i++) { const x = -R + 10 + i * 19, y = -R + 8 + (i % 3) * 14; s += ln(x, y, x - 5, y + 16, '#4a6f8e', 2.4, { opacity: .8 }); }
+  if (trees) {
+    // dark, crumbly forest soil, full of fine roots and drops of water
+    s += pth(`M${-R} ${f(top(-R))} L${R} ${f(top(R))} L${R} ${R} L${-R} ${R}Z`, '#5a3c24', 0, 'none');
+    s += pth(`M${-R} ${f(top(-R) + 58)} L${R} ${f(top(R) + 58)} L${R} ${R} L${-R} ${R}Z`, '#8a6a46', 0, 'none');
+    for (let i = 0; i < 7; i++) { const x = -R + 14 + i * 24; s += pth(`M${x} ${f(top(x) + 10)} q${f(-8 + r() * 16)} 20 ${f(-6 + r() * 12)} 40 t${f(-10 + r() * 20)} 30`, 'none', 2, '#e8c99a', { opacity: .9 }); }
+    for (let i = 0; i < 16; i++) { const x = -R + 10 + r() * (R * 2 - 20); s += circ(x, top(x) + 16 + r() * 44, 3.4, '#8fc0e8', 1.2, '#2f5a7e'); }
+    // moss, then a deep blanket of fallen leaves on top
+    for (let x = -R; x < R; x += 13) s += circ(x + 6, top(x + 6) - 1, 7, '#6f9440', 1.4, '#3f5f22');
+    for (let i = 0; i < 26; i++) { const x = -R + r() * R * 2; s += g(`translate(${f(x)},${f(top(x) - 4 - r() * 12)}) rotate(${f(-40 + r() * 80)}) scale(.9)`, autumnLeaf(['#c8702a', '#d9a23a', '#b8562a', '#9a6a2a'][i % 4])); }
+    // the rain going down into it, and staying
+    for (const x of [-30, 30]) s += pth(`M${x} ${f(top(x) - 40)} L${x} ${f(top(x) + 34)}`, 'none', 4, '#2f6fa8', { 'stroke-dasharray': '9 5' }) + arrowHead(x, top(x) + 38, Math.PI / 2, 14, 4).replace(SEPIA, '#2f6fa8');
+  } else {
+    // hard, bare, smooth ground, and the rain running off it in a sheet
+    s += pth(`M${-R} ${f(top(-R))} L${R} ${f(top(R))} L${R} ${R} L${-R} ${R}Z`, '#c9a06a', 0, 'none') + pth(`M${-R} ${f(top(-R) + 4)} L${R} ${f(top(R) + 4)} L${R} ${R} L${-R} ${R}Z`, 'url(#hatch)', 0, 'none', { opacity: .35 });
+    s += pth(`M${-R} ${f(top(-R) - 10)} L${R} ${f(top(R) - 10)} L${R} ${f(top(R) + 1)} L${-R} ${f(top(-R) + 1)}Z`, '#9cc3e0', 2, '#4a6f8e');
+    for (const [x, c] of [[-38, '#7a5230'], [-6, '#e9d27a'], [26, '#7a5230'], [52, '#7a5230']]) s += circ(x, top(x) - 4, 4, c, 1.2, SEPIA);
+    const a = Math.atan(slope);
+    s += pth(`M${-R + 18} ${f(top(-R + 18) - 30)} L${R - 30} ${f(top(R - 30) - 30)}`, 'none', 5, '#2f6fa8') + arrowHead(R - 24, top(R - 24) - 30, a, 16, 5).replace(SEPIA, '#2f6fa8');
+  }
+  return `<clipPath id="dv4lens14${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#dv4lens14${id})">${g(`translate(${cx},${cy})`, s)}</g>` + circ(cx, cy, R, 'none', 9, SEPIA) + circ(cx, cy, R, 'none', 5.4, '#c9a04b');
+}
+function dv4Sponge() {
+  let s = vigSheet('Two Mountains in the Rain', 414, 30);
+  s += ln(300, 96, 300, 444, SEPIA, 1.6, { 'stroke-dasharray': '7 7', opacity: .6 });
+  // the two mountains, as before but smaller, and where each lens looks
+  for (const [x, trees, lx, ly] of [[156, true, 112, 214], [444, false, 488, 214]]) {
+    s += g(`translate(${f(x - 162 * .6)},28) scale(.6)`, rainyMountain4(162, trees)) + ln(x - 128, 268, x + 128, 268, SEPIA, 2.2);
+    const cx = x < 300 ? 150 : 450, k = lx < cx ? -1 : 1;
+    s += pth(`M${lx - 9} ${ly + 5} L${cx - 52} 296 M${lx + 9} ${ly + 5} L${cx + 52} 296`, 'none', 2.2, SEPIA, { 'stroke-dasharray': '6 6' }) + circ(lx, ly, 10, 'rgba(255,255,255,.4)', 2.6, SEPIA);
+  }
+  s += dv4Lens14(150, 346, 70, true, 'a') + dv4Lens14(450, 346, 70, false, 'b');
+  s += note(150, 444, 'with trees: soaks in', 24, 'middle') + note(450, 444, 'bare: rushes off', 24, 'middle');
+  return s + note(300, 476, 'Leaves, moss and roots: a sponge.', 24, 'middle');
+}
 function p4Vig14() {
   let s = vigSheet('Two Mountains in the Rain', 414, 30);
   s += ln(300, 104, 300, 466, SEPIA, 1.6, { 'stroke-dasharray': '7 7', opacity: .6 }) + ln(34, 400, 290, 400, SEPIA, 2.2) + ln(310, 400, 566, 400, SEPIA, 2.2);

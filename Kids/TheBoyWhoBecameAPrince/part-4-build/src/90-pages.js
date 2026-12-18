@@ -40,11 +40,11 @@ const PAGES = [
     taps: { roll41: tapRoll41, far41: tapFar41, plank41: tapPlank41, fire41: tapFire41 },
     note: 'Morning. The carriage big and near, just past the bridge, the king, the princess and the prince at its windows, a campfire still smoking on the verge, and the road curling away round the foot of the bare mountain to a tiny Boots.' },
   // page 2
-  { text: 'Soon they came to a little farm, where a very tired farmer had just caught two robbers in his turnip patch.', theme: 'farm', margin: 'away', art: p4Page2, vig: p4Vig2, robin: [1128, 516, .9, true],
+  { text: 'Soon they came to a little farm, where a very tired farmer had just caught two robbers in his turnip patch.', theme: 'farm', margin: 'away', art: p4Page2, vig: dv4Tracks, robin: [1128, 516, .9, true],
     taps: { drop42: tapDrop42, yawn42: tapYawn42, swing42: tapSwing42, whoa42: tapWhoa42 },
     note: 'The two bareheaded robbers frozen mid-tiptoe, their arms full of turnips; the farmer yawning behind them in his nightcap, his lantern still lit; and the carriage pulling up beyond the hedge.' },
   // page 3
-  { text: '“Every night, as soon as I fall asleep, somebody steals from my field,” yawned the farmer. “I’m so tired I can hardly stand.”', theme: 'farm', margin: 'away', art: p4Page3, vig: p4Vig3, robin: [642, 392, .9, true],
+  { text: '“Every night, as soon as I fall asleep, somebody steals from my field,” yawned the farmer. “I’m so tired I can hardly stand.”', theme: 'farm', margin: 'away', art: p4Page3, vig: dv4Night3, robin: [642, 392, .9, true],
     taps: { lid43: tapLid43, snore43: tapSnore43, listen43: tapListen43, rumble43: tapRumble43 },
     note: 'Close on the farmer, propping one eyelid open with a finger, his dog snoring on his feet, and the king listening from the carriage step.' },
   // page 4
@@ -52,7 +52,7 @@ const PAGES = [
     taps: { rumbleA44: tapRumbleA44, rumbleB44: tapRumbleB44, kick44: tapKick44 },
     note: 'The robbers sitting back to back on an upturned basket, sulking, tummies rumbling; behind them, cut off by the top of the picture, a royal robe and the hem of a crimson cape.' },
   // page 5
-  { text: 'The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.', theme: 'royal', margin: 'away', art: p4Page5, vig: p4Vig5, robin: [283, 49, .9, true],
+  { text: 'The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.', theme: 'royal', margin: 'away', art: p4Page5, vig: dv4SameMan, robin: [283, 49, .9, true],
     taps: { jaw45: tapJaw45, cape45: tapCape45, splat45: tapSplat45 },
     note: 'Looking up, as the robbers see it: the prince and the king standing tall against the sky, the robbers clutching their bare heads, and a round picture of the splash at the bridge.' },
   // page 6
@@ -60,7 +60,7 @@ const PAGES = [
     taps: { pump46: tapPump46, deal46: tapDeal46, supper46: tapSupper46 },
     note: 'The prince in the very middle, the farmer on one side and the robbers on the other, shaking hands across him.' },
   // page 7
-  { text: 'And from that night on, the farmer slept like a log, and not a single turnip went missing.', theme: 'twilight', margin: 'away', art: p4Page7, vig: p4Vig7, robin: [1030, 488, .9, true],
+  { text: 'And from that night on, the farmer slept like a log, and not a single turnip went missing.', theme: 'twilight', margin: 'away', art: p4Page7, vig: dv4Night7, robin: [1030, 488, .9, true],
     taps: { snore47: tapSnore47, munch47: tapMunch47, fox47: tapFox47 },
     note: 'That night, the cottage wall cut away: the farmer snoring in bed, the robbers outside keeping watch by lantern light and munching their supper, and the fox slinking away from the henhouse.' },
 
@@ -78,7 +78,7 @@ const PAGES = [
     taps: { sign410: tapSign410, mumble410: tapMumble410, tree410: tapTree410 },
     note: 'From behind them all, looking up the slope: the prince’s arm sweeping across rows and rows of stumps, the woodcutters shuffling their feet, and the seller’s tiny price sign leaning on a post.' },
   // page 11
-  { text: '“Never sell a tree for less than it’s worth,” said the prince. “Do things my way, and I’ll get your mill turning again.”', theme: 'autumn', margin: 'away', art: p4Page11, vig: p4Vig11, robin: [806, 223, .9, true],
+  { text: '“Never sell a tree for less than it’s worth,” said the prince. “Do things my way, and I’ll get your mill turning again.”', theme: 'autumn', margin: 'away', art: p4Page11, vig: dv4LogParts, robin: [806, 223, .9, true],
     taps: { shake411: tapShake411, nod411: tapNod411, mill411: tapMill411 },
     note: 'Close on two hands about to meet, the prince’s and the biggest woodcutter’s, with the others peering between them.' },
   // page 12
@@ -92,7 +92,7 @@ const PAGES = [
     taps: { seed413: tapSeed413, blorp413: tapBlorp413, worm413: tapWorm413, cloud413: tapCloud413 },
     note: 'One small farmer in a huge brown field cut into channels, holding an empty seed sack upside down, and one dark cloud on the mountain.' },
   // page 14
-  { text: '“Every time it rains,” said the farmer, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'away', art: p4Page14, vig: p4Vig14, robin: [940, 204, 1, true],
+  { text: '“Every time it rains,” said the farmer, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'away', art: p4Page14, vig: dv4Sponge, robin: [940, 204, 1, true],
     taps: { trickle414: tapTrickle414, cloud414: tapCloud414, king414: tapKing414 },
     note: 'Looking up past the farmer’s pointing arm to the bare slope, the cloud darker now, and the king leaning out of the carriage window.' },
   // page 15
@@ -104,7 +104,7 @@ const PAGES = [
     taps: { pour416: tapPour416, ribbon416: tapRibbon416, jig416: tapJig416, palm416: tapPalm416 },
     note: 'From high up, in the rain: the swales lying across the hill like long silver ribbons, and the farmer’s family dancing.' },
   // page 17
-  { text: 'Along the banks they planted bushes, so the roots would hold the soil, and the king nodded slowly to himself.', theme: 'clear', margin: 'away', art: p4Page17, vig: p4Vig17, robin: [850, 232, 1.05, true],
+  { text: 'Along the banks they planted bushes, so the roots would hold the soil, and the king nodded slowly to himself.', theme: 'clear', margin: 'away', art: p4Page17, vig: dv4UnderBank, robin: [850, 232, 1.05, true],
     taps: { bush417: tapBush417, nod417: tapNod417, peek417: tapPeek417 },
     note: 'After the rain, everything shining: the family planting bushes along the banks, the king nodding in the carriage, and the princess looking at the prince, not at the field.' },
   // page 18
@@ -114,7 +114,7 @@ const PAGES = [
 
   /* ---- the ogre's house: that same afternoon ---- */
   // page 19
-  { text: 'Meanwhile, Boots had reached a grand old house at the foot of the mountain, where the foreman of the woodcutters now lived.', theme: 'autumn', margin: 'prints', art: p4Page19, vig: p4Vig19, robin: [466, 452, 1, false],
+  { text: 'Meanwhile, Boots had reached a grand old house at the foot of the mountain, where the foreman of the woodcutters now lived.', theme: 'autumn', margin: 'prints', art: p4Page19, vig: dv4CrowFlies, robin: [466, 452, 1, false],
     taps: { sign419: tapSign419, peer419: tapPeer419, log419: tapLog419, boots419: tapBoots419 },
     note: 'A handsome old manor half buried in logs, its garden trampled, its flagpole empty and a crooked KEEP OUT sign on the gate; Boots on the path, tail high; and through a window, muddy boots on a polished table and a crooked portrait.' },
   // page 20
@@ -126,7 +126,7 @@ const PAGES = [
     taps: { roar421: tapRoar421, feet421: tapFeet421, beam421: tapBeam421, jump421: tapJump421, huh421: tapHuh421 },
     note: 'From Boots’s height, looking up: the foreman swollen into a huge, lumpy ogre, his coat bursting at the seams and his hat perched on top like a thimble; Boots looking up, unimpressed.' },
   // page 22
-  { text: '“Where is the lord of this house?” asked Boots. The ogre laughed. “He was clever, but he wasn’t strong. One roar, and away he ran!”', theme: 'manor', margin: 'sitBoots', art: p4Page22, vig: p4Vig22, robin: [1040, 100, 1, true],
+  { text: '“Where is the lord of this house?” asked Boots. The ogre laughed. “He was clever, but he wasn’t strong. One roar, and away he ran!”', theme: 'manor', margin: 'sitBoots', art: p4Page22, vig: dv4CleverBalance, robin: [1040, 100, 1, true],
     taps: { frame422: tapFrame422, ran422: tapRan422, roar422: tapRoar422, ask422: tapAsk422 },
     note: 'The ogre roaring at the old lord’s crooked portrait, and in a round picture the old lord hurrying off down the road, clutching his books.' },
   // page 23
@@ -134,11 +134,11 @@ const PAGES = [
     taps: { duck423: tapDuck423, flat423: tapFlat423, heh423: tapHeh423 },
     note: 'Boots, ears going back; and, big in a round picture, the old lord behind a haystack, red to the ears, with the king’s palace small and far away.' },
   // page 24
-  { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'sitBoots', art: p4Page24, vig: p4Vig24, robin: [1060, 333, 1, true],
+  { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'sitBoots', art: p4Page24, vig: dv4BrokenStep, robin: [1060, 333, 1, true],
     taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
     note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
   // page 25
-  { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'stand', art: p4Page25, vig: p4Vig25, robin: [402, 577, 1, true],
+  { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'stand', art: p4Page25, vig: dv4TwoWays, robin: [402, 577, 1, true],
     taps: { chop425: tapChop425, proud425: tapProud425, sill425: tapSill425 },
     note: 'Over the ogre’s shoulder, out of the big window: the woodlot, nothing but stumps, and the axes working their way up the mountain.' },
   // page 26

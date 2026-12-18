@@ -15,7 +15,11 @@ const acorn = require('acorn');
 const walk = require('acorn-walk');
 const postcss = require('postcss');
 
-const BOOK = path.join(HERE, '..') + '/';
+// The other parts are read from the book's folder. While other parts are
+// being edited, BOOK_DIR points the build at a frozen copy of them instead
+// (a folder holding part-1.html to part-4.html, e.g. from `git show`).
+const BOOK = path.resolve(process.env.BOOK_DIR || path.join(HERE, '..')) + '/';
+if (process.env.BOOK_DIR) console.log('reading the other parts from', BOOK);
 process.chdir(HERE);
 const read = p => fs.readFileSync(BOOK + p, 'utf8');
 const must = (s, a, b) => { if (!s.includes(a)) throw new Error('not found: ' + a.slice(0, 80)); return s.split(a).join(b); };
@@ -39,6 +43,20 @@ js3 = js3.replace('a bedtime tale in four parts · swipe', 'a bedtime tale in se
 if (!js3.includes('a bedtime tale in seven parts · swipe')) throw new Error('not found: a bedtime tale in … parts');
 js3 = must(js3, '<h1>End of Part Three</h1>', '<h1>End of Part Five</h1>');
 js3 = must(js3, '<h2>Next: Part Four</h2>', '<h2>Next: Part Six, The Mountain Comes Back</h2>');
+// Part Four's later engine fixes, made the same way as in part-4-build/build.mjs.
+// The page number goes in the web address, but a preview inside a chat app has
+// no address of its own and refuses. That must never stop the page turning.
+js3 = must(js3, "  history.replaceState(null, '', '#' + i);", "  try { history.replaceState(null, '', '#' + i); } catch (e) { /* no address here (a preview): carry on */ }");
+// The same for keeping the screen awake: a preview isn't allowed to, so don't
+// keep asking, or it reports an error at every touch.
+js3 = must(js3, "  if (wakeLock || wakeAsking || !('wakeLock' in navigator)) return;", "  if (wakeLock || wakeAsking || wakeRefused || !('wakeLock' in navigator)) return;\n  if (document.featurePolicy && !document.featurePolicy.allowsFeature('screen-wake-lock')) return;");
+js3 = must(js3, "wakeAsking = false;\nasync function", "wakeAsking = false, wakeRefused = false;\nasync function");
+js3 = must(js3, "} catch (e) { /* not allowed here: the screen may dim as usual */ }", "} catch (e) { wakeRefused = window !== window.top; /* not allowed here: the screen may dim as usual */ }");
+// Part Five's own margin poses, in src/22-margin.js: while the king tells
+// his tale, Boots is at the house getting it ready (P5_MARGIN). They are
+// drawn in the same corner and at the same size as the others.
+js3 = must(js3, "  else { t = `translate(${f(x)},${f(y)}) scale(${f(sc)})`; cat = bootsCat(pose); }",
+  "  else if (P5_MARGIN[pose]) { const m = P5_MARGIN[pose]; t = `translate(${f(x + B * m.dx)},${f(y + B * m.dy)}) scale(${f(sc * m.size)})`; cat = m.draw(); top = y - B * m.top; }\n  else { t = `translate(${f(x)},${f(y)}) scale(${f(sc)})`; cat = bootsCat(pose); }");
 // A shout that opens the sentence ("ROAR!") stands in for the painted capital.
 js3 = must(js3, "  let text = p.text, quote = false;", "  if (p.shout && p.text.startsWith(p.shout)) return `<div class=\"wtext\"><p class=\"cont\">${loud(p.text)}</p></div>` + vig;\n  let text = p.text, quote = false;");
 
