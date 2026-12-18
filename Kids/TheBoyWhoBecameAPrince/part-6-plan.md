@@ -438,6 +438,28 @@ that still differs from its neighbours.
   the bird and grows where it lands."
 - **Taps:** the flock: it swirls round and settles. A thrush: "gulp", a
   berry gone.
+- **As built:** page 2's camera again (`CAM68 = CAM62`), with page 2's
+  stumps and peak, so the two pages match: the slope gone green, its old
+  gullies greenest, tufts of new grass and bits of hay all over it, the
+  track finished with its carts parked at the foot and the top and four
+  posts along its right-hand side, and the axes still in their stump.
+  Holly bushes (`holly68`: dark, glossy, spiky leaves, only a few red
+  berries left, as in spring) line the top of the cut by the old firs, and
+  thrushes and blackbirds fly out of them (one with a berry); woodpigeons
+  fly over. The flock winds down out of the sky on the left onto the grain,
+  where more sparrows and finches peck; birds sit on stumps and on the
+  third post with seeds falling under them. Near us on the right, a thrush
+  on a stump with a red holly berry in its beak ("gulp!": it bobs and the
+  berry is gone). The robin is on the first post. The swale bushes below are not
+  in sight from page 2's camera, so the berry bushes are all at the wood's
+  edge. The second picture: a rowan in berry in front of the old firs,
+  the thrush in it with a berry ("eats a berry here"); a dotted flight over
+  the top with the thrush flying ("flies far away"); the thrush on a stump
+  on the open slope, seeds dropping from under its tail, a rowan seedling
+  beside the stump with its split seed and first root under the ground
+  ("drops the seed there"). Its caption is shortened to "Seeds ride inside
+  birds, then grow where they land.", because the longer one does not fit
+  one line at 24.
 
 **Summer** (season page, no words)
 - **Picture:** low in the long grass at the mountain's foot: a skylark
@@ -467,6 +489,20 @@ that still differs from its neighbours.
 - **Taps:** a patch of flowers: they close to buds and open again in a
   wave, "pop, pop, pop" (the Doc's tap, made to go back). A bee: it zigzags
   between flowers and back, "bzz".
+- **As built:** the mountain (flowers stage) across the middle of the page
+  from the valley, far hills either side, a hedge and three trees along
+  its foot; the near meadow in drifts of each kind (poppies, cornflowers,
+  buttercups, daisies, clover), bigger nearer us, with bees everywhere and
+  a dotted line of bees from the hives up to the mountain. On the right,
+  three of Part Two's skeps on a plank bench, the farmer's wife (Part
+  Four's) beside them in a straw hat with a net veil over her face,
+  reaching towards them; the robin on the end of the bench. The tap patch
+  is seven poppies at the bottom left that close to buds left to right and
+  open again ("pop!" three times); the tap bee is a big one among the
+  buttercups ("bzz"). The second picture as planned, plus a "young bees"
+  label on the brood; its caption is changed to "Bees eat their honey all
+  winter, so take only the spare.", because the longer one does not fit
+  one line at 24.
 
 **10. "To check on the mountain, she said"**
 - **Picture:** at the manor's mended gate. The princess steps down from the
@@ -489,6 +525,25 @@ that still differs from its neighbours.
 - **Taps:** a horse: it snorts. The princess's ribbons flutter.
 - **Gag (Boots):** tap Boots: his eyes roll up, "hmph", he covers his eyes
   with a paw, peeks between his toes, "peek", and the paw slides back down.
+- **As built:** summer at the old lord's house: the mountain in flower in
+  the middle, the valley and the far hills either side, and the manor
+  garden behind a stone wall on the right. Part Four's gate (`manorGate`)
+  stands open and mended (no longer leaning), with Part Five's WELCOME
+  sign hanging on it. Part Three's royal carriage is pulled up on the left
+  with its door open, and the coachman on his box points his whip hand up
+  at the mountain. The princess has just stepped down, looking only at the
+  prince, who holds out his hand in his cape with hay in his hair. Boots
+  *stands* on the left gatepost rather than sitting, because the gag needs
+  his paws (five drawings, shown in turn). Taps as planned ("snort!", the
+  ribbons). The second picture is a new road map in the kingdom map's
+  parchment style rather than `p5KingdomMap`: that map puts the old lord's
+  hall beside the town walls, so it cannot show this road, and Part Four's
+  `northMap` starts at the bridge. It runs from the palace (south) over the
+  bridge, "a night's camp", to "the old lord's house" under the flowering
+  mountain, with a scale bar exactly as long as the road from the bridge to
+  the house, "one day's drive". Caption, changed so it is true by the
+  scale and fits one line: "By the scale: two days each way, just to see a
+  mountain."
 
 **11. "The first saplings near the top of the mountain"**
 - **Picture:** the top meadow in late autumn, golden afternoon, with the
@@ -506,6 +561,31 @@ that still differs from its neighbours.
 - **Gag (Boots):** tap Boots: he hops down and digs at the fresh soil like a
   cat, "scritch, scritch", flicking earth onto the prince's knee, "hey!".
   Then he pats it flat, "pat, pat… there", and hops back on his stump.
+- **As built:** from the top meadow looking down the mountain, one camera
+  (`CAM611`) on the incline's model: the old firs framing the left, a
+  rowan sapling turning red, stumps with a little fir beside each, the
+  head of the track (drum and great wheel) on the right with the track
+  dropping out of sight over the brow, and far below the valley gold with
+  stubble and turning trees, the manor small in it; a low autumn sun. The
+  meadow is grass tufts and seed heads with only a few last flowers. The
+  prince (`princeKneel6`) and the princess (`princessKneel6`, turned to
+  face him) kneel either side of a little fir in a ring of fresh soil, a
+  basket of little firs behind him and a spade stood in the ground behind
+  her; the prince's cape is folded on a stump on the right (`capeFolded6`).
+  Boots sits on a stump at the front, facing us, arms folded, smug. Two
+  changes: the **robin** is on the top of the spade's handle, not the
+  can's, because the can now moves when tapped (and a robin on a spade
+  handle is the gardener's robin); and in the **gag** the earth lands on
+  the prince's *nose*, not his knee, because Boots, crouched in front of
+  him, hides his knee. The can's tap: it hops up, tips and pours ("a long
+  drink"), the soil darkens and dries back. The second picture as planned,
+  each step with the soil cut away in front: (1) the hole, a dotted root
+  ball in it to show the room round it, a double arrow across it, the dug
+  soil and the spade; (2) the root ball sitting in the hole, its top and
+  the dark soil mark on the stem level with a dashed line at the ground;
+  (3) the hole filled, a boot heel firming it, an arrow down; (4) the can
+  pouring, the wet soil dark round the roots and drops soaking down.
+  Fallen autumn leaves on the grass. Caption as planned.
 
 **12. "Picked up spades instead of axes"**
 - **Picture:** the whole mountain (saplings stage) in autumn morning mist.
@@ -524,6 +604,27 @@ that still differs from its neighbours.
   trees cut and planted repeats "cut one, plant one", taught in Part One and
   Part Three.
 - **Taps:** a spade: "chunk". The mist: it lifts a little and settles.
+- **As built:** not the whole mountain but page 2's camera again
+  (`CAM612 = CAM62`, as page 8 did), so the slope the woodcutters cut bare
+  in Part Four is the one they now plant: the same stumps in the same
+  places (`slopeStumps6`), the track and its carts, the posts, the holly
+  bushes. Autumn: the grass tawny and gone to seed, rowans red at the top
+  by the old firs, a pale sun, and bands of mist lying along the slope.
+  The woodcutters work up the slope in a row with spades and baskets of
+  little firs; below the row every stump already has a fresh green fir
+  beside it, above it none yet. Two more work at the top by the old firs,
+  lifting seedlings from the shade (the extra), and the axes stand stuck
+  in their old stump at the front (`axeStump6`). The **robin** sits on the
+  head of the left-hand axe rather than its handle (the handles slope; the
+  head is a flat perch at the top). Taps: the mist lifts and thins, then
+  settles; the big woodcutter at the front right: his spade bites twice,
+  earth flies up, "chunk!". The second picture as planned: the old fir
+  with cones on the wood floor on the left, winged seeds spinning down,
+  seedlings crowded in its shade; a cupped hand lifting one with its ball
+  of soil, a dashed arrow over to the open slope on the right, where it
+  grows beside a stump in the sun with arrows up. Caption: "Seedlings
+  lifted from the shade grow faster in the light." (526 wide; "faster",
+  not "fast", says what the lifting changes).
 
 ### The year after: turkeys, the valley and the robbers
 
@@ -546,6 +647,26 @@ that still differs from its neighbours.
 - **Gag (Boots):** tap the littlest turkey: the beetle scurries under Boots's
   tail, the turkey pecks the tail, "peck!", Boots shoots straight up,
   "MMMF!", and lands. The beetle trundles off, and everyone settles.
+- **As built:** a bright spring morning. Where Part Three's page 6 had the
+  turkeys among young trees as a thought-cloud over the young man's head,
+  the mountain now stands (`mountain6('saplings')` in spring: knee-high
+  firs by the stumps, flowers, the track and the wheel), and in front of
+  it the thought has come true. On the low slope: the farm cart, parked
+  with its shafts down, three slatted crates on its bed and two turkey
+  heads poking out between the slats; the sawmill brother stands up on the
+  cart bed behind the crates holding up the lid of the end one; the farm
+  brother stands by the cart holding a hen in both hands, her wings to her
+  sides, the way a turkey is carried. Eight turkeys spread out among
+  knee-high firs, each fir beside its stump, and one young birch the birds
+  sowed. The littlest turkey is after a beetle at the front; Boots, in his
+  boots, dozes in the sun at the right with his tail out towards them. The
+  **robin** sits on the top of the cart wheel. Taps: the flock bobs in
+  turn, "gobble!" going round them; the littlest turkey: the gag as
+  planned, about five seconds, Boots jumping up arched with his fur on end
+  (Part One's `bootsFurUp`, as on page 6). The second picture is Part
+  Three's own `p3Vig6`, called as it is, with two changes made on its way
+  through: the labels (and step numbers) go from 22 to 24, and the
+  caption is "A few days in each patch, then move them on." (439 wide).
 
 **14. "The windmill sawed only what it should"**
 - **Picture:** from the top meadow, looking down: saplings and stumps in the
@@ -568,6 +689,32 @@ that still differs from its neighbours.
 - **Taps:** the windmill: the sails speed up, the saw rasps, then they slow.
   The wheat: a wave runs across it. The inset: a coin changes hands, "fair
   price!".
+- **As built:** from the mountain's lower slopes rather than the top
+  meadow, so that the family is big enough to read: young firs by their
+  stumps across the front (a year on, knee to waist high), late flowers,
+  and the **robin** on the leader of the nearest fir (a sapling, as
+  planned). Below, the same field page 5 looked up from (`swaleField4`'s
+  lines, drawn by `FIELD614`), gold with wheat in rows between the swales.
+  One change: the swales are drawn **grassed over, with a thread of water**
+  in each (`swales614`), not brimming: at harvest, in late summer, a
+  brimming swale would mean a flood, and a grassed swale still holding
+  water is the truer picture of a year on. Their bank bushes are grown big
+  and full of red berries. The nearest strip is reaped from the left, the
+  stubble standing in stooks; the farmer with his sickle at the edge of
+  the standing wheat, his wife tying a sheaf, the boy carrying one, the
+  girl standing them in stooks. Beyond the field, the patchwork valley, the
+  old lord's house, the road and the creek; the windmill turning and
+  sawing, a modest stack of four boards and a FAIR PRICE sign. The inset at
+  the top left: the sawmill brother behind his stall of boards, a townsman
+  paying him, a new board under his arm. Taps as planned; the wheat's wave
+  is a bright band of wind running across it ("whisper…"), the windmill's
+  gust whirls the sails twice round ("whoosh!", "rasp, rasp"), and the
+  inset's coin hops from hand to hand ("a fair price!"). The second
+  picture as planned, with the rain cloud on the mountain's top and the sun
+  out over the valley (long after the rain); "creeps through the ground
+  for weeks" is on two lines. **Caption changed:** "Rain that soaks in
+  comes out slowly, all summer long." The planned one was 626 wide at 24,
+  too long for one line; "as springs" is already the label at the spring.
 
 **15. "They sat under a tree and read"**
 - **Picture:** the turnip farm, at midday. The tall robber holds a fence
@@ -586,6 +733,26 @@ that still differs from its neighbours.
   children reading the book do too.
 - **Taps:** the short robber: he tips his new hat, and it stays on. The
   basket: steam rises. In the inset: "h… a… t… hat!".
+- **As built:** as planned. The farm (`turnipCottage`, `henHouse`,
+  `farmHedge`, `turnipRow`, `TURNIP_FARMER`, `sleepyDog`, all borrowed from
+  Part Four) under a midday sky, the mountain green behind it with its
+  young trees. A new post-and-rail fence runs along the front of the
+  turnip patch; the tall robber, at its end, holds the new top rail to the
+  end post while the short one, in front, hammers the nail in at the other
+  end. Four rows of young turnips behind. The turnip farmer, wide awake
+  and grinning now, carries their lunch in a basket (a loaf, a jug, a pot,
+  a checked cloth); his dog is flat out asleep in the grass in front. The
+  new hats are new functions (`newFloppyHat615`, `newBigHat615`): the old
+  shapes, fresh colours, no patch. The **robin** is on the finished top
+  rail. The inset at the top left: sunset, a big tree, the two of them on a
+  log (Part Three's `seated`), the tall one reading aloud from an open
+  book, the short one's finger on the line. Taps: the short robber puts
+  the hammer down, tips his hat up and back ("Good day!"), and it stays
+  on; steam curls up from the pot ("lunch!"); the inset sounds it out, "h…
+  a… t… hat!". The second picture as planned: a slate in a wooden frame,
+  H A T in chalk, "h… a… t…" under them, arrows running them together into
+  "hat!", and a chalk drawing of the tall robber's floppy hat. Caption as
+  planned (456 wide).
 
 **End page** (the Doc has no picture note)
 - **Words:** "End of Part Six. Next: Part Seven, Happily Ever After."
