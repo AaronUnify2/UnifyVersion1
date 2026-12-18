@@ -472,7 +472,6 @@
   /* page 10: the top board slides off the heap and lands on the front
      trolley: from the heap's top (895, 545) to its bed (768, 721) */
   /* page 12 (as in Part One): the cuckoo pops out of the clock; the fire roars */
-  .roar .flicker { animation-duration: .35s; }
   /* page 20: the lantern's glow breathes; tapped, the moth on its roof
      flutters round the light and lands again */
   /* spring: tap a butterfly and it flutters off in a loop and settles again */
@@ -539,6 +538,36 @@
     .stroking .beardhand { animation: none; }
   }
 
+  /* ---------- sideways layout and printing ---------- */
+  /* on a tablet held sideways, the second picture has a place of its own */
+  .page .plate { position: absolute; }
+  .page .plate .vig { height: 100%; }
+  /* no lonely last word on a line, where the browser can manage it */
+  .page .words p { text-wrap: pretty; }
+  /* printing: every page, one to a sheet (see buildPrintBook) */
+  #printbook { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+  @media print {
+    html, body { height: auto; overflow: visible; background: none !important; }
+    #chrome, #stage, #night { display: none !important; }
+    #printbook { position: static; visibility: visible; }
+    #printbook .sheet {
+      position: relative; border-radius: 0; box-shadow: none;
+      overflow: hidden; break-after: page; page-break-after: always;
+      -webkit-backface-visibility: visible; backface-visibility: visible;
+    }
+    #printbook .sheet:last-child { break-after: auto; page-break-after: auto; }
+    #printbook .sheet > .page {
+      background: none; box-shadow: none; border-radius: 0;
+      -webkit-backface-visibility: visible; backface-visibility: visible;
+    }
+    /* nothing to press or swipe on paper */
+    #printbook .bookmark, #printbook .hint, #printbook .shade, .hintspark, .pop { display: none !important; }
+    *, *::before, *::after {
+      animation: none !important; transition: none !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+  }
+  /* ---------- end of sideways layout and printing ---------- */
 
 /* ==== PART FIVE STYLES ==== */
 /* Part Five styles */
@@ -1674,6 +1703,10 @@ const BOY = {
   H: 200, headR: 25, torso: .31, skin: '#f3cfa8', hair: '#7a4a26', hairStyle: 'tousled',
   shirt: '#f4ecd6', vest: '#4f7d3a', pants: '#7b5a3a', socks: '#efe6cf', shoes: '#3d2b1f', breeches: true
 };
+const FARMER = {
+  H: 285, headR: 23, torso: .31, skin: '#f1c9a0', hair: '#d9b25a', hairStyle: 'short', hat: 'straw',
+  shirt: '#b9cfe2', smock: true, pants: '#8a6a44', shoes: '#3a2a1e'
+};
 
 // A face. eyes: open | up | wide | down | closed | wink (the left one shut).
 // brows: normal | shock | puzzled | cross | worried. mouth: smile | grin | O |
@@ -2135,6 +2168,18 @@ function stall(x, gy, w, c1, c2, goods, lift = 0) {
   return s;
 }
 
+// Rows of book spines on a shelf. Shelf bottom at y0 + h.
+function bookSpines(x0, y0, w, h, seed) {
+  const r = rng(seed), cols = ['#8e2f2a', '#2b4a8b', '#4f7d3a', '#b8862f', '#6b3f7e', '#a0522d', '#2f6b6b'];
+  let s = '', x = x0;
+  while (x < x0 + w - 8) {
+    const bw = Math.min(9 + r() * 12, x0 + w - x), bh = h * (.68 + r() * .3), c = cols[Math.floor(r() * cols.length)];
+    s += rct(x, y0 + h - bh, bw, bh, c, 1, SEPIA) + rct(x, y0 + h - bh + 5, bw, 3, GOLD, 0, 'none') + rct(x, y0 + h - 9, bw, 2.5, GOLD, 0, 'none');
+    x += bw + .5;
+  }
+  return s;
+}
+
 // A stack of books lying flat. Bottom at (x, gy).
 function bookStack(x, gy, n, seed) {
   const r = rng(seed), cols = ['#8e2f2a', '#2b4a8b', '#4f7d3a', '#b8862f', '#6b3f7e', '#2f6b6b'];
@@ -2234,28 +2279,6 @@ function tapWindmill(c) {
   c.once(c.el, 'whoosh', 3000);
   const [x, y] = topOf(c);
   c.pop(x, y + 10, 'whoosh!', 36);
-}
-
-// A fresh stump with growth rings. Base at (x, gy).
-function bigStump(x, gy, w) {
-  const top = gy - w * .75, ry = w * .3;
-  let s = pth(`M${f(x - w * 1.6)} ${gy + 6} Q${f(x - w * 1.12)} ${f(gy - w * .1)} ${f(x - w)} ${f(gy - w * .32)} L${f(x + w)} ${f(gy - w * .32)} Q${f(x + w * 1.14)} ${f(gy - w * .08)} ${f(x + w * 1.7)} ${gy + 8} Q${x} ${gy + 22} ${f(x - w * 1.6)} ${gy + 6}Z`, '#6b4a2e', 2.5, SEPIA);
-  const side = `M${x - w} ${f(gy - w * .2)} L${x - w} ${f(top)} L${x + w} ${f(top)} L${x + w} ${f(gy - w * .2)} Q${x} ${f(gy + w * .12)} ${x - w} ${f(gy - w * .2)}Z`;
-  s += pth(side, '#7a5230', 2.5, SEPIA);
-  s += hatchFill(`M${f(x + w * .25)} ${f(top)} L${x + w} ${f(top)} L${x + w} ${f(gy - w * .2)} Q${f(x + w * .6)} ${f(gy)} ${f(x + w * .25)} ${f(gy + w * .02)}Z`, 'crossHatch', .5);
-  const r = rng(w);
-  for (let i = 0; i < 6; i++) {
-    const bx = x - w * .85 + i * w * .32;
-    s += pth(`M${f(bx)} ${f(top + ry * .6)} q${f((r() - .5) * 8)} ${f(w * .3)} 0 ${f(w * .62)}`, 'none', 1.4, '#4a3220');
-  }
-  s += ell(x, top, w, ry, '#e2b878', 2.5, SEPIA);
-  for (let i = 1; i <= 7; i++) {
-    const k = 1 - i / 8.2;
-    s += ell(x + w * .06 * (1 - k), top + ry * .05 * (1 - k), w * k * .94, ry * k * .94, 'none', 1.2, '#b98a50');
-  }
-  s += circ(x + w * .06, top + ry * .05, 3, '#8a5e34', 0, 'none');
-  s += pth(`M${f(x + w * .1)} ${f(top)} l${f(w * .3)} ${f(ry * .3)} l${f(w * .2)} ${f(-ry * .1)}`, 'none', 1.3, '#8a5e34');
-  return s;
 }
 
 // One face of a silver coin, drawn large. emblem: crown | tree.
@@ -2715,12 +2738,6 @@ function compassRose(r, plain) {
   return s;
 }
 
-// A plate and a goblet at somebody's place at the table.
-function place(x, y) {
-  return ell(x, y, 34, 9, '#e4e7ec', 1.6) + ell(x, y - 1, 22, 5, 'none', 1, '#9a9ea6') +
-    pth(`M${x + 44} ${y - 6} L${x + 40} ${y - 26} L${x + 56} ${y - 26} L${x + 52} ${y - 6}Z`, GOLD, 1.4) + rct(x + 46, y - 6, 4, 6, GOLD, 1) + ell(x + 48, y, 8, 2.4, GOLD, 1.2);
-}
-
 /* =====================================================================
    PART TWO · AT HOME, AND OFF TO MARKET
    Page 1 under the boy's tree (Boots's plan), page 4 at the edge of home
@@ -3012,22 +3029,6 @@ function toqueHat(cx, cy, r) {
   return s;
 }
 
-// A little drawing of the northern mountain, with its fir woods; bare: the
-// lower half cut down to stumps. Foot at (cx, by).
-function miniMountain(cx, by, bare) {
-  const r = rng(4142);
-  let s = pth(`M${cx - 120} ${by} Q${cx - 50} ${by - 150} ${cx} ${by - 170} Q${cx + 50} ${by - 150} ${cx + 120} ${by}Z`, '#8f96b6', 2, '#4a5276');
-  s += pth(`M${cx - 34} ${by - 122} Q${cx - 14} ${by - 166} ${cx} ${by - 170} Q${cx + 14} ${by - 166} ${cx + 34} ${by - 122} L${cx + 14} ${by - 130} L${cx} ${by - 120} L${cx - 14} ${by - 132}Z`, '#eef0f8', 1.4, '#4a5276');
-  let firs = '', stumps = '';
-  for (let i = 0; i < 70; i++) {
-    const y = by - 6 - r() * 100, half = (by - y) * .9, x = cx + (r() * 2 - 1) * (120 - (by - y) * .7) * .9;
-    if (bare && y > by - 52) { stumps += `M${f(x)} ${f(y)} h3 v3 h-3Z`; continue; }
-    firs += `M${f(x)} ${f(y - 12)} l4.5 12 l-9 0Z`;
-  }
-  if (bare) s += pth(`M${cx - 118} ${by} Q${cx - 90} ${by - 56} ${cx - 60} ${by - 56} L${cx + 60} ${by - 56} Q${cx + 90} ${by - 56} ${cx + 118} ${by}Z`, '#c9ab78', 1.4, '#8a6a3c');
-  return s + pth(firs, '#2f4a3e', .8, '#1f3029') + pth(stumps, '#5a3a22', 0, 'none');
-}
-
 /* ---------- page 43 ---------- */
 
 // The royal coach, side on, going right: a red body hung on springs between
@@ -3314,7 +3315,7 @@ function marginBoots(L, page) {
   if (pose === 'none') return '';
   if (pose === 'away') return awayPrints(L);
   if (pose === 'prints') {
-    return pawPrints(L.pw - L.inR - B * .4, L.ph - L.inR - B * .3, L.picx + L.picw - B * .5, L.picy + L.pich - B * .25, 6, B * .32);
+    return bootsPrints(L);
   }
   let t, cat, top = y - B * 2.9;
   // half-closed eyes only at the very end, when all is quiet at the farm
@@ -3496,30 +3497,6 @@ M3.DX = M3.K * Math.cos(M3.A); M3.DY = M3.K * Math.sin(M3.A);
 
 // Where a point in the mill lands on the page.
 function P3(x, y, z) { return [M3.OX + M3.S * (x + M3.DX * z), M3.OY - M3.S * (y + M3.DY * z)]; }
-
-// A coin, lying flat (as an ellipse) or face on: copper, silver or gold.
-function marketCoin(x, y, r, metal, flat) {
-  const fill = { copper: '#d08a48', silver: 'url(#steel)', gold: GOLD }[metal] || '#d08a48';
-  const ry = flat ? r * .42 : r;
-  return ell(x, y, r, ry, fill, 1.4, SEPIA) + ell(x, y, r * .72, ry * .72, 'none', 1, SEPIA, { opacity: .5 }) +
-    ell(x - r * .38, y - ry * .38, r * .2, ry * .2, 'rgba(255,255,255,.75)', 0, 'none');
-}
-
-// A tiny sapling tied to a stake, in a fresh mound of soil. With grow, the
-// plant (not its mound) sits in its own group so that it can grow taller.
-function sapling(x, gy, h, grow) {
-  let s = ell(x, gy - 2, h * .48, h * .12, '#6e4a2c', 2, SEPIA);
-  for (let i = 0; i < 7; i++) s += circ(x - h * .36 + i * h * .12, gy - 6 - (i % 2) * 3, 2.4, '#8a6240', 0, 'none');
-  let p = timber(x + 8, gy - h * 1.05, 6, h, '#b0844f');
-  p += pth(`M${x} ${gy - 4} Q${x - 3} ${f(gy - h * .5)} ${x + 1} ${f(gy - h)}`, 'none', 4, '#6b4a2e');
-  p += pth(`M${x - 2} ${f(gy - h * .55)} q6 -6 12 0 q-6 6 -12 0`, 'none', 1.4, '#c9a46a');
-  const leaves = [[.32, -1], [.5, 1], [.66, -1], [.8, 1], [.94, -1], [1, 1]];
-  for (const [t, side] of leaves) {
-    const ly = gy - h * t, lx = x + side * 3;
-    p += pth(`M${lx} ${f(ly)} C${f(lx + side * 8)} ${f(ly - 12)} ${f(lx + side * 22)} ${f(ly - 10)} ${f(lx + side * 26)} ${f(ly - 4)} C${f(lx + side * 18)} ${f(ly + 4)} ${f(lx + side * 8)} ${f(ly + 4)} ${lx} ${f(ly)}Z`, '#79a948', 1.4, SEPIA);
-  }
-  return s + (grow ? `<g class="grow">${p}</g>` : p);
-}
 
 /* ---------- the two robbers ----------
    Scruffy and bumbling, never frightening: one very tall and thin, with a
@@ -3749,25 +3726,6 @@ function plank(x, y, len, th, col) {
     pth(`M${f(x + len * .08)} ${f(y + th * .55)} C${f(x + len * .35)} ${f(y + th * .25)} ${f(x + len * .6)} ${f(y + th * .8)} ${f(x + len * .86)} ${f(y + th * .45)}`, 'none', sw * .6, SEPIA, { opacity: .4 }) +
     rct(x + len - th * .55, y + th * .12, th * .42, th * .76, '#f3e6c8', sw * .6, SEPIA, { rx: th * .1 });
 }
-// The heap: its left end at x on the ground gy, w wide at the bottom, rows
-// boards high, each th thick.
-const HEAP_INSET = .26;
-function boardHeap(x, gy, w, rows, th = 14, seed = 11) {
-  const r = rng(seed), cols = ['#dcc79c', '#cfb88c', '#e6d4aa'];
-  let s = '';
-  for (let i = 0; i < rows; i++) {
-    const t = i / Math.max(1, rows - 1), inset = w * HEAP_INSET * t, y = gy - (i + 1) * th;
-    const a = x + inset + (r() - .5) * th * 1.2, b = x + w - inset + (r() - .5) * th * 1.2;
-    // now and then two shorter boards end to end, with a gap
-    const two = r() < .4 && b - a > w * .45, cut = a + (b - a) * (.35 + r() * .3);
-    const pieces = two ? [[a, cut - th * .2], [cut + th * .2, b]] : [[a, b]];
-    pieces.forEach(([p0, p1], k) => {
-      const tilt = (r() - .5) * 2.4;
-      s += g(`rotate(${f(tilt)} ${f((p0 + p1) / 2)} ${f(y + th / 2)})`, plank(p0, y, p1 - p0, th, cols[(i + k) % 3]));
-    });
-  }
-  return s;
-}
 
 // Long grass: a clump of tall blades, at (x, gy), w wide.
 function longGrass(x, gy, w, h, seed, col = '#5f8a3a') {
@@ -3805,32 +3763,6 @@ function armAt(sp, pose, side) {
 // forearm hanging limp.
 EXTRA_POSES.strong = ({ sx, sy, side, H }) => [[sx + side * H * .23, sy + H * .01], [sx + side * H * .21, sy - H * .15]];
 EXTRA_POSES.sag = ({ sx, sy, side, H }) => [[sx + side * H * .2, sy + H * .08], [sx + side * H * .23, sy + H * .25]];
-
-/* ---------- page 10 ---------- */
-
-// Page 10: “When summer came, the sawmill brother took his timber to
-// market, but a stranger was there too, selling timber for much, much
-// less.” The market square. On the left, the sawmill brother has come with
-// his handcart of neat golden boards and a sign: one board, one coin. On the
-// right the sneaky seller twirls his moustache beside a huge untidy heap of
-// boards, under a sign that says a whole pile, one coin, and the shoppers
-// queue up the street with their trolleys to buy them. Far off up the north
-// road an ox cart brings more boards down from the mountain, where a little
-// patch of forest is gone. Tap the seller and he winks; tap the queue and it
-// shuffles forward; tap the heap and a board slides off onto a trolley; tap
-// the sawmill brother and his jaw drops.
-
-// A hand-painted price board on a post: lines of words, and a coin drawn
-// after them. Its middle at (cx, cy); the post runs down to postY.
-function priceBoard(cx, cy, w, lines, postY, tilt = 0, size = 28, coin = true) {
-  const h = 44 + lines.length * 32;
-  let s = ln(cx, cy + h / 2 - 6, cx, postY, '#6b4a2e', 9) + ln(cx, cy + h / 2 - 6, cx, postY, '#8a6038', 5);
-  let board = rct(-w / 2, -h / 2, w, h, '#f1e2bf', 2.4, SEPIA, { rx: 6 }) + rct(-w / 2 + 6, -h / 2 + 6, w - 12, h - 12, 'none', 1.2, '#a8916a', { rx: 4 });
-  lines.forEach((t, i) => { board += note(coin ? -14 : 0, -h / 2 + 44 + i * 32, t, size, 'middle'); });
-  if (coin) board += marketCoin(w / 2 - 34, 0, 18, 'silver');
-  s += g(`translate(${cx},${cy}) rotate(${tilt})`, board);
-  return s;
-}
 
 /* ---------- sitting down ----------
    person() draws people standing. seated() sits one down, seen from the
@@ -4008,22 +3940,6 @@ function beardHand(sp, side) {
   s += pth(`M${f(h[0] - side * armW * .5)} ${f(h[1] + armW * .05)} q${f(-side * armW * .1)} ${f(armW * .35)} ${f(side * armW * .2)} ${f(armW * .5)} M${f(h[0] - side * armW * .2)} ${f(h[1] + armW * .25)} q${f(-side * armW * .05)} ${f(armW * .3)} ${f(side * armW * .25)} ${f(armW * .38)}`, 'none', 1.6, INK);
   return `<g class="beardhand">${s}</g>`;
 }
-
-/* ---------- page 39 ---------- */
-
-// Boots running flat out on all fours, as cats do, tail held high, his
-// boots a blur. Going right; feet at y = 0.
-function bootsDash() {
-  let s = '';
-  s += catTail('M-40 -40 C-60 -60 -66 -96 -52 -120 C-46 -130 -36 -128 -40 -118');
-  s += pth('M-54 -36 C-56 -60 -30 -70 0 -66 C30 -64 50 -58 56 -42 C52 -26 30 -22 0 -24 C-28 -22 -50 -22 -54 -36Z', CAT.fur, 2.4);
-  s += pth('M-30 -64 Q-26 -54 -20 -62 M-12 -66 Q-8 -56 -2 -66 M8 -66 Q12 -56 18 -64', 'none', 2, CAT.dark);
-  // the legs, stretched out fore and aft, in their boots
-  for (const [d, k] of [['M-44 -30 L-80 -14', 1], ['M-36 -28 L-66 -4', 1], ['M40 -32 L80 -18', -1], ['M46 -34 L86 -36', -1]]) s += limb(d, 9, CAT.fur);
-  for (const [x, y] of [[-84, -12], [-70, -2], [84, -16], [90, -36]]) s += ell(x, y, 10, 7, '#3a2a1e', 2);
-  s += catHead(68, -66, 20, 'bright');
-  return s;
-}
 // The princess and the prince side by side at one window.
 function twoAtWindow(x, y, w, h) {
   const id = 'cw' + (++CW_USES);
@@ -4048,16 +3964,6 @@ function twoAtWindow(x, y, w, h) {
    ===================================================================== */
 
 const SELLER_INK = '#1f1a1c', SELLER_PLUM = '#45324f', SELLER_HAT = '#2a2430';
-
-// His thin moustache, curling up at both ends, centred at (x, y). r is the
-// size of the face it is on: the seller's own is drawn with r = 21.
-function thinMoustache(x, y, r, sw) {
-  let s = '';
-  for (const k of [-1, 1]) {
-    s += pth(`M${f(x)} ${f(y)} C${f(x + k * r * .22)} ${f(y - r * .1)} ${f(x + k * r * .46)} ${f(y + r * .02)} ${f(x + k * r * .54)} ${f(y - r * .14)} C${f(x + k * r * .58)} ${f(y - r * .26)} ${f(x + k * r * .48)} ${f(y - r * .32)} ${f(x + k * r * .42)} ${f(y - r * .24)}`, 'none', sw || Math.max(1.6, r * .1), SELLER_INK);
-  }
-  return s;
-}
 
 // His hat on its own, the middle of its brim at 0,0. r as for a head; the
 // seller's is r = 21. It never changes size, so on the ogre it is a thimble.
@@ -4085,72 +3991,6 @@ function tornEdge(x0, y0, x1, y1, n, depth) {
     d += ` L${f(x0 + (x1 - x0) * t)} ${f(y0 + (y1 - y0) * t + depth * k)} L${f(x0 + (x1 - x0) * u)} ${f(y0 + (y1 - y0) * u)}`;
   }
   return d;
-}
-
-// His head, its middle at 0,0, about 150 wide at the jaw and 150 tall: small
-// on top, heavy below. eyes: smug | cross | wide | closed | side; mouth:
-// smirk | roar | boast | flat | small; tilt is how far back his chin goes.
-function ogreHead(o = {}) {
-  const S = OGRE.skin, eyes = o.eyes || 'smug', mouth = o.mouth || 'smirk';
-  let s = '';
-  // ears: long, notched and drooping, each with a tuft of hair
-  for (const k of [-1, 1]) {
-    s += pth(`M${k * 62} -24 C${k * 92} -52 ${k * 128} -46 ${k * 136} -18 L${k * 118} -14 L${k * 124} 2 C${k * 104} 14 ${k * 78} 10 ${k * 66} 4Z`, S, 3);
-    s += pth(`M${k * 74} -16 C${k * 92} -32 ${k * 110} -30 ${k * 118} -20 C${k * 104} -8 ${k * 88} -2 ${k * 74} -4Z`, OGRE.nose, 0, 'none', { opacity: .7 });
-    s += pth(`M${k * 78} -8 l${k * 14} -12 M${k * 80} -6 l${k * 18} -6`, 'none', 2, SELLER_INK);
-  }
-  // the skull: a very small forehead and a very large jaw
-  s += pth('M-34 -84 C-58 -78 -64 -48 -70 -18 C-92 2 -96 46 -70 66 C-48 84 48 84 70 66 C96 46 92 2 70 -18 C64 -48 58 -78 34 -84 C14 -92 -14 -92 -34 -84Z', S, 3.2);
-  s += pth('M-78 18 C-84 44 -66 64 -42 70 C-62 54 -70 36 -66 14Z', OGRE.shade, 0, 'none', { opacity: .45 });
-  s += pth('M30 -80 C52 -70 58 -44 62 -20 C52 -34 46 -58 30 -80Z', OGRE.light, 0, 'none', { opacity: .6 });
-  // warts and lumps
-  for (const [x, y, r] of [[50, 30, 5], [-56, 6, 4], [-30, -62, 4.5], [58, 14, 3]]) s += circ(x, y, r, OGRE.light, 1.5, OGRE.shade);
-  // the mouth, below the moustache
-  const my = 40;
-  if (mouth === 'roar') {
-    s += pth('M-54 30 C-40 20 40 20 54 30 C62 56 40 84 0 84 C-40 84 -62 56 -54 30Z', '#5a1f22', 3);
-    s += pth('M-30 70 C-20 52 22 52 32 70 C18 82 -18 82 -30 70Z', '#c8656a', 1.6);
-    for (const x of [-34, -18, 18, 34]) s += pth(`M${x - 7} 26 L${x} 38 L${x + 7} 25Z`, '#f4ecd2', 1.6);
-    for (const k of [-1, 1]) s += pth(`M${k * 46} 66 C${k * 50} 48 ${k * 46} 38 ${k * 40} 34 C${k * 34} 44 ${k * 32} 58 ${k * 34} 72Z`, '#f4ecd2', 2);
-  } else if (mouth === 'boast') {
-    s += pth('M-50 34 Q0 46 52 28 C50 58 28 70 0 70 C-28 70 -46 58 -50 34Z', '#5a1f22', 2.8);
-    s += pth('M-46 36 Q0 48 48 31 L46 42 Q0 58 -43 46Z', '#f4ecd2', 1.6) + pth('M-24 43 v8 M-4 45 v9 M18 43 v8 M34 38 v7', 'none', 1.4, '#8a7a5a');
-    s += pth('M-16 66 C-8 56 14 56 20 66Z', '#c8656a', 1.2);
-    for (const k of [-1, 1]) s += pth(`M${k * 44 - 6} 50 L${k * 46} 26 L${k * 44 + 8} 48Z`, '#f4ecd2', 1.8);
-  } else if (mouth === 'flat') {
-    s += pth('M-40 46 Q-14 40 0 46 T40 44', 'none', 4);
-    for (const k of [-1, 1]) s += pth(`M${k * 32 - 7} 45 L${k * 33} 24 L${k * 32 + 7} 45Z`, '#f4ecd2', 1.8);
-  } else if (mouth === 'small') {
-    s += ell(0, my + 12, 12, 10, '#5a1f22', 2.6);
-    for (const k of [-1, 1]) s += pth(`M${k * 28 - 6} 50 L${k * 29} 32 L${k * 28 + 6} 50Z`, '#f4ecd2', 1.8);
-  } else {
-    // a crooked, self-satisfied smirk
-    s += pth('M-46 42 C-22 58 22 60 54 30', 'none', 4) + pth('M54 30 q8 -4 10 -12', 'none', 3);
-    for (const [x, y, k] of [[-30, 52, 1], [32, 49, 1.15]]) s += pth(`M${x - 8} ${y} L${x + 1} ${f(y - 24 * k)} L${x + 8} ${y - 1}Z`, '#f4ecd2', 1.8);
-  }
-  // the little pointed beard he has always had
-  s += pth('M-9 74 L1 102 L11 74Z', SELLER_INK, 1.6);
-  // eyes: small and close together, under one heavy ridge of brow
-  for (const k of [-1, 1]) {
-    const x = k * 25, y = -26;
-    if (eyes === 'closed') s += pth(`M${x - 13} ${y} Q${x} ${y + 9} ${x + 13} ${y}`, 'none', 3.4);
-    else {
-      const big = eyes === 'wide' ? 1.25 : 1, px = eyes === 'side' ? (o.look || -1) * 5 : 0, py = eyes === 'smug' ? 3 : eyes === 'side' ? o.down || 0 : 0;
-      s += ell(x, y, 13 * big, 12 * big, '#f3edc8', 2.4) + circ(x + px, y + py, eyes === 'wide' ? 4 : 5.2, INK, 0, 'none') + circ(x + px + 1.8, y + py - 2, 1.6, '#fff', 0, 'none');
-      if (eyes === 'smug' || eyes === 'side') s += pth(`M${x - 15} ${y + 1} Q${x} ${y - 20} ${x + 15} ${y + 1} Q${x} ${y - 5} ${x - 15} ${y + 1}Z`, OGRE.shade, 2);
-      s += pth(`M${x - 9} ${y + 15} q9 5 18 0`, 'none', 1.6, OGRE.shade);
-    }
-  }
-  if (eyes === 'cross') s += pth('M-46 -48 Q-24 -46 -6 -32 M46 -48 Q24 -46 6 -32', 'none', 9, SELLER_INK);
-  else if (eyes === 'wide') s += pth('M-44 -54 Q-26 -62 -10 -54 M44 -56 Q26 -66 10 -56', 'none', 8, SELLER_INK);
-  else s += pth('M-44 -42 Q-24 -50 -8 -42 M8 -50 Q28 -66 48 -52', 'none', 8, SELLER_INK);
-  // the nose: round and red as a radish; then the moustache
-  s += thinMoustache(0, 25, 92, 5.4);
-  s += circ(0, 4, 21, OGRE.nose, 3) + ell(-6, -4, 6, 4, 'rgba(255,255,255,.4)', 0, 'none') + pth('M-12 14 q4 5 8 1 M12 14 q-4 5 -8 1', 'none', 2, '#7d544e');
-  // slicked-down hair, and his hat, no bigger than it ever was
-  s += pth('M-44 -66 C-40 -90 -16 -96 0 -95 C16 -96 40 -90 44 -66 C30 -78 14 -80 0 -78 C-14 -80 -30 -78 -44 -66Z', SELLER_INK, 2);
-  if (!o.noHat) s += g('translate(6,-90) rotate(-9)', sellerHatOnly(21 * (o.hatK || 1)));
-  return g(o.tilt ? `rotate(${o.tilt})` : '', s);
 }
 
 /* =====================================================================
@@ -4630,96 +4470,11 @@ function bareMountain(cx, by, w, h, o = {}) {
   return o.logs ? m : m.replace(/<g transform="translate\([^"]*\) rotate\([^"]*\) scale\([^"]*\)"[^>]*><rect x="-20" y="-3"[^>]*\/><circle[^>]*\/><line[^>]*\/><\/g>/g, '');
 }
 
-/* ---------- roads and tracks ---------- */
-// Points every so often along a smooth curve: [x, y, angle, how far along 0–1].
-function alongCurve(pts, n) {
-  const out = [], seg = pts.length - 1, at = i => pts[Math.max(0, Math.min(seg, i))];
-  const pos = u => {
-    const i = Math.min(seg - 1, Math.floor(u * seg)), t = u * seg - i, p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
-    const b = (a, c, d, e) => { const c1 = c + (d - a) / 6, c2 = d - (e - c) / 6, m = 1 - t; return m * m * m * c + 3 * m * m * t * c1 + 3 * m * t * t * c2 + t * t * t * d; };
-    return [b(p0[0], p1[0], p2[0], p3[0]), b(p0[1], p1[1], p2[1], p3[1])];
-  };
-  for (let k = 0; k <= n; k++) {
-    const u = k / n, p = pos(u), q = pos(Math.min(1, u + .004)), q0 = pos(Math.max(0, u - .004));
-    out.push([p[0], p[1], Math.atan2(q[1] - q0[1], q[0] - q0[0]), u]);
-  }
-  return out;
-}
-// One paw print, pointing along ang; k is its size and flat squashes it, as
-// when it is seen lying on the ground.
-function pawPrint(x, y, ang, k, flat, col) {
-  return g(`translate(${f(x)},${f(y)}) scale(1,${flat}) rotate(${f(ang * 180 / Math.PI + 90)}) scale(${f(k * 10) / 10})`,
-    ell(0, 2, 4, 3.4, col, 0, 'none') + circ(-4.2, -3.2, 1.7, col, 0, 'none') + circ(-1.4, -5.2, 1.7, col, 0, 'none') + circ(1.6, -5.2, 1.7, col, 0, 'none') + circ(4.3, -3.2, 1.7, col, 0, 'none'));
-}
-// Paw prints all along a curve. size(u) and gap(u) say how big they are and
-// how far apart, u being how far along (0 to 1), so they can shrink away
-// into the distance.
-function pawTrail(pts, size, gap, flat = 1, col = '#a0612e') {
-  const c = alongCurve(pts, 260); let next = 0, run = 0, side = 1, s = '';
-  for (let i = 1; i < c.length; i++) {
-    run += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
-    if (run < next) continue;
-    const [x, y, a, u] = c[i], k = size(u);
-    s += pawPrint(x - Math.sin(a) * side * k * 5, y + Math.cos(a) * side * k * 5 * flat, a, k, flat, col);
-    side = -side; next = run + gap(u);
-  }
-  return s;
-}
-
 /* ---------- the carriage on the north road ---------- */
 // The same carriage as in Part Three, with everyone who is riding in it now.
 // o.king: his face; o.flagCls, o.coachman as for royalCarriage.
 function northCoach(o = {}) {
   return royalCarriage(Object.assign({ king: { eyes: 'open', mouth: 'smile' }, princess: false, boots: '', flagCls: 'flag31' }, o)) + (o.two === false ? '' : twoAtWindow(-56, -156, 42, 40));
-}
-
-/* ---------- the map of the north ---------- */
-// Grown from Part Three's “Two Roads North”. The bridge on the left, the
-// bare mountain in the middle, and the road running east round its foot:
-// the turnip farm, the windmill, the muddy field, and the old lord's house.
-// All flat parchment, 600 × 500, the same every time.
-//   o.coach: how far along the road the carriage is (0 at the bridge, 1 at
-//            the house); a red dotted line shows the way it has come
-//   o.boots: how far along Boots is; his paw prints run all the way there
-const NORTH_ROAD = [[86, 364], [160, 378], [232, 392], [306, 398], [380, 390], [446, 366], [506, 322]];
-const MINI = {
-  farm: () => pth('M-26 0 L-26 -22 L-30 -22 L-12 -42 L16 -42 L30 -22 L26 -22 L26 0Z', '#efe0b8', 2, SEPIA) + pth('M-33 -20 L-13 -44 L17 -44 L33 -20Z', '#c9a04b', 2, SEPIA) + rct(-6, -16, 12, 16, '#7a4d2b', 1.6, SEPIA) + rct(10, -52, 8, 12, '#b9aa90', 1.6, SEPIA),
-  turnip: () => pth('M0 -16 C13 -18 15 -3 4 3 L0 11 L-4 3 C-15 -3 -13 -18 0 -16Z', '#f7f1e6', 1.8, SEPIA) + pth('M-11 -9 C-9 -18 9 -18 11 -9 C6 -6 -6 -6 -11 -9Z', '#a35c9a', 0, 'none') + pth('M0 -16 C-2 -24 -10 -28 -13 -28 M0 -16 C0 -26 2 -30 4 -33 M0 -16 C3 -24 10 -26 14 -26', 'none', 3.4, '#5f8a3a', { 'stroke-linecap': 'round' }),
-  mill: () => pth('M-15 0 L-10 -48 L10 -48 L15 0Z', '#b98f5e', 2, SEPIA) + pth('M-13 -46 Q0 -66 13 -46Z', '#6a5a4a', 2, SEPIA) + rct(-5, -14, 10, 14, '#4a3526', 1.4, SEPIA) + g('translate(0,-50) rotate(24)', [0, 90, 180, 270].map(a => g(`rotate(${a})`, ln(0, 0, 0, -36, SEPIA, 3) + rct(2, -35, 10, 26, '#f7efdb', 1.5, SEPIA))).join('')) + circ(0, -50, 3.6, SEPIA, 0, 'none'),
-  field: () => pth('M-40 0 L-24 -30 L38 -30 L34 0Z', '#a8794a', 2, SEPIA) + pth('M-14 -30 C-8 -20 -22 -12 -16 0 M6 -30 C14 -20 2 -12 8 0 M24 -30 C30 -20 18 -10 24 0', 'none', 3.4, '#6e4824', { 'stroke-linecap': 'round' }),
-  house: () => pth('M-38 0 L-38 -32 L38 -32 L38 0Z', '#e0cda2', 2, SEPIA) + pth('M-43 -30 L-27 -56 L27 -56 L43 -30Z', '#7f6a78', 2, SEPIA) + pth('M-28 -28 L-16 -50 L-4 -28Z M4 -28 L16 -50 L28 -28Z', '#e0cda2', 2, SEPIA) + rct(-6, -19, 12, 19, '#5a3a24', 1.6, SEPIA) + rct(-29, -20, 11, 11, '#8fb0c4', 1.4, SEPIA) + rct(18, -20, 11, 11, '#8fb0c4', 1.4, SEPIA) + rct(-2, -72, 8, 18, '#a89a88', 1.6, SEPIA)
-};
-function northMap(title, seed, o = {}) {
-  let s = vigSheet(title, seed, 30);
-  s += g('translate(306,286) scale(1.16)', miniMountain(0, 0, true));
-  // the muddy creek, down off the bare slope and under the bridge
-  const creek = 'M184 282 C170 306 112 316 100 352 C92 388 96 420 72 468';
-  s += pth(creek, 'none', 15, '#5a5a44') + pth(creek, 'none', 11, '#949680');
-  s += pth('M134 316 q4 -3 8 0 M92 400 q4 -3 8 0 M84 436 q4 -3 8 0', 'none', 1.4, '#dfe6e0', { 'stroke-linecap': 'round' });
-  // the road: in from the west, over the bridge, round the mountain's foot
-  const all = [[28, 374], [56, 364]].concat(NORTH_ROAD);
-  s += pth(smooth(all), 'none', 15, SEPIA, { opacity: .55 }) + pth(smooth(all), 'none', 12, '#ecd6a2');
-  const at = t => { const c = alongCurve(NORTH_ROAD, 200); return c[Math.round(t * 200)]; };
-  s += g('translate(98,366) rotate(6)', rct(-17, -12, 34, 24, '#b0844f', 2, SEPIA) + ln(-8, -12, -8, 12, SEPIA, 1.2) + ln(1, -12, 1, 12, SEPIA, 1.2) + ln(10, -12, 10, 12, SEPIA, 1.2) + ln(-20, -13, 20, -13, SEPIA, 3) + ln(-20, 13, 20, 13, SEPIA, 3));
-  // the places along it
-  const place = (x, y, k, inner, lx, ly, label, anchor = 'middle') => g(`translate(${x},${y}) scale(${k})`, inner) + note(lx, ly, label, 24, anchor);
-  s += place(226, 368, .92, MINI.farm() + g('translate(44,-6) scale(1.05)', MINI.turnip()), 232, 436, 'farm');
-  s += place(322, 374, .98, MINI.mill(), 322, 442, 'windmill');
-  s += place(424, 358, .92, MINI.field(), 430, 428, 'field');
-  s += place(512, 306, 1, MINI.house(), 508, 222, 'old house');
-  s += note(62, 336, 'bridge', 24, 'middle');
-  s += g('translate(534,436)', compassRose(26));
-  // Boots's paw prints, then the carriage's dotted line, then the two of them
-  const upTo = t => { const c = alongCurve(NORTH_ROAD, 40).filter(p => p[3] <= t); return c.map(p => [p[0], p[1]]); };
-  if (o.boots) {
-    s += pawTrail(upTo(o.boots), () => 1, () => 13, 1, '#b4551e');
-    if (o.showBoots !== false) { const [x, y] = at(o.boots); s += g(`translate(${f(x + 14)},${f(y + 5)}) scale(.36)`, bootsDash()); }
-  }
-  const went = [[28, 374], [56, 364]].concat(upTo(o.coach || .001));
-  s += pth(smooth(went), 'none', 4, '#9e2b2f', { 'stroke-dasharray': '3 9', 'stroke-linecap': 'round' });
-  const [cx, cy] = at(o.coach || 0);
-  s += g(`translate(${f(cx)},${f(cy + 6)}) scale(.25)`, royalCoach());
-  return s;
 }
 
 /* ---------- coming in close ---------- */
@@ -4834,28 +4589,6 @@ function longHair4(sp, cy) {
 // His cape, spread on the seat behind him.
 function princeCapeSeated4() {
   return pth('M-34 -186 C-58 -160 -64 -120 -66 -92 L66 -92 C64 -120 58 -160 34 -186Z', '#a3243a', 2.5) + pth('M-64 -96 Q0 -86 64 -96', 'none', 4, GOLD);
-}
-// The old lord leaving home: a running step, his arms round a pile of books.
-function runningLord4() {
-  const pile = g('translate(0,-146)', rct(-27, 6, 54, 12, '#8e2f2a', 2) + rct(-24, -6, 50, 12, '#2b4a8b', 2) + rct(-28, -18, 52, 12, '#b8862f', 2) + rct(18, 9, 8, 6, '#f4ecd6', 0, 'none') + rct(16, -3, 8, 6, '#f4ecd6', 0, 'none') + rct(14, -15, 8, 6, '#f4ecd6', 0, 'none'));
-  return person(OLD_LORD, { face: { eyes: 'wide', brows: 'worried', mouth: 'small', specs: true, old: true }, arms: { L: 'book', R: 'book' }, legs: 'stride', between: pile });
-}
-function ranAway422(cx, cy, R) {
-  let s = rct(-R, -R, R * 2, R * 2, 'url(#skyDay)', 0, 'none') + cloud(-60, -118, 70);
-  s += g('translate(60,14) scale(.5)', northMountain(0, 0, 520, 250));
-  s += pth(`M${-R} 18 C-80 0 20 14 ${R} 2 L${R} ${R} L${-R} ${R}Z`, '#b3b060', 2.2, '#7a7a3a');
-  for (const [x, y, h] of [[-140, 26, 62], [-112, 20, 50], [132, 22, 66]]) s += autumnTree4(x, y, h);
-  s += g('translate(58,38) scale(.19)', fineLines(manorHouse({ flag: true }), 1.5));
-  s += pth(`M52 40 L64 40 C70 62 10 74 -30 96 C-70 118 -120 120 ${-R - 6} 122 L${-R - 6} ${R} L60 ${R} C90 120 80 80 52 40Z`, '#e3cf9e', 2.2, '#a8894e');
-  // a book on the road behind him, and puffs of dust at his heels
-  s += `<g class="drop422">${g('translate(34,136) rotate(-12)', rct(-15, -5, 30, 10, '#2f6b4a', 1.8) + rct(8, -3, 5, 6, '#f4ecd6', 0, 'none'))}</g>`;
-  s += `<g class="ran422">${g('translate(-34,140) rotate(-6) scale(-.78,.78)', fineLines(`<g class="nod">${runningLord4()}</g>`, .9))}</g>`;
-  for (const [x, y, r] of [[24, 120, 8], [42, 112, 6], [58, 106, 4.4]]) s += circ(x, y, r, '#f3e6c4', 1.6, '#a8894e');
-  return g(`translate(${cx},${cy})`, `<clipPath id="ran422c"><circle cx="0" cy="0" r="${R}"/></clipPath><g clip-path="url(#ran422c)">${s}</g>` + circ(0, 0, R + 5, 'none', 11, GOLD) + circ(0, 0, R + 11, 'none', 2, INK) + circ(0, 0, R - 1, 'none', 2, INK));
-}
-// A small round tree turning gold.
-function autumnTree4(x, y, h) {
-  return rct(x - h * .05, y - h * .4, h * .1, h * .4, '#7a4d2b', 1.6) + circ(x, y - h * .62, h * .34, '#d98b35', 2) + circ(x - h * .16, y - h * .5, h * .18, '#c9702c', 0, 'none') + circ(x + h * .12, y - h * .74, h * .12, '#e9ae4e', 0, 'none');
 }
 
 /* ---------- page 28 ---------- */
@@ -6071,15 +5804,6 @@ function p5Vig3() {
 function p5Vig5() {
   return vigSheet('Everyone Wants the Store', 505, 30) + p5KingdomMap(1);
 }
-// The first golden chain map, kept as it was because Part Seven borrows it
-// (page 21 now uses dv5Vig21, below).
-function p5Vig21() {
-  return vigSheet('The Golden Chain', 521, 30) + p5KingdomMap(4);
-}
-// Beside page 26: the golden chain again, with the old lord's link mended.
-function p5Vig26() {
-  return vigSheet('The Chain Mended', 526, 30) + p5KingdomMap(5);
-}
 
 /* ---------- pages 12, 19 and 21, polished ----------
    The same growing map, with fewer names and bigger ones (24 or more), so
@@ -6089,8 +5813,9 @@ function p5Vig26() {
    page puts on its own. Page 21's golden chain is also bolder, with fewer
    wise neighbours, and one question and one answer on the move. */
 
-// The map at a stage (2 to 4), the same as p5KingdomMap draws it, but
-// without the names, and with page 21's bolder golden chain.
+// The map at a stage (2 to 5), the same as p5KingdomMap draws it, but
+// without the names, and with page 21's bolder golden chain (under page
+// 26's wash too, so the two pages match).
 function dv5MapBody(stage) {
   const at = n => stage === n;
   let s = `<clipPath id="dv5mapclip"><rect x="${P5M.x}" y="${P5M.y}" width="520" height="${f(800 * P5M.k)}"/></clipPath><g clip-path="url(#dv5mapclip)">`;
@@ -6142,6 +5867,7 @@ function dv5MapBody(stage) {
     s += p5MapTower(...p5M(...P5_TOWER), at(3));
   }
   if (stage >= 4) s += dv5MapGoldenChain();
+  if (stage === 5) s += dv5MapMended();
   return s + '</g>' + p5MapFrame();
 }
 
@@ -6224,6 +5950,57 @@ function dv5Vig21() {
   s += g('translate(66,466) scale(1.3) translate(-66,-466)', p5MapAsk([66, 466], [96, 466], 0)) + note(120, 474, 'questions go up', 24);
   s += g('translate(318,466) scale(1.3) translate(-318,-466)', p5MapAnswer([318, 466], [348, 466], 0)) + note(370, 474, 'answers come down', 24);
   return s;
+}
+
+// Page 26's mending, as p5MapMended draws it, but over page 21's new
+// chain: everything faded under a wash, and in colour only the old lord's
+// house, his two wise neighbours with the threads to the farms nearest
+// them (as on page 21), and the big chain from his house to the tower,
+// mended, glowing, with a sparkle.
+function dv5MapMended() {
+  const halls = P5_HALLS.concat(P5_HALLS2), [hmx, hmy, flag] = halls[P5_OLD_LORD];
+  const near = (x, y) => DV5_WISE.reduce((b, p) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(b[0] - x, b[1] - y) ? p : b);
+  const [hx, hy] = p5M(hmx, hmy), hall = [hx, hy - 10];
+  const [tx, ty] = p5M(...P5_TOWER), tower = [tx, ty - 22];
+  let s = rct(P5M.x, P5M.y, 520, f(800 * P5M.k), '#f7eed8', 0, 'none', { opacity: .72 });
+  for (const m of p5MapFarms()) {
+    const w = near(m.mx, m.my);
+    if (w[2] !== P5_OLD_LORD) continue;
+    const [wx, wy] = p5M(w[0], w[1]);
+    s += ln(m.x, m.y, wx, wy - 6, '#d4a22a', 1.3) + g(`translate(${f(m.x)},${f(m.y)}) rotate(${m.rot})`, rct(-8, -5.5, 16, 11, m.c, 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
+  }
+  for (const [mx, my, i] of DV5_WISE) {
+    if (i !== P5_OLD_LORD) continue;
+    const w = p5M(mx, my);
+    s += p5MapLink([w[0], w[1] - 6], hall, 12, 13, 1.05) + circ(w[0], w[1] - 6, 12.5, '#fbf0c8', 2.2, '#b8860b') + p5MapHut(w[0], w[1], true, .9);
+  }
+  s += ln(hall[0], hall[1], tower[0], tower[1], '#ffe98a', 14, { opacity: .55, 'stroke-linecap': 'round' });
+  s += p5MapLink(hall, tower, 13, 22, 1.6);
+  s += p5MapHall(hx, hy, flag, true) + p5MapTower(tx, ty, true);
+  const mx = (hall[0] + tower[0]) / 2, my = (hall[1] + tower[1]) / 2;
+  s += star4(mx + 4, my - 4, 13, '#fff6c8') + star4(mx + 18, my - 18, 6, '#fff6c8') + star4(mx - 12, my + 10, 5, '#fff6c8');
+  return s;
+}
+// Beside page 26: the golden chain again, with the old lord's link mended,
+// over the same chain as page 21's.
+// Page 26's names and key, as p5MapMendedNames draws them (which Part
+// Seven still borrows, so it is left as it is), but at 24, so they read on
+// a phone.
+function dv5MapMendedNames() {
+  const halls = P5_HALLS.concat(P5_HALLS2), [hx, hy] = p5M(...halls[P5_OLD_LORD]), [tx, ty] = p5M(...P5_TOWER);
+  let s = p5MapLabel(tx - 18, ty - 34, 'the king', 24, 'end');
+  s += p5MapLabel(hx + 26, hy - 12, 'the old lord', 24, 'start');
+  // the key: a broken link, its two ends hanging apart, and the mended one
+  const dull = t => t.replace(/#e6b422/g, '#b9a27a').replace(/#b8860b/g, '#8f7a58');
+  s += dull(p5MapChain(40, 462, 68, 468, 1.3) + p5MapChain(84, 468, 112, 462, 1.3));
+  s += note(124, 473, 'too grand to ask', 24);
+  s += arrow(302, 466, 338, 466, 2.4);
+  s += ln(352, 465, 420, 465, '#ffe98a', 12, { opacity: .55, 'stroke-linecap': 'round' }) + p5MapChain(352, 465, 420, 465, 1.3) + star4(386, 454, 8, '#fff6c8');
+  s += note(434, 473, 'mended', 24);
+  return s;
+}
+function dv5Vig26() {
+  return vigSheet('The Chain Mended', 526, 30) + dv5MapBody(5) + dv5MapMendedNames();
 }
 /* ==== END PART FIVE FILE: 20-map.js ==== */
 
@@ -6553,23 +6330,30 @@ function tapClink1(c) {
   c.pop(P5_POLE1[0] - 40, f(P5_POLE1[2] - 20), 'clink… clink…', 26);
 }
 
-// Page 1, beside the words: Part Four's map of the north, with the three
-// troubles the prince put right marked one, two, three along the road, and
-// a dashed ring round them and the old house: all on the old lord's lands.
-// The house has a question mark: where is he?
-function p5Vig1() {
-  const RED = '#c0302a';
-  let s = northMap('All Close to the House', 501, { coach: .9 });
-  // the old lord's lands: a dashed ring round the three troubles and his house
-  s += pth('M165 372 C160 420 190 458 260 462 C340 468 420 462 466 446 C500 432 516 404 548 390 C568 380 574 350 572 310 C570 250 566 198 528 188 C490 180 446 186 430 214 C416 240 418 272 380 290 C330 306 250 296 200 316 C176 328 166 348 165 372Z', 'none', 3.4, SEPIA, { 'stroke-dasharray': '12 9', 'stroke-linecap': 'round' });
-  s += note(470, 136, 'the old lord’s', 24, 'middle', -12) + note(482, 162, 'lands', 24, 'middle', -12);
-  // the three troubles, ringed in red, one, two, three along the road
-  for (const [i, x, y, rx, ry] of [[1, 236, 350, 50, 40], [2, 322, 340, 40, 50], [3, 426, 344, 48, 32]]) {
-    s += ell(x, y, rx, ry, 'none', 3.2, RED);
-    s += circ(x - rx * .78, y - ry * .78, 13, RED, 2, SEPIA) + `<text x="${f(x - rx * .78)}" y="${f(y - ry * .78 + 6)}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="18" fill="#fff8e6">${i}</text>`;
-  }
-  // and the house, with nobody home
-  s += circ(452, 262, 18, '#fff8e6', 2.6, RED) + `<text x="452" y="271" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="26" fill="${RED}">?</text>`;
+// Page 1, beside the words: a flag says who is home. The old lord's house
+// twice, as the evening comes on. On the left his green flag flies from the
+// pole on the middle gable, the windows are lit and smoke rises from a
+// chimney: the lord is at home. On the right the same house with a bare
+// pole and no lights: he is away. (In the big picture the pole is bare.)
+// True: a great house flew its lord's flag only when he was there, as the
+// royal flag still does over a palace.
+function dv5Vig1() {
+  let s = vigSheet('A Flag Says Who Is Home', 501, 30);
+  const W = 258, top = 88, H = 236, foot = top + H - 20, k = .38;
+  [[30, true, ['flag up:', 'the lord is home']], [312, false, ['bare pole:', 'he is away']]].forEach(([x0, home, words], i) => {
+    const cx = x0 + W / 2;
+    let p = rct(x0, top, W, H, home ? '#f1dcb4' : '#d6dde6', 0, 'none');
+    // a faint evening star or two over the empty house; a warm sky over
+    // the one with its lord at home
+    if (!home) p += star4(x0 + 40, top + 34, 5, '#fff6c8') + star4(x0 + 214, top + 56, 4, '#fff6c8');
+    p += rct(x0, foot - 4, W, top + H - foot + 4, '#a9c27a', 0, 'none') + ln(x0, foot - 4, x0 + W, foot - 4, SEPIA, 1.6);
+    // smoke from the chimney, when someone is at home to light the fire
+    if (home) for (const [dx, dy, r] of [[98, 180, 6], [103, 192, 8], [99, 206, 10], [108, 220, 12]]) p += circ(cx + dx, foot - dy, r, '#e2ddd3', 1.2, '#b5ada0', { opacity: .92 });
+    p += g(`translate(${cx},${foot}) scale(${k})`, manorHouse({ lit: home, flag: home }));
+    s += `<clipPath id="dv1p${i}"><rect x="${x0}" y="${top}" width="${W}" height="${H}" rx="12"/></clipPath>` + g('', p, { 'clip-path': `url(#dv1p${i})` }) + rct(x0, top, W, H, 'none', 2.4, SEPIA, { rx: 12 });
+    s += note(cx, top + H + 34, words[0], 28, 'middle') + note(cx, top + H + 62, words[1], 26, 'middle');
+  });
+  s += note(300, 432, 'A great house flew its lord’s flag', 24, 'middle') + note(300, 460, 'only when he was at home.', 24, 'middle');
   return s;
 }
 
@@ -6914,40 +6698,43 @@ function tapGlance23(c) {
   c.once(c.el, 'glancing23', 3000);
   c.pop(716, 296, '?', 40);
 }
-// Page 23, beside the words: just like the kings. Three pairs, one for
-// each of the three gifts on page 22, in the same order, each joined by an
-// "=": on the left, what the prince did on his journey, drawn as in Part
-// Four; on the right, the same gift in the tale, woven. Boots asleep on the
-// grain he saved = the first king's store: grain kept safe. The windmill
-// and the woodcutters' coins = the first coin: coins for work. The swales,
-// from the prince's books = the tower of books: wisdom from books.
-// (Polished: three pairs instead of four, so each can be bigger, with its
-// name at 26; the robbers and the raiders, the fourth pair, are left out,
-// and so are the little z's over Boots.)
+// Page 23, beside the words: just like the kings. Four pairs, each joined
+// by an "=": on the left of each, what the prince did on his journey, drawn
+// as in Part Four; on the right, the same thing in the tale, woven. The
+// robbers keeping watch = the raiders digging in the quarry: work for food
+// (the prince's deal with the robbers, Part Four page 6, is the second
+// king's deal with the raiders). Boots asleep on the grain he saved = the
+// first king's store: grain kept safe. The windmill and the woodcutters'
+// coins = the first coin: coins for work. The swales, from the prince's
+// books = the tower of books: wisdom from books. (Polished: each name at
+// 26, and no little z's over Boots, who is a little bigger.)
 function dv5Vig23() {
   let s = vigSheet('Just Like the Kings', 523, 30);
-  const r = 52, rows = [140, 264, 388], a = 120, b = 262, mid = (a + b) / 2;
+  const r = 56, rows = [160, 344], cols = [159, 441];
   const woven = [
+    // a raider digging in the quarry, his pickaxe up
+    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 30, 2 * r, r, tpFill('oat1', 'b'), 0, 'none') + tpRock(26, 14, 60, 'oat1', 'b') + tpRock(40, -18, 40, 'oat', 'c') +
+      tpAt(-20, 46, tpPerson(TP_DIGGERS[0], { arms: 'pick', stride: .5, hold: g('rotate(-38)', tpPickaxe(66)) }), 1, .34),
     // the first grain store
-    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 34, 2 * r, r, tpFill('sage', 'a'), 0, 'none') + g(`translate(${-165 * .21},38) scale(.21)`, tpStore(0, 0, 330, { hoist: false, beam: false })),
+    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 36, 2 * r, r, tpFill('sage', 'a'), 0, 'none') + g(`translate(${-165 * .23},40) scale(.23)`, tpStore(0, 0, 330, { hoist: false, beam: false })),
     // the first coin
-    rct(-r, -r, 2 * r, 2 * r, tpFill('oat1', 'a'), 0, 'none') + tpCoin(34),
+    rct(-r, -r, 2 * r, 2 * r, tpFill('oat1', 'a'), 0, 'none') + tpCoin(36),
     // the tower of books
-    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 38, 2 * r, r, tpFill('sage', 'a'), 0, 'none') + g('translate(0,42) scale(.13)', tpTallTower(0, 0, { id: 'dt23' }))
+    rct(-r, -r, 2 * r, 2 * r, tpFill('woad1', 'a'), 0, 'none') + rct(-r, 40, 2 * r, r, tpFill('sage', 'a'), 0, 'none') + g('translate(0,44) scale(.14)', tpTallTower(0, 0, { id: 'dt23' }))
   ];
-  const pairs = [['boots', 'grain kept safe'], ['windmill', 'coins for work'], ['field', 'wisdom from books']];
+  const pairs = [['robbers', 'work for food'], ['boots', 'grain kept safe'], ['windmill', 'coins for work'], ['field', 'wisdom from books']];
   pairs.forEach(([kind, words], i) => {
-    const y = rows[i];
+    const cx = cols[i % 2], cy = rows[i >> 1], a = cx - 71, b = cx + 71;
     let mem = kind === 'boots' ? dv5BootsOnGrain('dj23m' + i, r) : p5Memory(kind, 'dj23m' + i, r);
     // the woodcutters' coins, with the windmill
-    if (kind === 'windmill') mem += p5GoldCoin(22, 28, 10) + p5GoldCoin(37, 22, 10) + p5GoldCoin(30, 11, 10);
+    if (kind === 'windmill') mem += p5GoldCoin(24, 30, 11) + p5GoldCoin(40, 24, 11) + p5GoldCoin(32, 12, 11);
     // and the book the prince learned about swales from
-    if (kind === 'field') mem += g('translate(-2,30) rotate(-8) scale(.74)', openBook(28, '#2b4a8b'));
-    s += g(`translate(${a},${y})`, mem) + circ(a, y, r, 'none', 3, SEPIA);
-    s += p5Medal('dj23k' + i, b, y, r, 'none', g(`translate(${b},${y})`, woven[i]));
-    s += note(mid, y + 13, '=', 42, 'middle') + note(336, y + 9, words, 28, 'start');
+    if (kind === 'field') mem += g('translate(-2,32) rotate(-8) scale(.8)', openBook(28, '#2b4a8b'));
+    s += g(`translate(${a},${cy})`, mem) + circ(a, cy, r, 'none', 3, SEPIA);
+    s += p5Medal('dj23k' + i, b, cy, r, 'none', g(`translate(${b},${cy})`, woven[i]));
+    s += note(cx, cy + 13, '=', 42, 'middle') + note(cx, cy + r + 34, words, 27, 'middle');
   });
-  for (const y of [202, 326]) s += ln(48, y, 552, y, SEPIA, 1, { 'stroke-dasharray': '2 6' });
+  s += ln(300, 100, 300, 456, SEPIA, 1, { 'stroke-dasharray': '2 6' }) + ln(48, 262, 552, 262, SEPIA, 1, { 'stroke-dasharray': '2 6' });
   return s;
 }
 // Boots asleep on the grain sacks he saved from the rats, as p5Memory draws
@@ -7081,11 +6868,60 @@ function tapFlip24(c) {
   c.pop(P5_SIGN24.x, P5_SIGN24.y - 74, 'flop!', 34, 2700);
 }
 
-// Page 24, beside the words: the map of the north from page 1. Boots's paw
-// prints have come all the way to the old house, where he sits waiting, and
-// the carriage's dotted road has come to meet them.
-function p5Vig24() {
-  return northMap('Journey’s End', 524, { coach: .9, boots: 1, showBoots: false }) + g('translate(540,320) scale(.3)', bootsCat('sit', { eyes: 'bright', boots: true }));
+// Page 24, beside the words: what Boots's chalk is. A stick of chalk, and
+// a close look at it: tiny chalky plates. Below, where they came from: a
+// warm sea long ago, full of tiny one-celled plants whose plates sank and
+// built up on the sea floor, layer on layer; and later, when the land rose,
+// white chalk cliffs.
+function dv5Vig24() {
+  let s = vigSheet('Chalk Came from the Sea', 524, 30);
+  // one tiny plant, as a ball of oval chalky plates, radius r
+  const ball = (x, y, r, rot = 0) => {
+    let b = circ(0, 0, r, '#f3f1ea', 1.2, '#7d8a92');
+    for (let i = 0; i < 9; i++) b += g(`rotate(${i * 40 + rot}) translate(${f(r * .78)},0) rotate(90)`, ell(0, 0, r * .36, r * .24, '#fbfaf5', 1, '#7d8a92') + ell(0, 0, r * .14, r * .08, 'none', .8, '#9aa6ad'));
+    for (const [dx, dy] of [[-.3, -.25], [.32, -.1], [-.05, .32]]) b += g(`translate(${f(r * dx)},${f(r * dy)}) rotate(${rot + dx * 90})`, ell(0, 0, r * .34, r * .23, '#fbfaf5', 1, '#7d8a92') + ell(0, 0, r * .13, r * .07, 'none', .8, '#9aa6ad'));
+    return g(`translate(${x},${y})`, b);
+  };
+  const plate = (x, y, w, rot) => g(`translate(${x},${y}) rotate(${rot})`, ell(0, 0, w, w * .66, '#fbfaf5', 1, '#7d8a92') + ell(0, 0, w * .4, w * .22, 'none', .8, '#9aa6ad'));
+
+  // the stick of chalk, and a line of dust where it has drawn
+  s += g('translate(118,168) rotate(-18)', rct(-72, -15, 138, 30, '#f7f5ee', 2.2, SEPIA, { rx: 6 }) + rct(-72, 5, 138, 10, '#e2ddd0', 0, 'none', { rx: 4 }) + pth('M66 -15 Q78 0 66 15', '#efece3', 2.2, SEPIA));
+  s += note(110, 226, 'chalk', 26, 'middle');
+  // the close look: a lens, with lines back to the end of the stick
+  const LX = 300, LY = 168, LR = 66;
+  s += pth(`M182 150 L${LX - 20} ${LY - LR + 3} M182 160 L${LX - 22} ${LY + LR - 2}`, 'none', 1.4, SEPIA, { 'stroke-dasharray': '4 4' });
+  let close = rct(-LR, -LR, LR * 2, LR * 2, '#e6e2d6', 0, 'none');
+  for (const [x, y, w, r] of [[-40, 30, 8, 20], [30, 44, 7, -30], [-10, -48, 7, 60], [50, -10, 8, 10], [-52, -14, 6, -50], [8, 8, 6, 80], [20, -30, 6, 30]]) close += plate(x, y, w, r);
+  close += ball(-24, -14, 26, 5) + ball(30, 18, 22, 22) + ball(-14, 44, 14, 12) + ball(40, -38, 13, 30);
+  s += `<clipPath id="lens24"><circle cx="${LX}" cy="${LY}" r="${LR}"/></clipPath>` + g('', g(`translate(${LX},${LY})`, close), { 'clip-path': 'url(#lens24)' });
+  s += circ(LX, LY, LR, 'none', 6, '#8a6a3c') + circ(LX, LY, LR + 3, 'none', 1.6, SEPIA) + circ(LX, LY, LR - 3, 'none', 1.4, SEPIA);
+  s += note(386, 140, 'close up:', 24) + note(386, 168, 'chalky plates', 24) + note(386, 196, 'of tiny sea plants', 24);
+
+  // long ago: a warm sea, the tiny plants floating near the top, their
+  // plates sinking, layer on layer on the sea floor
+  const top = 276, bot = 420;
+  let sea = rct(30, top, 254, bot - top, '#d9ecf5', 0, 'none') + circ(254, top + 18, 13, '#f6c945', 1.6, SEPIA);
+  sea += pth(`M30 ${top + 34} q16 -7 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 L284 ${bot} L30 ${bot}Z`, '#7fb4c9', 1.8, '#3f6f86');
+  for (const [x, y, r] of [[52, 322, 7], [90, 314, 6], [128, 326, 7], [168, 316, 6], [208, 326, 7], [246, 316, 6], [74, 342, 5], [190, 342, 5]]) sea += ball(x, y, r, x);
+  for (const [x, y] of [[70, 356], [110, 350], [150, 362], [196, 354], [236, 346], [92, 368], [176, 370], [226, 366], [254, 360]]) sea += plate(x, y, 2.6, x);
+  for (const x of [118, 214]) sea += arrow(x, 340, x, 362, 1.6);
+  [['#f4f1e6', 380], ['#e9e4d4', 393], ['#f4f1e6', 406]].forEach(([c, y]) => { sea += rct(30, y, 254, bot - y, c, 0, 'none') + ln(30, y, 284, y, '#a89c80', 1); });
+  s += `<clipPath id="sea24"><rect x="30" y="${top}" width="254" height="${bot - top}" rx="12"/></clipPath>` + g('', sea, { 'clip-path': 'url(#sea24)' }) + rct(30, top, 254, bot - top, 'none', 2.4, SEPIA, { rx: 12 });
+  s += haloNote(64, 410, 'layer on layer', 24);
+  s += note(157, 264, 'a warm sea, long ago', 24, 'middle');
+  // then: the land rose, and the old sea floor is a white chalk cliff
+  let cliff = rct(316, top, 254, bot - top, '#d9ecf5', 0, 'none');
+  cliff += pth(`M316 ${bot} L316 300 Q380 292 452 302 L462 340 L456 380 L470 ${bot}Z`, '#f6f4ec', 2, '#a89c80');
+  for (const y of [318, 334, 350, 366, 382, 398]) cliff += pth(`M316 ${y} Q390 ${y - 4} ${458 + (y % 3)} ${y}`, 'none', 1, '#cfc7b4');
+  for (const [x, y] of [[340, 342], [372, 341], [404, 343], [436, 344], [356, 374], [392, 373], [428, 375]]) cliff += ell(x, y, 5, 2.4, '#4d555b', 0, 'none');
+  cliff += pth('M316 302 Q380 292 452 302 L452 296 Q380 284 316 294Z', '#7fa65a', 1.6, '#4f6e36');
+  cliff += pth(`M462 ${bot - 22} q14 -6 28 0 t28 0 t28 0 t28 0 L570 ${bot} L462 ${bot}Z`, '#7fb4c9', 1.6, '#3f6f86');
+  s += `<clipPath id="cliff24"><rect x="316" y="${top}" width="254" height="${bot - top}" rx="12"/></clipPath>` + g('', cliff, { 'clip-path': 'url(#cliff24)' }) + rct(316, top, 254, bot - top, 'none', 2.4, SEPIA, { rx: 12 });
+  s += note(516, 322, 'white', 24, 'middle') + note(516, 348, 'cliffs', 24, 'middle');
+  s += note(443, 264, 'later, the land rose', 24, 'middle');
+  s += arrow(288, 348, 312, 348, 2.6);
+  s += note(300, 452, 'Chalk is tiny chalky plates from', 24, 'middle') + note(300, 476, 'a warm sea, long, long ago.', 24, 'middle');
+  return s;
 }
 
 /* ---------- page 25 ---------- */
@@ -7181,39 +7017,65 @@ function tapHic25(c) {
   c.pop(P5_BOOTS25.x - 30, P5_BOOTS25.y - 300, 'pat, pat…', 32);
 }
 
-// A round picture in a gold ring, as Part Four draws them; drawing in its
-// own coordinates, with (0,0) at the middle.
-function p5Round(cx, cy, R, id, inner) {
-  return g(`translate(${cx},${cy})`, `<clipPath id="${id}"><circle cx="0" cy="0" r="${R}"/></clipPath><g clip-path="url(#${id})">${inner}</g>` + circ(0, 0, R + 5, 'none', 11, GOLD) + circ(0, 0, R + 11, 'none', 2, INK) + circ(0, 0, R - 1, 'none', 2, INK));
+// Page 25, beside the words: how the house's old lock works. On the left,
+// the lock cut open from the side: the key in it, and the ward, a fixed
+// iron plate that sits in the notch cut in the key's bit, so the right key
+// can turn past it. On the right, the lock from the front: the key turns,
+// its bit slips past the ward, and its end pushes the bolt across.
+const DV5_IRON = '#4f555d', DV5_STEEL = '#8d959e', DV5_WARD = '#9c6b3a';
+// A key's bit, seen from the front, pointing along +x from the shank (r0)
+// to len, h wide, with a notch cut right through it between n0 and n1,
+// joined by a thin web along one edge.
+function dv5KeyBit(r0, len, h, n0, n1) {
+  const w = h / 2, web = 5;
+  return pth(`M${r0} ${-w} L${n0} ${-w} L${n0} ${w - web} L${n1} ${w - web} L${n1} ${-w} L${len} ${-w} L${len} ${w} L${r0} ${w}Z`, DV5_IRON, 2.4, INK) +
+    ln(r0 + 2, -w + 3, n0 - 2, -w + 3, DV5_STEEL, 1.6) + ln(n1 + 2, -w + 3, len - 3, -w + 3, DV5_STEEL, 1.6);
 }
-// Page 25, beside the words: what the ogre did. The ogre at the top, and
-// arrows down from him to three round pictures: the old lord running away
-// from his house (Part Four's own, from its page 22); the mountain cut bare,
-// with an axe left in a stump; and a great heap of boards with the price
-// board that sold them so cheap.
-function p5Vig25() {
-  const R = 72, y = 306, xs = [112, 300, 488];
-  let s = vigSheet('What the Ogre Did', 525, 30);
-  s += g('translate(300,152) scale(.46)', ogreHead({ eyes: 'smug', mouth: 'smirk' }));
-  // an arrow from him down to each picture, ending at its gold ring
-  for (const x of xs) {
-    const k = Math.sign(x - 300), a = k ? -Math.PI / 2 - k * .72 : -Math.PI / 2, r = R + 20;
-    s += arrow(300 + k * 46, k ? 182 : 200, x + Math.cos(a) * r, y + Math.sin(a) * r, 2.4);
-  }
-  // 1: he chased the old lord away
-  s += g(`translate(${xs[0]},${y}) scale(${f(R / 150)})`, ranAway422(0, 0, 150)) + p5Round(xs[0], y, R, 'ran25', '');
-  // 2: he cut down the mountain
-  let cut = rct(-R, -R, R * 2, R * 2, '#cfe6f2', 0, 'none') + bareMountain(2, 16, 190, 82);
-  cut += pth(`M${-R} 12 C-30 4 30 10 ${R} 6 L${R} ${R} L${-R} ${R}Z`, '#c9ab78', 2, '#8a6a3c');
-  for (const [x, yy, w] of [[-48, 28, 9], [-14, 22, 7], [22, 30, 9], [54, 24, 7], [-30, 48, 11], [40, 52, 12]]) cut += stump(x, yy, w);
-  cut += g('translate(4,56) rotate(24) scale(.42)', ln(0, 4, 0, -92, INK, 11) + ln(0, 4, 0, -92, '#a87a4a', 7) + pth('M-8 2 L-10 -22 L10 -22 L26 -28 C32 -14 32 4 24 14 L10 0Z', 'url(#steel)', 2.4)) + stump(4, 62, 16);
-  s += p5Round(xs[1], y, R, 'cut25', cut);
-  // 3: he sold the timber cheap
-  let heap = rct(-R, -R, R * 2, R * 2, '#cfe6f2', 0, 'none') + rct(-R, 30, R * 2, R, '#d9c79a', 1.6, SEPIA);
-  heap += boardHeap(-60, 60, 120, 8, 11, 2501) + g('translate(12,-46) rotate(4) scale(.4)', priceBoard(0, 0, 190, ['a whole pile,', 'one coin!'], 70, 0, 24, true));
-  s += p5Round(xs[2], y, R, 'heap25', heap);
-  // and what each one was
-  [['chased the', 'old lord away'], ['cut down', 'the mountain'], ['sold the', 'timber cheap']].forEach(([a, b], i) => { s += note(xs[i], y + R + 40, a, 24, 'middle') + note(xs[i], y + R + 66, b, 24, 'middle'); });
+// The ward, seen from the front: a curved plate round the key's pivot,
+// radius r, from angle a0 to a1 (degrees).
+function dv5Ward(cx, cy, r, a0, a1, sw = 9) {
+  const p = a => [f(cx + r * Math.cos(a * Math.PI / 180)), f(cy + r * Math.sin(a * Math.PI / 180))];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1), d = `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`;
+  return pth(d, 'none', sw + 3, INK, { 'stroke-linecap': 'round' }) + pth(d, 'none', sw - 1, DV5_WARD, { 'stroke-linecap': 'round' });
+}
+// An iron lock case cut open, light inside.
+function dv5LockCase(x, y, w, h) {
+  let s = rct(x, y, w, h, DV5_IRON, 2.6, INK, { rx: 10 }) + rct(x + 11, y + 11, w - 22, h - 22, '#e7e3d8', 1.6, INK, { rx: 4 });
+  for (const [cx, cy] of [[x + 6, y + 6], [x + w - 6, y + 6], [x + 6, y + h - 6], [x + w - 6, y + h - 6]]) s += circ(cx, cy, 2.6, DV5_STEEL, 1, INK);
+  return s;
+}
+function dv5Vig25() {
+  let s = vigSheet('How an Old Lock Works', 525, 30);
+  let d = '';
+  // 1: from the side. The key goes in through the keyhole; its bit has a
+  // notch, and the ward, fixed to the lock, sits in it
+  d += dv5LockCase(120, 152, 168, 178) + rct(117, 226, 18, 22, '#e7e3d8', 0, 'none');
+  d += ln(117, 226, 131, 226, INK, 2) + ln(117, 248, 131, 248, INK, 2);
+  d += rct(244, 282, 12, 37, DV5_WARD, 2.2, INK);
+  d += ln(84, 237, 268, 237, INK, 16) + ln(84, 237, 268, 237, DV5_IRON, 11) + ln(90, 234, 262, 234, DV5_STEEL, 2.2);
+  d += pth('M224 243 L266 243 L266 304 L256 304 L256 278 L244 278 L244 304 L224 304Z', DV5_IRON, 2.4, INK) + ln(228, 248, 228, 298, DV5_STEEL, 1.6);
+  d += ell(62, 237, 20, 26, 'none', 12, INK) + ell(62, 237, 20, 26, 'none', 7, DV5_IRON) + ell(62, 237, 20, 26, 'none', 1.6, DV5_STEEL, { 'stroke-dasharray': '10 30' });
+  d += pth('M54 262 C48 282 40 290 36 304 M62 263 C64 282 70 292 66 306', 'none', 5, '#b5342a', { 'stroke-linecap': 'round' });
+  d += pth('M150 186 l10 12 l22 -30', 'none', 5, '#3f7a3a', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  d += note(158, 104, 'only the right notch', 24, 'middle') + note(158, 130, 'slips past the ward', 24, 'middle');
+  d += note(118, 372, 'the ward', 24) + ln(208, 366, 244, 320, SEPIA, 1.4);
+  // 2: from the front. The key turns, the ward slipping through its bit's
+  // notch, and the end of the bit pushes the bolt across
+  const P = [392, 282], A = -55, L = 58, rad = A * Math.PI / 180;
+  // the leading corner of the bit's end, where it meets the bolt's stump
+  const lead = [P[0] + L * Math.cos(rad) - 11 * Math.sin(rad), P[1] + L * Math.sin(rad) + 11 * Math.cos(rad)];
+  d += dv5LockCase(316, 152, 216, 178);
+  d += rct(358, 192, 208, 22, '#9aa1a8', 2.4, INK, { rx: 3 }) + ln(362, 197, 560, 197, '#c4c9ce', 2);
+  d += rct(f(lead[0] + 1), 214, 14, f(lead[1] - 210), '#9aa1a8', 2.2, INK);
+  d += rct(484, 186, 16, 34, '#6d747c', 2, INK, { rx: 2 });
+  d += dv5Ward(P[0], P[1], 32, 196, 344);
+  d += g(`translate(${P[0]},${P[1]}) rotate(${A})`, dv5KeyBit(8, L, 22, 26, 38));
+  d += circ(P[0], P[1], 11, DV5_IRON, 2.4, INK) + circ(P[0] - 3, P[1] - 3, 3, DV5_STEEL, 0, 'none');
+  d += arcArrow(P[0], P[1], 50, 140, 214, 2.8);
+  d += note(450, 104, 'the bolt slides', 24, 'middle') + arrow(470, 136, 548, 136, 2.8);
+  d += note(356, 372, 'the key turns', 24) + ln(376, 352, P[0] - 44, P[1] + 30, SEPIA, 1.4);
+  s += g('translate(0,12)', d);
+  s += note(300, 446, 'Only a key cut to fit the ward', 24, 'middle') + note(300, 472, 'can turn and slide the bolt.', 24, 'middle');
   return s;
 }
 
@@ -7373,6 +7235,72 @@ function p5Vig27() {
   // what each one is
   s += note(cx, 400, 'what he dreamed of:', 22, 'middle') + note(cx, 428, 'a little farm', 22, 'middle');
   s += note(435, 400, 'what he was given:', 22, 'middle') + note(435, 428, 'this house, and', 22, 'middle') + note(435, 454, 'the mountain too', 22, 'middle');
+  return s;
+}
+
+// Page 27, beside the words: a deal for land, made the old way and drawn
+// as the tapestry would weave it. The prince kneels and puts his joined
+// hands between the king's two hands, and promises to care for the lands;
+// at their feet, on a cloth, is what the king gives: a square of turf with
+// a twig standing in it, for the land, and the big iron key, for the house.
+// The princess and Boots watch: they are the witnesses.
+// (The picture it replaced, “More Than He Dreamed”, is p5Vig27, above: to
+// have it back, set page 27's vig to p5Vig27 in 90-pages.js.)
+const DV5_TP_KING = { H: 214, skin: TP_SKIN[0], hair: 'snow', beard: 'long', crown: 'gold', tunic: 'madder', k: 'a', trim: 'snow', hose: 'madder', fur: 'snow', gown: true };
+const DV5_TP_PRINCESS = { H: 184, skin: TP_SKIN[0], hair: 'walnut1', crown: 'gold', tunic: 'woad1', k: 'b', trim: 'weld', hose: 'woad1', gown: true };
+// Boots, woven, sitting in profile and facing right, his feet at (0,0),
+// about 92 tall: orange, with a white chest and his two brown boots.
+function dv5TpBoots() {
+  const fur = '#e0893a', d = { 'stroke-linejoin': 'round' };
+  let s = tpLimb('M-24 -4 C-50 -6 -56 -30 -40 -44', 8, 'walnut1').replace(new RegExp(TP.walnut[1], 'g'), fur);
+  s += pth('M-28 0 C-34 -30 -22 -60 0 -62 C18 -60 24 -34 22 0Z', fur, 0, 'none') + tpLine('M-28 0 C-34 -30 -22 -60 0 -62 C18 -60 24 -34 22 0Z', 3);
+  s += pth('M6 -58 C16 -52 18 -36 14 -22 C8 -26 4 -40 6 -58Z', TP.snow[0], 0, 'none');
+  for (const y of [-44, -32, -20]) s += pth(`M-24 ${y} q8 -3 12 2`, 'none', 2.4, '#b4601f');
+  // the head, ears up, looking ahead
+  s += pth('M-4 -86 L-2 -104 L8 -92 M14 -92 L24 -104 L26 -84', fur, 3, TP.ink, d);
+  s += circ(10, -76, 18, fur, 0, 'none') + tpLine('M-8 -76 A18 18 0 1 1 28 -76 A18 18 0 1 1 -8 -76Z', 3);
+  s += pth('M16 -70 C22 -70 30 -68 30 -62 C26 -58 18 -58 14 -62Z', TP.snow[0], 1.6, TP.ink);
+  s += circ(18, -80, 2.6, TP.ink, 0, 'none') + circ(29, -70, 2.2, TP.madder[1], 0, 'none');
+  // his boots
+  for (const x of [-10, 8]) s += tpShape(`M${x} -16 L${x + 10} -16 L${x + 10} -6 L${x + 18} -5 L${x + 18} 0 L${x} 0Z`, 'walnut', 'c', 2.4);
+  return s;
+}
+function dv5Vig27() {
+  let s = vigSheet('A Deal for Land', 527, 30);
+  const GY = 322, k = .9, PX = 214, KX = PX + 80 * k;
+  // the grass they stand on
+  s += tpShape(`M40 ${GY - 4} C200 ${GY - 10} 400 ${GY - 6} 560 ${GY - 10} L560 ${GY + 8} C400 ${GY + 12} 200 ${GY + 6} 40 ${GY + 10}Z`, 'sage1', 'a', 2.4);
+  // the written deal, with the king's red seal hanging from it on a ribbon
+  // and the witnesses' marks along the bottom
+  s += tpShape('M480 90 L566 90 L566 184 L480 184Z', 'snow', 'c', 2.4) + tpLine('M490 106 H556 M490 120 H556 M490 134 H550 M490 148 H556', 1.8);
+  s += pth('M494 170 l8 8 m0 -8 l-8 8 M522 170 l8 8 m0 -8 l-8 8', 'none', 2.2, TP.ink) + tpLine('M540 176 C544 168 550 182 556 172', 1.6);
+  s += tpLimb('M523 184 L516 204 M523 184 L532 204', 3, 'madder') + circ(524, 210, 11, TP.madder[0], 2.6, TP.ink) + circ(524, 210, 5.5, 'none', 1.6, TP.madder[1]);
+  s += note(470, 106, 'written', 24, 'end') + note(470, 132, 'and sealed', 24, 'end');
+  // the witnesses, watching: the princess and Boots
+  const PR = DV5_TP_PRINCESS, pr = PR.H * .11, pcy = -PR.H + pr;
+  const hair = tpShape(`M${f(-pr * .7)} ${f(pcy - pr * .4)} C${f(-pr * 1.6)} ${f(pcy + pr * .4)} ${f(-pr * 1.7)} ${f(pcy + pr * 2.4)} ${f(-pr * 1.2)} ${f(pcy + pr * 3)} L${f(-pr * .2)} ${f(pcy + pr * 2)} C${f(-pr * .6)} ${f(pcy + pr * 1.2)} ${f(-pr * .4)} ${f(pcy + pr * .6)} 0 ${f(pcy)}Z`, PR.hair, 'b', 3);
+  s += tpAt(430, GY, hair + tpPerson(PR, { arms: 'down', stride: .2, mouth: 'smile' }), -1, k);
+  s += tpAt(506, GY, dv5TpBoots(), -1, k);
+  s += note(470, GY + 40, 'witnesses', 24, 'middle');
+  // the prince, kneeling, his red cape behind him, his hands held up
+  // together; and the king, his two hands round them
+  const sp = P5_END_PRINCE, sy = -sp.H + sp.H * .22 + 3, hy = -sp.H * .27, drop = tpDrop(sp, { kneel: true });
+  const cape = g(`translate(0,${f(drop)})`, tpShape(`M-8 ${f(sy - 3)} C-26 ${f(sy + 6)} -38 ${f(-sp.H * .5)} -46 ${f(hy + 14)} L-14 ${f(hy + 8)} Z`, 'madder', 'b', 3));
+  s += tpAt(PX, GY, cape + tpPerson(sp, { arms: 'read', kneel: true, mouth: 'line' }), 1, k);
+  s += tpAt(KX, GY, tpPerson(DV5_TP_KING, { arms: 'push', mouth: 'smile' }), -1, k);
+  // at their feet, on a cloth: the key, and the turf with its twig
+  const cy = GY + 22;
+  s += tpShape(`M150 ${cy} L330 ${cy} L342 ${cy + 30} L138 ${cy + 30}Z`, 'snow', 'a', 2.6) + tpShape(`M138 ${cy + 30} L342 ${cy + 30} L339 ${cy + 24} L141 ${cy + 24}Z`, 'madder', 'c', 2);
+  s += g(`translate(184,${cy + 15}) rotate(90)`, p5EndKey());
+  const tx = 262;
+  s += tpShape(`M${tx} ${cy + 8} L${tx + 40} ${cy + 8} L${tx + 40} ${cy + 22} L${tx} ${cy + 22}Z`, 'walnut', 'c', 2.4) + tpShape(`M${tx} ${cy + 8} L${tx + 8} ${cy + 1} L${tx + 48} ${cy + 1} L${tx + 40} ${cy + 8}Z`, 'sage', 'a', 2.4) + tpShape(`M${tx + 40} ${cy + 8} L${tx + 48} ${cy + 1} L${tx + 48} ${cy + 15} L${tx + 40} ${cy + 22}Z`, 'walnut1', 'c', 2.4);
+  s += tpLimb(`M${tx + 24} ${cy + 5} L${tx + 26} ${cy - 30} M${tx + 25} ${cy - 14} L${tx + 34} ${cy - 22}`, 2.6, 'walnut');
+  for (const [x, y, a] of [[tx + 26, cy - 33, -16], [tx + 35, cy - 24, 44], [tx + 22, cy - 18, -60]]) s += g(`translate(${x},${y}) rotate(${a})`, tpShape('M0 0 C4 -5 4 -10 0 -13 C-4 -10 -4 -5 0 0Z', 'sage', 'b', 1.6));
+  // the names
+  s += note(28, 180, 'hands in the', 24) + note(28, 206, 'king’s hands', 24) + ln(150, 198, PX + 38 * k, GY - 90 * k, SEPIA, 1.4);
+  s += note(28, 254, 'the lord gives:', 24) + note(28, 280, 'his promise', 24);
+  s += note(240, 410, 'the king gives:', 24, 'middle') + note(240, 436, 'a turf, a twig and the key', 24, 'middle');
+  s += note(300, 472, 'The king gives the land; the lord gives his word.', 24, 'middle');
   return s;
 }
 /* ==== END PART FIVE FILE: 27-house.js ==== */
@@ -7820,6 +7748,76 @@ function p5EndVig() {
   s += circ(538, 452, 19, tpFill('sage', 'a'), 2.6, TP.ink) + pth('M524 444 C532 436 548 438 554 448 M522 456 C532 448 548 450 556 460 M528 466 C538 460 548 462 552 468', 'none', 2, TP.sage[1]);
   // and what each one gave
   [['food', 0, 0], ['coins', 1, 0], ['wisdom', 0, 1], ['and next…', 1, 1]].forEach(([t, i, j]) => { s += note(xs[i] + PW / 2, ys[j] + PH + 28, t, 26, 'middle'); });
+  return s;
+}
+
+// The end, beside the words: how a tapestry is made. The prince's picture
+// on an upright wooden loom. Threads are stretched tight from top to
+// bottom, with the drawing of the picture behind them to show the way;
+// the bottom half is woven already (the prince holding up the key, before
+// the foot of his bare mountain), and the top half is still bare threads
+// with the drawing showing through. Bobbins of wool hang from the last
+// row, and a wooden comb packs it down. A round close-up shows the wool
+// going over and under the threads, a row at a time.
+// (The picture it replaced, “The Tale Goes On”, is p5EndVig, above: to
+// have it back, set the end page's vig to p5EndVig in 90-pages.js.)
+function dv5EndVig() {
+  let s = vigSheet('Woven from the Bottom Up', 528, 30);
+  const wood = '#c49a62', woodDark = '#8a6a3c', warp = '#f4ecd6';
+  const X0 = 52, X1 = 282, TOP = 98, FELL = 232, BOT = 380;
+  // the mountain: its peak, and where its sides meet the ground
+  const peak = [167, 112], footL = [40, 340], footR = [294, 340];
+  const sideAt = (y, [fx, fy]) => fx + (peak[0] - fx) * (fy - y) / (fy - peak[1]);
+  // behind the threads, the drawing on paper: the bare mountain and the
+  // little trees still to come, in pen
+  const pen = { 'stroke-dasharray': '10 7', 'stroke-linecap': 'round' };
+  s += rct(X0, TOP + 2, X1 - X0, FELL - TOP, '#fbf6ea', 1.2, '#cdbf9f');
+  s += pth(`M${f(sideAt(FELL, footL))} ${FELL} L${peak[0]} ${peak[1]} L${f(sideAt(FELL, footR))} ${FELL}`, 'none', 3.4, P5_END_PEN, pen);
+  s += pth(`M${peak[0] - 16} ${peak[1] + 26} L${peak[0] - 6} ${peak[1] + 32} L${peak[0] + 4} ${peak[1] + 26} L${peak[0] + 14} ${peak[1] + 30}`, 'none', 2.8, P5_END_PEN, pen);
+  const twig = { 'stroke-dasharray': '5 4', 'stroke-linecap': 'round' };
+  for (const [x, y, h] of [[136, 222, 36], [200, 214, 32], [168, 184, 28]]) s += ln(x, y, x, y - h * .42, P5_END_PEN, 2.6, twig) + circ(x, y - h * .66, h * .3, 'none', 2.6, P5_END_PEN, twig);
+  // the woven half: the foot of the mountain in pale brown, the green
+  // ground, and the prince holding up the key, all on woven linen
+  let cloth = rct(X0, FELL, X1 - X0, BOT - FELL, 'url(#tp-linen)', 0, 'none');
+  cloth += tpShape(`M${f(sideAt(FELL, footL))} ${FELL} L${f(sideAt(FELL, footR))} ${FELL} L${footR[0]} ${footR[1]} L${footL[0]} ${footL[1]}Z`, 'oat1', 'a', 2.4);
+  for (const [x, y] of [[110, 300], [232, 292], [200, 318], [92, 330]]) cloth += tpShape(`M${x - 4} ${y} L${x - 4} ${y - 7} L${x + 4} ${y - 7} L${x + 4} ${y}Z`, 'walnut', 'c', 1.6);
+  cloth += tpShape(`M${X0 - 4} 344 C120 338 220 340 ${X1 + 4} 336 L${X1 + 4} ${BOT + 4} L${X0 - 4} ${BOT + 4}Z`, 'sage', 'a', 2.4);
+  cloth += tpAt(150, 372, p5EndPrince(), 1, .5);
+  // the rows of the weaving, faint across it all
+  for (let y = FELL + 3; y < BOT; y += 4) cloth += ln(X0, y, X1, y, 'rgba(60,40,20,.12)', .8);
+  s += `<clipPath id="weaveE5"><rect x="${X0}" y="${FELL}" width="${X1 - X0}" height="${BOT - FELL}"/></clipPath>` + g('', cloth, { 'clip-path': 'url(#weaveE5)' });
+  // the threads, stretched tight from beam to beam over the drawing
+  for (let x = X0 + 6; x <= X1 - 4; x += 9) s += ln(x, TOP, x, FELL + 1, SEPIA, 3.4) + ln(x, TOP, x, FELL + 1, warp, 1.8);
+  s += ln(X0, FELL, X1, FELL, SEPIA, 1.6);
+  // the loom: two posts, a beam at the top and one at the bottom
+  for (const x of [34, 286]) s += rct(x, 76, 14, 344, wood, 2.4, SEPIA, { rx: 3 }) + rct(x - 8, 412, 30, 10, woodDark, 2, SEPIA, { rx: 3 });
+  for (const y of [84, BOT]) s += rct(26, y, 282, 16, wood, 2.4, SEPIA, { rx: 7 }) + circ(26 + 8, y + 8, 4, woodDark, 1.4, SEPIA) + circ(300, y + 8, 4, woodDark, 1.4, SEPIA);
+  // bobbins of green, brown and gold wool, hanging from the last row
+  for (const [x, dye] of [[82, 'sage'], [214, 'walnut'], [258, 'weld']]) {
+    const c = TP[dye][0];
+    s += pth(`M${x} ${FELL} Q${x - 3} ${FELL + 20} ${x + 1} ${FELL + 34}`, 'none', 2.4, c);
+    s += g(`translate(${x + 1},${FELL + 34})`, pth('M0 0 L7 9 L7 30 L0 40 L-7 30 L-7 9Z', woodDark, 1.8, SEPIA) + rct(-8, 10, 16, 18, c, 1.6, SEPIA, { rx: 4 }) + ln(-6, 15, 6, 15, 'rgba(255,255,255,.35)', 1.4) + ln(-6, 21, 6, 21, 'rgba(255,255,255,.35)', 1.4));
+  }
+  // the comb, packing the last row down between the threads
+  s += g('translate(226,224) rotate(-8)', rct(-30, -10, 60, 12, wood, 2.2, SEPIA, { rx: 3 }) + pth('M-26 2 v10 M-17 2 v10 M-8 2 v10 M1 2 v10 M10 2 v10 M19 2 v10 M27 2 v10', 'none', 2.6, SEPIA) + rct(18, -42, 10, 34, wood, 2.2, SEPIA, { rx: 4, transform: 'rotate(38 23 -8)' }));
+  // woven from the bottom up: an arrow up beside the loom
+  s += arrow(316, 376, 316, 240, 2.8);
+  // the close-up: four threads, and rows of wool going over and under them
+  const CX = 382, CY = 374, CR = 50;
+  let close = rct(-CR, -CR, CR * 2, CR * 2, '#fbf6ea', 0, 'none');
+  const xs = [-30, -10, 10, 30];
+  for (const x of xs) close += ln(x, -CR, x, CR, SEPIA, 10) + ln(x, -CR, x, CR, warp, 7);
+  [['sage', -6, 0], ['weld', 12, 1], ['madder', 30, 0]].forEach(([dye, y, odd]) => {
+    close += ln(-CR, y, CR, y, SEPIA, 13) + ln(-CR, y, CR, y, TP[dye][0], 10);
+    xs.forEach((x, i) => { if ((i + odd) % 2) close += rct(x - 5, y - 8, 10, 16, SEPIA, 0, 'none') + rct(x - 3.5, y - 8, 7, 16, warp, 0, 'none'); });
+  });
+  s += `<clipPath id="closeE5"><circle cx="${CX}" cy="${CY}" r="${CR}"/></clipPath>` + g('', g(`translate(${CX},${CY})`, close), { 'clip-path': 'url(#closeE5)' }) + circ(CX, CY, CR, 'none', 2.6, SEPIA);
+  // the names
+  s += note(324, 118, 'threads', 24) + note(324, 144, 'stretched tight', 24) + ln(320, 126, X1 - 6, 136, SEPIA, 1.4);
+  s += note(324, 188, 'the drawing', 24) + note(324, 214, 'shows the way', 24) + ln(320, 196, 218, 196, SEPIA, 1.4);
+  s += note(338, 268, 'a comb packs', 24) + note(338, 294, 'it down', 24) + ln(334, 262, 258, 226, SEPIA, 1.4);
+  s += note(442, 354, 'wool goes', 24) + note(442, 380, 'over and', 24) + note(442, 406, 'under', 24);
+  s += note(300, 462, 'A tapestry grows a row at a time, from the bottom up.', 24, 'middle');
   return s;
 }
 /* ==== END PART FIVE FILE: 29-end.js ==== */
@@ -10241,7 +10239,7 @@ function dv5Vig16() {
   s += p5MapLabel(at(0)[0] - 14, at(0)[1] + 9, 'out', 26, 'end');
   s += p5MapLabel(at(300)[0] - 34, at(300)[1] + 34, 'home', 26, 'middle');
   // and what makes it so useful
-  s += note(300, 474, 'the North Star always stays in the north', 24, 'middle');
+  s += note(300, 474, 'north of the equator, the North Star marks north', 24, 'middle');
   return s;
 }
 
@@ -10400,65 +10398,87 @@ function tapPlant17(c) {
   c.pop(990, 600, 'pat, pat!', 28, 2100);
 }
 
-// Beside page 17: what he learned, in three little pictures, one for each
-// land. The windmill: the wind turns its sails, and the sails turn the
-// saw that cuts the logs into boards (Part Four's windmill sawmill). The
-// ditches: cut level across a hill, they catch the rain before it can run
-// away (Part Four's swales, cut in half). The trees: cut one, plant one
-// (Part One's felled tree, sapling and grown tree).
-function p5Vig17() {
-  let s = vigSheet('What He Learned', 517, 30);
-  const rows = [[92, 'wind', 'turns the saw'], [218, 'ditches', 'catch the rain'], [344, 'trees', 'cut one, plant one']];
-  rows.forEach(([y, word, sub], i) => {
-    let p = '';
-    if (i === 0) {
-      // the windmill sawmill, the wind blowing on its sails and the saw
-      // turning in its shed, with the new boards beside it
-      const T = { board: '#b39a7c', dark: '#8f7860', line: '#6f5c49', cap: '#57493f', beam: '#7c5f43' }, hx = 96, hy = 40, R = 42;
-      p += pth('M118 112 L118 62 L206 72 L206 112Z', '#c9b48a', 1.4, SEPIA) + ln(112, 60, 212, 72, '#7b6a58', 4);
-      p += g('translate(164,98)', circ(0, 0, 12, '#9aa3a9', 1.4, SEPIA) + pth(Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `M${f(Math.cos(a) * 12)} ${f(Math.sin(a) * 12)} L${f(Math.cos(a + .26) * 15)} ${f(Math.sin(a + .26) * 15)} L${f(Math.cos(a + .52) * 12)} ${f(Math.sin(a + .52) * 12)}`; }).join(' '), 'none', 1, SEPIA) + circ(0, 0, 2.6, GOLD, 1, SEPIA));
-      p += rct(122, 96, 60, 9, '#a88456', 1.2, SEPIA) + ell(122, 100.5, 3, 4.5, '#e0b878', 1, SEPIA) + arcArrow(164, 98, 22, 205, 300, 1.6);
-      p += pth(`M${hx - 22} 102 L${hx - 13} 46 L${hx + 13} 46 L${hx + 22} 102Z`, T.board, 1.6, SEPIA) + pth(`M${hx - 18} 90 h36 M${hx - 16} 78 h32 M${hx - 15} 66 h30 M${hx - 14} 56 h28`, 'none', .9, T.line);
-      p += pth(`M${hx - 25} 112 L${hx - 23} 102 L${hx + 23} 102 L${hx + 25} 112Z`, '#a8a08e', 1.4, SEPIA) + pth(`M${hx - 8} 112 L${hx - 8} 96 Q${hx} 89 ${hx + 8} 96 L${hx + 8} 112Z`, '#2f2219', 1.2, SEPIA);
-      p += pth(`M${hx - 16} 47 C${hx - 15} 36 ${hx - 6} 30 ${hx} 30 C${hx + 6} 30 ${hx + 15} 36 ${hx + 16} 47Z`, T.cap, 1.4, SEPIA);
-      for (let k = 0; k < 4; k++) {
-        const a = k * 90 + 22;
-        p += g(`translate(${hx},${hy}) rotate(${a})`, rct(R * .22, 1, R * .74, R * .22, '#f3ead2', 1.1, SEPIA) + pth(`M${f(R * .45)} 1 v${f(R * .22)} M${f(R * .7)} 1 v${f(R * .22)}`, 'none', .8, T.line) + ln(0, 0, R, 0, T.beam, 2.4));
-      }
-      p += circ(hx, hy, 4, GOLD, 1.2, SEPIA) + arcArrow(hx, hy, R + 8, 230, 310, 1.6);
-      for (const yy of [16, 34, 52]) p += arrow(0, yy, 40, yy, 1.8);
-      for (let k = 0; k < 3; k++) p += rct(222 + k * 2, 104 - k * 7, 56 - k * 4, 6, '#e0b878', 1.1, SEPIA);
-      p += ln(0, 112, 300, 112, SEPIA, 1.6);
-    }
-    if (i === 1) {
-      // a hillside cut in half: two ditches across it, each with the soil
-      // from it heaped in a bank on its downhill side, both full of rain
-      // from the cloud above
-      const at = x => 36 + x * .22, ditch = (x, w, d) => {
-        const u = at(x - w);
-        return { u, cut: ` L${f(x - w)} ${f(u)} C${f(x - w * .7)} ${f(u + d)} ${f(x + w * .3)} ${f(u + d)} ${f(x + w * .6)} ${f(u + 2)} C${f(x + w)} ${f(u - 8)} ${f(x + w * 1.6)} ${f(u - 8)} ${f(x + w * 2.4)} ${f(at(x + w * 2.4))}` };
-      };
-      const A = ditch(96, 22, 18), B = ditch(206, 22, 18);
-      const ground = `M0 118 L0 ${at(0)}${A.cut}${B.cut} L300 ${f(at(300))} L300 118Z`;
-      p += pth(ground, '#dcc095', 1.6, SEPIA) + hatchFill(ground, 'crossHatch', .16);
-      for (const [x, D] of [[96, A], [206, B]]) {
-        p += pth(`M${f(x - 21)} ${f(D.u + 1)} C${f(x - 15)} ${f(D.u + 17)} ${f(x + 6)} ${f(D.u + 17)} ${f(x + 12)} ${f(D.u + 1)}Z`, '#9cc3e0', 1.4, '#4a6f8e');
-        p += ln(x - 30, D.u, x + 22, D.u, '#4a6f8e', 1.6, { 'stroke-dasharray': '6 4' });
-      }
-      p += pth('M30 18 C20 18 20 4 32 4 C34 -6 50 -8 56 0 C62 -8 78 -5 77 4 C88 4 88 18 77 18Z', '#e6e3dc', 1.4, SEPIA);
-      for (const x of [38, 52, 66]) p += ln(x, 24, x - 4, 40, '#4a6f8e', 1.6, { 'stroke-dasharray': '5 4' });
-    }
-    if (i === 2) {
-      // a stump where a tree was cut, a young tree planted, and the tree
-      // it grows into
-      p += ln(0, 112, 300, 112, SEPIA, 1.6) + hatchFill('M0 112 h300 v6 h-300Z', 'hatch', .5);
-      p += bigStump(40, 112, 22) + sapling(136, 112, 40) + leafyTree(238, 112, 104, 412, 'summer');
-      p += arrow(70, 82, 104, 82, 1.8) + arrow(164, 82, 198, 82, 1.8);
-    }
-    s += g(`translate(78,${y})`, p);
-    s += note(398, y + 58, word, 30, 'start') + note(398, y + 86, sub, 20, 'start');
-  });
-  s += ln(60, 212, 540, 212, SEPIA, .8, { 'stroke-dasharray': '2 6' }) + ln(60, 338, 540, 338, SEPIA, .8, { 'stroke-dasharray': '2 6' });
+// Beside page 17: a mill that turns to face the wind. The great windmill of
+// the big picture, a tower of boards on a stone foot with a gallery round
+// its middle and a cap like an upturned boat, seen from the side: its
+// sails, turned a little towards us, face the wind. The tower stays still;
+// only the cap on top turns, with the sails on its front and a long tail
+// pole down its back, and the miller on the gallery pushes the tail pole
+// round to turn it. A little picture from above shows the cap swinging
+// round until the sails face the wind. True: tower and smock mills turn
+// only the cap (a post mill, which turns its whole body, would not match).
+function dv5Vig17() {
+  const T = TIMBER4;
+  let s = vigSheet('A Mill That Turns to Face the Wind', 517, 28);
+  // the mill is drawn at full size with its foot at (X, G), then shrunk a
+  // little (K) about its foot, so the sails clear the names above them
+  const X = 180, G = 458, K = .86, gal = 342, capY = 220, hub = [132, 198];
+  const at = (x, y) => [X + (x - X) * K, G + (y - G) * K];
+  // the tower's half-width at height y
+  const half = y => 40 + (60 - 40) * (y - capY) / (G - 24 - capY);
+  let m = '';
+  // the stone foot
+  m += pth(`M${X - 70} ${G} L${X - 64} ${G - 24} L${X + 64} ${G - 24} L${X + 70} ${G}Z`, '#cfc6b2', 2.4, SEPIA) + ln(X - 30, G - 24, X - 30, G, SEPIA, 1.2) + ln(X + 18, G - 24, X + 18, G, SEPIA, 1.2) + ln(X - 67, G - 12, X + 67, G - 12, SEPIA, 1.2);
+  // the tower of boards, its door and a window
+  const t0 = G - 24;
+  m += pth(`M${X - half(t0)} ${t0} L${X - half(capY)} ${capY} L${X + half(capY)} ${capY} L${X + half(t0)} ${t0}Z`, T.board, 2.6, SEPIA);
+  m += pth(`M${X + half(capY) * .3} ${capY} L${X + half(capY)} ${capY} L${X + half(t0)} ${t0} L${X + half(t0) * .3} ${t0}Z`, T.dark, 0, 'none', { opacity: .45 });
+  for (let y = t0 - 14; y > capY + 6; y -= 14) m += ln(X - half(y), y, X + half(y), y, T.line, 1.2);
+  m += pth(`M${X - 18} ${t0} L${X - 18} ${t0 - 40} Q${X} ${t0 - 54} ${X + 18} ${t0 - 40} L${X + 18} ${t0}Z`, '#3a2a1e', 2, SEPIA);
+  m += rct(X - 9, 262, 18, 24, '#3b4a56', 1.8, SEPIA);
+  // the gallery round its middle: deck, rail and struts
+  const gw = half(gal) + 30;
+  for (const sg of [-1, 1]) m += ln(X + sg * (gw - 8), gal + 4, X + sg * half(gal + 30), gal + 30, T.beam, 4);
+  m += rct(X - gw, gal - 2, gw * 2, 7, T.beam, 1.8, SEPIA);
+  for (let i = 0; i <= 6; i++) m += ln(X - gw + 3 + (gw * 2 - 6) * i / 6, gal - 2, X - gw + 3 + (gw * 2 - 6) * i / 6, gal - 22, T.beam, 2.6);
+  m += ln(X - gw, gal - 22, X + gw, gal - 22, T.beam, 3.4);
+  // the tail pole, from the back of the cap down to the gallery, braced
+  const tail = [X + gw + 16, gal - 32];
+  m += ln(X + 34, capY - 10, tail[0], tail[1], SEPIA, 10) + ln(X + 34, capY - 10, tail[0], tail[1], T.beam, 6.4);
+  m += ln(X + 8, capY + 4, X + 64, capY + 52, SEPIA, 5) + ln(X + 8, capY + 4, X + 64, capY + 52, T.beam, 2.8);
+  // the miller on the gallery, leaning on the end of the tail pole
+  m += g(`translate(${X + gw - 16},${gal - 2}) scale(-.25,.25)`, person(FARMER, { arms: { L: 'pushL', R: 'pushL' }, face: { eyes: 'open', brows: 'normal', mouth: 'small' } }));
+  // the cap, like an upturned boat, seen from the side, with the windshaft
+  // coming out of its front
+  m += pth(`M${X - 52} ${capY + 2} C${X - 50} ${capY - 30} ${X - 20} ${capY - 44} ${X + 6} ${capY - 44} C${X + 34} ${capY - 42} ${X + 54} ${capY - 26} ${X + 56} ${capY + 2} Q${X} ${capY + 10} ${X - 52} ${capY + 2}Z`, T.cap, 2.6, SEPIA);
+  for (const t of [.35, .7]) m += pth(`M${f(X - 50 + t * 6)} ${f(capY - t * 30)} Q${X} ${f(capY - t * 44 - 6)} ${f(X + 54 - t * 8)} ${f(capY - t * 28)}`, 'none', 1.4, '#392f28');
+  m += ln(X - 40, capY - 18, hub[0], hub[1], SEPIA, 9) + ln(X - 40, capY - 18, hub[0], hub[1], T.beam, 5);
+  // the sails, turned a little towards us: they face the wind
+  let sails = '';
+  for (let i = 0; i < 4; i++) sails += g(`rotate(${i * 90 + 40})`, millSail(262, false));
+  m += g(`translate(${hub[0]},${hub[1]}) scale(${.5 * .4},.4)`, sails) + circ(hub[0], hub[1], 8, T.cap, 2, SEPIA) + circ(hub[0], hub[1], 3.4, GOLD, 1, SEPIA);
+  // the ground, then the mill on it
+  s += pth(`M40 ${G} Q200 ${G - 6} 380 ${G}`, 'none', 2.4, SEPIA) + pth(`M60 ${G + 10} l14 0 M120 ${G + 8} l18 0 M250 ${G + 9} l16 0`, 'none', 1.4, SEPIA);
+  s += g(`translate(${X},${G}) scale(${K}) translate(${-X},${-G})`, m);
+  // the wind, blowing at the sails
+  const [hx, hy] = at(...hub);
+  for (const dy of [-34, 0, 34]) s += arrow(36, hy + dy, hx - 36, hy + dy, 2.6);
+  // the cap turns: an arrow round over it
+  const [cx0, cy0] = at(X - 48, capY - 56), [cx1, cy1] = at(X + 52, capY - 56);
+  s += pth(`M${f(cx0)} ${f(cy0)} Q${X} ${f(cy0 - 26)} ${f(cx1)} ${f(cy1)}`, 'none', 2.6, SEPIA) + arrowHead(cx1, cy1, Math.atan2(12, 14), 11, 2.6);
+  // from above: the tower's top, and the cap on it with its sails and tail
+  // pole, swung round from where it was (dashed) to face the wind
+  const ox = 482, oy = 384, R = 34;
+  s += rct(394, 264, 176, 212, '#f6ead0', 1.6, SEPIA, { rx: 12 }) + note(482, 292, 'from above', 24, 'middle');
+  const unit = (a, ghost) => {
+    const o = ghost ? { 'stroke-dasharray': '6 5', opacity: .55 } : {};
+    let u = pth('M-22 -20 C-29 -8 -29 8 -22 20 L18 20 C25 10 25 -10 18 -20Z', ghost ? 'none' : T.cap, 2.2, SEPIA, o);
+    u += ln(-22, 0, -36, 0, SEPIA, ghost ? 2 : 4, o) + ln(-36, -52, -36, 52, ghost ? SEPIA : T.beam, ghost ? 2.4 : 7, o) + ln(18, 0, 70, 0, ghost ? SEPIA : T.beam, ghost ? 2.4 : 6, o);
+    return g(`translate(${ox},${oy}) rotate(${a})`, u);
+  };
+  s += circ(ox, oy, R, T.board, 2.4, SEPIA) + circ(ox, oy, R - 9, 'none', 1.2, T.line);
+  s += unit(-50, true) + unit(0, false);
+  // the push, round from where the tail pole was to where it is now
+  const a0 = -44 * Math.PI / 180, r0 = 76;
+  s += pth(`M${f(ox + r0 * Math.cos(a0))} ${f(oy + r0 * Math.sin(a0))} A${r0} ${r0} 0 0 1 ${f(ox + r0 * Math.cos(-.16))} ${f(oy + r0 * Math.sin(-.16))}`, 'none', 2.6, SEPIA) + arrowHead(ox + r0 * Math.cos(-.16), oy + r0 * Math.sin(-.16), Math.PI / 2 - .16, 11, 2.6);
+  for (const dy of [-38, 38]) s += arrow(400, oy + dy, 428, oy + dy, 2.4);
+  // the names
+  s += note(36, 120, 'the sails', 24) + note(36, 146, 'face the wind', 24);
+  s += note(cx1 + 12, cy1 - 6, 'the cap turns', 24);
+  const [mx, my] = at(X + gw - 8, gal - 46);
+  s += note(292, 238, 'push the tail pole', 24) + ln(314, 246, mx + 4, my - 6, SEPIA, 1.4);
+  const [tx, ty] = at(X + half(G - 90) + 2, G - 90);
+  s += note(294, 404, 'the tower', 24) + note(294, 430, 'stays still', 24) + ln(290, 410, tx + 4, ty, SEPIA, 1.4);
   return s;
 }
 /* ==== END PART FIVE FILE: 45-voyage.js ==== */
@@ -11194,62 +11214,45 @@ function tapHello20(c) {
   c.pop(1050, 470, 'hello, Your Majesty!', 24, 100);
 }
 
-// Beside page 20: what he knew, in four little pictures round the king,
-// each with an arrow in to him: machines (two cogs), crops (ears of
-// wheat), forests (a tree and a young one) and everyone (a ring of
-// friends holding hands). All four together: the wisest of all.
-function p5Vig20() {
-  let s = vigSheet('What He Knew', 520, 30);
-  // the old king, in the middle: a long white beard, spectacles and his
-  // gold crown, in a round frame
-  const KX = 300, KY = 252;
-  s += circ(KX, KY, 54, '#f7edd3', 1.4, SEPIA) + circ(KX, KY, 49, 'none', 3, '#d4a22a') + circ(KX, KY, 54, 'none', 1.4, SEPIA);
-  s += circ(KX, KY + 2, 22, '#e8c9a0', 1.6, SEPIA);
-  s += pth(`M${KX - 18} ${KY + 4} C${KX - 22} ${KY + 34} ${KX - 6} ${KY + 46} ${KX} ${KY + 48} C${KX + 6} ${KY + 46} ${KX + 22} ${KY + 34} ${KX + 18} ${KY + 4} C${KX + 10} ${KY + 14} ${KX - 10} ${KY + 14} ${KX - 18} ${KY + 4}Z`, '#f4f1ea', 1.4, SEPIA);
-  s += pth(`M${KX - 8} ${KY + 12} Q${KX} ${KY + 9} ${KX + 8} ${KY + 12}`, 'none', 1.4, SEPIA);
-  for (const sx of [-1, 1]) s += circ(KX + sx * 8, KY - 2, 6.4, 'rgba(255,255,255,.5)', 1.4, SEPIA) + circ(KX + sx * 8, KY - 2, 1.6, SEPIA, 0, 'none');
-  s += ln(KX - 2, KY - 2, KX + 2, KY - 2, SEPIA, 1.4);
-  s += pth(`M${KX - 22} ${KY} C${KX - 24} ${KY - 20} ${KX - 12} ${KY - 22} ${KX} ${KY - 22} C${KX + 12} ${KY - 22} ${KX + 24} ${KY - 20} ${KX + 22} ${KY}`, 'none', 4, '#e9e6de');
-  s += crown(KX, KY - 30, .26);
-  s += note(KX, KY + 88, 'the wisest', 24, 'middle') + note(KX, KY + 114, 'of all', 24, 'middle');
-
-  // machines: two cogs, their teeth meshing
-  s += g('translate(106,160)', cog(28, 12, WOOD)) + g('translate(150,192)', g('rotate(15)', cog(16, 8, WOOD)));
-  s += note(128, 250, 'machines', 22, 'middle');
-  // crops: three ears of wheat
-  let wheat = '';
-  for (const [x, h, lean] of [[-16, 66, -22], [-8, 76, -11], [0, 84, 0], [8, 76, 11], [16, 66, 22]]) wheat += wheatStalk(x, 0, h, lean);
-  s += g('translate(472,226) scale(1.4)', wheat);
-  s += note(472, 250, 'crops', 22, 'middle');
-  // forests: a grown tree and a young one
-  s += leafyTree(104, 420, 96, 2011, 'summer') + sapling(178, 420, 30);
-  s += ln(66, 420, 196, 420, SEPIA, 1.4);
-  s += note(128, 452, 'forests', 22, 'middle');
-  // everyone: a ring of friends holding hands, seen from in front, the
-  // ones at the back of the ring a little higher and smaller
-  const ring = [];
-  for (let i = 0; i < 7; i++) {
-    const a = Math.PI / 2 + i * Math.PI * 2 / 7;
-    ring.push([472 + Math.cos(a) * 58, 404 + Math.sin(a) * 16, a]);
-  }
-  const cols = ['#b03a2c', '#2d5a87', '#d4a22a', '#62804a', '#d9806b', '#7da2c5', '#a87d53'];
-  const byDepth = ring.map((p, i) => [p, i]).sort((u, v) => u[0][1] - v[0][1]);
-  let hands = '';
-  for (let i = 0; i < 7; i++) {
-    const [x0, y0] = ring[i], [x1, y1] = ring[(i + 1) % 7], h0 = 46 + (y0 - 388) * .5, h1 = 46 + (y1 - 388) * .5;
-    hands += ln(x0, y0 - h0 * .56, x1, y1 - h1 * .56, SEPIA, 1.8);
-  }
-  s += hands;
-  for (const [[x, y], i] of byDepth) {
-    const h = 46 + (y - 388) * .5;
-    s += ln(x - h * .07, y - h * .36, x - h * .09, y, SEPIA, 2) + ln(x + h * .07, y - h * .36, x + h * .09, y, SEPIA, 2);
-    s += pth(`M${f(x - h * .12)} ${f(y - h * .7)} L${f(x + h * .12)} ${f(y - h * .7)} L${f(x + h * .17)} ${f(y - h * .32)} L${f(x - h * .17)} ${f(y - h * .32)}Z`, cols[i], 1.3, SEPIA);
-    s += circ(x, y - h * .82, h * .13, '#e8c9a0', 1.3, SEPIA);
-  }
-  s += note(472, 452, 'everyone', 22, 'middle');
-
-  // the arrows, from each in to the king
-  for (const [x0, y0, x1, y1] of [[178, 196, 238, 226], [418, 196, 362, 226], [190, 372, 246, 300], [398, 352, 354, 300]]) s += arrow(x0, y0, x1, y1, 2);
+// Beside page 20: how he could answer anything. A tall bookcase in four
+// sections, each with a carved sign (a cog for machines, wheat for crops,
+// a tree for forests, faces for people), and a question on a slip of
+// paper going straight to the shelf that holds its answer.
+function dv5Vig20() {
+  let s = vigSheet('Sorted by Subject', 520, 30);
+  const X0 = 214, X1 = 400, top = 94, H = 70, gap = 6, frame = '#a8794e', back = '#5e4230';
+  // the cornice, the two sides and the back
+  s += pth(`M${X0 - 14} ${top - 2} L${X0 - 6} ${top - 14} L${X1 + 6} ${top - 14} L${X1 + 14} ${top - 2}Z`, frame, 2.2, SEPIA);
+  s += rct(X0 - 10, top - 2, X1 - X0 + 20, 4 * (H + gap) + 18, frame, 2.4, SEPIA);
+  const signs = [
+    ['machines', () => g('scale(.68)', cog(22, 10, '#e0c38e'))],
+    ['crops', () => g('translate(0,19) scale(.82)', wheatStalk(-8, 0, 26, -7, '#c88a1c') + wheatStalk(0, 0, 30, 0, '#c88a1c') + wheatStalk(8, 0, 26, 7, '#c88a1c'))],
+    ['forests', () => rct(-3.5, 0, 7, 18, '#7a5236', 1.4, SEPIA) + circ(0, -6, 15, '#5f8a45', 1.6, SEPIA) + circ(-6, -10, 5, '#7ea85e', 0, 'none')],
+    ['people', () => [[-10, 2, '#e8c9a0', '#b03a2c'], [10, 2, '#c99a74', '#2d5a87']].map(([x, y, skin, coat]) =>
+      pth(`M${x - 9} ${y + 20} Q${x - 9} ${y + 6} ${x} ${y + 6} Q${x + 9} ${y + 6} ${x + 9} ${y + 20}Z`, coat, 1.3, SEPIA) + circ(x, y - 4, 8.5, skin, 1.3, SEPIA) + face(x, y - 4, 8.5, { mouth: 'smile' })).join('')]
+  ];
+  signs.forEach(([name, sign], i) => {
+    const y = top + 6 + i * (H + gap);
+    // the back of the section, its books, and the shelf it stands on
+    s += rct(X0, y, X1 - X0, H, back, 1.4, SEPIA);
+    s += bookSpines(X0 + 62, y + 8, X1 - X0 - 66, H - 8, 300 + i * 17);
+    s += rct(X0 - 4, y + H, X1 - X0 + 8, gap, frame, 1.4, SEPIA);
+    // the carved sign, a round wooden board on the front
+    const sx = X0 + 30, sy = y + H / 2;
+    if (i === 0) s += circ(sx, sy, 38, '#f3d77a', 0, 'none', { opacity: .55 });
+    s += circ(sx, sy, 28, '#ead2a4', 2.2, SEPIA) + circ(sx, sy, 23, 'none', 1.1, '#a8794e');
+    s += g(`translate(${sx},${sy})`, sign());
+    s += note(X1 + 24, sy + 9, name, 26);
+  });
+  // the feet
+  const foot = top + 6 + 4 * (H + gap);
+  s += rct(X0 - 14, foot + 4, X1 - X0 + 28, 10, frame, 2, SEPIA);
+  // the question, on a slip of paper, and its arrow straight to the shelf
+  s += g('rotate(-5 98 238)', rct(32, 206, 134, 66, '#fffaf0', 1.8, SEPIA, { rx: 3 }) +
+    note(99, 234, 'my wheel', 24, 'middle') + note(99, 262, 'won’t turn', 24, 'middle'));
+  s += pth(`M110 202 C118 158 150 140 ${X0 - 18} ${top + 6 + H / 2}`, 'none', 3, SEPIA) + arrowHead(X0 - 16, top + 6 + H / 2, Math.atan2(4, 12), 13, 3);
+  s += note(99, 318, 'a question', 24, 'middle') + note(99, 344, 'goes straight', 24, 'middle') + note(99, 370, 'to its shelf', 24, 'middle');
+  s += note(300, 458, 'Any answer is quick to find.', 26, 'middle');
   return s;
 }
 
@@ -11387,9 +11390,9 @@ const PAGES = [
 
   /* ---- the carriage at sunset ---- */
   // page 1
-  { text: 'At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, their lord must be missing.', theme: 'autumn', margin: 'doze', art: p5Page1, vig: p5Vig1, robin: [1104, 724, .9, true],
+  { text: 'At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, their lord must be missing.', theme: 'autumn', margin: 'doze', art: p5Page1, vig: dv5Vig1, robin: [1104, 724, .9, true],
     taps: { hmm1: tapHmm1, clink1: tapClink1 },
-    note: 'The golden carriage in the low evening light, with its lamps lit. The sun is going down behind it, and long shadows stretch ahead along the road. At the front window the king looks out, quiet and a little worried, at stumps and muddy fields with the sunset in their puddles, and a broken fence. Far off, at the foot of the bare mountain, stands the old lord’s house, its windows dark and logs heaped against its walls, and its flagpole empty. Beside it, Part Four’s map of the north: the farm, the windmill and the field, ringed in red and numbered one, two, three, and a dashed ring round them and the old house, labelled “the old lord’s lands”, with a red question mark by the house.' },
+    note: 'The golden carriage in the low evening light, with its lamps lit. The sun is going down behind it, and long shadows stretch ahead along the road. At the front window the king looks out, quiet and a little worried, at stumps and muddy fields with the sunset in their puddles, and a broken fence. Far off, at the foot of the bare mountain, stands the old lord’s house, its windows dark and logs heaped against its walls, and its flagpole empty. Beside it, how to tell whether a great house’s lord is at home: the same house twice. On the left, its windows lit, a flag flies from its pole and smoke rises from a chimney: the lord is home. On the right, the pole is bare and the windows dark: he is away.' },
   // page 2
   { text: '“Do you know how my family came to be kings?” he asked the prince.', theme: 'royal', margin: 'doze', art: p5Page2, vig: p5Vig2, robin: [1100, 66, 1, true],
     taps: { mouth2: tapMouth2, lean2: tapLean2 },
@@ -11457,9 +11460,9 @@ const PAGES = [
     taps: { sea16: tapSea16, rope16: tapRope16 },
     note: 'Night at sea. The ship rolls over big waves under a full moon, whose light makes a broken path across the water, and dolphins leap alongside. High above shines the North Star, and the two end stars of the Plough point the way to it. At the back of the ship the young third king holds a compass in one hand and points up at the stars with the other. The lookout points the way from the front, one sailor dozes, and a lantern hangs beside a little sand-glass. Tap the sea: a big wave lifts the ship, “whoosh!”, it rocks and settles, and the dolphins leap, “splash!”. Tap the king: he turns the sand-glass and lets a knotted rope with a float on its end run out behind the ship, counting “one knot… two knots… three knots!” as the sand runs through. That is how sailors measured a ship’s speed, and why it is still counted in knots. Beside it, the whole wide world as a flat map: our kingdom in the top corner, far-off lands across the ocean, and a giant loop of current arrows round the middle, “out” on one side and “home” on the other, with a ship on each. In the middle, a compass, and above it the North Star, which is always in the north, so sailors can find their way.' },
   // page 17
-  { text: '“In every land, he watched and listened, and learned how they did things there.”', theme: 'clear', margin: 'wait', art: p5Page17, vig: p5Vig17,
+  { text: '“In every land, he watched and listened, and learned how they did things there.”', theme: 'clear', margin: 'wait', art: p5Page17, vig: dv5Vig17,
     taps: { mill17: tapMill17, plant17: tapPlant17 },
-    note: 'Three far-off lands side by side, each with its own hills, houses and clothes. In the first, a great windmill stands beside an open shed where a saw cuts logs into boards. The miller beckons the king to come and see, and the king watches, chin in hand. In the second, a hill under a rain cloud has ditches dug across it, each one holding rainwater, with bushes growing along their banks. A farmer with her spade shows the king, who kneels to look. In the third, by a fresh stump with an axe in it, a forester hands the king a young tree, its roots wrapped in sacking, beside a hole ready for it. Tap the windmill: its sails whirl round, “whoosh, whoosh!”, and the saw in the shed spins with them, “whirrr!”. Tap the forester: “one for every tree we cut!”, and the king plants the young tree and pats the earth down round it, “pat, pat!”. Beside it, what he learned, in three rows: the wind turns the windmill, and the windmill turns the saw; ditches across a hill catch the rain as it runs down, so it soaks in instead of running away; and cut one tree, plant one, so the forest is always there.' },
+    note: 'Three far-off lands side by side, each with its own hills, houses and clothes. In the first, a great windmill stands beside an open shed where a saw cuts logs into boards. The miller beckons the king to come and see, and the king watches, chin in hand. In the second, a hill under a rain cloud has ditches dug across it, each one holding rainwater, with bushes growing along their banks. A farmer with her spade shows the king, who kneels to look. In the third, by a fresh stump with an axe in it, a forester hands the king a young tree, its roots wrapped in sacking, beside a hole ready for it. Tap the windmill: its sails whirl round, “whoosh, whoosh!”, and the saw in the shed spins with them, “whirrr!”. Tap the forester: “one for every tree we cut!”, and the king plants the young tree and pats the earth down round it, “pat, pat!”. Beside it, a tower windmill, like the one he saw: the tower of boards on its stone foot stays still, and only the cap on top turns. The miller on the gallery pushes the long tail pole round, so the sails face the wind. A little picture from above shows the cap swung round from where it was to face the wind.' },
   // page 18
   { text: '“He gathered books in every land, and sailed home with all his ship could carry. A book is knowledge saved for later.”', theme: 'clear', margin: 'wait', art: p5Page18, vig: p5Vig18,
     taps: { anchor18: tapAnchor18, pets18: tapPets18 },
@@ -11469,9 +11472,9 @@ const PAGES = [
     taps: { mason19: tapMason19, book19: tapBook19 },
     note: 'The tall tower going up in the middle of the walls, beside the old grain store with ivy growing on it. Its roof is still bare beams, and a mason on the scaffold chisels the stone. In the arched room at the top sits the third king, old now, with a long white beard and spectacles, reading among shelves and piles of books. Below, a man hauls up another crate of books on a rope and pulley, and a donkey has brought a cart of more. Tap the mason: his hammer goes “tap, tap!” and chips of stone fly. Tap the room at the top: a book on the pile flaps open, “flap, flap!”. Beside it, the map of the kingdom with the tall tower at its centre, the Great Lake below it, new noble houses with their flags, and farms reaching all the way to the mountains.' },
   // page 20
-  { text: '“He could mend machines, grow crops and care for forests, and he knew everyone. He became the wisest of all.”', theme: 'tower', margin: 'wait', art: p5Page20, vig: p5Vig20,
+  { text: '“He could mend machines, grow crops and care for forests, and he knew everyone. He became the wisest of all.”', theme: 'tower', margin: 'wait', art: p5Page20, vig: dv5Vig20,
     taps: { mill20: tapMill20, wheat20: tapWheat20, water20: tapWater20, hello20: tapHello20 },
-    note: 'Four little scenes side by side, with a tall tree between each. In the first, the third king, old now, with his white beard and spectacles, mends the water wheel of a mill with a mallet. The cracked old paddle lies on the bank and the new one is in its place. In the second he stands in the ripe wheat by a thatched cottage, holding up an ear to look at it, eyes wide. In the third, by a stump in the forest, he kneels to water a young tree he has just planted. In the fourth, outside the town walls with his tower behind, he shakes hands with a farmer, and a crowd waves to him: a child, a woman, a sailor, a baker and the mason who built his tower. Tap the mill: the mallet goes “tonk, tonk!” and the wheel turns, “splish, splosh!”. Tap the wheat: it sways in the breeze, “whoosh…”. Tap the young tree: the king tips the pot, “drip, drip!”, and the tree stretches up. Tap the crowd: they all wave, “hello, Your Majesty!”. Beside it, what he knew: machines (two cogs), crops (ears of wheat), forests (a tree and a young one) and everyone (a ring of friends holding hands), each with an arrow in to the king in the middle, the wisest of all.' },
+    note: 'Four little scenes side by side, with a tall tree between each. In the first, the third king, old now, with his white beard and spectacles, mends the water wheel of a mill with a mallet. The cracked old paddle lies on the bank and the new one is in its place. In the second he stands in the ripe wheat by a thatched cottage, holding up an ear to look at it, eyes wide. In the third, by a stump in the forest, he kneels to water a young tree he has just planted. In the fourth, outside the town walls with his tower behind, he shakes hands with a farmer, and a crowd waves to him: a child, a woman, a sailor, a baker and the mason who built his tower. Tap the mill: the mallet goes “tonk, tonk!” and the wheel turns, “splish, splosh!”. Tap the wheat: it sways in the breeze, “whoosh…”. Tap the young tree: the king tips the pot, “drip, drip!”, and the tree stretches up. Tap the crowd: they all wave, “hello, Your Majesty!”. Beside it, a tall bookcase in four sections, each with a carved sign: a cog for machines, wheat for crops, a tree for forests and two faces for people. A question on a slip of paper, “my wheel won’t turn”, has an arrow straight to the machines shelf. Sorted by subject, any answer is quick to find.' },
   // page 21
   { text: '“People took hard questions to the wisest person they knew, and the hardest came up the golden chain to him.”', theme: 'tower', margin: 'wait', art: p5Page21, vig: dv5Vig21,
     taps: { ask21: tapAsk21 },
@@ -11487,21 +11490,21 @@ const PAGES = [
 
   /* ---- the old lord’s house as night falls ---- */
   // page 24
-  { text: 'When at last they reached the old lord’s house, Boots was waiting on the doorstep.', theme: 'twilight', margin: 'stand', art: p5Page24, vig: p5Vig24, robin: [1060, 640, .9, true], taps: { flip24: tapFlip24 },
-    note: 'The old lord’s house from the road, as on Part Four’s page 19, as night falls: a deep blue sky, the first stars, a new moon over the bare mountain, and the logs still heaped against the walls. The carriage has pulled up outside the gate with its lamps lit, the king smiling at the front window and the prince and princess at the back one. The front door stands open with the hall lit inside, and on the top step, in the light, Boots bows low. A lantern hangs on the gatepost, and in its light the KEEP OUT sign is back on its nail on the open gate. Tap the sign: it flips over to show WELCOME, chalked on the back by Boots with a paw print for his name, and then flips back. Beside it, the map of the north: Boots’s paw prints all the way to the old house, where he sits waiting, and the carriage’s dotted road coming to meet them.' },
+  { text: 'When at last they reached the old lord’s house, Boots was waiting on the doorstep.', theme: 'twilight', margin: 'stand', art: p5Page24, vig: dv5Vig24, robin: [1060, 640, .9, true], taps: { flip24: tapFlip24 },
+    note: 'The old lord’s house from the road, as on Part Four’s page 19, as night falls: a deep blue sky, the first stars, a new moon over the bare mountain, and the logs still heaped against the walls. The carriage has pulled up outside the gate with its lamps lit, the king smiling at the front window and the prince and princess at the back one. The front door stands open with the hall lit inside, and on the top step, in the light, Boots bows low. A lantern hangs on the gatepost, and in its light the KEEP OUT sign is back on its nail on the open gate. Tap the sign: it flips over to show WELCOME, chalked on the back by Boots with a paw print for his name, and then flips back. Beside it, where chalk comes from: a stick of chalk, and a close look at it through a lens: tiny chalky plates of tiny sea plants. Below, a warm sea long ago, the tiny plants floating near the top and their plates sinking to the sea floor, layer on layer; and later, when the land rose, white chalk cliffs.' },
   // page 25
-  { text: '“Your Majesty,” said Boots, “an ogre chased the old lord away. I have dealt with him, and the house stands empty.”', theme: 'hearth', margin: 'sitBoots', art: p5Page25, vig: p5Vig25, robin: [470, 48, .9, false], taps: { hic25: tapHic25 },
-    note: 'The long room at night, as Part Four left it: the new moon over the bare mountain in the tall window, the portrait still crooked, the hearth cold, and the light from two candles on the mantel and the prince’s lantern. Boots stands up straight and tells the king plainly, one paw up as he explains and the other resting on his round tummy. The king listens gravely, his hand on his beard, with the princess and the prince behind him. In the corner lies the ogre’s plum coat with the little hat squashed on top: all that is left of him. Tap Boots, or the king: Boots pats his round tummy, and hiccups a tiny “squeak!” in a bubble, and the king raises an eyebrow. Beside it, what the ogre did: the ogre at the top, with arrows down to three round pictures. He chased the old lord away (Part Four’s own picture), cut down the mountain, and sold the timber cheap.' },
+  { text: '“Your Majesty,” said Boots, “an ogre chased the old lord away. I have dealt with him, and the house stands empty.”', theme: 'hearth', margin: 'sitBoots', art: p5Page25, vig: dv5Vig25, robin: [470, 48, .9, false], taps: { hic25: tapHic25 },
+    note: 'The long room at night, as Part Four left it: the new moon over the bare mountain in the tall window, the portrait still crooked, the hearth cold, and the light from two candles on the mantel and the prince’s lantern. Boots stands up straight and tells the king plainly, one paw up as he explains and the other resting on his round tummy. The king listens gravely, his hand on his beard, with the princess and the prince behind him. In the corner lies the ogre’s plum coat with the little hat squashed on top: all that is left of him. Tap Boots, or the king: Boots pats his round tummy, and hiccups a tiny “squeak!” in a bubble, and the king raises an eyebrow. Beside it, how an old lock works: on the left, the lock cut open from the side, the key in it, and the ward, a fixed iron plate, sitting in the notch cut in the key’s bit, so the right key can turn past it. On the right, the lock from the front: the key turns, and the end of its bit pushes the bolt across.' },
   // page 26
-  { text: '“If only the old lord had asked for help,” said the king. “Nobody is too grand to ask.”', theme: 'hearth', margin: 'stand', art: p5Page26, vig: p5Vig26, robin: [1030, 206, .9, false], taps: { tip26: tapTip26 },
+  { text: '“If only the old lord had asked for help,” said the king. “Nobody is too grand to ask.”', theme: 'hearth', margin: 'stand', art: p5Page26, vig: dv5Vig26, robin: [1030, 206, .9, false], taps: { tip26: tapTip26 },
     note: 'The long room again, the same night, by candlelight and the prince’s lantern. The king stands under the old lord’s crooked portrait and looks up at it, his hand on his beard, sorry for him. The prince stands beside him with his lantern and nods; the princess listens by the cold hearth, her hands together. Boots sits on the pile of unopened books under the portrait, looking up at it too, and the robin sits on the mantel between the candles. Tap the portrait, or Boots: Boots hops up and nudges it straight with his head, “boop!”, and as he drops back onto the books it slowly tips crooked again, “creak…”. Beside it, the kingdom map from page 21 with its golden chains, all faded now except the old lord’s house under the mountains, his farms and his wise neighbours, and the big chain from his house to the king’s tower: newly mended, bright gold, with a sparkle. Under the map: a broken link, “too grand to ask”, and an arrow to the same link mended.' },
   // page 27
-  { text: '“These lands need a wise lord,” said the king to the prince. “This house is yours, and the mountain with it.”', theme: 'hearth', margin: 'sitBoots', art: p5Page27, vig: p5Vig27, robin: [700, 91, .8, true], taps: { purr27: tapPurr27 },
-    note: 'The long room again, the same night. The king, smiling, holds out the big iron key of the house, with a red ribbon through its ring, and the prince, astonished, puts up his hands; he has set his lantern down on the floor. The princess claps. Boots sits on the floor at the front with his eyes shut, purring, and the robin sits on top of the crooked portrait. Tap Boots: he purrs his loudest, “PRRRRR!”, shaking with it, and the key rattles in the king’s hand, “rattle, rattle!”. Beside it, more than he dreamed: on the left, the dream farm from Part Two in its thought cloud, with its sign of 100, “what he dreamed of: a little farm”; on the right, the old lord’s house under the bare mountain, the houses drawn at the same scale, “what he was given: this house, and the mountain too”.' },
+  { text: '“These lands need a wise lord,” said the king to the prince. “This house is yours, and the mountain with it.”', theme: 'hearth', margin: 'sitBoots', art: p5Page27, vig: dv5Vig27, robin: [700, 91, .8, true], taps: { purr27: tapPurr27 },
+    note: 'The long room again, the same night. The king, smiling, holds out the big iron key of the house, with a red ribbon through its ring, and the prince, astonished, puts up his hands; he has set his lantern down on the floor. The princess claps. Boots sits on the floor at the front with his eyes shut, purring, and the robin sits on top of the crooked portrait. Tap Boots: he purrs his loudest, “PRRRRR!”, shaking with it, and the key rattles in the king’s hand, “rattle, rattle!”. Beside it, a deal for land, made the old way and drawn as the tapestry would weave it: the prince kneels and puts his joined hands between the king’s two hands, and promises to care for the lands. At their feet, on a cloth, the king gives a square of turf with a twig in it, and the big iron key. The princess and Boots watch as witnesses, and in the corner the deal is written down, with the king’s red seal hanging from it.' },
 
-  { kind: 'end', theme: 'twilight', margin: 'stand', art: p5EndScene, vig: p5EndVig, robin: [330, 709, .7, false],
+  { kind: 'end', theme: 'twilight', margin: 'stand', art: p5EndScene, vig: dv5EndVig, robin: [330, 709, .7, false],
     taps: { dreamE5: tapDreamE5, hootE5: tapHootE5, starE5: tapStarE5 },
-    note: 'The old lord’s house later the same night, seen from further down the road. The bare mountain fills the sky behind it under the new moon and the stars, and high above it shines the North Star, with the Plough pointing the way to it, as the third king steered by it. Everyone has gone in: the door is shut, the lantern on the gatepost is out, the logs are still heaped against the walls, and the sign on the open gate still says WELCOME. Only the window over the porch is lit, and in it, dark against the lamp, the prince stands looking out at his mountain, with Boots on the sill beside him. An owl sits on the chimney. Tap the window: the prince’s dream rises from it in a thought cloud, the mountain green again with the house at its foot, and “one day…”. Tap the owl: it opens its wings and hoots, “too-whit… too-whoo!”. Tap the sky: a star shoots across it, “make a wish!”. Beside it, the tale goes on: the king’s tale as one tapestry in four pictures. Three are finished: the first king carrying grain into his store (food), the second king holding up a coin before his walls (coins), and the third king reading by his tower of books (wisdom). The fourth is the prince’s, and only half done: he is stitched in, holding up the key, but his bare mountain is only drawn on the linen, its trees dotted in, still to come. Two little trees are already stitched in green, and the needle is threaded with green wool for the next. Under it: “and next…”.' }
+    note: 'The old lord’s house later the same night, seen from further down the road. The bare mountain fills the sky behind it under the new moon and the stars, and high above it shines the North Star, with the Plough pointing the way to it, as the third king steered by it. Everyone has gone in: the door is shut, the lantern on the gatepost is out, the logs are still heaped against the walls, and the sign on the open gate still says WELCOME. Only the window over the porch is lit, and in it, dark against the lamp, the prince stands looking out at his mountain, with Boots on the sill beside him. An owl sits on the chimney. Tap the window: the prince’s dream rises from it in a thought cloud, the mountain green again with the house at its foot, and “one day…”. Tap the owl: it opens its wings and hoots, “too-whit… too-whoo!”. Tap the sky: a star shoots across it, “make a wish!”. Beside it, how a tapestry is made: the prince’s picture on an upright wooden loom. Threads are stretched tight from top to bottom with the drawing behind them; the bottom half is woven already, the prince holding up the key before the foot of his bare mountain, and the top half is still bare threads with the drawing of the mountain showing through. Bobbins of wool hang from the last row, and a wooden comb packs it down. A round close-up shows the wool going over and under the threads, a row at a time.' }
 ];
 // Each page knows its place, so the painted capitals take turns, red then blue.
 PAGES.forEach((p, i) => p.n = i);
@@ -11550,16 +11553,21 @@ function placeName(p) {
 
 const TOP_BAR = 46;
 
+// How a page is arranged:
+//   held upright (a phone, an iPad, and every printed page): the picture on
+//     top, then the words, then the second picture (stackLayout);
+//   a tablet held sideways: the picture and the second picture side by side,
+//     and the words in a band across the foot of the page (sidewaysLayout);
+//   a phone held sideways, where that is too cramped: the picture on the
+//     left, the words and the second picture beside it (spreadLayout).
+
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
-function computeLayout() {
-  const W = window.innerWidth, H = window.innerHeight - TOP_BAR;
-  const gap = clamp(Math.min(W, H) * .02, 6, 22);
-  const aw = W - 2 * gap, ah = H - 2 * gap;
+// Picture on top, words (and the second picture) underneath.
+// aw × ah is the room for the whole page, border and all.
+function stackLayout(aw, ah) {
   const B = Math.round(clamp(Math.min(aw, ah) * .055, 20, 60));
   const inR = B * .92, pad = B * .3;
-
-  // Stacked: picture on top, words (and the second picture) underneath.
   let picw = aw - 2 * inR - 2 * pad;
   let fs, pich;
   for (let i = 0; i < 80; i++) {
@@ -11575,8 +11583,14 @@ function computeLayout() {
   stack.picx = inR + pad; stack.picy = inR + pad;
   stack.wx = inR + pad + B * .6; stack.wy = stack.picy + pich + pad * .5;
   stack.ww = stack.pw - stack.wx - (inR + pad + B * 2.4); stack.wh = stack.ph - inR - stack.wy - pad;
+  return stack;
+}
 
-  // Spread: picture on the left, words on the right.
+// Picture on the left, words (and the second picture) on the right, like an
+// open book. aw × ah is the room for the whole page, border and all.
+function spreadLayout(aw, ah) {
+  const B = Math.round(clamp(Math.min(aw, ah) * .055, 20, 60));
+  const inR = B * .92, pad = B * .3;
   let spich = ah - 2 * inR - 2 * pad, spicw = spich * 1.5;
   let sfs = clamp(spich * .055, 17, 34);
   let textW = clamp(spicw * .34, sfs * 9.5, sfs * 14);
@@ -11597,12 +11611,101 @@ function computeLayout() {
   spread.ww = textW - pad * .6;
   // keep the words clear of Boots, who sits in the bottom margin
   spread.wh = Math.min(spich, spread.ph - inR - B * 2.75 - spread.wy);
+  return spread;
+}
 
-  // Prefer the open-book spread unless it makes the picture clearly smaller:
-  // it leaves room beside the words for the second picture.
-  const L = (spread.picw * spread.pich > stack.picw * stack.pich * .8 && textW >= sfs * 8) ? spread : stack;
+// A tablet held sideways. W × H is the screen under the top bar.
+// The picture and the second picture share the top of the page, the picture
+// taking three fifths of the width; the words run in a band underneath,
+// centred, clear of Boots in his corner. The band has room for three lines
+// at full size, so even the longest page keeps its words big.
+// A page with no second picture (a cover, a season page and a few others)
+// is laid out as an open book instead, with a bigger picture and the words
+// beside it, inside the same border: that arrangement is L.open.
+// Gives null when the screen is too short for this (a phone on its side).
+function sidewaysLayout(W, H) {
+  const gap = clamp(Math.min(W, H) * .012, 4, 14);
+  const ph = H - 2 * gap;
+  const B = Math.round(clamp(ph * .055, 20, 60));
+  const inR = B * .92, pad = B * .3, ix = inR + pad;
+  const ih = ph - 2 * ix;
+  if (ih < 330) return null;
+  const fs = clamp(ih * .046, 17, 32);
+  const gut = pad * 1.8;                       // between the two pictures
+  const band = fs * 1.38 * 3 + pad;            // three lines of words
+  let iw = W - 2 * gap - 2 * ix;
+  let picw = (iw - gut) * .6, pich = picw / 1.5;
+  if (pich > ih - band - pad) { pich = ih - band - pad; picw = pich * 1.5; }
+  // The second picture (600 × 500) fills the rest of the width, but stays a
+  // little shorter than the picture, leaving room under it for paw prints.
+  let vw = Math.min(iw - picw - gut, (pich - B * 1.2) * 1.2);
+  // On a very wide screen the page is only as wide as the two pictures.
+  iw = Math.min(iw, picw + gut + vw);
+  const pw = iw + 2 * ix;
+  const vh = vw * 5 / 6;
+  const L = { mode: 'side', B, inR, pad, fs, pw, ph, picx: ix, picy: ix, picw, pich };
+  L.vx = pw - ix - vw; L.vy = ix + (pich - vh) / 2; L.vw = vw; L.vh = vh;
+  // the band of words, centred under both pictures and clear of Boots
+  const bootsLeft = pw - inR - B * 2.9;
+  L.wx = pw - bootsLeft + pad; L.ww = bootsLeft - pad - L.wx;
+  L.wy = ix + pich + pad; L.wh = ph - ix - L.wy;
+
+  // No second picture: the open book, as wide a picture as leaves a column
+  // for the words, the words kept clear of Boots.
+  let oh = ih, ow = oh * 1.5, col = clamp(ow * .34, fs * 9.5, fs * 14);
+  if (ow + gut + col > iw) {
+    const k = (iw - gut) / (ow + col);
+    ow *= k; oh *= k; col *= k;
+  }
+  const opicy = ix + (ih - oh) * .3;
+  L.open = {
+    picx: ix, picy: opicy, picw: ow, pich: oh, vw: 0,
+    wx: ix + ow + gut, wy: opicy, ww: iw - ow - gut,
+    wh: Math.min(oh, ph - inR - B * 2.75 - opicy)
+  };
+  return L;
+}
+
+function computeLayout() {
+  const W = window.innerWidth, H = window.innerHeight - TOP_BAR;
+  const gap = clamp(Math.min(W, H) * .02, 6, 22);
+  const aw = W - 2 * gap, ah = H - 2 * gap;
+  const stack = stackLayout(aw, ah), spread = spreadLayout(aw, ah);
+  const textW = spread.ww + spread.pad * .6;
+  // Wide screens get the open-book spread, unless it makes the picture
+  // clearly smaller; a tablet on its side gets the sideways layout instead.
+  let L = (spread.picw * spread.pich > stack.picw * stack.pich * .8 && textW >= spread.fs * 8) ? spread : stack;
+  if (L === spread) L = sidewaysLayout(W, H) || spread;
   L.left = (W - L.pw) / 2; L.top = (H - L.ph) / 2;
   return L;
+}
+
+// Boots's paw prints, on the pages where he has gone on ahead: from his
+// corner to the bottom of the picture. With the words across the foot of
+// the page, they go up the margin first, then along under the second picture.
+function bootsPrints(L) {
+  const B = L.B, size = B * .32;
+  const x0 = L.pw - L.inR - B * .4, y0 = L.ph - L.inR - B * .3;
+  const x2 = L.picx + L.picw - B * .5;
+  if (!L.vw) return `<g class="pawprints">${pawPrints(x0, y0, x2, L.picy + L.pich - B * .25, 6, size)}</g>`;
+  const y1 = (L.vy + L.vh + L.wy) / 2;
+  const legs = [[x0, y0, x0 - B * .2, y1], [x0 - B * .2, y1, x2, y1]];
+  const total = legs.reduce((s, [a, b, c, d]) => s + Math.hypot(c - a, d - b), 0);
+  const n = Math.max(4, Math.round(total / (B * 2.4)) + 1);
+  let s = '', leg = 0, done = 0;
+  for (let i = 0; i < n; i++) {
+    // the place i/(n-1) of the way along, on the leg it falls in
+    let at = total * i / (n - 1);
+    let [a, b, c, d] = legs[leg], len = Math.hypot(c - a, d - b);
+    while (at > done + len + .01 && leg < legs.length - 1) { done += len; [a, b, c, d] = legs[++leg]; len = Math.hypot(c - a, d - b); }
+    const t = (at - done) / len, ux = (c - a) / len, uy = (d - b) / len;
+    const side = i % 2 ? 1 : -1, ang = Math.atan2(uy, ux) * 180 / Math.PI + 90;
+    const x = a + (c - a) * t - uy * side * size * .7, y = b + (d - b) * t + ux * side * size * .7;
+    s += g(`translate(${f(x)},${f(y)}) rotate(${f(ang)}) scale(${f(size / 10)})`,
+      ell(0, 2, 4, 3.4, '#a0612e', 0, 'none') + circ(-4.2, -3.2, 1.7, '#a0612e', 0, 'none') + circ(-1.4, -5.2, 1.7, '#a0612e', 0, 'none') +
+      circ(1.6, -5.2, 1.7, '#a0612e', 0, 'none') + circ(4.3, -3.2, 1.7, '#a0612e', 0, 'none'), { opacity: .75 });
+  }
+  return `<g class="pawprints">${s}</g>`;
 }
 
 /* =====================================================================
@@ -11652,33 +11755,102 @@ function frameSVG() {
 
 function buildPage(i, L) {
   const p = PAGES[i];
+  // Sideways, a page with no second picture is laid out as an open book.
+  if (L.open && !p.vig) L = Object.assign({}, L, L.open);
   const th = THEMES[p.theme] || THEMES.summer;
   const el = document.createElement('div');
   el.className = 'page t-' + p.theme + (p.run ? ' running' : '') + (p.cls ? ' ' + p.cls : '');
   Object.assign(el.style, { left: L.left + 'px', top: L.top + 'px', width: L.pw + 'px', height: L.ph + 'px' });
   el.style.setProperty('--paper', p.paper || th.paper);
+  if (L.mode === 'side') el.dataset.layout = 'side';
   el.innerHTML =
     `<div class="pic" style="left:${L.picx}px;top:${L.picy}px;width:${L.picw}px;height:${L.pich}px;font-size:${L.fs * .78}px">${picHTML(p)}</div>` +
     `<div class="words" style="left:${L.wx}px;top:${L.wy}px;width:${L.ww}px;height:${L.wh}px;font-size:${L.fs * (p.big || 1)}px">${wordsHTML(p)}</div>` +
     borderSVG(L, p) + '<div class="shade"></div>';
+  // Sideways, the second picture has a place of its own beside the picture,
+  // instead of under the words.
+  const vig = el.querySelector('.words .vig');
+  if (L.vw && vig) {
+    const plate = document.createElement('div');
+    plate.className = 'plate';
+    Object.assign(plate.style, { left: L.vx + 'px', top: L.vy + 'px', width: L.vw + 'px', height: L.vh + 'px' });
+    plate.appendChild(vig);
+    el.querySelector('.words').after(plate);
+  }
   return el;
 }
 
-// Shrink the words a little if a long sentence does not fit, then give the
-// second picture whatever room is left (or leave it out if there is too little).
+// Shrink the words a little if a long sentence (or a long season's name,
+// which stays on one line) does not fit, then give the second picture
+// whatever room is left under them (or leave it out if there is too
+// little). Sideways, the second picture is not under the words.
 function fitWords(el) {
   const box = el.querySelector('.words'), txt = box.querySelector('.wtext'), vig = box.querySelector('.vig');
   if (vig) vig.style.display = 'none';
   let fs = parseFloat(box.style.fontSize);
-  while (txt.offsetHeight > box.clientHeight && fs > 13) {
+  if (el.dataset.layout === 'side') clearOfBoots(el, box, fs * .4);
+  const tooBig = () => txt.offsetHeight > box.clientHeight || Math.max(txt.offsetWidth, txt.scrollWidth) > box.clientWidth + 1;
+  while (tooBig() && fs > 13) {
     fs -= 1;
     box.style.fontSize = fs + 'px';
   }
+  // On the smallest screens a long season's name may still not fit on its
+  // line: then it may break onto two.
+  if (tooBig()) box.querySelectorAll('h1').forEach(h => { h.style.whiteSpace = 'normal'; });
   if (!vig) return;
   const gapPx = fs * .7, w = box.clientWidth;
   const h = Math.min(box.clientHeight - txt.offsetHeight - gapPx, w * 500 / 600);
-  if (h < Math.max(90, w * .38)) { vig.remove(); return; }
+  const least = Math.max(90, w * .38);
+  if (h < least) { vig.remove(); return; }
   Object.assign(vig.style, { display: '', height: h + 'px', marginTop: gapPx + 'px' });
+  // Boots in his corner keeps off the second picture's sheet of paper: some
+  // of his poses (asleep, or chalking a word on a board) reach into it. The
+  // picture gets a little smaller until he is clear, or is left out if it
+  // would have to be smaller than it may be.
+  const c = bootsBox(el);
+  if (!c) return;
+  const hit = () => {
+    // the 600 x 500 drawing, centred in its box; its paper is 3% inside it,
+    // and he keeps a few pixels away from it
+    const vh = vig.offsetHeight, dw = Math.min(vig.offsetWidth, vh * 1.2), dh = dw / 1.2, room = 4;
+    const x = box.offsetLeft + vig.offsetLeft + (vig.offsetWidth - dw) / 2, y = box.offsetTop + vig.offsetTop + (vh - dh) / 2;
+    return c.left < x + dw * .97 + room && c.right > x + dw * .03 - room && c.top < y + dh * .968 + room && c.bottom > y + dh * .032 - room;
+  };
+  for (let vh = h; hit();) {
+    if (vh <= least) { vig.remove(); return; }
+    vh = Math.max(least, vh - 4);
+    vig.style.height = vh + 'px';
+  }
+}
+
+// Sideways, the words share the bottom row with Boots, and a few of his
+// poses (asleep, or chalking a word on a board) are wider or taller than
+// the corner kept for him. Where he reaches into the words' box, the box
+// stops short of him: narrower beside him, or shorter above him, whichever
+// leaves the words more room.
+function clearOfBoots(el, box, gap) {
+  const c = bootsBox(el);
+  if (!c) return;
+  const x = box.offsetLeft, y = box.offsetTop, w = box.offsetWidth, h = box.offsetHeight;
+  if (c.left - gap >= x + w || c.right <= x || c.top - gap >= y + h || c.bottom <= y) return;
+  const cutW = x + w - (c.left - gap), cutH = y + h - (c.top - gap);
+  if ((w - cutW) * h >= w * (h - cutH)) box.style.width = Math.max(0, parseFloat(box.style.width) - cutW) + 'px';
+  else box.style.height = Math.max(0, parseFloat(box.style.height) - cutH) + 'px';
+}
+
+// The box around Boots as drawn in the corner, in the page's own pixels
+// (the border's drawing is the size of the page), or null if he is not there.
+function bootsBox(el) {
+  const cat = el.querySelector('.border .mboots .mb');
+  if (!cat) return null;
+  const b = cat.getBBox(), m = cat.getCTM();
+  if (!m || !b.width) return null;
+  const xs = [], ys = [];
+  for (const [x, y] of [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]) {
+    xs.push(m.a * x + m.c * y + m.e);
+    ys.push(m.b * x + m.d * y + m.f);
+  }
+  return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
 }
 
 /* =====================================================================
@@ -11912,6 +12084,115 @@ async function keepAwake() {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && wakeWanted) keepAwake();
 });
+
+/* =====================================================================
+   PRINTING · every page of this part, one to a sheet, upright: the
+   picture, the words, then the second picture, inside the page's border.
+   Ready for a print shop: each sheet is paper out to the bleed, and the
+   border sits inside the safe margin. The browser's own Print uses this
+   (beforeprint), and so does print/make-pdf.mjs, which draws each sheet
+   at 300 dpi.
+   ===================================================================== */
+
+// The printed page, in millimetres. This is the one thing to change for
+// another book size: width and height are the trimmed page; bleed is the
+// extra paper the print shop cuts off; safe keeps the border that far inside
+// the cut; gutter adds room on the bound edge (left of a right-hand page,
+// right of a left-hand one), if the print shop asks for it. The cover is a
+// right-hand page.
+const PRINT = { width: 210, height: 297, bleed: 3, safe: 5, gutter: 0 };
+const MM = 96 / 25.4;   // CSS pixels in a millimetre
+
+// The size of a sheet (trim and bleed, in mm) and the page's place on it.
+function printLayout() {
+  const sw = PRINT.width + 2 * PRINT.bleed, sh = PRINT.height + 2 * PRINT.bleed;
+  const inset = (PRINT.bleed + PRINT.safe) * MM, gutter = PRINT.gutter * MM;
+  const aw = sw * MM - 2 * inset - gutter, ah = sh * MM - 2 * inset;
+  return { sw, sh, inset, gutter, aw, L: stackLayout(aw, ah) };
+}
+
+// One sheet: the paper, out to the bleed, with page i on it, added to the book.
+function addPrintSheet(book, i, P) {
+  const p = PAGES[i];
+  const th = THEMES[p.theme] || THEMES.summer;
+  const sheet = document.createElement('div');
+  sheet.className = 'page sheet t-' + p.theme;
+  sheet.style.setProperty('--paper', p.paper || th.paper);
+  sheet.style.width = P.sw + 'mm';
+  sheet.style.height = P.sh + 'mm';
+  let L = Object.assign({}, P.L, {
+    top: P.inset,
+    left: P.inset + (i % 2 === 0 ? P.gutter : 0) + (P.aw - P.L.pw) / 2
+  });
+  const pg = buildPage(i, L);
+  sheet.appendChild(pg);
+  book.appendChild(sheet);
+  fitWords(pg);
+  // A story page with no second picture has room to spare: rather than the
+  // picture at the top and a few lines of words far below it, the picture
+  // and its words sit together, a little above the middle of the page.
+  if (!p.kind && !p.vig) {
+    const words = pg.querySelector('.wtext').offsetHeight;
+    const fs = parseFloat(pg.querySelector('.words').style.fontSize);
+    const spare = L.ph - 2 * (L.inR + L.pad) - L.pich - L.pad * .5 - words - fs * .4;
+    if (spare > 0) {
+      const top = L.picy + spare * .45;
+      L = Object.assign(L, { picy: top, wy: top + L.pich + L.pad * .5, wh: words + fs * .4 });
+      const centred = buildPage(i, L);
+      pg.replaceWith(centred);
+      fitWords(centred);
+    }
+  }
+  uniqueIds(sheet, i);
+  return sheet;
+}
+
+// Pictures name their own gradients and patterns (id="…"). With every page
+// in one document, two pages could use the same name for different things,
+// so each sheet's names get the sheet's number.
+function uniqueIds(sheet, n) {
+  const names = new Map();
+  sheet.querySelectorAll('[id]').forEach(el => { names.set(el.id, el.id + '-s' + n); el.id += '-s' + n; });
+  if (!names.size) return;
+  const swap = v => v.replace(/url\(\s*#([^)\s]+)\s*\)/g, (m, id) => names.has(id) ? `url(#${names.get(id)})` : m);
+  sheet.querySelectorAll('*').forEach(el => {
+    for (const a of [...el.attributes]) {
+      if (a.value.indexOf('#') < 0) continue;
+      if ((a.name === 'href' || a.name === 'xlink:href') && names.has(a.value.slice(1))) a.value = '#' + names.get(a.value.slice(1));
+      else if (a.value.indexOf('url(') >= 0) a.value = swap(a.value);
+    }
+    if (el.tagName.toLowerCase() === 'style') el.textContent = swap(el.textContent);
+  });
+}
+
+// Every page of the part (or only the screens listed), one to a sheet, in
+// #printbook, which only shows when printing.
+function buildPrintBook(only) {
+  dropPrintBook();
+  const P = printLayout();
+  let size = document.getElementById('printsize');
+  if (!size) {
+    size = document.createElement('style');
+    size.id = 'printsize';
+    document.head.appendChild(size);
+  }
+  size.textContent = `@page { size: ${P.sw}mm ${P.sh}mm; margin: 0; }`;
+  const book = document.createElement('div');
+  book.id = 'printbook';
+  document.body.insertBefore(book, document.getElementById('chrome'));
+  PAGES.forEach((p, i) => {
+    if (!only || only.includes(i)) addPrintSheet(book, i, P);
+  });
+  return book;
+}
+
+function dropPrintBook() {
+  const book = document.getElementById('printbook');
+  if (book) book.remove();
+}
+
+window.addEventListener('beforeprint', () => buildPrintBook());
+window.addEventListener('afterprint', dropPrintBook);
 
 let resizeTimer = null;
 window.addEventListener('resize', () => {

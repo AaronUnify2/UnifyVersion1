@@ -43,7 +43,10 @@ js3 = must(js3, 'Part Three: Meanwhile, Back on the Farm</h2>', 'Part Four: The 
 if (!js3.includes('a bedtime tale in seven parts · swipe')) js3 = must(js3, 'a bedtime tale in four parts · swipe', 'a bedtime tale in seven parts · swipe');
 js3 = must(js3, '<h1>End of Part Three</h1>', '<h1>End of Part Four</h1>');
 // The end page links on to Part Five, as Parts One and Two link to the next part.
-js3 = must(js3, '<h2>Next: Part Four</h2>', '<h2><a href="part-5.html" style="color:inherit;text-decoration-thickness:1px;text-underline-offset:5px">Next: Part Five, The Tale of the Three Kings</a></h2>');
+// Part Three's end page links on to Part Four now; an older copy said only
+// "Next: Part Four". Either way, it is the line this build replaces.
+const P3_NEXT = js3.includes("<h2><a href=\"part-4.html\" style=\"color:inherit;text-decoration-thickness:1px;text-underline-offset:5px\">Next: Part Four, The Road North</a></h2>") ? "<h2><a href=\"part-4.html\" style=\"color:inherit;text-decoration-thickness:1px;text-underline-offset:5px\">Next: Part Four, The Road North</a></h2>" : "<h2>Next: Part Four</h2>";
+js3 = must(js3, P3_NEXT, '<h2><a href="part-5.html" style="color:inherit;text-decoration-thickness:1px;text-underline-offset:5px">Next: Part Five, The Tale of the Three Kings</a></h2>');
 // The page number goes in the web address, but a preview inside a chat app has
 // no address of its own and refuses. That must never stop the page turning.
 js3 = must(js3, "  history.replaceState(null, '', '#' + i);", "  try { history.replaceState(null, '', '#' + i); } catch (e) { /* no address here (a preview): carry on */ }");

@@ -18,7 +18,7 @@ function devBorrowed7() {
   s += devPic7(470, 100, 336, 280, '0 0 600 500', p1Vig1(), 'p1Vig1');
   s += devPic7(826, 100, 420, 280, '0 0 1200 800', p1Scene35(), 'p1Scene35 (Part One, page 35)');
   // Part Five's kingdom map and golden chain
-  s += devPic7(1266, 100, 336, 280, '0 0 600 500', p5Vig21(), 'p5Vig21 (Part Five, page 21)');
+  s += devPic7(1266, 100, 336, 280, '0 0 600 500', vigSheet('The Golden Chain', 521, 30) + p5KingdomMap(4), 'p5KingdomMap(4) (Part Five, page 21)');
   // Part Four's places
   const yard = rct(0, 0, 1000, 800, 'url(#skyDay)', 0, 'none') + bareMountain(500, 560, 1100, 470) + rct(-10, 560, 1020, 260, '#8f8558', 0, 'none');
   s += devPic7(30, 440, 350, 280, '0 0 1000 800', yard + g('translate(490,690)', manorHouse({})) + g('translate(490,790)', manorGate({ sign: true })), 'manorHouse, manorGate');

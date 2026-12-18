@@ -485,15 +485,6 @@ function p5Vig3() {
 function p5Vig5() {
   return vigSheet('Everyone Wants the Store', 505, 30) + p5KingdomMap(1);
 }
-// The first golden chain map, kept as it was because Part Seven borrows it
-// (page 21 now uses dv5Vig21, below).
-function p5Vig21() {
-  return vigSheet('The Golden Chain', 521, 30) + p5KingdomMap(4);
-}
-// Beside page 26: the golden chain again, with the old lord's link mended.
-function p5Vig26() {
-  return vigSheet('The Chain Mended', 526, 30) + p5KingdomMap(5);
-}
 
 /* ---------- pages 12, 19 and 21, polished ----------
    The same growing map, with fewer names and bigger ones (24 or more), so
@@ -503,8 +494,9 @@ function p5Vig26() {
    page puts on its own. Page 21's golden chain is also bolder, with fewer
    wise neighbours, and one question and one answer on the move. */
 
-// The map at a stage (2 to 4), the same as p5KingdomMap draws it, but
-// without the names, and with page 21's bolder golden chain.
+// The map at a stage (2 to 5), the same as p5KingdomMap draws it, but
+// without the names, and with page 21's bolder golden chain (under page
+// 26's wash too, so the two pages match).
 function dv5MapBody(stage) {
   const at = n => stage === n;
   let s = `<clipPath id="dv5mapclip"><rect x="${P5M.x}" y="${P5M.y}" width="520" height="${f(800 * P5M.k)}"/></clipPath><g clip-path="url(#dv5mapclip)">`;
@@ -556,6 +548,7 @@ function dv5MapBody(stage) {
     s += p5MapTower(...p5M(...P5_TOWER), at(3));
   }
   if (stage >= 4) s += dv5MapGoldenChain();
+  if (stage === 5) s += dv5MapMended();
   return s + '</g>' + p5MapFrame();
 }
 
@@ -638,4 +631,55 @@ function dv5Vig21() {
   s += g('translate(66,466) scale(1.3) translate(-66,-466)', p5MapAsk([66, 466], [96, 466], 0)) + note(120, 474, 'questions go up', 24);
   s += g('translate(318,466) scale(1.3) translate(-318,-466)', p5MapAnswer([318, 466], [348, 466], 0)) + note(370, 474, 'answers come down', 24);
   return s;
+}
+
+// Page 26's mending, as p5MapMended draws it, but over page 21's new
+// chain: everything faded under a wash, and in colour only the old lord's
+// house, his two wise neighbours with the threads to the farms nearest
+// them (as on page 21), and the big chain from his house to the tower,
+// mended, glowing, with a sparkle.
+function dv5MapMended() {
+  const halls = P5_HALLS.concat(P5_HALLS2), [hmx, hmy, flag] = halls[P5_OLD_LORD];
+  const near = (x, y) => DV5_WISE.reduce((b, p) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(b[0] - x, b[1] - y) ? p : b);
+  const [hx, hy] = p5M(hmx, hmy), hall = [hx, hy - 10];
+  const [tx, ty] = p5M(...P5_TOWER), tower = [tx, ty - 22];
+  let s = rct(P5M.x, P5M.y, 520, f(800 * P5M.k), '#f7eed8', 0, 'none', { opacity: .72 });
+  for (const m of p5MapFarms()) {
+    const w = near(m.mx, m.my);
+    if (w[2] !== P5_OLD_LORD) continue;
+    const [wx, wy] = p5M(w[0], w[1]);
+    s += ln(m.x, m.y, wx, wy - 6, '#d4a22a', 1.3) + g(`translate(${f(m.x)},${f(m.y)}) rotate(${m.rot})`, rct(-8, -5.5, 16, 11, m.c, 1, SEPIA) + ln(-8, -2, 8, -2, SEPIA, .6) + ln(-8, 2, 8, 2, SEPIA, .6));
+  }
+  for (const [mx, my, i] of DV5_WISE) {
+    if (i !== P5_OLD_LORD) continue;
+    const w = p5M(mx, my);
+    s += p5MapLink([w[0], w[1] - 6], hall, 12, 13, 1.05) + circ(w[0], w[1] - 6, 12.5, '#fbf0c8', 2.2, '#b8860b') + p5MapHut(w[0], w[1], true, .9);
+  }
+  s += ln(hall[0], hall[1], tower[0], tower[1], '#ffe98a', 14, { opacity: .55, 'stroke-linecap': 'round' });
+  s += p5MapLink(hall, tower, 13, 22, 1.6);
+  s += p5MapHall(hx, hy, flag, true) + p5MapTower(tx, ty, true);
+  const mx = (hall[0] + tower[0]) / 2, my = (hall[1] + tower[1]) / 2;
+  s += star4(mx + 4, my - 4, 13, '#fff6c8') + star4(mx + 18, my - 18, 6, '#fff6c8') + star4(mx - 12, my + 10, 5, '#fff6c8');
+  return s;
+}
+// Beside page 26: the golden chain again, with the old lord's link mended,
+// over the same chain as page 21's.
+// Page 26's names and key, as p5MapMendedNames draws them (which Part
+// Seven still borrows, so it is left as it is), but at 24, so they read on
+// a phone.
+function dv5MapMendedNames() {
+  const halls = P5_HALLS.concat(P5_HALLS2), [hx, hy] = p5M(...halls[P5_OLD_LORD]), [tx, ty] = p5M(...P5_TOWER);
+  let s = p5MapLabel(tx - 18, ty - 34, 'the king', 24, 'end');
+  s += p5MapLabel(hx + 26, hy - 12, 'the old lord', 24, 'start');
+  // the key: a broken link, its two ends hanging apart, and the mended one
+  const dull = t => t.replace(/#e6b422/g, '#b9a27a').replace(/#b8860b/g, '#8f7a58');
+  s += dull(p5MapChain(40, 462, 68, 468, 1.3) + p5MapChain(84, 468, 112, 462, 1.3));
+  s += note(124, 473, 'too grand to ask', 24);
+  s += arrow(302, 466, 338, 466, 2.4);
+  s += ln(352, 465, 420, 465, '#ffe98a', 12, { opacity: .55, 'stroke-linecap': 'round' }) + p5MapChain(352, 465, 420, 465, 1.3) + star4(386, 454, 8, '#fff6c8');
+  s += note(434, 473, 'mended', 24);
+  return s;
+}
+function dv5Vig26() {
+  return vigSheet('The Chain Mended', 526, 30) + dv5MapBody(5) + dv5MapMendedNames();
 }

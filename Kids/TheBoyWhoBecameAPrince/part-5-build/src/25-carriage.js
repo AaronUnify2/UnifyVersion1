@@ -153,23 +153,30 @@ function tapClink1(c) {
   c.pop(P5_POLE1[0] - 40, f(P5_POLE1[2] - 20), 'clink… clink…', 26);
 }
 
-// Page 1, beside the words: Part Four's map of the north, with the three
-// troubles the prince put right marked one, two, three along the road, and
-// a dashed ring round them and the old house: all on the old lord's lands.
-// The house has a question mark: where is he?
-function p5Vig1() {
-  const RED = '#c0302a';
-  let s = northMap('All Close to the House', 501, { coach: .9 });
-  // the old lord's lands: a dashed ring round the three troubles and his house
-  s += pth('M165 372 C160 420 190 458 260 462 C340 468 420 462 466 446 C500 432 516 404 548 390 C568 380 574 350 572 310 C570 250 566 198 528 188 C490 180 446 186 430 214 C416 240 418 272 380 290 C330 306 250 296 200 316 C176 328 166 348 165 372Z', 'none', 3.4, SEPIA, { 'stroke-dasharray': '12 9', 'stroke-linecap': 'round' });
-  s += note(470, 136, 'the old lord’s', 24, 'middle', -12) + note(482, 162, 'lands', 24, 'middle', -12);
-  // the three troubles, ringed in red, one, two, three along the road
-  for (const [i, x, y, rx, ry] of [[1, 236, 350, 50, 40], [2, 322, 340, 40, 50], [3, 426, 344, 48, 32]]) {
-    s += ell(x, y, rx, ry, 'none', 3.2, RED);
-    s += circ(x - rx * .78, y - ry * .78, 13, RED, 2, SEPIA) + `<text x="${f(x - rx * .78)}" y="${f(y - ry * .78 + 6)}" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="18" fill="#fff8e6">${i}</text>`;
-  }
-  // and the house, with nobody home
-  s += circ(452, 262, 18, '#fff8e6', 2.6, RED) + `<text x="452" y="271" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="26" fill="${RED}">?</text>`;
+// Page 1, beside the words: a flag says who is home. The old lord's house
+// twice, as the evening comes on. On the left his green flag flies from the
+// pole on the middle gable, the windows are lit and smoke rises from a
+// chimney: the lord is at home. On the right the same house with a bare
+// pole and no lights: he is away. (In the big picture the pole is bare.)
+// True: a great house flew its lord's flag only when he was there, as the
+// royal flag still does over a palace.
+function dv5Vig1() {
+  let s = vigSheet('A Flag Says Who Is Home', 501, 30);
+  const W = 258, top = 88, H = 236, foot = top + H - 20, k = .38;
+  [[30, true, ['flag up:', 'the lord is home']], [312, false, ['bare pole:', 'he is away']]].forEach(([x0, home, words], i) => {
+    const cx = x0 + W / 2;
+    let p = rct(x0, top, W, H, home ? '#f1dcb4' : '#d6dde6', 0, 'none');
+    // a faint evening star or two over the empty house; a warm sky over
+    // the one with its lord at home
+    if (!home) p += star4(x0 + 40, top + 34, 5, '#fff6c8') + star4(x0 + 214, top + 56, 4, '#fff6c8');
+    p += rct(x0, foot - 4, W, top + H - foot + 4, '#a9c27a', 0, 'none') + ln(x0, foot - 4, x0 + W, foot - 4, SEPIA, 1.6);
+    // smoke from the chimney, when someone is at home to light the fire
+    if (home) for (const [dx, dy, r] of [[98, 180, 6], [103, 192, 8], [99, 206, 10], [108, 220, 12]]) p += circ(cx + dx, foot - dy, r, '#e2ddd3', 1.2, '#b5ada0', { opacity: .92 });
+    p += g(`translate(${cx},${foot}) scale(${k})`, manorHouse({ lit: home, flag: home }));
+    s += `<clipPath id="dv1p${i}"><rect x="${x0}" y="${top}" width="${W}" height="${H}" rx="12"/></clipPath>` + g('', p, { 'clip-path': `url(#dv1p${i})` }) + rct(x0, top, W, H, 'none', 2.4, SEPIA, { rx: 12 });
+    s += note(cx, top + H + 34, words[0], 28, 'middle') + note(cx, top + H + 62, words[1], 26, 'middle');
+  });
+  s += note(300, 432, 'A great house flew its lord’s flag', 24, 'middle') + note(300, 460, 'only when he was at home.', 24, 'middle');
   return s;
 }
 

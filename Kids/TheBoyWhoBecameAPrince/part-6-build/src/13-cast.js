@@ -69,12 +69,22 @@ function princeBelt6(G) {
 // blue waistcoat and the crimson breeches. No cape, no coat.
 const PRINCE_WORK6 = Object.assign({}, PRINCE, { coat: false, back: null, front: princeBelt6, rolled: true, cuffs6: true });
 
-// A rolled-up sleeve: a fat roll of shirt at the elbow, over the bare forearm.
+// His forearms, a little warmer than his face from working outdoors, and
+// the rolled sleeve: a clear band of shirt at the elbow, a shade darker
+// than the sleeve, with the fold of the roll on it.
+const FOREARM6 = '#eebb8c', CUFF6 = '#e6d8b8';
 function cuff6(sp, e, h) {
-  const w = sp.H * .06, a = Math.atan2(h[1] - e[1], h[0] - e[0]), L = w * .5;
+  const w = sp.H * .06, a = Math.atan2(h[1] - e[1], h[0] - e[0]), L = w * .7;
   const x1 = e[0] + Math.cos(a) * L, y1 = e[1] + Math.sin(a) * L;
-  const nx = -Math.sin(a) * w * .62, ny = Math.cos(a) * w * .62, mx = (e[0] + x1) / 2, my = (e[1] + y1) / 2;
-  return limb(`M${f(e[0])} ${f(e[1])} L${f(x1)} ${f(y1)}`, w * 1.32, sp.shirt) + ln(mx - nx, my - ny, mx + nx, my + ny, '#c9b996', 1.4);
+  const nx = -Math.sin(a) * w * .66, ny = Math.cos(a) * w * .66;
+  let s = limb(`M${f(e[0])} ${f(e[1])} L${f(x1)} ${f(y1)}`, w * 1.42, CUFF6);
+  for (const t of [.38, .72]) { const mx = e[0] + Math.cos(a) * L * t, my = e[1] + Math.sin(a) * L * t; s += ln(mx - nx, my - ny, mx + nx, my + ny, '#b8a67e', 1.6); }
+  return s;
+}
+// The bare forearm and hand, drawn again over person()'s, warmer.
+function forearm6(sp, e, h) {
+  const w = sp.H * .06;
+  return limb(`M${f(e[0])} ${f(e[1])} L${f(h[0])} ${f(h[1])}`, w, FOREARM6) + circ(h[0], h[1], w * .62, sp.skin, 2.2);
 }
 // A worker: person() with the tools in the hands. o.tool(hands) draws the
 // tool, given the hands { L: [x, y], R: [x, y] }; it goes behind the
@@ -84,7 +94,7 @@ function worker6(sp, o = {}) {
   const at = { L: armAt6(sp, arms.L, -1), R: armAt6(sp, arms.R, 1) };
   const hands = { L: at.L[1], R: at.R[1] };
   let s = person(sp, Object.assign({}, o, { between: (o.between || '') + (o.tool ? o.tool(hands, at) : '') }));
-  if (sp.cuffs6) for (const k of ['L', 'R']) if (o.noFore !== k) s += cuff6(sp, at[k][0], at[k][1]);
+  if (sp.cuffs6) for (const k of ['L', 'R']) if (o.noFore !== k) s += forearm6(sp, at[k][0], at[k][1]) + cuff6(sp, at[k][0], at[k][1]);
   return s;
 }
 
@@ -160,8 +170,8 @@ function princeKneel6(spread, face) {
   }
   // the far arm steadies the sapling
   const far = spread ? [[40, -80], [66, -54], [90, -26]] : [[40, -80], [58, -50], [80, -36]];
-  s += limb(`M${far[0]} L${far[1]}`, 12, sp.shirt) + limb(`M${far[1]} L${far[2]}`, 10.5, sp.skin) + circ(far[2][0], far[2][1], 7.5, sp.skin, 2.2);
-  s += cuffAt6(far[1], far[2], 12, sp.shirt);
+  s += limb(`M${far[0]} L${far[1]}`, 12, sp.shirt) + limb(`M${far[1]} L${far[2]}`, 10.5, FOREARM6) + circ(far[2][0], far[2][1], 7.5, sp.skin, 2.2);
+  s += cuffAt6(far[1], far[2], 12);
   // the body, leaning forward, with the belt
   s += pth('M-16 -63 Q8 -86 38 -94 Q52 -86 58 -60 Q30 -40 4 -29 Q-16 -36 -16 -63Z', sp.vest, 2.5);
   s += pth('M-12 -40 Q14 -42 40 -54 L44 -48 Q18 -34 -8 -32Z', '#5a3a22', 1.4) + rct(10, -46, 7, 9, GOLD, 1, INK, { rx: 1.5, transform: 'rotate(-22 13 -41)' });
@@ -169,15 +179,18 @@ function princeKneel6(spread, face) {
   for (let i = 0; i < 3; i++) s += circ(18 + i * 10, -58 + i * 6, 2.2, GOLD, 1);
   s += limb('M50 -84 L60 -92', 12, sp.skin);
   // the near arm firms the soil
-  s += limb('M48 -78 L66 -46', 12, sp.shirt) + limb('M66 -46 L70 -14', 10.5, sp.skin) + circ(70, -13, 7.5, sp.skin, 2.2);
-  s += cuffAt6([66, -46], [70, -14], 12, sp.shirt);
+  s += limb('M48 -78 L66 -46', 12, sp.shirt) + limb('M66 -46 L70 -14', 10.5, FOREARM6) + circ(70, -13, 7.5, sp.skin, 2.2);
+  s += cuffAt6([66, -46], [70, -14], 12);
   s += g('rotate(14 70 -78)', head(sp, 66, -100, sp.headR / k, face || { eyes: 'down', mouth: 'smile' }));
   return g(`scale(${f(k)})`, s);
 }
-// A rolled sleeve on an arm drawn by hand: from elbow e towards hand h.
-function cuffAt6(e, h, w, col) {
-  const a = Math.atan2(h[1] - e[1], h[0] - e[0]), L = w * .5;
-  return limb(`M${f(e[0])} ${f(e[1])} L${f(e[0] + Math.cos(a) * L)} ${f(e[1] + Math.sin(a) * L)}`, w * 1.3, col);
+// A rolled sleeve on an arm drawn by hand: from elbow e towards hand h, w
+// the width of the sleeve.
+function cuffAt6(e, h, w) {
+  const a = Math.atan2(h[1] - e[1], h[0] - e[0]), L = w * .7, nx = -Math.sin(a) * w * .66, ny = Math.cos(a) * w * .66;
+  let s = limb(`M${f(e[0])} ${f(e[1])} L${f(e[0] + Math.cos(a) * L)} ${f(e[1] + Math.sin(a) * L)}`, w * 1.42, CUFF6);
+  for (const t of [.38, .72]) { const mx = e[0] + Math.cos(a) * L * t, my = e[1] + Math.sin(a) * L * t; s += ln(mx - nx, my - ny, mx + nx, my + ny, '#b8a67e', 1.2); }
+  return s;
 }
 
 /* ---------- the princess kneeling ---------- */

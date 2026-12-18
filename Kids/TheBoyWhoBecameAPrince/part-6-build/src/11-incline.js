@@ -335,24 +335,32 @@ function cart6(P, side, s, full) {
 // o.ground: the colour of the bed under the tracks (or none)
 // o.from: the first metre of track to draw (for a view of just the top)
 // o.turn: how far round the wheel is turned (radians), for a tap
+// While it is being built (page 2): o.railsTo, o.sleepersTo (how far up
+// the rails and the cross-pieces are laid) and o.head: 'trestles' (only
+// the trestles stand; no drum, wheel or rope yet).
+// For taps: o.wrapWheel(svg) wraps the wheel; o.wheelFrames: the wheel
+// drawn that many times, a little further round each time, each in a
+// <g class="wheelfN">, for a tap to step through; o.wrapCart(side, svg, s)
+// wraps each cart (and can add a rider).
 function inclineModel6(P, L, o = {}) {
   const T = INC6.tracks, g0 = INC6.gauge, from = o.from || 0, D = drumAt6(L);
   const carts = o.carts || [L * .5 - .9, L * .5 + .9];
+  const railsTo = o.railsTo === undefined ? L : o.railsTo, sleepersTo = o.sleepersTo === undefined ? L : o.sleepersTo, built = o.head !== 'trestles';
   let s = '';
   // the bed of trodden earth the tracks lie on
   if (o.ground !== 'none') s += poly6(P, [slopePt6(-2.5, from), slopePt6(2.5, from), slopePt6(2.5, L + .4), slopePt6(-2.5, L + .4)], o.ground || TRACK6.bed, ink6(P, slopePt6(0, L)) * .6, TRACK6.bedEdge);
   // the cross-pieces, far ones first
   const sleepers = [];
-  for (let k = Math.ceil(from / INC6.sleeperGap); k * INC6.sleeperGap <= L; k++) sleepers.push(k * INC6.sleeperGap);
+  for (let k = Math.ceil(from / INC6.sleeperGap); k * INC6.sleeperGap <= Math.min(L, sleepersTo); k++) sleepers.push(k * INC6.sleeperGap);
   sleepers.sort((a, b) => P(slopePt6(0, b))[2] - P(slopePt6(0, a))[2]);
   const A = SLOPE6.along, O = SLOPE6.out, C = [1, 0, 0];
   for (const ss of sleepers) s += box6(P, slopePt6(0, ss, .07), [A, C, O], [.13, 2.25, .07], '#9a7446', { top: '#b8925a', dark: '#7a5a34' });
   // the rollers the rope runs on, between the rails
-  for (const ss of sleepers) if (Math.round(ss / INC6.sleeperGap) % 3 === 1 && ss < L - 2) for (const X of T) s += cyl6(P, slopePt6(X - .22, ss, .2), slopePt6(X + .22, ss, .2), .07, '#c49a62', { rings: false, noShine: true });
+  for (const ss of sleepers) if (Math.round(ss / INC6.sleeperGap) % 3 === 1 && ss < L - 2 && ss < railsTo) for (const X of T) s += cyl6(P, slopePt6(X - .22, ss, .2), slopePt6(X + .22, ss, .2), .07, '#c49a62', { rings: false, noShine: true });
   // the rails, the far track first
   const order = T.slice().sort((a, b) => Math.abs(P.eye[0] - b) - Math.abs(P.eye[0] - a));
   for (const X of order) for (const dx of [-g0, g0].sort((a, b) => Math.abs(P.eye[0] - X - b) - Math.abs(P.eye[0] - X - a))) {
-    s += box6(P, slopePt6(X + dx, (from + L) / 2, .24), [A, C, O], [(L - from) / 2, .1, .1], '#a8783e', { top: '#c89a5a', dark: '#7a5230' });
+    if (railsTo > from) s += box6(P, slopePt6(X + dx, (from + railsTo) / 2, .24), [A, C, O], [(railsTo - from) / 2, .1, .1], '#a8783e', { top: '#c89a5a', dark: '#7a5230' });
   }
   // the ropes: from the top of the drum down the left track, and from under
   // it down the right track, lying on the rollers, to each cart
@@ -366,20 +374,24 @@ function inclineModel6(P, L, o = {}) {
   // the carts, far ones first
   const cartList = [0, 1].map(side => [side, carts[side], P(slopePt6(T[side], carts[side]))[2]]).sort((a, b) => b[2] - a[2]);
   const behind = P.eye[2] > D[2];
-  if (behind) s += legs.join('');
-  for (const [side, cs] of cartList) if (cs >= from - 1 && cs <= L) s += cart6(P, side, cs, o.full === (side ? 'R' : 'L'));
+  if (behind && built) s += legs.join('');
+  for (const [side, cs] of cartList) if (cs >= from - 1 && cs <= L) { const c = cart6(P, side, cs, o.full === (side ? 'R' : 'L')); s += o.wrapCart ? o.wrapCart(side, c, cs) : c; }
   // the head: the far trestle, the drum and its rope, the near trestle, the
   // teeth and the pawl, then the wheel
   const [tl, tr] = INC6.trestleX.slice().sort((a, b) => Math.abs(P.eye[0] - b) - Math.abs(P.eye[0] - a));
   const wheelNear = Math.sign(P.eye[0]) === Math.sign(INC6.wheelX);
   s += trestle6(P, tl, D, L);
-  if (!wheelNear) s += windingWheel6(P, D, o) + ratchet6(P, D);
+  if (!built) return s + trestle6(P, tr, D, L);
+  let wheel = windingWheel6(P, D, o);
+  if (o.wheelFrames) { wheel = ''; for (let i = 0; i < o.wheelFrames; i++) wheel += `<g class="wheelf${i}">${windingWheel6(P, D, { turn: (o.turn || 0) + i * Math.PI / 4 / o.wheelFrames })}</g>`; }
+  if (o.wrapWheel) wheel = o.wrapWheel(wheel);
+  if (!wheelNear) s += wheel + ratchet6(P, D);
   s += cyl6(P, [INC6.trestleX[0] - .2, D[1], D[2]], [INC6.wheelX + Math.sign(INC6.wheelX) * .12, D[1], D[2]], .1, '#5a3a1e', { rings: false, noShine: true });
   s += cyl6(P, [-INC6.drumHalf, D[1], D[2]], [INC6.drumHalf, D[1], D[2]], INC6.drumR, '#a8783e', { end: '#d9b47c' });
   s += drumCoil6(P, D, .07);
   if (!behind) s += legs.join('');
   s += trestle6(P, tr, D, L);
-  if (wheelNear) s += ratchet6(P, D) + windingWheel6(P, D, o);
+  if (wheelNear) s += ratchet6(P, D) + wheel;
   return s;
 }
 

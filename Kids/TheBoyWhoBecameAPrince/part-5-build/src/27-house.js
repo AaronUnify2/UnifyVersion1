@@ -112,11 +112,60 @@ function tapFlip24(c) {
   c.pop(P5_SIGN24.x, P5_SIGN24.y - 74, 'flop!', 34, 2700);
 }
 
-// Page 24, beside the words: the map of the north from page 1. Boots's paw
-// prints have come all the way to the old house, where he sits waiting, and
-// the carriage's dotted road has come to meet them.
-function p5Vig24() {
-  return northMap('Journey’s End', 524, { coach: .9, boots: 1, showBoots: false }) + g('translate(540,320) scale(.3)', bootsCat('sit', { eyes: 'bright', boots: true }));
+// Page 24, beside the words: what Boots's chalk is. A stick of chalk, and
+// a close look at it: tiny chalky plates. Below, where they came from: a
+// warm sea long ago, full of tiny one-celled plants whose plates sank and
+// built up on the sea floor, layer on layer; and later, when the land rose,
+// white chalk cliffs.
+function dv5Vig24() {
+  let s = vigSheet('Chalk Came from the Sea', 524, 30);
+  // one tiny plant, as a ball of oval chalky plates, radius r
+  const ball = (x, y, r, rot = 0) => {
+    let b = circ(0, 0, r, '#f3f1ea', 1.2, '#7d8a92');
+    for (let i = 0; i < 9; i++) b += g(`rotate(${i * 40 + rot}) translate(${f(r * .78)},0) rotate(90)`, ell(0, 0, r * .36, r * .24, '#fbfaf5', 1, '#7d8a92') + ell(0, 0, r * .14, r * .08, 'none', .8, '#9aa6ad'));
+    for (const [dx, dy] of [[-.3, -.25], [.32, -.1], [-.05, .32]]) b += g(`translate(${f(r * dx)},${f(r * dy)}) rotate(${rot + dx * 90})`, ell(0, 0, r * .34, r * .23, '#fbfaf5', 1, '#7d8a92') + ell(0, 0, r * .13, r * .07, 'none', .8, '#9aa6ad'));
+    return g(`translate(${x},${y})`, b);
+  };
+  const plate = (x, y, w, rot) => g(`translate(${x},${y}) rotate(${rot})`, ell(0, 0, w, w * .66, '#fbfaf5', 1, '#7d8a92') + ell(0, 0, w * .4, w * .22, 'none', .8, '#9aa6ad'));
+
+  // the stick of chalk, and a line of dust where it has drawn
+  s += g('translate(118,168) rotate(-18)', rct(-72, -15, 138, 30, '#f7f5ee', 2.2, SEPIA, { rx: 6 }) + rct(-72, 5, 138, 10, '#e2ddd0', 0, 'none', { rx: 4 }) + pth('M66 -15 Q78 0 66 15', '#efece3', 2.2, SEPIA));
+  s += note(110, 226, 'chalk', 26, 'middle');
+  // the close look: a lens, with lines back to the end of the stick
+  const LX = 300, LY = 168, LR = 66;
+  s += pth(`M182 150 L${LX - 20} ${LY - LR + 3} M182 160 L${LX - 22} ${LY + LR - 2}`, 'none', 1.4, SEPIA, { 'stroke-dasharray': '4 4' });
+  let close = rct(-LR, -LR, LR * 2, LR * 2, '#e6e2d6', 0, 'none');
+  for (const [x, y, w, r] of [[-40, 30, 8, 20], [30, 44, 7, -30], [-10, -48, 7, 60], [50, -10, 8, 10], [-52, -14, 6, -50], [8, 8, 6, 80], [20, -30, 6, 30]]) close += plate(x, y, w, r);
+  close += ball(-24, -14, 26, 5) + ball(30, 18, 22, 22) + ball(-14, 44, 14, 12) + ball(40, -38, 13, 30);
+  s += `<clipPath id="lens24"><circle cx="${LX}" cy="${LY}" r="${LR}"/></clipPath>` + g('', g(`translate(${LX},${LY})`, close), { 'clip-path': 'url(#lens24)' });
+  s += circ(LX, LY, LR, 'none', 6, '#8a6a3c') + circ(LX, LY, LR + 3, 'none', 1.6, SEPIA) + circ(LX, LY, LR - 3, 'none', 1.4, SEPIA);
+  s += note(386, 140, 'close up:', 24) + note(386, 168, 'chalky plates', 24) + note(386, 196, 'of tiny sea plants', 24);
+
+  // long ago: a warm sea, the tiny plants floating near the top, their
+  // plates sinking, layer on layer on the sea floor
+  const top = 276, bot = 420;
+  let sea = rct(30, top, 254, bot - top, '#d9ecf5', 0, 'none') + circ(254, top + 18, 13, '#f6c945', 1.6, SEPIA);
+  sea += pth(`M30 ${top + 34} q16 -7 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 L284 ${bot} L30 ${bot}Z`, '#7fb4c9', 1.8, '#3f6f86');
+  for (const [x, y, r] of [[52, 322, 7], [90, 314, 6], [128, 326, 7], [168, 316, 6], [208, 326, 7], [246, 316, 6], [74, 342, 5], [190, 342, 5]]) sea += ball(x, y, r, x);
+  for (const [x, y] of [[70, 356], [110, 350], [150, 362], [196, 354], [236, 346], [92, 368], [176, 370], [226, 366], [254, 360]]) sea += plate(x, y, 2.6, x);
+  for (const x of [118, 214]) sea += arrow(x, 340, x, 362, 1.6);
+  [['#f4f1e6', 380], ['#e9e4d4', 393], ['#f4f1e6', 406]].forEach(([c, y]) => { sea += rct(30, y, 254, bot - y, c, 0, 'none') + ln(30, y, 284, y, '#a89c80', 1); });
+  s += `<clipPath id="sea24"><rect x="30" y="${top}" width="254" height="${bot - top}" rx="12"/></clipPath>` + g('', sea, { 'clip-path': 'url(#sea24)' }) + rct(30, top, 254, bot - top, 'none', 2.4, SEPIA, { rx: 12 });
+  s += haloNote(64, 410, 'layer on layer', 24);
+  s += note(157, 264, 'a warm sea, long ago', 24, 'middle');
+  // then: the land rose, and the old sea floor is a white chalk cliff
+  let cliff = rct(316, top, 254, bot - top, '#d9ecf5', 0, 'none');
+  cliff += pth(`M316 ${bot} L316 300 Q380 292 452 302 L462 340 L456 380 L470 ${bot}Z`, '#f6f4ec', 2, '#a89c80');
+  for (const y of [318, 334, 350, 366, 382, 398]) cliff += pth(`M316 ${y} Q390 ${y - 4} ${458 + (y % 3)} ${y}`, 'none', 1, '#cfc7b4');
+  for (const [x, y] of [[340, 342], [372, 341], [404, 343], [436, 344], [356, 374], [392, 373], [428, 375]]) cliff += ell(x, y, 5, 2.4, '#4d555b', 0, 'none');
+  cliff += pth('M316 302 Q380 292 452 302 L452 296 Q380 284 316 294Z', '#7fa65a', 1.6, '#4f6e36');
+  cliff += pth(`M462 ${bot - 22} q14 -6 28 0 t28 0 t28 0 t28 0 L570 ${bot} L462 ${bot}Z`, '#7fb4c9', 1.6, '#3f6f86');
+  s += `<clipPath id="cliff24"><rect x="316" y="${top}" width="254" height="${bot - top}" rx="12"/></clipPath>` + g('', cliff, { 'clip-path': 'url(#cliff24)' }) + rct(316, top, 254, bot - top, 'none', 2.4, SEPIA, { rx: 12 });
+  s += note(516, 322, 'white', 24, 'middle') + note(516, 348, 'cliffs', 24, 'middle');
+  s += note(443, 264, 'later, the land rose', 24, 'middle');
+  s += arrow(288, 348, 312, 348, 2.6);
+  s += note(300, 452, 'Chalk is tiny chalky plates from', 24, 'middle') + note(300, 476, 'a warm sea, long, long ago.', 24, 'middle');
+  return s;
 }
 
 /* ---------- page 25 ---------- */
@@ -212,39 +261,65 @@ function tapHic25(c) {
   c.pop(P5_BOOTS25.x - 30, P5_BOOTS25.y - 300, 'pat, pat…', 32);
 }
 
-// A round picture in a gold ring, as Part Four draws them; drawing in its
-// own coordinates, with (0,0) at the middle.
-function p5Round(cx, cy, R, id, inner) {
-  return g(`translate(${cx},${cy})`, `<clipPath id="${id}"><circle cx="0" cy="0" r="${R}"/></clipPath><g clip-path="url(#${id})">${inner}</g>` + circ(0, 0, R + 5, 'none', 11, GOLD) + circ(0, 0, R + 11, 'none', 2, INK) + circ(0, 0, R - 1, 'none', 2, INK));
+// Page 25, beside the words: how the house's old lock works. On the left,
+// the lock cut open from the side: the key in it, and the ward, a fixed
+// iron plate that sits in the notch cut in the key's bit, so the right key
+// can turn past it. On the right, the lock from the front: the key turns,
+// its bit slips past the ward, and its end pushes the bolt across.
+const DV5_IRON = '#4f555d', DV5_STEEL = '#8d959e', DV5_WARD = '#9c6b3a';
+// A key's bit, seen from the front, pointing along +x from the shank (r0)
+// to len, h wide, with a notch cut right through it between n0 and n1,
+// joined by a thin web along one edge.
+function dv5KeyBit(r0, len, h, n0, n1) {
+  const w = h / 2, web = 5;
+  return pth(`M${r0} ${-w} L${n0} ${-w} L${n0} ${w - web} L${n1} ${w - web} L${n1} ${-w} L${len} ${-w} L${len} ${w} L${r0} ${w}Z`, DV5_IRON, 2.4, INK) +
+    ln(r0 + 2, -w + 3, n0 - 2, -w + 3, DV5_STEEL, 1.6) + ln(n1 + 2, -w + 3, len - 3, -w + 3, DV5_STEEL, 1.6);
 }
-// Page 25, beside the words: what the ogre did. The ogre at the top, and
-// arrows down from him to three round pictures: the old lord running away
-// from his house (Part Four's own, from its page 22); the mountain cut bare,
-// with an axe left in a stump; and a great heap of boards with the price
-// board that sold them so cheap.
-function p5Vig25() {
-  const R = 72, y = 306, xs = [112, 300, 488];
-  let s = vigSheet('What the Ogre Did', 525, 30);
-  s += g('translate(300,152) scale(.46)', ogreHead({ eyes: 'smug', mouth: 'smirk' }));
-  // an arrow from him down to each picture, ending at its gold ring
-  for (const x of xs) {
-    const k = Math.sign(x - 300), a = k ? -Math.PI / 2 - k * .72 : -Math.PI / 2, r = R + 20;
-    s += arrow(300 + k * 46, k ? 182 : 200, x + Math.cos(a) * r, y + Math.sin(a) * r, 2.4);
-  }
-  // 1: he chased the old lord away
-  s += g(`translate(${xs[0]},${y}) scale(${f(R / 150)})`, ranAway422(0, 0, 150)) + p5Round(xs[0], y, R, 'ran25', '');
-  // 2: he cut down the mountain
-  let cut = rct(-R, -R, R * 2, R * 2, '#cfe6f2', 0, 'none') + bareMountain(2, 16, 190, 82);
-  cut += pth(`M${-R} 12 C-30 4 30 10 ${R} 6 L${R} ${R} L${-R} ${R}Z`, '#c9ab78', 2, '#8a6a3c');
-  for (const [x, yy, w] of [[-48, 28, 9], [-14, 22, 7], [22, 30, 9], [54, 24, 7], [-30, 48, 11], [40, 52, 12]]) cut += stump(x, yy, w);
-  cut += g('translate(4,56) rotate(24) scale(.42)', ln(0, 4, 0, -92, INK, 11) + ln(0, 4, 0, -92, '#a87a4a', 7) + pth('M-8 2 L-10 -22 L10 -22 L26 -28 C32 -14 32 4 24 14 L10 0Z', 'url(#steel)', 2.4)) + stump(4, 62, 16);
-  s += p5Round(xs[1], y, R, 'cut25', cut);
-  // 3: he sold the timber cheap
-  let heap = rct(-R, -R, R * 2, R * 2, '#cfe6f2', 0, 'none') + rct(-R, 30, R * 2, R, '#d9c79a', 1.6, SEPIA);
-  heap += boardHeap(-60, 60, 120, 8, 11, 2501) + g('translate(12,-46) rotate(4) scale(.4)', priceBoard(0, 0, 190, ['a whole pile,', 'one coin!'], 70, 0, 24, true));
-  s += p5Round(xs[2], y, R, 'heap25', heap);
-  // and what each one was
-  [['chased the', 'old lord away'], ['cut down', 'the mountain'], ['sold the', 'timber cheap']].forEach(([a, b], i) => { s += note(xs[i], y + R + 40, a, 24, 'middle') + note(xs[i], y + R + 66, b, 24, 'middle'); });
+// The ward, seen from the front: a curved plate round the key's pivot,
+// radius r, from angle a0 to a1 (degrees).
+function dv5Ward(cx, cy, r, a0, a1, sw = 9) {
+  const p = a => [f(cx + r * Math.cos(a * Math.PI / 180)), f(cy + r * Math.sin(a * Math.PI / 180))];
+  const [x0, y0] = p(a0), [x1, y1] = p(a1), d = `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`;
+  return pth(d, 'none', sw + 3, INK, { 'stroke-linecap': 'round' }) + pth(d, 'none', sw - 1, DV5_WARD, { 'stroke-linecap': 'round' });
+}
+// An iron lock case cut open, light inside.
+function dv5LockCase(x, y, w, h) {
+  let s = rct(x, y, w, h, DV5_IRON, 2.6, INK, { rx: 10 }) + rct(x + 11, y + 11, w - 22, h - 22, '#e7e3d8', 1.6, INK, { rx: 4 });
+  for (const [cx, cy] of [[x + 6, y + 6], [x + w - 6, y + 6], [x + 6, y + h - 6], [x + w - 6, y + h - 6]]) s += circ(cx, cy, 2.6, DV5_STEEL, 1, INK);
+  return s;
+}
+function dv5Vig25() {
+  let s = vigSheet('How an Old Lock Works', 525, 30);
+  let d = '';
+  // 1: from the side. The key goes in through the keyhole; its bit has a
+  // notch, and the ward, fixed to the lock, sits in it
+  d += dv5LockCase(120, 152, 168, 178) + rct(117, 226, 18, 22, '#e7e3d8', 0, 'none');
+  d += ln(117, 226, 131, 226, INK, 2) + ln(117, 248, 131, 248, INK, 2);
+  d += rct(244, 282, 12, 37, DV5_WARD, 2.2, INK);
+  d += ln(84, 237, 268, 237, INK, 16) + ln(84, 237, 268, 237, DV5_IRON, 11) + ln(90, 234, 262, 234, DV5_STEEL, 2.2);
+  d += pth('M224 243 L266 243 L266 304 L256 304 L256 278 L244 278 L244 304 L224 304Z', DV5_IRON, 2.4, INK) + ln(228, 248, 228, 298, DV5_STEEL, 1.6);
+  d += ell(62, 237, 20, 26, 'none', 12, INK) + ell(62, 237, 20, 26, 'none', 7, DV5_IRON) + ell(62, 237, 20, 26, 'none', 1.6, DV5_STEEL, { 'stroke-dasharray': '10 30' });
+  d += pth('M54 262 C48 282 40 290 36 304 M62 263 C64 282 70 292 66 306', 'none', 5, '#b5342a', { 'stroke-linecap': 'round' });
+  d += pth('M150 186 l10 12 l22 -30', 'none', 5, '#3f7a3a', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  d += note(158, 104, 'only the right notch', 24, 'middle') + note(158, 130, 'slips past the ward', 24, 'middle');
+  d += note(118, 372, 'the ward', 24) + ln(208, 366, 244, 320, SEPIA, 1.4);
+  // 2: from the front. The key turns, the ward slipping through its bit's
+  // notch, and the end of the bit pushes the bolt across
+  const P = [392, 282], A = -55, L = 58, rad = A * Math.PI / 180;
+  // the leading corner of the bit's end, where it meets the bolt's stump
+  const lead = [P[0] + L * Math.cos(rad) - 11 * Math.sin(rad), P[1] + L * Math.sin(rad) + 11 * Math.cos(rad)];
+  d += dv5LockCase(316, 152, 216, 178);
+  d += rct(358, 192, 208, 22, '#9aa1a8', 2.4, INK, { rx: 3 }) + ln(362, 197, 560, 197, '#c4c9ce', 2);
+  d += rct(f(lead[0] + 1), 214, 14, f(lead[1] - 210), '#9aa1a8', 2.2, INK);
+  d += rct(484, 186, 16, 34, '#6d747c', 2, INK, { rx: 2 });
+  d += dv5Ward(P[0], P[1], 32, 196, 344);
+  d += g(`translate(${P[0]},${P[1]}) rotate(${A})`, dv5KeyBit(8, L, 22, 26, 38));
+  d += circ(P[0], P[1], 11, DV5_IRON, 2.4, INK) + circ(P[0] - 3, P[1] - 3, 3, DV5_STEEL, 0, 'none');
+  d += arcArrow(P[0], P[1], 50, 140, 214, 2.8);
+  d += note(450, 104, 'the bolt slides', 24, 'middle') + arrow(470, 136, 548, 136, 2.8);
+  d += note(356, 372, 'the key turns', 24) + ln(376, 352, P[0] - 44, P[1] + 30, SEPIA, 1.4);
+  s += g('translate(0,12)', d);
+  s += note(300, 446, 'Only a key cut to fit the ward', 24, 'middle') + note(300, 472, 'can turn and slide the bolt.', 24, 'middle');
   return s;
 }
 
@@ -404,5 +479,71 @@ function p5Vig27() {
   // what each one is
   s += note(cx, 400, 'what he dreamed of:', 22, 'middle') + note(cx, 428, 'a little farm', 22, 'middle');
   s += note(435, 400, 'what he was given:', 22, 'middle') + note(435, 428, 'this house, and', 22, 'middle') + note(435, 454, 'the mountain too', 22, 'middle');
+  return s;
+}
+
+// Page 27, beside the words: a deal for land, made the old way and drawn
+// as the tapestry would weave it. The prince kneels and puts his joined
+// hands between the king's two hands, and promises to care for the lands;
+// at their feet, on a cloth, is what the king gives: a square of turf with
+// a twig standing in it, for the land, and the big iron key, for the house.
+// The princess and Boots watch: they are the witnesses.
+// (The picture it replaced, “More Than He Dreamed”, is p5Vig27, above: to
+// have it back, set page 27's vig to p5Vig27 in 90-pages.js.)
+const DV5_TP_KING = { H: 214, skin: TP_SKIN[0], hair: 'snow', beard: 'long', crown: 'gold', tunic: 'madder', k: 'a', trim: 'snow', hose: 'madder', fur: 'snow', gown: true };
+const DV5_TP_PRINCESS = { H: 184, skin: TP_SKIN[0], hair: 'walnut1', crown: 'gold', tunic: 'woad1', k: 'b', trim: 'weld', hose: 'woad1', gown: true };
+// Boots, woven, sitting in profile and facing right, his feet at (0,0),
+// about 92 tall: orange, with a white chest and his two brown boots.
+function dv5TpBoots() {
+  const fur = '#e0893a', d = { 'stroke-linejoin': 'round' };
+  let s = tpLimb('M-24 -4 C-50 -6 -56 -30 -40 -44', 8, 'walnut1').replace(new RegExp(TP.walnut[1], 'g'), fur);
+  s += pth('M-28 0 C-34 -30 -22 -60 0 -62 C18 -60 24 -34 22 0Z', fur, 0, 'none') + tpLine('M-28 0 C-34 -30 -22 -60 0 -62 C18 -60 24 -34 22 0Z', 3);
+  s += pth('M6 -58 C16 -52 18 -36 14 -22 C8 -26 4 -40 6 -58Z', TP.snow[0], 0, 'none');
+  for (const y of [-44, -32, -20]) s += pth(`M-24 ${y} q8 -3 12 2`, 'none', 2.4, '#b4601f');
+  // the head, ears up, looking ahead
+  s += pth('M-4 -86 L-2 -104 L8 -92 M14 -92 L24 -104 L26 -84', fur, 3, TP.ink, d);
+  s += circ(10, -76, 18, fur, 0, 'none') + tpLine('M-8 -76 A18 18 0 1 1 28 -76 A18 18 0 1 1 -8 -76Z', 3);
+  s += pth('M16 -70 C22 -70 30 -68 30 -62 C26 -58 18 -58 14 -62Z', TP.snow[0], 1.6, TP.ink);
+  s += circ(18, -80, 2.6, TP.ink, 0, 'none') + circ(29, -70, 2.2, TP.madder[1], 0, 'none');
+  // his boots
+  for (const x of [-10, 8]) s += tpShape(`M${x} -16 L${x + 10} -16 L${x + 10} -6 L${x + 18} -5 L${x + 18} 0 L${x} 0Z`, 'walnut', 'c', 2.4);
+  return s;
+}
+function dv5Vig27() {
+  let s = vigSheet('A Deal for Land', 527, 30);
+  const GY = 322, k = .9, PX = 214, KX = PX + 80 * k;
+  // the grass they stand on
+  s += tpShape(`M40 ${GY - 4} C200 ${GY - 10} 400 ${GY - 6} 560 ${GY - 10} L560 ${GY + 8} C400 ${GY + 12} 200 ${GY + 6} 40 ${GY + 10}Z`, 'sage1', 'a', 2.4);
+  // the written deal, with the king's red seal hanging from it on a ribbon
+  // and the witnesses' marks along the bottom
+  s += tpShape('M480 90 L566 90 L566 184 L480 184Z', 'snow', 'c', 2.4) + tpLine('M490 106 H556 M490 120 H556 M490 134 H550 M490 148 H556', 1.8);
+  s += pth('M494 170 l8 8 m0 -8 l-8 8 M522 170 l8 8 m0 -8 l-8 8', 'none', 2.2, TP.ink) + tpLine('M540 176 C544 168 550 182 556 172', 1.6);
+  s += tpLimb('M523 184 L516 204 M523 184 L532 204', 3, 'madder') + circ(524, 210, 11, TP.madder[0], 2.6, TP.ink) + circ(524, 210, 5.5, 'none', 1.6, TP.madder[1]);
+  s += note(470, 106, 'written', 24, 'end') + note(470, 132, 'and sealed', 24, 'end');
+  // the witnesses, watching: the princess and Boots
+  const PR = DV5_TP_PRINCESS, pr = PR.H * .11, pcy = -PR.H + pr;
+  const hair = tpShape(`M${f(-pr * .7)} ${f(pcy - pr * .4)} C${f(-pr * 1.6)} ${f(pcy + pr * .4)} ${f(-pr * 1.7)} ${f(pcy + pr * 2.4)} ${f(-pr * 1.2)} ${f(pcy + pr * 3)} L${f(-pr * .2)} ${f(pcy + pr * 2)} C${f(-pr * .6)} ${f(pcy + pr * 1.2)} ${f(-pr * .4)} ${f(pcy + pr * .6)} 0 ${f(pcy)}Z`, PR.hair, 'b', 3);
+  s += tpAt(430, GY, hair + tpPerson(PR, { arms: 'down', stride: .2, mouth: 'smile' }), -1, k);
+  s += tpAt(506, GY, dv5TpBoots(), -1, k);
+  s += note(470, GY + 40, 'witnesses', 24, 'middle');
+  // the prince, kneeling, his red cape behind him, his hands held up
+  // together; and the king, his two hands round them
+  const sp = P5_END_PRINCE, sy = -sp.H + sp.H * .22 + 3, hy = -sp.H * .27, drop = tpDrop(sp, { kneel: true });
+  const cape = g(`translate(0,${f(drop)})`, tpShape(`M-8 ${f(sy - 3)} C-26 ${f(sy + 6)} -38 ${f(-sp.H * .5)} -46 ${f(hy + 14)} L-14 ${f(hy + 8)} Z`, 'madder', 'b', 3));
+  s += tpAt(PX, GY, cape + tpPerson(sp, { arms: 'read', kneel: true, mouth: 'line' }), 1, k);
+  s += tpAt(KX, GY, tpPerson(DV5_TP_KING, { arms: 'push', mouth: 'smile' }), -1, k);
+  // at their feet, on a cloth: the key, and the turf with its twig
+  const cy = GY + 22;
+  s += tpShape(`M150 ${cy} L330 ${cy} L342 ${cy + 30} L138 ${cy + 30}Z`, 'snow', 'a', 2.6) + tpShape(`M138 ${cy + 30} L342 ${cy + 30} L339 ${cy + 24} L141 ${cy + 24}Z`, 'madder', 'c', 2);
+  s += g(`translate(184,${cy + 15}) rotate(90)`, p5EndKey());
+  const tx = 262;
+  s += tpShape(`M${tx} ${cy + 8} L${tx + 40} ${cy + 8} L${tx + 40} ${cy + 22} L${tx} ${cy + 22}Z`, 'walnut', 'c', 2.4) + tpShape(`M${tx} ${cy + 8} L${tx + 8} ${cy + 1} L${tx + 48} ${cy + 1} L${tx + 40} ${cy + 8}Z`, 'sage', 'a', 2.4) + tpShape(`M${tx + 40} ${cy + 8} L${tx + 48} ${cy + 1} L${tx + 48} ${cy + 15} L${tx + 40} ${cy + 22}Z`, 'walnut1', 'c', 2.4);
+  s += tpLimb(`M${tx + 24} ${cy + 5} L${tx + 26} ${cy - 30} M${tx + 25} ${cy - 14} L${tx + 34} ${cy - 22}`, 2.6, 'walnut');
+  for (const [x, y, a] of [[tx + 26, cy - 33, -16], [tx + 35, cy - 24, 44], [tx + 22, cy - 18, -60]]) s += g(`translate(${x},${y}) rotate(${a})`, tpShape('M0 0 C4 -5 4 -10 0 -13 C-4 -10 -4 -5 0 0Z', 'sage', 'b', 1.6));
+  // the names
+  s += note(28, 180, 'hands in the', 24) + note(28, 206, 'king’s hands', 24) + ln(150, 198, PX + 38 * k, GY - 90 * k, SEPIA, 1.4);
+  s += note(28, 254, 'the lord gives:', 24) + note(28, 280, 'his promise', 24);
+  s += note(240, 410, 'the king gives:', 24, 'middle') + note(240, 436, 'a turf, a twig and the key', 24, 'middle');
+  s += note(300, 472, 'The king gives the land; the lord gives his word.', 24, 'middle');
   return s;
 }
