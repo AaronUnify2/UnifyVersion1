@@ -239,7 +239,7 @@ function dv5Vig16() {
   s += p5MapLabel(at(0)[0] - 14, at(0)[1] + 9, 'out', 26, 'end');
   s += p5MapLabel(at(300)[0] - 34, at(300)[1] + 34, 'home', 26, 'middle');
   // and what makes it so useful
-  s += note(300, 474, 'the North Star always stays in the north', 24, 'middle');
+  s += note(300, 474, 'north of the equator, the North Star marks north', 24, 'middle');
   return s;
 }
 
@@ -398,64 +398,86 @@ function tapPlant17(c) {
   c.pop(990, 600, 'pat, pat!', 28, 2100);
 }
 
-// Beside page 17: what he learned, in three little pictures, one for each
-// land. The windmill: the wind turns its sails, and the sails turn the
-// saw that cuts the logs into boards (Part Four's windmill sawmill). The
-// ditches: cut level across a hill, they catch the rain before it can run
-// away (Part Four's swales, cut in half). The trees: cut one, plant one
-// (Part One's felled tree, sapling and grown tree).
-function p5Vig17() {
-  let s = vigSheet('What He Learned', 517, 30);
-  const rows = [[92, 'wind', 'turns the saw'], [218, 'ditches', 'catch the rain'], [344, 'trees', 'cut one, plant one']];
-  rows.forEach(([y, word, sub], i) => {
-    let p = '';
-    if (i === 0) {
-      // the windmill sawmill, the wind blowing on its sails and the saw
-      // turning in its shed, with the new boards beside it
-      const T = { board: '#b39a7c', dark: '#8f7860', line: '#6f5c49', cap: '#57493f', beam: '#7c5f43' }, hx = 96, hy = 40, R = 42;
-      p += pth('M118 112 L118 62 L206 72 L206 112Z', '#c9b48a', 1.4, SEPIA) + ln(112, 60, 212, 72, '#7b6a58', 4);
-      p += g('translate(164,98)', circ(0, 0, 12, '#9aa3a9', 1.4, SEPIA) + pth(Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `M${f(Math.cos(a) * 12)} ${f(Math.sin(a) * 12)} L${f(Math.cos(a + .26) * 15)} ${f(Math.sin(a + .26) * 15)} L${f(Math.cos(a + .52) * 12)} ${f(Math.sin(a + .52) * 12)}`; }).join(' '), 'none', 1, SEPIA) + circ(0, 0, 2.6, GOLD, 1, SEPIA));
-      p += rct(122, 96, 60, 9, '#a88456', 1.2, SEPIA) + ell(122, 100.5, 3, 4.5, '#e0b878', 1, SEPIA) + arcArrow(164, 98, 22, 205, 300, 1.6);
-      p += pth(`M${hx - 22} 102 L${hx - 13} 46 L${hx + 13} 46 L${hx + 22} 102Z`, T.board, 1.6, SEPIA) + pth(`M${hx - 18} 90 h36 M${hx - 16} 78 h32 M${hx - 15} 66 h30 M${hx - 14} 56 h28`, 'none', .9, T.line);
-      p += pth(`M${hx - 25} 112 L${hx - 23} 102 L${hx + 23} 102 L${hx + 25} 112Z`, '#a8a08e', 1.4, SEPIA) + pth(`M${hx - 8} 112 L${hx - 8} 96 Q${hx} 89 ${hx + 8} 96 L${hx + 8} 112Z`, '#2f2219', 1.2, SEPIA);
-      p += pth(`M${hx - 16} 47 C${hx - 15} 36 ${hx - 6} 30 ${hx} 30 C${hx + 6} 30 ${hx + 15} 36 ${hx + 16} 47Z`, T.cap, 1.4, SEPIA);
-      for (let k = 0; k < 4; k++) {
-        const a = k * 90 + 22;
-        p += g(`translate(${hx},${hy}) rotate(${a})`, rct(R * .22, 1, R * .74, R * .22, '#f3ead2', 1.1, SEPIA) + pth(`M${f(R * .45)} 1 v${f(R * .22)} M${f(R * .7)} 1 v${f(R * .22)}`, 'none', .8, T.line) + ln(0, 0, R, 0, T.beam, 2.4));
-      }
-      p += circ(hx, hy, 4, GOLD, 1.2, SEPIA) + arcArrow(hx, hy, R + 8, 230, 310, 1.6);
-      for (const yy of [16, 34, 52]) p += arrow(0, yy, 40, yy, 1.8);
-      for (let k = 0; k < 3; k++) p += rct(222 + k * 2, 104 - k * 7, 56 - k * 4, 6, '#e0b878', 1.1, SEPIA);
-      p += ln(0, 112, 300, 112, SEPIA, 1.6);
-    }
-    if (i === 1) {
-      // a hillside cut in half: two ditches across it, each with the soil
-      // from it heaped in a bank on its downhill side, both full of rain
-      // from the cloud above
-      const at = x => 36 + x * .22, ditch = (x, w, d) => {
-        const u = at(x - w);
-        return { u, cut: ` L${f(x - w)} ${f(u)} C${f(x - w * .7)} ${f(u + d)} ${f(x + w * .3)} ${f(u + d)} ${f(x + w * .6)} ${f(u + 2)} C${f(x + w)} ${f(u - 8)} ${f(x + w * 1.6)} ${f(u - 8)} ${f(x + w * 2.4)} ${f(at(x + w * 2.4))}` };
-      };
-      const A = ditch(96, 22, 18), B = ditch(206, 22, 18);
-      const ground = `M0 118 L0 ${at(0)}${A.cut}${B.cut} L300 ${f(at(300))} L300 118Z`;
-      p += pth(ground, '#dcc095', 1.6, SEPIA) + hatchFill(ground, 'crossHatch', .16);
-      for (const [x, D] of [[96, A], [206, B]]) {
-        p += pth(`M${f(x - 21)} ${f(D.u + 1)} C${f(x - 15)} ${f(D.u + 17)} ${f(x + 6)} ${f(D.u + 17)} ${f(x + 12)} ${f(D.u + 1)}Z`, '#9cc3e0', 1.4, '#4a6f8e');
-        p += ln(x - 30, D.u, x + 22, D.u, '#4a6f8e', 1.6, { 'stroke-dasharray': '6 4' });
-      }
-      p += pth('M30 18 C20 18 20 4 32 4 C34 -6 50 -8 56 0 C62 -8 78 -5 77 4 C88 4 88 18 77 18Z', '#e6e3dc', 1.4, SEPIA);
-      for (const x of [38, 52, 66]) p += ln(x, 24, x - 4, 40, '#4a6f8e', 1.6, { 'stroke-dasharray': '5 4' });
-    }
-    if (i === 2) {
-      // a stump where a tree was cut, a young tree planted, and the tree
-      // it grows into
-      p += ln(0, 112, 300, 112, SEPIA, 1.6) + hatchFill('M0 112 h300 v6 h-300Z', 'hatch', .5);
-      p += bigStump(40, 112, 22) + sapling(136, 112, 40) + leafyTree(238, 112, 104, 412, 'summer');
-      p += arrow(70, 82, 104, 82, 1.8) + arrow(164, 82, 198, 82, 1.8);
-    }
-    s += g(`translate(78,${y})`, p);
-    s += note(398, y + 58, word, 30, 'start') + note(398, y + 86, sub, 20, 'start');
-  });
-  s += ln(60, 212, 540, 212, SEPIA, .8, { 'stroke-dasharray': '2 6' }) + ln(60, 338, 540, 338, SEPIA, .8, { 'stroke-dasharray': '2 6' });
+// Beside page 17: a mill that turns to face the wind. The great windmill of
+// the big picture, a tower of boards on a stone foot with a gallery round
+// its middle and a cap like an upturned boat, seen from the side: its
+// sails, turned a little towards us, face the wind. The tower stays still;
+// only the cap on top turns, with the sails on its front and a long tail
+// pole down its back, and the miller on the gallery pushes the tail pole
+// round to turn it. A little picture from above shows the cap swinging
+// round until the sails face the wind. True: tower and smock mills turn
+// only the cap (a post mill, which turns its whole body, would not match).
+function dv5Vig17() {
+  const T = TIMBER4;
+  let s = vigSheet('A Mill That Turns to Face the Wind', 517, 28);
+  // the mill is drawn at full size with its foot at (X, G), then shrunk a
+  // little (K) about its foot, so the sails clear the names above them
+  const X = 180, G = 458, K = .86, gal = 342, capY = 220, hub = [132, 198];
+  const at = (x, y) => [X + (x - X) * K, G + (y - G) * K];
+  // the tower's half-width at height y
+  const half = y => 40 + (60 - 40) * (y - capY) / (G - 24 - capY);
+  let m = '';
+  // the stone foot
+  m += pth(`M${X - 70} ${G} L${X - 64} ${G - 24} L${X + 64} ${G - 24} L${X + 70} ${G}Z`, '#cfc6b2', 2.4, SEPIA) + ln(X - 30, G - 24, X - 30, G, SEPIA, 1.2) + ln(X + 18, G - 24, X + 18, G, SEPIA, 1.2) + ln(X - 67, G - 12, X + 67, G - 12, SEPIA, 1.2);
+  // the tower of boards, its door and a window
+  const t0 = G - 24;
+  m += pth(`M${X - half(t0)} ${t0} L${X - half(capY)} ${capY} L${X + half(capY)} ${capY} L${X + half(t0)} ${t0}Z`, T.board, 2.6, SEPIA);
+  m += pth(`M${X + half(capY) * .3} ${capY} L${X + half(capY)} ${capY} L${X + half(t0)} ${t0} L${X + half(t0) * .3} ${t0}Z`, T.dark, 0, 'none', { opacity: .45 });
+  for (let y = t0 - 14; y > capY + 6; y -= 14) m += ln(X - half(y), y, X + half(y), y, T.line, 1.2);
+  m += pth(`M${X - 18} ${t0} L${X - 18} ${t0 - 40} Q${X} ${t0 - 54} ${X + 18} ${t0 - 40} L${X + 18} ${t0}Z`, '#3a2a1e', 2, SEPIA);
+  m += rct(X - 9, 262, 18, 24, '#3b4a56', 1.8, SEPIA);
+  // the gallery round its middle: deck, rail and struts
+  const gw = half(gal) + 30;
+  for (const sg of [-1, 1]) m += ln(X + sg * (gw - 8), gal + 4, X + sg * half(gal + 30), gal + 30, T.beam, 4);
+  m += rct(X - gw, gal - 2, gw * 2, 7, T.beam, 1.8, SEPIA);
+  for (let i = 0; i <= 6; i++) m += ln(X - gw + 3 + (gw * 2 - 6) * i / 6, gal - 2, X - gw + 3 + (gw * 2 - 6) * i / 6, gal - 22, T.beam, 2.6);
+  m += ln(X - gw, gal - 22, X + gw, gal - 22, T.beam, 3.4);
+  // the tail pole, from the back of the cap down to the gallery, braced
+  const tail = [X + gw + 16, gal - 32];
+  m += ln(X + 34, capY - 10, tail[0], tail[1], SEPIA, 10) + ln(X + 34, capY - 10, tail[0], tail[1], T.beam, 6.4);
+  m += ln(X + 8, capY + 4, X + 64, capY + 52, SEPIA, 5) + ln(X + 8, capY + 4, X + 64, capY + 52, T.beam, 2.8);
+  // the miller on the gallery, leaning on the end of the tail pole
+  m += g(`translate(${X + gw - 16},${gal - 2}) scale(-.25,.25)`, person(FARMER, { arms: { L: 'pushL', R: 'pushL' }, face: { eyes: 'open', brows: 'normal', mouth: 'small' } }));
+  // the cap, like an upturned boat, seen from the side, with the windshaft
+  // coming out of its front
+  m += pth(`M${X - 52} ${capY + 2} C${X - 50} ${capY - 30} ${X - 20} ${capY - 44} ${X + 6} ${capY - 44} C${X + 34} ${capY - 42} ${X + 54} ${capY - 26} ${X + 56} ${capY + 2} Q${X} ${capY + 10} ${X - 52} ${capY + 2}Z`, T.cap, 2.6, SEPIA);
+  for (const t of [.35, .7]) m += pth(`M${f(X - 50 + t * 6)} ${f(capY - t * 30)} Q${X} ${f(capY - t * 44 - 6)} ${f(X + 54 - t * 8)} ${f(capY - t * 28)}`, 'none', 1.4, '#392f28');
+  m += ln(X - 40, capY - 18, hub[0], hub[1], SEPIA, 9) + ln(X - 40, capY - 18, hub[0], hub[1], T.beam, 5);
+  // the sails, turned a little towards us: they face the wind
+  let sails = '';
+  for (let i = 0; i < 4; i++) sails += g(`rotate(${i * 90 + 40})`, millSail(262, false));
+  m += g(`translate(${hub[0]},${hub[1]}) scale(${.5 * .4},.4)`, sails) + circ(hub[0], hub[1], 8, T.cap, 2, SEPIA) + circ(hub[0], hub[1], 3.4, GOLD, 1, SEPIA);
+  // the ground, then the mill on it
+  s += pth(`M40 ${G} Q200 ${G - 6} 380 ${G}`, 'none', 2.4, SEPIA) + pth(`M60 ${G + 10} l14 0 M120 ${G + 8} l18 0 M250 ${G + 9} l16 0`, 'none', 1.4, SEPIA);
+  s += g(`translate(${X},${G}) scale(${K}) translate(${-X},${-G})`, m);
+  // the wind, blowing at the sails
+  const [hx, hy] = at(...hub);
+  for (const dy of [-34, 0, 34]) s += arrow(36, hy + dy, hx - 36, hy + dy, 2.6);
+  // the cap turns: an arrow round over it
+  const [cx0, cy0] = at(X - 48, capY - 56), [cx1, cy1] = at(X + 52, capY - 56);
+  s += pth(`M${f(cx0)} ${f(cy0)} Q${X} ${f(cy0 - 26)} ${f(cx1)} ${f(cy1)}`, 'none', 2.6, SEPIA) + arrowHead(cx1, cy1, Math.atan2(12, 14), 11, 2.6);
+  // from above: the tower's top, and the cap on it with its sails and tail
+  // pole, swung round from where it was (dashed) to face the wind
+  const ox = 482, oy = 384, R = 34;
+  s += rct(394, 264, 176, 212, '#f6ead0', 1.6, SEPIA, { rx: 12 }) + note(482, 292, 'from above', 24, 'middle');
+  const unit = (a, ghost) => {
+    const o = ghost ? { 'stroke-dasharray': '6 5', opacity: .55 } : {};
+    let u = pth('M-22 -20 C-29 -8 -29 8 -22 20 L18 20 C25 10 25 -10 18 -20Z', ghost ? 'none' : T.cap, 2.2, SEPIA, o);
+    u += ln(-22, 0, -36, 0, SEPIA, ghost ? 2 : 4, o) + ln(-36, -52, -36, 52, ghost ? SEPIA : T.beam, ghost ? 2.4 : 7, o) + ln(18, 0, 70, 0, ghost ? SEPIA : T.beam, ghost ? 2.4 : 6, o);
+    return g(`translate(${ox},${oy}) rotate(${a})`, u);
+  };
+  s += circ(ox, oy, R, T.board, 2.4, SEPIA) + circ(ox, oy, R - 9, 'none', 1.2, T.line);
+  s += unit(-50, true) + unit(0, false);
+  // the push, round from where the tail pole was to where it is now
+  const a0 = -44 * Math.PI / 180, r0 = 76;
+  s += pth(`M${f(ox + r0 * Math.cos(a0))} ${f(oy + r0 * Math.sin(a0))} A${r0} ${r0} 0 0 1 ${f(ox + r0 * Math.cos(-.16))} ${f(oy + r0 * Math.sin(-.16))}`, 'none', 2.6, SEPIA) + arrowHead(ox + r0 * Math.cos(-.16), oy + r0 * Math.sin(-.16), Math.PI / 2 - .16, 11, 2.6);
+  for (const dy of [-38, 38]) s += arrow(400, oy + dy, 428, oy + dy, 2.4);
+  // the names
+  s += note(36, 120, 'the sails', 24) + note(36, 146, 'face the wind', 24);
+  s += note(cx1 + 12, cy1 - 6, 'the cap turns', 24);
+  const [mx, my] = at(X + gw - 8, gal - 46);
+  s += note(292, 238, 'push the tail pole', 24) + ln(314, 246, mx + 4, my - 6, SEPIA, 1.4);
+  const [tx, ty] = at(X + half(G - 90) + 2, G - 90);
+  s += note(294, 404, 'the tower', 24) + note(294, 430, 'stays still', 24) + ln(290, 410, tx + 4, ty, SEPIA, 1.4);
   return s;
 }

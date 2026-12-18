@@ -259,3 +259,73 @@ function p5EndVig() {
   [['food', 0, 0], ['coins', 1, 0], ['wisdom', 0, 1], ['and next…', 1, 1]].forEach(([t, i, j]) => { s += note(xs[i] + PW / 2, ys[j] + PH + 28, t, 26, 'middle'); });
   return s;
 }
+
+// The end, beside the words: how a tapestry is made. The prince's picture
+// on an upright wooden loom. Threads are stretched tight from top to
+// bottom, with the drawing of the picture behind them to show the way;
+// the bottom half is woven already (the prince holding up the key, before
+// the foot of his bare mountain), and the top half is still bare threads
+// with the drawing showing through. Bobbins of wool hang from the last
+// row, and a wooden comb packs it down. A round close-up shows the wool
+// going over and under the threads, a row at a time.
+// (The picture it replaced, “The Tale Goes On”, is p5EndVig, above: to
+// have it back, set the end page's vig to p5EndVig in 90-pages.js.)
+function dv5EndVig() {
+  let s = vigSheet('Woven from the Bottom Up', 528, 30);
+  const wood = '#c49a62', woodDark = '#8a6a3c', warp = '#f4ecd6';
+  const X0 = 52, X1 = 282, TOP = 98, FELL = 232, BOT = 380;
+  // the mountain: its peak, and where its sides meet the ground
+  const peak = [167, 112], footL = [40, 340], footR = [294, 340];
+  const sideAt = (y, [fx, fy]) => fx + (peak[0] - fx) * (fy - y) / (fy - peak[1]);
+  // behind the threads, the drawing on paper: the bare mountain and the
+  // little trees still to come, in pen
+  const pen = { 'stroke-dasharray': '10 7', 'stroke-linecap': 'round' };
+  s += rct(X0, TOP + 2, X1 - X0, FELL - TOP, '#fbf6ea', 1.2, '#cdbf9f');
+  s += pth(`M${f(sideAt(FELL, footL))} ${FELL} L${peak[0]} ${peak[1]} L${f(sideAt(FELL, footR))} ${FELL}`, 'none', 3.4, P5_END_PEN, pen);
+  s += pth(`M${peak[0] - 16} ${peak[1] + 26} L${peak[0] - 6} ${peak[1] + 32} L${peak[0] + 4} ${peak[1] + 26} L${peak[0] + 14} ${peak[1] + 30}`, 'none', 2.8, P5_END_PEN, pen);
+  const twig = { 'stroke-dasharray': '5 4', 'stroke-linecap': 'round' };
+  for (const [x, y, h] of [[136, 222, 36], [200, 214, 32], [168, 184, 28]]) s += ln(x, y, x, y - h * .42, P5_END_PEN, 2.6, twig) + circ(x, y - h * .66, h * .3, 'none', 2.6, P5_END_PEN, twig);
+  // the woven half: the foot of the mountain in pale brown, the green
+  // ground, and the prince holding up the key, all on woven linen
+  let cloth = rct(X0, FELL, X1 - X0, BOT - FELL, 'url(#tp-linen)', 0, 'none');
+  cloth += tpShape(`M${f(sideAt(FELL, footL))} ${FELL} L${f(sideAt(FELL, footR))} ${FELL} L${footR[0]} ${footR[1]} L${footL[0]} ${footL[1]}Z`, 'oat1', 'a', 2.4);
+  for (const [x, y] of [[110, 300], [232, 292], [200, 318], [92, 330]]) cloth += tpShape(`M${x - 4} ${y} L${x - 4} ${y - 7} L${x + 4} ${y - 7} L${x + 4} ${y}Z`, 'walnut', 'c', 1.6);
+  cloth += tpShape(`M${X0 - 4} 344 C120 338 220 340 ${X1 + 4} 336 L${X1 + 4} ${BOT + 4} L${X0 - 4} ${BOT + 4}Z`, 'sage', 'a', 2.4);
+  cloth += tpAt(150, 372, p5EndPrince(), 1, .5);
+  // the rows of the weaving, faint across it all
+  for (let y = FELL + 3; y < BOT; y += 4) cloth += ln(X0, y, X1, y, 'rgba(60,40,20,.12)', .8);
+  s += `<clipPath id="weaveE5"><rect x="${X0}" y="${FELL}" width="${X1 - X0}" height="${BOT - FELL}"/></clipPath>` + g('', cloth, { 'clip-path': 'url(#weaveE5)' });
+  // the threads, stretched tight from beam to beam over the drawing
+  for (let x = X0 + 6; x <= X1 - 4; x += 9) s += ln(x, TOP, x, FELL + 1, SEPIA, 3.4) + ln(x, TOP, x, FELL + 1, warp, 1.8);
+  s += ln(X0, FELL, X1, FELL, SEPIA, 1.6);
+  // the loom: two posts, a beam at the top and one at the bottom
+  for (const x of [34, 286]) s += rct(x, 76, 14, 344, wood, 2.4, SEPIA, { rx: 3 }) + rct(x - 8, 412, 30, 10, woodDark, 2, SEPIA, { rx: 3 });
+  for (const y of [84, BOT]) s += rct(26, y, 282, 16, wood, 2.4, SEPIA, { rx: 7 }) + circ(26 + 8, y + 8, 4, woodDark, 1.4, SEPIA) + circ(300, y + 8, 4, woodDark, 1.4, SEPIA);
+  // bobbins of green, brown and gold wool, hanging from the last row
+  for (const [x, dye] of [[82, 'sage'], [214, 'walnut'], [258, 'weld']]) {
+    const c = TP[dye][0];
+    s += pth(`M${x} ${FELL} Q${x - 3} ${FELL + 20} ${x + 1} ${FELL + 34}`, 'none', 2.4, c);
+    s += g(`translate(${x + 1},${FELL + 34})`, pth('M0 0 L7 9 L7 30 L0 40 L-7 30 L-7 9Z', woodDark, 1.8, SEPIA) + rct(-8, 10, 16, 18, c, 1.6, SEPIA, { rx: 4 }) + ln(-6, 15, 6, 15, 'rgba(255,255,255,.35)', 1.4) + ln(-6, 21, 6, 21, 'rgba(255,255,255,.35)', 1.4));
+  }
+  // the comb, packing the last row down between the threads
+  s += g('translate(226,224) rotate(-8)', rct(-30, -10, 60, 12, wood, 2.2, SEPIA, { rx: 3 }) + pth('M-26 2 v10 M-17 2 v10 M-8 2 v10 M1 2 v10 M10 2 v10 M19 2 v10 M27 2 v10', 'none', 2.6, SEPIA) + rct(18, -42, 10, 34, wood, 2.2, SEPIA, { rx: 4, transform: 'rotate(38 23 -8)' }));
+  // woven from the bottom up: an arrow up beside the loom
+  s += arrow(316, 376, 316, 240, 2.8);
+  // the close-up: four threads, and rows of wool going over and under them
+  const CX = 382, CY = 374, CR = 50;
+  let close = rct(-CR, -CR, CR * 2, CR * 2, '#fbf6ea', 0, 'none');
+  const xs = [-30, -10, 10, 30];
+  for (const x of xs) close += ln(x, -CR, x, CR, SEPIA, 10) + ln(x, -CR, x, CR, warp, 7);
+  [['sage', -6, 0], ['weld', 12, 1], ['madder', 30, 0]].forEach(([dye, y, odd]) => {
+    close += ln(-CR, y, CR, y, SEPIA, 13) + ln(-CR, y, CR, y, TP[dye][0], 10);
+    xs.forEach((x, i) => { if ((i + odd) % 2) close += rct(x - 5, y - 8, 10, 16, SEPIA, 0, 'none') + rct(x - 3.5, y - 8, 7, 16, warp, 0, 'none'); });
+  });
+  s += `<clipPath id="closeE5"><circle cx="${CX}" cy="${CY}" r="${CR}"/></clipPath>` + g('', g(`translate(${CX},${CY})`, close), { 'clip-path': 'url(#closeE5)' }) + circ(CX, CY, CR, 'none', 2.6, SEPIA);
+  // the names
+  s += note(324, 118, 'threads', 24) + note(324, 144, 'stretched tight', 24) + ln(320, 126, X1 - 6, 136, SEPIA, 1.4);
+  s += note(324, 188, 'the drawing', 24) + note(324, 214, 'shows the way', 24) + ln(320, 196, 218, 196, SEPIA, 1.4);
+  s += note(338, 268, 'a comb packs', 24) + note(338, 294, 'it down', 24) + ln(334, 262, 258, 226, SEPIA, 1.4);
+  s += note(442, 354, 'wool goes', 24) + note(442, 380, 'over and', 24) + note(442, 406, 'under', 24);
+  s += note(300, 462, 'A tapestry grows a row at a time, from the bottom up.', 24, 'middle');
+  return s;
+}

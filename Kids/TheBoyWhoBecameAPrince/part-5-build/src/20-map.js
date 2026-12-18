@@ -485,11 +485,6 @@ function p5Vig3() {
 function p5Vig5() {
   return vigSheet('Everyone Wants the Store', 505, 30) + p5KingdomMap(1);
 }
-// The first golden chain map, kept as it was because Part Seven borrows it
-// (page 21 now uses dv5Vig21, below).
-function p5Vig21() {
-  return vigSheet('The Golden Chain', 521, 30) + p5KingdomMap(4);
-}
 
 /* ---------- pages 12, 19 and 21, polished ----------
    The same growing map, with fewer names and bigger ones (24 or more), so
@@ -669,6 +664,22 @@ function dv5MapMended() {
 }
 // Beside page 26: the golden chain again, with the old lord's link mended,
 // over the same chain as page 21's.
+// Page 26's names and key, as p5MapMendedNames draws them (which Part
+// Seven still borrows, so it is left as it is), but at 24, so they read on
+// a phone.
+function dv5MapMendedNames() {
+  const halls = P5_HALLS.concat(P5_HALLS2), [hx, hy] = p5M(...halls[P5_OLD_LORD]), [tx, ty] = p5M(...P5_TOWER);
+  let s = p5MapLabel(tx - 18, ty - 34, 'the king', 24, 'end');
+  s += p5MapLabel(hx + 26, hy - 12, 'the old lord', 24, 'start');
+  // the key: a broken link, its two ends hanging apart, and the mended one
+  const dull = t => t.replace(/#e6b422/g, '#b9a27a').replace(/#b8860b/g, '#8f7a58');
+  s += dull(p5MapChain(40, 462, 68, 468, 1.3) + p5MapChain(84, 468, 112, 462, 1.3));
+  s += note(124, 473, 'too grand to ask', 24);
+  s += arrow(302, 466, 338, 466, 2.4);
+  s += ln(352, 465, 420, 465, '#ffe98a', 12, { opacity: .55, 'stroke-linecap': 'round' }) + p5MapChain(352, 465, 420, 465, 1.3) + star4(386, 454, 8, '#fff6c8');
+  s += note(434, 473, 'mended', 24);
+  return s;
+}
 function dv5Vig26() {
-  return vigSheet('The Chain Mended', 526, 30) + dv5MapBody(5) + p5MapMendedNames();
+  return vigSheet('The Chain Mended', 526, 30) + dv5MapBody(5) + dv5MapMendedNames();
 }

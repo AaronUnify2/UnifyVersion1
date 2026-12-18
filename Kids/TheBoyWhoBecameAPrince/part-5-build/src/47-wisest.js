@@ -185,62 +185,45 @@ function tapHello20(c) {
   c.pop(1050, 470, 'hello, Your Majesty!', 24, 100);
 }
 
-// Beside page 20: what he knew, in four little pictures round the king,
-// each with an arrow in to him: machines (two cogs), crops (ears of
-// wheat), forests (a tree and a young one) and everyone (a ring of
-// friends holding hands). All four together: the wisest of all.
-function p5Vig20() {
-  let s = vigSheet('What He Knew', 520, 30);
-  // the old king, in the middle: a long white beard, spectacles and his
-  // gold crown, in a round frame
-  const KX = 300, KY = 252;
-  s += circ(KX, KY, 54, '#f7edd3', 1.4, SEPIA) + circ(KX, KY, 49, 'none', 3, '#d4a22a') + circ(KX, KY, 54, 'none', 1.4, SEPIA);
-  s += circ(KX, KY + 2, 22, '#e8c9a0', 1.6, SEPIA);
-  s += pth(`M${KX - 18} ${KY + 4} C${KX - 22} ${KY + 34} ${KX - 6} ${KY + 46} ${KX} ${KY + 48} C${KX + 6} ${KY + 46} ${KX + 22} ${KY + 34} ${KX + 18} ${KY + 4} C${KX + 10} ${KY + 14} ${KX - 10} ${KY + 14} ${KX - 18} ${KY + 4}Z`, '#f4f1ea', 1.4, SEPIA);
-  s += pth(`M${KX - 8} ${KY + 12} Q${KX} ${KY + 9} ${KX + 8} ${KY + 12}`, 'none', 1.4, SEPIA);
-  for (const sx of [-1, 1]) s += circ(KX + sx * 8, KY - 2, 6.4, 'rgba(255,255,255,.5)', 1.4, SEPIA) + circ(KX + sx * 8, KY - 2, 1.6, SEPIA, 0, 'none');
-  s += ln(KX - 2, KY - 2, KX + 2, KY - 2, SEPIA, 1.4);
-  s += pth(`M${KX - 22} ${KY} C${KX - 24} ${KY - 20} ${KX - 12} ${KY - 22} ${KX} ${KY - 22} C${KX + 12} ${KY - 22} ${KX + 24} ${KY - 20} ${KX + 22} ${KY}`, 'none', 4, '#e9e6de');
-  s += crown(KX, KY - 30, .26);
-  s += note(KX, KY + 88, 'the wisest', 24, 'middle') + note(KX, KY + 114, 'of all', 24, 'middle');
-
-  // machines: two cogs, their teeth meshing
-  s += g('translate(106,160)', cog(28, 12, WOOD)) + g('translate(150,192)', g('rotate(15)', cog(16, 8, WOOD)));
-  s += note(128, 250, 'machines', 22, 'middle');
-  // crops: three ears of wheat
-  let wheat = '';
-  for (const [x, h, lean] of [[-16, 66, -22], [-8, 76, -11], [0, 84, 0], [8, 76, 11], [16, 66, 22]]) wheat += wheatStalk(x, 0, h, lean);
-  s += g('translate(472,226) scale(1.4)', wheat);
-  s += note(472, 250, 'crops', 22, 'middle');
-  // forests: a grown tree and a young one
-  s += leafyTree(104, 420, 96, 2011, 'summer') + sapling(178, 420, 30);
-  s += ln(66, 420, 196, 420, SEPIA, 1.4);
-  s += note(128, 452, 'forests', 22, 'middle');
-  // everyone: a ring of friends holding hands, seen from in front, the
-  // ones at the back of the ring a little higher and smaller
-  const ring = [];
-  for (let i = 0; i < 7; i++) {
-    const a = Math.PI / 2 + i * Math.PI * 2 / 7;
-    ring.push([472 + Math.cos(a) * 58, 404 + Math.sin(a) * 16, a]);
-  }
-  const cols = ['#b03a2c', '#2d5a87', '#d4a22a', '#62804a', '#d9806b', '#7da2c5', '#a87d53'];
-  const byDepth = ring.map((p, i) => [p, i]).sort((u, v) => u[0][1] - v[0][1]);
-  let hands = '';
-  for (let i = 0; i < 7; i++) {
-    const [x0, y0] = ring[i], [x1, y1] = ring[(i + 1) % 7], h0 = 46 + (y0 - 388) * .5, h1 = 46 + (y1 - 388) * .5;
-    hands += ln(x0, y0 - h0 * .56, x1, y1 - h1 * .56, SEPIA, 1.8);
-  }
-  s += hands;
-  for (const [[x, y], i] of byDepth) {
-    const h = 46 + (y - 388) * .5;
-    s += ln(x - h * .07, y - h * .36, x - h * .09, y, SEPIA, 2) + ln(x + h * .07, y - h * .36, x + h * .09, y, SEPIA, 2);
-    s += pth(`M${f(x - h * .12)} ${f(y - h * .7)} L${f(x + h * .12)} ${f(y - h * .7)} L${f(x + h * .17)} ${f(y - h * .32)} L${f(x - h * .17)} ${f(y - h * .32)}Z`, cols[i], 1.3, SEPIA);
-    s += circ(x, y - h * .82, h * .13, '#e8c9a0', 1.3, SEPIA);
-  }
-  s += note(472, 452, 'everyone', 22, 'middle');
-
-  // the arrows, from each in to the king
-  for (const [x0, y0, x1, y1] of [[178, 196, 238, 226], [418, 196, 362, 226], [190, 372, 246, 300], [398, 352, 354, 300]]) s += arrow(x0, y0, x1, y1, 2);
+// Beside page 20: how he could answer anything. A tall bookcase in four
+// sections, each with a carved sign (a cog for machines, wheat for crops,
+// a tree for forests, faces for people), and a question on a slip of
+// paper going straight to the shelf that holds its answer.
+function dv5Vig20() {
+  let s = vigSheet('Sorted by Subject', 520, 30);
+  const X0 = 214, X1 = 400, top = 94, H = 70, gap = 6, frame = '#a8794e', back = '#5e4230';
+  // the cornice, the two sides and the back
+  s += pth(`M${X0 - 14} ${top - 2} L${X0 - 6} ${top - 14} L${X1 + 6} ${top - 14} L${X1 + 14} ${top - 2}Z`, frame, 2.2, SEPIA);
+  s += rct(X0 - 10, top - 2, X1 - X0 + 20, 4 * (H + gap) + 18, frame, 2.4, SEPIA);
+  const signs = [
+    ['machines', () => g('scale(.68)', cog(22, 10, '#e0c38e'))],
+    ['crops', () => g('translate(0,19) scale(.82)', wheatStalk(-8, 0, 26, -7, '#c88a1c') + wheatStalk(0, 0, 30, 0, '#c88a1c') + wheatStalk(8, 0, 26, 7, '#c88a1c'))],
+    ['forests', () => rct(-3.5, 0, 7, 18, '#7a5236', 1.4, SEPIA) + circ(0, -6, 15, '#5f8a45', 1.6, SEPIA) + circ(-6, -10, 5, '#7ea85e', 0, 'none')],
+    ['people', () => [[-10, 2, '#e8c9a0', '#b03a2c'], [10, 2, '#c99a74', '#2d5a87']].map(([x, y, skin, coat]) =>
+      pth(`M${x - 9} ${y + 20} Q${x - 9} ${y + 6} ${x} ${y + 6} Q${x + 9} ${y + 6} ${x + 9} ${y + 20}Z`, coat, 1.3, SEPIA) + circ(x, y - 4, 8.5, skin, 1.3, SEPIA) + face(x, y - 4, 8.5, { mouth: 'smile' })).join('')]
+  ];
+  signs.forEach(([name, sign], i) => {
+    const y = top + 6 + i * (H + gap);
+    // the back of the section, its books, and the shelf it stands on
+    s += rct(X0, y, X1 - X0, H, back, 1.4, SEPIA);
+    s += bookSpines(X0 + 62, y + 8, X1 - X0 - 66, H - 8, 300 + i * 17);
+    s += rct(X0 - 4, y + H, X1 - X0 + 8, gap, frame, 1.4, SEPIA);
+    // the carved sign, a round wooden board on the front
+    const sx = X0 + 30, sy = y + H / 2;
+    if (i === 0) s += circ(sx, sy, 38, '#f3d77a', 0, 'none', { opacity: .55 });
+    s += circ(sx, sy, 28, '#ead2a4', 2.2, SEPIA) + circ(sx, sy, 23, 'none', 1.1, '#a8794e');
+    s += g(`translate(${sx},${sy})`, sign());
+    s += note(X1 + 24, sy + 9, name, 26);
+  });
+  // the feet
+  const foot = top + 6 + 4 * (H + gap);
+  s += rct(X0 - 14, foot + 4, X1 - X0 + 28, 10, frame, 2, SEPIA);
+  // the question, on a slip of paper, and its arrow straight to the shelf
+  s += g('rotate(-5 98 238)', rct(32, 206, 134, 66, '#fffaf0', 1.8, SEPIA, { rx: 3 }) +
+    note(99, 234, 'my wheel', 24, 'middle') + note(99, 262, 'won’t turn', 24, 'middle'));
+  s += pth(`M110 202 C118 158 150 140 ${X0 - 18} ${top + 6 + H / 2}`, 'none', 3, SEPIA) + arrowHead(X0 - 16, top + 6 + H / 2, Math.atan2(4, 12), 13, 3);
+  s += note(99, 318, 'a question', 24, 'middle') + note(99, 344, 'goes straight', 24, 'middle') + note(99, 370, 'to its shelf', 24, 'middle');
+  s += note(300, 458, 'Any answer is quick to find.', 26, 'middle');
   return s;
 }
 
