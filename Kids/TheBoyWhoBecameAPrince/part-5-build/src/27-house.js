@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: AT THE OLD LORD'S HOUSE (pages 24 and 25)
+   PART FIVE: AT THE OLD LORD'S HOUSE (pages 24 to 27)
    Night is falling. The house, its gate and its long room are Part Four's
    own drawings (borrowed/part-4.js), seen now by lamplight.
    ===================================================================== */
@@ -245,5 +245,164 @@ function p5Vig25() {
   s += p5Round(xs[2], y, R, 'heap25', heap);
   // and what each one was
   [['chased the', 'old lord away'], ['cut down', 'the mountain'], ['sold the', 'timber cheap']].forEach(([a, b], i) => { s += note(xs[i], y + R + 40, a, 24, 'middle') + note(xs[i], y + R + 66, b, 24, 'middle'); });
+  return s;
+}
+
+/* ---------- page 26 ---------- */
+
+// The long room as on page 25, at night, with its candles: the same room,
+// the same night. The view through the window, the candles on the mantel
+// and the dark round the edges are drawn here once for pages 26 and 27.
+// (The portrait stays where Part Four hung it, crooked; its group has the
+// class "portrait", so a tap can turn it.)
+function p5NightRoom(id) {
+  let s = p5Night(longRoom({ light: 'clear', noTable: true, view: p5NightView25() }), .7);
+  s += `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="700" cy="460" r="760"><stop offset="0" stop-color="#120f30" stop-opacity=".2"/><stop offset=".45" stop-color="#120f30" stop-opacity=".34"/><stop offset="1" stop-color="#120f30" stop-opacity=".62"/></radialGradient>` +
+    rct(-10, -10, 1220, 820, `url(#${id})`, 0, 'none', { 'pointer-events': 'none' });
+  // two candles on the mantel
+  s += p5Candle(952, 228) + p5Candle(1108, 228);
+  // all that is left of the ogre, still in the corner
+  s += g('translate(130,784) scale(.86)', p5Night(ogreClothes4({ noHat: true }), .3) + g('translate(30,-20) rotate(17) scale(1.2,.9)', sellerHatOnly(21)));
+  return s;
+}
+// Two little curved strokes either side of the top of a head, the way a
+// nod is drawn; (x, y) the middle of the top of the head.
+function p5NodMarks(x, y) {
+  return pth(`M${x - 40} ${y + 22} q-6 -12 2 -24 M${x + 40} ${y + 22} q6 -12 -2 -24`, 'none', 3, '#f4ecd6', { 'stroke-linecap': 'round' });
+}
+// Where things are: Boots sits on the pile of unopened books under the
+// portrait; the king stands to the right of it, looking up; the prince is
+// beside him, and the princess by the cold hearth.
+const P5_BOOTS26 = { x: 446, y: 556, k: 1.3 };
+const P5_KING26 = { x: 800, y: 792, k: 1.36 };
+// Page 26: “If only the old lord had asked for help,” said the king.
+// “Nobody is too grand to ask.” The same room, the same night. The king
+// stands under the old lord's crooked portrait and looks up at it, his
+// hand on his beard, sorry for him. The prince stands beside him with his
+// lantern and nods; the princess by the cold hearth listens, her hands
+// together. Boots sits on the pile of unopened books under the portrait,
+// looking up at it too. Tap the portrait, or Boots: Boots hops up and nudges
+// it straight with his head, and as he drops back down onto the books it
+// slowly tips crooked again.
+function p5Page26() {
+  const B = P5_BOOTS26, K = P5_KING26;
+  let s = p5NightRoom('night26');
+  // the lantern's light, on the portrait and on the faces
+  s += circ(930, 560, 200, 'url(#glowWarm)', 0, 'none', { opacity: .8 }) + circ(660, 300, 230, 'url(#glowWarm)', 0, 'none', { opacity: .4 });
+  // the princess, by the hearth
+  s += g('translate(1088,732) scale(1.12)', longHair4(PRINCESS, -207) + person(PRINCESS, { arms: { L: 'heart', R: 'heart' }, face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'smile' } }));
+  // the prince, beside his father, nodding
+  const lamp = g('translate(0,4) scale(1.3)', lantern());
+  s += g('translate(950,760) scale(1.22)', person(PRINCE, { arms: { L: 'down', R: 'hold' }, held: { R: lamp }, tilt: -9, face: { eyes: 'closed', brows: 'normal', mouth: 'smile' } }));
+  s += p5NodMarks(936, 450);
+  // the king, looking up at the old lord's portrait, his hand on his beard
+  // (drawn facing the other way, so that he looks up to the left)
+  const sorry = { eyes: 'up', brows: 'worried', mouth: 'flat' };
+  s += g(`translate(${K.x},${K.y}) scale(${-K.k},${K.k})`, person(KING, { arms: { L: 'down', R: 'beard' }, face: sorry }) + beardHand(KING, 1));
+  // Boots on the books, looking up at the portrait; and a place to tap the
+  // portrait itself
+  s += `<g data-tap="tip26" data-px="640" data-py="220">${rct(548, 96, 214, 252, 'transparent', 0, 'none')}</g>`;
+  s += `<g data-tap="tip26" data-px="${B.x}" data-py="${B.y - 100}">${rct(B.x - 56, B.y - 150, 128, 156, 'transparent', 0, 'none')}<g class="hop26">${g(`translate(${B.x},${B.y}) scale(${B.k})`, bootsCat('sit', { eyes: 'up', boots: true }))}</g></g>`;
+  return s;
+}
+// Boots hops up and nudges the portrait straight with his head (“boop!”);
+// as he drops back down onto the books it slowly tips crooked again
+// (“creak…”). A tap while it is playing is ignored.
+function tapTip26(c) {
+  if (c.pg.classList.contains('tipping26')) return;
+  c.once(c.pg, 'tipping26', 3800);
+  c.pop(470, 250, 'boop!', 34, 800);
+  c.pop(760, 260, 'creak…', 30, 2300);
+}
+
+/* ---------- page 27 ---------- */
+
+// The key of the old lord's house: big and black, with a ring for a bow, a
+// long shank and a toothed bit, and a red ribbon tied through the ring.
+// Drawn with the ring at (0,0), the key pointing to the right.
+function p5Key() {
+  let s = pth('M-8 14 C-14 30 -24 38 -30 50 M-2 16 C0 30 6 40 4 52', 'none', 5, '#b5342a', { 'stroke-linecap': 'round' });
+  s += circ(-4, 0, 16, 'none', 10, INK) + circ(-4, 0, 16, 'none', 6, '#4f555d') + circ(-4, 0, 16, 'none', 1.6, '#8d959e', { 'stroke-dasharray': '10 30' });
+  s += rct(10, -5, 82, 10, '#4f555d', 2.4, INK, { rx: 3 }) + ln(16, -2, 86, -2, '#8d959e', 2);
+  s += pth('M70 4 L70 24 L78 24 L78 16 L84 16 L84 24 L92 24 L92 4Z', '#4f555d', 2.4);
+  return s;
+}
+// Purring, drawn: little curved lines either side of a sitting Boots, more
+// of them (o.loud) when he purrs his loudest. (x, y) the middle of his body.
+function p5PurrLines(x, y, loud) {
+  let d = '';
+  const rows = loud ? [[-1, 42], [-1, 58], [-1, 74], [1, 42], [1, 58], [1, 74]] : [[-1, 44], [-1, 58], [1, 44], [1, 58]];
+  for (const [side, r] of rows) d += `M${x + side * r} ${y - 16} q${side * 8} 16 0 32 `;
+  return pth(d, 'none', 3, '#f4ecd6', { 'stroke-linecap': 'round' });
+}
+// Where people stand: Boots on the floor at the front, the king in the
+// middle, the prince facing him, and the princess by the hearth.
+const P5_BOOTS27 = { x: 262, y: 778, k: 1.9 };
+const P5_KING27 = { x: 600, y: 792, k: 1.36 };
+// Page 27: “These lands need a wise lord,” said the king to the prince.
+// “This house is yours, and the mountain with it.” The same room, the same
+// night. The king, smiling, holds out the big iron key of the house, and
+// the prince, astonished, puts up his hands; he has set his lantern down on
+// the floor. The princess claps. Boots sits on the floor with his eyes shut,
+// purring. Tap Boots: he purrs so loudly that the key rattles in the king's
+// hand.
+function p5Page27() {
+  const B = P5_BOOTS27, K = P5_KING27;
+  let s = p5NightRoom('night27');
+  // the prince's lantern, set down on the floor, and its light
+  s += circ(930, 640, 230, 'url(#glowWarm)', 0, 'none', { opacity: .8 }) + circ(640, 520, 300, 'url(#glowWarm)', 0, 'none', { opacity: .35 });
+  s += g('translate(962,676) scale(1.7)', lantern());
+  // the princess, by the hearth, clapping
+  s += g('translate(1084,744) scale(1.16)', longHair4(PRINCESS, -207) + person(PRINCESS, { arms: { L: 'clap', R: 'clap' }, face: { eyes: 'closed', brows: 'normal', mouth: 'grin' } }));
+  s += pth('M1064 546 l-14 -12 M1058 562 l-20 0 M1106 546 l14 -12 M1112 562 l20 0', 'none', 3, '#f4ecd6', { 'stroke-linecap': 'round' });
+  // the prince, astonished
+  s += g('translate(872,760) scale(1.22)', person(PRINCE, { arms: { L: 'clapOpen', R: 'clapOpen' }, face: { eyes: 'wide', brows: 'shock', mouth: 'O' } }));
+  // the king, smiling, holding out the key to the house
+  const key = `<g class="rattle27">${p5Key()}</g>`;
+  s += g(`translate(${K.x},${K.y}) scale(${K.k})`, person(KING, { arms: { L: 'down', R: 'reach' }, held: { R: key }, face: { eyes: 'open', look: 1, brows: 'normal', mouth: 'smile' } }));
+  // the key rattling, when it does
+  s += `<g class="loud27" style="pointer-events:none">${pth('M826 496 l10 -14 M842 508 l16 -8 M830 566 l12 12', 'none', 3, '#f4ecd6', { 'stroke-linecap': 'round' })}</g>`;
+  // Boots, purring
+  s += ell(B.x + 6, B.y + 2, 74, 10, 'rgba(20,10,20,.35)', 0, 'none');
+  s += `<g data-tap="purr27" data-px="${B.x}" data-py="${B.y - 110}">${rct(B.x - 90, B.y - 220, 190, 226, 'transparent', 0, 'none')}<g class="shake27">${g(`translate(${B.x},${B.y}) scale(${B.k})`, bootsCat('sit', { eyes: 'closed', boots: true }))}${p5PurrLines(B.x + 10, B.y - 90, false)}<g class="loud27">${p5PurrLines(B.x + 10, B.y - 90, true)}</g></g></g>`;
+  return s;
+}
+// Boots purrs his loudest, PRRRRR!, and shakes with it, and the key rattles
+// in the king's hand. A tap while it is playing is ignored.
+function tapPurr27(c) {
+  if (c.pg.classList.contains('purring27')) return;
+  c.once(c.pg, 'purring27', 2600);
+  c.pop(P5_BOOTS27.x, P5_BOOTS27.y - 250, 'PRRRRR!', 40);
+  c.pop(800, 440, 'rattle, rattle!', 30, 700);
+}
+
+// Page 27, beside the words: more than he dreamed. On the left, the dream
+// he had under his tree in Part Two, page 2, in its soft thought cloud: a
+// little farm of his own, with its sign of 100 and a gold coin. On the
+// right, what he has been given: the old lord's house, and the mountain
+// with it. The two houses are drawn at the same scale, so the farmhouse of
+// his dream and the great house sit side by side as they really would.
+function p5Vig27() {
+  const k = .55, cx = 154, cy = 238;
+  let s = vigSheet('More Than He Dreamed', 527, 30);
+  // the dream, in its cloud (Part Two's farmThought, smaller)
+  const puffs = [[-170, 30, 70], [-110, -56, 84], [-10, -84, 90], [100, -62, 84], [168, 20, 72], [110, 86, 74], [0, 100, 80], [-110, 86, 74], [0, 10, 140]];
+  for (const [x, y, r] of puffs) s += circ(cx + x * k, cy + y * k, (r + 2.4) * k + 1, SEPIA, 0, 'none');
+  for (const [x, y, r] of puffs) s += circ(cx + x * k, cy + y * k, r * k, '#fbf3dc', 0, 'none');
+  s += `<clipPath id="dream27"><ellipse cx="${cx}" cy="${f(cy + 10 * k)}" rx="${f(200 * k)}" ry="${f(150 * k)}"/></clipPath>`;
+  s += `<g clip-path="url(#dream27)">${g(`translate(${cx},${f(cy - 40 * k)}) scale(${k})`, dreamFarm())}</g>`;
+  // the little bubbles that show it is a dream
+  s += circ(98, 350, 5, '#fbf3dc', 1.6, SEPIA) + circ(84, 366, 3.6, '#fbf3dc', 1.4, SEPIA);
+  // what he was given: the house, and the bare mountain behind it, on the
+  // same ground, at the same scale as the dream's farmhouse
+  const gy = 330, hx = 440;
+  s += `<clipPath id="real27"><rect x="300" y="110" width="270" height="${gy - 110 + 30}" rx="14"/></clipPath>`;
+  let real = rct(300, 110, 270, 260, '#d9ecf5', 0, 'none') + bareMountain(hx + 10, gy - 6, 270, 160);
+  real += pth(`M300 ${gy - 8} C380 ${gy - 16} 480 ${gy - 12} 570 ${gy - 6} L570 ${gy + 40} L300 ${gy + 40}Z`, '#a9c27a', 2, '#6a7a4a');
+  real += g(`translate(${hx},${gy}) scale(${f(.24 * k)})`, manorHouse({}));
+  s += `<g clip-path="url(#real27)">${real}</g>` + rct(300, 110, 270, gy - 110 + 30, 'none', 2.4, SEPIA, { rx: 14 });
+  // what each one is
+  s += note(cx, 400, 'what he dreamed of:', 22, 'middle') + note(cx, 428, 'a little farm', 22, 'middle');
+  s += note(435, 400, 'what he was given:', 22, 'middle') + note(435, 428, 'this house, and', 22, 'middle') + note(435, 454, 'the mountain too', 22, 'middle');
   return s;
 }
