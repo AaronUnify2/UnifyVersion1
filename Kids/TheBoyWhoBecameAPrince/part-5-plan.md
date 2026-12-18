@@ -5,11 +5,12 @@ stood on 15 December 2026: 27 pages, plus a cover and an end page.
 
 **Status:** being drawn, in the tapestry, with all the shorter words
 (Aaron's answers of 15 December 2026 are at the end). Drawn so far:
-pages 1 to 27, with their taps and second pictures. The cover and the
-end page are being drawn by two helpers (fresh Claude sessions) at the
-same time, from the plan below, and checked and merged here. Aaron will
-review them all together once every page is drawn. The margin Boots is
-still the stand-in paw prints (sitting, from page 24).
+every page: the cover, pages 1 to 27 and the end page, with their taps
+and second pictures. The last four were drawn at the same time: pages 26
+and 27 here, and the cover and the end page by two helpers (fresh Claude
+sessions, each in its own copy), whose work was then checked and merged
+here. Next: Aaron's review of the whole part. The margin Boots is still
+the stand-in paw prints (sitting, from page 24).
 
 **Who is building it:** the Claude session that built Part One. Aaron asked
 for it because Part Five is mostly new pictures and second pictures.
@@ -908,10 +909,60 @@ the tapestry, he is a woven robin.
 
 **Cover** (suggestion): a medallion, like the other parts. The carriage at
 sunset, with a tapestry banner above showing the three kings and their gifts.
+- **As drawn (cover):** the gold medallion with its crown and ivy, the
+  same shape, size and place as on Parts Three and Four. The top of the
+  medallion is a woven banner, cut by its round edge: the three kings in
+  a row on a strip of woven grass, facing along the line as on pages 2
+  and 22. The first, sleeves rolled up, carries a sack of grain; the
+  second, in red with his crown of little towers, holds out a silver coin
+  with his own head on it; the third, old, white-bearded and in
+  spectacles, reads an open book. Under them runs a woven band with each
+  king's sign (sheaves, coins, books) and a row of red and blue points.
+  Below it is page 1's evening, in the book's own style: the golden
+  carriage (`northCoach`) on the last stretch of road with its lamps lit,
+  the king at the front window and the princess and prince at the back,
+  the sun going down behind it under pink and gold clouds (page 2's
+  window sky, `p5WindowSky`), and ahead, at the foot of the bare mountain,
+  the old lord's house (`manorHouse({ ogre: true })`) among stumps and
+  muddy fields. On the left of the medallion, Part Three's sheaf of wheat
+  and grain sack; on the right, a pile of books with an open one on top,
+  and a silver coin. The robin is on the medallion's rim, top right, as
+  on the other covers. Tap a king: he holds his gift up in front of him
+  and bobs it, "food!", "coins!" or "wisdom!" (page 22's words). Tap the
+  carriage: it rocks on its springs, its wheels turn and its flags
+  flutter, and "long, long ago…" appears above it. With reduced motion
+  the gift simply shows held up, and the words appear. Drawn in
+  `part-5-build/src/28-cover.js`.
 
 **End page:** "End of Part Five. Next: Part Six, The Mountain Comes Back." I'd
 suggest the manor at night with one window lit and the bare mountain under
 the moon, leading into Part Six.
+- **As drawn (end page):** the old lord's house later the same night,
+  from further down the road. The bare mountain fills the sky behind it
+  under the new moon, and high above shines the North Star, with the
+  Plough pointing to it (the third king steered by it). Everyone has gone
+  in, and the carriage has gone round to the stables: the door is shut,
+  the gatepost lantern is out, the logs are still heaped against the
+  walls, and the sign on the open gate still says WELCOME. Only the
+  window over the porch is lit, and in it, dark against the lamp, the
+  prince stands looking out at his mountain, with Boots on the sill. An
+  owl (new) sits on the right-hand chimney, and the robin on the wall.
+  Tap the window: three puffs rise to a thought cloud with the mountain
+  green again and the house at its foot, its lamps lit and a flag flying,
+  and "one day…" (a first look at Part Six). Tap the owl: it opens its
+  wings twice, "too-whit… too-whoo!". Tap the sky: a star shoots across
+  it, "make a wish!". With reduced motion the dream, the open wings and
+  the star simply show for the moment. The second picture, "The Tale
+  Goes On", is the king's tale as one tapestry in four woven pictures.
+  Three are finished, with page 22's words: the first king carrying grain
+  into his store, "food"; the second holding up a coin before his walls,
+  "coins"; the old third king reading by his tower, "wisdom". The fourth,
+  "and next…", is the prince's and only half done: he is stitched in,
+  in a red cape, holding up the key, but his bare mountain is only drawn
+  on the linen, its trees dotted in, and only half the panel's border is
+  woven. Two little trees are stitched in green already, and a needle
+  threaded with green wool runs to a ball of wool. Drawn in
+  `part-5-build/src/29-end.js`.
 
 ---
 
