@@ -175,7 +175,7 @@ function p5MapFrame() {
   const [x0, y0] = p5M(0, 0), [x1, y1] = p5M(1200, 800);
   let s = rct(x0, y0, x1 - x0, y1 - y0, 'none', 2, SEPIA) + rct(x0 - 5, y0 - 5, x1 - x0 + 10, y1 - y0 + 10, 'none', 1, SEPIA);
   const [cx, cy] = p5M(1120, 110);
-  s += circ(cx, cy, 15, '#f7edd3', 1.2, SEPIA) + pth(`M${cx} ${cy - 13} L${cx + 5} ${cy + 3} L${cx} ${cy} L${cx - 5} ${cy + 3}Z`, '#9e2b2f', 1, SEPIA) + note(cx, cy - 18, 'N', 18, 'middle');
+  s += circ(cx, cy, 15, '#f7edd3', 1.2, SEPIA) + pth(`M${cx} ${cy - 13} L${cx + 5} ${cy + 3} L${cx} ${cy} L${cx - 5} ${cy + 3}Z`, '#9e2b2f', 1, SEPIA) + note(cx, cy - 19, 'N', 24, 'middle');
   return s;
 }
 
@@ -446,15 +446,15 @@ function p5KingdomMap(stage) {
   s += '</g>' + p5MapFrame();
   // the names: only what this page is about
   if (at(0)) {
-    s += haloNote(64, 150, 'the mountains', 22) + haloNote(250, 382, 'the river', 22);
-    s += haloNote(...p5M(720, 712), 'springs', 22) + haloNote(...p5M(40, 470), 'the forest', 22);
-    s += haloNote(...p5M(820, 790), 'the hills', 22) + haloNote(...p5M(16, 276), '← to the sea', 20);
-    s += p5MapLabel(...p5M(760, 564), 'the first homes', 20);
+    s += haloNote(54, 150, 'the mountains', 24) + haloNote(238, 381, 'the river', 24);
+    s += haloNote(...p5M(720, 712), 'springs', 24) + haloNote(...p5M(40, 470), 'the forest', 24);
+    s += haloNote(...p5M(820, 790), 'the hills', 24) + haloNote(44, 179, '← to the sea', 24);
+    s += p5MapLabel(369, 340, 'the first homes', 24);
   }
   if (at(1)) {
     const [sx, sy] = p5M(...P5_STORE);
-    s += p5MapLabel(sx - 22, sy + 6, 'the store', 22, 'end') + p5MapLabel(548, 362, 'hungry homes', 22, 'end');
-    s += p5MapLabel(...p5M(640, 762), 'quarry', 20, 'middle');
+    s += p5MapLabel(sx - 22, sy + 6, 'the store', 24, 'end') + p5MapLabel(548, 354, 'hungry homes', 24, 'end');
+    s += p5MapLabel(317, 426, 'quarry', 24, 'middle');
   }
   if (at(3)) {
     const [tx, ty] = p5M(674, 508), [lx, ly] = p5M(...P5_LAKE.c);

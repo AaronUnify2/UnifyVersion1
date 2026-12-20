@@ -324,7 +324,7 @@ function p5Vig18() {
       s += pth(`M${x0 + 26} ${DECK + 22} Q${x0 + 46} ${DECK + 34} ${x1 - 14} ${DECK + 16}`, 'none', 9, '#7da2c5') + pth(`M${x0 + 26} ${DECK + 22} Q${x0 + 46} ${DECK + 34} ${x1 - 14} ${DECK + 16}`, 'none', 1, SEPIA, { opacity: .6 });
     }
   }
-  s += note(214, DECK + 26, 'z', 16) + note(226, DECK + 16, 'z', 20);
+  s += note(201, DECK + 29, 'z', 24) + note(215, DECK + 19, 'z', 28);
   // barrels of water and food, standing on the middle deck
   for (const x of [330, 368, 406, 444]) {
     s += pth(`M${x - 15} ${MID - 4} C${x - 19} ${MID - 22} ${x - 19} ${MID - 34} ${x - 15} ${MID - 48} L${x + 15} ${MID - 48} C${x + 19} ${MID - 34} ${x + 19} ${MID - 22} ${x + 15} ${MID - 4}Z`, '#b58a5c', 1.4, SEPIA);
@@ -360,9 +360,9 @@ function p5Vig18() {
     s += pth(d, 'none', 2, '#3f6e9a');
   }
   // the labels
-  s += note(44, 156, 'hammocks', 22) + ln(92, 162, 150, 224, SEPIA, 1.2);
-  s += note(558, 150, 'barrels', 22, 'end') + ln(522, 156, 420, 222, SEPIA, 1.2);
-  s += haloNote(318, 398, 'crates of books', 22) + ln(316, 386, 300, 352, SEPIA, 1.2);
+  s += note(44, 156, 'hammocks', 24) + ln(92, 162, 150, 224, SEPIA, 1.2);
+  s += note(558, 150, 'barrels', 24, 'end') + ln(522, 156, 420, 222, SEPIA, 1.2);
+  s += haloNote(318, 398, 'crates of books', 24) + ln(316, 386, 300, 352, SEPIA, 1.2);
   // why: the same ship seen from the end. Crates on top: it wobbles over.
   // Crates low down: it stays steady.
   const endOn = (cx, cy, tilt, low) => {
@@ -370,13 +370,13 @@ function p5Vig18() {
     let b = pth(e, '#a87d53', 1.4, SEPIA) + ln(0, -14, 0, -56, '#6a4327', 2.4) + ln(-28, -14, 28, -14, SEPIA, 1.6);
     if (low) b += rct(-16, 0, 14, 12, '#c8a676', 1, SEPIA) + rct(2, 0, 14, 12, '#c8a676', 1, SEPIA) + rct(-7, -12, 14, 12, '#c8a676', 1, SEPIA);
     else b += rct(-16, -38, 14, 12, '#c8a676', 1, SEPIA) + rct(2, -38, 14, 12, '#c8a676', 1, SEPIA) + rct(-7, -50, 14, 12, '#c8a676', 1, SEPIA) + rct(-18, -26, 36, 12, '#c8a676', 1, SEPIA);
-    let w = rct(-44, 0, 88, 34, '#8fb8dc', 0, 'none') + pth('M-44 0 q5 -3 11 0 q5 3 11 0 q5 -3 11 0 q5 3 11 0 q5 -3 11 0 q5 3 11 0 q5 -3 11 0 q5 3 11 0', 'none', 1.6, '#3f6e9a');
+    let w = rct(-44, 0, 88, 28, '#8fb8dc', 0, 'none') + pth('M-44 0 q5 -3 11 0 q5 3 11 0 q5 -3 11 0 q5 3 11 0 q5 -3 11 0 q5 3 11 0 q5 -3 11 0 q5 3 11 0', 'none', 1.6, '#3f6e9a');
     return g(`translate(${cx},${cy})`, w + g(`rotate(${tilt})`, b));
   };
-  s += endOn(92, 430, 24, false) + pth('M118 386 C130 392 136 404 134 414', 'none', 1.6, SEPIA) + arrowHead(134, 414, Math.PI / 2 + .2, 7, 1.6);
-  s += endOn(508, 430, 0, true);
-  s += note(92, 476, 'wobbly', 18, 'middle') + note(508, 476, 'steady', 18, 'middle');
-  s += note(300, 440, 'heavy goes low,', 21, 'middle') + note(300, 466, 'so the ship stays steady', 21, 'middle');
+  s += endOn(92, 426, 24, false) + pth('M118 382 C130 388 136 400 134 410', 'none', 1.6, SEPIA) + arrowHead(134, 410, Math.PI / 2 + .2, 7, 1.6);
+  s += endOn(508, 426, 0, true);
+  s += note(92, 475, 'wobbly', 24, 'middle') + note(508, 475, 'steady', 24, 'middle');
+  s += note(300, 438, 'heavy goes low,', 24, 'middle') + note(300, 466, 'so the ship stays steady', 24, 'middle');
   return s;
 }
 

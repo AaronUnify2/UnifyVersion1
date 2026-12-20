@@ -48,7 +48,7 @@ const PAGES = [
 
   /* ---- spring: the rain, the green fuzz, roots and birds ---- */
   // page 5
-  { text: 'Then the rain came, and this time, it soaked in.', theme: 'thaw', margin: 'tail', art: p6Page5, vig: p6Vig5, robin: ROBIN65,
+  { text: 'Then the rain came, and this time, it soaked in.', theme: 'thaw', margin: 'sit', art: p6Page5, vig: p6Vig5, robin: ROBIN65,
     taps: { sky65: tapSky65, swale65: tapSwale65, hay65: tapHay65 },
     note: 'The whole mountain under its hay in a soft spring rain, with no mud running off it and the creek at its foot running clear. In front, the farmer’s field, its swales brimming with clear water and their bushes in blossom, and the farmer and his wife holding a sack up between them like a roof over the children, all of them smiling up at the rain. Beside it, Part Four’s two mountains in the rain again: bare, the rain runs off and the creek goes brown; under hay, it soaks in and the creek runs clear.' },
   // page 6
@@ -74,7 +74,7 @@ const PAGES = [
     taps: { blooms69: tapBlooms69, bee69: tapBee69 },
     note: 'The whole mountain from the valley, covered from its foot to the top meadow in drifts of wildflowers, with the track running up the middle. Close in front, the meadow is full of the same flowers, red poppies, blue cornflowers, yellow buttercups, white daisies and pink clover, and bees are busy everywhere. By a bench with three straw beehives on it stands the farmer’s wife in a straw hat and a bee veil, and the robin sits on the end of the bench. Beside it, a straw beehive cut in half: the young bees low down in the comb, the bees’ own honey for the winter above and round them, and a little cap hive on top with a comb of spare honey, which is ours. A bee flies home from a clover flower with nectar.' },
   // page 10
-  { text: 'The princess came to visit often, to check on the mountain, she said.', theme: 'royal', margin: 'tail', art: p6Page10, vig: p6Vig10, robin: ROBIN610,
+  { text: 'The princess came to visit often, to check on the mountain, she said.', theme: 'royal', margin: 'lick', art: p6Page10, vig: p6Vig10, robin: ROBIN610,
     taps: { horse610: tapHorse610, ribbon610: tapRibbon610, boots610: tapBoots610 },
     note: 'Summer at the old lord’s house, its gate mended and the WELCOME sign on it. The princess steps down from her carriage looking only at the prince, who comes to meet her in his cape with hay still in his hair, holding out his hand. Behind them the mountain is in flower, and the coachman on his box points up at it, but nobody looks. Boots stands on the gatepost rolling his eyes, and the robin sits on the carriage lamp. Beside it, the road on a map: from the palace over the bridge, a night’s camp, and on to the old lord’s house, with a scale bar of one day’s drive: two days each way, just to see a mountain.' },
   // page 11

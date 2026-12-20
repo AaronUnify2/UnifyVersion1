@@ -185,14 +185,14 @@ function p5Vig6() {
   s += p5InkPerson(132, gl, 66, { tunic: '#a6b97c', fur: '#a87d53', spade: true });
   s += pth(`M186 ${gl + 14} C198 ${gl + 60} 214 ${gl + 86} 238 ${gl + 88}`, 'none', 2.4, '#9e2b2f', { 'stroke-dasharray': '7 6' });
   s += ln(242, gl + 76, 242, gl + 100, '#9e2b2f', 3);
-  s += note(150, gl + 126, 'can’t dig under!', 20, 'middle');
+  s += note(150, gl + 126, 'can’t dig under!', 24, 'middle');
   // inside: a cottage, safe
   s += g(`translate(486,${gl}) scale(.42)`, pth('M-66 0 L-66 -58 L66 -58 L66 0Z', '#f2e8d0', 3, SEPIA) +
     pth('M-84 -50 C-80 -100 -52 -128 -30 -130 Q0 -136 30 -130 C52 -128 80 -100 84 -50Z', '#e0c068', 3, SEPIA) +
     pth('M20 0 L20 -36 L44 -36 L44 0Z', '#8a6040', 2, SEPIA));
-  s += note(492, 180, 'inside', 20, 'middle') + note(120, 190, 'outside', 20, 'middle');
+  s += note(492, 180, 'inside', 24, 'middle') + note(120, 190, 'outside', 24, 'middle');
   // labels
-  const label = (x, y, tx, ty, text) => ln(x, y, tx - 4, ty - 6, SEPIA, 1.2) + note(tx, ty, text, 22);
+  const label = (x, y, tx, ty, text) => ln(x, y, tx - 4, ty - 7, SEPIA, 1.2) + note(tx, ty, text, 24);
   s += label(352, 136, 392, 112, 'walkway');
   s += label(362, 220, 396, 222, 'thick wall');
   s += label(394, 380, 420, 392, 'deep footing');

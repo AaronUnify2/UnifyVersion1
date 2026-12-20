@@ -77,7 +77,7 @@ function p6Vig10() {
   s += note(176, 262, 'a night’s camp', 24, 'middle');
   s += note(R.palace[0] - 4, R.palace[1] + 30, 'the palace', 24, 'end');
   // the compass rose
-  s += g('translate(524,398)', compassRose(20, true)) + note(524, 370, 'N', 20, 'middle');
+  s += g('translate(524,398)', compassRose(20, true)) + note(524, 369, 'N', 24, 'middle');
   // the scale bar: one day's drive, as long as the road from the bridge to
   // the house
   const day = Math.round(alongLength610(way2)), bx = 60, by = 428;

@@ -223,7 +223,7 @@ function p5Vig13() {
   const inside = left.concat(left.slice().reverse().map(([x, y]) => [W - x, y]));
   const P = pts => pts.map(([x, y]) => `${x} ${y}`).join(' L');
   const hole = `M${P(inside)}Z`, edge = `M0 0 L${P(inside)} L${W} 0`, ground = `${edge} L${W} 80 L0 80Z`;
-  const rows = [[92, 'empty'], [218, 'rain and springs'], [344, 'the Great Lake']];
+  const rows = [[92, ['empty']], [218, ['rain and', 'springs']], [344, ['the Great Lake']]];
   rows.forEach(([y, text], i) => {
     let p = pth(ground, '#d9c49a', 1.8, SEPIA) + hatchFill(ground, 'hatch', .4);
     const level = [72, 36, 0][i];
@@ -242,7 +242,8 @@ function p5Vig13() {
       for (const x of [W / 2 - 30, W / 2 + 34]) p += pth(`M${x - 12} -1 C${x - 12} -9 ${x + 4} -9 ${x + 4} -1Z`, '#f7edd3', 1.4, SEPIA) + circ(x + 4, -9, 4, '#4f7a34', 1.4, SEPIA) + pth(`M${x + 8} -9 l5 1 l-5 2`, '#e0a030', 1, SEPIA);
     }
     s += tag(48, y + 12, i + 1, 13) + g(`translate(78,${y + 28})`, p);
-    s += note(78 + W + 24, y + 66, text, 22, 'start');
+    // the name, at 24; a long one takes two lines
+    text.forEach((line, k) => { s += note(78 + W + 24, y + 67 + (k - (text.length - 1) / 2) * 28, line, 24, 'start'); });
     if (i < 2) s += arrow(48, y + 30, 48, y + 108, 1.8);
   });
   return s;

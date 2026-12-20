@@ -339,7 +339,7 @@ function p5Vig8() {
   // a miner at the mouth of the tunnel, his pick on his shoulder
   s += p5InkPerson(530, gy, 54, { tunic: '#a6b97c', fur: '#a87d53', pick: true, flip: true });
   // labels
-  const label = (x, y, tx, ty, text) => ln(x, y, tx, ty, SEPIA, 1.2) + note(x - 4, y + 6, text, 22, 'end');
+  const label = (x, y, tx, ty, text) => ln(x, y, tx, ty, SEPIA, 1.2) + note(x - 4, y + 7, text, 24, 'end');
   s += label(116, 172, 206, 200, 'grass');
   s += label(116, 232, 188, 252, 'soil');
   s += label(116, 312, 214, 316, 'rock');
@@ -365,7 +365,7 @@ function p5Vig9() {
   let s = vigSheet('From Rock to Coin', 509, 30);
   const W = 228, H = 178, boxes = [[42, 88, 'crush the ore'], [330, 88, 'heat it'], [330, 294, 'pour the silver'], [42, 294, 'stamp the coin']];
   boxes.forEach(([x, y, text], i) => {
-    s += rct(x, y, W, H, '#f6ead0', 1.6, SEPIA, { rx: 12 }) + tag(x + 20, y + 20, i + 1, 13) + note(x + W / 2, y + H - 14, text, 22, 'middle');
+    s += rct(x, y, W, H, '#f6ead0', 1.6, SEPIA, { rx: 12 }) + tag(x + 20, y + 20, i + 1, 13) + note(x + W / 2, y + H - 14, text, 24, 'middle');
   });
   s += arrow(278, 172, 322, 172, 2.4) + arrow(444, 270, 444, 290, 2.4) + arrow(322, 384, 278, 384, 2.4);
   const ore = (x, y, w) => pth(`M${f(x - w / 2)} ${f(y + w * .3)} L${f(x - w * .4)} ${f(y - w * .2)} L${f(x - w * .05)} ${f(y - w * .4)} L${f(x + w * .4)} ${f(y - w * .25)} L${f(x + w / 2)} ${f(y + w * .3)}Z`, '#9a7a58', 1.6, SEPIA) +
@@ -383,7 +383,7 @@ function p5Vig9() {
   s += pth('M434 214 L437 200 L451 200 L454 214Z', '#9aa3a9', 1.2, SEPIA) + ore(444, 200, 12);
   s += pth('M352 204 L388 196 L388 212 L352 214Z', '#a87d53', 1.4, SEPIA) + ln(388, 204, 400, 202, '#6d777e', 3);
   for (const x of [436, 452]) s += pth(`M${x} 98 q-6 -6 0 -12 q6 -6 0 -12`, 'none', 1.4, SEPIA, { opacity: .6 });
-  s += note(518, 140, 'hot!', 20, 'middle');
+  s += note(522, 141, 'hot!', 24, 'middle');
   // 3: the melted silver poured from the pot into a round mould
   s += pth('M396 420 L400 404 L492 404 L496 420Z', '#cdb68e', 1.6, SEPIA) + ell(446, 404, 22, 5, P5_SILVER, 1.4, SEPIA);
   s += g('translate(468,342) rotate(-58)', pth('M-16 -18 L16 -18 L12 14 L-12 14Z', '#9aa3a9', 1.6, SEPIA) + ell(0, -18, 16, 4, P5_SILVER, 1.2, SEPIA));

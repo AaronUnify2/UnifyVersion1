@@ -190,8 +190,8 @@ function p5Vig10() {
   // a raider outside, his coin held out; the sack he's swapped it for
   s += p5InkPerson(90, 420, 112, { tunic: '#c9b48a', fur: '#a87d53', give: true });
   s += p5InkCoin(128, 350, 9) + g('translate(232,420)', grainSack(40, 46));
-  s += arrow(146, 340, 308, 312, 2.4) + note(212, 312, 'coin in', 22, 'middle', -10);
-  s += arrow(296, 350, 254, 380, 2.4) + note(208, 398, 'sack out', 22, 'end');
+  s += arrow(146, 340, 308, 312, 2.4) + note(212, 311, 'coin in', 24, 'middle', -10);
+  s += arrow(296, 350, 254, 380, 2.4) + note(206, 398, 'sack out', 24, 'end');
   s += note(428, 456, 'always full', 28, 'middle');
   return s;
 }
@@ -351,7 +351,7 @@ function p5Vig11() {
   s += pth('M412 268 C412 222 482 222 482 268Z', '#d9a860', 1.8, SEPIA) + pth('M428 248 l8 -10 M444 244 l8 -12 M462 248 l7 -9', 'none', 1.6, SEPIA);
   s += ln(412, 268, 482, 268, SEPIA, 1.6);
   s += ln(526, 156, 526, 238, '#8a6038', 4) + ln(514, 156, 538, 156, '#8a6038', 4) + pth('M512 238 L540 238 L538 282 Q526 294 514 282Z', '#b8bec4', 1.6, SEPIA);
-  s += note(497, 262, 'or', 22, 'middle');
+  s += note(497, 259, 'or', 24, 'middle');
   s += note(480, 330, 'bread or a tool', 24, 'middle');
   // and back round: the one you spend it with spends it again
   s += pth('M480 350 C470 446 130 446 120 350', 'none', 2.2, SEPIA, { 'stroke-dasharray': '8 6' }) + arrowHead(120, 350, Math.atan2(-40, -8), 9, 2.2);
