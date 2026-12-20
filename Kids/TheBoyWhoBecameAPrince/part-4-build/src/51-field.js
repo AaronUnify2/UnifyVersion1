@@ -85,7 +85,7 @@ function p4Page15() {
   s += `<g data-tap="line415" data-px="620" data-py="560">${rct(180, 360, 440, 426, 'transparent', 0, 'none')}`;
   s += ell(px, py + 2, 108, 12, 'rgba(40,24,10,.35)', 0, 'none');
   s += `<g class="stick415">${pth(`M${f(back[0])} ${f(back[1])} L${tip[0]} ${tip[1]}`, 'none', 13, INK)}${pth(`M${f(back[0])} ${f(back[1])} L${tip[0]} ${tip[1]}`, 'none', 8, '#9a7346')}</g>`;
-  s += g(`translate(${px},${py}) scale(${pk})`, fineLines(person(PRINCE, { arms: { L: 'flat4', R: 'scratchLine4' }, face: { eyes: 'open', look: 1, lookDown: true, brows: 'normal', mouth: 'smile' } }), .72)) + '</g>';
+  s += g(`translate(${px},${py}) scale(${pk})`, fineLines(person(PRINCE, { arms: { L: 'flat4', R: 'scratchLine4' }, face: { eyes: 'open', look: 1, lookDown: true, brows: 'normal', mouth: 'say' } }), .72)) + '</g>';
   // his books
   s += [[212, 320, 8], [190, 284, 11]].map(([x, y, q]) => circ(x, y, q, '#fbf3dc', 2.2)).join('') + bookMemory4(126, 170, 92);
   // the first drop of rain

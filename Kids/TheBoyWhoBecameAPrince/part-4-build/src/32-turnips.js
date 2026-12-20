@@ -228,8 +228,8 @@ function p4Page4() {
   const K = 2.42, gy = 772, thin = .6, seat = 56;
   s += ell(600, gy, 420, 26, 'rgba(44,30,70,.22)', 0, 'none');
   s += g(`translate(604,${gy}) scale(${K})`, fineLines(bushel4(), .7));
-  const tall = fineLines(sulker4(ROBBER_TALL_BARE, -1, seat, { face: { eyes: 'open', look: -1, lookDown: true, brows: 'cross', mouth: 'frown' }, arms: { L: 'fold4', R: 'fold4' }, over: foldedArms(ROBBER_TALL_BARE) }), thin);
-  const short = fineLines(sulker4(ROBBER_SHORT_BARE, 1, seat, { face: { eyes: 'open', look: 1, lookDown: true, brows: 'cross', mouth: 'frown' }, arms: { L: 'tummy4', R: 'tummy4' }, farCls: 'kickleg44' }), thin);
+  const tall = fineLines(sulker4(ROBBER_TALL_BARE, -1, seat, { face: { eyes: 'open', look: -1, lookDown: true, brows: 'cross', mouth: 'growl' }, arms: { L: 'fold4', R: 'fold4' }, over: foldedArms(ROBBER_TALL_BARE) }), thin);
+  const short = fineLines(sulker4(ROBBER_SHORT_BARE, 1, seat, { face: { eyes: 'open', look: 1, lookDown: true, brows: 'cross', mouth: 'growl' }, arms: { L: 'tummy4', R: 'tummy4' }, farCls: 'kickleg44' }), thin);
   s += `<g data-tap="rumbleA44" data-px="300" data-py="330">${g(`translate(530,${gy}) rotate(-5) scale(${K})`, `${tall}<g class="tum4">${g('translate(0,-92) scale(1.25)', rumbleMarks4(61, INK, [-1]).replace(/width="2.6"/g, 'width="5"') + rumbleMarks4(61, '#ffe6a6', [-1]))}</g>`)}</g>`;
   s += `<g data-tap="rumbleB44" data-px="880" data-py="400">${g(`translate(704,${gy}) rotate(5) scale(${K})`, `${short}<g class="tum4">${g('translate(0,-84) scale(1.25)', rumbleMarks4(56, INK, [1]).replace(/width="2.6"/g, 'width="5"') + rumbleMarks4(56, '#ffe6a6', [1]))}</g>`)}</g>`;
   // what they had to give back

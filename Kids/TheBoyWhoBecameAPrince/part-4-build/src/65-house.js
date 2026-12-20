@@ -8,7 +8,7 @@ BOOTS_POSES.dangle4 = {
   tail: 'M16 -46 C40 -40 60 -54 60 -78 C60 -96 46 -98 46 -86'
 };
 function bootsDangle4() {
-  let s = bootsUp('dangle4', { eyes: 'smug', altEyes: 'closed' });
+  let s = bootsUp('dangle4', { eyes: 'smug', altEyes: 'closed', talk: true });
   // the claws he is looking at
   return s + pth('M-51 -113 l-3 -6 M-46.5 -116 l-1 -7 M-41 -115.5 l1.5 -6.6 M-37 -112 l4 -5', 'none', 1.5);
 }

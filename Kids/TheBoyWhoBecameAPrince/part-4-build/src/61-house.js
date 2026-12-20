@@ -312,7 +312,7 @@ function p4Page22() {
   const [, tableY] = at(0, 523);
   for (const [x, n, sil] of [[1128, 7, 0], [1172, 11, 1], [560, 4, 0], [604, 6, 1]]) s += coinStack(x, tableY, n, 22, !!sil);
   s += coinTilt(690, tableY - 4, 16, 10) + coinTilt(730, tableY - 3, 16, -14) + coinTilt(764, tableY - 4, 16, 20);
-  s += ell(424, tableY + 2, 62, 7, 'rgba(20,12,8,.35)', 0, 'none') + `<g data-tap="ask422" data-px="420" data-py="480">${rct(350, 506, 160, 220, 'transparent', 0, 'none')}${g(`translate(424,${f(tableY)}) scale(1.3)`, bootsUp('explain', { eyes: 'upRight', altEyes: 'squint' }))}</g>`;
+  s += ell(424, tableY + 2, 62, 7, 'rgba(20,12,8,.35)', 0, 'none') + `<g data-tap="ask422" data-px="420" data-py="480">${rct(350, 506, 160, 220, 'transparent', 0, 'none')}${g(`translate(424,${f(tableY)}) scale(1.3)`, bootsUp('explain', { eyes: 'upRight', altEyes: 'squint', talk: true }))}</g>`;
   // the day it happened
   s += `<g data-tap="ran422" data-px="180" data-py="250">${ranAway422(184, 200, 158)}</g>`;
   return s;

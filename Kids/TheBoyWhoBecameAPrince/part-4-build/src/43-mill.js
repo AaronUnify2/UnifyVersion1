@@ -48,7 +48,7 @@ function p4Page11() {
   // the prince on the left and the biggest woodcutter on the right, each in a
   // group of his own, so that they can step in to shake hands
   const pk = 3.3, px = 186, py = 912, bk = 3.02, bx = 1014, by = 950, fine = .52, hy = 572;
-  s += `<g class="leanA411">${g(`translate(${px},${py}) scale(${pk})`, fineLines(person(PRINCE, { arms: { L: 'hip', R: 'offerA4' }, noFore: 'R', face: { eyes: 'open', look: 1, brows: 'normal', mouth: 'smile' } }), fine))}</g>`;
+  s += `<g class="leanA411">${g(`translate(${px},${py}) scale(${pk})`, fineLines(person(PRINCE, { arms: { L: 'hip', R: 'offerA4' }, noFore: 'R', face: { eyes: 'open', look: 1, brows: 'normal', mouth: 'talk' } }), fine))}</g>`;
   s += `<g class="leanB411">${g(`translate(${bx},${by}) scale(${f(bk * 108) / 100},${bk})`, fineLines(person(CUTTER_BIG, { arms: { L: 'offerB4', R: 'down' }, noFore: 'L', face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'smile' } }), fine))}</g>`;
   // their forearms and hands
   const A = armAt(PRINCE, 'offerA4', 1)[0], B = armAt(CUTTER_BIG, 'offerB4', -1)[0];

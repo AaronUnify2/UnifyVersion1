@@ -26,8 +26,9 @@ function sideBoot4(x, k = 1) {
 }
 // Boots from the side, facing right, sitting as beautifully as he can: back
 // straight, paws together and his tail curled right round his boots. About
-// 125 tall. eyes as for catHead.
-function bootsSitSide4(eyes, altEyes) {
+// 125 tall. eyes as for catHead. talk: true opens his mouth, for when he is
+// the one speaking.
+function bootsSitSide4(eyes, altEyes, talk) {
   const F = CAT.fur, D = CAT.dark, W = CAT.white;
   let s = pth('M-8 -86 C-26 -72 -42 -42 -38 -14 C-36 0 -24 2 -8 2 L20 2 C28 -20 30 -50 20 -80Z', F, 2.4);
   s += pth('M8 -82 C26 -66 30 -40 22 -10 C10 -24 4 -56 8 -82Z', W, 0, 'none');
@@ -36,8 +37,8 @@ function bootsSitSide4(eyes, altEyes) {
   // his haunch, his boot, and then his tail, all the way round
   s += pth('M-30 -6 C-38 -34 -14 -44 2 -32 C14 -22 10 -4 4 0 L-24 2Z', F, 0, 'none') + pth('M-31 -10 C-34 -36 -12 -42 2 -32 C10 -26 12 -16 10 -8', 'none', 2.4, D) + sideBoot4(4, .84);
   s += `<g class="ctail">${limb('M-30 -8 C-50 2 -34 13 -6 11 C18 10 40 10 46 0 C49 -6 43 -11 38 -8', 9, F) + pth('M-28 5 l-3 8 M-10 6.6 l-1 8.4 M10 5.6 l1 8.6 M28 4 l3 8', 'none', 2.2, D)}</g>`;
-  let h = catHead(6, -100, 22, eyes);
-  if (altEyes) h += `<g class="alteyes">${catHead(6, -100, 22, altEyes)}</g>`;
+  let h = catHead(6, -100, 22, eyes, false, talk);
+  if (altEyes) h += `<g class="alteyes">${catHead(6, -100, 22, altEyes, false, talk)}</g>`;
   return s + `<g class="chead">${g('rotate(-9 6 -82)', h)}</g>`;
 }
 // Where things are in the long room from here to the end.
@@ -46,9 +47,9 @@ function ogreHere427() {
   const [x, y, k] = PLACE427.ogre;
   return g(`translate(${x},${y}) scale(${k})`, fineLines(ogreSide4(), .95));
 }
-function bootsHere427() {
+function bootsHere427(talk) {
   const [x, y, k] = PLACE427.boots;
-  return ell(x - 4, y + 12, 78, 9, 'rgba(30,20,10,.3)', 0, 'none') + g(`translate(${x},${y}) scale(${k})`, fineLines(bootsSitSide4('upRight', 'smug'), .85));
+  return ell(x - 4, y + 12, 78, 9, 'rgba(30,20,10,.3)', 0, 'none') + g(`translate(${x},${y}) scale(${k})`, fineLines(bootsSitSide4('upRight', 'smug', talk), .85));
 }
 // Page 27: Boots decided it was time to deal with this ogre. “I hear you can
 // turn into anything you like,” he said. “Even a lion?” The two of them, face
@@ -59,7 +60,7 @@ function bootsHere427() {
 function p4Page27() {
   let s = longRoom({ light: 'clear', noTable: true }).replace('<g class="portrait">', '<g class="portrait" data-tap="tip427" data-px="640" data-py="90">');
   s += `<g data-tap="puff427" data-px="800" data-py="120">${ogreHere427()}</g>`;
-  return s + `<g data-tap="polite427" data-px="296" data-py="540">${rct(200, 560, 190, 226, 'transparent', 0, 'none')}${bootsHere427()}</g>`;
+  return s + `<g data-tap="polite427" data-px="296" data-py="540">${rct(200, 560, 190, 226, 'transparent', 0, 'none')}${bootsHere427(true)}</g>`;
 }
 function tapPuff427(c) {
   c.once(c.el, 'swelling427', 2200);

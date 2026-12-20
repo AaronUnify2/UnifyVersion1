@@ -223,7 +223,7 @@ function p4Page24() {
   for (const [a, n, sil] of [[664, 11, 0], [698, 15, 1], [732, 9, 0]]) coins += coinStack(a, 526, n, 16, !!sil);
   s += g('translate(522,140) scale(.85)', longTable({ noCoins: true }) + g('translate(566,524) scale(1.16)', muddyBoots4()) + coins) + '</g>';
   // Boots, up on his toes to read them
-  s += `<g class="tiptoe424"><g class="step424">${ell(404, 780, 64, 8, 'rgba(20,12,8,.35)', 0, 'none')}<g data-tap="read424" data-px="400" data-py="470">${rct(330, 460, 190, 320, 'transparent', 0, 'none')}${g('translate(394,796) scale(2)', fineLines(bootsUp('reach', { eyes: 'bright', altEyes: 'down' }), .75))}</g></g></g>`;
+  s += `<g class="tiptoe424"><g class="step424">${ell(404, 780, 64, 8, 'rgba(20,12,8,.35)', 0, 'none')}<g data-tap="read424" data-px="400" data-py="470">${rct(330, 460, 190, 320, 'transparent', 0, 'none')}${g('translate(394,796) scale(2)', fineLines(bootsUp('reach', { eyes: 'bright', altEyes: 'down', talk: true }), .75))}</g></g></g>`;
   // and, in the joke, sitting down with one of them
   const sat = d => g('translate(286,788) scale(2.4)', fineLines(d, .75));
   s += `<g class="sat424" style="pointer-events:none">${ell(292, 786, 110, 10, 'rgba(20,12,8,.35)', 0, 'none')}<g class="hop424"><g class="reading424">${sat(bootsRead4())}</g><g class="shh424">${sat(bootsRead4(true))}</g></g></g>`;
