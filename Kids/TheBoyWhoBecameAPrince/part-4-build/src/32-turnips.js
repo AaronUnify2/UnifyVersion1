@@ -20,7 +20,7 @@ function openDoorWide() {
   let s = pth('M-62 -88 L-62 -160 Q-62 -166 -56 -166 L-12 -166 Q-6 -166 -6 -160 L-6 -86 Q-34 -83 -62 -88Z', '#3a1c1a', 2.2);
   s += rct(-50, -154, 32, 24, '#7f9bb4', 0, 'none', { opacity: .55 }) + rct(-58, -114, 50, 16, '#c0392b', 1.4, INK, { rx: 4 });
   s += ln(-32, -84, -32, -58, INK, 3) + ln(-10, -85, -10, -58, INK, 3) + rct(-38, -62, 34, 7, '#8a8a92', 1.6, INK, { rx: 2 });
-  return s + pth('M-6 -166 L8 -178 L8 -74 L-6 -86Z', '#9e2b2f', 2.2) + pth('M-2 -158 L5 -164 L5 -88 L-2 -94Z', 'none', 1.6, GOLD) + circ(4, -108, 2.4, GOLD, 1);
+  return s + pth('M-6 -166 L8 -178 L8 -74 L-6 -86Z', '#e6b43c', 2.2) + pth('M-2 -158 L5 -164 L5 -88 L-2 -94Z', 'none', 1.6, '#9e2b2f') + circ(4, -108, 2.4, '#9e2b2f', 1);
 }
 // Two people at one carriage window, listening: [who, face, across, size].
 function windowPair4(x, y, w, h, list) {
@@ -63,8 +63,8 @@ function p4Page3() {
   // the carriage, drawn up in the gap: the king on its step
   const C = 'translate(966,668) scale(2.16)';
   let coach = fineLines(royalCarriage({ king: false, princess: false, boots: '', flagCls: 'flag31' }) + openDoorWide(), .72);
-  // the king's shadow on its side, so that red stands out from red
-  coach += pth('M-84 -84 C-92 -130 -76 -170 -44 -172 L-14 -172 L-14 -77 Q-54 -76 -84 -84Z', 'rgba(38,6,16,.36)', 0, 'none');
+  // the king's shadow on its side (soft, now that the side is gold and his red robe stands out by itself)
+  coach += pth('M-84 -84 C-92 -130 -76 -170 -44 -172 L-14 -172 L-14 -77 Q-54 -76 -84 -84Z', 'rgba(110,60,10,.2)', 0, 'none');
   coach += fineLines(windowPair4(14, -156, 42, 40, [[PRINCE, { eyes: 'open', look: -1, brows: 'worried', mouth: 'small' }, .74, 10.6], [PRINCESS, { eyes: 'open', look: -1, brows: 'worried', mouth: 'small' }, .32, 11.4]]), .72);
   s += longShadow(1010, 672, 420, 34, .2) + g(C, coach);
   const king = `<g class="nod43">${fineLines(person(KING, { face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'small' }, arms: { L: 'beard', R: 'down' } }) + beardHand(KING, -1), .9)}</g>`;
