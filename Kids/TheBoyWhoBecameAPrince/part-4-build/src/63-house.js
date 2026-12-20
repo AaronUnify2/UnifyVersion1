@@ -115,7 +115,7 @@ function dv4TwoWays() {
   xs.forEach((x, i) => { s += stump(x - 26, A, 14) + stump(x + 28, A, 13); if (i) s += stump(x, A, 12); });
   s += stump(520, A, 13) + stump(548, A, 12);
   s += logHeap4(xs[0], A - 1, 10, 9.4);
-  s += note(330, 206, 'then nothing, ever', 26, 'middle');
+  s += note(330, 206, 'then none for a lifetime', 26, 'middle');
   // cut one, plant one: the wood stays, and a pile every year
   s += note(40, 286, 'cut one, plant one', 26);
   s += ln(76, Bg, 566, Bg, SEPIA, 2.4) + hatchFill(`M76 ${Bg} h490 v8 h-490Z`, 'hatch', .5);

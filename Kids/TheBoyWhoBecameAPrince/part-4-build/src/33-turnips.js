@@ -136,6 +136,41 @@ function dv4SameMan() {
   return s + note(300, 472, 'The same young man, seen differently.', 24, 'middle');
 }
 
+// Page 5, beside the words, redrawn: why velvet shines. Plain cloth is flat
+// woven threads. Velvet has thousands of short cut threads standing up from
+// the cloth, like mown grass. Stroke them one way and they lie flat and look
+// light; stroke them the other way and they stand up and look dark.
+function dv4Velvet() {
+  let s = vigSheet('Why Velvet Shines', 405, 30);
+  const RED = '#a3243a', LIGHT = '#cf5a70', DARK = '#6c1428', R = 62;
+  // cloth seen from the side, very close: thread ends, and one thread going over and under
+  const lens = (id, cx, cy, pile) => {
+    const y = cy + (pile ? 30 : 0);
+    let w = circ(cx, cy, R, '#fffaf0', 0, 'none'), d = `M${cx - 80} ${y}`;
+    if (pile) for (let i = -4; i <= 3; i++) for (const k of [-5, 0, 5]) { const x = cx + i * 20 + 10 + k; w += ln(x, y + 2, x + k * .5, y - 58 + Math.abs(k) * .6, DARK, 4.6, { 'stroke-linecap': 'round' }) + ln(x, y + 2, x + k * .5, y - 58 + Math.abs(k) * .6, RED, 2.6, { 'stroke-linecap': 'round' }); }
+    for (let i = -4; i <= 4; i++) d += ` Q${cx + i * 20} ${y + (i % 2 ? 24 : -24)} ${cx + i * 20 + 10} ${y}`;
+    w += pth(d, 'none', 7, SEPIA) + pth(d, 'none', 4, pile ? '#d98a98' : '#efe2c0');
+    for (let i = -4; i <= 4; i++) w += circ(cx + i * 20, y, 6.5, pile ? '#d98a98' : '#efe2c0', 1.8, SEPIA);
+    return `<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#${id})">${w}</g>` + circ(cx, cy, R, 'none', 3, SEPIA);
+  };
+  // the cape, with a little ring on it, and the ring seen close up
+  s += ln(318, 150, 392, 150, SEPIA, 1.6, { 'stroke-dasharray': '4 5' });
+  s += g('translate(292,166)', pth('M-13 -52 C-22 -16 -36 20 -40 46 Q0 58 40 46 C36 20 22 -16 13 -52Z', RED, 2.5, SEPIA) + pth('M-37 42 Q0 53 37 42', 'none', 4, GOLD) + pth('M-7 -36 Q-18 4 -20 40 M7 -36 Q18 4 20 40', 'none', 1.4, '#7a1a2a') + circ(0, -50, 5, GOLD, 1.6, SEPIA) + circ(12, -16, 13, 'none', 2.6, SEPIA));
+  s += lens('dv4velA', 112, 160, false) + lens('dv4velB', 456, 160, true);
+  s += note(112, 254, 'plain cloth: flat', 24, 'middle') + note(446, 254, 'velvet: threads stand up', 24, 'middle');
+  // a piece of velvet, stroked two ways
+  const q = rng(4055); let flat = '', up = '';
+  for (let i = 0; i < 70; i++) { const x = 140 + q() * 146, y = 290 + q() * 74; flat += `M${f(x)} ${f(y)} h-9 `; }
+  for (let i = 0; i < 90; i++) { const x = 308 + q() * 154, y = 288 + q() * 78; up += `M${f(x)} ${f(y)} v.1 `; }
+  s += rct(130, 280, 170, 94, LIGHT, 0, 'none') + rct(300, 280, 170, 94, DARK, 0, 'none');
+  s += pth(flat, 'none', 1.8, '#eba0ae', { 'stroke-linecap': 'round' }) + pth(up, 'none', 2.6, '#3e0816', { 'stroke-linecap': 'round' });
+  s += rct(130, 280, 340, 94, 'none', 2.6, SEPIA, { rx: 4 });
+  s += g('translate(268,330) scale(.5)', openHand4(1, '#f0c8a0', 'palm'));
+  s += arrow(128, 402, 92, 402, 2.6) + note(216, 410, 'this way: light', 24, 'middle');
+  s += note(384, 410, 'that way: dark', 24, 'middle') + arrow(472, 402, 508, 402, 2.6);
+  return s + note(300, 464, 'Velvet is soft: tiny threads, all standing on end.', 24, 'middle');
+}
+
 /* ---------- page 6 ---------- */
 
 // An arm held straight out to shake hands; its forearm is drawn separately

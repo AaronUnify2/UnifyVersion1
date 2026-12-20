@@ -52,7 +52,7 @@ const PAGES = [
     taps: { rumbleA44: tapRumbleA44, rumbleB44: tapRumbleB44, kick44: tapKick44 },
     note: 'The robbers sitting back to back on an upturned basket, sulking, tummies rumbling; behind them, cut off by the top of the picture, a royal robe and the hem of a crimson cape.' },
   // page 5
-  { text: 'The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.', theme: 'royal', margin: 'gPrincess', art: p4Page5, vig: dv4SameMan, robin: [283, 49, .9, true],
+  { text: 'The robbers had tipped the young man into the mud. But now he stood beside the king in a velvet cape, and this time they listened.', theme: 'royal', margin: 'gPrincess', art: p4Page5, vig: dv4Velvet, robin: [283, 49, .9, true],
     taps: { jaw45: tapJaw45, cape45: tapCape45, splat45: tapSplat45 },
     note: 'Looking up, as the robbers see it: the prince and the king standing tall against the sky, the robbers clutching their bare heads, and a round picture of the splash at the bridge.' },
   // page 6
@@ -130,7 +130,7 @@ const PAGES = [
     taps: { frame422: tapFrame422, ran422: tapRan422, roar422: tapRoar422, ask422: tapAsk422 },
     note: 'The ogre roaring at the old lord’s crooked portrait, and in a round picture the old lord hurrying off down the road, clutching his books.' },
   // page 23
-  { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'stand', art: p4Page23, vig: p4Vig23, robin: [1000, 78, 1, true],
+  { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'stand', art: p4Page23, vig: dv4Letter, robin: [1000, 78, 1, true],
     taps: { duck423: tapDuck423, flat423: tapFlat423, heh423: tapHeh423 },
     note: 'Boots, ears going back; and, big in a round picture, the old lord behind a haystack, red to the ears, with the king’s palace small and far away.' },
   // page 24

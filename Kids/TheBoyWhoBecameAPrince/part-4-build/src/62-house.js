@@ -131,6 +131,65 @@ function p4Vig23() {
   return p4Staircase('Who Do You Ask?', 423, { third, name: 'the lord', extra: pth('M398 182 Q410 138 452 128', 'none', 2.4, '#b9a98a', { 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }) });
 }
 
+// Page 23, beside the words, redrawn: a letter never gets tired. A horse can
+// only gallop so far. So the rider stops at every inn, leaves the tired horse
+// to rest, and rides on with the letter on a fresh one.
+// A horse side on, going right, feet at y = 0. A tired one hangs its head.
+function dv4PostHorse(col, tired) {
+  let s = '';
+  for (const [x, k] of [[-30, -1], [-18, 1], [30, -1], [42, 1]]) s += ln(x, -50, x + k * 4, -2, INK, 9) + ln(x, -50, x + k * 4, -2, col, 6) + rct(x + k * 4 - 5, -6, 10, 6, '#3a2a1e', 0, 'none');
+  s += pth('M-44 -70 C-60 -66 -64 -50 -58 -36', 'none', 6, '#5a3a22');
+  s += pth('M-44 -52 C-48 -80 -20 -90 10 -88 C40 -90 58 -78 56 -52 C50 -40 -38 -40 -44 -52Z', col, 2.4);
+  if (tired) {
+    s += pth('M36 -86 C54 -90 72 -80 88 -62 L72 -44 C66 -54 58 -58 50 -56Z', col, 2.2);
+    s += pth('M80 -68 C92 -66 102 -46 98 -34 C95 -27 86 -29 83 -37 C80 -46 76 -56 80 -68Z', col, 2) + pth('M85 -53 q4 3 8 0', 'none', 1.8, INK);
+    s += pth('M40 -88 C56 -90 70 -82 82 -70', 'none', 6, '#5a3a22') + pth('M80 -70 l-8 -8 l12 0', col, 1.4);
+    for (const [x, y, r] of [[108, -22, 6], [120, -30, 8], [135, -26, 6]]) s += circ(x, y, r, '#fffaf0', 1.6, SEPIA);
+    s += pth('M20 -100 q-3 6 0 9 q3 -3 0 -9 M-6 -102 q-3 6 0 9 q3 -3 0 -9', '#9cc4dc', 1.2, SEPIA);
+  } else {
+    s += pth('M40 -82 C50 -104 62 -120 78 -124 L92 -106 C80 -100 66 -86 58 -64Z', col, 2.2);
+    s += pth('M76 -126 C88 -130 106 -118 104 -106 C102 -100 94 -100 88 -104Z', col, 2) + circ(86, -116, 2.4, INK, 0, 'none');
+    s += pth('M44 -86 C52 -108 64 -122 76 -128', 'none', 6, '#5a3a22') + pth('M70 -128 l4 -12 l6 10', col, 1.4);
+  }
+  return s;
+}
+// The post rider on a horse, the sealed letter held up; feet of the horse at y = 0.
+const POST_RIDER4 = Object.assign({}, GUARD, { beard: false, hatCol: '#2b4a8b' });
+function dv4PostRider(col) {
+  let s = g('rotate(-4)', dv4PostHorse(col)) + pth('M-24 -90 L24 -90 L20 -62 L-20 -62Z', '#2b4a8b', 1.8, SEPIA);
+  const rider = person(POST_RIDER4, { arms: { L: 'down', R: 'up' }, face: { eyes: 'open', mouth: 'grin' }, held: { R: unsentLetter4(74) } });
+  s += `<clipPath id="dv4RiderClip"><rect x="-90" y="-300" width="200" height="214"/></clipPath>`;
+  s += `<g clip-path="url(#dv4RiderClip)">${g('translate(-2,-30) scale(.5)', rider)}</g>`;
+  s += pth('M2 -86 Q16 -72 13 -52', 'none', 13, INK) + pth('M2 -86 Q16 -72 13 -52', 'none', 9, '#3a3a4a') + ell(17, -48, 11, 6.5, '#3a2a1e', 1.8);
+  return s;
+}
+// A little inn: a house with a sign hanging out on a beam. Foot at 0,0, k is its size.
+function dv4Inn(k) {
+  return g(`scale(${k})`, rct(-30, -40, 60, 40, '#f3ead2', 2, SEPIA) + pth('M-38 -38 L-22 -70 L22 -70 L38 -38Z', '#b9873f', 2, SEPIA) + rct(8, -92, 10, 24, '#b98252', 1.6, SEPIA) +
+    rct(-8, -24, 16, 24, '#6b4a2e', 1.6, SEPIA) + rct(-25, -32, 11, 11, '#f4d58a', 1.4, SEPIA) + rct(14, -32, 11, 11, '#f4d58a', 1.4, SEPIA) +
+    ln(30, -46, 54, -46, SEPIA, 2.6) + ln(46, -46, 46, -40, SEPIA, 1.4) + rct(38, -40, 16, 14, '#9e2b2f', 1.4, SEPIA));
+}
+function dv4Letter() {
+  let s = vigSheet('A Letter Never Gets Tired', 423, 30);
+  // the whole road, small: the manor, three inns, and the king's palace far away
+  s += pth('M96 150 H500', 'none', 3, '#8a6a3c', { 'stroke-dasharray': '8 6' });
+  s += g('translate(66,152) scale(.085)', manorHouse()) + farPalace(536, 152, .36);
+  for (const x of [190, 300, 410]) s += g(`translate(${x},152)`, dv4Inn(.62));
+  for (const x of [136, 246, 356, 466]) s += arrowHead(x + 8, 150, 0, 11, 2.6);
+  // one inn, close up
+  const gy = 392;
+  s += ln(34, gy, 566, gy, SEPIA, 2.4) + hatchFill(`M34 ${gy} h532 v8 h-532Z`, 'hatch', .5);
+  s += g(`translate(72,${gy})`, dv4Inn(1.3));
+  // the horse that has just come in, puffing, left behind to rest
+  s += g(`translate(204,${gy}) scale(.92)`, dv4PostHorse('#b07c4c', true));
+  // the rider, away again on a fresh one
+  s += pth('M392 306 h-24 M388 334 h-32 M394 362 h-22', 'none', 2.6, SEPIA, { 'stroke-linecap': 'round' });
+  s += g(`translate(462,${gy}) scale(.95)`, dv4PostRider('#f4efe6'));
+  s += note(322, 212, 'the letter rides on', 24, 'middle') + arrow(414, 204, 448, 204, 2.4);
+  s += note(214, 426, 'tired horse rests', 24, 'middle') + note(472, 426, 'fresh horse', 24, 'middle');
+  return s + note(300, 466, 'Change horses at each inn: the letter travels all day.', 24, 'middle');
+}
+
 /* ---------- page 24 ---------- */
 // The sole of one of his feet, heel down at 0,0 and toes up, about 190 wide
 // and 330 tall. inn: 1 if his big toe is on the right, -1 on the left.
