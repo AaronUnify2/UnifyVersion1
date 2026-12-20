@@ -47,6 +47,14 @@ function princeTurned4(seatH, arms) {
   const from = princeBack4({ L: [[0, 0], [0, 0]], R: [[0, 0], [0, 0]] }), turned = from.slice(from.lastIndexOf('<path', from.indexOf('#e88f7e'))).replace(/M([\d.-]+) ([\d.-]+) Q([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+)" fill="none" stroke="#3a2617" stroke-width="1.8"([^>]*)>(?!.*stroke-width="1.8")/, (m, a, b, c, e, g1, h) => `M${a} ${f(+b - 2)} Q${c} ${f(+e + 4.4)} ${g1} ${f(+h - 2)}" fill="none" stroke="#3a2617" stroke-width="1.8"/>`);
   return plain.replace(usual, turned);
 }
+// seated() draws the whole leg in the colour of the breeches. The prince wears
+// white stockings below the knee (as he does standing, on pages 11 to 17), so
+// his shins are made white here: the two shins are the only lines drawn in
+// that crimson before the body, which starts at its clip path.
+function princeWhiteShins4(fig) {
+  const cut = fig.indexOf('<clipPath');
+  return fig.slice(0, cut).split(`stroke="${PRINCE.pants}"`).join(`stroke="${PRINCE.socks}"`) + fig.slice(cut);
+}
 // Page 18: “This young man,” said the king to the princess, “is very wise
 // indeed.” And the princess quite agreed. Inside the carriage as it rolls on,
 // with the washed evening light coming in. The king leans across with a hand
@@ -67,7 +75,7 @@ function p4Page18() {
   s += velvetSeat4(84, 372, 560, 424, 724) + velvetSeat4(486, 1130, 560, 424, 724);
   // the prince, at the far end, his mind on the mountain
   const k = 1.84, fy = 762;
-  s += ell(872, fy + 2, 92, 10, 'rgba(20,8,24,.4)', 0, 'none') + g(`translate(872,${fy}) scale(${k})`, fineLines(princeCapeSeated4() + princeTurned4(98, { L: 'lap4', R: 'muse4' }), .74));
+  s += ell(872, fy + 2, 92, 10, 'rgba(20,8,24,.4)', 0, 'none') + g(`translate(872,${fy}) scale(${k})`, fineLines(princeCapeSeated4() + princeWhiteShins4(princeTurned4(98, { L: 'lap4', R: 'muse4' })), .74));
   // the princess
   s += `<g data-tap="glow418" data-px="636" data-py="290">` + ell(640, fy + 2, 130, 11, 'rgba(20,8,24,.4)', 0, 'none');
   const pr = royalSeated(PRINCESS, { arms: 'lap', face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' }, alt: { eyes: 'down', brows: 'normal', mouth: 'grin' } });

@@ -15522,11 +15522,13 @@ function seated(sp, o, seatH) {
 // kettle steams; tap the father and he nods; tap the son and he turns his cap.
 
 // The father's long white beard, as Part One draws it (for a head of radius
-// 34 at 488,428), moved to wherever his head is drawn.
-function fatherBeard(cx, cy, r) {
+// 34 at 488,428), moved to wherever his head is drawn. up: how far to lift
+// the beard (not the moustache), so that no bare chin shows under his mouth.
+function fatherBeard(cx, cy, r, up = 0) {
   const beard = 'M454.7 426.3 C452 452 458 474 468 484 Q474 494 481 489 Q488 499 495 489 Q502 494 508 484 C518 474 524 452 521.3 426.3 L513.8 432.1 Q507 457 488 456 Q469 457 462.2 432.1Z';
   let s = pth(beard, '#e6e4de', 2.2, SEPIA) + hatchFill('M500 452 Q512 446 516 432 C519 458 512 476 504 486 Q500 470 500 452Z', 'hatch', .45);
   s += pth('M470 456 q-2 10 2 18 M480 462 q-1 9 1 18 M496 462 q1 9 -1 18 M506 456 q2 10 -2 18', 'none', 1.1, SEPIA, { opacity: .5 });
+  if (up) s = g(`translate(0,${f(-up)})`, s);
   s += pth('M479 440.5 Q484 434 488 438 Q492 434 497 440.5', 'none', 5.5, SEPIA) + pth('M479 440.5 Q484 434 488 438 Q492 434 497 440.5', 'none', 2.8, '#e6e4de');
   return g(`translate(${f(cx)},${f(cy)}) scale(${f(r / 34)}) translate(-488,-428)`, s);
 }
@@ -15547,8 +15549,6 @@ function fatherRoom() {
   for (let k = -6; k < 12; k++) s += ln(522 + k * 30, 156, 522 + k * 30 + 244, 400, '#6b5a40', 1.4) + ln(522 + k * 30, 400, 522 + k * 30 + 244, 156, '#6b5a40', 1.4);
   s += '</g>' + rct(522, 156, 236, 244, 'none', 2.5, SEPIA) + ln(640, 156, 640, 400, '#7a5432', 6);
   s += timber(496, 404, 288, 16);
-  // the model water wheel on the sill, still turning
-  s += timber(588, 362, 5, 42) + timber(612, 362, 5, 42) + g('translate(602,374)', `<g class="spin rev">${waterWheel(20)}</g>`);
   // curtains
   s += pth('M478 128 C500 200 470 300 500 430 L530 430 C512 330 528 230 512 128Z', '#9e2b2f', 2, SEPIA) + pth('M802 128 C780 200 810 300 780 430 L750 430 C768 330 752 230 768 128Z', '#9e2b2f', 2, SEPIA);
   s += hatchFill('M478 128 C500 200 470 300 500 430 L515 430 C495 300 505 200 495 128Z', 'hatch', .5) + hatchFill('M802 128 C780 200 810 300 780 430 L765 430 C785 300 775 200 785 128Z', 'hatch', .5);
@@ -15642,7 +15642,9 @@ function p3Page12() {
   // the father in his armchair, by the fire, turned to his son. (His left
   // forearm is drawn later, over his son's hand, so that it can pat it.)
   const fatherFace = { eyes: 'open', brows: 'normal', mouth: 'talk', old: true, look: -1 };
-  let father = seated(FATHER3, { arms: { L: 'pat', R: 'hold' }, noFore: 'L', face: fatherFace, altFace: { eyes: 'closed', mouth: 'smile', old: true } }, 118);
+  // (his beard a little higher than Part One drew it, right up under his open mouth)
+  const father12 = Object.assign({}, FATHER3, { more: (cx, cy, r) => fatherBeard(cx, cy, r, 5.5) });
+  let father = seated(father12, { arms: { L: 'pat', R: 'hold' }, noFore: 'L', face: fatherFace, altFace: { eyes: 'closed', mouth: 'smile', old: true } }, 118);
   father += kneeBlanket();
   s += g('translate(760,742) scale(.86)', armchair('back') + `<g data-tap="father12" data-px="780" data-py="480" class="dad12"><g class="nod">${father}</g></g>` + armchair('front'));
   // the sawmill brother on a stool beside him, one hand on the arm of the
@@ -15902,21 +15904,26 @@ const RIVER_GREEN = '<linearGradient id="riverGreen" x1="0" y1="0" x2="0" y2="1"
 function p3Page14() {
   let s = `<defs>${RIVER_GREEN}</defs>`;
   const M = MILL3, [wx, wy] = P3(M.wheelX1, M.shaftY, M.shaftZ);
-  // the wheel is full of carp, one wedged between every pair of paddles,
-  // round and round like the seats of a big wheel at a fair. Each sits on
-  // the wheel's near side, lying along its rim as on page 15, but drawn
-  // facing us so it still looks like a fish with the wheel seen edge on.
+  // the only clue to what has jammed it: one carp's tail, poking out past the
+  // rim between two paddles, up on the far side from the sawmill brother,
+  // who has not seen it. (Page 15 goes outside and shows the wheel full of
+  // carp.) Only the tail is drawn, and the bit of rim in front of it is
+  // drawn again over where the fish goes in.
   const RW = M.wheelR * M3.S, [cx, cy] = P3(M.wheelX1 + .04, M.shaftY, M.shaftZ);
+  const rad = 7.5 * 2 * Math.PI / PADDLES;
+  // where the rim's edge is there, and which way is out from the hub, once
+  // the wheel is stood on its edge
+  const ex = Math.cos(rad) * M3.DX, ey = -Math.cos(rad) * M3.DY + Math.sin(rad);
+  const tailAt = `translate(${f(cx + ex * RW)},${f(cy + ey * RW)}) rotate(${f(Math.atan2(-ey, -ex) * 180 / Math.PI)}) scale(.8) translate(74,0)`;
   let ring = circ(cx, cy, RW * 1.13, 'none', 0, 'none');
-  for (let i = 0; i < PADDLES; i++) {
-    const rad = (i + .5) * 2 * Math.PI / PADDLES, rr = RW * .95;
-    const x = Math.cos(rad) * rr, y = Math.sin(rad) * rr;
-    // the rim's direction there, once the wheel is stood on its edge
-    const tx = -Math.sin(rad) * M3.DX, ty = Math.sin(rad) * M3.DY + Math.cos(rad);
-    const flip = i % 2 ? ' scale(-1,1)' : '';
-    ring += g(`translate(${f(cx + x * M3.DX)},${f(cy - x * M3.DY + y)}) rotate(${f(Math.atan2(ty, tx) * 180 / Math.PI)})${flip} scale(.34)`, carp({ col: 'gold', mouth: i % 3 === 1 ? 'O' : undefined }));
-  }
-  // (the carp strain with the wheel when either is tapped: the wheel's own
+  // (carp()'s own tail, and the last of its body, in page 15's gold)
+  const C = CARP.gold;
+  ring += g(tailAt, pth('M-70 -9 C-84 -18 -100 -34 -116 -44 C-108 -22 -104 -9 -98 0 C-104 9 -108 22 -116 42 C-100 32 -84 18 -70 9Z', C.fin, 2.2) +
+    pth('M-78 -10 L-106 -34 M-80 -3 L-100 -3 M-80 6 L-106 30', 'none', 1.4, C.line, { opacity: .7 }) +
+    pth('M-68 -11 L-74 -10 L-74 10 L-68 11Z', C.body, 2.2));
+  ring += `<clipPath id="p14rim"><circle cx="${f(Math.cos(rad) * RW * .93)}" cy="${f(Math.sin(rad) * RW * .93)}" r="${f(RW * .16)}"/></clipPath>` +
+    side3(M.wheelX1 + .01, M.shaftY, M.shaftZ, `<g clip-path="url(#p14rim)">${wheelNearRim(RW)}</g>`);
+  // (the tail strains with the wheel when either is tapped: the wheel's own
   // tap spot is shared, so tapGroan14 can find both)
   const [wpx, wpy] = P3(M.wheelX1, M.shaftY + M.wheelR + .5, M.shaftZ);
   const carpRing = `<g data-tap="mill" data-hint="no" data-px="${f(wpx)}" data-py="${f(wpy)}"><g class="jolt">${ring}</g></g>`;
@@ -19616,6 +19623,9 @@ function p3Page37() {
   // an autumn tree on this side of the creek, its leaves coming down
   s += leafyTree(1110, 664, 300, 3771, 'autumn') + fallingLeaves([[1040, 560, 1], [1150, 520, 4], [980, 620, 7]]);
   s += reeds(1000, 660, 90, 37) + reeds(60, 664, 80, 38);
+  // the grass tufts and flowers of the near bank: drawn before the three of
+  // them, so that nothing grows over the king, the prince or Boots
+  s += meadow(3737, 0, 1200, 690, 800, 50, '#6a7a2e', ['#e3b03a', '#d9822b']);
   // the king, thinking it over, and the young prince, pointing north
   // across the bridge: both at the one scale, from their own heights, so
   // the king (300) stands well above the young man (236)
@@ -19625,7 +19635,6 @@ function p3Page37() {
   s += `<g data-tap="north37" data-px="390" data-py="500">${g(`translate(390,770) scale(${k})`, `<g class="pointer">${prince}</g>`)}</g>`;
   // Boots, looking too: up and over to the bridge and the mountain
   s += `<g data-tap="boots37" data-px="540" data-py="580">${g('translate(546,776) scale(1.25)', bootsUp('stand', { eyes: 'upRight' }))}</g>`;
-  s += meadow(3737, 0, 1200, 690, 800, 50, '#6a7a2e', ['#e3b03a', '#d9822b']);
   return s;
 }
 function tapChop37(c) {
@@ -20155,7 +20164,7 @@ const PAGES = [
   // page 14
   { text: 'Then one hot morning, the water wheel creaked, groaned and stopped.', theme: 'engineer', margin: 'away', jam: true, art: p3Page14, vig: p3Vig14,
     taps: { mill: tapGroan14, bro14: tapBro14 }, robin: robin3(9.3, 5.28, 3.1, 1.0, true),
-    note: 'Inside the sawmill, from the same angle as the broken cog in Part One: the big saw stalled halfway through a log and the sawmill brother scratching his head.' },
+    note: 'Inside the sawmill, from the same angle as the broken cog in Part One: the big saw stalled halfway through a log and the sawmill brother scratching his head. Just one clue shows on the stopped wheel: a carp’s tail poking out past the rim.' },
   // page 15
   { text: 'Its paddles were jammed full of carp!', theme: 'river', margin: 'away', art: p3Page15, vig: p3Vig15,
     taps: { carp15: tapCarp15, wheel15: tapWheel15, men15: tapMen15 }, robin: [1010, 290, .66, true],

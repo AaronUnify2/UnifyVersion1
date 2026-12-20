@@ -21,7 +21,9 @@ EXTRA_POSES.aloft2 = ({ sx, sy, side, H }) => [[sx + side * H * .09, sy - H * .1
 // but this one is as big as a cartwheel. The old one leans on the wall. The
 // king is impressed, and the princess is smiling. Tap the prince or his cog and
 // it goes on with a click: everything turns, the saw sings, the sawdust flies
-// and the woodcutters cheer. Tap again and it comes off, to be fitted again.
+// and the woodcutters cheer, each with a silver coin held up in his hand (the
+// coins come only once the saw is cutting, a moment after it starts: “soon”).
+// Tap again and it comes off, to be fitted again.
 function p4Page12() {
   const C = COG412, S = SAW412, fy = 610, r2 = 42, c2x = C.x + C.R + r2 + 13;
   let s = '';
@@ -47,10 +49,13 @@ function p4Page12() {
   s += pth(`M${C.x - 46} ${fy + 8} L${C.x - 24} ${C.y + 30} L${C.x + 24} ${C.y + 30} L${C.x + 46} ${fy + 8}Z`, '#84623e', 2.6) + rct(C.x - 34, C.y + 22, 68, 16, '#6d777e', 2.4);
   // ---- the woodcutters, behind the bench ----
   const K = 1.2, HOPE = { eyes: 'open', brows: 'worried', mouth: 'smile' }, JOY = { eyes: 'closed', brows: 'normal', mouth: 'grin' };
+  // the coin each of them holds up once the saw is cutting again: silver,
+  // like the coins beside the words
+  const pay = `<g class="pay412">${marketCoin(0, -17, 14, 'silver')}</g>`;
   s += '<g data-tap="cheer412" data-px="800" data-py="200">';
   [[WOODCUTTER, 960, 646, -1, 'hip'], [CUTTER_THIN, 652, 644, -1, 'tie'], [CUTTER_YOUNG, 1038, 628, -1, 'clap'], [CUTTER_BIG, 868, 650, -1, 'clasp4']].forEach(([sp, x, y, look, pose], i) => {
     const at = `translate(${x},${y}) scale(${f(K * (sp === CUTTER_BIG ? 1.1 : 1) * 100) / 100},${K})`, d = `style="animation-delay:${i * 90}ms"`;
-    s += `<g class="wait412">${g(at, fineLines(person(sp, { arms: { L: pose, R: pose }, face: Object.assign({ look }, HOPE) }), .86))}</g><g class="joy412"><g class="hop412" ${d}>${g(at, fineLines(person(sp, { arms: { L: 'up', R: 'up' }, face: JOY }), .86))}</g></g>`;
+    s += `<g class="wait412">${g(at, fineLines(person(sp, { arms: { L: pose, R: pose }, face: Object.assign({ look }, HOPE) }), .86))}</g><g class="joy412"><g class="hop412" ${d}>${g(at, fineLines(person(sp, { arms: { L: 'up', R: 'up' }, held: { R: pay }, face: JOY }), .86))}</g></g>`;
   });
   s += '</g>';
   // the long shaft out to the saw, on its trestles
@@ -110,6 +115,7 @@ function tapFit412(c) {
     c.sparks(COG412.x, COG412.y, 16, ['#fff4c0', '#f0d47a', '#ffffff'], 130, 3);
     c.pop(COG412.x, COG412.y - 120, 'click!', 44);
     sing412(c, 500);
+    c.pop(850, 150, 'clink, clink!', 34, 1700);
   }, 1050);
 }
 function tapSaw412(c) {

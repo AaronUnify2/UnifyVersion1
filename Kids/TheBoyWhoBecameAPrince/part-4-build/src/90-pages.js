@@ -84,7 +84,7 @@ const PAGES = [
   // page 12
   { text: 'The prince carved a brand-new cog, the great saw sang again, and soon there were coins in the woodcutters’ pockets.', theme: 'engineer', margin: 'away', art: p4Page12, vig: p4Vig12, robin: [632, 100, 1, false],
     taps: { fit412: tapFit412, saw412: tapSaw412, cheer412: tapCheer412, proud412: tapProud412 },
-    note: 'Inside the mill, from the same angle as Part One, page 24: the prince on a crate fitting a freshly carved cog, the saw spinning, the woodcutters cheering, the king impressed and the princess smiling.' },
+    note: 'Inside the mill, from the same angle as Part One, page 24: the prince on a crate fitting a freshly carved cog, the saw spinning, the woodcutters cheering, each holding up a silver coin once the saw is cutting, the king impressed and the princess smiling.' },
 
   /* ---- the muddy field: a rainy afternoon ---- */
   // page 13
