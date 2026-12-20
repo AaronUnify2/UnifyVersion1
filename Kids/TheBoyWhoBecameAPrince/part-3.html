@@ -11681,6 +11681,7 @@ function marginBoots(L, page) {
   const B = L.B, sc = B * 2.6 / 100;
   const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
   if (pose === 'none') return '';
+  if (CORNER_GUESTS[pose]) return castCorner(L, pose);
   if (pose === 'away') return awayPrints(L);
   if (pose === 'prints') {
     return bootsPrints(L);
@@ -11698,6 +11699,65 @@ function marginBoots(L, page) {
   return `<g class="mboots" data-tap="boots" data-hint="no" data-px="${f(x)}" data-py="${f(top)}">` +
     rct(x - B * 1.3, top, B * 2.6, y - top, 'transparent', 0, 'none') +
     g(t, `<g class="mb">${cat}</g>`) + '</g>';
+}
+
+/* ---------- the corner cast ----------
+   On the pages where Boots is away, a guest takes his corner: somebody
+   from the story, drawn with the story's own drawings. A page asks for
+   one by name, as it asks for one of Boots's poses (margin: 'gFox').
+
+   Every guest is drawn in the space marginBoots draws Boots in: (0,0) is
+   the spot he sits on, 100 is about as tall as he sits, and CAST_LINE is
+   the height of the gold line he peeks over. A guest gives back
+   { svg, box }; box = [left, top, right] is the part that can be seen
+   (people are cut off at the gold line, and a browser measures the hidden
+   part too, so the box is given by hand). */
+const CAST_LINE = -0.3 * 100 / 2.6;
+// People are cut off just above the gold line, so the line stays whole.
+const CAST_EDGE = 2;
+let CAST_USES = 0;
+const CORNER_GUESTS = {};
+
+// Whatever is drawn, hidden below the gold line.
+function castClip(inner) {
+  const id = 'castclip' + (++CAST_USES);
+  return `<clipPath id="${id}"><rect x="-300" y="-400" width="600" height="${f(400 + CAST_LINE - CAST_EDGE)}"/></clipPath>` + g('', inner, { 'clip-path': `url(#${id})` });
+}
+// Head and shoulders of one of the book's people, looking over the gold
+// line. sp: the person (KING, SELLER ...). o.r: how big the head is (Boots's
+// own is 22). o.cut: how far below the middle of the head the gold line
+// comes, in head sizes. o.x: left or right. o.hands: two hands resting on
+// the line. o.face, o.arms: as for person(). o.over(cx, cy, r): something
+// drawn over the head afterwards (a beard).
+function castBust(sp, o = {}) {
+  const r = o.r || 24, k = r / sp.headR, x = o.x || 0;
+  const headCY = -sp.H + sp.headR * 1.15;
+  const cutAt = headCY + sp.headR * (o.cut || 2);
+  let who = person(sp, { face: o.face, arms: o.arms });
+  if (o.over) who += o.over(0, headCY, sp.headR);
+  let s = castClip(g(`translate(${f(x)},${f(CAST_LINE - CAST_EDGE - k * cutAt)}) scale(${f(k)})`, who));
+  if (o.hands) {
+    const hx = sp.H * .14 * k * .8;
+    for (const side of [-1, 1]) s += circ(x + side * hx, CAST_LINE - 1, 5.4, sp.skin, 2.2);
+  }
+  return s;
+}
+// A drawing made for a big picture has thin lines once it is shrunk to
+// corner size: this makes every line k times thicker.
+function castThick(svg, k) {
+  return svg.replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${f(w * k)}"`);
+}
+// The guest in the corner, where Boots would sit. The see-through box in
+// .mb is the part that can be seen, so the words make room for a guest as
+// they do for Boots (bootsBox measures it).
+function castCorner(L, name) {
+  const B = L.B, sc = B * 2.6 / 100;
+  const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
+  const c = CORNER_GUESTS[name]();
+  const [x0, top, x1] = c.box;
+  return `<g class="mguest" data-guest="${name}">` +
+    g(`translate(${f(x)},${f(y)}) scale(${f(sc)})`,
+      `<g class="mb">${rct(x0, top, x1 - x0, -top, 'transparent', 0, 'none')}</g><g class="mg">${c.svg}</g>`) + '</g>';
 }
 
 // The illuminated capital letter that opens each page.
@@ -20100,10 +20160,10 @@ function dv3NorthStar() {
    ===================================================================== */
 
 const PAGES = [
-  { kind: 'cover', theme: 'royal', margin: 'away', art: sceneCover3, robin: [884, 252, 1.4, false],
+  { kind: 'cover', theme: 'royal', margin: 'gLittlest', art: sceneCover3, robin: [884, 252, 1.4, false],
     taps: { coverWave: tapCoverWave, coverGobble: tapCoverGobble },
     note: 'The sawmill clearing in autumn: the young man with his turkeys, the littlest one at his feet, the tall saplings and the water wheel behind.' },
-  { kind: 'chapter', title: 'Spring', theme: 'spring', margin: 'away', art: sceneSpring3, robin: [960, 116, 1, true],
+  { kind: 'chapter', title: 'Spring', theme: 'spring', margin: 'gHen', art: sceneSpring3, robin: [960, 116, 1, true],
     taps: { nest: tapNest, blossom: tapBlossom, flutter: tapFlutter, millwheel: tapMillWheel },
     note: 'Spring at the edge of the woods: blossom on the young saplings, and a wild turkey hen on her nest in the long grass.' },
   // page 1
@@ -20111,125 +20171,125 @@ const PAGES = [
     taps: { wave1: tapWave1, tinyBoots: tapTinyBoots, coin1: tapCoin1, blossom: tapBlossom }, robin: hollowSeat(160, 720, 620, .8, false),
     note: 'The young man under his tree, turned to the lane and shading his eyes to watch Boots go, his one remaining gold coin in his other hand; far up the lane, Boots trots away towards the town on four paws, tail up, his bundle on a stick.' },
   // page 2
-  { text: 'The young man decided it was time to start something of his very own.', theme: 'spring', margin: 'away', art: p3Page2, vig: dv3SunHigher,
+  { text: 'The young man decided it was time to start something of his very own.', theme: 'spring', margin: 'gFather', art: p3Page2, vig: dv3SunHigher,
     taps: { tall2: tapTall2, tit2: tapTit2, blossom: tapBlossom }, robin: hollowSeat(240, 712, 520, .7, false),
     note: 'The young man standing up tall and close under his tree, hands on his hips and a determined look, the whole farm behind him.' },
   // page 3
-  { text: '“There are big turkeys in the woods,” he told his brother. “Let’s catch some and raise them on the farm.”', theme: 'farm', margin: 'away', art: p3Page3, vig: p3Vig3,
+  { text: '“There are big turkeys in the woods,” he told his brother. “Let’s catch some and raise them on the farm.”', theme: 'farm', margin: 'gWildTurkey', art: p3Page3, vig: p3Vig3,
     taps: { peek3: tapPeek3, man3: tapMan3, bro3: tapBro3 }, robin: [1048, 562, .7, true],
     note: 'The young man pointing toward the forest while the farm brother leans on his pitchfork, listening; a wild turkey peeps out from behind a tree, its tail fan poking out on the other side.' },
   // page 4
-  { text: '“I’m much too busy for turkeys,” said the farm brother.', theme: 'farm', margin: 'away', art: p3Page4, vig: dv3FarmDay,
+  { text: '“I’m much too busy for turkeys,” said the farm brother.', theme: 'farm', margin: 'gFox', art: p3Page4, vig: dv3FarmDay,
     taps: { wobble4: tapWobble4, bawk4: tapBawk4, slosh4: tapSlosh4, shrug4: tapShrug4 }, robin: [1112, 476, .8, true],
     note: 'The farm brother loaded down with egg baskets (one egg balanced right on top), a milk pail and a chicken under one arm. His hoe leans on the fence, waiting.' },
   // page 5
-  { text: '“That’s alright,” said the young man, “I’ll raise them on the sawmill land, where the trees have been cut.”', theme: 'spring', margin: 'away', art: p3Page5, vig: p3Vig5,
+  { text: '“That’s alright,” said the young man, “I’ll raise them on the sawmill land, where the trees have been cut.”', theme: 'spring', margin: 'gHen', art: p3Page5, vig: p3Vig5,
     taps: { room5: tapRoom5, millwheel: tapMillWheel, flutter: tapFlutter, sway5: tapSway5, rings5: tapRings5 }, robin: [960, 755, .8, true],
     note: 'A sunny clearing of stumps and young saplings, the sawmill and water wheel in the background: unused ground that won’t compete with the farm.' },
   // page 6
-  { text: '“The turkeys can scratch and peck and help the new trees grow, and when autumn comes, we’ll have turkeys to sell.”', theme: 'spring', margin: 'away', art: p3Page6, vig: p3Vig6,
+  { text: '“The turkeys can scratch and peck and help the new trees grow, and when autumn comes, we’ll have turkeys to sell.”', theme: 'spring', margin: 'gWildTurkey', art: p3Page6, vig: p3Vig6,
     taps: { heart6: tapHeart6, bro6: tapBro6, dream6: tapDream6, flutter: tapFlutter, millwheel: tapMillWheel }, robin: [64, 736, .8, false],
     note: 'The young man with his hand on his heart and the farm brother starting to smile, and above them, in a thought cloud, turkeys foraging among the saplings.' },
   // page 7
-  { text: 'So he laid a trail of grain into a little pen at the edge of the woods, and one by one, the wild turkeys wandered in.', theme: 'forest', margin: 'away', art: p3Page7, vig: dv3TrapGate, onShow: walkSoon7,
+  { text: 'So he laid a trail of grain into a little pen at the edge of the woods, and one by one, the wild turkeys wandered in.', theme: 'forest', margin: 'gFox', art: p3Page7, vig: dv3TrapGate, onShow: walkSoon7,
     taps: { flock7: tapFlock7, grain7: tapGrain7, tug7: tapTug7 }, robin: [558, 564, .7, false],
     note: 'A winding trail of grain leading into a little wooden pen, wild turkeys pecking their way along it and inside, while the young man watches from behind a bush, holding a long string tied to the stick that props the gate open.' },
   // page 8
-  { text: 'He built them a tall roost from long wooden poles, so they could sleep up high, safe from the foxes.', theme: 'twilight', margin: 'away', art: p3Page8, vig: p3Vig8,
+  { text: 'He built them a tall roost from long wooden poles, so they could sleep up high, safe from the foxes.', theme: 'twilight', margin: 'gFather', art: p3Page8, vig: p3Vig8,
     taps: { fox8: tapFox8, flap8: tapFlap8, tie8: tapTie8 }, robin: [668, 322, .7, true],
     note: 'The young man pulling tight the rope that lashes a tall roost of long, straight poles at dusk, turkeys perched on the rungs, a crescent moon, and a curious fox looking up from the bushes beside it.' },
   // page 9
-  { text: 'By the end of spring, fluffy chicks were following their mothers everywhere.', theme: 'spring', margin: 'away', art: p3Page9, vig: dv3TurkeyEgg,
+  { text: 'By the end of spring, fluffy chicks were following their mothers everywhere.', theme: 'spring', margin: 'gChick', art: p3Page9, vig: dv3TurkeyEgg,
     taps: { peeps9: tapPeeps9, little9: tapLittle9, laugh9: tapLaugh9, run9: tapRun9 }, robin: [150, 588, .7, false],
     note: 'Turkey hens leading lines of fluffy chicks between the saplings, the young man laughing as they weave around his feet (one peeps out between them), the littlest chick hurrying to catch up, and the roost behind with a hen dozing on top.' },
-  { kind: 'chapter', title: 'Summer', theme: 'summer', margin: 'away', art: sceneSummer3, robin: [280, 544, 1, false],
+  { kind: 'chapter', title: 'Summer', theme: 'summer', margin: 'gFox', art: sceneSummer3, robin: [280, 544, 1, false],
     taps: { sun: tapSun, leap: tapLeap, dragonfly: tapDragonfly, brood: tapBrood },
     note: 'The sawmill in high summer: a dragonfly, a hot sun, and the river just starting to look green.' },
   // page 10
-  { text: 'When summer came, the sawmill brother took his timber to market, but a stranger was there too, selling timber for much, much less.', theme: 'market', margin: 'away', art: p3Page10, vig: p3Vig10,
+  { text: 'When summer came, the sawmill brother took his timber to market, but a stranger was there too, selling timber for much, much less.', theme: 'market', margin: 'gHen', art: p3Page10, vig: p3Vig10,
     taps: { seller10: tapSeller10, queue10: tapQueue10, bro10: tapBro10, board10: tapBoard10 }, robin: [420, 433, .7, false],
     note: 'The sawmill brother arriving at market with a cart of neat, golden boards, and beside his stall a sneaky seller with a thin moustache, a long dark coat and a crafty little grin, a huge untidy heap of cheap boards, and a sign with a tiny price. Shoppers queue up the street with their trolleys to buy his boards, and far up the road an ox cart brings more down from a fresh bite cut out of the mountain woods.' },
   // page 11
-  { text: 'Nobody bought the sawmill brother’s boards, and he went home worried.', theme: 'summer', margin: 'away', art: p3Page11, vig: dv3BoardStack,
+  { text: 'Nobody bought the sawmill brother’s boards, and he went home worried.', theme: 'summer', margin: 'gSeller', art: p3Page11, vig: dv3BoardStack,
     taps: { sigh11: tapSigh11, cart11: tapCart11 }, robin: [1026, 572, .7, true],
     note: 'The sawmill brother driving his still-full cart home at sunset, head down.' },
   // page 12
-  { text: '“Sometimes a seller has extra timber to get rid of,” said their father. “Just wait, and he’ll go away.”', theme: 'hearth', margin: 'away', art: p3Page12, vig: dv3FatherExpected,
+  { text: '“Sometimes a seller has extra timber to get rid of,” said their father. “Just wait, and he’ll go away.”', theme: 'hearth', margin: 'gChick', art: p3Page12, vig: dv3FatherExpected,
     taps: { clock12: tapClock12, fire12: tapFire12, father12: tapFather12, son12: tapSon12 }, robin: [740, 404, .7, false],
     note: 'The old farmer by the fire, giving gentle advice to his worried son on a stool beside him, and patting his hand: there, there.' },
   // page 13
-  { text: 'So they waited, but all summer long, the sneaky seller kept coming back.', theme: 'market', margin: 'away', art: p3Page13, vig: dv3TreeRings,
+  { text: 'So they waited, but all summer long, the sneaky seller kept coming back.', theme: 'market', margin: 'gFather', art: p3Page13, vig: dv3TreeRings,
     taps: { day13a: tapDay13a, day13b: tapDay13b, day13c: tapDay13c }, robin: [1156, 132, .7, true],
     note: 'A row of little market scenes through the summer: the sneaky seller grinning in every one (flipping his coin, sitting on his heap, leaning on it), his heap of cheap boards bigger each time, the bite out of the mountain woods growing bigger each time, and the sawmill brother waiting at the edge with his cart of boards, glummer each time, until there’s a cobweb on them.' },
   // page 14
-  { text: 'Then one hot morning, the water wheel creaked, groaned and stopped.', theme: 'engineer', margin: 'away', jam: true, art: p3Page14, vig: p3Vig14,
+  { text: 'Then one hot morning, the water wheel creaked, groaned and stopped.', theme: 'engineer', margin: 'gCarp', jam: true, art: p3Page14, vig: p3Vig14,
     taps: { mill: tapGroan14, bro14: tapBro14 }, robin: robin3(9.3, 5.28, 3.1, 1.0, true),
     note: 'Inside the sawmill, from the same angle as the broken cog in Part One: the big saw stalled halfway through a log and the sawmill brother scratching his head. Just one clue shows on the stopped wheel: a carp’s tail poking out past the rim.' },
   // page 15
-  { text: 'Its paddles were jammed full of carp!', theme: 'river', margin: 'away', art: p3Page15, vig: p3Vig15,
+  { text: 'Its paddles were jammed full of carp!', theme: 'river', margin: 'gFox', art: p3Page15, vig: p3Vig15,
     taps: { carp15: tapCarp15, wheel15: tapWheel15, men15: tapMen15 }, robin: [1010, 290, .66, true],
     note: 'Outside, the water wheel against the mill’s thatched wall, a goggle-eyed carp wedged between every pair of paddles, and the murky green river crowded with more: backs and fins breaking the surface, a splash or two.' },
   // page 16
-  { text: 'Every morning the brothers scooped out the carp, and the young man took them to market, where suddenly everyone wanted fish.', theme: 'river', margin: 'away', art: p3Page16, vig: dv3CarpFeeds,
+  { text: 'Every morning the brothers scooped out the carp, and the young man took them to market, where suddenly everyone wanted fish.', theme: 'river', margin: 'gChick', art: p3Page16, vig: dv3CarpFeeds,
     taps: { net16: tapNet16, queue16: tapQueue16, sign16: tapSign16, child16: tapChild16 }, robin: [1080, 370, .6, true],
     note: 'At dawn by the thatched mill, both brothers scooping carp out of the wheel with long nets (the farm brother knee-deep in the river) while the young man fills his basket; then his busy market stall piled with fish, a queue of shoppers, a girl carrying a carp home by its tail, and a painted sign of the king’s fish feast.' },
   // page 17
-  { text: 'Bit by bit, there were fewer carp, the river ran clear, and the water wheel splashed round and round again!', theme: 'engineer', margin: 'away', art: p3Page17, vig: dv3FewerCarp,
+  { text: 'Bit by bit, there were fewer carp, the river ran clear, and the water wheel splashed round and round again!', theme: 'engineer', margin: 'gCarp', art: p3Page17, vig: dv3FewerCarp,
     taps: { carp17: tapCarp17, cheer17: tapCheer17, saw17: tapSaw17 }, robin: [1126, 659, .7, true],
     note: 'Close up at the mill: one last carp stuck in the paddles, glowing until it is tapped out; then the water wheel spins in a clear blue river, spray flying off the paddles, the big saw sings through a log, and the sawmill brother cheers.' },
-  { kind: 'chapter', title: 'Autumn', theme: 'harvest', margin: 'away', art: sceneAutumn3, robin: [997, 552, .9, true],
+  { kind: 'chapter', title: 'Autumn', theme: 'harvest', margin: 'gLittlest', art: sceneAutumn3, robin: [997, 552, .9, true],
     taps: { cart: tapCart, leaves: tapLeaves, fan: tapFan, little: tapLittleStook },
     note: 'Autumn at the farm: the wheat being cut, and the young man’s turkeys, big and plump now, gleaning in the stubble.' },
   // page 18
-  { text: 'In autumn, the young man’s turkeys were big and plump, and the saplings had grown tall around them.', theme: 'autumn', margin: 'away', art: p3Page18, vig: dv3HowTall,
+  { text: 'In autumn, the young man’s turkeys were big and plump, and the saplings had grown tall around them.', theme: 'autumn', margin: 'gFox', art: p3Page18, vig: dv3HowTall,
     taps: { gobble18: tapGobble18, strut18: tapStrut18, tall18: tapTall18, fox18: tapFox18 }, robin: [960, 755, .7, true],
     note: 'The flock strutting among saplings now taller than the young man, the roost behind them and golden autumn leaves on the ground.' },
   // page 19
-  { text: 'At market, people queued all the way round the square to buy a turkey for their feast.', theme: 'market', margin: 'away', art: p3Page19, vig: p3Vig19,
+  { text: 'At market, people queued all the way round the square to buy a turkey for their feast.', theme: 'market', margin: 'gLittlest', art: p3Page19, vig: p3Vig19,
     taps: { queue19: tapQueue19, gobble19: tapGobble19, coins19: tapCoins19, cook19: tapCook19 }, robin: [400, 268, .6, true],
     note: 'A long queue of cooks from the lords’ halls and townsfolk with baskets, winding round the square between rope lanes to the young man’s blue and white stall, someone hurrying to join the end, and a painted sign of the king’s turkey feast in the background.' },
   // page 20
-  { text: 'That night, he counted the coins under his tree: money he had earned all by himself.', theme: 'twilight', margin: 'away', art: p3Page20, vig: dv3MothLantern,
+  { text: 'That night, he counted the coins under his tree: money he had earned all by himself.', theme: 'twilight', margin: 'gFather', art: p3Page20, vig: dv3MothLantern,
     taps: { coins20: tapCoins20, dream20: tapDream20, lantern20: tapLantern20, glad20: tapGlad20 }, robin: [333, 512, .8, false],
     note: 'The young man under his tree by lantern light, a purse of coins spilling into his lap, grinning down at the coin in his hand, a moth on the lantern, and the dream farm floating above him, a little closer than before.' },
   // page 21
-  { text: 'Luckily, grain was cheap that year, so the brothers bought plenty to last the winter, for the turkeys too.', theme: 'harvest', margin: 'away', art: p3Page21, vig: dv3Gizzard,
+  { text: 'Luckily, grain was cheap that year, so the brothers bought plenty to last the winter, for the turkeys too.', theme: 'harvest', margin: 'gHen', art: p3Page21, vig: dv3Gizzard,
     taps: { thump21: tapThump21, cat21: tapCat21, peck21: tapPeck21 }, robin: [975, 111, .6, true],
     note: 'The brothers’ cart loaded with grain sacks at market, and a cat peeking out of the town’s grain store behind them.' },
   // page 22
-  { text: 'One day, the young man looked north and saw the mountain growing barer and barer.', theme: 'autumn', margin: 'away', art: p3Page22, vig: dv3SeeFurther,
+  { text: 'One day, the young man looked north and saw the mountain growing barer and barer.', theme: 'autumn', margin: 'gLittlest', art: p3Page22, vig: dv3SeeFurther,
     taps: { chop22: tapChop22, look22: tapLook22 }, robin: [1109, 524, .55, true],
     note: 'The young man on a hilltop, the northern mountain in the distance stripped of trees halfway up.' },
   // page 23
-  { text: '“Without trees, the rain will wash the soil away, and nothing new can grow,” he said.', theme: 'autumn', margin: 'away', art: p3Page23, vig: p3Vig23,
+  { text: '“Without trees, the rain will wash the soil away, and nothing new can grow,” he said.', theme: 'autumn', margin: 'gFoxFright', art: p3Page23, vig: p3Vig23,
     taps: { rain23: tapRain23, mud23: tapMud23, worm23: tapWorm23, tell23: tapTell23 }, robin: [230, 278, .6, false],
     note: 'A close-up of rainwater carrying mud down the bare slope.' },
   // page 24
-  { text: '“And that’s where the sneaky seller’s cheap timber comes from!”', theme: 'map', margin: 'away', art: p3Page24, vig: p3Vig24,
+  { text: '“And that’s where the sneaky seller’s cheap timber comes from!”', theme: 'map', margin: 'gSeller', art: p3Page24, vig: p3Vig24,
     taps: { fwinagain: tapFwinAgain, carts24: tapCarts24, seller24: tapSeller24, aha24: tapAha24 }, onShow: fwinSoon, robin: [990, 416, .6, false],
     note: 'The young man’s face lighting up as he works it out, and the map behind him with a line of log carts trailing from the mountain all the way to the market.' },
   // page 25
-  { text: 'He left his best turkeys in his brothers’ care, and the sawmill brother built them a snug winter barn from the boards nobody bought.', theme: 'autumn', margin: 'away', art: p3Page25, vig: p3Vig25,
+  { text: 'He left his best turkeys in his brothers’ care, and the sawmill brother built them a snug winter barn from the boards nobody bought.', theme: 'autumn', margin: 'gLittlest', art: p3Page25, vig: p3Vig25,
     taps: { hammer25: tapHammer25, peek25: tapPeek25, sack25: tapSack25, bye25: tapBye25 }, robin: [566, 322, .6, false],
     note: 'The sawmill brother hammering the unsold boards into a cosy turkey barn beside the red barn, the farm brother carrying in sacks of cheap grain, and the turkeys peering out.' },
   // page 26
-  { text: 'So he packed his bag and set off north to warn them.', theme: 'map', margin: 'away', art: p3Page26, vig: p3Vig26,
+  { text: 'So he packed his bag and set off north to warn them.', theme: 'map', margin: 'gFatherWave', art: p3Page26, vig: p3Vig26,
     taps: { trail: tapTrail, wave26: tapWave26, compass: tapCompass }, onShow: walkSoon, robin: [200, 466, .6, false],
     note: 'The kingdom map with a new line of footprints leaving the farm toward the bridge and the mountain, and the brothers waving him off.' },
   // page 27
-  { text: 'At the bridge to the northern lands, two robbers blocked the way.', theme: 'autumn', margin: 'away',
+  { text: 'At the bridge to the northern lands, two robbers blocked the way.', theme: 'autumn', margin: 'gRobbers',
     art: p3Page27, vig: dv3BridgeLoad, taps: { hat27: tapHat27, grr27: tapGrr27, creak27: tapCreak27, gulp27: tapGulp27 }, robin: [850, 406, .6, true],
     note: 'Two scruffy, bumbling robbers, one tall and one short, in big hats, on a rickety wooden bridge with their arms crossed. Comical rather than scary.' },
   // page 28
-  { text: '“Give us your coins,” they growled, “or into the mud you go!”', theme: 'autumn', margin: 'away',
+  { text: '“Give us your coins,” they growled, “or into the mud you go!”', theme: 'autumn', margin: 'gFoxFright',
     art: p3Page28, vig: dv3MudJar, taps: { hug28: tapHug28, growl28: tapGrowl28, squeak28: tapSqueak28, blorp28: tapBlorp28 }, robin: [80, 428, .7, false],
     note: 'The robbers looming, a gloopy brown muddy creek below, and the young man clasping his hands tight: his turkey money is safe in his pocket.' },
   // page 29
-  { text: 'There was a tussle and a tumble, and SPLAT!', shout: 'SPLAT!', theme: 'autumn', margin: 'away',
+  { text: 'There was a tussle and a tumble, and SPLAT!', shout: 'SPLAT!', theme: 'autumn', margin: 'gCarp',
     art: p3Page29, vig: dv3Splat, cls: 'pre29', onShow: startTumble29, taps: { cloud29: tapCloud29, hat29: tapHat29, splash29: tapSplash29 }, robin: [850, 406, .6, true],
     note: 'A cartoony dust cloud, then the young man flying over the railing into the mud.' },
   // page 30
-  { text: 'The young man was so covered in mud that he didn’t even look like himself.', theme: 'autumn', margin: 'away',
+  { text: 'The young man was so covered in mud that he didn’t even look like himself.', theme: 'autumn', margin: 'gWildTurkey',
     art: p3Page30, vig: dv3HardToSpot, taps: { blink30: tapBlink30, frog30: tapFrog30, where30: tapWhere30 }, robin: [1160, 58, .7, true],
     note: 'The young man sitting in the creek, just two blinking eyes peeking out of a mud-covered figure.' },
   // page 31
@@ -20265,7 +20325,7 @@ const PAGES = [
     art: p3Page38, vig: dv3HorseCollar, taps: { door38: tapDoor38, room38: tapRoom38, come38: tapCome38, hop38: tapHop38 }, robin: [672, 302, .6, true],
     note: 'The prince climbing into the carriage beside the princess, the king beckoning from his window, and Boots hopping up onto the roof.' },
   // page 39
-  { text: 'But Boots leapt down and raced ahead, as cats love to do.', theme: 'autumn', margin: 'prints',
+  { text: 'But Boots leapt down and raced ahead, as cats love to do.', theme: 'autumn', margin: 'gRobbersBare',
     art: p3Page39, vig: dv3Sprinter, taps: { coach39: tapCoach39, boots39: tapBoots39, hat39: tapHat39 }, robin: [350, 386, .6, false],
     note: 'The carriage rolling north over the bridge, Boots dashing far in front, tail held high, and a robber’s hat floating away down the creek.' },
   { kind: 'end', theme: 'twilight', margin: 'stand',
@@ -20273,6 +20333,50 @@ const PAGES = [
     note: 'Dusk on the north road: the carriage small in the distance, its lamps lit, the bare mountain under the first stars, and the woodcutters’ campfires at its foot.' }
 ];
 PAGES.forEach((p, i) => p.n = i);
+
+// The corner guests of Part Three. (They are listed here, after the pages,
+// so that the later parts, which are built from this file without its
+// pages, each carry only their own guests.)
+// A white hen from the farm, facing into the page.
+CORNER_GUESTS.gHen = () => ({ svg: hen(2, 0, 1.9, true), box: [-50, -76, 52] });
+// Part Two's wild turkey, his head and long neck poking up, as he pokes out
+// of Boots's bag.
+CORNER_GUESTS.gWildTurkey = () => ({ svg: castClip(g(`translate(8,${f(CAST_LINE - CAST_EDGE - 16)}) scale(-.92,.92)`, turkeyPeek())), box: [-34, -106, 26] });
+// A carp, leaping up from behind the line, gulping.
+CORNER_GUESTS.gCarp = () => ({ svg: castClip(g(`translate(-4,${f(CAST_LINE - CAST_EDGE)}) scale(-1,1) rotate(-68) scale(.6) translate(52,0)`, carp({ mouth: 'O' }))), box: [-52, -106, 34] });
+// The fox, peeping over the line, ears first; or in a fright, ears flat.
+function castFox(fright) {
+  let s = g('translate(0,-34)', foxHead(fright ? 'wide' : 'open', !fright, fright ? 'flat' : 'up'));
+  for (const x of [4, 30]) s += ell(x, -2, 11, 8, FOX.sock, 2);
+  return { svg: g(`translate(${fright ? -7 : 10},${f(CAST_LINE + 2)}) scale(-1.02,1.02)`, s), box: fright ? [-66, -76, 42] : [-50, -94, 40] };
+}
+CORNER_GUESTS.gFox = () => castFox(false);
+CORNER_GUESTS.gFoxFright = () => castFox(true);
+// The sneaky seller: his hat with the red feather, his thin moustache and
+// his crafty grin.
+CORNER_GUESTS.gSeller = () => ({ svg: castBust(SELLER, { r: 24, x: -8, cut: 2.3, face: SELLER_FACE }), box: [-46, -112, 36] });
+// The old father, in his nightcap, with his long white beard.
+function castFather(wave) {
+  const sp = Object.assign({ pants: '#6b5a44', shoes: '#7a3b2e' }, FATHER, { more: null });
+  const face = { eyes: wave ? 'closed' : 'open', brows: 'normal', mouth: 'smile', old: true };
+  return { svg: castBust(sp, { r: 23, x: -12, cut: 2.42, face, arms: wave ? { L: 'wave' } : {}, over: fatherBeard }), box: [-58, -98, 36] };
+}
+CORNER_GUESTS.gFather = () => castFather(false);
+CORNER_GUESTS.gFatherWave = () => castFather(true);
+// The littlest turkey, the one with the tuft: as a chick, and grown.
+CORNER_GUESTS.gChick = () => ({ svg: g('translate(10,0) scale(-.56,.56)', castThick(chick({ tuft: true, step: true }), 1.5)), box: [-50, -96, 48] });
+CORNER_GUESTS.gLittlest = () => ({ svg: g('translate(-25,0) scale(-.45,.45)', castThick(littlestTurkey({}), 1.25)), box: [-76, -100, 44] });
+// The two robbers, the short one in front: in their hats, scowling; and
+// bare-headed, once their hats are gone.
+CORNER_GUESTS.gRobbers = () => {
+  const face = { eyes: 'open', brows: 'cross', mouth: 'frown' };
+  return { svg: castBust(ROBBER_TALL, { r: 15.5, x: 19, cut: 3.0, face }) + castBust(ROBBER_SHORT, { r: 18, x: -33, cut: 1.9, face }), box: [-72, -104, 48] };
+};
+CORNER_GUESTS.gRobbersBare = () => {
+  const face = { eyes: 'open', look: -1, brows: 'worried', mouth: 'small' };
+  const tall = Object.assign({}, ROBBER_TALL, { hairStyle: 'bald', more: tallRobberFace });
+  return { svg: castBust(tall, { r: 17, x: 21, cut: 3.1, face }) + castBust(RUNNER_SHORT, { r: 20, x: -27, cut: 1.9, face, hands: true }), box: [-58, -92, 46] };
+};
 
 let storyCount = 0;
 PAGES.forEach(p => { if (!p.kind) p.num = ++storyCount; });
@@ -20586,7 +20690,7 @@ function clearOfBoots(el, box, gap) {
 // The box around Boots as drawn in the corner, in the page's own pixels
 // (the border's drawing is the size of the page), or null if he is not there.
 function bootsBox(el) {
-  const cat = el.querySelector('.border .mboots .mb');
+  const cat = el.querySelector('.border .mboots .mb, .border .mguest .mb');
   if (!cat) return null;
   const b = cat.getBBox(), m = cat.getCTM();
   if (!m || !b.width) return null;

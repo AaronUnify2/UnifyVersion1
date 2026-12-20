@@ -8733,11 +8733,13 @@ function marginBoots(L, page) {
   const B = L.B, sc = B * 2.6 / 100;
   const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
   if (pose === 'none') return '';
+  if (CORNER_GUESTS[pose]) return castCorner(L, pose);
   if (pose === 'prints') {
     return bootsPrints(L);
   }
   let t, cat, top = y - B * 2.9;
   if (pose === 'smug') { t = `translate(${f(x)},${f(y)}) scale(${f(sc)})`; cat = bootsCat('sit', { eyes: 'smug' }); }
+  else if (pose === 'play') { t = `translate(${f(x)},${f(y)}) scale(${f(sc)})`; cat = bootsPlayCat(); top = y - B * 3.4; }
   else if (pose === 'curl') { t = `translate(${f(x - B * .4)},${f(y)}) scale(${f(sc * 1.15)})`; cat = bootsCat('curl'); top = y - B * 1.6; }
   else if (pose === 'peek') { t = `translate(${f(x)},${f(y - B * .3)}) scale(${f(sc * 1.25)})`; cat = bootsCat('peek'); top = y - B * 1.9; }
   else if (pose === 'tail') { t = `translate(${f(x + B * .2)},${f(y)}) scale(${f(sc * 1.1)})`; cat = bootsCat('tail'); top = y - B * 1.9; }
@@ -8745,6 +8747,96 @@ function marginBoots(L, page) {
   return `<g class="mboots" data-tap="boots" data-hint="no" data-px="${f(x)}" data-py="${f(top)}">` +
     rct(x - B * 1.3, top, B * 2.6, y - top, 'transparent', 0, 'none') +
     g(t, `<g class="mb">${cat}</g>`) + '</g>';
+}
+
+/* ---------- the corner cast ----------
+   On the pages where Boots is away, a guest takes his corner: somebody
+   from the story, drawn with the story's own drawings. A page asks for
+   one by name, as it asks for one of Boots's poses (margin: 'gFox').
+
+   Every guest is drawn in the space marginBoots draws Boots in: (0,0) is
+   the spot he sits on, 100 is about as tall as he sits, and CAST_LINE is
+   the height of the gold line he peeks over. A guest gives back
+   { svg, box }; box = [left, top, right] is the part that can be seen
+   (people are cut off at the gold line, and a browser measures the hidden
+   part too, so the box is given by hand). */
+const CAST_LINE = -0.3 * 100 / 2.6;
+// People are cut off just above the gold line, so the line stays whole.
+const CAST_EDGE = 2;
+let CAST_USES = 0;
+const CORNER_GUESTS = {};
+
+// Whatever is drawn, hidden below the gold line.
+function castClip(inner) {
+  const id = 'castclip' + (++CAST_USES);
+  return `<clipPath id="${id}"><rect x="-300" y="-400" width="600" height="${f(400 + CAST_LINE - CAST_EDGE)}"/></clipPath>` + g('', inner, { 'clip-path': `url(#${id})` });
+}
+// Head and shoulders of one of the book's people, looking over the gold
+// line. sp: the person (KING, SELLER ...). o.r: how big the head is (Boots's
+// own is 22). o.cut: how far below the middle of the head the gold line
+// comes, in head sizes. o.x: left or right. o.hands: two hands resting on
+// the line. o.face, o.arms: as for person(). o.over(cx, cy, r): something
+// drawn over the head afterwards (a beard).
+function castBust(sp, o = {}) {
+  const r = o.r || 24, k = r / sp.headR, x = o.x || 0;
+  const headCY = -sp.H + sp.headR * 1.15;
+  const cutAt = headCY + sp.headR * (o.cut || 2);
+  let who = person(sp, { face: o.face, arms: o.arms });
+  if (o.over) who += o.over(0, headCY, sp.headR);
+  let s = castClip(g(`translate(${f(x)},${f(CAST_LINE - CAST_EDGE - k * cutAt)}) scale(${f(k)})`, who));
+  if (o.hands) {
+    const hx = sp.H * .14 * k * .8;
+    for (const side of [-1, 1]) s += circ(x + side * hx, CAST_LINE - 1, 5.4, sp.skin, 2.2);
+  }
+  return s;
+}
+// The guest in the corner, where Boots would sit. The see-through box in
+// .mb is the part that can be seen, so the words make room for a guest as
+// they do for Boots (bootsBox measures it).
+function castCorner(L, name) {
+  const B = L.B, sc = B * 2.6 / 100;
+  const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
+  const c = CORNER_GUESTS[name]();
+  const [x0, top, x1] = c.box;
+  return `<g class="mguest" data-guest="${name}">` +
+    g(`translate(${f(x)},${f(y)}) scale(${f(sc)})`,
+      `<g class="mb">${rct(x0, top, x1 - x0, -top, 'transparent', 0, 'none')}</g><g class="mg">${c.svg}</g>`) + '</g>';
+}
+
+// The guests of Part One.
+// A white hen from the farm, facing into the page.
+CORNER_GUESTS.gHen = () => ({ svg: hen(2, 0, 1.9, true), box: [-50, -76, 52] });
+// The old father's long white beard, as page 3 draws it (for a head of
+// radius 34 at 488,428), moved to wherever his head is drawn.
+function castFatherBeard(cx, cy, r) {
+  const beard = 'M454.7 426.3 C452 452 458 474 468 484 Q474 494 481 489 Q488 499 495 489 Q502 494 508 484 C518 474 524 452 521.3 426.3 L513.8 432.1 Q507 457 488 456 Q469 457 462.2 432.1Z';
+  let s = pth(beard, '#e6e4de', 2.2, SEPIA) + hatchFill('M500 452 Q512 446 516 432 C519 458 512 476 504 486 Q500 470 500 452Z', 'hatch', .45);
+  s += pth('M470 456 q-2 10 2 18 M480 462 q-1 9 1 18 M496 462 q1 9 -1 18 M506 456 q2 10 -2 18', 'none', 1.1, SEPIA, { opacity: .5 });
+  s += pth('M479 440.5 Q484 434 488 438 Q492 434 497 440.5', 'none', 5.5, SEPIA) + pth('M479 440.5 Q484 434 488 438 Q492 434 497 440.5', 'none', 2.8, '#e6e4de');
+  return g(`translate(${f(cx)},${f(cy)}) scale(${f(r / 34)}) translate(-488,-428)`, s);
+}
+// The old father, in his nightcap, with his long white beard.
+function castFather(wave) {
+  // (head() here has no "more", so the beard goes on afterwards)
+  const sp = Object.assign({ pants: '#6b5a44', shoes: '#7a3b2e' }, FATHER, { more: null });
+  const face = { eyes: wave ? 'closed' : 'open', brows: 'normal', mouth: 'smile', old: true };
+  return { svg: castBust(sp, { r: 23, x: -12, cut: 2.42, face, arms: wave ? { L: 'wave' } : {}, over: castFatherBeard }), box: [-58, -98, 36] };
+}
+CORNER_GUESTS.gFather = () => castFather(false);
+
+// Boots playing: sitting, one paw up, batting at a butterfly, his head
+// tipped back to watch it. The body, tail and leg are as bootsCat draws
+// him sitting.
+function bootsPlayCat() {
+  const F = CAT.fur, D = CAT.dark, W = CAT.white, sw = 2.4;
+  let s = `<g class="ctail">${limb('M18 -6 C46 -4 58 -20 46 -36', 9, F) + pth('M34 -9 L35 -2 M45 -13 L51 -10 M50 -25 L56 -27', 'none', 2.2, D)}</g>`;
+  s += pth('M-26 0 C-34 -22 -26 -48 -14 -58 L14 -58 C26 -48 34 -22 26 0 Q0 4 -26 0Z', F, sw);
+  s += pth('M-25 -30 Q-19 -33 -14 -28 M-27 -18 Q-20 -21 -16 -15 M25 -30 Q19 -33 14 -28 M27 -18 Q20 -21 16 -15', 'none', 2, D);
+  s += pth('M-12 -58 C-16 -40 -10 -20 0 -14 C10 -20 16 -40 12 -58Z', W, 0, 'none');
+  s += ln(9, -34, 9, -3, INK, 11) + ln(9, -34, 9, -3, F, 7.5) + ln(9, -14, 9, -3, W, 7.5) + ln(7, -1, 7, -5, INK, 1) + ln(11, -1, 11, -5, INK, 1);
+  s += `<g class="chead">${g('rotate(-12 0 -56)', catHead(0, -74, 22, 'up'))}</g>`;
+  s += limb('M-14 -44 C-30 -50 -40 -64 -38 -82', 8, F) + ell(-38, -85, 7.5, 6.5, W, 1.6) + pth('M-42 -89 l0 -3 M-38 -90 l0 -3 M-34 -89 l0 -3', 'none', 1, INK);
+  return s + butterfly(-50, -112, .5);
 }
 
 // The illuminated capital letter that opens each page.
@@ -8799,12 +8891,12 @@ const PAGES = [
   { text: 'He gave his middle son the farmhouse, with its cows, its chickens, and its fruit trees.', theme: 'farm', margin: 'sit', art: sceneP5, vig: vigP5, taps: { coop: tapCoop, well: tapWell }, robin: [1056, 315, .6, true],
     note: 'A diversified homestead: chickens in movable coops out on the pasture, a few dairy cows grazing, grapevines along the fence lines, big fruit trees around the edges. The middle son stands at the front door.' },
   // The earlier second pictures, vigP6 ("Boots, measured") and dv1CatWorth (old Welsh law on the price of a cat), are kept: put one back as this page's vig to have it again.
-  { text: 'And to the boy, he gave his cat, Boots, who had always been his faithful friend.', theme: 'thaw', margin: 'tail', art: sceneP6, vig: dv1CatGift, taps: { boy: tapBoy6 }, robin: [1137, 473, .5, true],
+  { text: 'And to the boy, he gave his cat, Boots, who had always been his faithful friend.', theme: 'thaw', margin: 'gFather', art: sceneP6, vig: dv1CatGift, taps: { boy: tapBoy6 }, robin: [1137, 473, .5, true],
     note: 'The boy holds Boots, looking a little puzzled, while his two brothers stand behind with their big gifts. Beside it, what each gift is worth: a farm, 100 gold coins; a sawmill, 80 gold coins; a cat, 2 silver coins.' },
   { text: 'Spring arrived, and the grass grew tall and green. From the grass came all sorts of good things.', theme: 'spring', margin: 'curl', art: sceneP7, vig: dv1Grass,
     taps: { grow: tapGrow, graze: tapGraze, milk: tapMilk, shear: tapShear }, robin: [685, 157, .7, true],
     note: 'A montage in four scenes, laid out like page 10. The grass grows tall around the boy and Boots; the cow and the sheep eat it; the farm brother milks the cow; and, in the wide scene below, he shears the sheep while the boy and Boots stand by and watch. One tap sets each scene going: the grass grows up until Boots has to jump to see over it; the cow and the sheep munch; the pail fills; the fleece comes off in a heap (a tuft of it lands on Boots as a woolly hat) and then grows back. Beside it, how sunshine and grass become meat, milk, leather and wool.' },
-  { text: 'The trees grew too. Trees became logs, logs became boards and firewood, and boards became houses and furniture.', theme: 'spring', margin: 'curl', art: sceneWoodlot, vig: dv1Tree,
+  { text: 'The trees grew too. Trees became logs, logs became boards and firewood, and boards became houses and furniture.', theme: 'spring', margin: 'play', art: sceneWoodlot, vig: dv1Tree,
     taps: { fell: tapFell, trim: tapTrim, firewood: tapFirewood, load: tapLoad }, robin: [474, 599, .7, true],
     note: 'A montage in four scenes, laid out like page 10: the sawmill brother fells a tree, trims off its branches, and saws and splits a log for firewood; in the wide scene below he loads logs on the cart while the boy and Boots stand by and watch. One tap sets each scene going: three chops and the tree comes down, away from him; a chop for each branch; the saw goes back and forth and the axe splits the log; and he bends his knees, lifts a log, holds it close and carries it to the cart (three logs fill it). Beside it, how trees become logs, logs become boards and firewood, and those become houses, furniture and a warm fire.' },
   { text: 'The sawmill brother cut logs into boards, while the water wheel went round and round.', theme: 'engineer', margin: 'peek', art: sceneP8, vig: vigP8, run: true, robin: robin3(9.3, 5.28, 3.1, 1.0, true),
@@ -8871,11 +8963,11 @@ const PAGES = [
     note: 'The boy turns to Boots, one hand held out, asking. Boots seems to be dozing on his rock.' },
   { text: '“I know just what you could do,” said Boots.', theme: 'twilight', paper: '#e5cdbc', margin: 'prints', art: sceneP27, taps: { magic: tapMagic, gasp: tapGasp }, big: 1.3, robin: hollowSeat(330, 650, 660, .95, true),
     note: 'Boots answers! He sits up proudly while the boy’s jaw drops and his book tumbles from his hands.' },
-  { text: '“Boots!” gasped the boy. “I didn’t know you could talk!”', theme: 'twilight', paper: '#ddc7c5', margin: 'none', art: sceneP28, taps: { boop: tapBoop }, big: 1.2, robin: [196, 628, 1.3, false],
+  { text: '“Boots!” gasped the boy. “I didn’t know you could talk!”', theme: 'twilight', paper: '#ddc7c5', margin: 'gHen', art: sceneP28, taps: { boop: tapBoop }, big: 1.2, robin: [196, 628, 1.3, false],
     note: 'The boy nose to nose with Boots, eyes huge.' },
   // The earlier second picture, vigP29 (the four round pictures of Boots), is kept: put it back as this page's vig to have it again.
   // Its pictures could be tapped, so the listen tap stays listed here for it; the new picture has nothing to tap.
-  { text: 'Boots licked his paw and said, “I could always talk; you just never asked me anything.”', theme: 'twilight', paper: '#d6c2cf', margin: 'none', art: sceneP29, vig: dv1Ears, taps: { blinkboy: tapBlinkBoy, lick: tapLick, listen: tapListen }, robin: hollowSeat(330, 650, 660, .95, true),
+  { text: 'Boots licked his paw and said, “I could always talk; you just never asked me anything.”', theme: 'twilight', paper: '#d6c2cf', margin: 'gFather', art: sceneP29, vig: dv1Ears, taps: { blinkboy: tapBlinkBoy, lick: tapLick, listen: tapListen }, robin: hollowSeat(330, 650, 660, .95, true),
     note: 'Boots looking very smug, licking a paw, while the boy blinks at him.' },
   { kind: 'end', theme: 'royal', margin: 'sit', art: sceneEnd, taps: { stars: tapStars, house: tapHouse }, robin: [1080, 660, 1.3, true] }
 ];
@@ -9172,7 +9264,7 @@ function clearOfBoots(el, box, gap) {
 // The box around Boots as drawn in the corner, in the page's own pixels
 // (the border's drawing is the size of the page), or null if he is not there.
 function bootsBox(el) {
-  const cat = el.querySelector('.border .mboots .mb');
+  const cat = el.querySelector('.border .mboots .mb, .border .mguest .mb');
   if (!cat) return null;
   const b = cat.getBBox(), m = cat.getCTM();
   if (!m || !b.width) return null;

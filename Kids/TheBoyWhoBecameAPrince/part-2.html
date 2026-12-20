@@ -13795,6 +13795,7 @@ function marginBoots(L, page) {
   const B = L.B, sc = B * 2.6 / 100;
   const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
   if (pose === 'none') return '';
+  if (CORNER_GUESTS[pose]) return castCorner(L, pose);
   if (pose === 'prints') {
     return bootsPrints(L);
   }
@@ -13812,6 +13813,92 @@ function marginBoots(L, page) {
     rct(x - B * 1.3, top, B * 2.6, y - top, 'transparent', 0, 'none') +
     g(t, `<g class="mb">${cat}</g>`) + '</g>';
 }
+
+/* ---------- the corner cast ----------
+   On the pages where Boots is away, a guest takes his corner: somebody
+   from the story, drawn with the story's own drawings. A page asks for
+   one by name, as it asks for one of Boots's poses (margin: 'gFox').
+
+   Every guest is drawn in the space marginBoots draws Boots in: (0,0) is
+   the spot he sits on, 100 is about as tall as he sits, and CAST_LINE is
+   the height of the gold line he peeks over. A guest gives back
+   { svg, box }; box = [left, top, right] is the part that can be seen
+   (people are cut off at the gold line, and a browser measures the hidden
+   part too, so the box is given by hand). */
+const CAST_LINE = -0.3 * 100 / 2.6;
+// People are cut off just above the gold line, so the line stays whole.
+const CAST_EDGE = 2;
+let CAST_USES = 0;
+const CORNER_GUESTS = {};
+
+// Whatever is drawn, hidden below the gold line.
+function castClip(inner) {
+  const id = 'castclip' + (++CAST_USES);
+  return `<clipPath id="${id}"><rect x="-300" y="-400" width="600" height="${f(400 + CAST_LINE - CAST_EDGE)}"/></clipPath>` + g('', inner, { 'clip-path': `url(#${id})` });
+}
+// Head and shoulders of one of the book's people, looking over the gold
+// line. sp: the person (KING, SELLER ...). o.r: how big the head is (Boots's
+// own is 22). o.cut: how far below the middle of the head the gold line
+// comes, in head sizes. o.x: left or right. o.hands: two hands resting on
+// the line. o.face, o.arms: as for person(). o.over(cx, cy, r): something
+// drawn over the head afterwards (a beard).
+function castBust(sp, o = {}) {
+  const r = o.r || 24, k = r / sp.headR, x = o.x || 0;
+  const headCY = -sp.H + sp.headR * 1.15;
+  const cutAt = headCY + sp.headR * (o.cut || 2);
+  let who = person(sp, { face: o.face, arms: o.arms });
+  if (o.over) who += o.over(0, headCY, sp.headR);
+  let s = castClip(g(`translate(${f(x)},${f(CAST_LINE - CAST_EDGE - k * cutAt)}) scale(${f(k)})`, who));
+  if (o.hands) {
+    const hx = sp.H * .14 * k * .8;
+    for (const side of [-1, 1]) s += circ(x + side * hx, CAST_LINE - 1, 5.4, sp.skin, 2.2);
+  }
+  return s;
+}
+// A drawing made for a big picture has thin lines once it is shrunk to
+// corner size: this makes every line k times thicker.
+function castThick(svg, k) {
+  return svg.replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${f(w * k)}"`);
+}
+// The guest in the corner, where Boots would sit. The see-through box in
+// .mb is the part that can be seen, so the words make room for a guest as
+// they do for Boots (bootsBox measures it).
+function castCorner(L, name) {
+  const B = L.B, sc = B * 2.6 / 100;
+  const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
+  const c = CORNER_GUESTS[name]();
+  const [x0, top, x1] = c.box;
+  return `<g class="mguest" data-guest="${name}">` +
+    g(`translate(${f(x)},${f(y)}) scale(${f(sc)})`,
+      `<g class="mb">${rct(x0, top, x1 - x0, -top, 'transparent', 0, 'none')}</g><g class="mg">${c.svg}</g>`) + '</g>';
+}
+
+// The guests of Part Two.
+// A white hen from the farm, facing into the page.
+CORNER_GUESTS.gHen = () => ({ svg: hen(2, 0, 1.9, true), box: [-50, -76, 52] });
+// The king: crown, spectacles and long white beard.
+function castKing(face) {
+  return { svg: castBust(KING, { r: 21, x: -6, cut: 2.3, face: Object.assign({ eyes: 'open', brows: 'normal', mouth: 'smile', specs: true }, face) }), box: [-42, -104, 30] };
+}
+CORNER_GUESTS.gKing = () => castKing();
+CORNER_GUESTS.gKingPuzzled = () => castKing({ brows: 'puzzled', mouth: 'small' });
+CORNER_GUESTS.gKingGrin = () => castKing({ mouth: 'grin' });
+// The princess, peeping over the line.
+function castPrincess(face) {
+  return { svg: castBust(PRINCESS, { r: 23, x: -6, cut: 1.95, hands: true, face: Object.assign({ eyes: 'open', brows: 'normal', mouth: 'smile' }, face) }), box: [-40, -98, 28] };
+}
+CORNER_GUESTS.gPrincess = () => castPrincess();
+// Part Two's wild turkey, his head and long neck poking up, as he pokes out
+// of Boots's bag.
+CORNER_GUESTS.gWildTurkey = () => ({ svg: castClip(g(`translate(8,${f(CAST_LINE - CAST_EDGE - 16)}) scale(-.92,.92)`, turkeyPeek())), box: [-34, -106, 26] });
+// A carp, leaping up from behind the line, gulping.
+CORNER_GUESTS.gCarp = () => ({ svg: castClip(g(`translate(-4,${f(CAST_LINE - CAST_EDGE)}) scale(-1,1) rotate(-68) scale(.6) translate(52,0)`, carp({ mouth: 'O' }))), box: [-52, -106, 34] });
+// A rat from the grain store, peeping over the line.
+CORNER_GUESTS.gRat = () => {
+  let s = g(`translate(0,${f(CAST_LINE - 6)}) scale(1.3)`, ratHead(1));
+  for (const x of [-15, 15]) s += ell(x, CAST_LINE - 1, 7.5, 5, '#a69a94', 1.8);
+  return { svg: s, box: [-42, -84, 42] };
+};
 
 // The illuminated capital letter that opens each page.
 function capSVG(letter, n, quote) {
@@ -13986,7 +14073,7 @@ const PAGES = [
     taps: { marcher: tapSocks5, stare: tapStare, sign: tapSign }, robin: [352, 236, .95, false],
     note: 'Boots in his new boots with his bag over his shoulder, marching across the market square, the shopkeepers staring after him. Tap Boots: like a cat in socks, he lifts each paw high and shakes it, plods, then gets the hang of it and marches.' },
   // page 6
-  { text: 'Off he went, southwest into the deep, green forest.', theme: 'map', margin: 'prints', art: sceneP8, vig: vigCompassSW,
+  { text: 'Off he went, southwest into the deep, green forest.', theme: 'map', margin: 'gWildTurkey', art: sceneP8, vig: vigCompassSW,
     taps: { trail: tapTrail, wind: tapWind, compass: tapCompass }, onShow: walkSoon, robin: [1010, 330, 1, true],
     note: 'The kingdom in miniature, seen from high above, with the King’s tower at its centre: a trail of paw prints runs southwest from the market town into the forest, with a tiny Boots at its end.' },
   // page 7
@@ -14006,15 +14093,15 @@ const PAGES = [
     taps: { turkey: tapGobble, proud: tapProud }, robin: [1110, 551, .6, true],
     note: 'The turkey sitting snugly in the bag, head poking out, calm and a little surprised. Boots very pleased.' },
   // page 11
-  { text: 'Then off Boots marched to the palace of the wise and good king.', theme: 'map', margin: 'prints', art: sceneP13, vig: dv2KingsArms,
+  { text: 'Then off Boots marched to the palace of the wise and good king.', theme: 'map', margin: 'gWildTurkey', art: sceneP13, vig: dv2KingsArms,
     taps: { trail: tapTrail, wind: tapWind, compass: tapCompass, kingread: tapKingRead }, onShow: walkSoon, robin: [800, 541, .7, false],
     note: 'The map again, the trail now winding from the forest to the palace, with a roundel of the king on his throne reading, shelves of books behind.' },
   // page 12
-  { text: 'Whenever anyone had a problem, they asked the wisest person they knew, who asked the wisest person they knew…', theme: 'spring', margin: 'prints', art: sceneChainAsk, vig: dv2WhoToAsk,
+  { text: 'Whenever anyone had a problem, they asked the wisest person they knew, who asked the wisest person they knew…', theme: 'spring', margin: 'gKing', art: sceneChainAsk, vig: dv2WhoToAsk,
     taps: { tree1: tapTree1, farmer1: tapFarmer1, miller1: tapMiller1, lady2: tapLady2, wave3: tapWave3, rider3: tapRider3, marchA: tapMarchA }, robin: [600, 40, .7, false],
     note: 'Three arched pictures along the road to the palace: a farmer whose apple tree is all blossom but bore no apples asks the miller; the miller asks the lady at her manor; the lady sends her messenger galloping to the king with a letter. Below, Boots marches along the road with his bag.' },
   // page 13
-  { text: '…and the hardest problems always ended up with the king, who knew the answer, or which book to read, or just the right person to send.', theme: 'tower', margin: 'prints', art: sceneKingBees, vig: dv2Bees,
+  { text: '…and the hardest problems always ended up with the king, who knew the answer, or which book to read, or just the right person to send.', theme: 'tower', margin: 'gPrincess', art: sceneKingBees, vig: dv2Bees,
     taps: { ahaB: tapAhaB, pageB: tapPageB, beecart: tapBeeCart, bootsB: tapBootsB, letterB: tapLetterB }, robin: [900, 96, .7, false],
     note: 'The king in his tower library with the lady’s letter beside him, a big book open at apple blossom and a bee: the trees need bees! Out of the window the royal beekeeper sets off with his hives, and Boots marches up the road.' },
   // page 14
@@ -14049,7 +14136,7 @@ const PAGES = [
     taps: { wonder: tapWonder, carp: tapCarpBloop, stuckmill: tapStuckMill, boots17: tapBoots17 }, robin: [911, 646, 1, true],
     note: 'A crowded summer river packed with carp, the water thick and green, and far downstream the brothers’ water wheel standing still, clogged with carp. Boots is far away, off on his adventure: a round picture shows him marching south along the river.' },
   // page 21
-  { text: 'So Boots set off southeast, following the river all the way to where it began, and picking fresh herbs as he went.', theme: 'map', margin: 'prints', art: sceneToTheSpring, vig: vigSpringToSea,
+  { text: 'So Boots set off southeast, following the river all the way to where it began, and picking fresh herbs as he went.', theme: 'map', margin: 'gCarp', art: sceneToTheSpring, vig: vigSpringToSea,
     taps: { trail: tapTrail, wind: tapWind, compass: tapCompass }, onShow: walkSoon, robin: [290, 704, .8, false],
     note: 'The map again: a trail runs southeast from the palace along the river to the Great Lake in the south, where the river begins, with Boots carrying an armful of herbs.' },
   // page 22
@@ -14057,7 +14144,7 @@ const PAGES = [
     taps: { goldcarp: tapCarpSlap19, drip: tapDrip, splash: tapSplash }, robin: [268, 655, .9, true],
     note: 'A golden carp gleaming in the bag as Boots lifts it from the water. Tap the carp: it leaps out, slaps Boots with its tail (SLAP!) and drops back in, leaving a little fish-tail print on his cheek.' },
   // page 23
-  { text: 'This time, the princess ran to meet him at the palace door. “A gift for Your Majesty, from the Prince!”', theme: 'map', margin: 'prints', art: sceneBackToPalace, vig: dv2Rings,
+  { text: 'This time, the princess ran to meet him at the palace door. “A gift for Your Majesty, from the Prince!”', theme: 'map', margin: 'gPrincess', art: sceneBackToPalace, vig: dv2Rings,
     taps: { trail: tapTrail, wind: tapWind, compass: tapCompass, runinset: tapRunInset }, onShow: walkSoon, robin: [1150, 470, .7, true],
     note: 'The map again, the trail running from the river’s source to the palace, and in a round picture the princess running down the palace steps to meet Boots, arms out.' },
   // page 24
@@ -14080,23 +14167,23 @@ const PAGES = [
     art: sceneAutumn, taps: { cart: tapCart, leaves: tapLeaves, scarecrow: tapScarecrow, hives: tapHives }, robin: [997, 552, .9, true],
     note: 'Autumn: the harvest coming in, and a scarecrow in the stubble with a crow on his arm. Boots is away on his adventure, so he isn’t here.' },
   // page 28
-  { text: 'In autumn, when the golden grain had been harvested, Boots set off east across the wide pasture lands to the great royal grain store.', theme: 'map', margin: 'prints',
+  { text: 'In autumn, when the golden grain had been harvested, Boots set off east across the wide pasture lands to the great royal grain store.', theme: 'map', margin: 'gHen',
     art: sceneP26Store, vig: dv2FieldToStore, taps: { carts26: tapCarts26, trail: tapTrail, wind: tapWind, compass: tapCompass }, onShow: walkSoon, robin: [300, 720, .7, false],
     note: 'The map again: harvest carts streaming east across the fields to a big storehouse, with the trail following them and a tiny Boots trotting alongside.' },
   // page 29
-  { text: 'Boots slipped into the grain store and spent many nights there, very busy indeed.', theme: 'store', margin: 'none',
+  { text: 'Boots slipped into the grain store and spent many nights there, very busy indeed.', theme: 'store', margin: 'gKingPuzzled',
     art: sceneP32, vig: dv2CatEyes, taps: { eyes: tapEyes, squeak: tapSqueak }, robin: [462, 330, .8, false],
     note: 'A shadowy cellar stacked with grain sacks, two glowing cat eyes in the dark.' },
   // page 30
-  { text: 'This time, the whole court came out to welcome him. “A gift for Your Majesty, from the Prince!” said Boots.', theme: 'royal', margin: 'prints',
+  { text: 'This time, the whole court came out to welcome him. “A gift for Your Majesty, from the Prince!” said Boots.', theme: 'royal', margin: 'gPrincess',
     art: sceneP28Welcome, vig: dv2Steelyard, taps: { wriggle: tapSlide28, boots: tapSlide28, cheer28: tapCheer28, run28: tapRun28, cushion28: tapCushion28 }, robin: [96, 314.5, .7, false],
     note: 'Boots hauling his biggest, fullest bag yet up the palace steps; the princess runs ahead of the cheering courtiers, and a velvet cushion waits for him by the fire. Tap the bag or Boots: the bag slides down two steps, bump, BUMP!, dragging Boots after it, and he heaves it back up.' },
   // page 31
-  { text: 'Everyone leaned in close as Boots opened his bag…', theme: 'royal', margin: 'none',
+  { text: 'Everyone leaned in close as Boots opened his bag…', theme: 'royal', margin: 'gHen',
     art: sceneP34, vig: dv2Ring, taps: { closer: tapCloser }, robin: [800, 690, .7, true],
     note: 'The king, the queen, the princess and the lords and ladies all craning forward.' },
   // page 32
-  { text: '…and it was full of rats!', theme: 'royal', margin: 'none',
+  { text: '…and it was full of rats!', theme: 'royal', margin: 'gRat',
     art: sceneP35, vig: vigP35, taps: { tails: tapTails, gasp35: tapGasp35 }, robin: [790, 446, .7, false],
     note: 'Just rat tails spilling out of the bag, shocked faces all around. Funny, not gruesome.' },
   // page 33
@@ -14136,7 +14223,7 @@ const PAGES = [
     art: sceneP40Hearth, taps: { fire44: tapFire44, boots44: tapBoots44, glow40: tapGlow40 }, robin: [1110, 264, .7, true],
     note: 'The princess’s face lighting up, and Boots, curled on his velvet cushion by the fire, opening one eye. Tap Boots or the fire: CRACK!, he leaps up with his fur on end, turns round three times on the cushion and curls up again (zzz…).' },
   // page 42
-  { text: 'So the king, the princess and Boots climbed into the golden carriage and set off north.', theme: 'map', margin: 'prints',
+  { text: 'So the king, the princess and Boots climbed into the golden carriage and set off north.', theme: 'map', margin: 'gKingGrin',
     art: sceneP41North, vig: dv2Coach, taps: { trail: tapTrail, wind: tapWind, compass: tapCompass, coachinset: tapCoachInset }, onShow: walkSoon, robin: [1064, 618, .8, false],
     note: 'The map again: the golden carriage rolling along the road north with flags flying and Boots riding up on the roof. It has come as far as the farm; the road runs on past the mill, over the stone bridge and then the rickety north bridge over the muddy creek, to the foot of the bare mountain.' },
   { kind: 'end', theme: 'harvest', margin: 'stand',
@@ -14499,7 +14586,7 @@ function clearOfBoots(el, box, gap) {
 // The box around Boots as drawn in the corner, in the page's own pixels
 // (the border's drawing is the size of the page), or null if he is not there.
 function bootsBox(el) {
-  const cat = el.querySelector('.border .mboots .mb');
+  const cat = el.querySelector('.border .mboots .mb, .border .mguest .mb');
   if (!cat) return null;
   const b = cat.getBBox(), m = cat.getCTM();
   if (!m || !b.width) return null;
