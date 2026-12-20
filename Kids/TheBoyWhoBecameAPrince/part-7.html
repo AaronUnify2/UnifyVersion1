@@ -2877,6 +2877,7 @@ function marginBoots(L, page) {
   const B = L.B, sc = B * 2.6 / 100;
   const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
   if (pose === 'none') return '';
+  if (CORNER_GUESTS[pose]) return castCorner(L, pose);
   if (pose === 'away') return awayPrints(L);
   if (pose === 'prints') {
     return bootsPrints(L);
@@ -2894,6 +2895,19 @@ function marginBoots(L, page) {
   return `<g class="mboots" data-tap="boots" data-hint="no" data-px="${f(x)}" data-py="${f(top)}">` +
     rct(x - B * 1.3, top, B * 2.6, y - top, 'transparent', 0, 'none') +
     g(t, `<g class="mb">${cat}</g>`) + '</g>';
+}
+const CORNER_GUESTS = {};
+// The guest in the corner, where Boots would sit. The see-through box in
+// .mb is the part that can be seen, so the words make room for a guest as
+// they do for Boots (bootsBox measures it).
+function castCorner(L, name) {
+  const B = L.B, sc = B * 2.6 / 100;
+  const x = L.pw - L.inR - B * 1.5, y = L.ph - L.inR + B * .3;
+  const c = CORNER_GUESTS[name]();
+  const [x0, top, x1] = c.box;
+  return `<g class="mguest" data-guest="${name}">` +
+    g(`translate(${f(x)},${f(y)}) scale(${f(sc)})`,
+      `<g class="mb">${rct(x0, top, x1 - x0, -top, 'transparent', 0, 'none')}</g><g class="mg">${c.svg}</g>`) + '</g>';
 }
 
 // The illuminated capital letter that opens each page.
@@ -3343,11 +3357,13 @@ function seated(sp, o, seatH) {
 // kettle steams; tap the father and he nods; tap the son and he turns his cap.
 
 // The father's long white beard, as Part One draws it (for a head of radius
-// 34 at 488,428), moved to wherever his head is drawn.
-function fatherBeard(cx, cy, r) {
+// 34 at 488,428), moved to wherever his head is drawn. up: how far to lift
+// the beard (not the moustache), so that no bare chin shows under his mouth.
+function fatherBeard(cx, cy, r, up = 0) {
   const beard = 'M454.7 426.3 C452 452 458 474 468 484 Q474 494 481 489 Q488 499 495 489 Q502 494 508 484 C518 474 524 452 521.3 426.3 L513.8 432.1 Q507 457 488 456 Q469 457 462.2 432.1Z';
   let s = pth(beard, '#e6e4de', 2.2, SEPIA) + hatchFill('M500 452 Q512 446 516 432 C519 458 512 476 504 486 Q500 470 500 452Z', 'hatch', .45);
   s += pth('M470 456 q-2 10 2 18 M480 462 q-1 9 1 18 M496 462 q1 9 -1 18 M506 456 q2 10 -2 18', 'none', 1.1, SEPIA, { opacity: .5 });
+  if (up) s = g(`translate(0,${f(-up)})`, s);
   s += pth('M479 440.5 Q484 434 488 438 Q492 434 497 440.5', 'none', 5.5, SEPIA) + pth('M479 440.5 Q484 434 488 438 Q492 434 497 440.5', 'none', 2.8, '#e6e4de');
   return g(`translate(${f(cx)},${f(cy)}) scale(${f(r / 34)}) translate(-488,-428)`, s);
 }
@@ -5095,7 +5111,9 @@ function old7(face) { return Object.assign({ old: true }, face || {}); }
 
 // The old father, up and about in his best brown coat, with a walking stick
 // in his right hand. His blue cap and long white beard are as ever.
-const FATHER_OLD7 = Object.assign({}, FATHER3, { shirt: '#f1e9d6', vest: '#7a5236', coat: true, pants: '#6b5a44', shoes: '#7a3b2e' });
+// (his beard is asked for by place and size only: head() also hands on the
+// face, which fatherBeard would take for its lift)
+const FATHER_OLD7 = Object.assign({}, FATHER3, { shirt: '#f1e9d6', vest: '#7a5236', coat: true, pants: '#6b5a44', shoes: '#7a3b2e', more: (cx, cy, r) => fatherBeard(cx, cy, r) });
 // A walking stick with a crook, held at the hand (0, 0), reaching the
 // ground len below.
 function walkingStick7(len) {
@@ -6275,7 +6293,7 @@ function princeKneel7(face) {
   // the far hand on his heart; the near one held out to her
   s += limb('M-12 -120 L-6 -96 L4 -108', 11, sp.shirt) + circ(4, -108, 7.4, sp.skin, 2.2);
   s += limb('M14 -120 L42 -108 L72 -116', 11, sp.shirt) + circ(72, -116, 7.4, sp.skin, 2.2);
-  s += g('rotate(-6 4 -138)', head(sp, 4, -156, sp.headR, face || { eyes: 'open', look: 1, mouth: 'smile' }));
+  s += g('rotate(-6 4 -138)', head(sp, 4, -156, sp.headR, face || { eyes: 'open', look: 1, mouth: 'talk' }));
   return s;
 }
 
@@ -6356,7 +6374,7 @@ function p7Page3() {
   // the two of them, long shadows running back towards us
   s += ell(P.x - 10, P.y + 4, 90, 9, 'rgba(70,50,60,.22)', 0, 'none') + ell(E.x - 20, E.y + 4, 70, 9, 'rgba(70,50,60,.22)', 0, 'none');
   s += `<g data-tap="ask73" data-px="${P.x}" data-py="${P.y - 160}">${g(`translate(${P.x},${P.y}) scale(${P.k})`, princeKneel7())}</g>`;
-  s += `<g data-tap="yes73" data-px="${E.x}" data-py="${E.y - 190}"><g class="nod73">${g(`translate(${E.x},${E.y}) scale(${E.k})`, princessLong7(PRINCESS, { arms: { L: 'clasp7', R: 'down' }, face: { eyes: 'open', look: -1, lookDown: true, mouth: 'grin' } }))}</g></g>`;
+  s += `<g data-tap="yes73" data-px="${E.x}" data-py="${E.y - 190}"><g class="nod73">${g(`translate(${E.x},${E.y}) scale(${E.k})`, princessLong7(PRINCESS, { arms: { L: 'clasp7', R: 'down' }, face: { eyes: 'open', look: -1, lookDown: true, mouth: 'talk' } }))}</g></g>`;
   // flowers close in front
   s += sunset7(meadowFlowers7(260, 1200, 740, 800, 30, 76, 7305), .12);
   // the great wheel, near us, with Boots on its trestle, his back to them
@@ -7049,7 +7067,7 @@ function readingChair76(C, alone) {
   // the prince, with the big book held up off his lap
   const sp = PRINCE_HOME7, H = sp.H, r = sp.headR, headCY = -H + r * 1.15, waistY = headCY + r * .92 + H * .03 + H * sp.torso;
   const book = `<g data-tap="book76" data-px="${C.x}" data-py="${f(C.y - C.k * (SEAT7 + 34))}">${g(`translate(0,${f(waistY - 14)})`, rct(-76, -70, 152, 84, 'transparent', 0, 'none') + bigBook(44))}</g>`;
-  s += seated(sp, { arms: { L: 'lapbook7', R: 'lapbook7' }, between: book, face: { eyes: 'open', lookDown: true, mouth: 'small' } }, SEAT7);
+  s += seated(sp, { arms: { L: 'lapbook7', R: 'lapbook7' }, between: book, face: { eyes: 'open', lookDown: true, mouth: 'say' } }, SEAT7);
   s += patchQuilt7(-122, 122, -SEAT7 - 8, -40, 'quilt76');
   s += g('scale(1.36,.98)', armchair('front'));
   // the eldest, up on the arm of the chair
@@ -8364,7 +8382,7 @@ function clearOfBoots(el, box, gap) {
 // The box around Boots as drawn in the corner, in the page's own pixels
 // (the border's drawing is the size of the page), or null if he is not there.
 function bootsBox(el) {
-  const cat = el.querySelector('.border .mboots .mb');
+  const cat = el.querySelector('.border .mboots .mb, .border .mguest .mb');
   if (!cat) return null;
   const b = cat.getBBox(), m = cat.getCTM();
   if (!m || !b.width) return null;

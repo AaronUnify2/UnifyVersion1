@@ -79,11 +79,11 @@ function p5CountHand(n, skin) {
 function p5Page22() {
   let s = p5DuskCoach() + p5Lamp();
   // the prince and the princess, turned to the king
-  s += p5PrinceSeated(862, seated(PRINCE, { arms: { L: 'hold', R: 'hold' }, face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'small' } }, 98));
+  s += p5PrinceSeated(862, seated(PRINCE, { arms: { L: 'hold', R: 'hold' }, face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' } }, 98));
   s += p5Princess(640, { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' });
   // the king, counting
   const K = P5_KING22, hands = [['fing1', 1], ['fing2', 2], ['fing3', 3]].map(([cls, n]) => `<g class="${cls}">${g('translate(72,-170) rotate(-6) scale(1.42)', p5CountHand(n, KING.skin))}</g>`).join('');
-  const king = fineLines(kingSeated({ arms: 'eatAway', face: { specs: false, eyes: 'open', look: 1, brows: 'normal', mouth: 'smile' } }) + hands, .74);
+  const king = fineLines(kingSeated({ arms: 'eatAway', face: { specs: false, eyes: 'open', look: 1, brows: 'normal', mouth: 'talk' } }) + hands, .74);
   s += ell(K.x, 766, 140, 12, 'rgba(20,8,24,.4)', 0, 'none');
   s += `<g data-tap="count22" data-px="${K.px}" data-py="${K.py}">` + rct(380, 330, 70, 110, 'transparent', 0, 'none') + g(`translate(${K.x},764) rotate(2) scale(1.94)`, king) + '</g>';
   return g(`translate(600,400) scale(${K.z}) translate(-540,-478)`, s);

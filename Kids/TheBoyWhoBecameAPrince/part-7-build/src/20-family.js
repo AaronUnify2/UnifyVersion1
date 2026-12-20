@@ -143,7 +143,9 @@ function old7(face) { return Object.assign({ old: true }, face || {}); }
 
 // The old father, up and about in his best brown coat, with a walking stick
 // in his right hand. His blue cap and long white beard are as ever.
-const FATHER_OLD7 = Object.assign({}, FATHER3, { shirt: '#f1e9d6', vest: '#7a5236', coat: true, pants: '#6b5a44', shoes: '#7a3b2e' });
+// (his beard is asked for by place and size only: head() also hands on the
+// face, which fatherBeard would take for its lift)
+const FATHER_OLD7 = Object.assign({}, FATHER3, { shirt: '#f1e9d6', vest: '#7a5236', coat: true, pants: '#6b5a44', shoes: '#7a3b2e', more: (cx, cy, r) => fatherBeard(cx, cy, r) });
 // A walking stick with a crook, held at the hand (0, 0), reaching the
 // ground len below.
 function walkingStick7(len) {

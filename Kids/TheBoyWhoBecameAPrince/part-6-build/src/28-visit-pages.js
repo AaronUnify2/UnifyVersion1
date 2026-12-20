@@ -94,11 +94,11 @@ function p6Page10() {
   // ribbons flutter)
   s += ell(Pc.x, Pc.y + 2, 46, 7, 'rgba(60,40,20,.25)', 0, 'none') + ell(Pr.x, Pr.y + 2, 46, 7, 'rgba(60,40,20,.25)', 0, 'none');
   s += `<g data-tap="ribbon610" data-px="${f(Pc.x - 40)}" data-py="${f(Pc.y - 220 * Pc.k)}">${rct(Pc.x - 70, Pc.y - 240 * Pc.k, 120, 240 * Pc.k, 'transparent', 0, 'none')}` +
-    g(`translate(${Pc.x},${Pc.y}) scale(${Pc.k})`, ribbons610() + longHair4(PRINCESS, -207) + person(PRINCESS, { arms: { L: 'down', R: 'reach' }, face: { eyes: 'open', look: 1, brows: 'normal', mouth: 'smile' } }) +
+    g(`translate(${Pc.x},${Pc.y}) scale(${Pc.k})`, ribbons610() + longHair4(PRINCESS, -207) + person(PRINCESS, { arms: { L: 'down', R: 'reach' }, face: { eyes: 'open', look: 1, brows: 'normal', mouth: 'talk' } }) +
       [-1, 1].map(q => circ(q * 12.4, -PRINCESS.H + PRINCESS.headR * 1.47, 6, '#e0564a', 0, 'none', { opacity: .35 })).join('')) + '</g>';
   // the prince, cape on and hay in his hair, holding out his hand
   { const r = PRINCE.headR, top = -PRINCE.H + r * .15;
-    s += g(`translate(${Pr.x},${Pr.y}) scale(${Pr.k})`, person(PRINCE, { arms: { L: 'reach', R: 'down' }, face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'grin' } }) + strawBits64(4, top - 4, 5, 6105) +
+    s += g(`translate(${Pr.x},${Pr.y}) scale(${Pr.k})`, person(PRINCE, { arms: { L: 'reach', R: 'down' }, face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' } }) + strawBits64(4, top - 4, 5, 6105) +
       [-1, 1].map(q => circ(q * 13, -PRINCE.H + r * 1.47, 6, '#e0564a', 0, 'none', { opacity: .3 })).join('')); }
   // Boots on the gatepost (tap him)
   { const bx = G.x - 118 * G.k, by = G.y - 200 * G.k, k = 1.12;

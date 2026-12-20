@@ -127,7 +127,7 @@ function p6Page2() {
   const rope = `M${f(sh.apex[0])} ${f(sh.apex[1] + 8)} L${f(hand[0][0])} ${f(hand[0][1])} L${f(hand[1][0])} ${f(hand[1][1])} L${f(hand[2][0])} ${f(hand[2][1])} l40 50`;
   const hauls = pth(rope, 'none', 4, SEPIA) + pth(rope, 'none', 2.2, '#c9a46a');
   let men = '';
-  haulers.forEach(([X, ss, sp]) => { men += at3d6(P, slopePt6(X, ss), person(sp, { arms: { L: 'gripAcross6', R: 'gripHigh6' }, face: { eyes: 'closed', mouth: 'grin' } }), M6, true); });
+  haulers.forEach(([X, ss, sp]) => { men += at3d6(P, slopePt6(X, ss), person(sp, { arms: { L: 'gripAcross6', R: 'gripHigh6' }, face: { eyes: 'closed', mouth: 'talk' } }), M6, true); });
   const h0 = hp[1];
   s += `<g data-tap="heave62" data-px="${f(h0[0])}" data-py="${f(h0[1] - 90)}"><g class="heave62">${rct(hp[0][0] - 40, hp[0][1] - 110, hp[2][0] - hp[0][0] + 80, 120, 'transparent', 0, 'none')}${men}</g>${hauls}</g>`;
   // the foreman by the trestles, pointing where the drum goes

@@ -196,7 +196,7 @@ function readingChair76(C, alone) {
   // the prince, with the big book held up off his lap
   const sp = PRINCE_HOME7, H = sp.H, r = sp.headR, headCY = -H + r * 1.15, waistY = headCY + r * .92 + H * .03 + H * sp.torso;
   const book = `<g data-tap="book76" data-px="${C.x}" data-py="${f(C.y - C.k * (SEAT7 + 34))}">${g(`translate(0,${f(waistY - 14)})`, rct(-76, -70, 152, 84, 'transparent', 0, 'none') + bigBook(44))}</g>`;
-  s += seated(sp, { arms: { L: 'lapbook7', R: 'lapbook7' }, between: book, face: { eyes: 'open', lookDown: true, mouth: 'small' } }, SEAT7);
+  s += seated(sp, { arms: { L: 'lapbook7', R: 'lapbook7' }, between: book, face: { eyes: 'open', lookDown: true, mouth: 'say' } }, SEAT7);
   s += patchQuilt7(-122, 122, -SEAT7 - 8, -40, 'quilt76');
   s += g('scale(1.36,.98)', armchair('front'));
   // the eldest, up on the arm of the chair

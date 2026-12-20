@@ -215,7 +215,7 @@ function p5Page2() {
   s += `<g data-tap="mouth2" data-px="640" data-py="300">` + ell(640, fy + 2, 130, 11, 'rgba(20,8,24,.4)', 0, 'none') + g(`translate(640,${fy}) scale(${k})`, fineLines(longHair4(PRINCESS, -202) + pr, .74)) + '</g>';
   // the king, leaning in to ask
   s += ell(246, fy + 4, 140, 12, 'rgba(20,8,24,.4)', 0, 'none');
-  s += g(`translate(246,${fy + 2}) rotate(4) scale(1.94)`, fineLines(kingSeated({ arms: 'rest', face: { specs: false, eyes: 'open', look: 1, brows: 'normal', mouth: 'small' } }), .74));
+  s += g(`translate(246,${fy + 2}) rotate(4) scale(1.94)`, fineLines(kingSeated({ arms: 'rest', face: { specs: false, eyes: 'open', look: 1, brows: 'normal', mouth: 'say' } }), .74));
   // the lamp, lit
   s += circ(764, 262, 90, 'url(#glowWarm)', 0, 'none', { opacity: .7 }) + ln(764, 168, 764, 226, '#d9a844', 4) + pth('M744 238 L764 222 L784 238Z', '#d9a844', 2.4) + rct(747, 238, 34, 42, 'rgba(255,220,130,.95)', 2.4, INK, { rx: 4 }) +
     pth('M764 273 C756 265 761 256 764 248 C767 256 772 265 764 273Z', '#ff9d2e', 1.4, '#d9681a') + rct(743, 280, 42, 8, '#d9a844', 2.2);

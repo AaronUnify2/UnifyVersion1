@@ -36,7 +36,7 @@ function princeKneel7(face) {
   // the far hand on his heart; the near one held out to her
   s += limb('M-12 -120 L-6 -96 L4 -108', 11, sp.shirt) + circ(4, -108, 7.4, sp.skin, 2.2);
   s += limb('M14 -120 L42 -108 L72 -116', 11, sp.shirt) + circ(72, -116, 7.4, sp.skin, 2.2);
-  s += g('rotate(-6 4 -138)', head(sp, 4, -156, sp.headR, face || { eyes: 'open', look: 1, mouth: 'smile' }));
+  s += g('rotate(-6 4 -138)', head(sp, 4, -156, sp.headR, face || { eyes: 'open', look: 1, mouth: 'talk' }));
   return s;
 }
 
@@ -117,7 +117,7 @@ function p7Page3() {
   // the two of them, long shadows running back towards us
   s += ell(P.x - 10, P.y + 4, 90, 9, 'rgba(70,50,60,.22)', 0, 'none') + ell(E.x - 20, E.y + 4, 70, 9, 'rgba(70,50,60,.22)', 0, 'none');
   s += `<g data-tap="ask73" data-px="${P.x}" data-py="${P.y - 160}">${g(`translate(${P.x},${P.y}) scale(${P.k})`, princeKneel7())}</g>`;
-  s += `<g data-tap="yes73" data-px="${E.x}" data-py="${E.y - 190}"><g class="nod73">${g(`translate(${E.x},${E.y}) scale(${E.k})`, princessLong7(PRINCESS, { arms: { L: 'clasp7', R: 'down' }, face: { eyes: 'open', look: -1, lookDown: true, mouth: 'grin' } }))}</g></g>`;
+  s += `<g data-tap="yes73" data-px="${E.x}" data-py="${E.y - 190}"><g class="nod73">${g(`translate(${E.x},${E.y}) scale(${E.k})`, princessLong7(PRINCESS, { arms: { L: 'clasp7', R: 'down' }, face: { eyes: 'open', look: -1, lookDown: true, mouth: 'talk' } }))}</g></g>`;
   // flowers close in front
   s += sunset7(meadowFlowers7(260, 1200, 740, 800, 30, 76, 7305), .12);
   // the great wheel, near us, with Boots on its trestle, his back to them

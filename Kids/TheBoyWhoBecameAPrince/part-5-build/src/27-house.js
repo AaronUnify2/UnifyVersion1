@@ -203,8 +203,8 @@ function p5BootsTell(o = {}) {
   let s = catTail(q.tail);
   for (const l of q.legs) s += bootLeg(l[0], l[1], l[2], 0);
   s += catTorso(q.H, q.S, q.wh, q.ws, 0);
-  let hd = catHead(hx, hy, 22, o.eyes || 'open');
-  if (o.altEyes) hd += `<g class="alteyes">${catHead(hx, hy, 22, o.altEyes)}</g>`;
+  let hd = catHead(hx, hy, 22, o.eyes || 'open', false, o.talk);
+  if (o.altEyes) hd += `<g class="alteyes">${catHead(hx, hy, 22, o.altEyes, false, o.talk)}</g>`;
   s += `<g class="chead">${g(`rotate(${tilt} ${hx} ${hy + 18})`, hd)}</g>`;
   return s + catArm(...q.up) + `<g class="pat25">${catArm(...q.rest)}</g>`;
 }
@@ -240,7 +240,7 @@ function p5Page25() {
   // the princess and the prince, behind the king
   const lamp = g('translate(0,4) scale(1.3)', lantern());
   s += circ(980, 540, 190, 'url(#glowWarm)', 0, 'none', { opacity: .8 }) + circ(560, 560, 330, 'url(#glowWarm)', 0, 'none', { opacity: .35 });
-  s += g('translate(864,744) scale(1.2)', longHair4(PRINCESS, -207) + person(PRINCESS, { arms: { L: 'heart', R: 'heart' }, face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'small' } }));
+  s += g('translate(864,744) scale(1.2)', longHair4(PRINCESS, -207) + person(PRINCESS, { arms: { L: 'heart', R: 'heart' }, face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'flat' } }));
   s += g('translate(1004,752) scale(1.22)', person(PRINCE, { arms: { L: 'down', R: 'hold' }, held: { R: lamp }, face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'flat' } }));
   // the king, listening gravely, his hand on his beard
   const grave = { eyes: 'open', look: -1, lookDown: true, brows: 'worried', mouth: 'flat' };
@@ -248,7 +248,7 @@ function p5Page25() {
   s += `<g data-tap="hic25" data-px="${K.x}" data-py="420">${g(`translate(${K.x},${K.y}) scale(${K.k})`, person(KING, { arms: { L: 'beard', R: 'down' }, face: grave, altFace: eyebrow }) + beardHand(KING, -1))}</g>`;
   // Boots, telling him
   s += ell(B.x + 4, B.y + 2, 70, 9, 'rgba(20,10,20,.35)', 0, 'none');
-  s += `<g data-tap="hic25" data-px="${B.x}" data-py="${B.y - 200}">${rct(B.x - 90, B.y - 290, 200, 296, 'transparent', 0, 'none')}<g class="hop25">${g(`translate(${B.x},${B.y}) scale(${B.k})`, p5BootsTell({ eyes: 'upRight', altEyes: 'wide' }))}</g></g>`;
+  s += `<g data-tap="hic25" data-px="${B.x}" data-py="${B.y - 200}">${rct(B.x - 90, B.y - 290, 200, 296, 'transparent', 0, 'none')}<g class="hop25">${g(`translate(${B.x},${B.y}) scale(${B.k})`, p5BootsTell({ eyes: 'upRight', altEyes: 'wide', talk: true }))}</g></g>`;
   // the squeak, waiting to come out
   s += g(`translate(${B.x + 60},${B.y - 270})`, `<g class="bub25" style="pointer-events:none">${p5SqueakBubble()}</g>`);
   return s;
@@ -372,7 +372,7 @@ function p5Page26() {
   s += p5NodMarks(936, 450);
   // the king, looking up at the old lord's portrait, his hand on his beard
   // (drawn facing the other way, so that he looks up to the left)
-  const sorry = { eyes: 'up', brows: 'worried', mouth: 'flat' };
+  const sorry = { eyes: 'up', brows: 'worried', mouth: 'say' };
   s += g(`translate(${K.x},${K.y}) scale(${-K.k},${K.k})`, person(KING, { arms: { L: 'down', R: 'beard' }, face: sorry }) + beardHand(KING, 1));
   // Boots on the books, looking up at the portrait; and a place to tap the
   // portrait itself
@@ -434,7 +434,7 @@ function p5Page27() {
   s += g('translate(872,760) scale(1.22)', person(PRINCE, { arms: { L: 'clapOpen', R: 'clapOpen' }, face: { eyes: 'wide', brows: 'shock', mouth: 'O' } }));
   // the king, smiling, holding out the key to the house
   const key = `<g class="rattle27">${p5Key()}</g>`;
-  s += g(`translate(${K.x},${K.y}) scale(${K.k})`, person(KING, { arms: { L: 'down', R: 'reach' }, held: { R: key }, face: { eyes: 'open', look: 1, brows: 'normal', mouth: 'smile' } }));
+  s += g(`translate(${K.x},${K.y}) scale(${K.k})`, person(KING, { arms: { L: 'down', R: 'reach' }, held: { R: key }, face: { eyes: 'open', look: 1, brows: 'normal', mouth: 'talk' } }));
   // the key rattling, when it does
   s += `<g class="loud27" style="pointer-events:none">${pth('M826 496 l10 -14 M842 508 l16 -8 M830 566 l12 12', 'none', 3, '#f4ecd6', { 'stroke-linecap': 'round' })}</g>`;
   // Boots, purring

@@ -258,7 +258,7 @@ function p5Page7() {
   s += tpAt(770, 640, tpSpade(), 1, .9) + tpAt(800, 642, tpSpade(), -1, .86) + tpAt(842, 660, tpHammer(), 1, .9);
   s += tpAt(796, 676, tpBucket(), 1, .9) + tpAt(870, 680, tpBucket(), 1, .84) + tpAt(902, 666, tpHammer(), -1, .8);
   // the king in the gateway, calling them in
-  s += `<g data-tap="beckon7" data-px="600" data-py="440"><g class="king7">${tpAt(ax, 648, tpPerson(TP_KING2, { arms: 'beckon', mouth: 'smile' }), -1, .8)}</g></g>`;
+  s += `<g data-tap="beckon7" data-px="600" data-py="440"><g class="king7">${tpAt(ax, 648, tpPerson(TP_KING2, { arms: 'beckon', mouth: 'o' }), -1, .8)}</g></g>`;
   // the raiders, peering in from both sides, hardly able to believe it
   const raider = (sp, x, face, o) => tpAt(x, 708, tpPerson(sp, Object.assign({ eyes: 'big', mouth: 'o', lean: 10, crouch: .2 }, o)), face, .72);
   // (each pair has a clear patch behind it, so a tap between them counts)
