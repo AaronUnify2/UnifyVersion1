@@ -134,7 +134,7 @@ function inBed4(zz) {
   s += pth('M-48 2 C-50 -14 -24 -18 -12 -10 L-12 2Z', '#fffaf0', 2);
   s += g('translate(-25,-18) rotate(-14) scale(.62)', head(TURNIP_FARMER, 0, 0, 26, { eyes: 'closed', brows: 'normal', mouth: 'smile' }));
   s += pth('M-14 2 C-18 -16 -6 -26 10 -24 C30 -22 48 -18 50 2Z', TURNIP_P, 2.2) + pth('M-12 -8 C6 -14 30 -14 49 -8 M4 -24 C2 -14 4 -6 6 1 M26 -22 C26 -12 28 -6 30 1', 'none', 1.6, '#c98ac0');
-  return s + (zz ? note(10, -34, 'z', 22) .replace(SEPIA, '#fff3c8') + note(24, -46, 'z', 28).replace(SEPIA, '#fff3c8') : '');
+  return s + (zz ? note(3, -30, 'z', 28).replace(SEPIA, '#fff3c8') + note(25.5, -40, 'z', 30).replace(SEPIA, '#fff3c8') : '');
 }
 function upAgain4() {
   const c = g('translate(2,0) scale(1.35)', candle(0, -2));

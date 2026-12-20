@@ -56,7 +56,7 @@ const PAGES = [
     taps: { jaw45: tapJaw45, cape45: tapCape45, splat45: tapSplat45 },
     note: 'Looking up, as the robbers see it: the prince and the king standing tall against the sky, the robbers clutching their bare heads, and a round picture of the splash at the bridge.' },
   // page 6
-  { text: 'So the prince made a deal: the robbers would guard the farm by night and help work it by day, and the farmer would feed them in return.', theme: 'farm', margin: 'away', art: p4Page6, vig: p4Vig6, robin: [1150, 686, .95, true],
+  { text: 'So the prince made a deal: the robbers would guard the farm by night and help work it by day, and the farmer would feed them in return.', theme: 'farm', margin: 'away', art: p4Page6, vig: p4Vig6, robin: [73, 264, .7, false],
     taps: { pump46: tapPump46, deal46: tapDeal46, supper46: tapSupper46 },
     note: 'The prince in the very middle, the farmer on one side and the robbers on the other, shaking hands across him.' },
   // page 7
