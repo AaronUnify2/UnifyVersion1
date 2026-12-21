@@ -120,7 +120,9 @@ function p5EndScene() {
   // the stars, the North Star and the Plough
   for (const [x, y, r] of [[60, 40, 3.6], [190, 120, 3], [96, 250, 3.6], [212, 40, 3], [560, 30, 3], [700, 52, 3.6], [830, 40, 3], [880, 170, 3.6], [1150, 60, 3], [1120, 210, 3.6], [1180, 290, 3], [40, 340, 3], [760, 130, 3]]) s += p5Star(x, y, r);
   s += p5Star(430, 50, 6.4);
-  for (const [x, y] of [[282, 98], [320, 86], [340, 147], [299, 152], [352, 178], [362, 208], [386, 232]]) s += p5Star(x, y, 4.2);
+  // (the true shape, turned about the North Star, never mirrored: Merak,
+  // Dubhe, Megrez, Phecda, Alioth, Mizar, Alkaid, at 6.5 px to a degree)
+  for (const [x, y] of [[349, 256], [360, 223], [291, 218], [295, 248], [260, 198], [236, 179], [192, 176]]) s += p5Star(x, y, 4.2);
   s += p5Moon(1000, 112, 40);
   s += `<g data-tap="starE5" data-px="125" data-py="130">${pth('M6 6 L1194 6 L1194 296 L1040 240 L900 270 L800 196 L640 96 L470 206 L310 340 L220 320 L6 474Z', 'transparent', 0, 'none')}</g>`;
   // the bare mountain, dark under the moon

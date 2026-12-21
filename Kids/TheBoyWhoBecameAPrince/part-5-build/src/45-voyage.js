@@ -63,7 +63,7 @@ function p5WaveRow(y, amp, len, x0, k) {
 
 // Night, far out at sea. The ship rides the big waves under the stars,
 // with dolphins leaping round her. The king stands on the stern castle,
-// with the full moon rising big behind him, his compass in his hand,
+// with the full moon rising low over the bow, his compass in his hand,
 // pointing up at the North Star; beside him a lantern, and the sand-glass
 // on the battlements. One sailor dozes,
 // the lookout points at the dolphins. Tap the sea: the ship rides up a big
@@ -76,14 +76,17 @@ function p5Page16() {
   // the night sky, deep blue, and the far sea under it
   s += rct(0, TP_TOP, 1200, HZ - TP_TOP, tpFill('woad', 'c'), 0, 'none') + rct(0, TP_TOP, 1200, HZ - TP_TOP, TP.ink, 0, 'none', { opacity: .42 });
   s += rct(0, HZ, 1200, 60, tpFill('woad', 'c'), 0, 'none') + tpLine(`M0 ${HZ} L1200 ${HZ}`, 3);
-  // the full moon, rising big behind the stern; the stars: the North
-  // Star, bright, and the seven stars of the Plough, whose two end stars
-  // point the way to it
-  const moon = [486, 352], pole = [320, 140], plough = [[172, 188], [210, 176], [230, 237], [189, 242], [242, 268], [252, 298], [276, 322]];
+  // the full moon, rising low over the bow, far from the North Star (the
+  // moon never goes near it); the stars: the North Star, bright, and the
+  // seven stars of the Plough, whose two end stars point the way to it.
+  // The Plough is the true shape from the real star positions, turned
+  // about the North Star but never mirrored, at 7 px to a degree: Merak,
+  // Dubhe (the two pointers), Megrez, Phecda, Alioth, Mizar, Alkaid
+  const moon = [1090, 372], pole = [320, 140], plough = [[293, 377], [295, 339], [222, 354], [235, 384], [184, 341], [155, 328], [108, 338]];
   s += tpMoon(moon[0], moon[1], 66);
   let stars = circ(pole[0], pole[1], 36, TP.weld[1], 0, 'none', { opacity: .2 }) + tpStar(pole[0], pole[1], 26, 'weld');
   for (const [x, y] of plough) stars += tpStar(x, y, 12, 'snow');
-  const keep = [[pole, 64], [moon, 110], ...plough.map(p => [p, 44])];
+  const keep = [[pole, 64], [moon, 110], ...plough.map(p => [p, 60])];
   const r = rng(1601);
   for (let i = 0, n = 0; i < 600 && n < 40; i++) {
     const x = 20 + r() * 1160, y = 78 + r() * (HZ - 106);
@@ -159,9 +162,10 @@ function p5Page16() {
   // them
   s += `<g class="swell16a">${p5WaveRow(622, 24, 190, 40, 'a')}</g>`;
   const dolphins = [[900, 640, -24, .8, 'a'], [1052, 632, 18, .72, 'b'], [240, 650, -16, .8, 'c']];
+  // (the moon's path goes on here, behind the dolphins)
+  s += glade(632, 736);
   for (const [x, y, a, k, c] of dolphins) s += `<g class="dol16${c}">${g(`translate(${x},${y}) rotate(${a}) scale(${k})`, tpDolphin())}</g>`;
   s += `<g class="swell16b">${p5WaveRow(690, 30, 240, 120, 'b')}</g>`;
-  s += glade(632, 736);
   // the robin, on the end of the yard
   s += tpRobin(SX + 150 * SK, SY + (P5S.yard - 4) * SK - 14, .62, true);
   // tap the king (and his rope)
