@@ -84,6 +84,31 @@ the story can be serious; second pictures make their point standing still,
 with nothing to tap; every tap and gag goes back to where it started; gags
 belong to Boots.
 
+### The kings, the princess and the animals (30 December 2026)
+
+Parts Five to Seven grew from 50 pages to 88 (49, 22 and 17). No old page was
+cut or reworded. What Aaron decided:
+
+- **The kings are about the social contract.** The first and second kings:
+  being hungry doesn't make it yours, and it is the farmers themselves,
+  trained and standing together, who keep what they grow. The raiders fall
+  into line at the sight of them: **no fight**. Then money: work today,
+  benefit tomorrow. Then books: one person's answer, carried across time and
+  distance; find whoever solved your exact problem best.
+- **The third king goes to very foreign places** (old China, India and
+  Baghdad), never just to the neighbours. He is there to learn.
+- **Each king has a giant animal**: squirrel, lion, owl. The lion is massive,
+  always **behind** the king, and never moves unless the king says so.
+- **The princess's craft is baking**, the thing that can't be hurried. She is
+  not a better farmer, doesn't solve the prince's problems and doesn't teach
+  him. He is good with books *and* with people.
+- **No jokes with the ogre's hat or boots.**
+- **For his son:** something silly from Boots at least every second page, and
+  machines you tap to fix ("clunk, click, whirr!").
+
+Still to do, agreed but not started: more hints of the ogre in Parts Three and
+Four, and tap-to-fix on machines the book already has.
+
 ## 3. The standard for a second picture
 
 Part One is the model (look at `vigs/part-1-*` in the review captures, or
