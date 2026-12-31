@@ -12324,7 +12324,7 @@ const MILL3 = {
   wheelX0: -1.5, wheelX1: -.85, wheelR: 2.45,    // the water wheel: far rim, near rim, radius
   crownX: 1.0, crownR: 1.0,                      // the great cog, just inside the mill: 30 pegs
   pinX: 1.42, pinR: .3,                          // the little cog: 10 teeth, turned by the pegs
-  beltZ: .45,                                    // the pulleys and belt, in front of everything
+  beltZ: 1.95,                                   // the pulleys and belt, behind the saw bench, clear of the log and the blade
   bladeX: 3.25, bladeY: .6, bladeR: 1.12,
   benchX0: 1.0, benchX1: 6.6, benchY: .74, logZ: 1.12, logR: .3, logLen: 2.0,
   door: [1.3, 4.1, 2.8],                         // the door the logs come in by: from x, to x, height
@@ -12499,8 +12499,17 @@ function millInterior3d(o = {}) {
   // the little cog, facing you, turned by the pegs; its pulley in front of it
   const pinion = o.pinion !== undefined ? o.pinion :
     front3(pinx, piny, pinz, `<g class="wiggle" style="transform-origin:50% 50%"><g class="${turn('spin t3 rev')}">${cog(M.pinR * M3.S, 10, WOOD, st && o.stalled !== 'carp' ? 7 : -1)}</g></g>`);
+  // the belt, from the pulley on the back of the little cog's axle down to the
+  // saw's pulley. It runs behind the saw bench, so nothing is in front of the
+  // log and the blade, and there is room to walk by.
+  const [pa, pb] = P3(M.pinX, M.shaftY, M.beltZ), [qa, qb] = P3(M.bladeX, M.bladeY, M.beltZ);
+  const ra = M3.S * .23, rb = M3.S * .114;
+  let drive = front3(M.pinX, M.shaftY, M.beltZ, `<g class="${turn('spin t3 rev')}">${pulley(ra)}</g>`);
+  drive += front3(M.bladeX, M.bladeY, M.beltZ, `<g class="${st ? '' : 'spin t15 rev mach'}">${pulley(rb)}</g>`);
+  drive += belt(pa, pb, ra, qa, qb, rb, 3, !st).replace('--dash:-', '--dash:');
+  drive += box3(M.pinX - .045, M.pinX + .045, M.shaftY - .045, M.shaftY + .045, pinz, M.beltZ, '#6b4a2e', 1.2);
   const [ppx, ppy] = P3(M.crownX, M.shaftY + M.crownR + .45, M.shaftZ);
-  s += `<g data-tap="mill" data-px="${f(ppx)}" data-py="${f(ppy)}" data-kx="${f(kx)}" data-ky="${f(ky)}">${crown}${pinion}</g>`;
+  s += `<g data-tap="mill" data-px="${f(ppx)}" data-py="${f(ppy)}" data-kx="${f(kx)}" data-ky="${f(ky)}">${crown}${drive}${pinion}</g>`;
 
   // the saw bench
   const zl = M.logZ, r = M.logR, yc = M.benchY + r, zb = zl - r * .62;
@@ -12540,14 +12549,6 @@ function millInterior3d(o = {}) {
     }
     s += `<g class="runonly">${dust}</g>`;
   }
-  // the belt from the little cog's pulley down to the saw's pulley
-  s += box3(M.bladeX - .05, M.bladeX + .05, M.bladeY - .05, M.bladeY + .05, M.beltZ, zl - .4, '#6b4a2e', 1.2);
-  s += box3(M.pinX - .045, M.pinX + .045, M.shaftY - .045, M.shaftY + .045, M.beltZ, pinz, '#6b4a2e', 1.2);
-  const [pa, pb] = P3(M.pinX, M.shaftY, M.beltZ), [qa, qb] = P3(M.bladeX, M.bladeY, M.beltZ);
-  const ra = M3.S * .23, rb = M3.S * .114;
-  s += front3(M.pinX, M.shaftY, M.beltZ, `<g class="${turn('spin t3 rev')}">${pulley(ra)}</g>`);
-  s += front3(M.bladeX, M.bladeY, M.beltZ, `<g class="${st ? '' : 'spin t15 rev mach'}">${pulley(rb)}</g>`);
-  s += belt(pa, pb, ra, qa, qb, rb, 3, !st).replace('--dash:-', '--dash:');
   // the sawyer, walking along with the log and pushing it into the blade
   if (o.sawyer !== false) {
     const [sx, sy] = P3(tail - .5, 0, .4), ps = f3(1.75 * M3.S / SAWYER.H);

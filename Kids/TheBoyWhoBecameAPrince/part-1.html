@@ -1046,12 +1046,7 @@
     .lift, .liftonly, .gate, .fit { transition: none !important; }
   }
 
-  /* the sawmill in 3D (page 9): the log is pushed through the blade */
-  .feedlog, .feedman { transition: transform 1.1s ease-in-out, opacity .6s ease; }
-  .f1 .feedlog, .f1 .feedman { transform: translateX(33px); }
-  .f2 .feedlog, .f2 .feedman, .f3 .feedman { transform: translateX(66px); }
-  .f3 .feedlog { transform: translateX(198px); opacity: 0; transition: transform 1.6s ease-in, opacity .45s ease 1.15s; }
-  .fresh .feedlog { transform: translateX(-92px); opacity: 0; transition: none; }
+  /* the sawmill in 3D (page 10): tapFeed moves the log and the brother */
   .newboards { opacity: 0; transform: translateY(-40px); transition: opacity .5s, transform .6s ease-out; }
   .newboards.on { opacity: 1; transform: none; }
   .pilelog { transition: opacity .6s; }
@@ -4024,7 +4019,7 @@ const MILL3 = {
   wheelX0: -1.5, wheelX1: -.85, wheelR: 2.45,    // the water wheel: far rim, near rim, radius
   crownX: 1.0, crownR: 1.0,                      // the great cog, just inside the mill: 30 pegs
   pinX: 1.42, pinR: .3,                          // the little cog: 10 teeth, turned by the pegs
-  beltZ: .45,                                    // the pulleys and belt, in front of everything
+  beltZ: 1.95,                                   // the pulleys and belt, behind the saw bench, clear of the log and the blade
   bladeX: 3.25, bladeY: .6, bladeR: 1.12,
   benchX0: 1.0, benchX1: 6.6, benchY: .74, logZ: 1.12, logR: .3, logLen: 2.0,
   door: [1.3, 4.1, 2.8],                         // the door the logs come in by: from x, to x, height
@@ -4181,8 +4176,17 @@ function millInterior3d(o = {}) {
   // the little cog, facing you, turned by the pegs; its pulley in front of it
   const pinion = o.pinion !== undefined ? o.pinion :
     front3(pinx, piny, pinz, `<g class="wiggle" style="transform-origin:50% 50%"><g class="${turn('spin t3 rev')}">${cog(M.pinR * M3.S, 10, WOOD, st ? 7 : -1)}</g></g>`);
+  // the belt, from the pulley on the back of the little cog's axle down to the
+  // saw's pulley. It runs behind the saw bench, so nothing is in front of the
+  // log and the blade, and there is room to walk by.
+  const [pa, pb] = P3(M.pinX, M.shaftY, M.beltZ), [qa, qb] = P3(M.bladeX, M.bladeY, M.beltZ);
+  const ra = M3.S * .23, rb = M3.S * .114;
+  let drive = front3(M.pinX, M.shaftY, M.beltZ, `<g class="${turn('spin t3 rev')}">${pulley(ra)}</g>`);
+  drive += front3(M.bladeX, M.bladeY, M.beltZ, `<g class="${st ? '' : 'spin t15 rev mach'}">${pulley(rb)}</g>`);
+  drive += belt(pa, pb, ra, qa, qb, rb, 3, !st).replace('--dash:-', '--dash:');
+  drive += box3(M.pinX - .045, M.pinX + .045, M.shaftY - .045, M.shaftY + .045, pinz, M.beltZ, '#6b4a2e', 1.2);
   const [ppx, ppy] = P3(M.crownX, M.shaftY + M.crownR + .45, M.shaftZ);
-  s += `<g data-tap="mill" data-px="${f(ppx)}" data-py="${f(ppy)}" data-kx="${f(kx)}" data-ky="${f(ky)}">${crown}${pinion}</g>`;
+  s += `<g data-tap="mill" data-px="${f(ppx)}" data-py="${f(ppy)}" data-kx="${f(kx)}" data-ky="${f(ky)}">${crown}${drive}${pinion}</g>`;
 
   // the saw bench
   const zl = M.logZ, r = M.logR, yc = M.benchY + r, zb = zl - r * .62;
@@ -4211,6 +4215,8 @@ function millInterior3d(o = {}) {
   s += `<clipPath id="${bladeId}"><rect x="0" y="0" width="1200" height="${f(benchLine)}"/></clipPath>`;
   s += `<g${o.feed ? ' data-tap="saw"' : ''} clip-path="url(#${bladeId})">${g(`translate(${f(bX)},${f(bY)})`, `<g class="${st ? '' : 'spin t15 rev mach'}">${sawBlade(M.bladeR * M3.S)}</g>`)}</g>`;
   if (o.log !== false) s += `<g${o.feed ? ' data-tap="log" data-hint="no"' : ''}>${frontClip}<g class="feedlog"><g clip-path="url(#${slabId})">${log3(tail, lead, yc, zl, r)}</g>${ln(ex0, ey0, ex0, ey1, '#3a2617', 2)}</g></g>` + kerf;
+  // the boards a log has just been cut into, at the far end of the bench
+  if (o.feed) s += `<g class="cutMill1" opacity="0">${[0, 1, 2].map(i => box3(4.5, 6.5, M.benchY + i * .1, M.benchY + .08 + i * .1, zl - .3, zl + .15, '#e6c48e', 1.4)).join('')}</g>`;
   // sawdust flying from the cut
   const rd = rng(8);
   if (!st && o.log !== false) {
@@ -4220,22 +4226,15 @@ function millInterior3d(o = {}) {
       const ddx = (-24 - rd() * 140) * k2, ddy = (-40 - rd() * 120) * k2, d = (rd() * 1.6).toFixed(2);
       dust += circ(dx, dy, (2 + rd() * 2.5) * Math.sqrt(k2), i % 3 ? '#f1d9a6' : '#e3c08a', .6, SEPIA, { class: 'dust mach', style: `--dx:${f(ddx)}px;--dy:${f(ddy)}px;animation-delay:-${d}s` });
     }
-    s += `<g class="runonly">${dust}</g>`;
+    s += `<g class="dustMill1"><g class="runonly">${dust}</g></g>`;
   }
-  // the belt from the little cog's pulley down to the saw's pulley
-  s += box3(M.bladeX - .05, M.bladeX + .05, M.bladeY - .05, M.bladeY + .05, M.beltZ, zl - .4, '#6b4a2e', 1.2);
-  s += box3(M.pinX - .045, M.pinX + .045, M.shaftY - .045, M.shaftY + .045, M.beltZ, pinz, '#6b4a2e', 1.2);
-  const [pa, pb] = P3(M.pinX, M.shaftY, M.beltZ), [qa, qb] = P3(M.bladeX, M.bladeY, M.beltZ);
-  const ra = M3.S * .23, rb = M3.S * .114;
-  s += front3(M.pinX, M.shaftY, M.beltZ, `<g class="${turn('spin t3 rev')}">${pulley(ra)}</g>`);
-  s += front3(M.bladeX, M.bladeY, M.beltZ, `<g class="${st ? '' : 'spin t15 rev mach'}">${pulley(rb)}</g>`);
-  s += belt(pa, pb, ra, qa, qb, rb, 3, !st).replace('--dash:-', '--dash:');
   // the sawyer, walking along with the log and pushing it into the blade
   if (o.sawyer !== false) {
     const [sx, sy] = P3(tail - .5, 0, .4), ps = f3(1.75 * M3.S / SAWYER.H);
-    s += `<g class="feedman">${g(`translate(${f(sx)},${f(sy)}) scale(-${ps},${ps})`, st ? person(SAWYER, { arms: { L: 'scratch', R: 'hip' }, face: { brows: 'puzzled', mouth: 'puzzled' } })
+    s += `<g class="feedman"${o.feed ? ' data-tap="log" data-hint="no"' : ''}>${g(`translate(${f(sx)},${f(sy)}) scale(-${ps},${ps})`, st ? person(SAWYER, { arms: { L: 'scratch', R: 'hip' }, face: { brows: 'puzzled', mouth: 'puzzled' } })
       : person(SAWYER, { arms: { L: 'pushL', R: 'pushL' }, face: { mouth: 'grin' } }))}</g>`;
   }
+  if (o.feed) s += walkerMill1(tail);
   if (marks === 'none') return s;
 
   // which way the river runs, and which way it pushes the wheel round
@@ -4303,46 +4302,92 @@ function tapSaw3(c) {
   c.sparks(x, y, 16, ['#f1d9a6', '#e3c08a', '#fbf3dc'], 160, .9);
 }
 
-// Tap the log, once: the sawyer pushes it all the way through the blade, in
-// three good shoves. Then a new row of boards goes on the stack and the next
-// log comes in from the pile, ready for the next tap. (If the mill has been
-// stopped, the tap sets it going again first: a saw that is standing still
-// cuts nothing.)
+// Tap the log (or the sawmill brother), once, and he does the whole job. Three
+// good shoves send the log through the blade; it comes out as boards at the far
+// end of the bench. He walks along, picks them up, carries them over and lays
+// them on the stack, and goes back for the next log, which has come in from the
+// pile. (If the mill has been stopped, the tap sets it going again first: a saw
+// that is standing still cuts nothing.)
 const PILE_LOGS = 6;
+// Where he walks, on the floor of the mill: [x, z]. He starts where the shoving
+// ends, picks the boards up in front of the bench, and lays them on the stack.
+const WALK_MILL1 = { from: [1.05, .4], shoved: [2.05, .4], pick: [5.5, .4], corner: [7.0, .7], stack: [8.3, 2.05] };
+// Him walking, empty handed and then with the boards: two steps of each, shown
+// in turn. He is hidden until the log is through.
+function walkerMill1() {
+  const M = MILL3, ps = 1.75 * M3.S / SAWYER.H, SW = SAWYER;
+  const handY = -SW.H + SW.headR * 1.15 + SW.headR * .92 + SW.H * .06 + SW.H * .24;   // where 'carry' puts his hands
+  const L = 2 * M3.S / ps;
+  let boards = '';
+  for (let i = 0; i < 3; i++) boards += rct(-L / 2 + (i % 2) * 6, handY - 4 - i * 11, L, 11, ['#e6c48e', '#d9b27a', '#e6c48e'][i], 2.4, SEPIA);
+  const man = (carry, legs) => person(SW, { arms: carry ? { L: 'carry', R: 'carry' } : { L: 'down', R: 'down' }, legs, face: { eyes: 'open', look: 1, mouth: 'grin' }, between: carry ? boards : '' });
+  const [x, y] = P3(WALK_MILL1.shoved[0], 0, WALK_MILL1.shoved[1]);
+  const step = (cls, s) => `<g class="${cls}" opacity="0">${s}</g>`;
+  return `<g class="walkerMill1">${g(`translate(${f(x)},${f(y)}) scale(${f3(ps)})`,
+    step('emptyaMill1', man(false, 'stride')) + step('emptybMill1', man(false)) + step('fullaMill1', man(true, 'stride')) + step('fullbMill1', man(true)))}</g>`;
+}
 function tapFeed(c) {
   const pg = c.pg;
   if (pg._feeding) return;
   pg._feeding = true;
   pg.classList.add('running');
-  const M = MILL3, r = M.logR, zb = M.logZ - r * .62;
-  const [x, y] = P3(M.bladeX - .7, M.benchY + r * 1.9, zb);
-  const dust = () => { if (pg.classList.contains('current')) c.sparks(x, y, 18, ['#f1d9a6', '#e3c08a', '#fbf3dc'], 170, .9); };
-  const push = n => {
-    pg.classList.remove('f1', 'f2', 'f3');
-    pg.classList.add('f' + n);
-    pg.dataset.feed = n;
-    dust();
-  };
-  push(1);
-  setTimeout(() => push(2), 1150);
-  setTimeout(() => push(3), 2300);
-  // through: the boards land on the stack, and the next log comes off the pile
-  setTimeout(() => {
+  const M = MILL3, W = WALK_MILL1, r = M.logR, zb = M.logZ - r * .62, T = 10.6;
+  const all = cls => [...c.svg.querySelectorAll('.' + cls)];
+  const play = (cls, prop, frames) => all(cls).forEach(el => el.animate(frames.map(([t, v, ease]) => ({ offset: Math.min(1, t / T), [prop]: v, easing: ease || 'linear' })), { duration: T * 1000 }));
+  // the log lands on the stack as boards, and one log is gone from the pile
+  const stacked = () => {
     const done = (+pg.dataset.logs || 0);
     const b = pg.querySelector('.newboards.b' + (done % 4));
     if (done % 4 === 0) pg.querySelectorAll('.newboards').forEach(e => e.classList.remove('on'));
     if (b) b.classList.add('on');
+  };
+  const nextLog = () => {
+    const done = (+pg.dataset.logs || 0);
     const p = pg.querySelector('.pilelog.p' + (PILE_LOGS - 1 - done % PILE_LOGS));
     if (done % PILE_LOGS === 0) pg.querySelectorAll('.pilelog').forEach(e => e.classList.remove('gone'));
     if (p) p.classList.add('gone');
     pg.dataset.logs = done + 1;
-    pg.classList.add('fresh');
-    pg.classList.remove('f3');
-    void pg.getBoundingClientRect();
-    pg.classList.remove('fresh');
-    pg.dataset.feed = 0;
-    setTimeout(() => { pg._feeding = false; }, 900);
-  }, 4000);
+  };
+  if (reduceMotion.matches) {
+    stacked(); nextLog();
+    setTimeout(() => { pg._feeding = false; }, 700);
+    return;
+  }
+  const S = M3.S, X = m => `translateX(${f(m * S)}px)`, io = 'ease-in-out';
+  // three shoves, and the third sends the log right through
+  play('feedlog', 'transform', [[0, X(0), io], [.8, X(.5)], [1.05, X(.5), io], [1.85, X(1)], [2.1, X(1), io], [4, X(3)], [4.3, X(3)], [4.31, X(-1.4)], [9.4, X(-1.4), 'ease-out'], [T, X(0)]]);
+  play('feedlog', 'opacity', [[0, 1], [3.8, 1], [4.2, 0], [9.4, 0], [9.7, 1], [T, 1]]);
+  play('feedman', 'transform', [[0, X(0), io], [.8, X(.5)], [1.05, X(.5), io], [1.85, X(1)], [4.2, X(1)], [4.21, X(0)], [T, X(0)]]);
+  play('feedman', 'opacity', [[0, 1], [4.2, 1], [4.201, 0], [10.2, 0], [10.201, 1], [T, 1]]);
+  play('dustMill1', 'opacity', [[0, 1], [3.4, 1], [3.7, 0], [T - .3, 0], [T, 1]]);   // (no log, no sawdust)
+  // the fresh boards on the bench, until he picks them up
+  play('cutMill1', 'opacity', [[0, 0], [3.7, 0], [4.1, 1], [5.7, 1], [5.701, 0], [T, 0]]);
+  // his walk: along the bench, over to the stack, and all the way back
+  const [ox, oy] = P3(W.shoved[0], 0, W.shoved[1]);
+  const at = ([x, z]) => { const [px, py] = P3(x, 0, z); return `translate(${f(px - ox)}px,${f(py - oy)}px)`; };
+  play('walkerMill1', 'transform', [[0, at(W.shoved)], [4.2, at(W.shoved)], [5.5, at(W.pick)], [5.9, at(W.pick)], [6.6, at(W.corner)], [7.4, at(W.stack)], [7.8, at(W.stack)], [8.4, at(W.corner)], [10.2, at(W.from)], [T, at(W.from)]]);
+  // his feet: which of the four drawings shows, from when to when
+  const show = { emptyaMill1: [], emptybMill1: [], fullaMill1: [], fullbMill1: [] };
+  const walk = (kind, t0, t1) => { for (let t = t0, i = 0; t < t1 - .01; t += .16, i++) show[`${kind}${i % 2 ? 'b' : 'a'}Mill1`].push([t, Math.min(t1, t + .16)]); };
+  const stand = (kind, t0, t1) => show[`${kind}bMill1`].push([t0, t1]);
+  walk('empty', 4.2, 5.5); stand('empty', 5.5, 5.7); stand('full', 5.7, 5.9); walk('full', 5.9, 7.4); stand('full', 7.4, 7.55); stand('empty', 7.55, 7.8); walk('empty', 7.8, 10.2);
+  for (const cls in show) {
+    const fr = [[0, 0]];
+    for (const [a, b] of show[cls]) fr.push([a - .001, 0], [a, 1], [b - .002, 1], [b - .001, 0]);
+    play(cls, 'opacity', fr.concat([[T, 0]]));
+  }
+  const [x, y] = P3(M.bladeX - .7, M.benchY + r * 1.9, zb);
+  const dust = () => { if (pg.classList.contains('current')) c.sparks(x, y, 18, ['#f1d9a6', '#e3c08a', '#fbf3dc'], 170, .9); };
+  dust();
+  c.later(dust, 1050);
+  c.later(dust, 2100);
+  c.later(dust, 2900);
+  c.pop(x + 80, y - 66, 'whirrr!', 36, 2100);
+  const [sx, sy] = P3(7.4, 2.75, 2.5);
+  c.pop(sx, sy, 'clack!', 36, 7700);
+  setTimeout(stacked, 7500);
+  setTimeout(nextLog, 9300);
+  setTimeout(() => { pg._feeding = false; }, T * 1000);
 }
 
 /* ---------- Page 9 ---------- */
@@ -5269,9 +5314,8 @@ function boardStack(x0, x1, top, n, th) {
 // one hand and all the boards rise together; the farm brother pushes the cart
 // underneath; the sawmill brother lets the rope back and the boards come down
 // onto the cart. The page opens with
-// the boards on the floor, and a moment later they go up by themselves. Tap
-// the brother (or the rope) to raise and lower them, and the cart to push it
-// under (or back out). Raised, the stack goes up LIFT3.up metres; resting on
+// the boards on the floor. One tap (on the rope, a brother or the cart) does it
+// all in one go; another runs it back. Raised, the stack goes up LIFT3.up metres; resting on
 // the cart, LIFT3.bed; the cart rolls LIFT3.roll metres to get under it.
 // fix: true adds the pulley to tap and fix (see scenePulley1, below). Without
 // it the picture is just as it always was: Part Six borrows this drawing.
@@ -6371,41 +6415,37 @@ function tapFitCog(c) {
   }, 1150);
 }
 
-// Page 12 in the book: the sawmill brother pulls the rope and the whole stack
-// of boards goes up; tap again and it comes down (onto the cart, if the cart
-// is underneath).
-function tapRope(c) {
-  const pg = c.pg;
+// Page 12 in the book: one tap, on the rope, either brother or the cart, and the
+// whole job is done in one go. The boards sail up; while they are still rising
+// the farm brother sets off with the cart; and as it stops underneath, the
+// boards come gently down onto it. Tap again and it all runs back the other
+// way, ready to be done once more.
+function loadCartPulley1(c) {
+  const pg = c.pg, load = !pg.classList.contains('carted');
   if (pg._hoisting) return;
-  hoistWait(pg, 2500);
-  const up = !pg.classList.contains('raised');
-  pg.classList.toggle('raised', up);
-  c.pop(+c.el.dataset.px, +c.el.dataset.py, up ? 'up they go!' : pg.classList.contains('carted') ? 'onto the cart!' : 'down they come', 32);
+  hoistWait(pg, 5700);
+  pg.classList.add('raised');
+  c.pop(790, 330, load ? 'up they go!' : 'up again!', 32);
+  c.later(() => rollCartPulley1(c, load), 1350);
+}
+// The second half of the job, from when the cart sets off.
+function rollCartPulley1(c, load) {
+  const pg = c.pg;
+  pg.classList.toggle('carted', load);
+  c.pop(640, 452, load ? 'push!' : 'back it comes', 30, 100);
+  c.later(() => {
+    pg.classList.remove('raised');
+    c.pop(790, 330, load ? 'onto the cart!' : 'down they come', 32, 1500);
+  }, 1750);
 }
 function tapFeather(c) { c.once(c.el, 'flutter', 2400); }
 function lowerSoon(c) { c.later(() => c.pg.classList.add('lowered'), 1300); }
-// Page 12 in the book: a moment after the page opens, the boards go up by themselves.
-function liftSoon(c) { c.later(() => c.pg.classList.add('raised'), 1300); }
-// Page 12 in the book: the farm brother pushes the cart in under the lifted boards, or back out
-// again. It cannot go under them while they are down.
-function tapLoadCart(c) {
-  const pg = c.pg, [x, y] = topOf(c);
-  if (pg._hoisting) return;
-  if (!pg.classList.contains('raised')) {
-    c.once(c.el, 'wiggling', 1600);
-    c.pop(x, y - 10, pg.classList.contains('carted') ? 'all loaded!' : 'lift the boards first!', 30);
-    return;
-  }
-  hoistWait(pg, 1900);
-  pg.classList.toggle('carted');
-  c.pop(x, y - 10, pg.classList.contains('carted') ? 'push!' : 'back it comes', 32);
-}
 // Page 12, tap to fix. The first tap on the pulley: twang! the pull rope slips
 // off its groove and jams, so the boards stop with a jerk and dangle. The cart
 // (if it was underneath) comes out from under them at once, and the brother
 // calls "stand clear!". The next tap (on the pulley, the close-up or the
-// brother) hops the rope back into its groove, clunk, click, and up the boards
-// sail. If nobody taps again, he puts it right himself after nine seconds.
+// brother) hops the rope back into its groove, clunk, click, up the boards
+// sail, and the cart rolls in under them. If nobody taps again, he puts it right himself after nine seconds.
 // pg._statePulley1 is 'busy' while things move, and 'stuck' while it waits.
 function tapPulley1(c) {
   const pg = c.pg;
@@ -6416,7 +6456,6 @@ function tapPulley1(c) {
   const wasUp = pg.classList.contains('raised');
   if (!wasUp) { pg.classList.add('raised'); c.pop(790, 330, 'up they go…', 30); }
   c.later(() => {
-    pg._cartPulley1 = pg.classList.contains('carted');
     pg.classList.remove('carted');
     pg.classList.add('raised', 'hungPulley1', 'slipPulley1', 'lensPulley1');
     c.pop(790, 110, 'twang!', 52);
@@ -6444,18 +6483,19 @@ function fixPulley1(c) {
   }, 1250);
   c.later(() => pg.classList.remove('lensPulley1'), 3500);
   c.later(() => {
-    if (pg._cartPulley1) { pg.classList.add('carted'); hoistWait(pg, 1900); }
     pg._statePulley1 = '';
+    hoistWait(pg, 4300);
+    rollCartPulley1(c, true);   // and the job is finished
   }, 3900);
 }
 // The rope, the brother and the cart, while the pulley is stuck: tapping him
 // mends it too, and the cart keeps well out of the way.
 function tapRopePulley1(c) {
   if (c.pg._statePulley1) { if (c.pg._statePulley1 === 'stuck') fixPulley1(c); return; }
-  tapRope(c);
+  loadCartPulley1(c);
 }
 function tapCartPulley1(c) {
-  if (!c.pg._statePulley1) { tapLoadCart(c); return; }
+  if (!c.pg._statePulley1) { loadCartPulley1(c); return; }
   const [x, y] = topOf(c);
   c.once(c.el, 'wiggling', 1600);
   c.pop(x, y - 10, 'not under there!', 30);
@@ -11051,12 +11091,12 @@ const PAGES = [
     note: 'A montage in four scenes, laid out like page 11: the sawmill brother fells a tree, trims off its branches, and saws and splits a log for firewood; in the wide scene below he loads logs on the cart while the boy and Boots stand by and watch. One tap sets each scene going: three chops and the tree comes down, away from him; a chop for each branch; the saw goes back and forth and the axe splits the log; and he bends his knees, lifts a log, holds it close and carries it to the cart (three logs fill it). Beside it, how trees become logs, logs become boards and firewood, and those become houses and furniture, a fire to cook on and a fire to keep warm by.' },
   { text: 'The sawmill brother cut logs into boards, while the water wheel went round and round.', theme: 'engineer', margin: 'peek', art: sceneP8, vig: vigP8, run: true, robin: robin3(9.3, 5.28, 3.1, 1.0, true),
     taps: { mill: tapRun, saw: tapSaw3, log: tapFeed },
-    note: 'Inside the sawmill: the river turning the water wheel, the cogs turning the saw, and the sawmill brother feeding a log through the blade. One tap on the log sends it all the way through the saw, and a new row of boards lands on the stack.' },
+    note: 'Inside the sawmill: the river turning the water wheel, the cogs turning the saw, and the sawmill brother feeding a log through the blade. The belt runs behind the bench, so the cut is easy to see. One tap on the log and he does the whole job: he shoves it through the saw, picks up the fresh boards, carries them over and lays them on the stack, and comes back for the next log.' },
   { text: 'The farm brother moved the chickens, milked the cows, and took his eggs and fruit to market, where he swapped them for coins.', theme: 'farm', margin: 'sit', art: sceneP9, vig: dv1FairSwap, taps: { cow: tapCow, cart: tapCart, balance: tapBalance }, robin: [1136, 556, 1.1, true],
     note: 'A busy montage of farm chores, ending with the farm brother pulling a cart piled high with produce along the road to the market town; once it gets there, its load is swapped for a heap of coins. Beside it, a balance: his eggs and fruit in one pan, coins in the other.' },
   { text: 'With ropes and pulleys, the sawmill brother lifted all his boards onto his cart, as light as a feather.', theme: 'engineer', margin: 'lick', art: scenePulley1, vig: dv1Pulleys, run: true, robin: robin3(8.5, 3.72, 4.6, .9, true),
-    taps: { rope: tapRopePulley1, cart: tapCartPulley1, feather: tapFeather, mill: tapRun, pulleyPulley1: tapPulley1 }, onShow: liftSoon,
-    note: 'Inside the sawmill: a whole stack of boards rising on a rope-and-pulley rig as the sawmill brother pulls with one hand, while the farm brother pushes the cart in underneath, ready for market. Tap the pulley and the rope slips off its groove, twang: the boards stop and dangle, the cart keeps well clear, and a round close-up shows the rope glowing beside its wheel. Tap again and it hops back into the groove, clunk, click, and up the boards sail.' },
+    taps: { rope: tapRopePulley1, cart: tapCartPulley1, feather: tapFeather, mill: tapRun, pulleyPulley1: tapPulley1 },
+    note: 'Inside the sawmill: a whole stack of boards rising on a rope-and-pulley rig as the sawmill brother pulls with one hand, while the farm brother pushes the cart in underneath, ready for market. One tap on the rope, a brother or the cart does it all in one go: up go the boards, in rolls the cart, and down they come onto it; tap again and it runs back. Tap the pulley and the rope slips off its groove, twang: the boards stop and dangle, the cart keeps well clear, and a round close-up shows the rope glowing beside its wheel. Tap again and it hops back into the groove, clunk, click, up the boards sail, and the cart rolls in under them.' },
   { text: 'Then he took them to market too, and came home with a purse full of coins.', theme: 'market', margin: 'peek', art: sceneBoardsToMarket, vig: dv1BoardCoins,
     taps: { sell: tapSellBoards }, robin: [354, 296, 1.05, true],
     note: 'In the market town, the sawmill brother has brought a cart piled with boards to a builder putting up a new timber house. The builder pays him five silver coins, one by one, into his purse, while Boots, riding on the boards, swats at a coin as it flies past.' },
