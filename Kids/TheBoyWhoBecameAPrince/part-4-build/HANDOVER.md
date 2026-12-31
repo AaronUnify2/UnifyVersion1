@@ -1,5 +1,10 @@
 # Part Four, "The Road North": handover
 
+> **31 December 2026:** four new pages went in (20 the hall, 23 the clues, 27 the clock,
+> 33 the shrinking mouse), so the part has 35. Page numbers below, and the numbers inside
+> function names (`p4Page22`), are the old ones: old 20-21 are now one later, 22-24 two,
+> 25-29 three, 30-31 four. Each new page has its own `.js` and `.css` in `src/`.
+
 For the Claude taking over as chief animator of Part Four. Written on
 15 December 2026, brought up to date on 16 December, with every picture drawn and all five
 gags in. Next, Aaron reads it through with his son.

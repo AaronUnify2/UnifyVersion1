@@ -54,6 +54,54 @@ function sawdust4(x, y, w) {
   return pth(`M${f(x - w)} ${y} C${f(x - w * .5)} ${f(y - w * .2)} ${f(x - w * .3)} ${f(y - w * .5)} ${x} ${f(y - w * .52)} C${f(x + w * .3)} ${f(y - w * .5)} ${f(x + w * .6)} ${f(y - w * .16)} ${f(x + w)} ${y}Z`, '#ecd09a', 1.8, '#a8834a') + pth(`M${f(x - w * .4)} ${f(y - w * .14)} l6 3 M${f(x + w * .1)} ${f(y - w * .3)} l7 2 M${f(x + w * .3)} ${f(y - w * .1)} l6 3`, 'none', 1.4, '#b8914f');
 }
 
+/* ---------- inside the mill, for page 8's finding game ----------
+   Follow the turning, one tap at a time, to find where it stops: the sails,
+   the shaft, the big wheel, the cog (its teeth have snapped, as page 9 shows
+   close up), and so the saw only shivers. The tower's wall turns see-through
+   while the game is going on. In the mill's own units: the tower's foot at
+   0,0, the sails' hub at 0,-452. Which step it has got to is kept as classes
+   on the page: sailsOn48, shaftOn48, wheelOn48, cogOn48 (see 40-mill.css). */
+const WHEEL48 = { y: -186, R: 62 }, COG48 = { y: -66, R: 44 };
+function works48() {
+  const W = WHEEL48, C = COG48, hole = 'M-60 -372 L60 -372 L103 -9 L-103 -9Z';
+  // the dark inside, its back wall boarded, with a beam and the floor
+  let s = pth(hole, '#4b3828', 0, 'none');
+  for (const x of [-75, -45, -15, 15, 45, 75]) s += ln(x * .72, -372, x, -9, '#3a2a1e', 2.4);
+  s += ell(0, -170, 84, 170, 'rgba(255,214,130,.2)', 0, 'none');
+  s += rct(-68, -272, 136, 12, TIMBER4.beam, 2) + rct(-103, -16, 206, 10, TIMBER4.beam, 2);
+  // the shaft, with a stripe wound round it, so that we can see it turn
+  s += `<g class="glow48 gshaft48">${rct(-22, -376, 44, 136, '#ffd75a', 0, 'none', { rx: 20 })}</g>`;
+  let stripes = '';
+  for (let y = -420; y < -150; y += 26) stripes += pth(`M-11 ${y + 12} L11 ${y} L11 ${y + 9} L-11 ${y + 21}Z`, '#8a6038', 0, 'none');
+  s += `<clipPath id="shaftClip48"><rect x="-10" y="-376" width="20" height="${W.y + 376}"/></clipPath>`;
+  s += rct(-10, -376, 20, W.y + 376, '#d3a566', 0, 'none') + `<g clip-path="url(#shaftClip48)"><g class="stripes48">${stripes}</g></g>` + rct(-10, -376, 20, W.y + 376, 'none', 2.6, INK);
+  // the bar from the cog out to the saw, which nothing turns now
+  s += rct(0, C.y - 6, 100, 12, '#9a7146', 2.2);
+  // the big wheel
+  s += `<g class="glow48 gwheel48">${circ(0, W.y, W.R + 20, '#ffd75a', 0, 'none')}</g>`;
+  let w = '';
+  for (let i = 0; i < 18; i++) w += g(`rotate(${i * 20})`, rct(W.R - 3, -4.5, 11, 9, '#d9b27a', 1.8, INK, { rx: 2 }));
+  w += circ(0, 0, W.R, '#d9b27a', 2.6, INK) + circ(0, 0, W.R - 15, '#4b3828', 2, INK);
+  for (let i = 0; i < 3; i++) w += g(`rotate(${i * 60 + 30})`, rct(-W.R + 14, -5.5, W.R * 2 - 28, 11, '#c49a62', 2, INK));
+  w += circ(0, 0, 15, '#b0844f', 2.2, INK) + rct(-5, -5, 10, 10, '#2f2016', 0, 'none');
+  s += `<g transform="translate(0,${W.y})"><g class="wheel48">${w}</g></g>`;
+  // the cog: where the wheel should push it, its teeth have gone
+  s += `<g class="glow48 gcog48">${circ(0, C.y, C.R + 16, '#ffd75a', 0, 'none')}</g>`;
+  s += `<g transform="translate(0,${C.y})"><g class="cog48">${g('rotate(-90)', snappedCog4(C.R, 13, [0, 1, 12]))}</g></g>`;
+  for (const [x, y, r] of [[-72, -23, 14], [-84, -21, 70], [70, -23, -20]]) s += g(`translate(${x},${y}) rotate(${r})`, pth('M-7 -4.5 h11 l3 2 l-3 2 l3 3 l-3 2 h-11Z', WOOD, 1.5, INK));
+  // the edge of the see-through wall
+  s += pth(hole, 'none', 9, '#fff0b8', { 'stroke-linejoin': 'round' }) + pth(hole, 'none', 3, '#c98f1e', { 'stroke-dasharray': '11 8' });
+  return `<g class="works48">${s}</g>`;
+}
+// The ticks beside each step that turns, and the ring and "?" where it
+// stops, on top of everything, in the picture's own units.
+function ticks48() {
+  const X = 676, Y = 694, tick = (k, x, y) => `<g class="mark48 m${k}48">${circ(x, y, 25, '#fffaf0', 3, '#4f7d3a')}${pth(`M${x - 12} ${y + 1} l9 11 l16 -23`, 'none', 7, '#4f7d3a')}</g>`;
+  let s = tick('sails', X - 64, Y - 498) + tick('shaft', X - 80, Y - 318) + tick('wheel', X - 100, Y + WHEEL48.y + 4);
+  const cy = Y + COG48.y;
+  return s + `<g class="mark48 mcog48">${circ(X, cy, COG48.R + 15, 'none', 5.5, '#b5392f', { 'stroke-dasharray': '14 8' })}${circ(X - 92, cy - 2, 25, '#fffaf0', 3, '#b5392f')}<text x="${X - 92}" y="${cy + 11}" text-anchor="middle" font-family="${HAND}" font-weight="bold" font-size="38" fill="#b5392f">?</text></g>`;
+}
+
 /* ---------- page 8 ---------- */
 // Page 8: “Further on, they found a windmill whose sails were turning, but
 // whose great saw stood still.” Midday on the lower slopes. From down low the
@@ -63,7 +111,9 @@ function sawdust4(x, y, w) {
 // heads, with logs piled up on every side. The carriage is just rolling up
 // from the left. Tap the sails and a gust sends them spinning; tap the saw
 // and it gives one sad clunk; tap the woodcutters and they scratch their
-// heads.
+// heads. The sails also start a finding game (works48, above): the two men in
+// front duck, the tower's wall turns see-through, and each tap on the tower
+// follows the turning one step further, as far as the cog where it stops.
 function p4Page8() {
   let s = middaySky('skyP4p8', 600);
   s += cloud(250, 84, 120) + cloud(1096, 132, 96);
@@ -76,8 +126,12 @@ function p4Page8() {
   s += pth('M-10 676 C200 660 480 676 700 650 C900 630 1060 626 1210 612 L1210 810 L-10 810Z', '#dcc797', 2.4, '#a98c58');
   s += logPile(392, 688, 21, 4) + logPile(560, 676, 15, 2);
   // the windmill
-  s += g('translate(676,694)', windmillMill({ gust: true }));
+  // the mill's sails are the last thing it draws: slip the works in behind them
+  const mill = windmillMill({ gust: true }), sails = g(`translate(${MILL4.hub[0]},${MILL4.hub[1]})`, circ(0, 0, 30, TIMBER4.beam, 3) + millSails({ gust: true })), cut = mill.endsWith(sails) ? mill.length - sails.length : mill.length;
+  s += g('translate(676,694)', mill.slice(0, cut) + works48() + mill.slice(cut));
   s += `<g data-tap="gust48" data-px="560" data-py="90">${circ(676, 242, 250, 'transparent', 0, 'none')}</g>`;
+  // the tower: each tap follows the turning one step further
+  s += `<g data-tap="follow48" data-px="676" data-py="400">${pth('M588 306 L764 306 L786 694 L566 694Z', 'transparent', 0, 'none')}</g>`;
   s += windLines4([[292, 176, 112, 1], [318, 250, 104, .9], [24, 140, 110, .9], [962, 64, 120, .9], [330, 330, 74, .8]]);
   // how fast the sails are going
   for (const [a0, a1] of [[-72, -40], [20, 48], [108, 138], [196, 226]]) { const p = a => [676 + Math.cos(a * Math.PI / 180) * 276, 242 + Math.sin(a * Math.PI / 180) * 276], a = p(a0), b = p(a1); s += pth(`M${f(a[0])} ${f(a[1])} A276 276 0 0 1 ${f(b[0])} ${f(b[1])}`, 'none', 5, 'rgba(255,255,255,.72)'); }
@@ -88,13 +142,37 @@ function p4Page8() {
   s += g('translate(132,764) scale(1.02)', `<g class="trundle">${northCoach({ king: { eyes: 'up', brows: 'shock', mouth: 'O' } })}</g>`);
   // the woodcutters, all looking at the saw that won't go
   s += sawdust4(956, 706, 60) + sawdust4(880, 716, 34);
-  const K = .84, cut = (sp, x, y, side, o, wide = 1) => ell(x, y + 2, 44 * wide, 7, 'rgba(70,50,20,.24)', 0, 'none') + g(`translate(${x},${y}) scale(${f(K * wide * 100) / 100},${K})`, puzzledCutter4(sp, side, o));
-  s += `<g data-tap="scratch48" data-px="880" data-py="430">${cut(CUTTER_THIN, 800, 738, 1, { face: Object.assign({ look: 1 }, PUZZLED4) })}${cut(WOODCUTTER2, 1126, 744, -1, { face: Object.assign({ look: -1 }, PUZZLED4) })}${cut(CUTTER_BIG, 700, 766, -1, { face: Object.assign({ look: 1 }, PUZZLED4) }, 1.16)}${cut(CUTTER_YOUNG, 1060, 772, 1, { face: Object.assign({ look: -1 }, PUZZLED4) })}</g>`;
-  return s;
+  const K = .84, man = (sp, x, y, side, o, wide = 1) => ell(x, y + 2, 44 * wide, 7, 'rgba(70,50,20,.24)', 0, 'none') + g(`translate(${x},${y}) scale(${f(K * wide * 100) / 100},${K})`, puzzledCutter4(sp, side, o));
+  s += `<g data-tap="scratch48" data-px="880" data-py="430"><g class="duck48">${man(CUTTER_THIN, 800, 738, 1, { face: Object.assign({ look: 1 }, PUZZLED4) })}</g>${man(WOODCUTTER2, 1126, 744, -1, { face: Object.assign({ look: -1 }, PUZZLED4) })}<g class="duck48">${man(CUTTER_BIG, 700, 766, -1, { face: Object.assign({ look: 1 }, PUZZLED4) }, 1.16)}</g>${man(CUTTER_YOUNG, 1060, 772, 1, { face: Object.assign({ look: -1 }, PUZZLED4) })}</g>`;
+  return s + ticks48();
+}
+const STEPS48 = ['sailsOn48', 'shaftOn48', 'wheelOn48', 'cogOn48'];
+// Give the next tap time to come (ms); if none does, the wall closes and
+// everything goes back to the start.
+function wait48(pg, ms) {
+  clearTimeout(pg._follow48);
+  pg._follow48 = setTimeout(() => { pg.classList.remove(...STEPS48); pg._follow48 = 0; }, ms);
 }
 function tapGust48(c) {
   c.once(c.pg, 'gusting48', 3000);
-  c.pop(330, 250, 'whoooosh!', 44);
+  const begun = c.pg.classList.contains('sailsOn48');
+  c.pop(330, 250, begun ? 'whoooosh!' : 'whoooosh! ✓', 44);
+  if (!begun) { c.pg.classList.add('sailsOn48'); c.pg._stepAt48 = Date.now(); wait48(c.pg, 6000); }
+}
+function tapFollow48(c) {
+  const pg = c.pg, step = STEPS48.findIndex(k => !pg.classList.contains(k));
+  if (step === 0) return tapGust48(c);
+  // found already, or a finger tapping twice by mistake
+  if (step < 0 || Date.now() - pg._stepAt48 < 350) return;
+  pg.classList.add(STEPS48[step]); pg._stepAt48 = Date.now();
+  if (step === 1) c.pop(850, 372, 'rumble ✓', 42);
+  if (step === 2) c.pop(872, 566, 'trundle ✓', 42);
+  if (step < 3) return wait48(pg, 6000);
+  // the cog: it jerks and slips back, and the saw only shivers
+  wait48(pg, 5200);
+  c.pop(870, 590, 'clunk…', 46, 100);
+  c.later(() => { c.once(pg.querySelector('.sawstill4'), 'shivering48', 1300); }, 700);
+  c.pop(546, 690, 'here!', 46, 1300);
 }
 function tapClunk48(c) {
   c.once(c.pg, 'clunking48', 1200);

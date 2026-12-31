@@ -62,7 +62,7 @@ the **standard for second pictures**.
   fonts it has.
 - **Second pictures.** Aaron took 9 of the 11 replacements offered against
   his earlier choices: 2-13, 2-14, 2-17, 2-29, 2-31, 2-33, 2-36, 2-end and
-  4-11. He keeps his own two, **polished**: Part Four page 22 (the balance
+  4-11. He keeps his own two, **polished**: Part Four page 24 (the balance
   tipped to "clever", with a dashed "help" in the empty pan) and page 24 (the
   staircase with the ogre's broken step).
 - **Part One: replace all three** proposed (1-6, 1-19, 1-35).
@@ -185,6 +185,24 @@ Twelve new pages, in Aaron's approved words or following his ideas.
 - Farm jobs that end with an animal being killed stay out of the book.
 - The pig pages share drawings: pPigs1 uses the farm, pond, duck and barrel
   drawn for pPond1.
+
+## The ogre's pages and "tap to fix" (31 December 2026)
+
+What Aaron's son loves most: **Boots being silly, the ogre, and machines he
+can mend.** Lessons should land cleanly and come back in later parts.
+
+- **Part Four (now 35 pages)**, four new pages in Aaron's approved words: the
+  muddy hall (20), "So that was who ate the plates!" (23), the stopped clock
+  (27: look first, don't just hit it) and the shrinking mouse (33). The word
+  "ogre" still waits for page 22. Page 23 uses Part Three's own drawings of
+  the pies, the footprint and the rumble: change those and it changes too.
+- **Tap to fix, added to old pages:** the rope off the pulley (Part One, 12),
+  the carp that keep coming back (Part Three, 18), follow the turning to find
+  the fault (Part Four, 8), the track's missing peg and the squeaky cart (Part
+  Six, 2 and 3).
+- **Left broken on purpose,** because a later page mends them: Part One, 27;
+  Part Three, 18; Part Four, 8; Part Five, 36.
+- Every fix ends by quietly going back to the start, so it can be done again.
 
 ## 5. Real farm jobs, in old-world versions
 

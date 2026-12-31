@@ -1,4 +1,4 @@
-/* ---------- page 27 ---------- */
+/* ---------- page 30 ---------- */
 // The whole ogre from the side, facing left, his chest puffed out like a
 // pigeon's and his chin in the air. The same size as ogre(); feet at 0,0.
 function ogreSide4(o = {}) {
@@ -51,7 +51,7 @@ function bootsHere427(talk) {
   const [x, y, k] = PLACE427.boots;
   return ell(x - 4, y + 12, 78, 9, 'rgba(30,20,10,.3)', 0, 'none') + g(`translate(${x},${y}) scale(${k})`, fineLines(bootsSitSide4('upRight', 'smug', talk), .85));
 }
-// Page 27: Boots decided it was time to deal with this ogre. “I hear you can
+// Page 30: Boots decided it was time to deal with this ogre. “I hear you can
 // turn into anything you like,” he said. “Even a lion?” The two of them, face
 // to face across the long room: on one side, very small and very polite,
 // Boots; on the other, as big as the room, the ogre, puffing out his chest.
@@ -77,7 +77,7 @@ function tapTip427(c) {
 }
 // A little cat's face, for counting with.
 const tinyCat4 = (x, y, r) => pth(`M${f(x - r * .95)} ${f(y - r * .2)} L${f(x - r * .9)} ${f(y - r * 1.45)} L${f(x - r * .2)} ${f(y - r * .9)} L${f(x + r * .2)} ${f(y - r * .9)} L${f(x + r * .9)} ${f(y - r * 1.45)} L${f(x + r * .95)} ${f(y - r * .2)} C${f(x + r)} ${f(y + r * .6)} ${f(x + r * .5)} ${f(y + r * .9)} ${x} ${f(y + r * .9)} C${f(x - r * .5)} ${f(y + r * .9)} ${f(x - r)} ${f(y + r * .6)} ${f(x - r * .95)} ${f(y - r * .2)}Z`, CAT.fur, 1.5, SEPIA) + circ(x - r * .36, y - r * .04, r * .13, INK, 0, 'none') + circ(x + r * .36, y - r * .04, r * .13, INK, 0, 'none') + pth(`M${f(x - r * .14)} ${f(y + r * .26)} h${f(r * .28)} l${f(-r * .14)} ${f(r * .16)}Z`, CAT.pink, .6, SEPIA);
-// Page 27, beside the words: a lion and a cat, to scale. At the shoulder a
+// Page 30, beside the words: a lion and a cat, to scale. At the shoulder a
 // lion is 1.2 metres and a cat 25 centimetres, so five cats high; and at 190
 // kilos against four and a half, he weighs about as much as forty.
 function p4Vig27() {
@@ -92,7 +92,7 @@ function p4Vig27() {
   return s;
 }
 
-/* ---------- page 28 ---------- */
+/* ---------- page 31 ---------- */
 // What the ogre leaves on the floor: his long coat in a heap, his belt, and
 // (unless o.noHat) his hat, still no bigger than it ever was. Its foot at 0,0, about 250 wide.
 function ogreClothes4(o = {}) {
@@ -150,8 +150,8 @@ function railBend428(a) {
   for (let x = 78; x <= 486; x += 34) d += ` L${x} ${y(x)}`;
   return pth(d, 'none', 13, INK, { 'stroke-linecap': 'butt' }) + pth(d, 'none', 8.6, '#8a6038', { 'stroke-linecap': 'butt' }) + circ(44, y(44), 10, GOLD, 2.4) + circ(490, ROOM.rail, 10, GOLD, 2.4);
 }
-// Page 28: ROAR! In a puff of smoke, the ogre became an enormous lion, and
-// Boots shot straight up the curtains. The page opens just as page 27 left
+// Page 31: ROAR! In a puff of smoke, the ogre became an enormous lion, and
+// Boots shot straight up the curtains. The page opens just as page 30 left
 // them; then a great puff, and there is the lion, as big as the room, with
 // the same thin moustache; the coat, the belt and the tiny hat lie on the
 // floor where the ogre stood; and Boots is at the very top of the curtains
@@ -235,7 +235,7 @@ function tapSmoke428(c) {
   c.once(c.el, 'drifting428', 3000);
   c.pop(1090, 560, 'cough, cough', 32);
 }
-// Page 28, beside the words: how high can a cat jump? About six times his own
+// Page 31, beside the words: how high can a cat jump? About six times his own
 // height. The curtain rail is nine. The rest he did with his claws.
 function p4Vig28() {
   let s = vigSheet('How High Can a Cat Jump?', 428, 31);

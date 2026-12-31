@@ -1,4 +1,4 @@
-/* ---------- page 29 ---------- */
+/* ---------- page 32 ---------- */
 // Hanging by one paw, ankles crossed, the other paw held up so that he can
 // see whether his claws want filing. The paw he hangs by is at (26, -158).
 BOOTS_POSES.dangle4 = {
@@ -12,7 +12,7 @@ function bootsDangle4() {
   // the claws he is looking at
   return s + pth('M-51 -113 l-3 -6 M-46.5 -116 l-1 -7 M-41 -115.5 l1.5 -6.6 M-37 -112 l4 -5', 'none', 1.5);
 }
-// Page 29: “Very good,” said Boots, climbing down, “but I bet you can’t turn
+// Page 32: “Very good,” said Boots, climbing down, “but I bet you can’t turn
 // into something tiny, like a mouse.” Closer in. Boots is coming down the
 // curtain by one paw, in no hurry at all, his ankles crossed and his eyes half
 // shut, looking at his claws. The lion, who has just given the best roar of
@@ -44,7 +44,7 @@ function tapSway429(c) {
   c.once(c.pg, 'swaying429', 2400);
   c.pop(330, 700, 'swish…', 36);
 }
-// Page 29, beside the words: a mouse and a paw, to scale. A mouse is about
+// Page 32, beside the words: a mouse and a paw, to scale. A mouse is about
 // eight centimetres long without its tail, and a cat's paw about three across;
 // and at twenty-odd grams, it takes two hundred of them to weigh as much as
 // one cat.
@@ -69,8 +69,8 @@ function p4Vig29() {
   return s + pth(ears, MOUSE.pink, 1, SEPIA) + pth(face, MOUSE.fur, 1, SEPIA) + pth(nose, SEPIA, 0, 'none');
 }
 
-/* ---------- page 30 ---------- */
-// Page 30: “Easy!” squeaked the ogre, and there on the floor sat a tiny
+/* ---------- page 34 ---------- */
+// Page 34: “Easy!” squeaked the ogre, and there on the floor sat a tiny
 // mouse… We are right down on the boards. In the middle of a great bare floor,
 // in a patch of sun, stands the mouse, paws on hips and very pleased with
 // himself, with the same thin moustache. He hasn't looked behind him. Behind
@@ -135,7 +135,7 @@ function tapTwitch430(c) {
   c.once(c.pg, 'twitching430', 1500);
   c.pop(300, 520, 'twitch', 32);
 }
-// Page 30, beside the words: big roar, little squeak. The ogre's voice went
+// Page 34, beside the words: big roar, little squeak. The ogre's voice went
 // from ROAR to squeak as he shrank. Big animals make low sounds and small ones
 // high, because a big voice box shakes slowly and a small one fast; and bells
 // are the same. Each column: the animal, the shape of its sound (the same

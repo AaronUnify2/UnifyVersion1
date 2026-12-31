@@ -1,4 +1,4 @@
-/* ---------- page 25 ---------- */
+/* ---------- page 28 ---------- */
 // The ogre from behind, from the belt up: the same size as ogre(), its feet
 // (if it had any) at 0,0. o.front: drawn over his back, under his head.
 function ogreBack4(o = {}) {
@@ -21,7 +21,7 @@ function ogreBack4(o = {}) {
   h += pth('M-28 -74 C-36 -56 -36 -40 -32 -24 M-8 -80 C-12 -56 -12 -38 -8 -16 M14 -80 C18 -56 18 -38 16 -14 M34 -70 C42 -54 40 -38 37 -22', 'none', 1.6, '#4a4347') + g('translate(-6,-92) rotate(8) scale(-1,1)', sellerHatOnly(21));
   return s + g('translate(0,-470)', `<g class="ogrehead">${h}</g>`);
 }
-// The edge of the trees that are left, page 25.
+// The edge of the trees that are left, page 28.
 const cutTop425 = x => 292 - 34 * Math.sin(Math.max(0, Math.min(1, (x - 80) / 1000)) * Math.PI) + 8 * Math.sin(x / 70) + 4 * Math.sin(x / 31);
 // What he is so proud of: the woodlot in front, cut to the ground and not one
 // young tree in it, and the mountain behind, cut more than halfway up. Over
@@ -49,7 +49,7 @@ function cutView425() {
   });
   return s;
 }
-// Page 25: “I had my woodcutters cut down every tree in the woodlot, and
+// Page 28: “I had my woodcutters cut down every tree in the woodlot, and
 // plant none. And when those were gone, I sent them up the mountain!” We are
 // behind the ogre, at the big window, thrown wide open. With one great arm he
 // shows off what he has done. Boots has jumped up on to the sill to look.
@@ -95,7 +95,7 @@ function logHeap4(x, y, n, r) {
   rows.forEach((m, j) => { for (let i = 0; i < m; i++) { const X = x + (i - (m - 1) / 2) * r * 2.06 + (m < w - j ? -(w - j - m) * r * 1.03 : 0), Y = y - r - j * r * 1.78; s += circ(X, Y, r, '#e3c08a', 1.8, SEPIA) + circ(X, Y, r * .5, 'none', 1.2, '#a87a42'); } });
   return s;
 }
-// Page 25, beside the words, polished: Part Three's two ways, as a chart of
+// Page 28, beside the words, polished: Part Three's two ways, as a chart of
 // the wood each year brings. Cut them all, and year one brings one big pile,
 // and after that nothing at all, only stumps. Cut one and plant one, and the
 // wood stays standing and brings a smaller pile every year, for ever. (No
@@ -128,8 +128,8 @@ function dv4TwoWays() {
   return s + note(300, 462, 'Cut one, plant one: wood every year, for ever.', 24, 'middle');
 }
 
-/* ---------- page 26 ---------- */
-// Page 26: “And when all the trees are gone?” asked Boots. The ogre just
+/* ---------- page 29 ---------- */
+// Page 29: “And when all the trees are gone?” asked Boots. The ogre just
 // shrugged. Everything in one line, down the middle: the bare mountain in the
 // window, the ogre in front of it with his hands turned up, and little Boots
 // in front of him, looking up and waiting for an answer. Tap the ogre and he
@@ -185,7 +185,7 @@ function tapWait426(c) {
   c.once(c.el, 'pricking420', 1500);
   c.pop(600, 540, 'well?', 38);
 }
-// Page 26, beside the words: soil is slow. On the left, the ground under
+// Page 29, beside the words: soil is slow. On the left, the ground under
 // trees, cut through: a thin dark layer of topsoil, made slowly from rock,
 // fallen leaves and worms, on paler subsoil and rock. A finger's depth of it
 // takes hundreds of years to make. On the right, the same ground with the

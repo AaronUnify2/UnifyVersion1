@@ -276,7 +276,7 @@ function tapSupper46(c) {
 // o.left, o.right: what is in each pan, drawn with the middle of the pan's
 // rim at 0,0; o.labels: the words under them; o.tip: how far it tips, in
 // degrees (0 level and fair; more than 0, the right-hand pan goes down).
-// Used here, on page 22, and in Part Five, page 7.
+// Used here, on page 24, and in Part Five, page 7.
 function p4Balance(title, seed, o) {
   let s = vigSheet(title, seed, 30);
   const px = 300, py = 148, L = 150, hang = 176, a = (o.tip || 0) * Math.PI / 180, w = 96;

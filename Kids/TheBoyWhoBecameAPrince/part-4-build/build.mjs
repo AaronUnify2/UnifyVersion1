@@ -78,7 +78,8 @@ function cssOf(p) { const h = read(p); return h.slice(h.indexOf('<style>') + 7, 
 const borrow = JSON.parse(fs.readFileSync('borrow.json', 'utf8'));
 const DEV = process.argv.includes('--dev');
 const own = fs.readdirSync('src').filter(x => x.endsWith('.js')).sort();
-const ownCss = fs.existsSync('src/style.css') ? fs.readFileSync('src/style.css', 'utf8') : '';
+// style.css first, then any page's own .css file
+const ownCss = fs.readdirSync('src').filter(x => x.endsWith('.css')).sort((a, b) => (b === 'style.css') - (a === 'style.css') || (a < b ? -1 : 1)).map(x => fs.readFileSync('src/' + x, 'utf8')).join('\n');
 const c3 = chunks(js3), have = new Set(c3.list.flatMap(c => c.names));
 let borrowed = '';
 for (const [part, map] of Object.entries(borrow)) {

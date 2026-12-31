@@ -364,7 +364,7 @@ const NOTE_Safe5 = 'Tapestry: the market square inside the walls, at sunset. The
 
 // Beside page 23: how towns, guilds and churches really kept their money
 // long ago: one chest, three locks, and three people with a key each. (The
-// brief's coin tests are already in Part Four, page 20.)
+// brief's coin tests are already in Part Four, page 21.)
 function vSafe5() {
   let s = vigSheet('Three Locks, Three Keys', 523, 34);
   const cols = ['#c96a5a', '#d4a22a', '#4f7d9a'], xs = [124, 300, 476];

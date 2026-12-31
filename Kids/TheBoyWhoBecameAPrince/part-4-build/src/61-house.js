@@ -1,4 +1,4 @@
-/* ---------- page 21 ---------- */
+/* ---------- page 22 ---------- */
 OGRE_ARMS.brace = [[268, -412], [262, -540], 'claw'];
 // The long room from Boots's height: the floor a thin strip, the wall going
 // up and up, and the beams of the ceiling running out over our heads.
@@ -40,7 +40,7 @@ function bootsYawnHead4(n) {
   return catHead(0, -127, 22, 'closed') + `<g class="maw${n}">` + pth('M-12 -121 C-15 -100 -9 -93 0 -93 C9 -93 15 -100 12 -121Z', CAT.white, 2) + pth('M-8.5 -119.5 C-11 -103 -6 -97 0 -97 C6 -97 11 -103 8.5 -119.5 Q0 -124 -8.5 -119.5Z', '#6e2222', 1.6) +
     pth('M-6 -102 Q0 -110 6 -102 Q3 -98 0 -98 Q-3 -98 -6 -102Z', CAT.pink, .8) + pth('M-7 -120.4 L-5 -114 L-3.2 -121.6 M7 -120.4 L5 -114 L3.2 -121.6', '#fff', .8) + '</g>' + pth('M-3 -124 L3 -124 L0 -120.6Z', CAT.pink, .9);
 }
-// Page 21: But when he stood up, he grew, and grew, and grew… for the foreman
+// Page 22: But when he stood up, he grew, and grew, and grew… for the foreman
 // was really an ogre! We are down on the floor beside Boots, looking up. The
 // page opens on the sneaky seller on his feet; a puff, and he is bigger;
 // another, and he is bigger still; a third, and there stands an ogre, with
@@ -139,7 +139,7 @@ function tapJump421(c) {
 }
 const tapHuh421 = tapRoar421;
 
-// Page 21, beside the words: looking bigger. The ogre grows to frighten; and
+// Page 22, beside the words: looking bigger. The ogre grows to frighten; and
 // so do many animals, to scare off an enemy. Above, each one as it usually
 // is; below, the same animal, to the same scale, made big: a cat with its back
 // arched and its fur on end, a toad blown up with air and up on its toes (as
@@ -237,7 +237,7 @@ function dv4LookBigger() {
   return s + note(300, 470, 'Many animals puff up to scare off an enemy.', 24, 'middle');
 }
 
-/* ---------- page 22 ---------- */
+/* ---------- page 24 ---------- */
 // His head from the side, facing left. The middle of his skull at 0,0; the
 // same size as ogreHead. o.mouth: 'roar', or else shut in a smug smile, looking
 // down his nose.
@@ -281,7 +281,7 @@ function ogreSideHead4(o = {}) {
   return s + `<g class="hat422">${g('translate(8,-92) rotate(14)', sellerHatOnly(21))}</g>`;
 }
 const ogreRoarSide4 = () => ogreSideHead4({ mouth: 'roar' });
-// Page 22: “Where is the lord of this house?” asked Boots. The ogre laughed.
+// Page 24: “Where is the lord of this house?” asked Boots. The ogre laughed.
 // “He was clever, but he wasn’t strong. One roar, and away he ran!” Up
 // beside the portrait. Boots has climbed on to the table and points to it; and
 // from the right, as big as a haystack, the ogre leans in and shows him just
@@ -356,7 +356,7 @@ function tapAsk422(c) {
   c.once(c.el, 'winking', 900);
   c.pop(420, 500, 'where is he?', 34);
 }
-// Page 22, beside the words, polished for a sideways tablet: page 6's balance
+// Page 24, beside the words, polished for a sideways tablet: page 6's balance
 // again, drawn bigger and bolder, and tipped right over to "clever". The old
 // lord's books fill that pan; the "strong" pan is empty but for a dashed
 // "help", where there ought to have been some. (Aaron's idea.)

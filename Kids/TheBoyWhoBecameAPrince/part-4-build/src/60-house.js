@@ -1,5 +1,5 @@
 /* =====================================================================
-   THE OGRE'S HOUSE · pages 19 and 20
+   THE OGRE'S HOUSE · pages 19 and 21
    ===================================================================== */
 
 /* ---------- the foreman's muddy boots ----------
@@ -131,8 +131,8 @@ function dv4CrowFlies() {
   return s + note(300, 474, 'A straight line is the shortest way.', 24, 'middle');
 }
 
-/* ---------- page 20 ---------- */
-// Page 20: Boots marched straight in, and there sat the foreman, counting his
+/* ---------- page 21 ---------- */
+// Page 21: Boots marched straight in, and there sat the foreman, counting his
 // coins: the very same sneaky seller from the market! We have come in at the
 // door behind Boots, and are looking over his shoulder down the whole long
 // room. Grey rain runs down the tall window; nobody has lit the fire. At the
@@ -215,7 +215,7 @@ const hatMarket4 = () => rct(-90, -90, 180, 160, '#bfe0ee', 0, 'none') + rct(-90
 // the mountain, where he pointed at the next tree
 const hatMountain4 = () => rct(-90, -90, 180, 160, '#cfe6f2', 0, 'none') + pth('M-90 70 L-90 0 L-30 -50 L20 -20 L90 -70 L90 70Z', '#a796ab', 1.8, '#5a5270') + pth('M-90 70 L-90 30 Q0 -6 90 14 L90 70Z', '#c9ab78', 1.8, '#8a6a3c') + fir(-52, 40, 92) + stump(66, 58, 10) + stump(-14, 64, 9) + hatHim4(.37, 34, 64, { arms: { L: 'point', R: 'down' }, face: SELLER_FACE }) + hatRing4(34, -46);
 
-// Page 20, beside the words: a true coin rings. Traders tested a coin by
+// Page 21, beside the words: a true coin rings. Traders tested a coin by
 // dropping it on stone. Real silver rings, a long clear "ting"; a fake, made
 // of cheap metal with only a skin of silver, lands with a dull thud. That is
 // where "to ring true" comes from.

@@ -92,6 +92,42 @@ function sheerLegs6(P, L) {
   const block = g(`translate(${f(q[0])},${f(q[1] + 14 * k)}) scale(${f(k)})`, pulleyBlock(0, 0));
   return { poles, block, apex: q, D };
 }
+// The tap to fix: in the track's nearest rail, one length has lost its
+// wooden peg and swung loose. looseRail62 draws over that piece of the
+// finished track (which inclineModel6 has just drawn): first the ground and
+// the cross-pieces the straight rail was hiding, then the rail again, the
+// loose length in a group that turns about its lower end. PEG62: where along
+// the track the loose length begins and ends, and where its peg goes.
+const PEG62 = { s0: 5.4, s1: 9.6, hole: 9, X: 1.8 };
+function looseRail62(P) {
+  const { s0, s1, hole, X } = PEG62, A = SLOPE6.along, O = SLOPE6.out, C = [1, 0, 0], x0 = .82;
+  let s = poly6(P, [slopePt6(x0, s0), slopePt6(2.5, s0), slopePt6(2.5, s1 + .4), slopePt6(x0, s1 + .4)], TRACK6.bed, 0, 'none');
+  for (const ss of [9, 7.5, 6]) s += box6(P, slopePt6((x0 + 2.25) / 2, ss, .07), [A, C, O], [.13, (2.25 - x0) / 2, .07], '#9a7446', { top: '#b8925a', dark: '#7a5a34' });
+  s += cyl6(P, slopePt6(1.03, 6, .2), slopePt6(1.47, 6, .2), .07, '#c49a62', { rings: false, noShine: true });
+  const rail = (a, b) => box6(P, slopePt6(X, (a + b) / 2, .24), [A, C, O], [(b - a) / 2, .1, .1], '#a8783e', { top: '#c89a5a', dark: '#7a5230' });
+  const piv = P(slopePt6(X, s0, .24)), h = P(slopePt6(X, hole, .34));
+  s += rail(s1, 17);
+  // the loose length, with its hole, and the peg going down into it
+  let peg = `<clipPath id="hole62"><rect x="${f(h[0] - 40)}" y="${f(h[1] - 90)}" width="80" height="92"/></clipPath>`;
+  peg += `<g clip-path="url(#hole62)"><g class="pegin62">${g(`translate(${f(h[0])},${f(h[1])})`, peg62())}</g></g>`;
+  s += `<g class="rail62" style="transform-origin:${f(piv[0])}px ${f(piv[1])}px">${rail(s0, s1)}${ell(h[0], h[1], 7.5, 4, '#2f2016', 1, INK)}${peg}</g>`;
+  s += rail(4.6, s0);
+  return s;
+}
+// The wooden peg: its point at (0, 0), its head up.
+function peg62() {
+  return pth('M-7 -46 L7 -46 L6 -8 L0 0 L-6 -8Z', '#f0d39a', 2.4, INK) + ell(0, -46, 8.5, 4.4, '#fbe6b8', 2.2, INK) + ln(-2.5, -36, -2.5, -12, '#b98a4a', 1.5);
+}
+// The peg lying in the dust, softly glowing, and the mallet that knocks it
+// in. Drawn after the track, so that the peg hops in front of it.
+function pegToFix62(P) {
+  const h = P(slopePt6(PEG62.X, PEG62.hole, .34)), x = 470, y = 640;
+  let s = rct(x - 90, y - 72, 178, 152, 'transparent', 0, 'none');
+  s += `<g class="pegglow62">${ell(x, y, 58, 30, 'rgba(255,226,120,.5)', 0, 'none') + ell(x, y, 40, 19, 'rgba(255,240,170,.75)', 0, 'none')}</g>`;
+  s += `<g class="peglies62" style="--hx:${f(h[0] + 4 - x)}px;--hy:${f(h[1] + 6 - y)}px">${ell(x, y + 9, 27, 5, 'rgba(70,45,15,.3)', 0, 'none', { class: 'pegshade62' })}<g transform="translate(${x},${y})"><g class="pegturn62">${g('translate(0,23)', peg62())}</g></g></g>`;
+  s += `<g class="malletat62"><g transform="translate(${f(h[0] + 56)},${f(h[1] - 22)})"><g class="malletfix62">${g('scale(-1.15,1.15)', mallet6())}</g></g></g>`;
+  return `<g data-tap="peg62" data-px="${f(h[0])}" data-py="${f(h[1])}">${s}</g>`;
+}
 function p6Page2() {
   const P = CAM62(), L = L6, top = slopePt6(0, L);
   let s = `<linearGradient id="sky62" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9fc4"/><stop offset=".75" stop-color="#c9d6e2"/><stop offset="1" stop-color="#e9e6d6"/></linearGradient>`;
@@ -109,6 +145,7 @@ function p6Page2() {
   // the track, half built: rails laid to 17 m, cross-pieces to 22 m, the
   // trestles up at the top and the two carts waiting at the foot
   s += inclineModel6(P, L, { railsTo: 17, sleepersTo: 22, head: 'trestles', carts: [2.8, 2.8] });
+  s += looseRail62(P);
   // the sheer legs, and the drum being hauled up onto the trestles
   const sh = sheerLegs6(P, L), D = sh.D, hang = [0, D[1] + 1.15, D[2]];
   s += sh.poles;
@@ -151,8 +188,11 @@ function p6Page2() {
   const ax = slopePt6(10.2, 6.6), axq = P(ax);
   s += axeStump6(axq[0], axq[1], P.px(ax) * .38);
   // the prince, near us, his drawing on its board, pointing up the track
-  s += at3d6(P, slopePt6(7.6, 4.4), princeAtWork6('point', { face: { eyes: 'up', mouth: 'smile' } }));
-  return s;
+  // (and, once the peg is in, with both arms up)
+  const pr = slopePt6(7.6, 4.4);
+  s += `<g class="princeA62">${at3d6(P, pr, princeAtWork6('point', { face: { eyes: 'up', mouth: 'smile' } }))}</g>`;
+  s += `<g class="princeB62">${at3d6(P, pr, worker6(PRINCE_WORK6, { arms: { L: 'pointUp6', R: 'pointUp6' }, face: { eyes: 'closed', mouth: 'talk' } }))}</g>`;
+  return s + pegToFix62(P);
 }
 // The robin stands on the stack of cross-pieces.
 const ROBIN62 = (() => { const P = CAM62(), q = P(slopePt6(4.1, 9.4, .48)); return [Math.round(q[0]), Math.round(q[1] - 22 * .9), .9, false]; })();
@@ -166,6 +206,19 @@ function tapHeave62(c) {
   if (d) c.once(d, 'lift62', 1800);
   c.pop(+c.el.dataset.px, +c.el.dataset.py, 'heave!', 34);
   c.pop(+c.el.dataset.px + 80, +c.el.dataset.py - 48, 'heave!', 30, 800);
+}
+// The peg hops into its hole, the mallet knocks it down, the loose rail
+// settles straight, and the prince cheers; then the peg pops out again. The
+// times are in style.css (fixing62).
+function tapPeg62(c) {
+  if (c.pg.classList.contains('fixing62')) return;
+  c.once(c.pg, 'fixing62', 6000);
+  const x = +c.el.dataset.px, y = +c.el.dataset.py;
+  c.pop(x - 66, y - 48, 'tonk,', 32, 900);
+  c.pop(x - 20, y - 96, 'tonk,', 34, 1450);
+  c.pop(x + 10, y - 130, 'CLUNK!', 50, 2050);
+  c.later(() => c.sparks(x, y - 10, 12, ['#f3d34a', '#fff3c0', '#e6bd55'], 90), 2100);
+  c.pop(600, 520, 'hooray!', 40, 2700);
 }
 function tapMallet62(c) {
   c.once(c.el.querySelector('.mallet62'), 'tock62', 1300);
@@ -209,6 +262,68 @@ function valley63(P) {
   return s;
 }
 const BOOTS63 = 1.5;
+
+/* ---------- the squeaky wheel (page 3's tap to fix) ----------
+   Tap the full cart's wheel: squeeeak! Boots covers his ears, and a round
+   glass shows it all close up: dry wood on dry wood, catching and slipping.
+   Tap the grease pot: dab, dab, a skin of grease goes between the wheel and
+   its axle, and it slides round without a sound (Part Seven's page 12 says
+   why). The page's classes squeaking63, greasing63 and quiet63 say how far it
+   has got (style.css). */
+const LENS63 = { x: 250, y: 322, R: 168 }, POT63 = { x: 560, y: 668 };
+// Boots sitting with his ears flat and a paw clapped over each of them.
+function bootsEars63() {
+  const F = CAT.fur, D = CAT.dark;
+  let s = catTail('M18 -6 C46 -4 58 -20 46 -36');
+  s += pth('M-26 0 C-34 -22 -26 -48 -14 -58 L14 -58 C26 -48 34 -22 26 0 Q0 4 -26 0Z', F, 2.4) + pth('M-25 -30 Q-19 -33 -14 -28 M-27 -18 Q-20 -21 -16 -15 M25 -30 Q19 -33 14 -28 M27 -18 Q20 -21 16 -15', 'none', 2, D);
+  s += pth('M-12 -58 C-16 -40 -10 -20 0 -14 C10 -20 16 -40 12 -58Z', CAT.white, 0, 'none') + sitBoot(-1) + sitBoot(1);
+  // his ears, folded out sideways, and his head without the ears it is
+  // usually drawn with (they are the first four shapes)
+  for (const k of [-1, 1]) s += pth(`M${k * 9} -91 L${k * 35} -87 L${k * 21} -72Z`, F, 2.2) + pth(`M${k * 15} -87 L${k * 29} -85 L${k * 21} -77Z`, CAT.pink, 0, 'none');
+  s += catHead(0, -73, 22, 'closed').split('/>').slice(4).join('/>');
+  for (const k of [-1, 1]) s += pth(`M${k * 4} -83 L${k * 14} -80`, 'none', 2.2) + catArm([k * 15, -50], [k * 37, -58], [k * 20, -83]);
+  return s;
+}
+// The wobbly red lines of a squeak, on both sides of (x, y), as in Part
+// Seven's second picture.
+function squeakLines63(x, y, r, k) {
+  let d = '';
+  for (const q of [-1, 1]) for (const n of [0, 1]) d += `M${f(x + q * (r + n * 9 * k))} ${f(y - 12 * k)} q${f(q * 6 * k)} ${f(4 * k)} 0 ${f(8 * k)} q${f(-q * 6 * k)} ${f(4 * k)} 0 ${f(8 * k)} q${f(q * 6 * k)} ${f(4 * k)} 0 ${f(8 * k)}`;
+  return pth(d, 'none', f(3 * k), '#b03a2c');
+}
+// The round glass: the cart's near wheel, big, and Boots on the sacks over it.
+function lens63() {
+  const { x, y, R } = LENS63, wy = 86, wr = 54;
+  let s = `<clipPath id="lensClip63"><circle cx="0" cy="0" r="${R}"/></clipPath>`;
+  let a = rct(-R, -R, 2 * R, 2 * R, '#d5e2ea', 0, 'none');
+  // the rail, the sacks, and Boots in each of his moods
+  a += rct(-R - 20, wy + wr - 2, 2 * R + 40, 22, '#a8783e', 2.6) + rct(-R - 20, wy + wr + 20, 2 * R + 40, 60, '#cdb07a', 0, 'none');
+  for (const sx of [-104, 104, 0]) a += g(`translate(${sx},14)`, grainSack(98, sx ? 88 : 66, '#dcc79c', 'sheaf'));
+  a += g('translate(0,-36) scale(1.12)', `<g class="ears63">${bootsEars63()}</g><g class="calm63">${bootsCat('sit', { boots: true, eyes: 'closed' })}</g>`);
+  a += rct(-140, 10, 280, 42, '#8a6038', 3) + pth('M-128 24 q60 5 120 0 t124 2 M-120 38 q70 -4 130 0 t96 0', 'none', 1.8, '#5f3d22');
+  a += pth(`M-24 50 L24 50 L15 ${wy + 6} L-15 ${wy + 6}Z`, '#6b4a2e', 2.6);
+  // the wheel, turning on its axle: dry, or with grease in between
+  let w = circ(0, 0, wr, '#7a6248', 3.2) + circ(0, 0, wr - 9, 'none', 1.8, '#4a3828');
+  for (const q of [0, 60, 120]) w += g(`rotate(${q})`, rct(-wr + 10, -5, 2 * wr - 20, 10, '#a08460', 1.8));
+  a += `<g transform="translate(0,${wy})"><g class="lwheel63">${w}${circ(0, 0, 22, '#a08460', 2.6)}</g>${circ(0, 0, 15, '#4a3425', 1.6)}<g class="fat63">${circ(0, 0, 13, 'none', 8, '#f3cf5a') + pth('M-9 -13 q-4 -7 3 -8 M8 13 q4 8 -4 9', 'none', 5, '#f3cf5a')}</g>${circ(0, 0, 9.5, '#d9b47c', 2)}</g>`;
+  a += `<g class="noise63">${squeakLines63(0, wy, wr + 18, 1.9)}</g>`;
+  s += `<g clip-path="url(#lensClip63)">${a}</g>` + circ(0, 0, R + 3, 'none', 13, '#8a5f36') + circ(0, 0, R + 9.5, 'none', 2.4) + circ(0, 0, R - 3.5, 'none', 2.4);
+  return g(`translate(${x},${y})`, s);
+}
+// The grease pot on the grass beside the track, with its brush standing in
+// it. The brush is apart, so that it can fly up to the wheel in the glass.
+function greasePot63() {
+  const { x, y } = POT63, L = LENS63;
+  let s = `<g class="potglow63">${ell(x, y - 34, 84, 74, 'rgba(255,236,150,.6)', 0, 'none')}</g>` + ell(x + 6, y + 3, 52, 9, 'rgba(50,50,20,.28)', 0, 'none');
+  s += ell(x, y - 52, 39, 11, '#8a6a3c', 2.6) + ell(x, y - 50, 33, 8, '#f3cf5a', 1.4, '#b8912a');
+  // the brush: its bristles at (0, 0)
+  const brush = rct(-6, -74, 12, 52, '#b0844f', 2.4, INK, { rx: 5 }) + rct(-12, -26, 24, 10, '#6d777e', 2) + pth('M-12 -17 L12 -17 L15 3 Q0 11 -15 3Z', '#e9dcb8', 2.2) + pth('M-14 -4 L14 -4 L15 3 Q0 11 -15 3Z', '#f3cf5a', 0, 'none');
+  s += `<g class="brush63" style="--bx:${L.x + 10 - x - 8}px;--by:${L.y + 78 - y + 52}px"><g transform="translate(${x + 8},${y - 52})"><g class="brushturn63">${g('rotate(20)', brush)}</g></g></g>`;
+  s += pth(`M${x - 39} ${y - 51} L${x - 33} ${y - 4} Q${x} ${y + 10} ${x + 33} ${y - 4} L${x + 39} ${y - 51} Q${x} ${y - 30} ${x - 39} ${y - 51}Z`, '#8a6038', 2.8);
+  s += pth(`M${x - 20} ${y - 41} L${x - 17} ${y + 2} M${x} ${y - 39} V${y + 4} M${x + 20} ${y - 41} L${x + 17} ${y + 2}`, 'none', 1.6, '#5f3d22') + pth(`M${x - 37} ${y - 34} Q${x} ${y - 16} ${x + 37} ${y - 34} M${x - 35} ${y - 14} Q${x} ${y + 2} ${x + 35} ${y - 14}`, 'none', 4, '#5a4a3a');
+  s += pth(`M${x - 26} ${y - 46} q-1 15 -5 17 q-6 1 -5 -20`, '#f3cf5a', 1.4, '#b8912a');
+  return s;
+}
 // where the foreman stands (a model point)
 const FORE63 = (() => { const D = drumAt6(L6), top = slopePt6(0, L6); return { at: [3.5, top[1], D[2] + 2.0] }; })();
 function p6Page3(P = CAM63()) {
@@ -245,14 +360,21 @@ function p6Page3(P = CAM63()) {
   const men = at3d6(P, mR, cutterAtWork6(CUTTER_YOUNG, 'wheel'), M6, true) + at3d6(P, mL, cutterAtWork6(WOODCUTTER, 'wheel'));
   const menInFront = P(mA)[2] < P([wX, D[1], D[2]])[2];
   const cartMove = side => { const X = INC6.tracks[side], ss = side ? sE : sF, a = P(slopePt6(X, ss)), b = P(slopePt6(X, ss + (side ? -1.2 : 1.2))); return [b[0] - a[0], b[1] - a[1]]; };
+  let wheelAt = [0, 0];
   s += inclineModel6(P, L, {
     full: 'L', carts: [sF, sE], wheelFrames: 3,
     wrapWheel: w => `<g data-tap="wheel63">${menInFront ? w + men : men + w}</g>`,
     wrapCart: (side, c, cs) => {
       const [dx, dy] = cartMove(side);
       let rider = '';
-      if (side === 0) { const p = slopePt6(INC6.tracks[0], cs + .1, 1.45), q = P(p), k = P.px(p) * M6 * .62 * BOOTS63; rider = `<g data-tap="ride63" data-px="${f(q[0])}" data-py="${f(q[1] - 70 * k)}">${rct(q[0] - 50, q[1] - 90 * k - 14, 100, 90 * k + 50, 'transparent', 0, 'none')}${g(`translate(${f(q[0])},${f(q[1])}) scale(${f(k)})`, bootsCat('sit', { boots: true }))}</g>`; }
-      return `<g class="cart63" style="--dx:${f(dx)}px;--dy:${f(dy)}px">${c}${rider}</g>`;
+      if (side === 0) { const p = slopePt6(INC6.tracks[0], cs + .1, 1.45), q = P(p), k = P.px(p) * M6 * .62 * BOOTS63; rider = `<g data-tap="ride63" data-px="${f(q[0])}" data-py="${f(q[1] - 70 * k)}">${rct(q[0] - 50, q[1] - 90 * k - 14, 100, 90 * k + 50, 'transparent', 0, 'none')}${g(`translate(${f(q[0])},${f(q[1])}) scale(${f(k)})`, `<g class="usual63">${bootsCat('sit', { boots: true })}</g><g class="ears63">${bootsEars63()}</g><g class="calm63">${bootsCat('sit', { boots: true, eyes: 'closed' })}</g>`)}</g>`; }
+      if (side === 0) {
+        // the wheel that squeaks, the nearest one, and room round it to tap
+        const w = P(slopePt6(INC6.tracks[0] + INC6.gauge, cs - .5, .34));
+        wheelAt = w;
+        rider = `<g data-tap="squeak63" data-px="${f(w[0])}" data-py="${f(w[1])}">${pth(`M${f(w[0] - 150)} ${f(w[1] - 46)} L${f(w[0] - 24)} ${f(w[1] - 46)} L${f(w[0] - 24)} ${f(w[1] - 26)} L${f(w[0] + 84)} ${f(w[1] - 34)} V${f(w[1] + 70)} H${f(w[0] - 114)} V${f(w[1] + 126)} H${f(w[0] - 200)} V${f(w[1] - 46)}Z`, 'transparent', 0, 'none')}<g class="faint63">${squeakLines63(w[0], w[1], 15, .55)}</g></g>` + rider;
+      }
+      return `<g class="cart63 cart63${side ? 'E' : 'F'}" style="--dx:${f(dx)}px;--dy:${f(dy)}px">${c}${rider}</g>`;
     }
   });
   // the foreman with his tally board, nearest us
@@ -260,6 +382,9 @@ function p6Page3(P = CAM63()) {
   s += at3d6(P, fp, cutterAtWork6(FOREMAN, 'tally'));
   const [, bh] = armAt6(FOREMAN, 'book', -1), bx = fq[0] + (bh[0] + FOREMAN.H * .03) * fk, by = fq[1] + (bh[1] - FOREMAN.H * .04) * fk;
   s += `<g data-tap="board63" data-px="${f(bx)}" data-py="${f(by - 60 * fk)}">${rct(fq[0] - 70, fq[1] - FOREMAN.H * fk - 20, 140, FOREMAN.H * fk * .75, 'transparent', 0, 'none')}<g class="chalk63">${g(`translate(${f(bx)},${f(by)}) rotate(-6) scale(${f(fk)})`, pth('M36 -10 l1 22', 'none', 2.6, '#f2efe4', { 'stroke-linecap': 'round' }))}</g></g>`;
+  // the round glass with its lines out to the wheel, and the grease pot
+  const G = LENS63, away = Math.atan2(wheelAt[1] - G.y, wheelAt[0] - G.x), rim = (da) => `${f(G.x + Math.cos(away + da) * (G.R + 6))} ${f(G.y + Math.sin(away + da) * (G.R + 6))}`;
+  s += `<g class="lens63" data-tap="squeak63" data-hint="no"><g class="leads63">${pth(`M${rim(-.42)} L${f(wheelAt[0])} ${f(wheelAt[1] - 14)} M${rim(.42)} L${f(wheelAt[0])} ${f(wheelAt[1] + 14)}`, 'none', 4, '#fbf1d2')}${pth(`M${rim(-.42)} L${f(wheelAt[0])} ${f(wheelAt[1] - 14)} M${rim(.42)} L${f(wheelAt[0])} ${f(wheelAt[1] + 14)}`, 'none', 1.8)}${circ(wheelAt[0], wheelAt[1], 15, 'none', 3, '#8a5f36')}</g>${lens63()}</g><g data-tap="grease63">${rct(POT63.x - 92, POT63.y - 130, 184, 170, 'transparent', 0, 'none')}${greasePot63()}</g>`;
   return s;
 }
 // The robin on the outer top corner of the tally board, clear of the
@@ -275,6 +400,39 @@ function tapWheel63(c) {
   c.pop(b.x + b.width / 2 - 70, b.y - 6, 'click,', 30, 0);
   c.pop(b.x + b.width / 2, b.y - 30, 'click,', 30, 600);
   c.pop(b.x + b.width / 2 + 70, b.y - 54, 'click!', 30, 1200);
+}
+// Put a class on the page for a while, starting after a wait. (c.once keeps
+// only one timer for each thing, and here three classes overlap.)
+function during63(c, cls, wait, ms) {
+  const pg = c.pg, t = pg._t63 || (pg._t63 = {});
+  clearTimeout(t[cls + 'On']); clearTimeout(t[cls]);
+  if (wait) t[cls + 'On'] = setTimeout(() => pg.classList.add(cls), wait); else pg.classList.add(cls);
+  t[cls] = setTimeout(() => pg.classList.remove(cls), wait + ms);
+}
+// The wheel squeaks until the grease pot is tapped (or a few seconds go by).
+function tapSqueak63(c) {
+  const pg = c.pg;
+  if (pg.classList.contains('greasing63')) return;
+  during63(c, 'squeaking63', 0, 5800);
+  c.pop(LENS63.x + 10, LENS63.y - 186, 'squeeeak!', 46, 150);
+  c.pop(LENS63.x + 90, LENS63.y + 226, 'squeeeak!', 38, 1300);
+}
+function tapGrease63(c) {
+  const pg = c.pg;
+  if (pg.classList.contains('greasing63')) return;
+  // the pot tapped first: hear the squeak, then cure it
+  const wait = pg.classList.contains('squeaking63') ? 0 : 1200;
+  if (wait) c.pop(LENS63.x + 10, LENS63.y - 186, 'squeeeak!', 46, 150);
+  during63(c, 'squeaking63', 0, wait + 1700);
+  during63(c, 'greasing63', 0, wait + 4700);
+  during63(c, 'quiet63', wait + 1700, 3000);
+  pg.style.setProperty('--wait63', wait + 'ms');
+  c.pop(LENS63.x + 226, LENS63.y - 40, 'dab,', 38, wait + 700);
+  c.pop(LENS63.x + 296, LENS63.y - 62, 'dab', 38, wait + 1200);
+  c.later(() => {
+    c.once(pg.querySelector('.pic svg') || c.svg, 'turning63', 2600);
+    c.pop(LENS63.x + 10, LENS63.y - 186, 'ahh…', 48);
+  }, wait + 1700);
 }
 function tapBoard63(c) {
   c.once(c.el, 'chalking63', 2600);

@@ -1,6 +1,6 @@
 /* =====================================================================
    PART FOUR · the long room
-   One room, always the same, for pages 20 to 31: from the left, the tall
+   One room, always the same, for pages 21 to 35: from the left, the tall
    window with its long curtains; the stack of books nobody has opened; the
    old lord's portrait, hanging crooked; the long polished table; and the
    great fireplace, stone cold. Only the light and what is going on in it

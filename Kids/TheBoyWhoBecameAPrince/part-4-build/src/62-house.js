@@ -37,7 +37,7 @@ function goldChain4(pts, k = 1) {
   return s;
 }
 
-/* ---------- page 23 ---------- */
+/* ---------- page 25 ---------- */
 // Boots standing, seen from the front, with his ears going back flat.
 function bootsEarsBack4(eyes) {
   const X = 0, Y = -127, R = 22, plain = catHead(X, Y, R, eyes), F = CAT.fur;
@@ -68,7 +68,7 @@ function hayHeap4() {
   return s + pth('M-150 -28 l-22 8 M-146 -70 l-24 -2 M-120 -170 l-20 -10 M-40 -246 l-10 -18 M24 -250 l12 -18 M132 -140 l22 -10 M154 -40 l24 4', 'none', 2.4, C) + pth('M-152 -26 l-20 7 M-148 -71 l-20 -2 M152 -40 l22 4', 'none', 1, D);
 }
 OGRE_ARMS.at423 = [[236, -240], [214, -146], 'point'];
-// Page 23: “And he was far too embarrassed to ask the king for help,”
+// Page 25: “And he was far too embarrassed to ask the king for help,”
 // chuckled the ogre. The ogre looms over Boots, very pleased with his story,
 // and Boots's ears go flat back. Most of the picture is what the ogre is
 // telling: in a great round gold frame, the old lord hiding behind a haycock,
@@ -121,7 +121,7 @@ function tapHeh423(c) {
   c.once(c.pg, 'chuckling423', 1500);
   c.pop(330, 440, 'heh, heh, heh', 38);
 }
-// Page 23, beside the words: who do you ask? The old lord has the question,
+// Page 25, beside the words: who do you ask? The old lord has the question,
 // and the king would have had the answer; but there is no arrow between them.
 function p4Vig23() {
   const third = (x, y, r) => {
@@ -131,7 +131,7 @@ function p4Vig23() {
   return p4Staircase('Who Do You Ask?', 423, { third, name: 'the lord', extra: pth('M398 182 Q410 138 452 128', 'none', 2.4, '#b9a98a', { 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }) });
 }
 
-// Page 23, beside the words, redrawn: a letter never gets tired. A horse can
+// Page 25, beside the words, redrawn: a letter never gets tired. A horse can
 // only gallop so far. So the rider stops at every inn, leaves the tired horse
 // to rest, and rides on with the letter on a fresh one.
 // A horse side on, going right, feet at y = 0. A tired one hangs its head.
@@ -190,7 +190,7 @@ function dv4Letter() {
   return s + note(300, 466, 'Change horses at each inn: the letter travels all day.', 24, 'middle');
 }
 
-/* ---------- page 24 ---------- */
+/* ---------- page 26 ---------- */
 // The sole of one of his feet, heel down at 0,0 and toes up, about 190 wide
 // and 330 tall. inn: 1 if his big toe is on the right, -1 on the left.
 function ogreSole4(inn) {
@@ -249,7 +249,7 @@ function ogreLegsDown4(X, G) {
   }
   return s;
 }
-// Page 24: “Don’t you ask the king for help either?” asked Boots. “Me? I know
+// Page 26: “Don’t you ask the king for help either?” asked Boots. “Me? I know
 // best!” boomed the ogre. From down on the floor. The soles of the ogre's
 // enormous feet are the biggest things in the room, and they are resting on
 // the old lord's books: the ones about trees, and rain, and mills, and roads.
@@ -315,7 +315,7 @@ function tapRead424(c) {
   c.once(c.el, 'winking', 900);
   c.pop(380, 440, 'trees… rain…', 36);
 }
-// Page 24, beside the words, polished for a sideways tablet: Part Two's
+// Page 26, beside the words, polished for a sideways tablet: Part Two's
 // staircase again, bigger and bolder, with the ogre's step fallen out of it.
 // The king knows the answer, and his golden chain of help comes down as far as
 // the gap, and stops. Below the gap, the farmer and the miller go grey: their

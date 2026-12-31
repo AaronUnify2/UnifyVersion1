@@ -1,4 +1,4 @@
-/* ---------- page 31 ---------- */
+/* ---------- page 35 ---------- */
 // Boots sitting down, in his boots, licking a paw.
 function bootsLick4() {
   const leg = ln(-9, -34, -9, -3, INK, 11);
@@ -15,8 +15,8 @@ function bootsHic431() {
     `<g class="wide431">${leg}${head('wide')}</g><g class="vain431">${leg}${head('smug')}</g><g class="polite431">${leg}<g class="nod431">${head('closed')}</g></g><g class="wipe431">${head('down')}</g>` +
     `<g class="lip431"><g class="tache431">${thinMoustache(0, -65, 40, 2.9)}</g></g><g class="wipe431"><g class="sweep431">${paw}</g></g>`;
 }
-// Page 31: …and GULP! That was the end of the ogre. The long room again, as we
-// saw it from the doorway on page 20; but the rain has gone, and the low sun
+// Page 35: …and GULP! That was the end of the ogre. The long room again, as we
+// saw it from the doorway on page 21; but the rain has gone, and the low sun
 // is pouring in across the floor. There is nobody in it but Boots, who is
 // sitting on the ogre's coat, licking a paw, with that little hat squashed
 // beside him. The old lord's portrait still hangs crooked: the king will look
@@ -58,7 +58,7 @@ function tapDust431(c) {
   c.once(c.el, 'twinkling431', 2400);
   c.sparks(480, 360, 16, ['#fff6cf', '#ffe9a0', '#ffffff'], 190, true);
 }
-// Page 31, beside the words: a cat's tongue is a comb. After the gulp, Boots
+// Page 35, beside the words: a cat's tongue is a comb. After the gulp, Boots
 // licks his paw clean. Seen close up, his tongue is covered in tiny hooks,
 // hard like his claws and all pointing back towards his throat, so that when
 // he licks they pull through his fur like the teeth of a comb.

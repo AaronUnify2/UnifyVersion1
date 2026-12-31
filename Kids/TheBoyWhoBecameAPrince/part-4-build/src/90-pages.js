@@ -67,8 +67,8 @@ const PAGES = [
   /* ---- the windmill: midday ---- */
   // page 8
   { text: 'Further on, they found a windmill whose sails were turning, but whose great saw stood still.', theme: 'engineer', margin: 'gFox', art: p4Page8, vig: p4Vig8, robin: [944, 512, .9, true],
-    taps: { gust48: tapGust48, clunk48: tapClunk48, scratch48: tapScratch48 },
-    note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw.' },
+    taps: { gust48: tapGust48, clunk48: tapClunk48, scratch48: tapScratch48, follow48: tapFollow48 },
+    note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw. Tap the saw: one sad “clunk”. Tap the woodcutters: they scratch their heads, “hmm…?”. Tap the sails: “whoooosh!”, the two men in front duck out of the way, and the tower’s wall turns see-through, so you can follow the turning and find where it stops. Each tap on the tower goes one step further: the shaft, “rumble”, and the big wheel, “trundle”, each get a green tick; then the cog, “clunk…”: its teeth are broken, and it gets a red ring and a question mark, “here!”, and the saw only shivers. Then the wall closes again, with the cog still broken. Beside it, how a windmill saws, in four steps: the wind turns the sails, the sails turn the shaft, the cogs pass it on, and the saw spins.' },
   // page 9
   { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to pay for new ones.”', theme: 'engineer', margin: 'gKingWorried', art: p4Page9, vig: dv4CogTooth, robin: [600, 198, 1.1, true],
     taps: { tooth49: tapTooth49, moth49: tapMoth49, purse49: tapPurse49 },
@@ -118,50 +118,66 @@ const PAGES = [
     taps: { sign419: tapSign419, peer419: tapPeer419, log419: tapLog419, boots419: tapBoots419 },
     note: 'A handsome old manor half buried in logs, its garden trampled, its flagpole empty and a crooked KEEP OUT sign on the gate; Boots on the path, tail high; and through a window, muddy boots on a polished table and a crooked portrait.' },
   // page 20
+  { text: 'The hall was full of muddy footprints, each one as big as a bathtub. “Somebody,” said Boots, “should wipe his feet.”', theme: 'manor', margin: 'stand', art: pHall4, vig: vHall4, robin: ROBIN_Hall4,
+    taps: TAPS_Hall4,
+    note: NOTE_Hall4 },
+  // page 21
   { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'stand', art: p4Page20, vig: dv4CoinRing, robin: [1000, 208, 1, true],
     taps: { clink420: tapClink420, twirl420: tapTwirl420, candle420: tapCandle420, ears420: tapEars420 },
     note: 'The long room, seen over Boots’s shoulder: the sneaky seller at the far end of a long table behind walls of coins, one candle lit, and rain at the window.' },
-  // page 21
+  // page 22
   { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'sitBoots', art: p4Page21, vig: dv4LookBigger, cls: 'pre421', onShow: start421, robin: [1076, 332, 1, true],
     taps: { roar421: tapRoar421, feet421: tapFeet421, beam421: tapBeam421, jump421: tapJump421, huh421: tapHuh421 },
     note: 'From Boots’s height, looking up: the foreman swollen into a huge, lumpy ogre, his coat bursting at the seams and his hat perched on top like a thimble; Boots looking up, unimpressed.' },
-  // page 22
+  // page 23
+  { text: 'So that was who ate the plates! That was who left the footprint! And that rumble in the night was never thunder at all.', theme: 'manor', margin: 'sitBoots', art: pClue4, vig: vClue4, robin: ROBIN_Clue4,
+    taps: TAPS_Clue4,
+    note: NOTE_Clue4 },
+  // page 24
   { text: '“Where is the lord of this house?” asked Boots. The ogre laughed. “He was clever, but he wasn’t strong. One roar, and away he ran!”', theme: 'manor', margin: 'sitBoots', art: p4Page22, vig: dv4CleverBalance, robin: [1040, 100, 1, true],
     taps: { frame422: tapFrame422, ran422: tapRan422, roar422: tapRoar422, ask422: tapAsk422 },
     note: 'The ogre roaring at the old lord’s crooked portrait, and in a round picture the old lord hurrying off down the road, clutching his books.' },
-  // page 23
+  // page 25
   { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'stand', art: p4Page23, vig: dv4Letter, robin: [1000, 78, 1, true],
     taps: { duck423: tapDuck423, flat423: tapFlat423, heh423: tapHeh423 },
     note: 'Boots, ears going back; and, big in a round picture, the old lord behind a haystack, red to the ears, with the king’s palace small and far away.' },
-  // page 24
+  // page 26
   { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'sitBoots', art: p4Page24, vig: dv4BrokenStep, robin: [1060, 333, 1, true],
     taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
     note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
-  // page 25
+  // page 27
+  { text: 'The clock had stopped, so the ogre thumped it. BOING! Now it was worse. So Boots looked inside, and moved one little cog. Tick, tock.', theme: 'manor', margin: 'stand', art: pClock4, vig: vClock4, robin: ROBIN_Clock4,
+    taps: TAPS_Clock4,
+    note: NOTE_Clock4 },
+  // page 28
   { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'stand', art: p4Page25, vig: dv4TwoWays, robin: [402, 577, 1, true],
     taps: { chop425: tapChop425, proud425: tapProud425, sill425: tapSill425 },
     note: 'Over the ogre’s shoulder, out of the big window: the woodlot, nothing but stumps, and the axes working their way up the mountain.' },
-  // page 26
+  // page 29
   { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'sitBoots', art: p4Page26, vig: dv4SoilSlow, robin: [1160, 570, 1, true],
     taps: { shrug426: tapShrug426, roll426: tapRoll426, wait426: tapWait426 },
     note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
-  // page 27
+  // page 30
   { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Even a lion?”', theme: 'manor', margin: 'stand', art: p4Page27, vig: p4Vig27, robin: [1130, 206, 1, true],
     taps: { puff427: tapPuff427, polite427: tapPolite427, tip427: tapTip427 },
     note: 'Boots sitting politely, his tail curled round his boots, and the enormous ogre puffing out his chest.' },
-  // page 28
+  // page 31
   { text: 'ROAR! In a puff of smoke, the ogre became an enormous lion, and Boots shot straight up the curtains.', shout: 'ROAR!', theme: 'manor', margin: 'gLord', art: p4Page28, vig: p4Vig28, cls: 'pre428', onShow: start428, robin: [1130, 206, 1, true],
     taps: { roar428: tapRoar428, sway428: tapSway428, smoke428: tapSmoke428, coat428: tapCoat428 },
     note: 'A huge lion with a thin moustache in the middle of the room, the ogre’s coat and tiny hat on the floor, and Boots clinging to the curtain rail with his fur on end.' },
-  // page 29
+  // page 32
   { text: '“Very good,” said Boots, climbing down, “but I bet you can’t turn into something tiny, like a mouse.”', theme: 'manor', margin: 'stand', art: p4Page29, vig: p4Vig29, robin: [440, 50, 1, true],
     taps: { offended429: tapOffended429, claws429: tapClaws429, sway429: tapSway429 },
     note: 'Boots strolling down the curtain with his eyes half closed, as if he doesn’t care at all, and the lion looking offended.' },
-  // page 30
+  // page 33
+  { text: 'POOF! There stood a mouse as big as a cow. “Smaller,” said Boots. POOF! A mouse as big as a pumpkin. “Smaller,” yawned Boots.', theme: 'manor', margin: 'stand', art: pSmaller4, vig: vSmaller4, robin: ROBIN_Smaller4,
+    taps: TAPS_Smaller4,
+    note: NOTE_Smaller4 },
+  // page 34
   { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'sitBoots', art: p4Page30, vig: dv4RoarSqueak, cls: 'pre430', onShow: start430, robin: [1110, 394, 1, true],
     taps: { bow430: tapBow430, eyes430: tapEyes430, twitch430: tapTwitch430 },
     note: 'A little grey mouse with a thin moustache in the middle of a great empty floor, very pleased with itself, and Boots’s eyes going wide.' },
-  // page 31
+  // page 35
   { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'sitBoots', art: p4Page31, vig: dv4CatTongue, robin: [1120, 206, 1, true],
     taps: { lick431: tapLick431, hat431: tapHat431, dust431: tapDust431 },
     note: 'The long room again, empty and golden: Boots sitting on the ogre’s coat and hat, licking his paw.' },
