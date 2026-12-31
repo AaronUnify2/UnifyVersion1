@@ -178,7 +178,7 @@ function littleFir6(x, gy, h) {
   return s + ell(x, gy - h * .97, h * .03, h * .07, '#b8e08a', sw * .6, SEPIA);
 }
 // The same little fir, lifted, with its roots in a ball of soil, ready to
-// plant (page 12).
+// plant (page 18).
 function firRootball6(x, gy, h) {
   const b = h * .2, top = gy - b * 1.5;
   let s = pth(`M${f(x - b)} ${f(top)} C${f(x - b * 1.3)} ${f(top + b * .9)} ${f(x - b * .6)} ${f(gy)} ${f(x)} ${f(gy)} C${f(x + b * .6)} ${f(gy)} ${f(x + b * 1.3)} ${f(top + b * .9)} ${f(x + b)} ${f(top)} Q${x} ${f(top + b * .3)} ${f(x - b)} ${f(top)}Z`, '#6a4a2e', Math.max(1, h * .025), SEPIA);

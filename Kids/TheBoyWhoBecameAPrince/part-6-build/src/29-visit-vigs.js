@@ -2,7 +2,7 @@
    PART SIX · THE SECOND PICTURES FOR PAGES 10 AND 11
    ===================================================================== */
 
-/* ---------- page 10: a long way to come ---------- */
+/* ---------- page 13: a long way to come ---------- */
 // The way the princess comes, as a road map: from the palace in the south,
 // north to the bridge (where Part Four's travellers camped the night), and
 // on north for a whole day to the old lord's house under the mountain. The
@@ -94,7 +94,7 @@ function alongLength610(pts) {
   return d;
 }
 
-/* ---------- page 11: how to plant a sapling ---------- */
+/* ---------- page 17: how to plant a sapling ---------- */
 // Four steps in a row, each with the soil cut away in front so that the
 // roots show: dig a hole wider than the roots (the root ball, dotted,
 // fits with room all round) and as deep as the root ball; set it in as

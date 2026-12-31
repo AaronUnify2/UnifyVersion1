@@ -1,13 +1,13 @@
 /* =====================================================================
    PART FIVE · BOOTS IN THE MARGIN, GETTING THE HOUSE READY
-   While the king tells his tale in the carriage (pages 1 to 23), Boots is
+   While the king tells his tale in the carriage (pages 1 to 42), Boots is
    at the old lord's house getting it ready for them (Aaron's answer):
-   1. dozing on the doorstep, in the last of the sun (pages 1 to 5);
-   2. finding a stub of chalk (pages 6 to 9);
+   1. dozing on the doorstep, in the last of the sun (pages 1 to 6);
+   2. finding a stub of chalk (pages 9 to 19);
    3. chalking WELCOME on the back of the KEEP OUT sign, one more letter on
-      each page, shuffling along as he goes (pages 10 to 16);
-   4. waiting on the doorstep, neat and proud, his boots polished (pages 17
-      to 23), until the carriage comes on page 24, where tapping the sign
+      each page, shuffling along as he goes (pages 20 to 28);
+   4. waiting on the doorstep, neat and proud, his boots polished (pages 30
+      to 42), until the carriage comes on page 43, where tapping the sign
       flips it over.
    Each pose is different from the one before. They are drawn like
    marginBoots's own poses, in the same corner and at the same size: feet
@@ -16,7 +16,7 @@
    P5_MARGIN (the build adds that one line to it: see build.mjs).
    ===================================================================== */
 
-// Page 24's chalk colour, so the letters match the sign's back there.
+// Page 43's chalk colour, so the letters match the sign's back there.
 const P5_CHALK = '#fbf8ef';
 
 // A stub of white chalk, worn round at the writing end, centred at (x, y)
@@ -97,12 +97,12 @@ function p5MarginFind() {
 // it, tongue out, writing. n: how many letters are done (1 to 7). He
 // shuffles along the board as he goes, so his chalk is always at the end
 // of the newest letter. When all seven are done, he underlines the word
-// and signs it with his paw print, as it is on page 24.
+// and signs it with his paw print, as it is on page 43.
 const P5_WELCOME = [['W', 1.0], ['E', .68], ['L', .66], ['C', .74], ['O', .8], ['M', .96], ['E', .68]];
 const P5_BOARD = { x0: -96, x1: 4, y0: -50, y1: -2, size: 16, base: -21 };
 function p5MarginChalk(n) {
   const B = P5_BOARD, F = CAT.fur, done = n >= P5_WELCOME.length;
-  // the board, as the sign's back on page 24
+  // the board, as the sign's back on page 43
   let s = rct(B.x0, B.y0, B.x1 - B.x0, B.y1 - B.y0, '#b88f5a', 2.6, INK, { rx: 3 }) +
     pth(`M${B.x0 + 6} ${B.y0 + 10} h42 M${B.x0 + 54} ${B.y0 + 10} h40 M${B.x0 + 8} ${B.y1 - 9} h36 M${B.x0 + 50} ${B.y1 - 9} h46`, 'none', 1.3, '#8d6a3a') +
     circ(B.x0 + 9, B.y0 + 8, 2.8, '#4d555b', 1) + circ(B.x1 - 8, B.y0 + 7, 2.2, '#2c2016', 0, 'none');

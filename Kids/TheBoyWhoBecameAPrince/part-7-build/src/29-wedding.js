@@ -12,7 +12,7 @@
    front on his hind legs, carrying the rings on a little cushion.
    ===================================================================== */
 
-// Where things are on page 4 (feet, and how big). People who stand
+// Where things are on page 8 (feet, and how big). People who stand
 // together are drawn at one scale; the back rows a little smaller.
 const P7_ARCH74 = { x0: 470, x1: 730, gy: 694, top: 372 };
 const P7_HIM74 = { x: 556, y: 684, k: .82 };
@@ -175,7 +175,7 @@ function tapRings74(c) {
   c.pop(B.x + 30, B.y - 150, 'ahem', 30, 3000);
 }
 
-// Page 4, beside the words: how an echo works. The guests cheer on the
+// Page 8, beside the words: how an echo works. The guests cheer on the
 // left; the sound goes out across the meadow, bounces off the rock of the
 // peak on the right, and comes back, fainter, a moment later. Sound goes
 // about 340 m a second, so from rock 170 m away (there and back, 340 m)

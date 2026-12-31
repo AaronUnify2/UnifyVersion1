@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: THE SECOND KING, ENDING (pages 12 and 13)
+   PART FIVE: THE SECOND KING, ENDING (pages 24 and 25)
    The raiders settle outside the walls and the first lords and ladies are
    given their lands; then the quarry, emptied at last, fills with rain
    and springs until it becomes the Great Lake.
@@ -35,7 +35,7 @@ function tpField(pts, dye, k = 'a', rows = 4) {
   }
   return s;
 }
-// The walled town far off, the way page 7 drew it close up: two stretches
+// The walled town far off, the way page 15 drew it close up: two stretches
 // of wall, the gatehouse between them with its gate open, and roofs
 // peeping over. Foot of the gate at (x, gy); k: its size.
 function tpTownFar(x, gy, k) {
@@ -48,7 +48,7 @@ function tpTownFar(x, gy, k) {
   return g(`translate(${f(x)},${f(gy)}) scale(${f(k)})`, s);
 }
 
-/* ---------- page 12 ---------- */
+/* ---------- page 24 ---------- */
 
 // The first lords and ladies. In front of the town, the king hands a
 // little flag to a raider kneeling in his furs (the flag is for his new
@@ -60,6 +60,7 @@ function p5Page12() {
   s += tpCloud(190, 116, 150, 'snow') + tpCloud(560, 98, 120, 'snow') + tpCloud(1000, 112, 140, 'snow');
   s += tpHills([[-20, 292], [240, 256], [500, 284], [760, 250], [1020, 280], [1220, 262]], 'sage1', 'a', 10, 121);
   const mid = [[-20, 440], [240, 410], [520, 430], [800, 396], [1060, 424], [1220, 410]];
+  s += tpAt(830, 216, tpLion({ pose: 'head' }), 1, .8);
   s += tpHills(mid, 'sage', 'b', 0, 122);
   // farms all round the walls: fields of corn, grass and ploughed earth,
   // in two rows down the hill
@@ -123,7 +124,7 @@ function tapMe12(c) {
   c.pop(+c.el.dataset.px + 150, +c.el.dataset.py - 50, 'yes, you!', 28, 800);
 }
 
-/* ---------- page 13 ---------- */
+/* ---------- page 25 ---------- */
 
 // The empty quarry, cut through so you can see down it: a huge hole with
 // stepped stone sides. The last workers climb out with their picks and the
@@ -204,7 +205,7 @@ function tapSpring13(c) {
   c.pop(640, 630, 'blub blub!', 26);
 }
 
-// Beside page 13: how the hole became a lake, year after year, in three
+// Beside page 25: how the hole became a lake, year after year, in three
 // pictures, one under another: the empty quarry; half full, with rain
 // falling into it and a spring bubbling up from the bottom; and full to
 // the brim, the Great Lake, with ducks and reeds, and the river running

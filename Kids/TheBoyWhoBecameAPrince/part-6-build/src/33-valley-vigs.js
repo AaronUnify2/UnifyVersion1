@@ -2,7 +2,7 @@
    PART SIX · THE SECOND PICTURES FOR PAGES 14 AND 15
    ===================================================================== */
 
-/* ---------- page 14: where the rain goes now ---------- */
+/* ---------- page 21: where the rain goes now ---------- */
 // The mountain cut away from the side, its planted slope on the left
 // running down to the valley floor on the right. Rain falls on the slope
 // and soaks in; dotted arrows creep slowly down through the ground under
@@ -61,7 +61,7 @@ function p6Vig14() {
   return s;
 }
 
-/* ---------- page 15: sounding it out ---------- */
+/* ---------- page 22: sounding it out ---------- */
 // How the robbers learn to read, and how the children reading the book do
 // too: a slate in a wooden frame, with H, A and T chalked on it, each
 // letter's sound under it, arrows running the sounds together into one

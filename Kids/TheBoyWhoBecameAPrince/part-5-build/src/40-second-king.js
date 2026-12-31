@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: THE SECOND KING (pages 6 to 13, drawn two at a time)
+   PART FIVE: THE SECOND KING (pages 9 to 25, drawn two at a time)
    He builds the walls, then makes the deal. Tall, with a square red beard
    and a crown of little towers, like the walls; madder red.
    ===================================================================== */
@@ -92,7 +92,7 @@ function tpBonk(x, y) {
   return s;
 }
 
-/* ---------- page 6 ---------- */
+/* ---------- page 9 ---------- */
 
 // The walls: a great stone wall with towers across the picture, the store
 // and the cottage roofs peeking over it, the second king up on his wall
@@ -107,6 +107,7 @@ function p5Page6() {
   // inside the walls: a hillside with cottages, and the store
   const inside = [[-20, 430], [260, 400], [560, 424], [860, 404], [1220, 424]];
   s += tpHills(inside, 'sage', 'b', 0, 62);
+  s += tpAt(560, 560, tpLion(), 1, .8);
   for (const [x, flip] of [[110, false], [236, true], [860, true]]) s += tpCottage(x, yOn(inside, x) + 16, { smoke: true, k: .56, flip });
   // (the store, further back, so drawn smaller)
   s += g('translate(560,520) scale(.72)', tpStore(-140, 0, 280, { hoist: false, beam: false }));
@@ -149,7 +150,7 @@ function tapPeer6(c) {
   c.pop(300, 210, 'hmm?', 28, 400);
 }
 
-// Beside page 6: the wall cut in half, to show why it keeps the raiders
+// Beside page 9: the wall cut in half, to show why it keeps the raiders
 // out. A deep footing below the ground, so nobody can dig under it; a
 // thick wall, too heavy to push over; a walkway along the top for the
 // guard.
@@ -223,7 +224,7 @@ function p5InkPerson(x, gy, h, o = {}) {
   return g(`translate(${f(x)},${f(gy)}) scale(${o.flip ? -1 : 1},1)`, s);
 }
 
-/* ---------- page 7 ---------- */
+/* ---------- page 15 ---------- */
 
 // The deal: the second king in the open gateway, calling the raiders in.
 // Sacks of grain on one side of the gate, spades, hammers and buckets on
@@ -236,6 +237,7 @@ function p5Page7() {
   const inside = [[-20, 424], [300, 398], [600, 420], [900, 400], [1220, 426]];
   const insideScene = () => tpHills(inside, 'sage', 'b', 0, 72);
   s += insideScene();
+  s += tpAt(600, 214, tpLion({ pose: 'head' }), 1, .78);
   for (const [x, flip] of [[140, false], [300, true], [960, true], [1090, false]]) s += tpCottage(x, yOn(inside, x) + 16, { smoke: true, k: .56, flip });
   // the wall, and the gatehouse in the middle with its arch
   const ax = 600, ar = 78, aTop = 438, gy = 620;
@@ -280,7 +282,7 @@ function tapWow7(c) {
   c.pop(+c.el.dataset.px, +c.el.dataset.py - 20, '!', 44);
 }
 
-// Beside page 7: the deal, on Part One's balance, perfectly level: a sack
+// Beside page 15: the deal, on Part One's balance, perfectly level: a sack
 // of the king's grain in one pan, a spade and a hammer in the other.
 function p5Vig7() {
   let s = vigSheet('A Fair Deal', 507, 30);

@@ -439,7 +439,7 @@ function p6Vig1() {
 // blossom, the farmer and his wife walking along a bank; in front, the
 // lambs in the next field, the children watching them over the fence;
 // swallows back, swooping low. The mountain behind is still brown under
-// its hay (page 6's green is the surprise), with grey rain clouds
+// its hay (page 9's green is the surprise), with grey rain clouds
 // gathering on top. Tap the lambs: they skip, "baa!". Tap the swallows:
 // they swoop round and back.
 
@@ -528,7 +528,7 @@ function tapSwallowsSp6(c) {
 // low down in the long grass at the mountain's foot: a skylark rising
 // high in the blue and singing, a bumblebee on a clover head, a poppy just
 // bursting out of its bud. The slope behind is soft and out of focus, and
-// the whole mountain stays out of sight (page 9 shows it). The robin sits
+// the whole mountain stays out of sight (page 12 shows it). The robin sits
 // on an old stump. Tap the lark: it sings, "tirra-lirra!". Tap the bee: it
 // buzzes, "bzzz". Tap the poppy: it opens wide, then folds back into its
 // bud.

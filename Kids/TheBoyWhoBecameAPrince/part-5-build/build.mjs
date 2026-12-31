@@ -64,6 +64,11 @@ js3 = must(js3, "  else { t = `translate(${f(x)},${f(y)}) scale(${f(sc)})`; cat 
 // A shout that opens the sentence ("ROAR!") stands in for the painted capital.
 js3 = must(js3, "  let text = p.text, quote = false;", "  if (p.shout && p.text.startsWith(p.shout)) return `<div class=\"wtext\"><p class=\"cont\">${loud(p.text)}</p></div>` + vig;\n  let text = p.text, quote = false;");
 
+// A page that opens with someone telling what someone else said (“‘Keep the
+// peace,’ …): the letter is painted, with both its quotation marks.
+js3 = must(js3, "quote = true; text = text.slice(1); }", "quote = '“'; text = text.slice(1); if (text[0] === '‘') { quote = '“‘'; text = text.slice(1); } }");
+js3 = must(js3, 'fill="#fbf6ea" font-family="inherit">“</text>`;', 'fill="#fbf6ea" font-family="inherit">${quote}</text>`;');
+
 // ---- pieces taken from Parts One and Two, some under new names ----
 function topNodes(code) { return acorn.parse(code, { ecmaVersion: 2022, sourceType: 'script' }).body; }
 function namesOf(n) {

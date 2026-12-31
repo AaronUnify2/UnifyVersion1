@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART SIX · the second pictures for pages 4 and 5: the hay blanket
+   PART SIX · the second pictures for pages 4 and 8: the hay blanket
    ===================================================================== */
 
 // A grain of wheat lying on the ground, (x, y) its middle, turned a.
@@ -112,7 +112,7 @@ function rainyMountain65(x, hay) {
   }
   return s;
 }
-// Beside page 5: "Now It Soaks In". Part Four's two mountains in the rain
+// Beside page 8: "Now It Soaks In". Part Four's two mountains in the rain
 // again, side by side: bare, the rain rushes off and the creek runs brown;
 // under the hay, it sinks in and the creek runs clear.
 function p6Vig5() {

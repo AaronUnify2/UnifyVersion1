@@ -1,13 +1,13 @@
 /* =====================================================================
    PART SIX · PAGES 6 AND 7: THE MOUNTAIN TURNS GREEN, AND THE HAY
    TURNS INTO SOIL
-   Page 6 is the prince's bedroom at the manor, drawn with one simple
+   Page 9 is the prince's bedroom at the manor, drawn with one simple
    camera (room66) so the window, its deep sill and the two shutters all
-   recede to one point. Page 7 is a close-up at the ground, with the soil
+   recede to one point. Page 10 is a close-up at the ground, with the soil
    cut away beneath it.
    ===================================================================== */
 
-/* ---------- page 6: one morning, the whole mountain is green ---------- */
+/* ---------- page 9: one morning, the whole mountain is green ---------- */
 // The room, in metres: the eye 1.3 m above the floor, the window wall 3.5 m
 // away and half a metre thick. room66(X, Y, Z) is where a point X across
 // (0 is the window's middle), Y up from the floor and Z away from us lands
@@ -234,7 +234,7 @@ function tapSun66(c) {
   c.pop(+c.el.dataset.px - 60, +c.el.dataset.py - 60, 'good morning!', 30, 300);
 }
 
-/* ---------- page 7: the roots take hold, and the hay turns into soil ---------- */
+/* ---------- page 10: the roots take hold, and the hay turns into soil ---------- */
 // Close up, at the ground, with the soil cut away in front of us: above,
 // the last of the hay with new shoots of grass, grain and clover coming
 // up through it, wet with dew; below, their white roots, the worms in
@@ -338,7 +338,7 @@ function burrow67(pts, w = 16) {
   const d = smooth(pts);
   return pth(d, 'none', w + 4, '#5a4232', { 'stroke-linecap': 'round' }) + pth(d, 'none', w, '#1e150f', { 'stroke-linecap': 'round' });
 }
-// Where the worm pulling a hay stalk down into its burrow is (page 7's tap).
+// Where the worm pulling a hay stalk down into its burrow is (page 10's tap).
 const WORM67 = { x: 712 };
 
 function p6Page7() {

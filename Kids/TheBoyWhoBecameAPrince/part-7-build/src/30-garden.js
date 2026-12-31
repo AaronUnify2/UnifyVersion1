@@ -69,7 +69,7 @@ function openDoor75() {
   return s;
 }
 
-// Where things stand on page 5 (feet, and how big).
+// Where things stand on page 11 (feet, and how big).
 const P7_HOUSE75 = { x: 400, y: 560, k: 1.6 };
 const P7_LIME75 = { x: 905, y: 652, h: 440 };
 const P7_BOOTS75 = { x: 830, y: 676, k: .8 };
@@ -89,7 +89,7 @@ function eldestRun75(flee) {
   return flee ? g('scale(-1,1)', kid) : kid;
 }
 
-// Page 5: “And before long, there were little princes and princesses
+// Page 11: “And before long, there were little princes and princesses
 // running all over the house.” A spring afternoon in front of the manor,
 // the front door open. The eldest chases Boots round the young lime. The
 // middle princess rides the wooden turkey down the path, scooting it along
@@ -148,7 +148,7 @@ function tapChase75(c) {
   c.pop(P7_ELDEST75.x + 30, P7_ELDEST75.y - 214, 'eek!', 36, 300);
 }
 
-// Page 5, beside the words: marks on the door frame. The inside of the
+// Page 11, beside the words: marks on the door frame. The inside of the
 // front door's post, with each child's pencil marks, one every birthday
 // from two, drawn to scale (about 6 cm a year by then). One year's gap is
 // bracketed. Low down, Boots's paw prints in a row, every one at the same

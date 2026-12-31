@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: THE THIRD KING, THE WISEST OF ALL (pages 20 and 21)
+   PART FIVE: THE THIRD KING, THE WISEST OF ALL (pages 39 and 40)
    The old king can mend machines, grow crops and care for forests, and
    he knows everyone; then the hardest questions come up the golden chain
    to him, and his answers go back down.
@@ -61,7 +61,7 @@ function tpMallet() {
   return tpLimb('M0 6 L0 -28', 4, 'walnut1') + tpShape('M-12 -40 L12 -40 L12 -26 L-12 -26Z', 'walnut', 'c', 2.4);
 }
 
-/* ---------- page 20 ---------- */
+/* ---------- page 39 ---------- */
 
 // Four little scenes, split by trees as the old tapestries tell a story:
 // the old king mends a mill, looks closely at the wheat, waters a young
@@ -149,6 +149,7 @@ function p5Page20() {
   // sailor from his ship, and a child.
   s += g('translate(1120,604) scale(.56)', tpTallTower(0, 0, { id: 'p5c20t' }));
   s += tpWall(870, 1220, 520, 600) + tpHills([[870, 604], [1040, 598], [1220, 604]], 'sage', 'b', 6, 2005);
+  s += tpAt(966, 490, tpOwl({ turn: 0 }), 1, .52);
   const crowd = (alt) => {
     let t = '';
     const who = [[1186, 676, TP_MASON, 'wave', 'wave2', .52], [1132, 668, TP_SAILORS[1], 'down', 'wave', .52], [1168, 694, TP_BAKER, 'give', 'wave', .56], [1094, 690, TP_WOMAN, 'wave2', 'wave', .56], [1050, 712, TP_CHILD, 'wave', 'wave2', .6]];
@@ -185,7 +186,7 @@ function tapHello20(c) {
   c.pop(1050, 470, 'hello, Your Majesty!', 24, 100);
 }
 
-// Beside page 20: how he could answer anything. A tall bookcase in four
+// Beside page 39: how he could answer anything. A tall bookcase in four
 // sections, each with a carved sign (a cog for machines, wheat for crops,
 // a tree for forests, faces for people), and a question on a slip of
 // paper going straight to the shelf that holds its answer.
@@ -227,7 +228,7 @@ function dv5Vig20() {
   return s;
 }
 
-/* ---------- page 21 ---------- */
+/* ---------- page 40 ---------- */
 
 // The wise old neighbour, with her white hair under a white kerchief and
 // a stick to walk with; and a lord, in his red tunic and a pale fur cape,
@@ -275,6 +276,7 @@ function p5Page21() {
   for (const [x, y, w] of [[380, 190, 14], [410, 208, 11], [640, 230, 12]]) s += tpLine(`M${x - w} ${y} Q${x - w / 2} ${y - w * .7} ${x} ${y} Q${x + w / 2} ${y - w * .7} ${x + w} ${y}`, 2.6);
   // the far hills, and the hill the people stand on, rising to the town
   s += tpHills([[-20, 430], [240, 400], [520, 426], [820, 404], [1220, 416]], 'sage1', 'a', 0, 2101);
+  s += tpAt(356, 432, tpLion({ pose: 'lie', eyes: 'one' }), 1, .6) + tpAt(212, 300, tpSquirrel({ hold: tpNut() }), 1, .5);
   s += tpHills([[-20, 640], [200, 622], [440, 566], [660, 520], [860, 498], [1220, 492]], 'sage', 'b', 12, 2102);
   // the road up the hill
   s += tpLimb('M-20 742 C80 736 170 730 230 718 C330 696 400 668 480 650 C580 626 670 592 770 572 C830 560 870 552 900 548', 30, 'oat1');
@@ -322,6 +324,7 @@ function p5Page21() {
   s += `<g data-tap="ask21" data-px="${FX}" data-py="${FY - 150}">${ask}</g>`;
   s += `<g class="a21" style="--a2: translate(${d(P3, P2)}); --a1: translate(${d(P3, P1)}); --a0: translate(${d(P3, P0)})">${g(`translate(${f(P3[0] - 4)},${f(P3[1] + 2)}) rotate(-20) scale(.8)`, tpScroll())}</g>`;
   // the robin, on the ridge of the old woman's cottage
+  s += tpAt(724, 262, tpOwl({ pose: 'wings', beak: g('translate(0,16) rotate(-12)', tpScroll()) }), 1, .44);
   s += tpRobin(612, 716 - 128 * .5 - 22 * .58, .58, false);
   return s + tpBorder('chain', tpSunAt(21));
 }

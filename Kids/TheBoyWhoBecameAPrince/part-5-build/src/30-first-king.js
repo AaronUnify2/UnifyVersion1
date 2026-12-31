@@ -1,10 +1,10 @@
 /* =====================================================================
-   THE FIRST KING: pages 3 to 5, in the tapestry. The border has river
+   THE FIRST KING: pages 3 to 6, in the tapestry. The border has river
    reeds before any king, then wheat sheaves for the first king.
    ===================================================================== */
 
 // How far the sun in the border's corner has sunk, page by page: just
-// above the hills on page 3, almost gone by page 21.
+// above the hills on page 3, almost gone by page 40.
 function tpSunAt(page) { return Math.max(0, Math.min(1, (page - 3) / 18)); }
 
 // A few of the first king's people, described once.
@@ -18,7 +18,7 @@ const TP_FOLK = [
 
 // The raiders from the hills: thin, shaggy and wrapped in furs, with big
 // hungry eyes and empty sacks. Hungry rather than wicked, sneaky rather
-// than scary. Described once; they come back on pages 6 to 12.
+// than scary. Described once; they come back on pages 9 to 24.
 const TP_RAIDERS = [
   { H: 198, skin: TP_SKIN[1], hair: 'walnut', hairStyle: 'shaggy', beard: 'short', tunic: 'oat1', k: 'a', hose: 'walnut', fur: 'walnut1', thin: true, ragged: true },
   { H: 184, skin: TP_SKIN[0], hair: 'madder', hairStyle: 'shaggy', tunic: 'sage1', k: 'b', hose: 'walnut1', fur: 'oat1', thin: true, ragged: true },
@@ -82,7 +82,7 @@ function tpSledge() {
   return tpShape('M-120 -6 L-6 -6 Q6 -6 8 -16 L12 -16 Q10 4 -6 4 L-120 4Z', 'walnut', 'c', 3) + tpBlock(-108, -64, 92, 58, 'oat', 'b');
 }
 
-/* ---------- page 4 ---------- */
+/* ---------- page 5 ---------- */
 
 // The first grain store: people hauling stone down from a little quarry in
 // the southern hills, and carrying sacks of grain into the store by the
@@ -113,6 +113,7 @@ function p5Page4() {
   // the stubble field after the harvest, with sheaves stood up to dry
   s += tpHills([[-20, 562], [260, 548], [560, 566], [860, 556], [1220, 562]], 'weld1', 'c', 0, 43);
   for (const x of [52, 128, 204, 280]) s += tpStook(x, 640, .9);
+  s += tpAt(304, 642, tpSquirrel({ cheeks: 1, eyes: 'big', hold: tpNut() }), 1, .84);
   // the store by the river
   s += tpStore(760, 640);
   // the river along the bottom
@@ -135,7 +136,7 @@ function tapBlock4(c) {
   c.pop(320, 330, 'rumble…', 30);
 }
 
-// Beside page 4: the year's food, month by month, from one harvest to the
+// Beside page 5: the year's food, month by month, from one harvest to the
 // next. Without a store the bowls are empty from midwinter until spring;
 // with a store they stay full all year.
 function p5Vig4() {
@@ -269,7 +270,7 @@ function tapTonk3(c) {
   c.pop(950, 540, 'tonk!', 32);
 }
 
-/* ---------- page 5 ---------- */
+/* ---------- page 6 ---------- */
 
 // Footprints in the snow: a trail of little hollows, left foot and right
 // foot in turn, from (x0, y0) to (x1, y1).
@@ -309,6 +310,7 @@ function p5Page5() {
   const slope = [[-20, 360], [180, 372], [380, 418], [560, 482], [720, 548], [860, 596], [1000, 610], [1220, 612]];
   s += tpHills(slope, 'snow', 'b', 0, 52);
   s += tpSnowKnots(53, 0, 1200, 340, 640, 8, 3.6);
+  s += tpAt(250, 634, tpSquirrel({ pose: 'bury', cheeks: .6, eyes: 'side' }), 1, .92) + ell(362, 634, 34, 7, TP.snow[1], 2.6, TP.ink);
   // their footprints, all the way down from the huts
   // (from each hut to a raider's heels: they have come all the way down)
   s += tpFootprints(138, 272, 168, 384) + tpFootprints(304, 288, 290, 416) +

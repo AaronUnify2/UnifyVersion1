@@ -2,7 +2,7 @@
    PART SIX · THE SECOND PICTURES FOR PAGES 6 AND 7
    ===================================================================== */
 
-/* ---------- page 6: who comes first ---------- */
+/* ---------- page 9: who comes first ---------- */
 // A little block of ground cut away, w wide and 38 deep, its top in the
 // middle at (cx, gy): pale subsoil with a band of dark topsoil `top` thick,
 // and white roots reaching `root` down.
@@ -67,7 +67,7 @@ function p6Vig6() {
   return s;
 }
 
-/* ---------- page 7: hay into soil ---------- */
+/* ---------- page 10: hay into soil ---------- */
 // A curved arrow along a quadratic from (x0, y0) by way of (cx, cy) to
 // (x1, y1), in any colour (the book's arrow is always sepia, which is lost
 // on dark soil).

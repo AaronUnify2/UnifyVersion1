@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: THE SECOND KING, GOING ON (pages 8 and 9)
+   PART FIVE: THE SECOND KING, GOING ON (pages 18 and 19)
    Silver found deep in the quarry, and the smiths who make it into the
    kingdom's first coins.
    ===================================================================== */
@@ -79,7 +79,7 @@ function tpFace(top, bot, seed) {
   return s;
 }
 
-/* ---------- page 8 ---------- */
+/* ---------- page 18 ---------- */
 
 // Deep in the king's quarry: rock faces in steps all round, a tunnel going
 // into the hill, and the raiders, fed and working now, crowding round the
@@ -91,6 +91,7 @@ function p5Page8() {
   // the grass at the top of the quarry, with trees along its edge
   const rim = [[-20, 176], [180, 164], [400, 178], [620, 166], [860, 176], [1060, 162], [1220, 170]];
   s += tpTree(130, 172, 100, 'sage', 'a') + tpTree(900, 178, 80, 'sage1', 'b');
+  s += tpAt(510, 152, tpLion({ pose: 'head', eyes: 'one' }), 1, .56);
   s += tpHills(rim, 'sage', 'b', 0, 81);
   // the rock faces, in three steps, each with a ledge along its foot
   const xs = [-20, 180, 400, 620, 860, 1060, 1220];
@@ -165,7 +166,7 @@ function tapStrike8(c) {
   c.pop(1090, 420, 'ooh!', 30, 1200);
 }
 
-/* ---------- page 9 ---------- */
+/* ---------- page 19 ---------- */
 
 // A silver coin with the second king's head on it, in profile, crowned
 // with his little towers. Centre (0,0), radius r.
@@ -299,14 +300,14 @@ function tapClang9(c) {
   c.pop(+c.el.dataset.px + 130, 430, 'ping!', 28, 1000);
 }
 
-/* ---------- the second pictures for pages 8 and 9 ---------- */
+/* ---------- the second pictures for pages 18 and 19 ---------- */
 
 // Silver, in ink: a pale grey that shines.
 const P5_SILVER = '#e6ebee';
 // A little glint of silver: a white four-pointed star.
 function p5Glint(x, y, r) { return star4(x, y, r, '#ffffff', { stroke: SEPIA, 'stroke-width': 1.2 }); }
 
-// Beside page 8: a hill cut in half, to show where metal comes from. Grass
+// Beside page 18: a hill cut in half, to show where metal comes from. Grass
 // and soil on top, then layer upon layer of rock, and deep inside, a thin
 // shiny vein of silver ore, with a miner's tunnel going in to it.
 function p5Vig8() {
@@ -358,7 +359,7 @@ function p5InkCoin(x, y, r) {
   s += pth('M-8 -6 L8 -7 L8 -9 L-8 -8Z M-7 -8 L-7 -13 L-4 -13 L-4 -8 M-1.5 -8.5 L-1.5 -14 L1.5 -14 L1.5 -8.5 M4 -9 L4 -13.5 L7 -13.5 L7 -9', '#ffffff', 1.1, SEPIA);
   return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, s);
 }
-// Beside page 9: from rock to coin in four steps, round the page like a
+// Beside page 19: from rock to coin in four steps, round the page like a
 // clock: crush the ore, heat it in the furnace, pour the melted silver into
 // a mould, and stamp the coin.
 function p5Vig9() {

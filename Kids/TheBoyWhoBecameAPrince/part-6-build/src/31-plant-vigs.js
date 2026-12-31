@@ -2,7 +2,7 @@
    PART SIX · THE SECOND PICTURES FOR PAGES 12 AND 13
    ===================================================================== */
 
-/* ---------- page 12: little trees from old trees ---------- */
+/* ---------- page 18: little trees from old trees ---------- */
 // Where the woodcutters' little firs come from. On the left, an old fir
 // at the edge of the wood: its cones open, and winged seeds spin down;
 // under it, in its shade, many tiny seedlings that will never grow big
@@ -68,8 +68,8 @@ function p6Vig12() {
   return s;
 }
 
-/* ---------- page 13: How Turkeys Help Young Trees ---------- */
-// Part Three's own diagram from its page 6, because the story says "just as
+/* ---------- page 20: How Turkeys Help Young Trees ---------- */
+// Part Three's own diagram from its page 9, because the story says "just as
 // they had on the sawmill land": the same three panels (they eat the bugs,
 // they scratch out weeds, what they leave feeds the trees). Two changes:
 // its labels go up from 22 to 24, like every other second picture in this

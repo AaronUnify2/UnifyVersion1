@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: AT THE OLD LORD'S HOUSE (pages 24 to 27)
+   PART FIVE: AT THE OLD LORD'S HOUSE (pages 43 to 49)
    Night is falling. The house, its gate and its long room are Part Four's
    own drawings (borrowed/part-4.js), seen now by lamplight.
    ===================================================================== */
@@ -25,10 +25,10 @@ function p5Moon(x, y, r) {
     pth(`M${x} ${y - r} A${r} ${r} 0 1 0 ${x} ${y + r} A${f(r * .78)} ${r} 0 1 1 ${x} ${y - r}Z`, '#fff4d0', 1.6, '#c9a44a');
 }
 
-/* ---------- page 24 ---------- */
+/* ---------- page 43 ---------- */
 
 // Where things stand: the house and its gate, as Part Four drew them on its
-// page 19, from the same place in the road.
+// page 35, from the same place in the road.
 const P5_HOUSE24 = { x: 680, y: 572, k: .98 };
 const P5_GATE24 = { x: 680, y: 744, k: 1.12 };
 // The KEEP OUT sign, hung back on its nail on the open gate.
@@ -57,7 +57,7 @@ function p5WelcomeSign() {
     g('translate(48,14) rotate(-12) scale(.62)', ell(0, 4, 7, 6, chalk, 0, 'none') + circ(-8, -5, 3, chalk, 0, 'none') + circ(-3, -9, 3, chalk, 0, 'none') + circ(3, -9, 3, chalk, 0, 'none') + circ(8, -5, 3, chalk, 0, 'none')) + circ(-44, -22, 3.4, '#4d555b', 1) + circ(46, -24, 2.6, '#2c2016', 0, 'none');
   return g('rotate(13 -44 -22)', board);
 }
-// Page 24: When at last they reached the old lord's house, Boots was waiting
+// Page 43: When at last they reached the old lord's house, Boots was waiting
 // on the doorstep. The house from the road, as on Part Four's page 19, but
 // the day is over: the sky is deep blue, the first stars are out and a new
 // moon is up over the bare mountain. The carriage has pulled up outside the
@@ -112,7 +112,7 @@ function tapFlip24(c) {
   c.pop(P5_SIGN24.x, P5_SIGN24.y - 74, 'flop!', 34, 2700);
 }
 
-// Page 24, beside the words: what Boots's chalk is. A stick of chalk, and
+// Page 43, beside the words: what Boots's chalk is. A stick of chalk, and
 // a close look at it: tiny chalky plates. Below, where they came from: a
 // warm sea long ago, full of tiny one-celled plants whose plates sank and
 // built up on the sea floor, layer on layer; and later, when the land rose,
@@ -168,7 +168,7 @@ function dv5Vig24() {
   return s;
 }
 
-/* ---------- page 25 ---------- */
+/* ---------- page 44 ---------- */
 
 // Outside the long room's window at night: the bare mountain under the new
 // moon, and the stumps going dark below it. Drawn in the picture's own
@@ -216,7 +216,7 @@ function p5SqueakBubble() {
 // Where the people stand: feet, and how big.
 const P5_BOOTS25 = { x: 330, y: 778, k: 1.7 };
 const P5_KING25 = { x: 646, y: 792, k: 1.36 };
-// Page 25: “Your Majesty,” said Boots, “an ogre chased the old lord away. I
+// Page 44: “Your Majesty,” said Boots, “an ogre chased the old lord away. I
 // have dealt with him, and the house stands empty.” The long room, as Part
 // Four left it, but at night: the new moon over the bare mountain in the tall
 // window, the portrait still crooked, the hearth cold, and the light from
@@ -261,7 +261,7 @@ function tapHic25(c) {
   c.pop(P5_BOOTS25.x - 30, P5_BOOTS25.y - 300, 'pat, pat…', 32);
 }
 
-// Page 25, beside the words: how the house's old lock works. On the left,
+// Page 44, beside the words: how the house's old lock works. On the left,
 // the lock cut open from the side: the key in it, and the ward, a fixed
 // iron plate that sits in the notch cut in the key's bit, so the right key
 // can turn past it. On the right, the lock from the front: the key turns,
@@ -323,11 +323,11 @@ function dv5Vig25() {
   return s;
 }
 
-/* ---------- page 26 ---------- */
+/* ---------- page 45 ---------- */
 
-// The long room as on page 25, at night, with its candles: the same room,
+// The long room as on page 44, at night, with its candles: the same room,
 // the same night. The view through the window, the candles on the mantel
-// and the dark round the edges are drawn here once for pages 26 and 27.
+// and the dark round the edges are drawn here once for pages 45 and 49.
 // (The portrait stays where Part Four hung it, crooked; its group has the
 // class "portrait", so a tap can turn it.)
 function p5NightRoom(id) {
@@ -350,7 +350,7 @@ function p5NodMarks(x, y) {
 // beside him, and the princess by the cold hearth.
 const P5_BOOTS26 = { x: 446, y: 556, k: 1.3 };
 const P5_KING26 = { x: 800, y: 792, k: 1.36 };
-// Page 26: “If only the old lord had asked for help,” said the king.
+// Page 45: “If only the old lord had asked for help,” said the king.
 // “Nobody is too grand to ask.” The same room, the same night. The king
 // stands under the old lord's crooked portrait and looks up at it, his
 // hand on his beard, sorry for him. The prince stands beside him with his
@@ -390,7 +390,7 @@ function tapTip26(c) {
   c.pop(760, 260, 'creak…', 30, 2300);
 }
 
-/* ---------- page 27 ---------- */
+/* ---------- page 49 ---------- */
 
 // The key of the old lord's house: big and black, with a ring for a bow, a
 // long shank and a toothed bit, and a red ribbon tied through the ring.
@@ -414,7 +414,7 @@ function p5PurrLines(x, y, loud) {
 // middle, the prince facing him, and the princess by the hearth.
 const P5_BOOTS27 = { x: 262, y: 778, k: 1.9 };
 const P5_KING27 = { x: 600, y: 792, k: 1.36 };
-// Page 27: “These lands need a wise lord,” said the king to the prince.
+// Page 49: “These lands need a wise lord,” said the king to the prince.
 // “This house is yours, and the mountain with it.” The same room, the same
 // night. The king, smiling, holds out the big iron key of the house, and
 // the prince, astonished, puts up his hands; he has set his lantern down on
@@ -451,7 +451,7 @@ function tapPurr27(c) {
   c.pop(800, 440, 'rattle, rattle!', 30, 700);
 }
 
-// Page 27, beside the words: more than he dreamed. On the left, the dream
+// Page 49, beside the words: more than he dreamed. On the left, the dream
 // he had under his tree in Part Two, page 2, in its soft thought cloud: a
 // little farm of his own, with its sign of 100 and a gold coin. On the
 // right, what he has been given: the old lord's house, and the mountain
@@ -482,14 +482,14 @@ function p5Vig27() {
   return s;
 }
 
-// Page 27, beside the words: a deal for land, made the old way and drawn
+// Page 49, beside the words: a deal for land, made the old way and drawn
 // as the tapestry would weave it. The prince kneels and puts his joined
 // hands between the king's two hands, and promises to care for the lands;
 // at their feet, on a cloth, is what the king gives: a square of turf with
 // a twig standing in it, for the land, and the big iron key, for the house.
 // The princess and Boots watch: they are the witnesses.
 // (The picture it replaced, “More Than He Dreamed”, is p5Vig27, above: to
-// have it back, set page 27's vig to p5Vig27 in 90-pages.js.)
+// have it back, set page 49's vig to p5Vig27 in 90-pages.js.)
 const DV5_TP_KING = { H: 214, skin: TP_SKIN[0], hair: 'snow', beard: 'long', crown: 'gold', tunic: 'madder', k: 'a', trim: 'snow', hose: 'madder', fur: 'snow', gown: true };
 const DV5_TP_PRINCESS = { H: 184, skin: TP_SKIN[0], hair: 'walnut1', crown: 'gold', tunic: 'woad1', k: 'b', trim: 'weld', hose: 'woad1', gown: true };
 // Boots, woven, sitting in profile and facing right, his feet at (0,0),

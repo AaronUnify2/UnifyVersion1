@@ -1,10 +1,10 @@
 /* =====================================================================
    PART SIX · PAGES 8 AND 9: THE BIRDS COME, AND THE MOUNTAIN FLOWERS
-   Page 8 is page 2's view again (the same camera, the same stumps), now
+   Page 11 is page 2's view again (the same camera, the same stumps), now
    green, the track finished, and full of birds.
    ===================================================================== */
 
-/* ---------- page 8: the birds come to feast on the grain ---------- */
+/* ---------- page 11: the birds come to feast on the grain ---------- */
 const CAM68 = CAM62;
 // The posts along the right-hand side of the track, marking it: [X, s].
 const POSTS68 = [[3, 6], [3, 12], [3, 18], [3, 24]];
@@ -180,7 +180,7 @@ function tapThrush68(c) {
   c.pop(+c.el.dataset.px, +c.el.dataset.py - 20, 'gulp!', 32, 500);
 }
 
-/* ---------- page 9: the mountain in flower ---------- */
+/* ---------- page 12: the mountain in flower ---------- */
 const MTN69 = { cx: 520, by: 492, w: 940 };
 // The farmer's wife, come to her hives in a straw hat with a bee veil: a
 // fine net hanging from the brim over her face and down to her shoulders.
@@ -202,7 +202,7 @@ function bench69(len, ht) {
   return s;
 }
 // A flower whose head can close up into a bud and open again (the tap on
-// page 9): the plant as flowerPlant6 draws it, with a green bud behind the
+// page 12): the plant as flowerPlant6 draws it, with a green bud behind the
 // head, and the head in its own group.
 function bloom69(kind, x, gy, h, delay) {
   const s = flowerPlant6(kind, x, gy, h), at = s.lastIndexOf('<g transform="translate(');

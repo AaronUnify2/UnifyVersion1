@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: THE THIRD KING'S VOYAGE (pages 16 and 17)
+   PART FIVE: THE THIRD KING'S VOYAGE (pages 28 and 30)
    He sails for many months, steering by the stars, to lands far away;
    and in every land he watches and listens, and learns how they do
    things there.
@@ -59,7 +59,7 @@ function p5WaveRow(y, amp, len, x0, k) {
   return pth(`${d} L1260 742 L-60 742Z`, tpFill('woad', k), 0, 'none') + echo + tpLine(d, 3) + foam;
 }
 
-/* ---------- page 16 ---------- */
+/* ---------- page 28 ---------- */
 
 // Night, far out at sea. The ship rides the big waves under the stars,
 // with dolphins leaping round her. The king stands on the stern castle,
@@ -167,6 +167,7 @@ function p5Page16() {
   for (const [x, y, a, k, c] of dolphins) s += `<g class="dol16${c}">${g(`translate(${x},${y}) rotate(${a}) scale(${k})`, tpDolphin())}</g>`;
   s += `<g class="swell16b">${p5WaveRow(690, 30, 240, 120, 'b')}</g>`;
   // the robin, on the end of the yard
+  s += tpAt(1034, 262, tpOwl({ pose: 'wings', eyes: 'big' }), 1, .42);
   s += tpRobin(SX + 150 * SK, SY + (P5S.yard - 4) * SK - 14, .62, true);
   // tap the king (and his rope)
   s += `<g data-tap="rope16" data-px="${f(SX + (kx - 30) * SK)}" data-py="${f(SY - 250 * SK)}">${rct(SX + (kx - 66) * SK, SY - 300 * SK, 130 * SK, 230 * SK, 'transparent', 0, 'none')}</g>`;
@@ -184,7 +185,7 @@ function tapRope16(c) {
   c.pop(140, 500, 'three knots!', 28, 3000);
 }
 
-// Beside page 16: the whole world as a map. The little kingdom is tucked
+// Beside page 28: the whole world as a map. The little kingdom is tucked
 // up in its north-east corner, and a giant loop of current goes round and
 // round the ocean the way the clock's hands go: out down one side, past
 // the far-off lands, and home along the other. The North Star is at the
@@ -203,18 +204,27 @@ function dv5Vig16() {
   }
   // the far-off lands, down the west; the kingdom's land in the north-east
   // corner, running on down the east side
-  const west = `M${X0} 158 C66 162 88 186 84 218 C80 252 104 272 98 306 C92 340 114 370 110 398 C108 418 120 430 128 ${Y1} L${X0} ${Y1}Z`;
-  const east = `M388 ${Y0} C396 116 426 134 464 138 C502 142 524 162 530 194 C536 226 526 262 534 300 C542 338 530 380 542 ${Y1} L${X1} ${Y1} L${X1} ${Y0}Z`;
+  const west = `M${X0} 142 C74 144 118 156 128 188 C138 220 124 246 134 282 C142 316 130 348 146 380 C152 404 160 424 172 ${Y1} L${X0} ${Y1}Z`;
+  const east = `M388 ${Y0} C396 116 426 134 456 140 C488 146 492 172 494 200 C496 232 484 262 492 296 C500 336 488 380 500 ${Y1} L${X1} ${Y1} L${X1} ${Y0}Z`;
   for (const d of [west, east]) m += pth(d, '#e3d3a6', 1.8, SEPIA) + hatchFill(d, 'hatch', .3);
   // in the far-off lands: a windmill, a hill with ditches across it, and
   // trees
-  m += g('translate(64,214)', pth('M-7 0 L-4 -24 L4 -24 L7 0Z', '#b39a7c', 1.2, SEPIA) + pth('M-5 -24 Q0 -31 5 -24Z', '#57493f', 1.2, SEPIA) + [45, 135].map(a => g(`rotate(${a} 0 -26)`, ln(-16, -26, 16, -26, '#7c5f43', 2.4))).join('') + circ(0, -26, 2.2, GOLD, 1, SEPIA));
+  m += g('translate(58,214)', pth('M-7 0 L-4 -24 L4 -24 L7 0Z', '#b39a7c', 1.2, SEPIA) + pth('M-5 -24 Q0 -31 5 -24Z', '#57493f', 1.2, SEPIA) + [45, 135].map(a => g(`rotate(${a} 0 -26)`, ln(-16, -26, 16, -26, '#7c5f43', 2.4))).join('') + circ(0, -26, 2.2, GOLD, 1, SEPIA));
   m += g('translate(66,296)', pth('M-20 6 C-12 -14 10 -22 22 6Z', '#a8bf72', 1.2, SEPIA) + [-8, -2, 3].map((y, i) => pth(`M${-14 + i * 3} ${y} C${-4} ${y - 3} ${6} ${y - 3} ${15 - i * 2} ${y}`, 'none', 1.8, '#4a6f8e')).join(''));
   m += g('translate(70,390)', [[-10, 18], [6, 22]].map(([x, h]) => ln(x, 6, x, 6 - h * .5, '#6a4327', 2) + circ(x, 6 - h * .7, h * .36, '#7a9a4a', 1.2, SEPIA)).join('') + rct(14, 2, 8, 5, '#c9a46a', 1, SEPIA, { rx: 1 }));
+  // the far ports he comes to: an arched bridge, a carved temple tower and
+  // a city with a green dome
+  m += g('translate(102,200)', pth('M-24 6 Q0 -22 24 6 L16 6 Q0 -10 -16 6Z', '#b5503f', 1.4, SEPIA) + pth('M-24 1 Q0 -28 24 1', 'none', 1.6, SEPIA));
+  m += g('translate(104,286)', [0, 1, 2, 3].map(i => rct(-15 + i * 3.4, -1 - i * 7, 30 - i * 6.8, 7, i % 2 ? '#d9c49a' : '#c08e5e', 1.2, SEPIA)).join('') + circ(0, -26, 3.6, GOLD, 1.2, SEPIA));
+  m += g('translate(112,372)', rct(-17, -8, 34, 13, '#d9c49a', 1.2, SEPIA) + pth('M-9 -8 C-13 -20 -4 -25 0 -28 C4 -25 13 -20 9 -8Z', '#5f9a84', 1.2, SEPIA));
+  // the neighbours' lands, down the coast from the kingdom: castles, and
+  // the lines between one land and the next
+  for (const [x, y] of [[528, 244], [532, 330], [534, 412]]) m += g(`translate(${x},${y})`, rct(-13, -5, 26, 10, '#cdb585', 1.2, SEPIA) + rct(-5, -17, 10, 22, '#cdb585', 1.2, SEPIA) + pth('M-13 -5 v-4 h5 v4 M8 -5 v-4 h5 v4', 'none', 1.2, SEPIA));
+  m += pth('M494 206 L560 196 M488 282 L560 290 M494 372 L560 366', 'none', 1.8, SEPIA, { 'stroke-dasharray': '6 5' });
   // the little kingdom: a tower and walls, with its flag
   m += g('translate(508,118)', rct(-16, -6, 32, 12, '#d9c49a', 1.2, SEPIA) + rct(-5, -22, 10, 18, '#d9c49a', 1.2, SEPIA) + pth('M-16 -6 v-4 h4 v4 M-6 -6 v-4 h4 v4 M4 -6 v-4 h4 v4 M12 -6 v-4 h4 v4', 'none', 1.2, SEPIA) + ln(0, -22, 0, -34, SEPIA, 1.2) + pth('M0 -34 L11 -31 L0 -28Z', '#b03a2c', 1, SEPIA));
   // the great loop of current, round and round the ocean clockwise
-  const C = [312, 276], RX = 172, RY = 118;
+  const C = [312, 276], RX = 146, RY = 112;
   const at = a => [C[0] + RX * Math.cos(a * Math.PI / 180), C[1] + RY * Math.sin(a * Math.PI / 180)];
   const arc = (a0, a1) => {
     let d = '';
@@ -222,15 +232,22 @@ function dv5Vig16() {
     const [x, y] = at(a1), t = a1 * Math.PI / 180;
     return pth(d, 'none', 3, SEPIA) + arrowHead(x, y, Math.atan2(RY * Math.cos(t), -RX * Math.sin(t)), 13, 3);
   };
-  m += arc(-42, 36) + arc(54, 128) + arc(146, 222) + arc(240, 300);
+  // home, on the current, along the top
+  m += arc(196, 232) + arc(246, 303);
+  // his way out, in red dots: from the kingdom, past every one of the
+  // neighbours' lands, right across the world, and to each far port in turn
+  const RED = '#b03a2c';
+  m += pth('M448 152 C476 184 470 232 466 280 C462 350 438 398 330 400 C250 402 190 398 158 366', 'none', 4.6, RED, { 'stroke-dasharray': '.1 11' });
+  m += pth('M158 366 C172 334 164 304 146 284 C162 256 158 224 142 200', 'none', 4.6, RED, { 'stroke-dasharray': '.1 11' });
+  for (const [x, y] of [[150, 366], [142, 282], [138, 196]]) m += circ(x, y, 6, RED, 1.6, SEPIA);
   // a ship going out, at the bottom, and one coming home, at the top
   const mapShip = (x, y, face) => g(`translate(${x},${y}) scale(${face * 1.3},1.3)`, pth('M-15 -1 L15 -1 L10 6 L-11 6Z', '#a87d53', 1.2, SEPIA) + ln(0, -1, 0, -24, '#6a4327', 1.6) + pth('M-9 -21 L8 -21 C11 -15 11 -8 8 -4 L-9 -4 C-6 -8 -6 -15 -9 -21Z', '#f7edd3', 1.2, SEPIA) + pth('M0 -24 L9 -22 L0 -20Z', '#b03a2c', .8, SEPIA));
-  m += mapShip(...at(90).map(f), -1) + mapShip(...at(287).map(f), 1);
+  m += mapShip(312, 398, -1) + mapShip(...at(287).map(f), 1);
   // the compass, in the middle, its north point up at the North Star, and
   // a line of golden dots from its N straight up to the star, either side
   // of the current
   m += g(`translate(${C[0]},${C[1] + 8})`, compassRose(34, true)) + note(C[0], C[1] + 8 - 46, 'N', 24, 'middle');
-  for (const dy of [-20, -11, 10, 20, 30, 40, 50]) m += circ(C[0], C[1] - RY + dy, 2.6, GOLD, 1.2, SEPIA);
+  for (const dy of [-26, -16, 12, 22, 32, 42]) m += circ(C[0], C[1] - RY + dy, 2.6, GOLD, 1.2, SEPIA);
   s += g('', m, { 'clip-path': 'url(#p5c16v)' });
   s += rct(X0, Y0, X1 - X0, Y1 - Y0, 'none', 2, SEPIA) + rct(X0 - 5, Y0 - 5, X1 - X0 + 10, Y1 - Y0 + 10, 'none', 1, SEPIA);
   // the North Star, at the top
@@ -239,15 +256,16 @@ function dv5Vig16() {
   // the names
   s += p5MapLabel(C[0] - 30, 125, 'North Star', 26, 'end');
   s += p5MapLabel(514, 168, 'our kingdom', 24, 'end');
-  s += p5MapLabel(48, 424, 'far-off lands', 24);
-  s += p5MapLabel(at(0)[0] - 14, at(0)[1] + 9, 'out', 26, 'end');
-  s += p5MapLabel(at(300)[0] - 34, at(300)[1] + 34, 'home', 26, 'middle');
+  s += p5MapLabel(48, 428, 'far-off lands', 24);
+  s += p5MapLabel(452, 240, 'out', 26, 'end');
+  s += p5MapLabel(552, 292, 'neighbours', 24, 'end');
+  s += p5MapLabel(206, 206, 'home', 26, 'start');
   // and what makes it so useful
   s += note(300, 474, 'north of the equator, the North Star marks north', 24, 'middle');
   return s;
 }
 
-/* ---------- page 17 ---------- */
+/* ---------- page 30 ---------- */
 
 // The people of three far-off lands, each with their own clothes: the
 // miller of the windmill land, dusty in his apron; the farmer of the land
@@ -370,6 +388,7 @@ function p5Page17() {
   // and a fresh hole waiting for a young tree.
   for (const [x, h, dye, k] of [[914, 270, 'sage', 'a'], [1166, 320, 'sage', 'b'], [1004, 230, 'sage1', 'c'], [1090, 280, 'sage1', 'a']]) s += tpTree(x, 650, h, dye, k);
   s += tpHills([[820, 640], [1000, 628], [1220, 638]], 'sage', 'b', 8, 175);
+  s += tpAt(1130, 356, tpOwl({ turn: -30 }), 1, .62);
   s += tpShape('M846 688 L846 652 C846 640 892 640 892 652 L892 688Z', 'walnut', 'c', 3) + ell(869, 652, 23, 7, tpFill('oat', 'c'), 2.6, TP.ink) + ell(869, 652, 12, 3.6, 'none', 1.8, TP.inkLight);
   s += tpLimb('M884 650 L912 610', 5, 'walnut') + tpShape('M900 610 L922 596 L928 616 L908 624Z', 'slate', 'c', 2.4);
   s += tpRobin(856, 628, .6, false);
@@ -402,7 +421,7 @@ function tapPlant17(c) {
   c.pop(990, 600, 'pat, pat!', 28, 2100);
 }
 
-// Beside page 17: a mill that turns to face the wind. The great windmill of
+// Beside page 30: a mill that turns to face the wind. The great windmill of
 // the big picture, a tower of boards on a stone foot with a gallery round
 // its middle and a cap like an upturned boat, seen from the side: its
 // sails, turned a little towards us, face the wind. The tower stays still;

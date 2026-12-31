@@ -2,7 +2,7 @@
    PART SIX · PAGES 10 AND 11: THE PRINCESS VISITS, AND THE FIRST SAPLINGS
    ===================================================================== */
 
-/* ---------- page 10: to check on the mountain, she said ---------- */
+/* ---------- page 13: to check on the mountain, she said ---------- */
 // At the manor's gate, mended now, on a summer afternoon. The princess's
 // carriage has pulled up on the road; she steps down and looks straight at
 // the prince, who has put on his cape (and has hay in his hair) and holds
@@ -41,7 +41,7 @@ function ribbons610() {
 // Boots on the gatepost, standing, and his gag: tap him and his eyes roll
 // up (hmph), he covers them with his paws, peeks between his toes (peek),
 // and the paws slide back down. Each step is its own drawing, shown in
-// turn by the styles (style.css, page 10).
+// turn by the styles (style.css, page 13).
 BOOTS_POSES.cover610 = Object.assign({}, BOOTS_POSES.stand, {
   arms: [[[-16, -98], [-36, -112], [-9, -129]], [[16, -98], [36, -112], [9, -129]]]
 });
@@ -125,7 +125,7 @@ function tapBoots610(c) {
   c.pop(x + 50, y + 10, 'peek', 30, 2900);
 }
 
-/* ---------- page 11: the first saplings near the top ---------- */
+/* ---------- page 17: the first saplings near the top ---------- */
 // The top meadow in late autumn, on a golden afternoon. The prince and the
 // princess kneel facing each other among the last flowers and the seed
 // heads, patting the soil round a little fir; a watering can beside them,
@@ -243,7 +243,7 @@ function spadeStuck611() {
   const { len, lean } = SPADE611;
   return g(`rotate(${lean})`, g(`translate(0,${f(-len * .42)})`, spade(len))) + ell(0, 0, 20, 6, '#6a4a2e', 1.6, '#3e2a1c') + ell(-6, -2, 8, 3, '#7a5838', 0, 'none');
 }
-// Boots's poses for page 11: sitting on his stump facing us with his arms
+// Boots's poses for page 17: sitting on his stump facing us with his arms
 // folded (his hips on the stump's top, 40 above his feet); digging, with
 // one paw then the other; and patting the soil flat.
 BOOTS_POSES.sit611 = {
@@ -260,7 +260,7 @@ BOOTS_POSES.patB611 = Object.assign({}, BOOTS_POSES.patA611, { arms: [[[26, -62]
 // the fresh soil like a cat (scritch, scritch), flicking earth onto the
 // prince's nose (hey!), then pats it flat (pat, pat… there) and is back on
 // his stump. Each step is its own drawing, shown in turn by the styles
-// (style.css, page 11). The stump itself is drawn with the meadow.
+// (style.css, page 17). The stump itself is drawn with the meadow.
 function bootsGag611(P) {
   const st = at611(SPOT611.stump), qs = P(st), ks = P.px(st), w = ks * .34;
   const kb = ks * M6 * 1.05, sx = qs[0], sy = qs[1] - w * .9 + 40 * kb;

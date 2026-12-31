@@ -1,7 +1,7 @@
-/* ---------- page 14: down below, the fields full of crops ---------- */
+/* ---------- page 21: down below, the fields full of crops ---------- */
 // The year after, at harvest, looking down from the mountain's lower
 // slopes: young firs and a rowan in front of us, then, below, the farmer's
-// field (Part Four's swaleField4, the same field page 5 looked up from) gold
+// field (Part Four's swaleField4, the same field page 8 looked up from) gold
 // with wheat between its swales, the bushes on their banks grown big, and
 // the family reaping: the farmer with his sickle, his wife binding, the
 // children standing the sheaves in stooks. Beyond the field, the windmill
@@ -266,7 +266,7 @@ function tapInset614(c) {
   c.pop(+c.el.dataset.px, +c.el.dataset.py, 'a fair price!', 26, 900);
 }
 
-/* ---------- page 15: the robbers at work, and reading ---------- */
+/* ---------- page 22: the robbers at work, and reading ---------- */
 // The turnip farm at midday, the summer after: the cottage and the
 // henhouse by the hedge, the mountain green behind, and in front a new
 // post-and-rail fence going up along the turnip patch. The tall robber

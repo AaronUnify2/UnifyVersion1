@@ -229,7 +229,7 @@ function brideBodice7(G) {
 }
 const BRIDE7 = Object.assign({}, PRINCESS, { hat: null, shirt: '#4f84d4', pants: '#4f84d4', back: brideTrain7, front: brideBodice7, more: wildWreath7 });
 
-// The prince at home (pages 5 to 7 and the end): shirtsleeves and his
+// The prince at home (pages 11 to 16 and the end): shirtsleeves and his
 // waistcoat, a plain belt, no cape.
 function homeBelt7(G) {
   return rct(-G.tw * 1.12, G.waistY - G.H * .022, G.tw * 2.24, G.H * .036, '#5a3a22', 1.6) + rct(-G.H * .022, G.waistY - G.H * .03, G.H * .044, G.H * .052, GOLD, 1.4, INK, { rx: 2 });

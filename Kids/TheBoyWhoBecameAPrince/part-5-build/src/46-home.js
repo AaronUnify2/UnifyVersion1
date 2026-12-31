@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: HOME WITH THE BOOKS, AND THE TOWER (pages 18 and 19)
+   PART FIVE: HOME WITH THE BOOKS, AND THE TOWER (pages 34 and 35)
    The third king sails home with all his ship can carry, mostly books;
    then he builds the tall tower, fills it with them and reads every one.
    ===================================================================== */
@@ -155,7 +155,7 @@ function tpCart(x, gy) {
   return s;
 }
 
-/* ---------- page 18 ---------- */
+/* ---------- page 34 ---------- */
 
 // Home again. The great ship lies in the harbour by the quay, its sail
 // rolled up, so low in the water with all it carries that the waves
@@ -172,6 +172,7 @@ function p5Page18() {
   s += tpCloud(250, 132, 150, 'snow') + tpCloud(640, 104, 120, 'snow') + tpCloud(1070, 144, 130, 'snow');
   for (const [x, y, w] of [[440, 170, 18], [476, 192, 14], [880, 210, 16], [1160, 250, 14]]) s += tpLine(`M${x - w} ${y} Q${x - w / 2} ${y - w * .7} ${x} ${y} Q${x + w / 2} ${y - w * .7} ${x + w} ${y}`, 2.6);
   // the far hills, down to the sea
+  s += tpAt(170, 226, tpLion({ pose: 'head' }), 1, .68);
   s += tpHills([[-20, 300], [150, 264], [330, 294], [470, 326], [580, 352]], 'sage1', 'a', 5, 1801);
   // the sea, out to the edge of the world; the coast curls round to the
   // quay
@@ -280,6 +281,7 @@ function p5Page18() {
   s += tpAt(528, QY, tpPerson(K, oK), -1, QK);
   s += tpBookPile((kh[0] + kf[0]) / 2 - 4, Math.max(kh[1], kf[1]) + 6, 4, 1807, 40);
   // the robin, on the post the ship is tied to
+  s += tpAt(930, 480, tpOwl({ eyes: 'half' }), 1, .44);
   s += tpRobin(588, 594 - 22 * .6, .6, true);
   return s + tpBorder('waves', tpSunAt(18));
 }
@@ -293,7 +295,7 @@ function tapPets18(c) {
   c.pop(330, 520, 'honk!', 26, 700);
 }
 
-// Beside page 18: the ship cut in half, from the deck down to the keel.
+// Beside page 34: the ship cut in half, from the deck down to the keel.
 // Up top, under the deck, the sailors sleep in hammocks; below them are
 // the barrels of water and food; and right at the bottom, in the hold, the
 // crates of books are packed in tight, because heavy things go low. Two
@@ -436,7 +438,7 @@ function tpTallTower(cx, gy, o = {}) {
   return s;
 }
 
-/* ---------- page 19 ---------- */
+/* ---------- page 35 ---------- */
 
 // Back home, the tall tower goes up inside the walls, right beside the old
 // grain store. Scaffolding still stands against it and the roof is only
@@ -452,6 +454,7 @@ function p5Page19() {
   for (const [x, y, w] of [[380, 196, 16], [410, 216, 12], [820, 180, 14]]) s += tpLine(`M${x - w} ${y} Q${x - w / 2} ${y - w * .7} ${x} ${y} Q${x + w / 2} ${y - w * .7} ${x + w} ${y}`, 2.6);
   // the hills beyond the walls, and the town walls behind, with a tower
   s += tpHills([[-20, 420], [180, 384], [420, 410], [700, 378], [960, 402], [1220, 384]], 'sage1', 'a', 0, 1901);
+  s += tpAt(896, 408, tpLion({ pose: 'head' }), 1, .6);
   s += tpWall(-20, 1220, 488, 624) + tpTower(980, 1100, 420, 624, [1040]);
   s += tpLimb('M1040 420 L1040 352', 5, 'walnut') + tpShape('M1040 352 L1100 360 L1086 372 L1100 384 L1040 380Z', 'madder', 'b', 2.6);
   // the yard inside the walls
@@ -460,6 +463,7 @@ function p5Page19() {
   // the old grain store, with ivy growing up it now, its hoist beam out
   // to the side (the robin sits on the end of it)
   s += tpStore(24, GY, 276, { hoist: false });
+  s += tpAt(162, 353, tpOwl({ turn: 32 }), 1, .7) + tpAt(368, GY, tpSquirrel({ cheeks: .5 }), 1, .74);
   const r = rng(1903);
   for (let i = 0; i < 26; i++) {
     const t = i / 26, x = 30 + Math.sin(i * 1.7) * 12 + t * 18, y = GY - 10 - t * 196 + r() * 8;

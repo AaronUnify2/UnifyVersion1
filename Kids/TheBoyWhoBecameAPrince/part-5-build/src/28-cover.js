@@ -15,7 +15,7 @@ const P5_COVER = { cx: 600, cy: 440, R: 318 };
 // to low, and its points hang down to tip.
 const P5_COVER_BANNER = { ground: 322, band: 326, low: 352, tip: 372 };
 // The three kings on the banner: where each stands, and how big. Their
-// words, when tapped, are page 22's: food, coins and wisdom; pop: where
+// words, when tapped, are page 41's: food, coins and wisdom; pop: where
 // they come up, clear of his face and his gift.
 const P5_COVER_KINGS = [
   { tap: 'foodC5', x: 472, k: .7, word: 'food!', pop: [408, 222] },

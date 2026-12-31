@@ -2,7 +2,7 @@
    PART SIX · THE SECOND PICTURES FOR PAGES 8 AND 9
    ===================================================================== */
 
-/* ---------- page 8: how birds plant seeds ---------- */
+/* ---------- page 11: how birds plant seeds ---------- */
 // A rowan in berry, its foot at (x, gy), h tall: a slim grey stem, a round
 // crown of feathery leaves, and bunches of red berries hanging from it.
 function rowan68(x, gy, h, seed) {
@@ -99,7 +99,7 @@ function p6Vig8() {
   return s;
 }
 
-/* ---------- page 9: bees save honey for winter ---------- */
+/* ---------- page 12: bees save honey for winter ---------- */
 // The outline of a skep's dome, w across its foot at (cx, by), h tall.
 function dome69(cx, by, w, h) {
   return `M${f(cx - w / 2)} ${f(by)} C${f(cx - w / 2 - w * .04)} ${f(by - h * .62)} ${f(cx - w * .3)} ${f(by - h)} ${f(cx)} ${f(by - h)} C${f(cx + w * .3)} ${f(by - h)} ${f(cx + w / 2 + w * .04)} ${f(by - h * .62)} ${f(cx + w / 2)} ${f(by)}Z`;

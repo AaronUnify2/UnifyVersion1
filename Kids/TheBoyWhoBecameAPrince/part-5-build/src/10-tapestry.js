@@ -1,5 +1,5 @@
 /* =====================================================================
-   THE TAPESTRY: how the king's tale of long ago is drawn (pages 3 to 21)
+   THE TAPESTRY: how the king's tale of long ago is drawn (pages 3 to 40)
    Woven linen, seven old dyes, charcoal outlines worked like stem stitch,
    and fills laid in fine parallel stitches. Flat shapes, no shading, and
    the bare linen for the sky, as in old tapestries.

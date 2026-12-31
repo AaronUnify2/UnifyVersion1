@@ -8,22 +8,22 @@
    what changed.
      stage 0, page 3:  the land: the river, the springs in the southern
                        hills, the mountain, the forest, a few huts
-     stage 1, page 5:  the first store by the river, hungry huts on every
+     stage 1, page 6:  the first store by the river, hungry huts on every
                        hill with an arrow to the store, a notch of a quarry
-     stage 2, page 12: the walls round the town, farms all round them,
+     stage 2, page 24: the walls round the town, farms all round them,
                        and the first lords' and ladies' houses on the
                        hills, each flying its flag and joined to the town
                        by a thin golden chain
-     stage 3, page 19: the Great Lake filling the old quarry, with the
+     stage 3, page 35: the Great Lake filling the old quarry, with the
                        river running out of it; the tower in the middle
                        of the walls, beside the old store; farms all the
                        way to the mountains, and more lords' and ladies'
                        houses
-     stage 4, page 21: the golden chain everywhere: every farm to a wise
+     stage 4, page 40: the golden chain everywhere: every farm to a wise
                        neighbour, every neighbour to a lord's or lady's
                        house, every house to the tower, with questions
                        going up and answers coming down
-     stage 5, page 26: stage 4 again, all in faded ink now, and in
+     stage 5, page 45: stage 4 again, all in faded ink now, and in
                        colour only the old lord's house under the
                        mountains, his wise neighbours, and the big chain
                        from his house to the tower, newly mended
@@ -143,9 +143,9 @@ function p5MapChain(x0, y0, x1, y1, k = 1) {
   return s;
 }
 // The first lords' and ladies' houses on the hills, with their flags'
-// colours (the two given on page 12 are the red and the blue).
+// colours (the two given on page 24 are the red and the blue).
 const P5_HALLS = [[372, 214, '#b03a2c'], [1040, 404, '#2d5a87'], [872, 660, '#d4a22a'], [520, 690, '#62804a']];
-// The lords' and ladies' houses that came after, by page 19.
+// The lords' and ladies' houses that came after, by page 35.
 const P5_HALLS2 = [[930, 300, '#7da2c5'], [1124, 372, '#d9806b'], [1110, 640, '#e6b422'], [430, 600, '#6a4327'], [792, 238, '#a6b97c'], [960, 770, '#b03a2c']];
 // The Great Lake, where the quarry was, as in Part Two (MAP.lake and
 // MAP_LAKE): its middle, and how far it reaches.
@@ -184,7 +184,7 @@ function p5MapLabel(x, y, text, size, anchor = 'start') {
   return note(x, y, text, size, anchor).replace('<text ', '<text paint-order="stroke" stroke="#f7edd3" stroke-width="7" stroke-linejoin="round" ');
 }
 
-// The farms by page 19: little fields wherever there is open land, all
+// The farms by page 35: little fields wherever there is open land, all
 // the way up to the mountains (not in the forest, the river, the lake,
 // the town, or on top of anything already there). Each is { mx, my } in
 // the map's units, { x, y } in the sheet's, and its turn and colour.
@@ -220,7 +220,7 @@ function p5MapOpen(mx, my) {
   return !(forest || lake || wall < 4.2 || my < 236 && mx < 600 || p5SegDist(mx, my, P5_RIVER) < 30 || p5SegDist(mx, my, P5_CREEK) < 20);
 }
 
-// The wise neighbours, by page 21: the people everyone near them took
+// The wise neighbours, by page 40: the people everyone near them took
 // their hard questions to. In the map's units, each with the lord's or
 // lady's house it is chained to (its place in P5_HALLS, then P5_HALLS2).
 const P5_WISE = [[300, 284, 0], [385, 323, 0], [1113, 456, 1], [960, 643, 2], [874, 750, 2], [430, 692, 3], [579, 758, 3], [982, 347, 4], [854, 252, 4], [1060, 300, 5],
@@ -228,7 +228,7 @@ const P5_WISE = [[300, 284, 0], [385, 323, 0], [1113, 456, 1], [960, 643, 2], [8
 // Where the tower stands, in the map's units.
 const P5_TOWER = [674, 508];
 
-// The golden chain everywhere, by page 21: every farm joined to its
+// The golden chain everywhere, by page 40: every farm joined to its
 // nearest wise neighbour by a fine chain, every wise neighbour to the
 // nearest lord's or lady's house, and every house to the king's tower by
 // a big one. On a few links, a question goes up (a red "?") and on
@@ -323,8 +323,8 @@ function p5MapLink(a, b, ea, eb, k) {
   const d = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d;
   return p5MapChain(a[0] + ux * ea, a[1] + uy * ea, b[0] - ux * eb, b[1] - uy * eb, k);
 }
-// Page 26: the old lord was too grand to ask, so his link to the tower
-// broke; now it is mended. Everything from page 21 is washed over, faded,
+// Page 45: the old lord was too grand to ask, so his link to the tower
+// broke; now it is mended. Everything from page 40 is washed over, faded,
 // and drawn again in colour are only the old lord's house, his wise
 // neighbours with their threads to his farms, and the big chain from his
 // house to the king's tower: brighter and bolder than the rest, glowing,
@@ -357,7 +357,7 @@ function p5MapMended() {
   s += star4(mx + 4, my - 4, 13, '#fff6c8') + star4(mx + 18, my - 18, 6, '#fff6c8') + star4(mx - 12, my + 10, 5, '#fff6c8');
   return s;
 }
-// The names on page 26's map, and the key under it: a broken link, too
+// The names on page 45's map, and the key under it: a broken link, too
 // grand to ask, and the same link mended.
 function p5MapMendedNames() {
   const halls = P5_HALLS.concat(P5_HALLS2), [hx, hy] = p5M(...halls[P5_OLD_LORD]), [tx, ty] = p5M(...P5_TOWER);
@@ -480,23 +480,23 @@ function p5KingdomMap(stage) {
 function p5Vig3() {
   return vigSheet('The Land, Long Ago', 503, 30) + p5KingdomMap(0);
 }
-// Beside page 5: the same map, with the one full store by the river and
+// Beside page 6: the same map, with the one full store by the river and
 // hungry huts on every hill, each with an arrow pointing at it.
 function p5Vig5() {
   return vigSheet('Everyone Wants the Store', 505, 30) + p5KingdomMap(1);
 }
 
-/* ---------- pages 12, 19 and 21, polished ----------
+/* ---------- pages 24, 35 and 40, polished ----------
    The same growing map, with fewer names and bigger ones (24 or more), so
    it reads at a glance on a small screen. p5KingdomMap draws each stage
    with its own small names, and Part Seven borrows it, so it is left as it
    was: dv5MapBody below is the same drawing without the names, and each
-   page puts on its own. Page 21's golden chain is also bolder, with fewer
+   page puts on its own. Page 40's golden chain is also bolder, with fewer
    wise neighbours, and one question and one answer on the move. */
 
 // The map at a stage (2 to 5), the same as p5KingdomMap draws it, but
-// without the names, and with page 21's bolder golden chain (under page
-// 26's wash too, so the two pages match).
+// without the names, and with page 40's bolder golden chain (under page
+// 45's wash too, so the two pages match).
 function dv5MapBody(stage) {
   const at = n => stage === n;
   let s = `<clipPath id="dv5mapclip"><rect x="${P5M.x}" y="${P5M.y}" width="520" height="${f(800 * P5M.k)}"/></clipPath><g clip-path="url(#dv5mapclip)">`;
@@ -552,11 +552,11 @@ function dv5MapBody(stage) {
   return s + '</g>' + p5MapFrame();
 }
 
-// Page 21's wise neighbours: one for each lord's or lady's house, and two
-// for the old lord's (page 26 shows those two again). Their places in
+// Page 40's wise neighbours: one for each lord's or lady's house, and two
+// for the old lord's (page 45 shows those two again). Their places in
 // P5_WISE.
 const DV5_WISE = [1, 2, 3, 5, 7, 9, 10, 12, 14, 15, 16].map(i => P5_WISE[i]);
-// Page 21's question and answer on the move: [the house, how far along,
+// Page 40's question and answer on the move: [the house, how far along,
 // going up?]. A question goes up to the tower from a house in the west;
 // an answer comes back down to a house in the east.
 const DV5_ASKS = [[0, .5, true], [5, .66, false]];
@@ -597,7 +597,7 @@ function dv5MapGoldenChain() {
   return s;
 }
 
-// Beside page 12: the walls round the town, farms all round them, and the
+// Beside page 24: the walls round the town, farms all round them, and the
 // first lords' and ladies' houses out on the hills, each joined to the
 // town by a thin golden chain: the golden chain beginning.
 function dv5Vig12() {
@@ -607,7 +607,7 @@ function dv5Vig12() {
   s += p5MapLabel(...p5M(856, 566), 'golden chain', 24, 'start');
   return s;
 }
-// Beside page 19: the tower in the middle of the walls, the Great Lake
+// Beside page 35: the tower in the middle of the walls, the Great Lake
 // where the quarry was, and farms and lords' and ladies' houses all the
 // way to the mountains. It now matches Part Two's map.
 function dv5Vig19() {
@@ -617,7 +617,7 @@ function dv5Vig19() {
   s += p5MapLabel(lx, ly + 9, 'the Great Lake', 24, 'middle');
   return s;
 }
-// Beside page 21: the golden chain everywhere: every farm to a wise
+// Beside page 40: the golden chain everywhere: every farm to a wise
 // neighbour, every neighbour to a lord's or lady's house, and every house
 // to the king's tower, with a question going up and an answer coming
 // down. The names, and the key under the map.
@@ -633,10 +633,10 @@ function dv5Vig21() {
   return s;
 }
 
-// Page 26's mending, as p5MapMended draws it, but over page 21's new
+// Page 45's mending, as p5MapMended draws it, but over page 40's new
 // chain: everything faded under a wash, and in colour only the old lord's
 // house, his two wise neighbours with the threads to the farms nearest
-// them (as on page 21), and the big chain from his house to the tower,
+// them (as on page 40), and the big chain from his house to the tower,
 // mended, glowing, with a sparkle.
 function dv5MapMended() {
   const halls = P5_HALLS.concat(P5_HALLS2), [hmx, hmy, flag] = halls[P5_OLD_LORD];
@@ -662,9 +662,9 @@ function dv5MapMended() {
   s += star4(mx + 4, my - 4, 13, '#fff6c8') + star4(mx + 18, my - 18, 6, '#fff6c8') + star4(mx - 12, my + 10, 5, '#fff6c8');
   return s;
 }
-// Beside page 26: the golden chain again, with the old lord's link mended,
-// over the same chain as page 21's.
-// Page 26's names and key, as p5MapMendedNames draws them (which Part
+// Beside page 45: the golden chain again, with the old lord's link mended,
+// over the same chain as page 40's.
+// Page 45's names and key, as p5MapMendedNames draws them (which Part
 // Seven still borrows, so it is left as it is), but at 24, so they read on
 // a phone.
 function dv5MapMendedNames() {

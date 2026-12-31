@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART FIVE: THE THIRD KING GOES TO SEA (pages 14 and 15)
+   PART FIVE: THE THIRD KING GOES TO SEA (pages 26 and 27)
    The third king builds a great wooden ship and sails down the river and
    out to sea; then the wind drops, and a current carries the ship along.
    ===================================================================== */
@@ -199,7 +199,7 @@ function p5Ripples(x0, x1, y0, y1, seed, dye = 'woad1', gap = 46) {
   return s;
 }
 
-/* ---------- page 14 ---------- */
+/* ---------- page 26 ---------- */
 
 // The great wooden ship sails out of the river mouth to sea, its striped
 // sail full of wind. The young third king waves from the forecastle at the
@@ -212,6 +212,7 @@ function p5Page14() {
   s += tpCloud(250, 128, 160, 'snow') + tpCloud(640, 106, 120, 'snow') + tpCloud(1060, 150, 130, 'snow');
   for (const [x, y, w] of [[420, 156, 22], [462, 182, 16], [1150, 250, 16]]) s += tpLine(`M${x - w} ${y} Q${x - w / 2} ${y - w * .7} ${x} ${y} Q${x + w / 2} ${y - w * .7} ${x + w} ${y}`, 2.6);
   // far hills, sloping down to the sea
+  s += tpAt(170, 222, tpLion({ pose: 'head' }), 1, .68);
   s += tpHills([[-20, 300], [150, 262], [330, 296], [480, 326], [620, 352]], 'sage1', 'a', 6, 141);
   // the sea, out to the edge of the world, with a little sail far off
   const sea = 'M560 350 L1200 350 L1200 742 L430 742 L430 640 C470 560 520 430 560 350Z';
@@ -279,6 +280,7 @@ function p5Page14() {
   s += tpShape('M300 590 C296 574 296 562 300 550 L328 550 C332 562 332 574 328 590Z', 'walnut1', 'c', 2.6);
   s += ell(240, 634, 22, 8, tpFill('oat', 'c'), 2.6, TP.ink) + ell(240, 628, 14, 5, 'none', 2, TP.inkLight);
   s += tpShape('M352 640 L352 604 C352 594 372 594 372 604 L372 640Z', 'walnut', 'c', 2.8);
+  s += tpAt(1078, 330, tpOwl({ pose: 'wings', eyes: 'big' }), 1, .36);
   s += tpRobin(362, 574, .62, false);
   // the people on the quay, waving: two drawings each, for a wave that
   // moves (the child jumps with both arms up, then waves)
@@ -301,7 +303,7 @@ function tapWave14(c) {
   c.pop(990, 300, 'off to learn everything!', 26, 700);
 }
 
-// Beside page 14: how a sailing ship works, cut through along the water
+// Beside page 26: how a sailing ship works, cut through along the water
 // line: the wind fills the sail and pushes the ship along; the keel,
 // deep under the water, keeps it upright; and the rudder at the back
 // steers it. A little picture from above shows the rudder turned and the
@@ -388,7 +390,7 @@ function p5InkAnchor(k) {
     pth('M-18 -10 L-14 -18 L-10 -10Z M18 -10 L14 -18 L10 -10Z', '#6d777e', 1, SEPIA) + ln(-8, -22, 8, -22, '#6a4327', 3) + circ(0, -29, 3, 'none', 1.6, '#6d777e'));
 }
 
-/* ---------- page 15 ---------- */
+/* ---------- page 27 ---------- */
 
 // The wind has dropped. The ship sits on a calm, glassy sea, its sail
 // hanging slack and its streamer limp, and the sailors doze. Under the
@@ -458,6 +460,7 @@ function p5Page15() {
   // the splash where the float lands
   s += `<g class="splash15">${ell(fx, SY, 26, 6, 'none', 3, TP.snow[0])}${ell(fx, SY, 14, 3.5, 'none', 2.6, TP.snow[0])}</g>`;
   // the robin, on the end of the yard
+  s += tpAt(152, 372, tpOwl({ pose: 'wings', eyes: 'big' }), 1, .46);
   s += tpRobin(SX + (P5S.mast - 160) * SK, SY + (P5S.yard - 4) * SK - 14, .62, false);
   return s + tpBorder('waves', tpSunAt(15));
 }
@@ -471,7 +474,7 @@ function tapFloat15(c) {
   c.pop(+c.el.dataset.px + 40, 440, 'it drifts along with us!', 26, 1500);
 }
 
-// Beside page 15: how a ship goes, stops and drifts, in three little
+// Beside page 27: how a ship goes, stops and drifts, in three little
 // pictures of the same ship, one under another: sail up, the wind blowing
 // into it; the anchor down, dug into the seabed; and sail hanging slack,
 // carried along by the current under the water. (Polished: the words

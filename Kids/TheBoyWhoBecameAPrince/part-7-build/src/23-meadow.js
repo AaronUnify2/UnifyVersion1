@@ -1,5 +1,5 @@
 /* =====================================================================
-   PART SEVEN: THE TOP MEADOW (the cover, pages 3 and 4)
+   PART SEVEN: THE TOP MEADOW (the cover, pages 4 and 8)
    The open meadow at the top of the track, Part Six's, with the forest
    grown tall round it: the summer sunset, the peak above, the wildflowers,
    the great wheel (weathered and mossy now) and Boots from behind, not
@@ -31,7 +31,7 @@ function sunsetCloud7(x, y, w) {
 // The top of the mountain seen from the meadow below it: bare rock, its
 // left side in the low sun and its right in shadow, with the snow that
 // lies there all summer. (cx, by) the middle of its foot, w wide, h tall.
-// day: in the plain light of a summer morning (page 4), grey rock and white
+// day: in the plain light of a summer morning (page 8), grey rock and white
 // snow, instead of the sunset's pinks.
 function peak7(cx, by, w, h, day = false) {
   const c = day ? { lit: '#b2aab4', shade: '#878096', gully: '#6a6478', snow: '#ffffff', snowShade: '#cbd3e8', line: '#56506a' }

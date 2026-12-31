@@ -1,13 +1,13 @@
 /* =====================================================================
    PART FIVE: THE END PAGE
-   Later the same night as pages 24 and 25. Everyone has gone in, the
+   Later the same night as pages 43 and 44. Everyone has gone in, the
    lanterns are out, and only one window of the old lord's house is still
    lit. Part Four's own house, gate and bare mountain (borrowed/part-4.js),
-   darkened as on page 24, seen from further down the road.
+   darkened as on page 43, seen from further down the road.
    ===================================================================== */
 
 // Where things stand: the house, smaller now under the mountain, and its
-// garden wall and gate in front of it, as on page 24 but further off.
+// garden wall and gate in front of it, as on page 43 but further off.
 const P5_END_HOUSE = { x: 600, y: 664, k: .64 };
 const P5_END_GATE = { x: 600, y: 772, k: .66 };
 // The one window still lit: the one over the porch, in the house's units.

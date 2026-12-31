@@ -1,11 +1,11 @@
 /* =====================================================================
-   PART FIVE: THE SECOND KING, GOING ON (pages 10 and 11)
+   PART FIVE: THE SECOND KING, GOING ON (pages 20 and 21)
    The raiders are paid in coins and swap them for grain at the store; then
    everyone uses coins, and a coin goes from hand to hand.
    ===================================================================== */
 
-// The woman who mends the fence on page 11 (and fetches her grain on page
-// 10): a long gown, a white kerchief, sleeves rolled up for work.
+// The woman who mends the fence on page 21 (and fetches her grain on page
+// 20): a long gown, a white kerchief, sleeves rolled up for work.
 const TP_WOMAN = { H: 182, skin: TP_SKIN[1], hair: 'walnut', tunic: 'madder1', k: 'b', hose: 'walnut1', gown: true, kerchief: 'snow', trim: 'woad1', sleeves: 'rolled' };
 // The baker: round and cheerful, in a white cap and apron.
 const TP_BAKER = { H: 194, skin: TP_SKIN[0], hair: 'weld1', tunic: 'oat1', k: 'a', hose: 'woad1', apron: 'snow', cap: 'snow', sleeves: 'rolled' };
@@ -80,7 +80,7 @@ function tpHandAt(x, gy, k, sp, o, face = 1, which = 'near') {
   return [x + face * px, gy + py];
 }
 
-/* ---------- page 10 ---------- */
+/* ---------- page 20 ---------- */
 
 // Pay day: out in the country the raiders mend the road, dig a ditch and
 // cart stones. At the end of the day the king pays each of them a silver
@@ -90,6 +90,7 @@ function tpHandAt(x, gy, k, sp, o, face = 1, which = 'near') {
 function p5Page10() {
   let s = tpGround();
   s += tpCloud(220, 112, 150, 'snow') + tpCloud(640, 96, 120, 'snow');
+  s += tpAt(420, 196, tpLion({ pose: 'head' }), 1, .72);
   s += tpHills([[-20, 268], [200, 236], [420, 262], [640, 228], [860, 254], [1080, 232], [1220, 250]], 'sage1', 'a', 10, 101);
   // the country, where they work: a road being mended, a ditch being dug,
   // stones carted in a barrow
@@ -162,7 +163,7 @@ function tapHatch10(c) {
   c.pop(1120, 520, 'thump!', 32, 700);
 }
 
-// Beside page 10: why a coin is worth something. One coin is worth one
+// Beside page 20: why a coin is worth something. One coin is worth one
 // sack, because the king's store is always full: put a coin in at the
 // hatch, and a sack comes out. The store is drawn cut open, stacked with
 // sacks to the roof.
@@ -196,7 +197,7 @@ function p5Vig10() {
   return s;
 }
 
-/* ---------- page 11 ---------- */
+/* ---------- page 21 ---------- */
 
 // A narrow tree, to split the page into scenes the way the old tapestries
 // do: a straight trunk and a tall crown of leaves. Foot at (x, gy).
@@ -329,7 +330,7 @@ function tapCoin11(c) {
   });
 }
 
-// Beside page 11: a coin is a favour saved for later. Help today, get a
+// Beside page 21: a coin is a favour saved for later. Help today, get a
 // coin; keep it; tomorrow, spend it on bread or a tool. And the one you
 // spend it with spends it again, on and on.
 function p5Vig11() {

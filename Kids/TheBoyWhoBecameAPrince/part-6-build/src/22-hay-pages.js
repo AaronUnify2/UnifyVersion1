@@ -314,7 +314,7 @@ function tapBoots64(c) {
   c.pop(x - 100, y + 20, 'fft, fft', 30, 3650);
 }
 
-/* ---------- page 5: this time, it soaked in ---------- */
+/* ---------- page 8: this time, it soaked in ---------- */
 // The whole mountain under its hay in a soft spring rain, the light silver.
 // No mud runs off it: the creek at its foot runs clear over its stones.
 // In front, the farmer's field, its swales brimming with clear water and

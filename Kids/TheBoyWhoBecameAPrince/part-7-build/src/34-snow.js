@@ -51,7 +51,7 @@ function nightSnow7(svg) {
   });
 }
 
-// Where things stand on page 8, as on Part One's first page: the house's
+// Where things stand on page 17, as on Part One's first page: the house's
 // middle and ground (Part One's farmhouse is at 600, 604), and its size.
 const P7_HOUSE78 = { x: 600, y: 604, k: .58 };
 
@@ -78,7 +78,7 @@ function prints78(x0, y0, x1, y1) {
   return s;
 }
 
-// Page 8: "And that is the story of how a boy became a prince." Pulling back
+// Page 17: "And that is the story of how a boy became a prince." Pulling back
 // from the warm window to the house on a snowy night, as on Part One's
 // first page. Taps, as there: a window glows brighter, the chimney puffs,
 // and a big snowflake drifts down.

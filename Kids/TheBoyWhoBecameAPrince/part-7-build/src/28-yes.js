@@ -9,7 +9,7 @@
    round to listen.
    ===================================================================== */
 
-// Where things are on page 3 (feet, and how big).
+// Where things are on page 4 (feet, and how big).
 const P7_WHEEL73 = { x: 150, y: 796, k: 1.02 };
 const P7_PRINCE73 = { x: 560, y: 636, k: .72 };
 const P7_PRINCESS73 = { x: 664, y: 636, k: .72 };
@@ -95,7 +95,7 @@ function valleyBelow7(y) {
   return sunset7(s, .45);
 }
 
-// Page 3: "One summer evening, among the wildflowers at the top of the
+// Page 4: "One summer evening, among the wildflowers at the top of the
 // mountain, the prince asked the princess to marry him, and she said yes
 // before he had even finished asking." Tap the prince: "Will you…", and
 // before he has finished, "Yes!". Tap the princess: "Yes!", nodding. Tap
@@ -143,7 +143,7 @@ function tapSneeze73(c) {
   c.pop(x + 60, y - 30, 'ACHOO!', 40, 2600);
 }
 
-// Page 3, beside the words: why there are still spring flowers at the top
+// Page 4, beside the words: why there are still spring flowers at the top
 // in summer. The mountain from the side, in bands: the wheat ripe in the
 // valley, the forest, the top meadow still in flower, and the peak's snow
 // that lasts all summer. An arrow climbs the side from warm to cold. (It

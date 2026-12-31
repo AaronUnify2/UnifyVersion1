@@ -24,13 +24,13 @@ function sleepers77() {
 // A hand cupped beside the mouth, whispering.
 EXTRA_POSES.whisper7 = ({ sx, sy, side, H, r, headCY }) => [[sx + side * H * .12, sy + H * .1], [side * r * 1.05, headCY + r * .62]];
 
-// Where things are on page 7.
+// Where things are on page 16.
 const P7_CHAIR77 = { x: 664, y: 794, k: 1.04 };
 const P7_BOOTS77 = { x: 1010, y: 722, k: 1.3 };
 const P7_LITTLE77 = { x: 900, y: 732, k: 1.06 };
 const P7_SLEEP77 = { x: 292, y: 734, k: 1.02 };
 
-// Page 7: “One night, the littlest princess tiptoed over to Boots and
+// Page 16: “One night, the littlest princess tiptoed over to Boots and
 // whispered a question in his ear. Boots opened one eye, and smiled.” The
 // same room, later: the fire low, the full moon in the window and its light
 // across the floor. The two older children are asleep on the rug. The
@@ -99,7 +99,7 @@ function chainPlace7(x, y, R, inner, id) {
   return g(`translate(${x},${y})`, `<clipPath id="${id}"><circle cx="0" cy="0" r="${R}"/></clipPath><g clip-path="url(#${id})">${rct(-R, -R, 2 * R, 2 * R, '#efe3c4', 0, 'none') + inner}</g>` + circ(0, 0, R + 4, 'none', 8, GOLD) + circ(0, 0, R + 8, 'none', 1.8, INK) + circ(0, 0, R, 'none', 1.8, INK));
 }
 
-// Page 7, beside the words: the smallest link. The golden chain one last
+// Page 16, beside the words: the smallest link. The golden chain one last
 // time, as Part Five drew it, running down from the king's tower to the
 // prince's house, a wise neighbour, a farmer, a child, and at the very end
 // the smallest link of all: a child asking a cat. A question goes up one

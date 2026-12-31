@@ -1,5 +1,5 @@
 /* =====================================================================
-   BACK IN THE CARRIAGE AT DUSK: pages 22 and 23
+   BACK IN THE CARRIAGE AT DUSK: pages 41 and 42
    The sun has just gone down. The same carriage as on page 2, lit now by
    its lamp, with the evening deep blue in the windows.
    ===================================================================== */
@@ -51,7 +51,7 @@ function p5PrinceSeated(x, body) {
   return ell(x, fy + 2, 92, 10, 'rgba(20,8,24,.4)', 0, 'none') + g(`translate(${x},${fy}) scale(1.84)`, fineLines(princeCapeSeated4() + body, .74));
 }
 
-/* ---------- page 22 ---------- */
+/* ---------- page 41 ---------- */
 
 // A hand held up, counting, palm towards us, with n fingers up (1 to 3):
 // the first finger, then the middle one, then the third, the rest curled
@@ -70,7 +70,7 @@ function p5CountHand(n, skin) {
   // the thumb, folded across
   return s + pth('M-9.5 1 C-8 -4 -3 -5 2.5 -3 C4 -2.4 3.6 .4 2 .6 C-2 .4 -5 2.6 -7 4.4Z', skin, 1.5);
 }
-// Page 22: “Food, coins and wisdom,” said the king. Back in the carriage,
+// Page 41: “Food, coins and wisdom,” said the king. Back in the carriage,
 // nearer now: the sun has gone down, the lamp is lit, and the first star is
 // out. The king counts the three gifts off on his fingers, the hand held
 // up clear of his beard against the dark window; the princess and the
@@ -88,7 +88,7 @@ function p5Page22() {
   s += `<g data-tap="count22" data-px="${K.px}" data-py="${K.py}">` + rct(380, 330, 70, 110, 'transparent', 0, 'none') + g(`translate(${K.x},764) rotate(2) scale(1.94)`, king) + '</g>';
   return g(`translate(600,400) scale(${K.z}) translate(-540,-478)`, s);
 }
-// Where the king sits on page 22 (x, on the page-2 floor), how near we are
+// Where the king sits on page 41 (x, on the page-2 floor), how near we are
 // (z), and where his counting hand ends up in the picture (px, py).
 const P5_KING22 = { x: 270, z: 1.52, px: 419, py: 290 };
 function tapCount22(c) {
@@ -97,7 +97,7 @@ function tapCount22(c) {
   c.pop(500, 150, 'coins…', 32, 900);
   c.pop(700, 112, 'and wisdom!', 34, 1850);
 }
-// Page 22, beside the words: the three gifts. The three kings of the tale
+// Page 41, beside the words: the three gifts. The three kings of the tale
 // side by side, each over a woven picture of what he built: the grain
 // store; the walls, with a bag of coins; and the tower of books. Under each,
 // what it keeps safe for later: food, favours and knowledge, and how long
@@ -143,7 +143,7 @@ function dv5Vig22() {
   return s;
 }
 
-/* ---------- page 23 ---------- */
+/* ---------- page 42 ---------- */
 
 // A plain gold coin, as the woodcutters were paid in. Centre (x, y).
 function p5GoldCoin(x, y, r) {
@@ -213,7 +213,7 @@ function p5Cloud(x0, y0, x1, y1, n = 24) {
   });
   return pth(d + 'Z', '#fffaee', 3);
 }
-// Page 23: The king thought of the robbers, the windmill and the muddy
+// Page 42: The king thought of the robbers, the windmill and the muddy
 // field, and of a certain cat. The carriage at dusk, as on page 2. The
 // prince has turned to look out at the mountain as it goes by; the king,
 // his hand on his beard, looks at him, thinking. Above him, a thought cloud
@@ -247,7 +247,7 @@ function tapGlance23(c) {
   c.once(c.el, 'glancing23', 3000);
   c.pop(716, 296, '?', 40);
 }
-// Page 23, beside the words: just like the kings. Four pairs, each joined
+// Page 42, beside the words: just like the kings. Four pairs, each joined
 // by an "=": on the left of each, what the prince did on his journey, drawn
 // as in Part Four; on the right, the same thing in the tale, woven. The
 // robbers keeping watch = the raiders digging in the quarry: work for food
@@ -287,7 +287,7 @@ function dv5Vig23() {
   return s;
 }
 // Boots asleep on the grain sacks he saved from the rats, as p5Memory draws
-// him in the king's thought cloud on page 23, but without the little z's,
+// him in the king's thought cloud on page 42, but without the little z's,
 // which are too small to read in the picture beside the words; and Boots
 // himself a little bigger. A round picture of radius r centred at (0,0);
 // id: a name for its clip.

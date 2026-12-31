@@ -2,8 +2,8 @@
    PART SIX · PAGES 12 AND 13: PLANTING THE MOUNTAIN, AND THE TURKEYS
    ===================================================================== */
 
-/* ---------- page 12: spades instead of axes ---------- */
-// Page 2's view up the slope again (page 8's too), on an autumn morning
+/* ---------- page 18: spades instead of axes ---------- */
+// Page 2's view up the slope again (page 11's too), on an autumn morning
 // with mist lying across it. The grass has gone to seed. A slanting row of
 // woodcutters works its way up, digging and planting from baskets of
 // little firs: below them every old stump has its little fir beside it,
@@ -13,7 +13,7 @@ const CAM612 = CAM62;
 // The planting front: a stump lower on the slope than this (s at X) has its
 // fir already. It is higher on the far (left) side, where they started.
 const front612 = X => 15.4 - Math.max(0, X - 3) * .62;
-// The same stumps as pages 2 and 8 (slopeStumps6's numbers, so they stand
+// The same stumps as pages 2 and 11 (slopeStumps6's numbers, so they stand
 // in the same places), each with a little fir just to its right if it is
 // below the front. Far ones first.
 function stumpsFirs612(P, L, n, seed, x0 = -40, x1 = 40) {
@@ -96,14 +96,14 @@ function p6Page12(P = CAM612()) {
   // a pale sun in the mist
   s += circ(300, 150, 46, '#fbf4dc', 0, 'none', { opacity: .9 }) + circ(300, 150, 80, '#fbf4dc', 0, 'none', { opacity: .3 });
   s += cloud(700, 70, 90);
-  // the peak, far behind, keeping its snow (as on pages 2 and 8), faint
+  // the peak, far behind, keeping its snow (as on pages 2 and 11), faint
   s += pth('M520 330 L760 70 L830 128 L900 60 L1210 300 L1210 360 L520 360Z', '#aeaec4', 2.4, '#8a86a0') + pth('M760 70 L700 136 L736 128 L760 150 L792 120 L830 128Z M900 60 L860 104 L896 98 L918 118 L948 96Z', '#f6f8fb', 1.6, '#9a9ab4');
   s += rct(-10, -10, 1220, 420, 'url(#haze612)', 0, 'none');
   s += oldFirs6(P, L, 621, 6, 40);
   // the slope in autumn, the grass gone to seed
   s += inclineHill6(P, L, { slope: '#b4b070', meadow: '#a8a466', valley: '#a2a86a' });
   s += rct(-10, -10, 1220, 420, 'url(#haze612)', 0, 'none', { opacity: .5 });
-  // holly at the top by the old wood (as on page 8), and a few rowans the
+  // holly at the top by the old wood (as on page 11), and a few rowans the
   // birds sowed, red now
   for (const [X, ss] of BUSHES68) s += at3d6(P, slopePt6(X, ss), holly68(Math.round(X * 7 + 100)), 2.6 / 100);
   for (const [X, ss] of [[-21, 28.2], [-14.6, 27.6], [10.8, 27.9]]) { const p = slopePt6(X, ss), q = P(p); s += sapling6('rowan', q[0], q[1], P.px(p) * 1.6, 'autumn'); }
@@ -153,7 +153,7 @@ function tapSpade612(c) {
   c.pop(+c.el.dataset.px + 40, +c.el.dataset.py, 'chunk!', 32, 250);
 }
 
-/* ---------- page 13: the turkeys come up from the farm ---------- */
+/* ---------- page 20: the turkeys come up from the farm ---------- */
 // The next spring, on the low slopes, among the knee-high firs. Drawn to
 // echo Part Three, page 6: where the young man's thought-cloud of turkeys
 // among young trees floated, the mountain itself now stands, and in front
@@ -225,7 +225,7 @@ function beetle613() {
 // The gag: the littlest turkey chases the beetle under Boots's tail and
 // pecks it (peck!); Boots shoots straight up, fur on end (MMMF!), and
 // lands; the beetle trundles off. Each piece moves or is swapped in by
-// the styles (style.css, page 13).
+// the styles (style.css, page 20).
 function gag613() {
   const L = LITTLE613, B = BEETLE613, C = BOOTS613, kl = ps613(L.gy) * .5, kb = ps613(C.gy) * 1.15;
   const tailX = C.x - 44 * kb, tx = tailX - 116 * kl - L.x;
