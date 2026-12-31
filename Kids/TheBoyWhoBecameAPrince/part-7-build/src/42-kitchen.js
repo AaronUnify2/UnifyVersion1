@@ -1,8 +1,8 @@
 /* =====================================================================
    PART SEVEN, new pages (30 December 2026)
-   PAGES 7 AND 13: THE MANOR KITCHEN AGAIN
+   PAGES 7 AND 14: THE MANOR KITCHEN AGAIN
    The wedding cake (page 7), and an afternoon's baking with the children
-   (page 13).
+   (page 14).
    ===================================================================== */
 
 /* ---------- the manor kitchen ----------
@@ -397,7 +397,7 @@ function vCake7() {
   return s + note(300, 446, 'A cake is a froth that has been baked.', 26, 'middle');
 }
 
-/* ---------- page 13: Afternoon7 ---------- */
+/* ---------- page 14: Afternoon7 ---------- */
 // In the afternoons they baked with the princess, up to their elbows in
 // dough. And while it rose, there was nothing to do but wait, and talk, and
 // lick the honey spoon.

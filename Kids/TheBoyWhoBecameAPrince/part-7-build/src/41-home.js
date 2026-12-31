@@ -1,6 +1,6 @@
 /* =====================================================================
    PART SEVEN, PAGES 5 AND 6: THE PRINCE GOES HOME
-   The father's room, as in Part One (page 3) and Part Three (page 12,
+   The father's room, as in Part One (page 3) and Part Three (page 14,
    fatherRoom), now in autumn, and the old father in the same armchair.
    Page 5: the prince comes in at the door with his news. Page 6, a moment
    later and close to: "You gave me the best one of all."
@@ -154,7 +154,7 @@ function vNews7() {
 }
 const ROBIN_News7 = [640, 98, 1, true];
 const TAPS_News7 = { clock12: tapClock12, fire12: tapFire12, dadNews7: tapDadNews7, princeNews7: tapPrinceNews7, brosNews7: tapBrosNews7, wipeNews7: tapWipeNews7 };
-const NOTE_News7 = 'The father’s room from Part One, page 3, and Part Three, page 12, on an autumn afternoon, with the cuckoo clock, the farm through the leaded window and the kettle on the fire. The front door stands open on a red tree and the lane, and leaves have blown in. The prince has just stepped in, in his crimson cape, waving. His old father, in his nightcap and long white beard, looks up from his armchair under the patchwork, and behind him stand both brothers, grinning. Boots is on the doormat, being very good about his boots. The robin sits on the curtain rail. Tap the clock: “cuckoo!”. Tap the father: he opens his arms, “my boy!”. Tap the prince: “I have news!”. Tap the brothers: “hooray!”. Tap Boots: he wipes his boots, “wipe”, “wipe”. Tap the fire: it roars. Beside it, how a fire keeps all night, in three hearths: “evening: cover them with ash”, “all night: hardly any air gets in” and “morning: uncover, add dry twigs”. Under it: “Under ash, embers burn so slowly that they last until morning.”';
+const NOTE_News7 = 'The father’s room from Part One, page 3, and Part Three, page 14, on an autumn afternoon, with the cuckoo clock, the farm through the leaded window and the kettle on the fire. The front door stands open on a red tree and the lane, and leaves have blown in. The prince has just stepped in, in his crimson cape, waving. His old father, in his nightcap and long white beard, looks up from his armchair under the patchwork, and behind him stand both brothers, grinning. Boots is on the doormat, being very good about his boots. The robin sits on the curtain rail. Tap the clock: “cuckoo!”. Tap the father: he opens his arms, “my boy!”. Tap the prince: “I have news!”. Tap the brothers: “hooray!”. Tap Boots: he wipes his boots, “wipe”, “wipe”. Tap the fire: it roars. Beside it, how a fire keeps all night, in three hearths: “evening: cover them with ash”, “all night: hardly any air gets in” and “morning: uncover, add dry twigs”. Under it: “Under ash, embers burn so slowly that they last until morning.”';
 
 /* ---------- page 6 ---------- */
 

@@ -272,7 +272,7 @@ function tapSupper46(c) {
 }
 
 /* ---------- the balance ---------- */
-// Part One's market balance (its page 10, “A fair swap”), standing still.
+// Part One's market balance (its page 11, “A fair swap”), standing still.
 // o.left, o.right: what is in each pan, drawn with the middle of the pan's
 // rim at 0,0; o.labels: the words under them; o.tip: how far it tips, in
 // degrees (0 level and fair; more than 0, the right-hand pan goes down).

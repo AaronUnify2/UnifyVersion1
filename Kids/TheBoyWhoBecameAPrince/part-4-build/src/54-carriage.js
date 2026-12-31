@@ -1,6 +1,6 @@
 /* =====================================================================
    INSIDE THE CARRIAGE · page 18 (and Part Five uses it again)
-   Purple velvet seats, facing each other, as on Part Three's page 38: the
+   Purple velvet seats, facing each other, as on Part Three's page 43: the
    king on the left, the princess and the prince side by side on the right.
    ===================================================================== */
 const VELVET4 = { seat: '#7a5288', back: '#694577', dark: '#4b2f58', lit: '#9a72a8', wall: '#8c2a33', wallDark: '#6e1f28' };

@@ -24,7 +24,7 @@ function sleepers77() {
 // A hand cupped beside the mouth, whispering.
 EXTRA_POSES.whisper7 = ({ sx, sy, side, H, r, headCY }) => [[sx + side * H * .12, sy + H * .1], [side * r * 1.05, headCY + r * .62]];
 
-// Where things are on page 16.
+// Where things are on page 17.
 const P7_CHAIR77 = { x: 664, y: 794, k: 1.04 };
 const P7_BOOTS77 = { x: 1010, y: 722, k: 1.3 };
 const P7_LITTLE77 = { x: 900, y: 732, k: 1.06 };

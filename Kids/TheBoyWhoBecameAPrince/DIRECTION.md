@@ -166,6 +166,26 @@ say where it is true ("in England"). See `diagram-ideas-2.md` §5.
   drop wild seeds; weeds in cracks between bricks hold ground.
 - **Real nature and engineering** that the page touches.
 
+## The farm jobs and the stranger's clues (31 December 2026)
+
+Twelve new pages, in Aaron's approved words or following his ideas.
+
+- **Part One (now 41 pages):** moving the cows to fresh grass (8), hunting for
+  eggs (16), lambs by lantern light (17), gathering sticks and stacking
+  firewood (19), the leaky pond (34), and the pigs who plug it (35). Eggs,
+  sticks and firewood are what his son does himself: keep those pages a treat.
+- **Part Three (now 44 pages):** sunflowers (9), forty pies (12), the footprint
+  (16), getting ready for winter (25), the rumble (29).
+- **Part Seven (now 18 pages):** picking the garden with their mother (13).
+- **The stranger's clues are for guessing on a first read.** The child may know
+  what the brothers don't. Never write "ogre" before Part Four, and no gag
+  about his hat or boots. Two old pictures carry clues as well: his shadow
+  grows through the summer (Part Three, page 15), and a far hill snores when
+  tapped (Part One, page 18).
+- Farm jobs that end with an animal being killed stay out of the book.
+- The pig pages share drawings: pPigs1 uses the farm, pond, duck and barrel
+  drawn for pPond1.
+
 ## 5. Real farm jobs, in old-world versions
 
 Aaron gave us real farm jobs as a source of ideas. The source is private

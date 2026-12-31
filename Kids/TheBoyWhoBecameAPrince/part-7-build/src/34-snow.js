@@ -51,7 +51,7 @@ function nightSnow7(svg) {
   });
 }
 
-// Where things stand on page 17, as on Part One's first page: the house's
+// Where things stand on page 18, as on Part One's first page: the house's
 // middle and ground (Part One's farmhouse is at 600, 604), and its size.
 const P7_HOUSE78 = { x: 600, y: 604, k: .58 };
 

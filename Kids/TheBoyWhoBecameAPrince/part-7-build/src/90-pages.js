@@ -64,21 +64,25 @@ const PAGES = [
   // page 12 (new, 30 December 2026)
   { text: 'In the mornings they went out with the prince, to plant things and mend things and ask him why. And when he didn’t know, they looked it up together.', theme: 'spring', margin: 'walk', art: pMorning7, vig: vMorning7, robin: ROBIN_Morning7,
     taps: TAPS_Morning7, note: NOTE_Morning7 },
-  // page 13 (new, 30 December 2026)
+  // page 13 (new, 31 December 2026)
+  { text: 'Then they picked the garden with their mother: beans and berries, carrots and peas, and one enormous pumpkin that wouldn’t budge.', theme: 'summer', margin: 'smug', art: pHarvest7, vig: vHarvest7, robin: ROBIN_Harvest7,
+    taps: TAPS_Harvest7,
+    note: NOTE_Harvest7 },
+  // page 14 (new, 30 December 2026)
   { text: 'In the afternoons they baked with the princess, up to their elbows in dough. And while it rose, there was nothing to do but wait, and talk, and lick the honey spoon.', theme: 'hearth', margin: 'peek', art: pAfternoon7, vig: vAfternoon7, robin: ROBIN_Afternoon7,
     taps: TAPS_Afternoon7, note: NOTE_Afternoon7 },
-  // page 14
+  // page 15
   { text: 'Every evening, the prince read to his children and told them all sorts of stories, while Boots slept nearby.', theme: 'hearth', margin: 'curl', art: p7Page6, vig: p7Vig6, robin: [1128, 229, .9, true],
     taps: { fire76: tapFire76, candle76: tapCandle76, book76: tapBook76, dream76: tapDream76 },
     note: 'The long room on a winter evening, snow outside and the fire lit. The prince reads the big book aloud in his armchair, the two little ones under a quilt beside him and the eldest up on the arm of the chair; the princess reads in the other chair by a beeswax candle. Boots sleeps on his velvet cushion (Part Two, page 30), his boots off beside him. In the bookcase, face out, is the prince’s first little blue book, and the robin sits on the mantel. Tap the fire: sparks fly up. Tap the candle: it flickers. Tap the book: a page turns. Tap Boots: he dreams of a mouse in a thin moustache. Beside it, how a candle burns: one candle cut in half, “the flame melts the wax”, “the wick soaks it up”, “the hot wax turns to gas, and the gas burns”. Under it: “A candle burns its wax; the wick only carries it up.”' },
-  // page 15 (new, 30 December 2026)
+  // page 16 (new, 30 December 2026)
   { text: 'And there was always something warm from the oven, and always time for one more.', theme: 'twilight', margin: 'curl', art: pOneMore7, vig: vOneMore7, robin: ROBIN_OneMore7,
     taps: TAPS_OneMore7, note: NOTE_OneMore7 },
-  // page 16
+  // page 17
   { text: 'One night, the littlest princess tiptoed over to Boots and whispered a question in his ear. Boots opened one eye, and smiled.', theme: 'hearth', margin: 'smug', art: p7Page7, vig: p7Vig7, robin: [716, 432, .9, true],
     taps: { psst77: tapPsst77 },
     note: 'The long room later that night, the fire low and the moon in the tall window. The eldest and the middle princess are asleep on the rug under the quilt, and the princess’s chair is empty, her shawl over its arm. The littlest, in her nightgown, stands on tiptoe at Boots’s ear; Boots has one green eye open and a tiny smile. The prince watches from his chair, one eyebrow up, with the robin on its back. Tap the littlest, or Boots: “psst…”, a tiny “?” floats up, and Boots’s eye shuts, then opens again with his smile. Beside it, the smallest link: the golden chain one last time, “the king”, “the prince”, “a wise neighbour”, “a farmer”, “a child”, and at the bottom “a child asking a cat”, with a question going up one link and an answer coming down another. Under it: “Anyone can ask, and anyone might know.”' },
-  // page 17
+  // page 18
   { text: 'And that is the story of how a boy became a prince.', theme: 'winter', margin: 'curl', art: p7Page8, vig: p7Vig8, robin: [348, 690, 1.3, false],
     taps: { glow78: tapGlow78, chimney78: tapChimney78, flake78: tapFlake78 },
     note: 'The manor on a snowy night, laid out like Part One’s first picture, under the same stars and moon. The mountain behind is a forest of firs under snow; smoke curls from the chimney and the lamps are lit. A trodden path runs to the door with boot prints and a cat’s paw prints in it, and the robin sits low on the left, on the snowy garden wall. Tap the window: it glows brighter. Tap the chimney: “puff! puff!”. Tap the big snowflake: it drifts down, turning, and fades. Beside it, the whole journey: the kingdom on one map, its stops numbered in order, 1 “farm”, 2 “forest”, 3 “river”, 4 “grain store”, 5 “palace”, 6 “bridge”, 7 “old house” and 8 “mountain”, with a compass and a key: “his road” in boot prints and “Boots’s trails” in paw prints. Under it: “Follow the numbers from the farm to the mountain.”' },

@@ -102,7 +102,7 @@ const PAGES = [
   // page 21
   { text: '“Soon everyone used coins. A coin is a favour saved for later: help today, and tomorrow spend it on bread or a tool.”', theme: 'market', margin: 'chalk2', art: p5Page11, vig: p5Vig11,
     taps: { hammer11: tapHammer11, loaf11: tapLoaf11, coin11: tapCoin11 },
-    note: 'Three little scenes split by trees, the way old tapestries tell a story: a woman mends the farmer’s fence and gets a coin, she spends it at the baker’s on a loaf, and the baker spends it at the smith’s stall on a new spade. Far off, a market where everyone is using coins. Beside it, a favour turning into a coin and back into bread or a tool, and on round again; the coin is drawn like the boy’s silver coin in Part One, page 17.' },
+    note: 'Three little scenes split by trees, the way old tapestries tell a story: a woman mends the farmer’s fence and gets a coin, she spends it at the baker’s on a loaf, and the baker spends it at the smith’s stall on a new spade. Far off, a market where everyone is using coins. Beside it, a favour turning into a coin and back into bread or a tool, and on round again; the coin is drawn like the boy’s silver coin in Part One, page 21.' },
   // page 22 (new, 30 December 2026)
   { text: '“One raider saved a coin every week while he was young and strong. And when he was old, and his back was sore, he had bread on his table and a fire in his hearth.”', theme: 'hearth', margin: 'chalk2', art: pOldRaider5, vig: vOldRaider5, robin: ROBIN_OldRaider5,
     taps: TAPS_OldRaider5, note: NOTE_OldRaider5 },

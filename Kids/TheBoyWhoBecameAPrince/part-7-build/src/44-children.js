@@ -1,8 +1,8 @@
 /* =====================================================================
-   PART SEVEN, PAGES 12 AND 15: THE CHILDREN, OUT AND IN
+   PART SEVEN, PAGES 12 AND 16: THE CHILDREN, OUT AND IN
    Page 12: a spring morning outside the manor workshop, mending a toy
    cart with their father, planting, and asking why. (With their mother,
-   on page 13, they bake.) Page 15: the long room of page 14 (hearthRoom7),
+   on page 14, they bake.) Page 16: the long room of page 15 (hearthRoom7),
    seen from a step to the right, so that the door to the kitchen shows.
    ===================================================================== */
 
@@ -216,9 +216,9 @@ const ROBIN_Morning7 = [312, 206, .95, false];
 const TAPS_Morning7 = { cartMorning7: tapCartMorning7, wormMorning7: tapWormMorning7, digMorning7: tapDigMorning7, bookMorning7: tapBookMorning7 };
 const NOTE_Morning7 = 'A bright spring morning by the manor workshop, its wide door open on a bench and tools and a gold cog over it, with the robin on its roof; across the lawn are the manor, flying the green flag, and the mountain, thick with trees. The prince kneels in his shirtsleeves, holding up a wheel that has come off the children’s green clockwork cart. The eldest looks something up in the big book, the middle princess is up to her knees in a hole, planting a young rowan, and the littlest holds up a fat pink worm. Boots sits washing, right in the cart’s way. Tap the wheel, the cart or the prince: the wheel flies onto its axle, “clunk!”, the cart sits up level, “click!”, and off it goes, “whirr!”, and scoops up Boots, “mrrow?!”; tap again and it all goes back. Tap the middle princess: “why do trees have toes?”. Tap the littlest: the worm wriggles, “why is it wiggly?”. Tap the eldest: a page turns, “here it is!”. Beside it, why wheels squeak: the wheel and its axle seen through a magnifying glass, “dry” (“it catches and slips: squeak!”) and “with grease” (“it slides: quiet”). Under it: “Rough wood shakes as it rubs, and the shaking is the squeak. Grease keeps the two apart.”';
 
-/* ---------- page 15: the long room, a step to the right ---------- */
+/* ---------- page 16: the long room, a step to the right ---------- */
 
-const PAN_OneMore7 = 340;   // how far to the right of page 14's view we stand
+const PAN_OneMore7 = 340;   // how far to the right of page 15's view we stand
 const DOOR_OneMore7 = { x0: 1246, x1: 1424, top: 262, floor: 566 };
 // More of the long room, past the hearth: the same paper, panelling and
 // boards (longRoom draws them only as far as 1200), and the door to the
@@ -302,7 +302,7 @@ const P_OneMore7 = { chair: [300, 794, 1.04], middle: [528, 774, 1.08], boots: [
 // time for one more."
 function pOneMore7() {
   const P = P_OneMore7, pan = svg => g(`translate(${-PAN_OneMore7},0)`, svg);
-  // the room as on page 14, and the rest of it
+  // the room as on page 15, and the rest of it
   let s = pan(hearthRoom7() + night7(kitchenDoorOneMore7(), .62) + kitchenGlowOneMore7());
   s += `<g data-tap="fireOneMore7" data-px="690" data-py="470">${pan(hearthBlaze7(false).replace(/arch7B/g, 'archOneMore7'))}</g>`;
   s += pan(g('translate(700,706)', hearthRug7(760)));
@@ -349,8 +349,8 @@ function tapFireOneMore7(c) {
   c.sparks(690, 430, 14, ['#f3d34a', '#fff3c0', '#e6bd55'], 140);
 }
 
-/* ---------- beside page 15: how warmth travels ---------- */
-// Beside page 15: the three ways warmth gets from a hot thing to you.
+/* ---------- beside page 16: how warmth travels ---------- */
+// Beside page 16: the three ways warmth gets from a hot thing to you.
 // Touching: a bun in two cold hands. Rising: warm air and steam going up
 // off it to a cold nose. Shining: the fire's glow, straight across a room.
 function vOneMore7() {

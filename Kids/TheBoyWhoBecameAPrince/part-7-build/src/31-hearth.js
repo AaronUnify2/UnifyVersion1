@@ -2,7 +2,7 @@
    PART SEVEN, PAGES 6 AND 7: THE LONG ROOM ON A WINTER NIGHT
    Part Four's long room (borrowed/part-4.js), lived in at last: the fire
    lit, the old lord's portrait hanging straight, a bookcase, two armchairs
-   and a rug. Page 14 is the evening, by firelight; page 16 is later, the
+   and a rug. Page 15 is the evening, by firelight; page 17 is later, the
    fire low and the moon in the tall window.
    ===================================================================== */
 
@@ -19,7 +19,7 @@ function night7(svg, k = 1) {
 
 // Out of the tall window on a winter night: the mountain behind the house,
 // thick with the forest planted in Part Six (mountain6 at its forest
-// stage, snowed on, as on page 17), snow on the ground. o.moon: a full
+// stage, snowed on, as on page 18), snow on the ground. o.moon: a full
 // moon (the same shape seen from anywhere on Earth) and stars; otherwise
 // snow falling. In the picture's own coordinates, for longRoom's o.view.
 function nightView7(o = {}) {
@@ -120,7 +120,7 @@ function candleTable7() {
 
 // The room for both pages: Part Four's long room at night, its portrait
 // straight, the cold hearth lit, a bookcase where the old lord's unread
-// pile stood, and a rug before the fire. o.low: page 16's low fire and
+// pile stood, and a rug before the fire. o.low: page 17's low fire and
 // moonlit window.
 function hearthRoom7(o = {}) {
   let s = night7(longRoom({ light: 'clear', noTable: true, noBooks: true, swing: 0, view: '<!--VIEW7-->' }), .62);
@@ -129,7 +129,7 @@ function hearthRoom7(o = {}) {
   return s;
 }
 // The dark gathered round the edges of the room, and the warm light by the
-// fire (and, on page 16, the cool moonlight from the window).
+// fire (and, on page 17, the cool moonlight from the window).
 function roomLight7(id, low) {
   let s = `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${low ? 820 : 760}" cy="560" r="${low ? 700 : 780}"><stop offset="0" stop-color="#120f30" stop-opacity="${low ? .2 : .04}"/><stop offset=".5" stop-color="#120f30" stop-opacity="${low ? .42 : .22}"/><stop offset="1" stop-color="#120f30" stop-opacity="${low ? .7 : .55}"/></radialGradient>`;
   s += rct(-10, -10, 1220, 820, `url(#${id})`, 0, 'none');
@@ -183,7 +183,7 @@ function readingChair76(C, alone) {
   let s = g('scale(1.36,.98)', armchair('back'));
   const listen = side => ({ eyes: 'open', look: side, lookDown: true, mouth: 'smile' });
   if (alone) {
-    // page 16: the prince on his own, the big book shut on his knees,
+    // page 17: the prince on his own, the big book shut on his knees,
     // watching the littlest with a knowing smile
     const sp = PRINCE_HOME7, H = sp.H, r = sp.headR, headCY = -H + r * 1.15, waistY = headCY + r * .92 + H * .03 + H * sp.torso;
     const shut = g(`translate(0,${f(waistY - 20)})`, rct(-46, -16, 92, 16, '#2b4a8b', 2.2, INK, { rx: 2 }) + rct(-42, -4, 84, 6, '#f4ecd6', 1.2, SEPIA) + rct(-14, -13, 28, 5, GOLD, 1, SEPIA));
@@ -248,7 +248,7 @@ function mouseDream76() {
   return s;
 }
 
-// Where things are on page 14 (feet, and how big).
+// Where things are on page 15 (feet, and how big).
 const P7_CHAIR76 = { x: 640, y: 794, k: 1.04 };
 const P7_HERS76 = { x: 214, y: 772, k: .86 };
 const P7_TABLE76 = { x: 404, y: 760, k: 1 };

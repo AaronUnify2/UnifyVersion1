@@ -69,7 +69,7 @@ function p6Vig12() {
 }
 
 /* ---------- page 20: How Turkeys Help Young Trees ---------- */
-// Part Three's own diagram from its page 9, because the story says "just as
+// Part Three's own diagram from its page 10, because the story says "just as
 // they had on the sawmill land": the same three panels (they eat the bugs,
 // they scratch out weeds, what they leave feeds the trees). Two changes:
 // its labels go up from 22 to 24, like every other second picture in this

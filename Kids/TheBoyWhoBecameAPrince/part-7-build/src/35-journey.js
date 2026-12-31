@@ -90,7 +90,7 @@ function stopNo7(x, y, n) {
   return circ(x, y, 13, '#9e2b2f', 1.8, SEPIA) + `<text x="${f(x)}" y="${f(y + 7.5)}" text-anchor="middle" font-family="${HAND}" font-size="21" font-weight="bold" fill="#fbf6ea">${n}</text>`;
 }
 
-// Beside page 17: "The Whole Journey". Follow the numbers from the farm to
+// Beside page 18: "The Whole Journey". Follow the numbers from the farm to
 // the mountain.
 function p7Vig8() {
   let s = vigSheet('The Whole Journey', 708, 30);
