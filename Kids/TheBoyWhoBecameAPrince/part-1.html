@@ -243,15 +243,17 @@
   @keyframes belt { to { stroke-dashoffset: var(--dash); } }
   /* a clock that ticks once for every swing of its pendulum */
   .swing.sec { animation-duration: 1s; animation-direction: alternate-reverse; }
-  .pend { transform-box: view-box; animation: pend 1s ease-in-out infinite alternate; }
-  @keyframes pend { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } }
+  /* page 3, the clock: a swing each way every two seconds. The wheel slips
+     round half a tooth while neither hook is in its way; still, it waits on
+     the left hook, at "tick". */
+  .clockrock1 { transform: rotate(-9deg); animation: clockrock1 2s ease-in-out infinite; }
+  @keyframes clockrock1 { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+  .clockwheel1 { animation: clockwheel1 4s linear infinite; }
+  @keyframes clockwheel1 { 0%, 11.6% { transform: rotate(0deg); } 13.4%, 36.6% { transform: rotate(15deg); } 38.4%, 61.6% { transform: rotate(30deg); } 63.4%, 86.6% { transform: rotate(45deg); } 88.4%, 100% { transform: rotate(60deg); } }
+  .clocktick1 { animation: clocktick1 2s linear infinite; }
+  .clocktock1 { animation: clocktick1 2s linear -1s infinite; }
+  @keyframes clocktick1 { 0%, 14% { opacity: 1; } 25%, 75.5% { opacity: .22; } 77%, 100% { opacity: 1; } }
   .tickhand { transform-box: fill-box; transform-origin: 50% 88%; animation: spin 60s steps(60) infinite; }
-  .tickwheel { transform-box: fill-box; transform-origin: center; animation: spin 30s steps(30) infinite; }
-  /* tick and tock take turns to stand out, but both can always be read */
-  .tick { animation: tickOn 2s linear infinite; }
-  .tock { animation: tockOn 2s linear infinite; }
-  @keyframes tickOn { 0%, 12% { opacity: 1; } 30%, 88% { opacity: .5; } 100% { opacity: 1; } }
-  @keyframes tockOn { 0%, 38% { opacity: .5; } 50%, 62% { opacity: 1; } 80%, 100% { opacity: .5; } }
   /* counting turns: gold lights that come on one after another, over
      numbers that are always there to read */
   .count { animation: 9s linear infinite; }
@@ -1038,7 +1040,7 @@
   @media (prefers-reduced-motion: reduce) {
     .page.turn-away, .page.turn-in, .page .shade { animation: none !important; }
     .spin, .fall, .drift, .bob, .twinkle, .flicker, .swing, .flap, .creak, .flow, .belt,
-    .tickhand, .tickwheel, .tick, .tock, .pend, .count, .stepround, .vmark, .hintspark > *,
+    .tickhand, .clockrock1, .clockwheel1, .clocktick1, .clocktock1, .count, .stepround, .vmark, .hintspark > *,
     .glowpulse, .cogglow, .coopplan, .eaten, .turnover, .seq4, .seq5, .glowstar, .vane, .blinklid { animation: none !important; }
     .puff, .leaf, .dust { animation: none !important; opacity: 0; }
     .lift, .liftonly, .gate, .fit { transition: none !important; }
@@ -6271,17 +6273,6 @@ function vigP8() {
 }
 
 // The tick-tock heart of a clock: an escape wheel with slanted teeth.
-function escapeWheel(R, n) {
-  let d = '';
-  for (let i = 0; i < n; i++) {
-    const a = i / n * Math.PI * 2, b = (i + .3) / n * Math.PI * 2, e = (i + 1) / n * Math.PI * 2, m = a + (e - a) * .72;
-    d += `${i ? 'L' : 'M'}${f(Math.cos(a) * R * .8)} ${f(Math.sin(a) * R * .8)} L${f(Math.cos(b) * R)} ${f(Math.sin(b) * R)} Q${f(Math.cos(m) * R * .88)} ${f(Math.sin(m) * R * .88)} ${f(Math.cos(e) * R * .8)} ${f(Math.sin(e) * R * .8)} `;
-  }
-  let s = circ(0, 0, R * 1.03, 'none', 0, 'none') + pth(d + 'Z', '#e8c977', 1.8, SEPIA);
-  s += circ(0, 0, R * .66, 'none', 1.4, SEPIA) + hatchFill(arcBand(R * .66, R * .8, -.6, 2.5), 'hatch', .6);
-  for (let i = 0; i < 5; i++) s += g(`rotate(${i * 72 + 10})`, rct(R * .12, -4, R * .56, 8, '#e8c977', 1.4, SEPIA));
-  return s + circ(0, 0, R * .14, '#c9a64a', 1.6, SEPIA) + peg(0, 0, 3);
-}
 
 // Page 21, beside the words: the dividers step round the circle, marking out
 // ten teeth all alike. All ten teeth are always drawn, so the still picture
@@ -7843,39 +7834,63 @@ function dv1Flowers() {
 
 /* ---------- page 3: how the clock ticketh ---------- */
 
-// Page 3, beside the words: inside the clock. The pendulum and the anchor
-// are one piece, rocking on the same pin. Each swing (one second) the anchor
-// lets the wheel go round by one step, and the clock says tick, or tock.
-// The pendulum hangs behind the wheel; the anchor sits in front of it.
+// Page 3, beside the words: inside the clock, and what makes the sound. The
+// pendulum and the anchor are one piece, rocking on the same pin. The clock's
+// weight is always trying to turn the wheel; a hook drops in front of a tooth
+// and stops it, tick! The pendulum swings, that hook lifts out, the wheel
+// slips round half a tooth, and the other hook stops it: tock!
+// The sizes are worked out so that the hooks slide straight in and out of the
+// gaps, never over a tooth. Angles are in degrees, clockwise from the right.
+const CLOCK1 = { cx: 300, cy: 266, R: 92, teeth: 12, hook: 52.5, swing: 9 };
+function clockWheel1() {
+  const { R, teeth } = CLOCK1, at = (deg, r) => `${f(Math.cos(deg * Math.PI / 180) * r)} ${f(Math.sin(deg * Math.PI / 180) * r)}`;
+  // each tooth: a steep front, then a slope down behind it. The first one is
+  // just touching the left hook.
+  const first = -90 - CLOCK1.hook - 4.6;
+  let d = '';
+  for (let i = 0; i < teeth; i++) {
+    const a = first + i * 360 / teeth;
+    d += `${i ? 'L' : 'M'}${at(a - 16, R * .76)} L${at(a, R)} L${at(a + 1, R * .76)} A${f(R * .76)} ${f(R * .76)} 0 0 1 ${at(a + 14, R * .76)} `;
+  }
+  // (the middle is cut out, so the pendulum shows behind the spokes)
+  const q = f(R * .56);
+  let s = pth(d + `Z M${q} 0 A${q} ${q} 0 1 0 -${q} 0 A${q} ${q} 0 1 0 ${q} 0Z`, '#e8c977', 2.2, SEPIA, { 'fill-rule': 'evenodd' });
+  for (let i = 0; i < 6; i++) s += g(`rotate(${i * 60})`, rct(R * .1, -4.5, R * .47, 9, '#e8c977', 1.6, SEPIA));
+  return s + circ(0, 0, R * .17, '#c9a64a', 1.8, SEPIA) + peg(0, 0, 3.4);
+}
 function dv1Clock() {
   let s = vigSheet('How the Clock ticketh', 33);
-  const cx = 300, cy = 262, R = 78, px = 300, py = 120;
-  const rock = inner => `<g class="pend" style="transform-origin:${px}px ${py}px">${inner}</g>`;
-  // the path of the bob, and the note that one swing takes one second
-  const bobY = 412, L = bobY - py, A = 9 * Math.PI / 180;
-  const ax = px - Math.sin(A) * L, ay = py + Math.cos(A) * L, bx = px + Math.sin(A) * L;
-  s += pth(`M${f(ax)} ${f(ay)} A${L} ${L} 0 0 0 ${f(bx)} ${f(ay)}`, 'none', 1.6, SEPIA, { 'stroke-dasharray': '4 6', opacity: .7 });
-  s += arrowHead(ax - 2, ay - 1, Math.PI * .96, 10, 1.8) + arrowHead(bx + 2, ay - 1, Math.PI * .04, 10, 1.8);
+  const { cx, cy, R, hook, swing } = CLOCK1, rad = Math.PI / 180;
+  // the pin is where each hook's path runs straight towards the wheel's middle
+  const px = cx, py = cy - R / Math.cos(hook * rad), bobY = 412, L = bobY - py;
+  const rock = inner => `<g transform="translate(${px},${f(py)})"><g class="clockrock1">${inner}</g></g>`;
+  // the path of the pendulum's bob
+  const A = (swing + 6.5) * rad, ax = Math.sin(A) * L, ay = py + Math.cos(A) * L;
+  s += pth(`M${f(px - ax)} ${f(ay)} A${f(L)} ${f(L)} 0 0 0 ${f(px + ax)} ${f(ay)}`, 'none', 1.8, SEPIA, { 'stroke-dasharray': '4 6', opacity: .7 });
+  s += arrowHead(px - ax, ay, Math.PI + A, 10, 2) + arrowHead(px + ax, ay, -A, 10, 2);
   // the pendulum, behind the wheel
-  s += rock(ln(px, py, px, bobY - 26, SEPIA, 4) + ln(px, py, px, bobY - 26, '#c9a64a', 1.6) + circ(px, bobY, 26, GOLD, 2, SEPIA) + hatchFill(halfDisc(px, bobY, 26), 'hatch', .5));
-  // the escape wheel, which the clock's weight is always trying to turn
-  s += dashCircle(cx, cy, R + 14) + arcArrow(cx, cy, R + 14, 15, 70, 2);
-  s += g(`translate(${cx},${cy})`, `<g class="tickwheel">${escapeWheel(R, 15)}</g>`);
-  // the anchor: two arms with steel hooks that dip in between the teeth in turn
-  const hook = (x, y, dir) => pth(`M${x - dir * 10} ${y - 16} L${x + dir * 8} ${y + 12} L${x - dir * 8} ${y + 6}Z`, '#8a96a0', 1.6, SEPIA);
-  let a = limb(`M${px} ${py} Q${px - 34} ${py + 34} ${px - 54} ${cy - 64}`, 9, '#c9a64a') + limb(`M${px} ${py} Q${px + 34} ${py + 34} ${px + 54} ${cy - 64}`, 9, '#c9a64a');
-  a += hook(px - 54, cy - 62, 1) + hook(px + 54, cy - 62, -1);
-  s += rock(a);
-  s += circ(px, py, 9, '#c9b48a', 2, SEPIA) + peg(px, py, 2.8);
-  // labels, outside the moving parts
-  s += note(112, 150, 'anchor', 24, 'middle') + pth(`M140 158 Q190 176 ${px - 44} ${py + 50}`, 'none', 1.3, SEPIA, { 'stroke-dasharray': '3 4' });
-  s += note(498, 236, 'wheel', 24, 'middle') + pth(`M470 244 Q430 256 ${cx + R + 4} ${cy}`, 'none', 1.3, SEPIA, { 'stroke-dasharray': '3 4' });
-  s += note(118, 330, 'pendulum', 24, 'middle') + pth(`M160 340 Q230 356 ${px - 6} 372`, 'none', 1.3, SEPIA, { 'stroke-dasharray': '3 4' });
-  // what the anchor does, so the still picture explains the tick
-  s += note(474, 112, 'each swing,', 24, 'middle') + note(474, 138, 'the wheel moves', 24, 'middle') + note(474, 164, 'one step', 24, 'middle');
-  s += pth(`M430 172 Q400 186 ${px + 62} ${cy - 66}`, 'none', 1.3, SEPIA, { 'stroke-dasharray': '3 4' });
-  s += `<g class="tick">${note(104, 420, 'tick', 46, 'middle')}</g><g class="tock">${note(496, 420, 'tock', 46, 'middle')}</g>`;
-  s += note(300, 470, 'one swing of the pendulum is one second', 24, 'middle');
+  s += rock(ln(0, 0, 0, L - 20, SEPIA, 6) + ln(0, 0, 0, L - 20, '#c9a64a', 2.6) + circ(0, L, 24, GOLD, 2.2, SEPIA));
+  s += g(`translate(${cx},${cy})`, `<g class="clockwheel1">${clockWheel1()}</g>`);
+  // the anchor: two arms, each with a steel hook that points at the wheel
+  let arms = '', hooks = '';
+  for (const k of [-1, 1]) {
+    // along the hook, r from the wheel's middle; w to either side of it
+    const pt = (r, w) => { const a = (-90 + k * hook) * rad, x = Math.cos(a), y = Math.sin(a); return [cx - px + x * r - k * y * w, cy - py + y * r + k * x * w]; };
+    const P = (r, w) => pt(r, w).map(f).join(' '), end = pt(R + 32, 0);
+    hooks += pth(`M${P(R + 30, -7)} L${P(R + 4, -7)} L${P(R + 4, 7)} L${P(R + 30, 7)}Z`, '#9aa6b0', 2, SEPIA);
+    arms += limb(`M0 0 Q${f(end[0] * .72)} ${f(end[1] * .12)} ${f(end[0])} ${f(end[1])}`, 13, '#c9a64a');
+  }
+  s += rock(hooks + arms + circ(0, 0, 12, '#c9a64a', 2, SEPIA)) + circ(px, py, 5, '#6b4a2e', 1.6, SEPIA);
+  // the sound, on the side where a hook has just caught a tooth
+  const spark = k => [[-26, 20], [-4, 26], [18, 24]].map(([d, len]) => { const a = (-90 + k * (hook + 27 + d * .42)) * rad, r = R + 12; return ln(cx + Math.cos(a) * r, cy + Math.sin(a) * r, cx + Math.cos(a) * (r + len * .6), cy + Math.sin(a) * (r + len * .6), '#c2571f', 3); }).join('');
+  s += `<g class="clocktick1">${note(104, 208, 'tick!', 50, 'middle')}${spark(-1)}</g><g class="clocktock1">${note(498, 208, 'tock!', 50, 'middle')}${spark(1)}</g>`;
+  // the parts
+  const lead = d => pth(d, 'none', 1.4, SEPIA, { 'stroke-dasharray': '3 4' });
+  s += note(128, 122, 'anchor', 26, 'middle') + lead(`M170 118 Q192 112 ${px - 88} 122`);
+  s += note(492, 304, 'wheel', 26, 'middle') + lead(`M456 298 Q430 292 ${cx + R + 6} 286`);
+  s += note(112, 372, 'pendulum', 26, 'middle') + lead(`M166 368 Q196 366 ${px - 72} 372`);
+  s += note(482, 392, 'one swing,', 26, 'middle') + note(482, 420, 'one second', 26, 'middle');
+  s += note(300, 468, 'One hook catches a tooth: tick! Then the other: tock!', 24, 'middle');
   return s;
 }
 
