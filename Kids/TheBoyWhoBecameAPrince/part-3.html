@@ -21391,6 +21391,209 @@ function dv3BridgeLoad() {
   return s;
 }
 
+/* ---------- page 34, close on the bridge ---------- */
+
+// Plays a little scene from one clock. draw(s) is called on every frame with
+// the seconds gone by, for secs seconds; then draw(null) puts the picture
+// back just as it was. While a scene plays, another tap does nothing (it
+// gives back false). With reduced motion nothing moves: the picture changes
+// to the moment `hold` for a while, and then back. (Pages 34 to 40 use it.)
+function playN34(c, secs, hold, draw) {
+  const el = c.svg;
+  if (el.busyN34) return false;
+  el.busyN34 = true;
+  const stop = () => { draw(null); el.busyN34 = false; };
+  if (reduceMotion.matches) { draw(hold); setTimeout(stop, 2800); return true; }
+  const t0 = performance.now();
+  const step = now => {
+    if (!el.isConnected) return;
+    const s = Math.max(0, (now - t0) / 1000);
+    if (s >= secs) { stop(); return; }
+    draw(s);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  return true;
+}
+// How far s has got from a to b: 0 before a, 1 after b, smooth between.
+function easeN34(a, b, s) {
+  const t = clamp((s - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+// The named pieces of a picture (data-part), and showing one or not.
+function partsN34(svg) {
+  const P = {};
+  svg.querySelectorAll('[data-part]').forEach(el => { P[el.dataset.part] = el; });
+  return P;
+}
+function showN34(el, on) { el.setAttribute('display', on ? 'inline' : 'none'); }
+
+// Page 34: “At the bridge to the northern lands, two robbers blocked the
+// way.” We stand on the bridge itself, just behind the young man's shoulder,
+// and the two robbers fill the way across, arms folded, the bare mountain
+// behind them. Tap: “HALT!”; then a long loud GRRRROWL. It is their tummies:
+// they look down, hands on them, very embarrassed. “…pardon?” asks the young
+// man. (They only steal because they are hungry, as Part Four tells.)
+// The loose plank between them creaks, too.
+const BRIDGE_N34 = { l: 60, r: 1190, near: 800, lf: 420, rf: 800, far: 470, sky: 303 };
+// The left or right edge of the deck where it is y down the picture, and how
+// big things are there (1 where the robbers stand, at y 748).
+function deckEdgeN34(side, y) {
+  const B = BRIDGE_N34, t = (B.near - y) / (B.near - B.far);
+  return side < 0 ? B.l + (B.lf - B.l) * t : B.r + (B.rf - B.r) * t;
+}
+function deckSizeN34(y) { return (y - BRIDGE_N34.sky) / (748 - BRIDGE_N34.sky); }
+// The bridge from on top of it: planks across, going away from us, and a
+// rail of posts either side.
+function bridgeOnN34() {
+  const B = BRIDGE_N34, r = rng(3434);
+  let s = pth(`M${B.l - 12} 812 L${B.lf} ${B.far} L${B.rf} ${B.far} L${B.r + 12} 812Z`, '#a87a4a', 3);
+  // the planks, each a little deeper than the one beyond it, in turns
+  // lighter and darker
+  let y = B.far, n = 0;
+  while (y < 812) {
+    const y2 = y + 52 * Math.pow(deckSizeN34(y), 1.5);
+    s += pth(`M${f(deckEdgeN34(-1, y))} ${f(y)} L${f(deckEdgeN34(1, y))} ${f(y)} L${f(deckEdgeN34(1, y2) + r() * 6)} ${f(y2)} L${f(deckEdgeN34(-1, y2) - r() * 6)} ${f(y2)}Z`, ['#b08250', '#a5764a', '#b98b58'][n % 3], 1.4 + deckSizeN34(y), SEPIA);
+    // grain, and a nail at each end
+    const ym = (y + y2) / 2, xl = deckEdgeN34(-1, ym), xr = deckEdgeN34(1, ym), k = deckSizeN34(ym);
+    for (let i = 0; i < 3; i++) {
+      const x = xl + (.12 + .3 * i + r() * .12) * (xr - xl);
+      s += pth(`M${f(x)} ${f(ym + (r() - .5) * 8 * k)} q${f(40 * k)} ${f(-5 * k)} ${f(90 * k)} 0`, 'none', 1.6 * k, '#7a5630', { opacity: .6 });
+    }
+    for (const x of [xl + 26 * k, xr - 26 * k]) s += ell(x, ym, 4 * k, 2.6 * k, '#4a4a50', .8, INK);
+    y = y2; n++;
+  }
+  return s;
+}
+// One side's posts and its two rails, farthest first.
+function bridgeRailN34(side) {
+  const ys = [470, 496, 536, 598, 690, 830];
+  const top = y => [deckEdgeN34(side, y), y - 168 * deckSizeN34(y)], mid = y => [deckEdgeN34(side, y), y - 88 * deckSizeN34(y)];
+  let s = '';
+  const bar = (a, b, w) => { const d = `M${pt(a)} L${pt(b)}`; return pth(d, 'none', w + 4, INK) + pth(d, 'none', w, '#b0844f'); };
+  ys.forEach((y, i) => {
+    const k = deckSizeN34(y), [x] = top(y);
+    if (i) s += bar(mid(ys[i - 1]), mid(y), 11 * k) + bar(top(ys[i - 1]), top(y), 13 * k);
+    s += timber(x - 11 * k, y - 178 * k, 22 * k, 180 * k, '#8a6038');
+  });
+  return s;
+}
+// The young man from behind, to just below his waist (the picture's edge
+// hides the rest): his tousled hair, his ears, his waistcoat with its strap
+// and buckle, and his shirt sleeves.
+function youngManBackN34() {
+  const sp = BOY_OLDER, H = sp.H, r = sp.headR, cy = -H + r * 1.15, neckY = cy + r * .92, shY = neckY + H * .03;
+  const shW = H * .14, waistY = shY + H * sp.torso, tw = shW * .8 * 1.08, armW = H * .06;
+  let s = '';
+  // breeches, just showing
+  s += pth(`M${f(-tw)} ${f(waistY)} L${f(-tw * 1.05)} ${f(waistY + 60)} L${f(tw * 1.05)} ${f(waistY + 60)} L${f(tw)} ${f(waistY)}Z`, sp.pants, 2.5);
+  s += rct(-r * .32, neckY - r * .3, r * .64, shY - neckY + r * .4, sp.skin, 2.5);
+  s += pth(`M${f(-shW)} ${f(shY + H * .02)} Q${f(-shW)} ${f(shY - H * .012)} ${f(-shW * .7)} ${f(shY - H * .012)} L${f(shW * .7)} ${f(shY - H * .012)} Q${f(shW)} ${f(shY - H * .012)} ${f(shW)} ${f(shY + H * .02)} L${f(tw)} ${f(waistY + H * .03)} Q0 ${f(waistY + H * .045)} ${f(-tw)} ${f(waistY + H * .03)}Z`, sp.vest, 2.5);
+  // the collar of his shirt, the seam, and the strap that pulls it in
+  s += pth(`M${f(-shW * .42)} ${f(shY - H * .014)} Q0 ${f(shY + H * .022)} ${f(shW * .42)} ${f(shY - H * .014)} L${f(shW * .34)} ${f(shY - H * .034)} Q0 ${f(shY - H * .004)} ${f(-shW * .34)} ${f(shY - H * .034)}Z`, sp.shirt, 2);
+  s += ln(0, shY + H * .02, 0, waistY + H * .03, '#3a5f2a', 1.4);
+  s += pth(`M${f(-tw * .9)} ${f(waistY - H * .035)} L${f(tw * .9)} ${f(waistY - H * .035)}`, 'none', 5, '#3a5f2a') + rct(-5, waistY - H * .035 - 4.5, 10, 9, 'none', 2, '#d8b24a', { rx: 1.5 });
+  // his arms, a little out from his sides
+  for (const side of [-1, 1]) {
+    const sx = side * shW * .86, sy = shY + H * .03;
+    s += limb(`M${f(sx)} ${f(sy)} L${f(sx + side * H * .05)} ${f(sy + H * .15)} L${f(sx + side * H * .035)} ${f(sy + H * .3)}`, armW * 1.1, sp.shirt);
+  }
+  // his head: two ears, and then hair all over the back of it
+  let hd = circ(-r * .98, cy + r * .1, r * .2, sp.skin, 2) + circ(r * .98, cy + r * .1, r * .2, sp.skin, 2);
+  hd += pth(`M${f(-r * .98)} ${f(cy + r * .2)} C${f(-r * 1.24)} ${f(cy - r * .9)} ${f(-r * .42)} ${f(cy - r * 1.38)} ${f(r * .2)} ${f(cy - r * 1.22)} C${f(r * .92)} ${f(cy - r * 1.16)} ${f(r * 1.28)} ${f(cy - r * .5)} ${f(r * .98)} ${f(cy + r * .2)} C${f(r * .98)} ${f(cy + r * .6)} ${f(r * .76)} ${f(cy + r * .84)} ${f(r * .56)} ${f(cy + r * .92)} L${f(r * .4)} ${f(cy + r * .8)} L${f(r * .2)} ${f(cy + r * 1.04)} L${f(0)} ${f(cy + r * .84)} L${f(-r * .22)} ${f(cy + r * 1.04)} L${f(-r * .4)} ${f(cy + r * .8)} L${f(-r * .58)} ${f(cy + r * .92)} C${f(-r * .8)} ${f(cy + r * .8)} ${f(-r * .98)} ${f(cy + r * .6)} ${f(-r * .98)} ${f(cy + r * .2)}Z`, sp.hair, 2.5);
+  // the crown of his hair, and a few locks falling from it
+  const k = '#5a3418';
+  hd += pth(`M${f(r * .1)} ${f(cy - r * .62)} q${f(-r * .34)} ${f(-r * .1)} ${f(-r * .3)} ${f(r * .2)} q${f(r * .1)} ${f(r * .24)} ${f(r * .36)} ${f(r * .1)} M${f(-r * .5)} ${f(cy - r * .3)} q${f(-r * .2)} ${f(r * .4)} ${f(-r * .1)} ${f(r * .8)} M${f(r * .58)} ${f(cy - r * .36)} q${f(r * .2)} ${f(r * .4)} ${f(r * .06)} ${f(r * .84)} M${f(-r * .1)} ${f(cy + r * .1)} q${f(-r * .1)} ${f(r * .3)} ${f(-r * .02)} ${f(r * .5)} M${f(r * .24)} ${f(cy + r * .06)} q${f(r * .08)} ${f(r * .3)} ${f(r * .02)} ${f(r * .52)}`, 'none', 1.5, k);
+  // one lock that will not lie down
+  hd += pth(`M${f(-r * .1)} ${f(cy - r * 1.22)} q${f(r * .02)} ${f(-r * .36)} ${f(r * .34)} ${f(-r * .4)} q${f(-r * .1)} ${f(r * .2)} ${f(r * .08)} ${f(r * .38)}`, sp.hair, 2);
+  return s + hd;
+}
+// A robber on this page, in three moods: 'halt' (arms folded; loud: his mouth
+// open), or looking down with both hands on his tummy, gone red ('tummy'),
+// or peeping sideways at the other one ('peep', look: -1 or 1).
+function robberMoodN34(sp, mood, look) {
+  if (mood === 'fold') return robberFolded(sp, ROBBER_GROWL);
+  if (mood === 'halt') return robberFolded(sp, ROBBER_GROWLING);
+  const faces = {
+    tummy: { eyes: 'down', brows: 'worried', mouth: 'small' },
+    peep: { eyes: 'open', look: look, brows: 'worried', mouth: 'small' }
+  };
+  const r = sp.headR, cy = -sp.H + r * 1.15, tilt = mood === 'tummy' ? look * 7 : look * -3;
+  const blush = [-1, 1].map(k => ell(k * r * .58, cy + r * .26, r * .25, r * .17, '#e0604e', 0, 'none', { opacity: .6 })).join('');
+  return person(sp, { face: faces[mood], tilt, arms: { L: 'hold', R: 'hold' } }) + g(`rotate(${tilt} 0 ${f(cy + r)})`, blush);
+}
+const ROAR_N34 = 'GRRRROWL!';
+function p3PageN34() {
+  const look = FARM_LOOK.autumn;
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none') + cloud(330, 110, 150) + cloud(1080, 170, 110);
+  s += northMountain(760, 452, 1040, 400, CUTTING.later, { wash: true, track: true });
+  // the far bank, with the road going on
+  s += pth('M-10 440 C260 424 480 436 620 430 C860 424 1040 436 1210 426 L1210 810 L-10 810Z', look.ground, 2.5, look.edge);
+  s += pth('M430 474 C520 452 650 450 720 440 C750 436 770 434 790 430 L808 431 C800 440 780 448 770 456 L796 474Z', '#d8c08c', 1.6, '#a8916a');
+  // the muddy creek, down on both sides of the bridge
+  s += pth('M-10 506 C160 496 420 506 620 500 C840 496 1040 508 1210 498 L1210 810 L-10 810Z', '#8a6438', 2.5, '#5a3c22');
+  s += pth('M-10 514 C160 504 420 514 620 508 C840 504 1040 516 1210 506', 'none', 6, 'rgba(240,214,160,.5)');
+  s += mudRipples([[90, 560, 26], [250, 548, 18], [50, 660, 34], [1000, 556, 20], [1130, 590, 28], [1160, 680, 34]]) + mudGloss([[170, 600, 44], [1090, 540, 36]]);
+  s += reeds(36, 520, 90, 341) + reeds(1160, 520, 96, 342) + reeds(300, 508, 60, 343, 1);
+  s += bridgeOnN34() + bridgeRailN34(1) + bridgeRailN34(-1);
+  // the loose plank
+  s += `<g data-tap="creakN34" data-px="690" data-py="690">${pth('M578 766 L828 764 L832 792 L572 794Z', '#2a1a0c', 2)}${g('translate(598,766)', `<g data-part="plank">${pth('M-14 1 L222 -5 L228 17 L-20 24Z', '#c49a62', 3) + pth('M14 9 q40 -6 80 -2 M118 6 q34 -6 70 -3', 'none', 1.8, '#7a5630') + ell(4, 9, 4.4, 3, '#4a4a50', 1)}</g>`)}</g>`;
+  // the two of them, filling the way
+  const K = 1.84, one = (name, sp, x, y, look) => g(`translate(${x},${y}) scale(${K})`,
+    ell(0, -2, sp.H * .2, 8, 'rgba(60,40,20,.28)', 0, 'none') +
+    `<g data-part="${name}">${['fold', 'halt', 'tummy', 'peep'].map(m => `<g data-part="${name}-${m}"${m === 'fold' ? '' : ' display="none"'}>${robberMoodN34(sp, m, look)}</g>`).join('')}</g>`);
+  let gang = one('tall', ROBBER_TALL, 590, 744, 1) + one('short', ROBBER_SHORT, 880, 750, -1);
+  // the noise their tummies make, letter by letter
+  gang += [...ROAR_N34].map((ch, i) => `<g data-part="roar${i}" display="none"><text text-anchor="middle" font-family="${HAND}" font-weight="bold" font-size="96" fill="#9e2b2f" stroke="#fff3d6" stroke-width="16" stroke-linejoin="round" paint-order="stroke">${ch}</text></g>`).join('');
+  s += `<g data-tap="haltN34" data-px="720" data-py="200">${gang}</g>`;
+  // the young man, in front of us
+  s += `<g data-tap="haltN34" data-hint="no" data-px="240" data-py="300">${g('translate(226,1046) scale(2.9)', `<g data-part="man">${youngManBackN34()}</g>`)}</g>`;
+  // (a tap anywhere will do)
+  return `<g data-tap="haltN34" data-hint="no">${s}</g>`;
+}
+function tapHaltN34(c) {
+  const P = partsN34(c.svg), moods = ['fold', 'halt', 'tummy', 'peep'];
+  const mood = (who, m) => moods.forEach(q => showN34(P[`${who}-${q}`], q === m));
+  const played = playN34(c, 6, 2.5, s => {
+    const at = s === null ? 0 : s;
+    // HALT! then the growl (1.1 to 2.9), a look down (2.1), a peep at one
+    // another (3.3), and back to being fierce (4.9)
+    const now = s === null ? 'fold' : at < .85 ? 'halt' : at < 1.9 ? 'fold' : at < 3.3 ? 'tummy' : at < 4.9 ? 'peep' : 'fold';
+    mood('tall', now);
+    mood('short', now === 'tummy' && at < 2.1 ? 'fold' : now);
+    // both of them shake while it growls
+    const roar = s === null ? 0 : easeN34(1.05, 1.5, at) * (1 - easeN34(2.6, 3, at));
+    const shake = (w, k) => `translate(${f(Math.sin(at * w) * 2.2 * roar)},0) scale(${(1 + Math.sin(at * 31 + k) * .012 * roar).toFixed(4)},1)`;
+    P.tall.setAttribute('transform', s === null ? '' : shake(54, 0));
+    P.short.setAttribute('transform', s === null ? '' : shake(60, 2));
+    // the word grows along, letter by letter, and wobbles
+    [...ROAR_N34].forEach((ch, i) => {
+      const el = P['roar' + i], k = easeN34(1.1 + i * .1, 1.35 + i * .1, at) * (1 - easeN34(2.75, 3.05, at));
+      showN34(el, s !== null && k > .02);
+      el.setAttribute('transform', `translate(${462 + i * 62},${f(664 + Math.sin(at * 38 + i * 1.7) * 7 + (i % 2) * 8)}) rotate(${f(Math.sin(at * 30 + i) * 7)}) scale(${(k * (.84 + i * .045)).toFixed(3)})`);
+    });
+    // the young man jumps at the HALT, and leans in to ask
+    const hop = s === null ? 0 : Math.sin(clamp(at / .34, 0, 1) * Math.PI) * 12, lean = s === null ? 0 : easeN34(3.4, 3.7, at) * (1 - easeN34(4.7, 5, at));
+    P.man.setAttribute('transform', `translate(0,${f(-hop)}) rotate(${f(lean * 5)} 0 -100)`);
+    creakN34(P, s === null ? -1 : at - 4.1);
+  });
+  if (!played) return;
+  if (reduceMotion.matches) { c.pop(250, 320, '…pardon?', 44); return; }
+  c.pop(820, 150, 'HALT!', 92);
+  c.later(() => c.pop(250, 320, '…pardon?', 46), 3500);
+  c.later(() => c.pop(706, 720, 'creeeak…', 32), 4150);
+  c.later(() => c.pop(770, 240, '…halt?', 38), 5000);
+}
+// The loose plank, t seconds into a creak: its end lifts, twice, and drops.
+function creakN34(P, t) {
+  const up = t > 0 && t < .9 ? Math.abs(Math.sin(t / .9 * Math.PI * 2)) * 6 : 0;
+  P.plank.setAttribute('transform', `rotate(${f(-up)} -10 20)`);
+}
+function tapCreakN34(c) {
+  const P = partsN34(c.svg);
+  if (playN34(c, 1, 0, s => creakN34(P, s === null ? -1 : s))) c.pop(706, 720, 'creeeak…', 34);
+}
+
 /* ---------- page 33 ---------- */
 
 // Page 33: “‘Give us your coins,’ they growled, ‘or into the mud you go!’”
@@ -21672,6 +21875,95 @@ function dv3Splat() {
   s += note(300, 450, 'A picture every quarter second: he falls', 24, 'middle');
   s += note(300, 476, 'faster and faster. All done in one second!', 24, 'middle');
   return s;
+}
+
+/* ---------- page 36, its second picture, with a tap ---------- */
+
+// Page 36's second picture as before (see dv3Splat), but his path is drawn
+// dot by dot, so that a tap can play it: he goes up, over and down, leaving
+// a picture of himself every quarter of a second, and how far he dropped
+// each time; then SPLAT, and the mud flies out in a ring. (It plays slowed
+// down, so there is time to look.)
+const SPLAT_N36 = { MUD: 392, K: 26, X0: 150, DX: 80 };
+// where he is at moment t (in quarters of a second; 0 is the very top), and
+// which way up he is
+function splatAtN36(t) {
+  const Q = SPLAT_N36;
+  return [Q.X0 + (t + 1) * Q.DX, Q.MUD - 9 * Q.K - 10 + Q.K * t * t];
+}
+function splatTurnN36(t) {
+  return t < 0 ? 80 + t * 65 : t < 1 ? 80 + t * 50 : 130 + (t - 1) * 35;
+}
+const SPLAT_DOTS_N36 = [];
+for (let t = -1.1; t < 2.8; t += .13) SPLAT_DOTS_N36.push(t);
+function splatManN36() {
+  return g('scale(.22) translate(0,118)', person(BOY_OLDER, { arms: { L: 'up', R: 'up' }, face: { eyes: 'wide', brows: 'shock', mouth: 'O' } }));
+}
+function dv3SplatN36() {
+  const MUD = SPLAT_N36.MUD, at = splatAtN36;
+  const part = (name, inner, hidden) => `<g data-part="${name}"${hidden ? ' display="none"' : ''}>${inner}</g>`;
+  let s = rct(36, 80, 528, 350, 'transparent', 0, 'none');
+  // the creek: thick brown mud
+  let top = `M36 ${MUD}`;
+  for (let x = 36; x < 564; x += 44) top += ` q11 -5 22 0 q11 5 22 0`;
+  s += pth(`${top} L564 ${MUD + 32} L36 ${MUD + 32}Z`, '#9a7346', 2, '#6e5236');
+  let rip = '';
+  for (const [x, y] of [[70, MUD + 16], [250, MUD + 20], [340, MUD + 12], [520, MUD + 18]]) rip += `M${x} ${y} q8 -5 16 0 q8 5 16 0`;
+  s += pth(rip, 'none', 2, '#c49c62', { 'stroke-linecap': 'round' });
+  // the bridge he went over: deck, rail and trestle legs
+  const RAIL = at(-1)[1] + 12, DECK = RAIL + 44;
+  for (const x of [72, 160]) s += pth(`M${x - 26} ${MUD + 6} L${x} ${DECK + 8} L${x + 26} ${MUD + 6}`, 'none', 6, INK) + pth(`M${x - 26} ${MUD + 6} L${x} ${DECK + 8} L${x + 26} ${MUD + 6}`, 'none', 3.4, '#8a6038') + timber(x - 6, DECK + 8, 12, MUD - DECK, '#7a5630');
+  s += rct(36, DECK, 170, 12, '#a87a4a', 1.8, SEPIA) + timber(56, RAIL - 4, 10, DECK - RAIL + 4, '#8a6038') + timber(184, RAIL - 4, 10, DECK - RAIL + 4, '#8a6038');
+  s += rct(40, RAIL, 160, 8, '#b0844f', 1.4, SEPIA, { rx: 3 });
+  // his drop each moment, measured on the right: 1, then 3, then 5
+  const RX = 524;
+  for (let t = 0; t <= 3; t++) { const [x, y] = at(t); s += part('level' + t, ln(x + 20, y, RX + 6, y, SEPIA, 1.2, { 'stroke-dasharray': '3 4', opacity: .7 })); }
+  for (let t = 0; t < 3; t++) {
+    const y0 = at(t)[1], y1 = at(t + 1)[1];
+    s += part('drop' + t, ln(RX, y0 + 2, RX, y1 - 2, '#b5452f', 3) + ln(RX - 6, y0 + 2, RX + 6, y0 + 2, '#b5452f', 2.4) + ln(RX - 6, y1 - 2, RX + 6, y1 - 2, '#b5452f', 2.4) + note(RX + 12, (y0 + y1) / 2 + 9, String(2 * t + 1), 26, 'start'));
+  }
+  // his path, dot by dot
+  s += SPLAT_DOTS_N36.map((t, i) => { const [x, y] = at(t); return part('dot' + i, circ(x, y, 2.6, '#b5452f', 0, 'none')); }).join('');
+  // him, once every quarter of a second, and once more to fly along
+  for (let t = -1; t <= 2; t++) { const [x, y] = at(t); s += part('man' + (t + 1), g(`translate(${f(x)},${f(y)}) rotate(${splatTurnN36(t)})`, splatManN36())); }
+  s += part('flyer', splatManN36(), true);
+  // the splash, and the drops that fly out of it in a ring
+  s += g(`translate(${at(3)[0]},${MUD + 4})`, part('splash', mudSplash(0, 0, 84)));
+  for (let i = 0; i < 11; i++) s += part('fleck' + i, circ(0, 0, 4 + (i * 7 % 4), '#8a6438', 1.4, '#4a3018') + circ(-1.4, -1.4, 1.4, 'rgba(255,245,220,.8)', 0, 'none'), true);
+  s += part('up', note(70, at(-1)[1] - 34, 'up…', 26, 'start'));
+  s += part('over', note(at(0)[0] + 36, at(0)[1] - 24, 'over…', 26, 'start'));
+  s += part('down', note(at(2)[0] + 24, at(2)[1] - 34, 'down…', 26, 'start'));
+  s += part('splat', note(at(3)[0] - 50, MUD - 58, 'SPLAT!', 28, 'end'));
+  return vigSheet('How a Splat Happens', 329, 30) + `<g data-tap="flyN36" data-px="300" data-py="200">${s}</g>` +
+    note(300, 450, 'A picture every quarter second: he falls', 24, 'middle') + note(300, 476, 'faster and faster. All done in one second!', 24, 'middle');
+}
+function tapFlyN36(c) {
+  const P = partsN34(c.el), MUD = SPLAT_N36.MUD, [sx] = splatAtN36(3);
+  // four quarters of a second are played over two and a half: t runs from
+  // leaving the rail (-1.2) to the splat (3)
+  const START = .25, PACE = .6, LAND = START + 4.2 * PACE;
+  playN34(c, LAND + 1.5, 9, now => {
+    const s = now === null ? 99 : now, t = -1.2 + (s - START) / PACE, flying = s > START && s < LAND;
+    SPLAT_DOTS_N36.forEach((d, i) => showN34(P['dot' + i], t >= d));
+    for (let i = 0; i < 4; i++) { showN34(P['man' + i], t >= i - 1); showN34(P['level' + i], t >= i); }
+    for (let i = 0; i < 3; i++) showN34(P['drop' + i], t >= i + 1);
+    showN34(P.up, t >= -1);
+    showN34(P.over, t >= 0);
+    showN34(P.down, t >= 1.5);
+    showN34(P.splat, t >= 3);
+    showN34(P.flyer, flying);
+    if (flying) { const [x, y] = splatAtN36(t); P.flyer.setAttribute('transform', `translate(${f(x)},${f(y)}) rotate(${f(splatTurnN36(t))})`); }
+    // the splash jumps up, too big at first
+    const b = s - LAND, k = b < 0 ? 0 : b < .14 ? .3 + b / .14 * 1.1 : 1 + .4 * Math.exp(-(b - .14) * 7) * Math.cos((b - .14) * 14);
+    showN34(P.splash, b >= 0);
+    P.splash.setAttribute('transform', now === null ? '' : `scale(${k.toFixed(3)})`);
+    // the ring of drops: out and up, and down again into the mud
+    for (let i = 0; i < 11; i++) {
+      const a = Math.PI * (1.04 + i / 10 * .92), v = 215 + (i % 3) * 30, x = sx + Math.cos(a) * v * b * .95, y = MUD + Math.sin(a) * v * 1.15 * b + 260 * b * b;
+      showN34(P['fleck' + i], now !== null && b > .02 && y < MUD + 2 && x < 566);
+      if (b > 0 && b < 2) P['fleck' + i].setAttribute('transform', `translate(${f(x)},${f(y)})`);
+    }
+  });
 }
 
 /* ---------- page 35 ---------- */
@@ -22108,6 +22400,269 @@ function dv3WheelTyre() {
   return s;
 }
 
+/* ---------- page 38, from down in the mud ---------- */
+
+// Page 38: “Just then, a grand golden carriage came rumbling up the road.”
+// We are low down by the mud and the end of the bridge, looking back south
+// along the road, and the carriage is coming straight at us: two white
+// horses, the coachman, the king and the princess at the windows, and Boots
+// standing on the roof in his boots, like the captain of a ship. Tap: it is
+// far away and tiny again; the mud trembles, then the planks rattle, then
+// the robbers' knees knock and their hats jump; it grows and grows, and it
+// is here.
+
+// Where the carriage is when it is k big (1 is right here): it comes
+// straight along the road from a point on the skyline.
+const ROAD_N38 = { fx: 486, fy: 404, x: 378, y: 706 };
+function onRoadN38(k) {
+  const R = ROAD_N38;
+  return [R.fx + (R.x - R.fx) * k, R.fy + (R.y - R.fy) * k];
+}
+// One white horse from the front, hooves at y = 0, about 340 to its ears.
+// Its forelegs are drawn on their own (horseLegsN38), because they trot.
+function horseFrontN38() {
+  const W = '#f4efe6', far = '#d9d1c0', M = '#b8a888', RED = '#9e2b2f';
+  let s = '';
+  for (const k of [-1, 1]) s += limb(`M${k * 24} -130 L${k * 21} -24`, 17, far) + rct(k * 21 - 11, -28, 22, 14, '#3a2a1e', 2, INK, { rx: 3 });
+  s += ell(0, -196, 62, 62, far, 2.6);
+  // chest and neck, with the mane falling either side
+  s += pth('M-54 -222 C-70 -176 -58 -116 -36 -108 Q0 -96 36 -108 C58 -116 70 -176 54 -222 Q0 -262 -54 -222Z', W, 2.8);
+  s += pth('M-30 -300 C-48 -280 -52 -250 -46 -222 L-34 -236 L-30 -218 L-20 -240 L20 -240 L30 -218 L34 -236 L46 -222 C52 -250 48 -280 30 -300Z', M, 2.2);
+  s += pth('M-30 -216 C-32 -256 -26 -286 -20 -300 L20 -300 C26 -286 32 -256 30 -216 Q0 -200 -30 -216Z', W, 0, 'none');
+  s += pth('M-20 -140 Q0 -126 20 -140 M0 -150 L0 -118', 'none', 1.8, '#c9bfa8');
+  // the breast strap, with a gold boss in the middle
+  s += pth('M-61 -184 Q0 -152 61 -184', 'none', 15, INK) + pth('M-61 -184 Q0 -152 61 -184', 'none', 10, RED) + circ(0, -168, 11, GOLD, 2);
+  return s;
+}
+// Its head, on its own so that it can toss.
+function horseHeadN38() {
+  const W = '#f4efe6', M = '#b8a888', RED = '#9e2b2f';
+  let s = '';
+  // the red and white plume, and the ears
+  s += pth('M0 -312 C-18 -330 -13 -350 0 -364 C13 -350 18 -330 0 -312Z', RED, 2.2) + pth('M0 -318 C-3 -332 -2 -344 1 -353', 'none', 2, '#e8a8a0');
+  for (const k of [-1, 1]) s += pth(`M${k * 10} -314 C${k * 14} -334 ${k * 22} -344 ${k * 28} -350 C${k * 32} -334 ${k * 30} -318 ${k * 24} -304Z`, W, 2.4) + pth(`M${k * 17} -316 C${k * 20} -328 ${k * 23} -334 ${k * 26} -338 C${k * 27} -328 ${k * 26} -318 ${k * 22} -310Z`, '#e3b9b0', 0, 'none');
+  s += pth('M-26 -310 C-34 -294 -32 -272 -25 -256 C-20 -240 -19 -228 -23 -212 C-25 -190 25 -190 23 -212 C19 -228 20 -240 25 -256 C32 -272 34 -294 26 -310 Q0 -324 -26 -310Z', W, 2.8);
+  s += pth('M-20 -218 C-24 -194 24 -194 20 -218 Q0 -228 -20 -218Z', '#e0d2c4', 0, 'none');
+  // the forelock, the eyes, the nostrils and a small smile
+  s += pth('M-14 -318 C-18 -300 -12 -288 -4 -278 C-2 -286 2 -290 6 -280 C12 -290 16 -302 12 -318 Q0 -324 -14 -318Z', M, 1.8);
+  for (const k of [-1, 1]) s += ell(k * 21, -284, 5.4, 7, INK, 0, 'none') + circ(k * 21 + 1.6, -287, 1.8, '#fff', 0, 'none') + ell(k * 10, -211, 4, 5.4, '#5a3a30', 0, 'none', { transform: `rotate(${k * 18} ${k * 10} -211)` });
+  s += pth('M-12 -201 Q0 -195 12 -201', 'none', 2);
+  // the bridle
+  s += pth('M-29 -298 Q0 -288 29 -298 M-21 -238 Q0 -230 21 -238 M-29 -298 C-30 -272 -24 -254 -21 -238 M29 -298 C30 -272 24 -254 21 -238', 'none', 4.4, RED) + circ(-22, -236, 4, GOLD, 1.4) + circ(22, -236, 4, GOLD, 1.4);
+  return s;
+}
+// The two forelegs. ph: how far round the trot is (0 to 1), or null for
+// standing still: each in turn lifts its knee and its hoof.
+function horseLegsN38(ph) {
+  let s = '';
+  for (const k of [-1, 1]) {
+    const up = ph === null ? 0 : Math.max(0, Math.sin((ph + (k < 0 ? 0 : .5)) * Math.PI * 2));
+    const knee = -66 - 22 * up, hoof = -12 - 44 * up;
+    s += limb(`M${k * 31} -132 L${k * (29 + 3 * up)} ${f(knee)} L${k * (30 - 4 * up)} ${f(hoof)}`, 19, '#f4efe6') + rct(k * (30 - 4 * up) - 13, hoof - 4, 26, 16, '#3a2a1e', 2.2, INK, { rx: 3 });
+  }
+  return s;
+}
+// Boots on the roof, feet apart, one paw on his hip and one up high.
+BOOTS_POSES.captainN38 = {
+  facing: 0, H: [0, -56], S: [0, -104], wh: 25, ws: 19, head: [0, -127, -4],
+  legs: [[[-10, -56], [-18, -33], [-20, -10]], [[10, -56], [18, -33], [20, -10]]],
+  arms: [[[-16, -98], [-36, -82], [-20, -64]], [[16, -98], [36, -116], [42, -146], true]],
+  tail: 'M16 -46 C44 -42 62 -62 58 -88 C56 -104 42 -106 44 -94'
+};
+// The carriage and its horses from the front, standing on y = 0 in the
+// middle: the horses in front, the carriage a little way behind them.
+function teamFrontN38() {
+  const RED = '#9e2b2f', WOOD_ = '#8a6038';
+  let s = ell(0, -6, 250, 26, 'rgba(60,40,20,.25)', 0, 'none');
+  // the back wheels, then the front ones, nearly edge-on to us
+  for (const k of [-1, 1]) {
+    s += ell(k * 206, -168, 20, 112, '#c99a3e', 3) + ell(k * 200, -168, 11, 92, '#4a2e1a', 2);
+    s += ell(k * 182, -138, 21, 92, '#e6b43c', 3) + ell(k * 176, -138, 12, 74, '#5a3a22', 2);
+    for (let i = -2; i < 3; i++) s += ln(k * 176 - 9, -138 + i * 24, k * 176 + 9, -138 + i * 24 + 5, WOOD_, 4);
+    s += rct(k * 182 - 20, -148, 36, 20, WOOD_, 2.4, INK, { rx: 6 }) + circ(k * 196, -138, 8, GOLD, 2);
+  }
+  s += pth('M-170 -138 L170 -138', 'none', 15, INK) + pth('M-170 -138 L170 -138', 'none', 9, WOOD_);
+  for (const k of [-1, 1]) s += pth(`M${k * 150} -146 C${k * 176} -176 ${k * 160} -210 ${k * 130} -216`, 'none', 12, INK) + pth(`M${k * 150} -146 C${k * 176} -176 ${k * 160} -210 ${k * 130} -216`, 'none', 6, '#8a8a92');
+  // the lamps, on their brackets
+  for (const k of [-1, 1]) s += ln(k * 176, -368, k * 212, -368, INK, 6) + rct(k * 212 - 13, -410, 26, 42, '#ffd772', 2.6, INK, { rx: 5 }) + pth(`M${k * 212 - 17} -410 L${k * 212} -428 L${k * 212 + 17} -410Z`, GOLD, 2) + circ(k * 212, -388, 40, 'url(#glowWarm)', 0, 'none', { 'pointer-events': 'none' });
+  // the golden body, trimmed in red
+  s += pth('M-146 -486 C-196 -440 -196 -330 -164 -254 C-152 -214 -128 -196 -104 -192 Q0 -178 104 -192 C128 -196 152 -214 164 -254 C196 -330 196 -440 146 -486Z', '#e6b43c', 3.2);
+  s += pth('M-136 -474 C-180 -432 -180 -334 -151 -262 C-140 -228 -122 -210 -100 -206 Q0 -194 100 -206 C122 -210 140 -228 151 -262 C180 -334 180 -432 136 -474', 'none', 5, RED);
+  s += g('translate(0,-232) scale(2.3)', pth('M-14 0 L-16 -16 L-7 -8 L0 -20 L7 -8 L16 -16 L14 0Z', RED, 1));
+  // the king and the princess, looking out
+  for (const [sp, x, e] of [[PRINCESS, -152, { eyes: 'wide', brows: 'shock', mouth: 'small' }], [KING, 62, { eyes: 'wide', brows: 'shock', mouth: 'small' }]]) s += rct(x, -462, 90, 88, '#cfe3f4', 3, INK, { rx: 8 }) + windowFace(sp, x, -462, 90, 88, e, 25).replace('stroke-width="2"/>', 'stroke-width="4"/>');
+  // the roof, its flags, and the captain
+  for (const k of [-1, 1]) s += ln(k * 142, -500, k * 142, -600, INK, 5) + g(k < 0 ? 'scale(-1,1)' : '', pth('M142 -600 L206 -584 L142 -564Z', RED, 2.4)) + circ(k * 142, -602, 5, GOLD, 1.6);
+  s += rct(-172, -506, 344, 24, GOLD, 3, INK, { rx: 7 }) + ln(-160, -494, 160, -494, '#b8862a', 1.8);
+  s += `<g data-part="boots">${g('translate(0,-506) scale(1.06)', bootsUp('captainN38', { eyes: 'bright' }))}</g>`;
+  // the coachman up on his box, a hand for each pair of reins
+  const sp = GUARD, sc = .9, id = 'cmN38' + (++CW_USES), r = sp.headR, waist = -sp.H + r * 2.07 + sp.H * .03 + sp.H * sp.torso, seat = -250;
+  s += rct(-62, seat - 8, 124, 18, RED, 2.6, INK, { rx: 7 }) + pth(`M-54 ${seat + 10} L54 ${seat + 10} L46 -190 L-46 -190Z`, '#7a4a2a', 2.6);
+  s += `<clipPath id="${id}"><rect x="-90" y="-460" width="180" height="${460 + seat + 2}"/></clipPath><g clip-path="url(#${id})">${g(`translate(0,${f(seat - waist * sc)}) scale(${sc})`, person(sp, { face: { eyes: 'open', brows: 'normal', mouth: 'smile' }, arms: { L: 'hold', R: 'hold' } }))}</g>`;
+  for (const k of [-1, 1]) s += limb(`M${k * 13} ${seat} L${k * 24} ${seat + 34} L${k * 22} ${seat + 76}`, 20, sp.pants) + ell(k * 24, seat + 84, 16, 9, sp.shoes, 2.4);
+  // the pole between the horses, and the two of them, one reins each
+  s += rct(-8, -150, 16, 76, WOOD_, 2.6, INK, { rx: 6 }) + circ(0, -78, 11, GOLD, 2.4);
+  [-1, 1].forEach((k, i) => {
+    s += g(`translate(${k * 108},0)`, `<g data-part="trot${i}">${horseFrontN38()}<g data-part="legs${i}">${horseLegsN38(null)}</g><g data-part="nod${i}">${horseHeadN38()}</g></g>`);
+    s += pth(`M${k * 14} ${seat - 30} C${k * 40} ${seat - 26} ${k * 62} ${seat + 6} ${k * 86} -236`, 'none', 2.6, '#5a3a22');
+  });
+  // their breath, when they have pulled up
+  for (const k of [-1, 1]) s += g(`translate(${k * 108},-196)`, `<g data-part="puff${k < 0 ? 0 : 1}" display="none">${dv3Steam(-22, 12, 20)}${dv3Steam(22, 12, 20)}</g>`);
+  return s;
+}
+// A robber with his legs and his hat as separate pieces, so that his knees
+// can knock and his hat can jump. The first six shapes person() draws are
+// his legs and shoes: they are taken off here, and robberLegsN38 draws them.
+function legsOffN38(art) {
+  return art.replace(/^(?:<(?:path|ellipse)[^>]*>){6}/, '');
+}
+const BARE_TALL_N38 = Object.assign({}, ROBBER_TALL, {
+  hairStyle: 'bald', more: tallRobberFace,
+  // (no patch on his knee: it would stay behind when his legs move)
+  front: G => patch(G.hipW * .55, G.waistY + G.H * .06, G.H * .05, G.H * .045, '#9a8a52', 6)
+});
+const BARE_SHORT_N38 = Object.assign({}, ROBBER_SHORT, { more: null });
+// knock: how far his knees have swung in (1: they touch).
+function robberLegsN38(sp, knock) {
+  const H = sp.H, r = sp.headR, hipW = H * .112, waistY = -H + r * 2.07 + H * .03 + H * sp.torso, legW = H * .09;
+  let s = '';
+  for (const side of [-1, 1]) {
+    const fx = side * hipW * (.62 + .22 * knock), kx = side * hipW * (.62 - .5 * knock), ky = (waistY - H * .03) * .44;
+    s += limb(`M${f(side * hipW * .5)} ${f(waistY)} L${f(kx)} ${f(ky)} L${f(fx)} ${f(-H * .03)}`, legW, sp.pants) + ell(fx + side * H * .02, -H * .02, H * .055, H * .028, sp.shoes, 2.5);
+  }
+  return s;
+}
+function robberN38(name, sp, bare) {
+  const r = sp.headR, cy = -sp.H + r * 1.15;
+  const calm = person(bare, { face: { eyes: 'closed', brows: 'normal', mouth: 'smile' }, arms: { L: 'hold', R: 'hold' } }) ;
+  const scared = person(bare, { face: { eyes: 'open', look: -1, brows: 'shock', mouth: 'O' }, arms: { L: 'clutch', R: 'clutch' } });
+  const hat = sp === ROBBER_TALL ? g(`translate(0,${f(cy - r * .62)})`, floppyHat(r)) : bigHatHead(0, cy, r);
+  return `<g data-part="${name}Legs">${robberLegsN38(sp, .55)}</g><g data-part="${name}Calm" display="none">${legsOffN38(calm) + foldedArms(sp)}</g><g data-part="${name}Scared">${legsOffN38(scared)}</g><g data-part="${name}Hat">${hat}</g>`;
+}
+// The near end of the bridge, side on and close: a back rail, the planks one
+// by one (so that they can rattle), and the beam and legs under them.
+const DECK_N38 = { x0: 716, y: 634, w: 44, n: 12 };
+function deckN38() {
+  const D = DECK_N38, end = D.x0 + D.w * D.n;
+  let back = '', s = '';
+  for (let x = D.x0 + 22; x < end; x += 168) back += timber(x - 9, D.y - 148, 18, 152, '#8a6038');
+  for (const y of [D.y - 134, D.y - 72]) back += ln(D.x0 - 6, y, end, y - 5, INK, 14) + ln(D.x0 - 6, y, end, y - 5, '#b0844f', 9);
+  for (let x = D.x0 + 74; x < end; x += 190) {
+    s += timber(x - 13, D.y + 40, 26, 150, '#6e4c2c');
+    const d = `M${x - 78} 800 L${x} ${D.y + 54} L${x + 78} 800`;
+    s += pth(d, 'none', 16, INK) + pth(d, 'none', 10, '#7a5630');
+  }
+  s += pth(`M${D.x0 - 8} ${D.y + 24} L${end} ${D.y + 24} L${end} ${D.y + 48} L${D.x0 - 2} ${D.y + 48}Z`, '#8a6038', 3);
+  const r = rng(38);
+  for (let i = 0; i < D.n; i++) {
+    const x = D.x0 - 12 + i * D.w, dy = (r() - .5) * 4;
+    s += `<g data-part="plank${i}">${pth(`M${x} ${f(D.y + 10 + dy)} L${x + 9} ${f(D.y - 14 + dy)} L${x + D.w + 7} ${f(D.y - 14 + dy)} L${x + D.w - 2} ${f(D.y + 10 + dy)}Z`, ['#b98a54', '#a87a4a', '#c29560'][i % 3], 2.2) + rct(x, D.y + 10 + dy, D.w - 2, 15, '#98693a', 2.2)}</g>`;
+  }
+  return [back, s];
+}
+const PUDDLE_N38 = [330, 756];
+function p3PageN38() {
+  const look = FARM_LOOK.autumn;
+  let s = rct(-20, -20, 1240, 840, 'url(#skyDay)', 0, 'none') + cloud(760, 110, 140) + cloud(1060, 70, 100) + cloud(110, 150, 90);
+  // south: soft hills, and the road running away over them
+  s += pth('M-20 372 C140 330 280 350 420 384 C560 410 700 350 860 346 C1000 342 1120 372 1220 352 L1220 820 L-20 820Z', '#b9c48e', 2, '#8a9a5e');
+  for (const [x, y, h] of [[90, 372, 46], [150, 366, 38], [640, 384, 40], [700, 376, 52], [840, 362, 44], [1000, 360, 50]]) s += leafyTree(x, y, h, x, 'autumn');
+  s += pth('M-20 408 C200 396 380 404 500 404 C700 402 900 394 1220 408 L1220 820 L-20 820Z', look.ground, 2.5, look.edge);
+  const edge = (k, side) => { const [x, y] = onRoadN38(k); return `${f(x + side * 345 * k)} ${f(y)}`; };
+  s += pth(`M${edge(.01, -1)} L${edge(.01, 1)} L${edge(1.2, 1)} L${edge(1.2, -1)}Z`, '#d8c08c', 2, '#a8916a');
+  for (const side of [-1, 1]) s += pth(`M${edge(.02, side * .5)} L${edge(1.2, side * .5)}`, 'none', 7, '#c0a672', { opacity: .6 });
+  // trees along the road, bigger and bigger
+  for (const [k, side, h] of [[.12, -1, 74], [.13, 1, 80], [.24, -1, 130], [.26, 1, 138]]) { const [x, y] = onRoadN38(k); s += leafyTree(x + side * (470 * k + 34), y, h, Math.round(k * 900) + side, 'autumn'); }
+  s += leafyTree(8, 600, 330, 381, 'autumn') + fallingLeaves([[96, 560, 1], [60, 500, 4]]);
+  // the carriage, here
+  const [x, y] = onRoadN38(1);
+  s += `<g data-tap="comeN38" data-px="${x}" data-py="200"><g data-part="team" transform="translate(${x},${y})">${teamFrontN38()}</g></g>`;
+  // the mud: along the front, and back under the bridge
+  s += pth('M-20 722 C120 708 300 726 470 716 C590 708 660 700 706 684 C730 672 760 664 800 662 L1220 656 L1220 820 L-20 820Z', '#8a6438', 2.8, '#5a3c22');
+  s += pth('M-20 731 C120 717 300 735 470 725 C590 717 664 709 712 692 C736 680 764 673 800 671', 'none', 8, 'rgba(240,214,160,.55)');
+  s += mudRipples([[90, 764, 30], [560, 758, 24], [860, 744, 26], [1080, 762, 32], [520, 788, 30]]) + mudGloss([[150, 790, 46], [980, 780, 50]]) + mudBubbles(3801, 440, 560, 742, 786, 4);
+  const [px, py] = PUDDLE_N38;
+  s += `<g data-tap="comeN38" data-hint="no">${ell(px, py, 128, 27, '#a37b4c', 2.4, '#5a3c22') + ell(px - 34, py - 7, 44, 6, 'rgba(255,240,205,.5)', 0, 'none')}<g data-part="rings">${puddleRingsN38([.35, .7])}</g></g>`;
+  // the bridge, and the two robbers on it
+  const [back, deck] = deckN38();
+  s += back + deck + `<g data-tap="comeN38" data-hint="no" data-px="930" data-py="160">${g(`translate(862,${DECK_N38.y - 1}) scale(1.3)`, robberN38('tall', ROBBER_TALL, BARE_TALL_N38)) + g(`translate(1062,${DECK_N38.y + 1}) scale(1.3)`, robberN38('short', ROBBER_SHORT, BARE_SHORT_N38))}</g>`;
+  s += reeds(1176, 720, 110, 385) + reeds(30, 744, 90, 386);
+  // the young man, in the mud
+  s += `<g data-tap="mudN38" data-px="640" data-py="600">${mudSunkN38(632, 784, 1.2, { eyes: 'up', brows: 'shock', mouth: 'O' })}</g>`;
+  // (a tap anywhere sets it going)
+  return `<g data-tap="comeN38" data-hint="no" data-part="world">${s}</g>`;
+}
+// The young man sitting deep in the mud, which comes up to his chest at
+// (x, y), one hand on his heart.
+let MUD_USES_N38 = 0;
+function mudSunkN38(x, y, sc, face) {
+  const id = 'msN38' + (++MUD_USES_N38), sp = BOY_OLDER;
+  const body = g(`translate(${x},${f(y + sp.H * .6 * sc)}) scale(${sc})`, person(MUDMAN, { face, altFace: { eyes: 'closed', brows: 'normal', mouth: 'flat' }, arms: { L: 'heart', R: 'down' } }));
+  return ell(x, y + 3, 84 * sc, 15 * sc, '#a37b4c', 2.4, '#5a3c22') +
+    `<clipPath id="${id}"><path d="M${x - 200} ${y - 400} H${x + 200} V${y} Q${x} ${f(y + 16 * sc)} ${x - 200} ${y}Z"/></clipPath><g clip-path="url(#${id})">${body}</g>` +
+    pth(`M${f(x - 46 * sc)} ${f(y + 2)} Q${x} ${f(y + 17 * sc)} ${f(x + 46 * sc)} ${f(y + 2)}`, 'none', 2.4, '#5a3c22');
+}
+// The rings in the puddle: each of `at` is how far out a ring has got.
+function puddleRingsN38(at) {
+  const [x, y] = PUDDLE_N38;
+  return at.map(k => ell(x, y, 118 * k, 24 * k, 'none', 3.4, '#5a3c22', { opacity: f(1.1 - k * .8) })).join('');
+}
+function tapComeN38(c) {
+  const P = partsN34(c.svg), D = DECK_N38, HERE = 4.5;
+  const planks = Array.from({ length: D.n }, (_, i) => P['plank' + i]);
+  const played = playN34(c, 6, 9, s => {
+    const at = s === null ? 99 : s, there = at >= HERE;
+    // the carriage: off into the distance in a blink, and then back again,
+    // steadily nearer, slowing down at the very end
+    let d = there ? 0 : 15 * Math.pow((HERE - at) / (HERE - .5), 1.55);
+    if (at < .5) d = 15 * Math.pow(easeN34(0, .5, at), 3);
+    const k = 1 / (1 + d), [x, y] = onRoadN38(k), moving = at > .5 && !there;
+    const ph = at * 2.6, bob = moving ? Math.abs(Math.sin(ph * Math.PI * 2)) * 9 : 0;
+    P.team.setAttribute('transform', `translate(${f(x)},${f(y - bob * k)}) scale(${k.toFixed(4)})`);
+    for (const i of [0, 1]) {
+      P['legs' + i].innerHTML = horseLegsN38(moving ? ph + i * .25 : null);
+      // once they have pulled up they toss their heads and blow
+      const t = at - HERE, toss = t > 0 && t < 1.3 ? Math.sin(t / 1.3 * Math.PI * 3 + i) * Math.sin(t / 1.3 * Math.PI) : 0;
+      P['nod' + i].setAttribute('transform', s === null ? '' : `rotate(${f(toss * 7)} 0 -230) translate(0,${f(-Math.abs(toss) * 8)})`);
+      const p = (at - HERE - .15 - i * .25) / .9, puff = P['puff' + i];
+      showN34(puff, p > 0 && p < 1);
+      if (p > 0 && p < 1) { puff.setAttribute('transform', `translate(0,${f(p * 26)}) scale(${f(.8 + p * 1.9)})`); puff.setAttribute('opacity', f(1 - p * p * p)); }
+    }
+    // everything shakes, more and more, the nearer it gets
+    const shake = there ? Math.max(0, 1 - (at - HERE) * 3) : at < .6 ? 0 : k;
+    P.world.setAttribute('transform', s === null ? '' : `translate(0,${f(Math.sin(at * 47) * 7 * shake)})`);
+    // first the mud: rings in the puddle
+    const mud = s !== null && at > .8 && at < HERE + .5;
+    P.rings.innerHTML = puddleRingsN38(mud ? [0, 1, 2].map(i => (at * 1.3 + i / 3) % 1) : [.35, .7]);
+    // then the planks
+    const rattle = easeN34(1.5, 2.4, at) * (there ? Math.max(0, 1 - (at - HERE) * 2) : 1);
+    planks.forEach((el, i) => el.setAttribute('transform', s === null ? '' : `translate(0,${f(-Math.abs(Math.sin(at * 17 + i * 2.1)) * 11 * rattle)})`));
+    // then the robbers: until then they have seen nothing
+    const calm = at > .25 && at < 2.3;
+    for (const who of ['tall', 'short']) { showN34(P[who + 'Calm'], calm); showN34(P[who + 'Scared'], !calm); }
+    const fear = at < 2.3 ? 0 : there ? Math.max(0, 1 - (at - HERE) * 1.4) : 1, i0 = Math.abs(Math.sin(at * 24)), i1 = Math.abs(Math.sin(at * 27 + 1));
+    P.tallLegs.innerHTML = robberLegsN38(ROBBER_TALL, calm ? 0 : .55 + (i0 - .55) * fear);
+    P.shortLegs.innerHTML = robberLegsN38(ROBBER_SHORT, calm ? 0 : .55 + (i1 - .55) * fear);
+    const jump = (w, o) => f(-Math.abs(Math.sin(at * w + o)) * 26 * fear);
+    P.tallHat.setAttribute('transform', s === null ? '' : `translate(0,${jump(11, 0)})`);
+    P.shortHat.setAttribute('transform', s === null ? '' : `translate(0,${jump(12, 1)})`);
+  });
+  if (!played) return;
+  if (reduceMotion.matches) { c.pop(660, 116, 'RUMBLE!', 84); return; }
+  const [fx, fy] = onRoadN38(.06);
+  c.later(() => c.pop(fx + 50, fy - 46, 'rumble…', 24), 700);
+  c.later(() => c.pop(330, 710, 'wobble, wobble', 28), 1150);
+  c.later(() => c.pop(920, 560, 'clack-a-clack!', 34), 1750);
+  c.later(() => c.pop(1046, 250, 'eek!', 48), 2400);
+  c.later(() => c.pop(600, 330, 'rumble…', 42), 2650);
+  c.later(() => c.pop(660, 116, 'RUMBLE!', 84), 3500);
+  c.later(() => { c.pop(372, 560, 'pfffff!', 46); c.sparks(372, 720, 16, ['#8a6438', '#7a5632', '#a07a4a'], 150); }, 4650);
+}
+function tapMudN38(c) {
+  c.once(c.el, 'mudblink', 1400);
+  c.pop(600, 610, 'is that… Boots?', 32);
+}
+
 /* ---------- page 37 ---------- */
 
 // Page 37: “The royal guards charged forward, and the robbers ran away as
@@ -22226,6 +22781,311 @@ function dv3Strides() {
   for (const m of [0, 5]) s += ln(x(m), RUL + 42, x(m), sy - 34, SEPIA, 1.2, { 'stroke-dasharray': '3 4', opacity: .7 });
   s += note(300, 448, 'One gallop stride is as long as', 24, 'middle') + note(300, 474, 'four running steps. The horses win!', 24, 'middle');
   return s;
+}
+
+/* ---------- page 39, the chase, from high up ---------- */
+
+// Page 39: “The royal guards charged forward, and the robbers ran away as
+// fast as their legs could carry them.” From high up we see it all at once:
+// the tree, the muddy creek, the bridge, and the road away to the mountain.
+// Tap, and the chase is on: over the bridge to the right, back again to the
+// left, and round and round the tree, until the guards are in front and the
+// robbers are chasing them. Everybody stops. Everybody counts. Then “eek!”,
+// and the robbers run off until they are tiny. The tall one's hat has come
+// down on a horse's head.
+//
+// One clock works everything. Each of the four has a place along one long
+// path (see CHASE_N39) for every moment; where his feet are in his stride
+// comes from how far he has gone, so nobody slides.
+
+// How big somebody is who stands y down the picture.
+function chaseSizeN39(y) { return .62 * (y - 210) / 390; }
+const TREE_N39 = { x: 330, y: 575, rx: 280, ry: 80 };
+// A point on the ring round the tree, a in degrees: 90 is the front, 180 the
+// left, 270 behind.
+function ringN39(a) {
+  const T = TREE_N39, k = a * Math.PI / 180;
+  return [T.x + T.rx * Math.cos(k), T.y + T.ry * Math.sin(k)];
+}
+// A path through some points, with how far along it each little step is.
+function trackN39(pts) {
+  const path = [];
+  const n = pts.length, at = i => pts[clamp(i, 0, n - 1)];
+  for (let i = 0; i < n - 1; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    for (let j = 0; j < 12; j++) {
+      const t = j / 12, h = q => .5 * (2 * p1[q] + (p2[q] - p0[q]) * t + (2 * p0[q] - 5 * p1[q] + 4 * p2[q] - p3[q]) * t * t + (3 * p1[q] - p0[q] - 3 * p2[q] + p3[q]) * t * t * t);
+      path.push([h(0), h(1)]);
+    }
+  }
+  path.push(pts[n - 1]);
+  let d = 0;
+  return path.map((p, i) => { if (i) d += dist(path[i - 1], p); return { x: p[0], y: p[1], d }; });
+}
+function onTrackN39(track, d) {
+  let lo = 0, hi = track.length - 1;
+  d = clamp(d, 0, track[hi].d);
+  while (hi - lo > 1) { const m = lo + hi >> 1; if (track[m].d <= d) lo = m; else hi = m; }
+  const a = track[lo], b = track[hi], t = b.d > a.d ? (d - a.d) / (b.d - a.d) : 0;
+  return [a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t];
+}
+// The long path: from the left over the bridge and out on the right; back
+// over the bridge; then three times round the tree.
+const CHASE_N39 = (() => {
+  const pts = [[-200, 668], [0, 664], [200, 658], [400, 642], [640, 604], [820, 600], [1010, 600], [1220, 600], [1340, 606], [1220, 612], [1010, 606], [820, 606], [680, 608], [560, 618]];
+  const before = pts.length;
+  for (let a = 55; a <= 55 + 360 * 3; a += 15) pts.push(ringN39(a));
+  const track = trackN39(pts);
+  // how far along it is the ring at angle a, and the outward path at x
+  return {
+    track,
+    ring: a => track[Math.min(track.length - 1, Math.round((before + (a - 55) / 15) * 12))].d,
+    out: x => track.find(p => p.x >= x).d
+  };
+})();
+// The robbers' way off: round, over the bridge, and up the north road.
+const AWAY_N39 = [[640, 606], [820, 600], [1010, 600], [1090, 574], [1128, 524], [1100, 470], [1030, 430], [968, 392], [940, 350], [926, 318], [921, 302]];
+// A leg of two parts from a to its foot at b, the knee bending to the side
+// `bend` (1 or -1).
+function kneeN39(a, b, l1, l2, bend) {
+  const d = Math.min(dist(a, b), l1 + l2 - .01), u = unit(a, b), m = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - m * m)) * bend;
+  return [[a[0] + u[0] * m + u[1] * h, a[1] + u[1] * m - u[0] * h], [a[0] + u[0] * d, a[1] + u[1] * d]];
+}
+// Where a foot is in its stride. ph: how far through it (0 to 1). For the
+// first part, q, the foot is down and goes straight back as the ground does;
+// then it lifts and swings forward again. A: how far fore and aft.
+function footN39(ph, q, A, lift) {
+  ph -= Math.floor(ph);
+  if (ph < q) return [A - 2 * A * ph / q, 0];
+  const t = (ph - q) / (1 - q);
+  return [-A * Math.cos(t * Math.PI), -lift * Math.sin(t * Math.PI)];
+}
+// A horse's legs. far: the two on the far side. go: 1 at a gallop, 0 standing.
+const HORSE_STEP_N39 = 500;
+function horseLegsN39(ph, far, go) {
+  const c = far ? '#e2dbcc' : '#f4efe6';
+  const legs = far ? [[-74, -112, .0, -1], [70, -112, .42, 1]] : [[-80, -120, .1, -1], [84, -118, .54, 1]];
+  return legs.map(([x, y, o, bend]) => {
+    const [fx, fy] = footN39(ph + o, .28, 70, 46), foot = [x + (fx * 1.05 + (bend > 0 ? 6 : 0)) * go + (far ? 12 : 0) * (1 - go), -8 + fy * go];
+    const [k, h] = kneeN39([x, y], foot, go ? 62 : 54, go ? 72 : 59, bend);
+    return limb(`M${f(x)} ${f(y)} L${pt(k)}`, 17, c) + limb(`M${pt(k)} L${pt(h)}`, 12, c) + ell(h[0] + 2, h[1] + 1, 10, 7, '#3a2a1e', 1.6);
+  }).join('');
+}
+// A robber's two legs, running to the right.
+function robberRunN39(sp, ph, go) {
+  const H = sp.H, r = sp.headR, hipW = H * .112, waistY = -H + r * 2.07 + H * .03 + H * sp.torso, legW = H * .09, len = go ? -waistY * .56 : (-waistY - H * .03) * .505;
+  let s = '';
+  for (const side of [-1, 1]) {
+    const hx = side * hipW * .5, [fx, fy] = footN39(ph + (side < 0 ? .5 : 0), .35, H * .24, H * .17);
+    const foot = [hx * (1 - go) + side * hipW * .2 * (1 - go) + fx * go, -H * .03 + fy * go];
+    const [k, h] = kneeN39([hx, waistY], foot, len, len, 1);
+    s += limb(`M${f(hx)} ${f(waistY)} L${pt(k)} L${pt(h)}`, legW, side < 0 ? shadeN39(sp.pants) : sp.pants) + ell(h[0] + H * .025, h[1] + H * .01, H * .055, H * .028, sp.shoes, 2.5);
+  }
+  return s;
+}
+// The leg on the far side, a little darker.
+function shadeN39(hex) { return '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * .82).toString(16).padStart(2, '0')).join(''); }
+// Where the floppy hat sits on a horse's head.
+const HORSEHAT_N39 = 'translate(176,-262) rotate(24) scale(1.25)';
+// A guard on his horse, the horse's legs as separate pieces. (gallopHorse()
+// draws its shadow and its two far legs first, and its two near legs last:
+// those are taken off, and horseLegsN39 draws them.)
+function guardN39(i) {
+  const sc = .6, sp = GUARD, body = gallopHorse().replace(/^(?:<(?:path|ellipse)[^>]*>){11}/, '').replace(/(?:<(?:path|ellipse)[^>]*>){10}$/, '');
+  const man = face => g(`translate(-2,${f(-182 + 128 * sc)}) scale(${sc})`, person(sp, { arms: { L: 'hold', R: 'point' }, held: { R: g('rotate(26)', halberd()) }, face }));
+  return `${ell(0, -4, 150, 12, 'rgba(60,40,20,.18)', 0, 'none')}<g data-part="g${i}body">` +
+    `<g data-part="g${i}bold">${man({ eyes: 'open', brows: 'cross', mouth: 'grin' })}</g><g data-part="g${i}huh" display="none">${man({ eyes: 'open', look: -1, brows: 'puzzled', mouth: 'small' })}</g>` +
+    `<g data-part="g${i}far">${horseLegsN39(.3, true, 1)}</g>${body}<g data-part="g${i}near">${horseLegsN39(.3, false, 1)}</g>` +
+    limb('M0 -172 L34 -138 L26 -104', 16, sp.pants) + ell(34, -100, 14, 7, sp.shoes, 2) + ln(14, -186, 26, -102, '#6b5a4a', 1.6) +
+    `<g data-part="g${i}hat" display="none">${g(HORSEHAT_N39, floppyHat(26))}</g></g>`;
+}
+// A running robber, arms in the air: his legs, and his hat, are pieces.
+function runnerN39(i, sp, bare) {
+  const r = sp.headR, cy = -sp.H + r * 1.15, name = 'r' + i;
+  const man = (face, arms) => legsOffN38(person(bare, { face, arms }));
+  return `${ell(0, -2, sp.H * .2, 7, 'rgba(60,40,20,.2)', 0, 'none')}<g data-part="${name}body"><g data-part="${name}legs">${robberRunN39(sp, .12, 1)}</g><g data-part="${name}whirl" display="none">${g(`translate(0,${f(-sp.H * .2)})`, `<g data-part="${name}spin">${g(`translate(0,${f(sp.H * .2)})`, legWhirl(sp))}</g>`)}</g>` +
+    `<g data-part="${name}run">${man({ eyes: 'open', look: 1, brows: 'shock', mouth: 'O' }, { L: 'up', R: 'up' })}</g><g data-part="${name}huh" display="none">${man({ eyes: 'open', look: 1, brows: 'puzzled', mouth: 'small' }, { L: 'down', R: 'scratch' })}</g>` +
+    `<g data-part="${name}hat">${i ? bigHatHead(0, cy, r) : g(`translate(0,${f(cy - r * .62)})`, floppyHat(r))}</g></g>`;
+}
+// The bridge from a little above: its deck, with a rail along the back and
+// one along the front (broken where the young man went over).
+const SPAN_N39 = { x0: 640, x1: 1012, back: 562, front: 638 };
+function bridgeHighN39(which) {
+  const B = SPAN_N39, bar = (x0, x1, y, dy = 0) => ln(x0, y, x1, y + dy, INK, 10) + ln(x0, y, x1, y + dy, '#b0844f', 6);
+  let s = '';
+  if (which === 'back') {
+    for (let x = B.x0 + 14; x <= B.x1; x += 86) s += timber(x - 5, B.back - 54, 10, 58, '#8a6038');
+    return s + bar(B.x0 + 6, B.x1 - 6, B.back - 46) + bar(B.x0 + 6, B.x1 - 6, B.back - 24);
+  }
+  if (which === 'front') {
+    for (let x = B.x0 + 8; x <= B.x1 + 2; x += 90) {
+      if (x > B.x0 + 170 && x < B.x0 + 200) { s += timber(x - 6, B.front - 26, 12, 30, '#8a6038') + pth(`M${x - 6} ${B.front - 26} l4 -9 l4 7 l4 -10 l0 13Z`, '#8a6038', 1.4); continue; }
+      s += timber(x - 6, B.front - 66, 12, 72, '#8a6038');
+    }
+    s += bar(B.x0, B.x0 + 150, B.front - 57) + bar(B.x0 + 150, B.x0 + 172, B.front - 57, 18) + bar(B.x0 + 214, B.x1 + 4, B.front - 57);
+    return s + bar(B.x0, B.x0 + 140, B.front - 30) + bar(B.x0 + 226, B.x1 + 4, B.front - 30);
+  }
+  for (const x of [B.x0 + 54, B.x0 + 146, B.x0 + 238, B.x0 + 328]) {
+    const d = `M${x - 34} ${B.front + 84} L${x} ${B.front + 18} L${x + 34} ${B.front + 84}`;
+    s += timber(x - 8, B.front + 10, 16, 84, '#6e4c2c') + pth(d, 'none', 10, INK) + pth(d, 'none', 6, '#7a5630');
+  }
+  s += pth(`M${B.x0 - 14} ${B.front} L${B.x0 + 8} ${B.back} L${B.x1 - 8} ${B.back} L${B.x1 + 14} ${B.front} L${B.x1 + 14} ${B.front + 20} L${B.x0 - 14} ${B.front + 20}Z`, '#98693a', 2.8);
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16, b = (i + 1) / 16, xf = t => B.x0 - 14 + t * (B.x1 - B.x0 + 28), xb = t => B.x0 + 8 + t * (B.x1 - B.x0 - 16);
+    if (i === 11) { s += pth(`M${f(xf(a))} ${B.front} L${f(xb(a))} ${B.back} L${f(xb(b))} ${B.back} L${f(xf(b))} ${B.front}Z`, '#3a2614', 1.6); continue; }
+    s += pth(`M${f(xf(a))} ${B.front} L${f(xb(a))} ${B.back} L${f(xb(b))} ${B.back} L${f(xf(b))} ${B.front}Z`, ['#b98a54', '#a87a4a', '#c29560'][i % 3], 1.8, SEPIA);
+  }
+  return s;
+}
+// Who is where as the picture stands: two guards after two robbers.
+const START_N39 = { r0: 930, r1: 806, g0: 470, g1: 150 };
+function p3PageN39() {
+  const look = FARM_LOOK.autumn;
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none') + cloud(560, 80, 110) + cloud(1120, 60, 80);
+  s += northMountain(900, 306, 760, 262, CUTTING.later, { wash: true, track: true });
+  s += pth('M-10 296 C200 276 420 300 640 300 C860 300 1040 288 1210 300 L1210 810 L-10 810Z', look.far, 2, look.farEdge);
+  s += pth('M-10 372 C240 352 520 384 740 372 C940 362 1080 376 1210 366 L1210 810 L-10 810Z', look.ground, 2.5, look.edge);
+  // the north road, winding away small to the mountain
+  const road = trackN39(AWAY_N39.slice(1)), L = [], R = [];
+  for (let d = 150; d < road[road.length - 1].d; d += 14) {
+    const [x, y] = onTrackN39(road, d), [x2, y2] = onTrackN39(road, d + 4), u = unit([x, y], [x2, y2]), w = 62 * chaseSizeN39(y);
+    if (isNaN(u[0])) continue;
+    L.push([x + u[1] * w, y - u[0] * w * .55]); R.push([x - u[1] * w, y + u[0] * w * .55]);
+  }
+  s += pth(`${smooth(L)} L${smooth(R.reverse()).slice(1)}Z`, '#d8c08c', 1.8, '#a8916a');
+  // and the road from the south, past the tree, to the bridge
+  s += pth('M-10 640 C200 634 480 610 644 574 L644 632 C520 676 260 712 -10 716Z', '#d8c08c', 1.8, '#a8916a');
+  // the royal carriage has stopped over there; Boots is cheering on its roof
+  const cheer = g('translate(0,-184) scale(.62)', bootsUp('captainN38', { eyes: 'bright' }));
+  s += g('translate(84,452) scale(.6)', royalCarriage({ boots: cheer, coachman: { eyes: 'open', brows: 'normal', mouth: 'grin' } }));
+  // the creek
+  const creek = 'M806 373 C790 396 780 404 764 424 C742 456 694 500 672 540 C640 600 610 660 590 720 C578 756 566 780 560 810 L1074 810 C1066 750 1050 690 1024 630 C1000 570 930 510 872 452 C840 424 820 408 824 373Z';
+  s += pth(creek, '#8a6438', 2.6, '#5a3c22') + pth('M776 424 C752 460 704 506 682 546 C650 606 620 666 600 724 C588 760 578 780 570 806', 'none', 6, 'rgba(240,214,160,.5)') + pth('M1062 806 C1054 750 1040 694 1014 636', 'none', 6, 'rgba(240,214,160,.5)');
+  s += mudRipples([[800, 470, 16], [760, 520, 18], [880, 530, 18], [670, 740, 26], [960, 728, 28], [900, 780, 28], [700, 784, 26]]) + mudGloss([[818, 486, 26], [980, 776, 40]]) + floaters([[650, 700, 1.3], [1000, 752, 1.5], [790, 506, .9]]);
+  s += reeds(576, 716, 80, 391) + reeds(1064, 700, 90, 392) + reeds(1046, 786, 90, 393);
+  s += meadow(3939, 0, 560, 712, 800, 26, '#6a7a2e', ['#e3b03a', '#d9822b']) + meadow(3940, 1060, 1200, 640, 800, 16, '#6a7a2e', ['#e3b03a', '#d9822b']);
+  s += bridgeHighN39('back') + bridgeHighN39('deck');
+  // the young man in the mud, watching: his eyes go from side to side
+  const watch = look => mudSunkN38(806, 764, .86, { eyes: 'open', look, brows: 'shock', mouth: 'O' });
+  // everybody, and the tree they run round, the nearest last
+  const put = (name, art, x, y) => { const k = chaseSizeN39(y); return `<g data-part="${name}" data-y="${y}" transform="translate(${x},${f(y)}) scale(${k.toFixed(3)})">${art}</g>`; };
+  const at = name => onTrackN39(CHASE_N39.track, CHASE_N39.out(START_N39[name]));
+  const tree = `<g data-part="tree" data-y="${TREE_N39.y}">${leafyTree(TREE_N39.x, TREE_N39.y, 390, 39, 'autumn')}</g>`;
+  s += `<g data-tap="chaseN39" data-px="600" data-py="300"><g data-part="dust"></g><g data-part="crowd">${tree}${put('r0', runnerN39(0, ROBBER_TALL, BARE_TALL_N38), ...at('r0'))}${put('r1', runnerN39(1, ROBBER_SHORT, BARE_SHORT_N38), ...at('r1'))}${put('g0', guardN39(0), ...at('g0'))}${put('g1', guardN39(1), ...at('g1'))}</g></g>`;
+  s += `<g pointer-events="none">${bridgeHighN39('front')}</g>`;
+  s += `<g data-tap="chaseN39" data-hint="no"><g data-part="watchR">${watch(1)}</g><g data-part="watchL" display="none">${watch(-1)}</g></g>`;
+  // (a tap anywhere starts the chase)
+  return `<g data-tap="chaseN39" data-hint="no">${s}</g><g data-part="flyhat" display="none" pointer-events="none">${floppyHat(21)}</g>`;
+}
+function tapChaseN39(c) {
+  const P = partsN34(c.svg), T = CHASE_N39.track, crowd = P.crowd;
+  // when it all happens, in seconds
+  const TURN = 1.9, STOP = 4.2, LOOK = 5.3, EEK = 5.5, GONE = 7.2, END = 8, HAT = 3.15;
+  // where each one stops, round the tree; the robbers go round once more
+  // than the guards, and so end up behind them
+  const last = { r0: 4 + 720, r1: 42 + 720, g0: 118 + 360, g1: 74 + 360 };
+  const who = ['r0', 'r1', 'g0', 'g1'].map(name => {
+    const from = CHASE_N39.out(START_N39[name]), to = CHASE_N39.ring(last[name]), ring = CHASE_N39.ring(55);
+    // back at the tree at TURN for the first robber, the rest as far behind
+    // as they began
+    return { name, robber: name[0] === 'r', sp: name === 'r0' ? ROBBER_TALL : ROBBER_SHORT, from, to, mid: ring - (CHASE_N39.out(START_N39.r0) - from), face: 1, run: 0 };
+  });
+  for (const w of who) if (w.robber) {
+    const spot = onTrackN39(T, w.to);
+    w.away = trackN39([spot, ...AWAY_N39]);
+  }
+  const headOf = (w, x, y) => { const k = chaseSizeN39(y), h = w.robber ? w.sp.H * .9 : 270; return [x, y - h * k]; };
+  const draw = s => {
+    const at = s === null ? 0 : s, puffs = [];
+    for (const w of who) {
+      let d, x, y, speed = 0;
+      // the short one is a little slower off the mark
+      const start = EEK + (w.name === 'r1' ? .25 : 0), off = w.robber && at > start;
+      if (off) {
+        const u = clamp((at - start) / (GONE - EEK), 0, 1);
+        d = w.away[w.away.length - 1].d * (1 - Math.pow(1 - u, 1.35));
+        [x, y] = onTrackN39(w.away, d);
+        const [x2] = onTrackN39(w.away, d + 6);
+        if (Math.abs(x2 - x) > 1) w.face = x2 > x ? 1 : -1;
+        speed = u < 1 ? 1 : 0;
+      } else {
+        d = at < TURN ? w.from + (w.mid - w.from) * at / TURN
+          : w.mid + (w.to - w.mid) * (1 - Math.pow(1 - clamp((at - TURN) / (STOP - TURN), 0, 1), 1.3));
+        [x, y] = onTrackN39(T, d);
+        const [x2] = onTrackN39(T, d + 8);
+        if (Math.abs(x2 - x) > 1.5) w.face = x2 > x ? 1 : -1;
+        speed = s !== null && at < STOP - .12 ? 1 : 0;
+        // the puzzled guards turn round to look
+        if (!w.robber && at > LOOK) w.face = 1;
+      }
+      if (s === null) { w.face = 1; w.run = 0; }
+      const k = chaseSizeN39(y), el = P[w.name], still = s === null;
+      el.setAttribute('transform', `translate(${f(x)},${f(y)}) scale(${(k * w.face).toFixed(3)},${k.toFixed(3)})`);
+      el.dataset.y = y;
+      // his stride: how many of his own steps he has gone
+      if (w.was !== undefined && !still) w.run += Math.abs(d - w.was) / k;
+      w.was = still ? undefined : d;
+      const moving = speed > 0 || still, body = P[w.name + 'body'];
+      if (w.robber) {
+        const steps = still ? .12 : .12 + w.run / (w.sp.H * 1.37), whirl = !still && at > TURN + .15 && at < STOP - .35;
+        showN34(P[w.name + 'whirl'], whirl);
+        showN34(P[w.name + 'legs'], !whirl);
+        if (whirl) P[w.name + 'spin'].setAttribute('transform', `rotate(${f(at * 1300 % 360)})`);
+        else P[w.name + 'legs'].innerHTML = robberRunN39(w.sp, steps, moving ? 1 : 0);
+        body.setAttribute('transform', moving ? `translate(0,${f(-Math.abs(Math.sin(steps * Math.PI * 2)) * w.sp.H * .035)}) rotate(7)` : '');
+        const puzzled = !still && !off && !moving;
+        showN34(P[w.name + 'run'], !puzzled);
+        showN34(P[w.name + 'huh'], puzzled);
+      } else {
+        const steps = still ? .3 : .3 + w.run / HORSE_STEP_N39;
+        P[w.name + 'far'].innerHTML = horseLegsN39(steps, true, moving ? 1 : 0);
+        P[w.name + 'near'].innerHTML = horseLegsN39(steps, false, moving ? 1 : 0);
+        body.setAttribute('transform', moving && !still ? `translate(0,${f(-6 - 8 * Math.sin(steps * Math.PI * 2))}) rotate(${f(3 * Math.sin(steps * Math.PI * 2 + 1))})` : '');
+        const puzzled = !still && at >= STOP - .1;
+        showN34(P[w.name + 'bold'], !puzzled);
+        showN34(P[w.name + 'huh'], puzzled);
+      }
+      // a few puffs of dust behind him
+      if (speed && !still) for (let i = 1; i < 4; i++) {
+        const back = d - (i * 46 + (at * 400) % 46) * k * 1.6;
+        if (back < 0) continue;
+        const [px, py] = onTrackN39(off ? w.away : T, back);
+        puffs.push(circ(px, py - 6 * i * k, (9 + i * 5) * k, '#efe2c4', 1.2, '#c9b48a', { opacity: f(.95 - i * .22) }));
+      }
+      w.x = x; w.y = y;
+    }
+    P.dust.innerHTML = puffs.join('');
+    // the nearest in front
+    const order = [...crowd.children], sorted = order.slice().sort((a, b) => a.dataset.y - b.dataset.y);
+    if (sorted.some((el, i) => el !== order[i])) sorted.forEach(el => crowd.appendChild(el));
+    // the hat: off the tall one's head, over and over, on to the horse's
+    const tall = who[0], horse = who[2], t = (at - HAT) / .55, flying = t > 0 && t < 1, landed = at >= HAT + .55;
+    showN34(P.r0hat, s === null || t <= 0);
+    showN34(P.flyhat, flying);
+    showN34(P.g0hat, s !== null && landed);
+    if (flying) {
+      const [ax, ay] = headOf(tall, tall.x, tall.y), k = chaseSizeN39(horse.y), bx = horse.x + horse.face * 176 * k, by = horse.y - 262 * k;
+      if (!draw.from) draw.from = [ax, ay];
+      const [hx, hy] = draw.from;
+      P.flyhat.setAttribute('transform', `translate(${f(hx + (bx - hx) * t)},${f(hy + (by - hy) * t - 190 * Math.sin(t * Math.PI))}) rotate(${f(t * 720 * horse.face)}) scale(${f(.8)})`);
+    } else if (t <= 0) draw.from = null;
+    // the young man's eyes follow the robbers
+    const left = s !== null && tall.x < 806;
+    showN34(P.watchL, left);
+    showN34(P.watchR, !left);
+    // and at the end the chase fades, and is as it was
+    for (const w of who) P[w.name].setAttribute('opacity', s === null ? 1 : f(1 - easeN34(END - .25, END, at)));
+  };
+  if (!playN34(c, END, STOP + .5, draw)) return;
+  const over = (i, text, size) => { const w = who[i], [x, y] = headOf(w, w.x, w.y); c.pop(x, y - 40, text, size); };
+  if (reduceMotion.matches) { ['3?', '4?', '1?', '2?'].forEach((t, i) => over(i, t, 44)); return; }
+  c.pop(330, 200, 'CHARGE!', 60);
+  c.later(() => c.pop(1090, 440, 'eek!', 40), 250);
+  c.later(() => c.pop(520, 250, 'round…', 40), 2100);
+  c.later(() => c.pop(330, 130, 'and round…', 44), 2900);
+  [[2, 'one…'], [3, 'two…'], [0, 'three…'], [1, 'four?']].forEach(([i, t], n) => c.later(() => over(i, t, 40), 4300 + n * 240));
+  c.later(() => c.pop(600, 330, 'EEK!', 64), EEK * 1000 - 120);
+  c.later(() => c.pop(190, 330, 'nice hat!', 40), 6350);
 }
 
 /* ---------- page 38 ---------- */
@@ -22373,6 +23233,236 @@ function dv3CatLands() {
   s += tag(T, 362, 4, 13) + note(T + 20, 370, 'bent legs', 24, 'start') + note(T + 20, 398, 'soften the bump', 24, 'start');
   s += note(300, 450, 'A falling cat turns itself the right way up,', 24, 'middle') + note(300, 476, 'all in a split second.', 24, 'middle');
   return s;
+}
+
+/* ---------- page 40, very close ---------- */
+
+// Page 40: “And down from the carriage roof leapt Boots!” We have waited for
+// this the whole part, so we are very close: Boots in mid-air, arms wide,
+// enormous, and below him the muddy young man, looking up, his arms opening.
+// On the right is the roof he has jumped from, with the princess at the
+// window. Tap: he is back up on the roof; he crouches, wiggles his bottom,
+// leaps, turns over in the air just as the second picture shows (his head,
+// then his front half, then his back half, then bent legs), and lands,
+// splat, in a muddy hug. Two pairs of eyes blink. “I’ve missed you!”
+
+// An arm opening wide, for somebody about to be jumped on.
+EXTRA_POSES.openN40 = ({ sx, sy, side, H }) => [[sx + side * H * .13, sy - H * .03], [sx + side * H * .235, sy - H * .19]];
+// Boots in the air, face on, arms and legs as wide as they will go.
+BOOTS_POSES.flyN40 = {
+  facing: 0, H: [0, -56], S: [0, -104], wh: 25, ws: 19, head: [0, -129, 44],
+  legs: [[[-10, -54], [-28, -36], [-34, -12]], [[10, -54], [28, -36], [36, -12]]],
+  arms: [[[-16, -98], [-44, -108], [-70, -124], true], [[16, -98], [44, -110], [70, -126], true]],
+  tail: 'M4 -46 C10 -20 -8 -2 4 22 C10 34 24 30 20 18'
+};
+// Boots hanging on round somebody's neck, side on.
+BOOTS_POSES.hangN40 = {
+  facing: 1, H: [0, -60], S: [6, -104], wh: 24, ws: 19, head: [15, -127, 6],
+  legs: [[[-4, -58], [20, -48], [12, -24]], [[4, -58], [28, -42], [18, -16]]],
+  arms: [[[11, -98], [34, -104], [56, -108]], [[4, -96], [30, -90], [54, -92]]],
+  tail: 'M-18 -56 C-46 -50 -60 -70 -56 -96 C-52 -110 -38 -108 -42 -98'
+};
+// Boots turning over as he falls, side on, his waist at 0,0 and his head to
+// the right. front and back: how far round each half of him is, 1 the right
+// way up, 0 on his side, -1 upside down; head the same for his head, the
+// right way up unless it is given: a cat turns that first. tuck: his back legs
+// pulled in; land: all his legs bent to soften the bump. His feet are at
+// y = 46 when he has landed. (The drawing in dv3FallCat, which it follows,
+// can only be up or down; this one can be anywhere between.)
+function fallCatN40(o) {
+  const F = CAT.fur, D = CAT.dark, W = CAT.white, tuck = o.tuck || 0, land = o.land || 0;
+  const mix = (a, b, c) => a.map((p, i) => [0, 1].map(q => p[q] + (b[i][q] - p[q]) * tuck + (c[i][q] - p[q]) * land));
+  const thin = v => (v < 0 ? -1 : 1) * Math.max(.3, Math.abs(v));
+  const hind = (x, k) => { const [a, b, c] = mix([[x, 6], [x - 6, 22], [x - 9, 36]], [[x, 6], [x - 14, 16], [x - 2, 24]], [[x, 6], [x - 20, 16], [x - 10, 34]]); return bootLeg(a, b, c, k); };
+  const fore = x => { const [a, b, c] = mix([[x, 6], [x + 8, 22], [x + 12, 40]], [[x, 6], [x + 12, 18], [x + 22, 20]], [[x, 6], [x + 16, 20], [x + 12, 42]]); return catArm(a, b, c); };
+  let back = catTail('M-52 -6 C-74 -10 -92 -4 -106 -18 C-114 -26 -110 -34 -104 -30') + hind(-46, 1);
+  back += pth('M6 -22 C-20 -25 -50 -22 -58 -6 C-62 8 -46 18 -20 18 C-8 18 2 18 6 18Z', F, 2.4) + pth('M5 16.6 L-20 16.6 C-34 16 -44 13 -48 9 C-34 7 -16 8 5 8Z', W, 0, 'none');
+  back += pth('M-42 -20 q4 9 10 1 M-26 -22 q4 9 10 1', 'none', 2.2, D) + hind(-34, 1);
+  let front = fore(44);
+  front += pth('M-6 -22 C20 -25 46 -22 56 -8 C60 6 46 18 20 18 C8 18 -2 18 -6 18 C-16 8 4 -10 -6 -22Z', F, 2.4) + pth('M-5 16.6 L20 16.6 C34 16 44 13 48 9 C34 7 12 8 -3 8Z', W, 0, 'none');
+  front += pth('M14 -22 q4 9 10 1 M30 -21 q4 9 10 1', 'none', 2.2, D) + fore(34);
+  let s = g(`scale(1,${f(thin(o.back))})`, back) + g(`scale(1,${f(thin(o.front))})`, front);
+  // in one piece again: no twist at the waist
+  if (Math.abs(o.front - o.back) < .04) s += g(`scale(1,${f(thin(o.back))})`, rct(-16, -21, 28, 29, F, 0, 'none') + rct(-16, 8, 28, 8.6, W, 0, 'none') + pth('M-18 -23 L14 -23 M-18 18 L14 18', 'none', 2.4, INK));
+  const h = o.head === undefined ? 1 : o.head;
+  return s + g(`translate(70,${f(-20 * h)}) rotate(${f(14 * h)}) scale(1,${f(thin(h))})`, catHead(0, 0, 21, o.eyes || 'wide'));
+}
+// Boots (or any drawing of him), covered in mud: only his eyes keep their
+// colour.
+function muddyN40(art) {
+  for (const [clean, mud] of [[CAT.fur, '#8a6438'], [CAT.dark, MUD.dark], [CAT.white, '#b08a5a'], [CAT.pink, '#7a5632'], [LEATHER.cuff, MUD.mid], [LEATHER.boot, '#6a4626']]) art = art.split(`"${clean}"`).join(`"${mud}"`);
+  return art;
+}
+// The young man's grin: a white one, on top of the mud (see p3Page33).
+function mudGrinN40(tilt) {
+  const r = MUDMAN.headR, cy = -MUDMAN.H + r * 1.15, my = cy + r * .44;
+  return g(`rotate(${tilt} 0 ${f(cy + r)})`, pth(`M${f(-r * .4)} ${f(my - r * .08)} Q0 ${f(my + r * .5)} ${f(r * .4)} ${f(my - r * .08)}Z`, '#fff', 1.6));
+}
+// The two of them in their muddy hug, the young man's feet at 0,0. open:
+// their eyes open (all four of them).
+function hugN40(open) {
+  const sp = MUDMAN, H = sp.H;
+  let s = person(sp, { face: { eyes: open ? 'wide' : 'closed', brows: 'normal', mouth: 'grin' }, tilt: 7, arms: { L: 'down', R: 'down' }, noFore: 'R' }) + mudGrinN40(7);
+  let cat = bootsUp('hangN40', { eyes: open ? 'wide' : 'closed' });
+  // dollops of mud on him, and a leaf
+  cat += mudBlob(8, -148, 9, 401, MUD.mid, 1.8) + mudBlob(-10, -86, 9, 402, MUD.dark, 0) + mudBlob(8, -70, 7, 403, MUD.dark, 0) + mudBlob(-16, -64, 6, 404, MUD.mid, 1.6) + ell(-12, -98, 6, 2, 'rgba(255,248,225,.5)', 0, 'none') + g('translate(20,-148) rotate(30) scale(.8)', autumnLeaf('#d9822b'));
+  s += g('translate(68,-70) scale(-1.08,1.08)', muddyN40(cat));
+  // both his arms round Boots
+  const arm = d => limb(d, H * .06, sp.shirt);
+  s += arm(`M30 -172 L66 -142 L46 -128`) + circ(46, -128, H * .037, sp.skin, 2.2);
+  s += arm(`M-29 -172 L-34 -134 L24 -118`) + circ(27, -117, H * .037, sp.skin, 2.2);
+  return s;
+}
+// Where Boots goes: from the roof, over the top, and down into the hug; u is
+// 0 when he jumps and 1 when he lands.
+const ROOF_N40 = { x: 1004, y: 428 };
+function leapN40(u) {
+  const a = [ROOF_N40.x - 20, 330], b = [492, 440], top = 190;
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - 4 * top * u * (1 - u)];
+}
+function p3PageN40() {
+  const look = FARM_LOOK.autumn;
+  let s = rct(-20, -20, 1240, 840, 'url(#skyDay)', 0, 'none') + cloud(250, 120, 170) + cloud(560, 70, 90);
+  s += northMountain(330, 610, 900, 330, CUTTING.later, { wash: true });
+  s += pth('M-20 586 C260 566 560 590 1220 572 L1220 820 L-20 820Z', look.ground, 3, look.edge);
+  // the end of the bridge, on the left
+  for (const y of [520, 590]) s += ln(-20, y - 4, 96, y, INK, 20) + ln(-20, y - 4, 96, y, '#b0844f', 14);
+  s += timber(70, 486, 30, 190, '#8a6038') + pth('M-20 668 L128 672 L134 704 L-20 702Z', '#a87a4a', 3);
+  // the mud
+  s += pth('M-20 716 C160 690 420 690 660 704 C760 710 800 740 820 820 L-20 820Z', '#8a6438', 3, '#5a3c22') + pth('M-20 727 C160 701 420 701 656 715 C740 720 784 748 804 810', 'none', 9, 'rgba(240,214,160,.5)');
+  s += mudRipples([[120, 752, 34], [640, 752, 34], [700, 790, 30]]) + mudBubbles(4001, 90, 220, 748, 788, 3) + mudBubbles(4002, 590, 720, 748, 784, 3) + reeds(770, 760, 110, 401);
+  // the carriage: its back end, close up, the princess at the window
+  let coach = '';
+  coach += pth('M930 452 C872 520 872 640 912 726 C940 770 1040 776 1220 772 L1220 452Z', '#e6b43c', 3.6) + pth('M946 466 C894 530 894 636 930 712 C954 750 1050 756 1220 752', 'none', 7, '#9e2b2f');
+  coach += `<g data-part="window">${windowFace(PRINCESS, 1010, 510, 150, 140, { eyes: 'wide', brows: 'shock', mouth: 'O' }, 44).replace('stroke-width="2"/>', 'stroke-width="5"/>')}</g>`.replace('<clipPath', rct(1010, 510, 150, 140, '#cfe3f4', 5, INK, { rx: 8 }) + '<clipPath');
+  coach += circ(1186, 690, 8, '#9e2b2f', 2);
+  coach += rct(898, 428, 330, 32, GOLD, 3.4, INK, { rx: 9 }) + ln(912, 445, 1220, 445, '#b8862a', 2.4);
+  coach += ln(1156, 428, 1156, 190, INK, 8) + pth('M1156 192 L1082 216 L1156 244Z', '#9e2b2f', 3) + circ(1156, 188, 8, GOLD, 2);
+  s += coach;
+  // the way he has come: from the roof
+  s += `<g data-part="trail">${pth('M1040 400 C1010 300 960 240 896 214 M1006 404 C974 330 930 286 880 262 M1068 378 C1046 290 1006 220 944 180', 'none', 5, '#fbfdff', { 'stroke-dasharray': '26 18', opacity: .9 })}</g>`;
+  // the young man, looking up, his arms opening
+  const face = { eyes: 'up', brows: 'shock', mouth: 'grin' };
+  const man = person(MUDMAN, { face, tilt: 9, arms: { L: 'openN40', R: 'openN40' } }) + mudGrinN40(9);
+  const MX = 372, MY = 1004, K = 2.3;
+  s += `<g data-part="wait">${g(`translate(${MX},${MY}) scale(${K})`, `<g data-part="man">${man}</g>`)}</g>`;
+  for (const open of [1, 0]) s += `<g data-part="hug${open}" display="none">${g(`translate(${MX},${MY}) scale(${K})`, hugN40(!!open))}</g>`;
+  // the mud closes round his waist
+  s += pth('M150 800 C180 764 260 752 372 752 C484 752 566 764 596 800 L596 830 L150 830Z', '#8a6438', 3, '#5a3c22') + pth('M196 786 Q372 752 548 786', 'none', 4, '#c49c62', { opacity: .8 });
+  // Boots up on the roof, waiting to jump (only while it plays)
+  s += `<g data-part="ready" display="none" transform="translate(${ROOF_N40.x},${ROOF_N40.y})">${g('scale(-2.3,2.3)', `<g data-part="wiggle">${bootsUp('crouch', { eyes: 'bright' })}</g>`)}</g>`;
+  s += `<g data-part="turning" display="none"></g>`;
+  // and Boots in mid-air
+  s += `<g data-part="fly">${g('translate(712,300) rotate(-52) scale(2.55) translate(0,84)', bootsUp('flyN40', { eyes: 'bright', talk: 'gasp' }))}</g>`;
+  s += `<g data-part="splash" display="none" transform="translate(440,760)">${mudSplash(0, 0, 560)}</g>`;
+  s += fallingLeaves([[610, 560, 1], [60, 330, 4]]);
+  return `<g data-tap="leapN40" data-px="700" data-py="300">${s}</g>`;
+}
+// How Boots is turned at moment u of his leap: over on to his back first,
+// then the steps of the second picture, one after another.
+function turnN40(u) {
+  const over = easeN34(0, .16, u), half = (a, b) => -Math.cos(Math.PI * easeN34(a, b, u));
+  return {
+    head: u < .18 ? Math.cos(Math.PI * over) : half(.18, .3),
+    front: u < .2 ? Math.cos(Math.PI * over) : half(.3, .5),
+    back: u < .2 ? Math.cos(Math.PI * over) : half(.48, .68),
+    tuck: easeN34(.24, .34, u) * (1 - easeN34(.6, .7, u)), land: easeN34(.78, .95, u)
+  };
+}
+function tapLeapN40(c) {
+  const P = partsN34(c.svg), UP = .4, WAG = .8, JUMP = 1.6, LAND = 3, HOME = 6.1, END = 6.5;
+  const played = playN34(c, END, 4.25, s => {
+    const at = s === null ? 99 : s, inAir = at >= JUMP && at < LAND, hug = at >= LAND + .06 && at < HOME;
+    // he goes back up the way he came, very quickly; at the end he is there again
+    const back = at < UP ? easeN34(0, UP, at) : 0, flying = at < UP || at >= HOME;
+    showN34(P.fly, flying);
+    showN34(P.trail, flying);
+    P.fly.setAttribute('transform', at < UP ? `translate(${f(290 * back)},${f(40 * back - 40 * Math.sin(back * Math.PI))}) ` : '');
+    P.fly.setAttribute('opacity', at >= HOME && s !== null ? f(easeN34(HOME, END, at)) : 1);
+    // on the roof: down he goes, and wiggle, wiggle, wiggle
+    showN34(P.ready, at >= UP && at < JUMP);
+    const wag = at > WAG && at < JUMP - .12 ? Math.sin((at - WAG) * 24) : 0, squash = easeN34(JUMP - .16, JUMP, at);
+    P.wiggle.setAttribute('transform', `rotate(${f(wag * 7)} 26 -20) translate(0,${f(Math.abs(wag) * -2)}) scale(1,${(1 - .22 * squash).toFixed(3)})`);
+    // in the air, turning over
+    showN34(P.turning, inAir);
+    if (inAir) {
+      const u = (at - JUMP) / (LAND - JUMP), [x, y] = leapN40(u), turn = turnN40(u);
+      P.turning.innerHTML = g(`translate(${f(x)},${f(y)}) rotate(${f(8 - 26 * u)}) scale(-2.5,2.5)`, fallCatN40(turn));
+    }
+    // the young man reaches up, and then there are two of them
+    showN34(P.wait, !hug);
+    P.man.setAttribute('transform', inAir ? `translate(0,${f(-5 * Math.abs(Math.sin(at * 9)))})` : '');
+    const t = at - LAND, shut = t < .75 || t > .95 && t < 1.1 || t > 1.3 && t < 1.42 || t > 2.1;
+    showN34(P.hug0, hug && shut);
+    showN34(P.hug1, hug && !shut);
+    const sway = hug && t > 1.5 ? Math.sin((t - 1.5) * 5) * 1.2 : 0;
+    for (const q of [P.hug0, P.hug1]) q.setAttribute('transform', `rotate(${f(sway)} 400 800)`);
+    // the splash
+    showN34(P.splash, t > 0 && t < .8);
+    if (t > 0 && t < .8) {
+      const k = t < .12 ? .3 + t / .12 * .85 : 1.15 - (t - .12) * .5;
+      P.splash.setAttribute('transform', `translate(440,${f(760 + Math.max(0, t - .3) * 420)}) scale(${k.toFixed(3)})`);
+    }
+  });
+  if (!played) return;
+  if (reduceMotion.matches) { c.pop(760, 420, 'I’ve missed you!', 56); return; }
+  c.later(() => c.pop(690, 440, 'wiggle, wiggle…', 46), WAG * 1000);
+  c.later(() => c.pop(180, 330, 'Boots!', 60), 1900);
+  c.later(() => {
+    c.pop(720, 330, 'SPLAT!', 110);
+    c.sparks(440, 640, 30, ['#8a6438', '#7a5632', '#a07a4a'], 420, 1.3);
+  }, LAND * 1000);
+  c.later(() => c.pop(770, 640, 'blink, blink', 34), 3850);
+  c.later(() => c.pop(760, 420, 'I’ve missed you!', 58), 4450);
+}
+
+// Page 40's second picture, as before (see dv3CatLands), drawn with the
+// same turning cat as the picture, so that a tap can play it: he falls past
+// the four steps, and each one lights up as he does it.
+const STEPS_N40 = [
+  { y: 130, turn: { front: -1, back: -1 } },
+  { y: 210, turn: { front: 1, back: -1, tuck: .8 } },
+  { y: 286, turn: { front: 1, back: 1 } },
+  { y: 372, turn: { front: 1, back: 1, land: 1 } }
+];
+function dv3CatLandsN40() {
+  const X = 172, K = .82, T = 318;
+  let s = rct(40, 84, 520, 340, 'transparent', 0, 'none');
+  // the fall, a dotted line from top to bottom, and the ground
+  s += ln(X - 10, 92, X - 10, 400, SEPIA, 1.6, { 'stroke-dasharray': '2 7', opacity: .7 });
+  s += pth('M40 412 C120 408 220 414 300 410 L300 426 L40 426Z', '#b9c97a', 0, 'none') + pth('M40 412 C120 408 220 414 300 410', 'none', 3, '#7a8a4a');
+  const words = [['the head turns'], ['the front twists'], ['the back follows'], ['bent legs', 'soften the bump']];
+  STEPS_N40.forEach((q, i) => {
+    let cat = g(`translate(${X},${q.y}) scale(${K})`, fallCatN40(q.turn));
+    if (i === 1) cat += dv3Turn(X + 14, q.y, 20, 20);
+    if (i === 2) cat += dv3Turn(X - 26, q.y, 20, 20);
+    s += `<g data-part="step${i}">${cat}</g>`;
+    const ty = q.y - (i === 3 ? 12 : 4);
+    s += `<g data-part="word${i}">${tag(T, ty, i + 1, 15) + words[i].map((w, n) => note(T + 24, ty + 8 + n * 28, w, 24, 'start')).join('')}</g>`;
+  });
+  s += `<g data-part="faller" display="none"></g>`;
+  return vigSheet('How a Cat Lands on Its Feet', 333, 30) + `<g data-tap="landN40" data-px="176" data-py="100">${s}</g>` +
+    note(300, 454, 'A falling cat turns itself the right way up,', 24, 'middle') + note(300, 480, 'all in a split second.', 24, 'middle');
+}
+function tapLandN40(c) {
+  const P = partsN34(c.el), X = 172, K = .82, STEP = .85, FALL = .5, END = STEP * 4 + .7;
+  playN34(c, END, 99, s => {
+    const done = s === null || s > END, at = done ? 99 : s, n = Math.min(3, Math.floor(at / STEP));
+    for (let i = 0; i < 4; i++) {
+      // not there yet: faint; just now: bright
+      const on = done || at >= i * STEP + FALL;
+      P['step' + i].setAttribute('opacity', done ? 1 : on && i < n ? .5 : .14);
+      P['word' + i].setAttribute('opacity', on ? 1 : .25);
+    }
+    showN34(P.faller, !done);
+    if (done) return;
+    // from one step to the next: he falls and turns, and then hangs there a
+    // moment to be looked at (slowed right down: really it is a split second)
+    const from = n ? STEPS_N40[n - 1] : { y: 116, turn: { front: -1, back: -1, head: -1 } }, to = STEPS_N40[n], k = easeN34(n * STEP, n * STEP + FALL, at);
+    const roll = (a = 1, b = 1) => a === b ? a : -Math.cos(Math.PI * k), part = key => (from.turn[key] || 0) + ((to.turn[key] || 0) - (from.turn[key] || 0)) * k;
+    const t = at - 3 * STEP - FALL, squash = t > 0 && t < .4 ? 1 - .2 * Math.sin(t / .4 * Math.PI) : 1, y = from.y + (to.y - from.y) * k;
+    P.faller.innerHTML = g(`translate(${X},${f(y + 38 * (1 - squash))}) scale(${K},${f(K * squash)})`, fallCatN40({ head: roll(from.turn.head, to.turn.head), front: roll(from.turn.front, to.turn.front), back: roll(from.turn.back, to.turn.back), tuck: part('tuck'), land: part('land') }));
+  });
 }
 
 /* ---------- page 39 ---------- */
@@ -24672,32 +25762,32 @@ const PAGES = [
     note: 'The kingdom map with a new line of footprints leaving the farm toward the bridge and the mountain, and the brothers waving him off.' },
   // page 34
   { text: 'At the bridge to the northern lands, two robbers blocked the way.', theme: 'autumn', margin: 'k34',
-    art: p3Page27, vig: dv3BridgeLoad, taps: { hat27: tapHat27, grr27: tapGrr27, creak27: tapCreak27, gulp27: tapGulp27 }, robin: [850, 406, .6, true],
-    note: 'Two scruffy, bumbling robbers, one tall and one short, in big hats, on a rickety wooden bridge with their arms crossed. Comical rather than scary.' },
+    art: p3PageN34, vig: dv3BridgeLoad, taps: { haltN34: tapHaltN34, creakN34: tapCreakN34 }, robin: [1003, 512, .75, true],
+    note: 'Close on the rickety bridge, over the young man’s shoulder: two scruffy robbers, one tall and one short, in big hats, fill the way with their arms folded. Tapped, they shout “HALT!”, and then their empty tummies growl so loudly that they look down, embarrassed, and the young man says “…pardon?” Beside it, how a bridge passes your weight down to the ground.' },
   // page 35
   { text: '“Give us your coins,” they growled, “or into the mud you go!”', theme: 'autumn', margin: 'k35',
     art: p3Page28, vig: dv3MudJar, taps: { hug28: tapHug28, growl28: tapGrowl28, squeak28: tapSqueak28, blorp28: tapBlorp28 }, robin: [80, 428, .7, false],
     note: 'The robbers looming, a gloopy brown muddy creek below, and the young man clasping his hands tight: his turkey money is safe in his pocket.' },
   // page 36
   { text: 'There was a tussle and a tumble, and SPLAT!', shout: 'SPLAT!', theme: 'autumn', margin: 'k36',
-    art: p3Page29, vig: dv3Splat, cls: 'pre29', onShow: startTumble29, taps: { cloud29: tapCloud29, hat29: tapHat29, splash29: tapSplash29 }, robin: [850, 406, .6, true],
-    note: 'A cartoony dust cloud, then the young man flying over the railing into the mud.' },
+    art: p3Page29, vig: dv3SplatN36, cls: 'pre29', onShow: startTumble29, taps: { cloud29: tapCloud29, hat29: tapHat29, splash29: tapSplash29, flyN36: tapFlyN36 }, robin: [850, 406, .6, true],
+    note: 'A cartoony dust cloud, then the young man flying over the railing into the mud. Beside it, how a splat happens: up, over and down, falling faster every quarter second; a tap flies it again, dot by dot.' },
   // page 37
   { text: 'The young man was so covered in mud that he didn’t even look like himself.', theme: 'autumn', margin: 'k37',
     art: p3Page30, vig: dv3HardToSpot, taps: { blink30: tapBlink30, frog30: tapFrog30, where30: tapWhere30 }, robin: [1160, 58, .7, true],
     note: 'The young man sitting in the creek, just two blinking eyes peeking out of a mud-covered figure.' },
   // page 38
   { text: 'Just then, a grand golden carriage came rumbling up the road.', theme: 'royal', margin: 'k38',
-    art: p3Page31, vig: dv3WheelTyre, taps: { coach31: tapCoach31, guard31: tapGuard31, boots31: tapBoots31, eek31: tapEek31, mud31: tapMud31 }, robin: [1050, 406, .6, true],
-    note: 'The royal carriage with flags flying, the king and princess peering out of the window, and Boots riding up on the roof.' },
+    art: p3PageN38, vig: dv3WheelTyre, taps: { comeN38: tapComeN38, mudN38: tapMudN38 }, robin: [1168, 484, .75, true],
+    note: 'Low down by the mud and the end of the bridge: the golden carriage has come straight up the road at us, two white horses in front, the king and the princess at the windows, and Boots standing on the roof in his boots like a captain, one paw up. A tap sends it far away, and then the mud shakes, the planks rattle, the robbers’ knees knock and their hats jump, and it grows until it is here. Beside it, how a wheel gets its iron tyre.' },
   // page 39
   { text: 'The royal guards charged forward, and the robbers ran away as fast as their legs could carry them.', theme: 'royal', margin: 'k39',
-    art: p3Page32, vig: dv3Strides, taps: { charge32: tapCharge32, run32: tapRun32, hats32: tapHats32, mud32: tapMud32 }, robin: [350, 406, .6, false],
-    note: 'Guards on horseback, the robbers scrambling off in a cloud of dust.' },
+    art: p3PageN39, vig: dv3Strides, taps: { chaseN39: tapChaseN39 }, robin: [738, 573, .6, true],
+    note: 'The chase from high up: two guards on white horses gallop after the two robbers, who are running over the bridge with their arms in the air, while the young man watches from the mud. A tap runs it: over the bridge, back again, and round the tree until the robbers are chasing the guards; everyone stops and counts, the robbers go “eek!” and run off until they are tiny, and a robber’s hat stays behind on a horse’s head. Beside it, one stride of a horse is as long as four running steps.' },
   // page 40
   { text: 'And down from the carriage roof leapt Boots!', theme: 'autumn', margin: 'k40',
-    art: p3Page33, vig: dv3CatLands, taps: { leap33: tapLeap33, grin33: tapLeap33, puddle33: tapPuddle33 }, robin: [940, 422, .6, true],
-    note: 'Boots up on the carriage roof in his boots, and the young man’s muddy face breaking into a huge grin, arms flung wide. Tap him and Boots leaps down into a muddy hug.' },
+    art: p3PageN40, vig: dv3CatLandsN40, taps: { leapN40: tapLeapN40, landN40: tapLandN40 }, robin: [84, 486, .95, false],
+    note: 'Very close: Boots in mid-air in his boots, huge, arms wide, and the muddy young man below him looking up with a white grin, his arms opening. A tap plays it: Boots crouches on the carriage roof, wiggles his bottom, leaps, turns over in the air and lands, splat, in a hug, and both of them are covered in mud: “I’ve missed you!” Beside it, how a falling cat turns itself over and lands on its feet, step by step.' },
   // page 41
   { text: '“Your Majesty,” said Boots with a bow, “this is the Prince who sent you all those gifts!”', theme: 'royal', margin: 'k41',
     art: p3Page34, vig: dv3Seal, taps: { bow34: tapBow34, blink34: tapBlink34, ho34: tapHo34, lean34: tapLean34 }, robin: [962, 355, .6, true],
