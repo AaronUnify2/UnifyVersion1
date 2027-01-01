@@ -36,9 +36,8 @@ function bootsArms4(L, R) {
   return bootsUp('arms4').replace(/<g class="chead">.*?<\/g>/s, '');
 }
 // His head in the middle of an enormous yawn, in the same place as bootsUp's.
-function bootsYawnHead4(n) {
-  return catHead(0, -127, 22, 'closed') + `<g class="maw${n}">` + pth('M-12 -121 C-15 -100 -9 -93 0 -93 C9 -93 15 -100 12 -121Z', CAT.white, 2) + pth('M-8.5 -119.5 C-11 -103 -6 -97 0 -97 C6 -97 11 -103 8.5 -119.5 Q0 -124 -8.5 -119.5Z', '#6e2222', 1.6) +
-    pth('M-6 -102 Q0 -110 6 -102 Q3 -98 0 -98 Q-3 -98 -6 -102Z', CAT.pink, .8) + pth('M-7 -120.4 L-5 -114 L-3.2 -121.6 M7 -120.4 L5 -114 L3.2 -121.6', '#fff', .8) + '</g>' + pth('M-3 -124 L3 -124 L0 -120.6Z', CAT.pink, .9);
+function bootsYawnHead4() {
+  return catHead(0, -127, 22, 'closed', false, .9);
 }
 // Page 22: But when he stood up, he grew, and grew, and grew… for the foreman
 // was really an ogre! We are down on the floor beside Boots, looking up. The
@@ -87,7 +86,7 @@ function p4Page21() {
   s += ell(196, 786, 76, 10, 'rgba(20,12,8,.35)', 0, 'none') + `<g data-tap="huh421" data-px="196" data-py="520">${rct(120, 530, 160, 260, 'transparent', 0, 'none')}<g class="still421">${g('translate(196,786) scale(1.6)', fineLines(bootsUp('stand', { eyes: 'upRight' }), .85))}</g>`;
   // and yawning: hands on hips, then one great stretch
   const [hipL, hipR] = BOOTS_POSES.stand.arms.map(a => a.slice(1));
-  s += `<g class="yawn421">${g('translate(196,786) scale(1.6)', fineLines(`<g class="armsA421">${bootsArms4(hipL, hipR)}</g><g class="armsB421">${bootsArms4([[-36, -98], [-55, -92]], [[36, -98], [55, -92]])}</g><g class="armsC421">${bootsArms4([[-35, -110], [-42, -136]], [[35, -110], [42, -136]])}</g><g class="nod421">${bootsYawnHead4(421)}</g>`, .85))}</g></g>`;
+  s += `<g class="yawn421">${g('translate(196,786) scale(1.6)', fineLines(`<g class="armsA421">${bootsArms4(hipL, hipR)}</g><g class="armsB421">${bootsArms4([[-36, -98], [-55, -92]], [[36, -98], [55, -92]])}</g><g class="armsC421">${bootsArms4([[-35, -110], [-42, -136]], [[35, -110], [42, -136]])}</g><g class="nod421">${bootsYawnHead4()}</g>`, .85))}</g></g>`;
   s += `<g class="fly421" style="pointer-events:none"><g class="flyx421"><g class="flyy421"><g class="spin421">${coatButton4()}</g></g></g></g>`;
   return s;
 }
@@ -121,6 +120,12 @@ function tapRoar421(c) {
   c.pop(330, 250, 'RAAAH!', 70);
   if (reduceMotion.matches) return;
   c.once(c.pg, 'gag421', 4850);
+  // his yawn: [seconds in, how far open his mouth is]
+  const yawn = [[0, 0], [1.1, 0], [1.6, .6], [2.3, .75], [2.5, 1], [3.1, 1], [3.55, 0], [4.8, 0]];
+  playMouth(c.pg.querySelectorAll('.yawn421 .catlow'), 4800, ms => {
+    const i = Math.max(1, yawn.findIndex(k => k[0] >= ms / 1000)), [a, p] = yawn[i - 1], [b, q] = yawn[i];
+    return p + (q - p) * Math.min(1, (ms / 1000 - a) / (b - a));
+  });
   c.pop(500, 430, 'ping!', 46, 380);
   c.pop(232, 492, 'aaaaah…', 46, 1150);
   c.pop(384, 600, 'bap!', 48, 2400);

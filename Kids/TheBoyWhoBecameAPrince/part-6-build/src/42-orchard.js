@@ -120,7 +120,7 @@ function pAutumn6() {
   for (let i = 0; i < 26; i++) { const x = 560 + r() * 470, y = 690 + r() * 74; s += g(`translate(${f(x)},${f(y)}) rotate(${f(r() * 360)}) scale(1.2)`, autumnLeafFr6(['#e8b83a', '#d9822b', '#c0502a'][i % 3])); }
   // Boots, asleep to the danger, right under the lowest apple
   s += ell(B.x, B.y + 3, 52, 8, 'rgba(90,70,20,.32)', 0, 'none');
-  s += `<g data-tap="appleAutumn6" data-px="${B.x}" data-py="560"><g transform="translate(${B.x},${B.y}) scale(${B.k})"><g class="Autumn6-boots">${rct(-50, -118, 100, 122, 'transparent', 0, 'none')}<g class="Autumn6-smug">${bootsCat('sit', { eyes: 'smug', boots: true })}</g><g class="Autumn6-ow">${bootsCat('sit', { eyes: 'bright', boots: true, talk: true })}</g></g></g>`;
+  s += `<g data-tap="appleAutumn6" data-px="${B.x}" data-py="560"><g transform="translate(${B.x},${B.y}) scale(${B.k})"><g class="Autumn6-boots">${rct(-50, -118, 100, 122, 'transparent', 0, 'none')}<g class="Autumn6-smug">${bootsCat('sit', { eyes: 'smug', boots: true })}</g><g class="Autumn6-ow">${bootsCat('sit', { eyes: 'bright', boots: true, talk: 'gasp' })}</g></g></g>`;
   s += pth(`M${D.x - 14} ${D.y - 44} Q${D.x + 6} ${D.y - 38} ${D.x + 2} ${D.y - 22}`, 'none', 4, '#5a3d27');
   s += `${circ(D.x, D.y, 34, 'transparent', 0, 'none')}<g transform="translate(${D.x},${D.y})"><g class="Autumn6-drop">${appleAutumn6(D.r, '#d23a2c', true)}</g></g></g>`;
   // tall seed heads close to us, either side of him

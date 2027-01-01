@@ -2438,7 +2438,31 @@ function person(sp, o = {}) {
 
 const CAT = { fur: '#e0893a', dark: '#b5612a', white: '#fbf6ea', pink: '#e9a0a0', eye: '#86b94a' };
 
-// talk: true gives him a small open mouth under his nose, for when he is the one speaking.
+// Boots's mouth: the whole lower part of his face, so that when his mouth opens
+// his chin goes down with it. open: 0 for shut, about .3 for talking, 1 for an
+// enormous yawn; or 'rest', the small round mouth he keeps when he is speaking
+// and nothing is moving. His nose and his lip are drawn on top of it.
+function catLow(hx, hy, hr, open) {
+  const sw = Math.max(1.4, hr * .1), X = v => f(hx + hr * v), Y = v => f(hy + hr * v), RED = '#7a2a24';
+  if (open === 'rest') return ell(hx, hy + hr * .5, hr * .12, hr * .1, RED, sw * .4);
+  if (open < .03) return '';
+  const w = .13 + .21 * open, h = .08 + .7 * open, B = .41 + h, drop = Math.max(0, B + .16 - .86);
+  let s = '';
+  // his chin, let down, and the white fur round his mouth
+  if (drop > 0) s += pth(`M${X(-1)} ${Y(0)} A${f(hr)} ${f(hr * (.86 + drop))} 0 0 0 ${X(1)} ${Y(0)}`, CAT.fur, sw);
+  const c = Math.max(.66, (B + .025) / .75);
+  s += pth(`M${X(-.52)} ${Y(.14)} C${X(-.56)} ${Y(c)} ${X(.56)} ${Y(c)} ${X(.52)} ${Y(.14)} C${X(.3)} ${Y(-.06)} ${X(-.3)} ${Y(-.06)} ${X(-.52)} ${Y(.14)}Z`, CAT.white, 0, 'none');
+  // his mouth, hanging from his lip, with his tongue in it
+  s += pth(`M${X(-w)} ${Y(.42)} Q${X(-.05)} ${Y(.47)} ${X(0)} ${Y(.32)} Q${X(.05)} ${Y(.47)} ${X(w)} ${Y(.42)} C${X(w * 1.16)} ${Y(.42 + h * .62)} ${X(w * .72)} ${Y(B)} ${X(0)} ${Y(B)} C${X(-w * .72)} ${Y(B)} ${X(-w * 1.16)} ${Y(.42 + h * .62)} ${X(-w)} ${Y(.42)}Z`, RED, sw * .5);
+  if (h > .16) s += pth(`M${X(-w * .68)} ${Y(B - h * .2)} C${X(-w * .6)} ${Y(B - h * .52)} ${X(-w * .1)} ${Y(B - h * .5)} ${X(0)} ${Y(B - h * .38)} C${X(w * .1)} ${Y(B - h * .5)} ${X(w * .6)} ${Y(B - h * .52)} ${X(w * .68)} ${Y(B - h * .2)} C${X(w * .4)} ${Y(B - h * .03)} ${X(-w * .4)} ${Y(B - h * .03)} ${X(-w * .68)} ${Y(B - h * .2)}Z`, '#e8858a', 0, 'none');
+  // two tiny teeth, when it is open wide enough to see them
+  if (open > .42) for (const k of [-1, 1]) s += pth(`M${X(k * w * .82)} ${Y(.43)} L${X(k * w * .66)} ${Y(.43 + .13 * open + .03)} L${X(k * w * .46)} ${Y(.44)}Z`, '#fff', 0, 'none');
+  return s;
+}
+
+// talk: true gives him the mouth he speaks with (small and round until it
+// moves: see bootsTalks); 'gasp', the same mouth, that stays as it is; or a
+// number, his mouth that far open, as for catLow.
 function catHead(hx, hy, hr, eyes, glasses, talk) {
   const F = CAT.fur, D = CAT.dark, W = CAT.white, sw = Math.max(1.4, hr * .1);
   let s = '';
@@ -2450,6 +2474,7 @@ function catHead(hx, hy, hr, eyes, glasses, talk) {
   s += pth(`M${f(hx)} ${f(hy - hr * .84)} L${f(hx)} ${f(hy - hr * .5)} M${f(hx - hr * .3)} ${f(hy - hr * .78)} L${f(hx - hr * .22)} ${f(hy - hr * .5)} M${f(hx + hr * .3)} ${f(hy - hr * .78)} L${f(hx + hr * .22)} ${f(hy - hr * .5)}`, 'none', sw * .8, D);
   s += pth(`M${f(hx - hr * .52)} ${f(hy + hr * .14)} C${f(hx - hr * .56)} ${f(hy + hr * .66)} ${f(hx + hr * .56)} ${f(hy + hr * .66)} ${f(hx + hr * .52)} ${f(hy + hr * .14)} C${f(hx + hr * .3)} ${f(hy - hr * .06)} ${f(hx - hr * .3)} ${f(hy - hr * .06)} ${f(hx - hr * .52)} ${f(hy + hr * .14)}Z`, W, 0, 'none');
   s += pth(`M${f(hx - hr * .13)} ${f(hy + hr * .06)} L${f(hx)} ${f(hy - hr * .46)} L${f(hx + hr * .13)} ${f(hy + hr * .06)}Z`, W, 0, 'none');
+  if (talk) s += `<g class="catlow" data-low="${f(hx)},${f(hy)},${f(hr)},${f(sw * (typeof talk === 'number' ? .5 : .4))}">${catLow(hx, hy, hr, typeof talk === 'number' ? talk : 'rest')}</g>`;
   for (const side of [-1, 1]) {
     const ex = hx + side * hr * .4, ey = hy - hr * .08;
     if (eyes === 'wide') {
@@ -2473,11 +2498,10 @@ function catHead(hx, hy, hr, eyes, glasses, talk) {
   }
   s += pth(`M${f(hx - hr * .12)} ${f(hy + hr * .18)} L${f(hx + hr * .12)} ${f(hy + hr * .18)} L${f(hx)} ${f(hy + hr * .3)}Z`, CAT.pink, sw * .4);
   s += pth(`M${f(hx)} ${f(hy + hr * .3)} Q${f(hx - hr * .05)} ${f(hy + hr * .45)} ${f(hx - hr * .2)} ${f(hy + hr * .42)} M${f(hx)} ${f(hy + hr * .3)} Q${f(hx + hr * .05)} ${f(hy + hr * .45)} ${f(hx + hr * .2)} ${f(hy + hr * .42)}`, 'none', sw * .5);
-  if (talk) s += pth(`M${f(hx - hr * .15)} ${f(hy + hr * .43)} Q${f(hx)} ${f(hy + hr * .37)} ${f(hx + hr * .15)} ${f(hy + hr * .43)} Q${f(hx)} ${f(hy + hr * .8)} ${f(hx - hr * .15)} ${f(hy + hr * .43)}Z`, '#7a2a24', sw * .5);
   for (const side of [-1, 1]) for (let k = 0; k < 3; k++) {
     s += ln(hx + side * hr * .42, hy + hr * (.3 + k * .07), hx + side * hr * 1.3, hy + hr * (.1 + k * .2), INK, Math.max(.6, hr * .035), { opacity: .7 });
   }
-  return s;
+  return talk ? `<g class="catnod${talk === true ? ' catsays' : ''}">${s}</g>` : s;
 }
 
 // Boots in different poses. Feet at (0,0) unless noted.
@@ -15598,7 +15622,7 @@ function chaseTail5() {
   s += pth('M-24 -66 Q-18 -56 -24 -48 M-10 -70 Q-4 -60 -10 -52 M4 -71 Q10 -62 4 -54', 'none', 2.2, D) + pth('M20 -56 C34 -54 34 -40 26 -34 C16 -32 10 -42 20 -56Z', W, 0, 'none');
   s += leg([-16, -34], [-18, -16], [-36, -8]);
   s += limb('M16 -36 L36 -18 L54 -22', 9.5, F) + ell(55, -23, 6.4, 5.2, W, 1.6);
-  s += g('rotate(-16 40 -72)', catHead(42, -76, 20, 'bright', false, true));
+  s += g('rotate(-16 40 -72)', catHead(42, -76, 20, 'bright', false, 'gasp'));
   return s;
 }
 // Fallen over: flat on his back, boots in the air, stars going round.
@@ -16467,6 +16491,57 @@ function afterShow() {
   const p = PAGES[current];
   if (p.onShow) p.onShow(tapContext(pg.querySelector('.pic svg') || pg));
   if (!seen.has(current)) { seen.add(current); hintTaps(pg); }
+  bootsTalks(pg);
+}
+
+/* ---------- Boots talks ---------- */
+
+// Plays Boots's mouth, by redrawing it as it moves. els: the mouths (class
+// catlow); at(t): how far open it is, t milliseconds in; nod: his head bobs
+// along too (but not inside a catstill). When it ends each mouth goes back to how it was. A new play on
+// the same mouth takes over from the old one.
+function playMouth(els, ms, at, nod) {
+  if (reduceMotion.matches) return;
+  els = [...els].map(el => {
+    if (!el.catWas) {
+      // some pictures have their lines made finer: keep to their width
+      const inked = [...el.querySelectorAll('[stroke-width]')].pop();
+      const [hx, hy, hr, sw] = el.dataset.low.split(',').map(Number);
+      el.catWas = { html: el.innerHTML, hx, hy, hr, k: inked ? inked.getAttribute('stroke-width') / sw : 1 };
+    }
+    return el;
+  });
+  const me = {}, t0 = performance.now();
+  els.forEach(el => { el.catPlay = me; });
+  const step = now => {
+    const t = now - t0;
+    for (const el of els) {
+      if (el.catPlay !== me || !el.isConnected) continue;
+      const w = el.catWas, head = nod && !el.closest('.catstill') && el.closest('.catnod');
+      if (t >= ms) {
+        el.innerHTML = w.html;
+        if (head) head.removeAttribute('transform');
+        continue;
+      }
+      const open = Math.max(0, at(Math.max(0, t)));
+      el.innerHTML = catLow(w.hx, w.hy, w.hr, open).replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${f(v * w.k)}"`);
+      if (head) head.setAttribute('transform', `rotate(${f(3 * Math.sin(t / 310) * Math.min(1, (ms - t) / 300))} ${w.hx} ${f(w.hy + w.hr * .8)}) translate(0,${f(-w.hr * .1 * open)})`);
+    }
+    if (t < ms && els.some(el => el.catPlay === me && el.isConnected)) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Talking: a run of syllables, some wide and some small, with a little stop
+// for breath now and then.
+const CAT_SAYS = [.34, .2, .42, .14, 0, .3, .44, .18, .36, 0, .24, .4, .16, .3];
+const catTalk = t => CAT_SAYS[Math.floor(t / 190) % CAT_SAYS.length] * Math.sin(t % 190 / 190 * Math.PI);
+
+// Whenever a page opens where Boots is the one speaking, and whenever he is
+// tapped there, he talks.
+function bootsTalks(where, ms = 2660) {
+  const els = where.querySelectorAll('.pic .catsays .catlow');
+  if (els.length) playMouth(els, ms, catTalk, true);
 }
 
 function hintTaps(pg) {
@@ -16551,6 +16626,7 @@ function handleTap(target) {
   const key = t.getAttribute('data-tap');
   const p = PAGES[current];
   const fn = (p.taps && p.taps[key]) || TAPS[key];
+  if (t.querySelector('.catsays')) bootsTalks(t.closest('.page'));
   if (fn) fn(tapContext(t));
 }
 

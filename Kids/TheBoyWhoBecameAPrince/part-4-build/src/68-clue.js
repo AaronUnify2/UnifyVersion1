@@ -181,7 +181,7 @@ function countingClue4() {
   const claws = [[-54, -114, -24], [-46, -118, 0], [-38, -114, 24]].map(([x, y, a], i) => g(`translate(${x},${y}) rotate(${a})`, `<g class="clawClue4 c${i + 1}">${pth('M-3.6 4 C-4 -6 -2 -12 1 -17 C4 -11 4 -4 3.6 4Z', '#fffdf4', 1.6)}</g>`)).join('');
   let s = bootsUp('countClue4', { eyes: 'smug' });
   s += claws + circ(-46, -108, 9.5, CAT.white, 1.8) + pth('M-49 -115 v6 M-43 -115 v6', 'none', 1.4);
-  return s + `<g class="sayClue4">${catHead(0, -127, 22, 'smug', false, true)}</g>`;
+  return s + `<g class="sayClue4 catstill">${catHead(0, -127, 22, 'smug', false, true)}</g>`;
 }
 
 // Page 23: “So that was who ate the plates! That was who left the footprint!

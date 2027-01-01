@@ -184,7 +184,7 @@ function loungeHarvest7(eyes, talk) {
   for (const x of [-6, 8, 22, 36]) s += pth(`M${x} -34 Q${x + 4} -26 ${x + 1} -19`, 'none', 2.2, D);
   s += bootLeg([26, -6], [18, 10], [22, 30], -1);
   s += catArm([-20, -6], [-26, 14], [-20, 30]);
-  s += g('rotate(-8 -44 -22)', catHead(-46, -28, 20, eyes, false, talk));
+  s += g('rotate(-8 -44 -22)', catHead(-46, -28, 20, eyes, false, talk ? 'gasp' : 0));
   // the other paw, propping up his chin
   return s + catArm([-24, -4], [-52, 4], [-52, -9]);
 }

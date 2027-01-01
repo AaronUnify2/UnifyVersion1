@@ -295,7 +295,7 @@ const CAKE_BootsDance7 = { x: 994, y: 762, k: .98 };    // the cake’s table
 // What is left of a sugar fir, an icing cap and his head, coming out of the
 // middle of the cake; its neck at (0, 0).
 function headBootsDance7() {
-  let s = `<g>${catHead(0, -26, 33, 'bright', false, true)}</g>`;
+  let s = `<g>${catHead(0, -26, 33, 'bright', false, 'gasp')}</g>`;
   s += pth('M-31 -44 C-36 -62 -16 -72 -6 -64 C2 -76 26 -68 28 -52 C36 -46 30 -36 24 -42 C20 -34 14 -42 12 -48 C6 -40 -2 -44 -4 -50 C-10 -40 -18 -40 -20 -46 C-24 -38 -32 -38 -31 -44Z', '#fffaf0', 2.2, INK);
   s += g('translate(2,-60) rotate(9)', sugarFirDance7(56));
   // icing on his nose and one cheek, and a sugar flower over his ear
@@ -345,7 +345,7 @@ function pBootsDance7() {
     `<g class="BootsDance7-shadow">${ell(0, 4, 56, 9, 'rgba(40,40,30,.32)', 0, 'none')}</g>` +
     `<g class="BootsDance7-toe">${at(bootsUp('toeDance7', { eyes: 'smug', talk: true }))}</g>` +
     `<g class="BootsDance7-leap">${at(bootsUp('splitDance7', { eyes: 'closed' }))}</g>` +
-    `<g class="BootsDance7-slide">${at(bootsUp('kneesDance7', { eyes: 'closed', talk: true }) + pth('M-46 2 H-96 M-40 -10 H-120 M-52 -24 H-104', 'none', 3, 'rgba(255,246,214,.9)'))}</g>`);
+    `<g class="BootsDance7-slide">${at(bootsUp('kneesDance7', { eyes: 'closed', talk: 'gasp' }) + pth('M-46 2 H-96 M-40 -10 H-120 M-52 -24 H-104', 'none', 3, 'rgba(255,246,214,.9)'))}</g>`);
   // bits of cake flying
   const r = rng(7957);
   let bits = '';

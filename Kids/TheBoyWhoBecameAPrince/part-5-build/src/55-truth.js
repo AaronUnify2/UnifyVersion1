@@ -164,7 +164,7 @@ function chaseTail5() {
   s += pth('M-24 -66 Q-18 -56 -24 -48 M-10 -70 Q-4 -60 -10 -52 M4 -71 Q10 -62 4 -54', 'none', 2.2, D) + pth('M20 -56 C34 -54 34 -40 26 -34 C16 -32 10 -42 20 -56Z', W, 0, 'none');
   s += leg([-16, -34], [-18, -16], [-36, -8]);
   s += limb('M16 -36 L36 -18 L54 -22', 9.5, F) + ell(55, -23, 6.4, 5.2, W, 1.6);
-  s += g('rotate(-16 40 -72)', catHead(42, -76, 20, 'bright', false, true));
+  s += g('rotate(-16 40 -72)', catHead(42, -76, 20, 'bright', false, 'gasp'));
   return s;
 }
 // Fallen over: flat on his back, boots in the air, stars going round.

@@ -67,7 +67,7 @@ k('spin', [(0, tr('scale(.5)')), (.36, tr('scale(.5)')), (.6, tr('rotate(-200deg
 swap('still', [(1.1, 3.6)], out=True); swap('yawn', [(1.1, 3.6)])
 swap('armsA', [(1.1, 2.3), (3.3, 3.6)]); swap('armsB', [(2.3, 2.46), (3.16, 3.3)]); swap('armsC', [(2.46, 3.16)])
 k('nod', [(0, tr('')), (1.1, tr('')), (1.6, tr('rotate(-9deg) translateY(-1px)')), (2.3, tr('rotate(-9deg) translateY(-1px)')), (2.5, tr('rotate(7deg) translateY(-3px)')), (3.1, tr('rotate(7deg) translateY(-3px)')), (3.55, tr('')), (4.8, tr(''))], origin='0 -108px')
-k('maw', [(0, tr('scale(.5, .1)')), (1.1, tr('scale(.5, .1)')), (1.6, tr('scale(.9, .8)')), (2.3, tr('scale(1, 1)')), (2.5, tr('scale(1.2, 1.2)')), (3.1, tr('scale(1.2, 1.2)')), (3.55, tr('scale(.5, .1)')), (4.8, tr('scale(.5, .1)'))], origin='0 -121px')
+# (his mouth, in the yawn, is played by tapRoar421 in 61-house.js)
 
 # ---- page 24 ----
 # Boots slides a book out ("ooh!") and reads it, while the rest drop into the

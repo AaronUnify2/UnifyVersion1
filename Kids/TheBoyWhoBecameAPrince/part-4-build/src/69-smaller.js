@@ -163,23 +163,18 @@ BOOTS_POSES.clawsSmaller4 = Object.assign({}, BOOTS_POSES.stand, {
 // A yawn, drawn over catHead: his eyes screwed up, his jaw down as far as it
 // will go. size 1 is a small yawn, 2 a big one and 3 takes up most of the cat.
 function catYawnSmaller4(hx, hy, r, size) {
-  const w = r * [.3, .42, .62][size - 1], h = r * [.62, .98, 1.5][size - 1], y = hy + r * (size === 3 ? .16 : .3), jaw = r * .17;
-  let s = catHead(hx, hy, r, 'closed');
-  s += pth(`M${f(hx - w - jaw)} ${f(y - r * .02)} C${f(hx - w - jaw * 1.5)} ${f(y + h * .8)} ${f(hx - w * .7)} ${f(y + h + jaw)} ${f(hx)} ${f(y + h + jaw)} C${f(hx + w * .7)} ${f(y + h + jaw)} ${f(hx + w + jaw * 1.5)} ${f(y + h * .8)} ${f(hx + w + jaw)} ${f(y - r * .02)}Z`, CAT.white, 2);
-  s += pth(`M${f(hx - w)} ${f(y + h * .1)} C${f(hx - w * .8)} ${f(y - h * .08)} ${f(hx + w * .8)} ${f(y - h * .08)} ${f(hx + w)} ${f(y + h * .1)} C${f(hx + w * 1.15)} ${f(y + h * .8)} ${f(hx + w * .6)} ${f(y + h)} ${f(hx)} ${f(y + h)} C${f(hx - w * .6)} ${f(y + h)} ${f(hx - w * 1.15)} ${f(y + h * .8)} ${f(hx - w)} ${f(y + h * .1)}Z`, '#6e2222', 1.8);
-  // his tongue, curling up at the tip, and four small teeth
-  s += pth(`M${f(hx - w * .6)} ${f(y + h * .9)} C${f(hx - w * .6)} ${f(y + h * .45)} ${f(hx + w * .6)} ${f(y + h * .45)} ${f(hx + w * .6)} ${f(y + h * .9)} C${f(hx + w * .3)} ${f(y + h * .99)} ${f(hx - w * .3)} ${f(y + h * .99)} ${f(hx - w * .6)} ${f(y + h * .9)}Z`, '#e8858a', 1.1) + ln(hx, y + h * .64, hx, y + h * .92, '#b5585e', 1);
-  for (const k of [-1, 1]) s += pth(`M${f(hx + k * w * .78)} ${f(y + h * .05)} L${f(hx + k * w * .6)} ${f(y + h * .26)} L${f(hx + k * w * .42)} ${f(y + h * .02)}Z`, '#fff', 1);
-  // his nose, pushed up, and his eyes screwed shut
-  s += pth(`M${f(hx - r * .13)} ${f(y - r * .17)} L${f(hx + r * .13)} ${f(y - r * .17)} L${f(hx)} ${f(y - r * .04)}Z`, CAT.pink, 1);
-  if (size > 1) for (const k of [-1, 1]) s += pth(`M${f(hx + k * r * .2)} ${f(hy - r * .26)} L${f(hx + k * r * .42)} ${f(hy - r * .1)} L${f(hx + k * r * .66)} ${f(hy - r * .16)}`, 'none', 1.8);
+  let s = catHead(hx, hy, r, 'closed', false, YAWNS_Smaller4[size]);
+  // his eyes, screwed shut
+  if (size > 1) for (const k of [-1, 1]) s += pth(`M${f(hx + k * r * .2)} ${f(hy - r * .3)} Q${f(hx + k * r * .4)} ${f(hy - r * .4)} ${f(hx + k * r * .6)} ${f(hy - r * .26)}`, 'none', 1.6, CAT.dark);
   return s;
 }
+// How far open his mouth goes in each yawn (see catLow).
+const YAWNS_Smaller4 = [0, .5, .72, 1];
 // yawn: 0 for his usual face, with every yawn waiting; or 1 to 3 for one that
 // is always showing.
 function bootsClawsSmaller4(yawn) {
   const o = BOOTS_POSES.clawsSmaller4, [hx, hy, tilt] = o.head, R = `rotate(${tilt} ${hx} ${hy + 18})`;
-  let s = bootsUp('clawsSmaller4', { eyes: 'smug', altEyes: 'closed', talk: true }) + pth('M-52 -119 l-3 -6 M-47.5 -122 l-1 -7 M-42 -121.5 l1.5 -6.6 M-38 -118 l4 -5', 'none', 1.5);
+  let s = bootsUp('clawsSmaller4', { eyes: 'smug', altEyes: 'closed', talk: !yawn }) + pth('M-52 -119 l-3 -6 M-47.5 -122 l-1 -7 M-42 -121.5 l1.5 -6.6 M-38 -118 l4 -5', 'none', 1.5);
   if (yawn) return s + g(R, catYawnSmaller4(hx, hy, 22, yawn));
   for (const n of [1, 2, 3]) s += `<g class="yawn${n}Smaller4"><g class="gapeSmaller4">${g(R, catYawnSmaller4(hx, hy, 22, n))}</g></g>`;
   return s;
@@ -288,6 +283,8 @@ function sayYawnSmaller4(c, n, word) {
   c.pg.classList.remove('y1Smaller4', 'y2Smaller4', 'y3Smaller4');
   showSmaller4(c, `y${n}Smaller4`, 1900);
   c.pop(200, 486, word, 40 + n * 4);
+  // his mouth opens slowly, stays open while he says it, and shuts again
+  playMouth(c.pg.querySelectorAll(`.yawn${n}Smaller4 .catlow`), 1900, t => YAWNS_Smaller4[n] * (t < 520 ? Math.sin(t / 520 * Math.PI / 2) : t < 1350 ? 1 - .07 * Math.sin((t - 520) / 130) : Math.max(0, 1 - (t - 1350) / 480)));
 }
 function tapMouseSmaller4(c) {
   const p = c.pg.classList;
