@@ -108,21 +108,23 @@ const KINGMAN_V42 = { id: 'king', sp: TP_KING3_OLD }, KIDMAN_V42 = { id: 'kid', 
 
 /* ---------- things ---------- */
 
-// A short golden chain hanging between two hands: links lying flat and
-// links on their edge, by turns. k: how thick.
-function linksV42(a, b, k) {
-  const A = [a[0], a[1] + 10 * k], B = [b[0], b[1] + 10 * k], d = Math.hypot(B[0] - A[0], B[1] - A[1]), sag = Math.max(20, 46 - d * .16) * k, pts = [];
-  const at = t => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t + sag * 4 * t * (1 - t)];
-  let len = 0, last = A;
-  const far = [0];
-  for (let i = 1; i <= 40; i++) { const p = at(i / 40); len += Math.hypot(p[0] - last[0], p[1] - last[1]); far.push(len); last = p; }
-  const n = Math.max(3, Math.round(len / (12.5 * k)) | 1), along = q => { let i = 1; while (i < 40 && far[i] < q) i++; return (i - 1 + (q - far[i - 1]) / (far[i] - far[i - 1] || 1)) / 40; };
+// One small golden flower, its middle at (0,0), about 20 across.
+const flowerV42 = k => {
   let s = '';
-  for (let j = 0; j < 2; j++) for (let i = 0; i < n; i++) {
-    if (i % 2 !== j) continue;
-    const q = (i + .5) / n * len, [x, y] = at(along(q)), p = at(along(Math.max(0, q - 3))), r = at(along(Math.min(len, q + 3))), turn = Math.atan2(r[1] - p[1], r[0] - p[0]) * 180 / Math.PI;
-    s += g(`translate(${f(x)},${f(y)}) rotate(${f(turn)}) scale(${fineV42(k)})`, j ? pth('M-7 0 L7 0', 'none', 8.6, TP.ink) + pth('M-7 0 L7 0', 'none', 4.4, TP.weld[1]) : ell(0, 0, 10.5, 7, 'none', 7.4, TP.ink) + ell(0, 0, 10.5, 7, 'none', 3.8, TP.weld[0]));
-  }
+  for (let i = 0; i < 5; i++) { const a = (i * 72 - 90) * Math.PI / 180; s += circ(f(Math.cos(a) * 6.4), f(Math.sin(a) * 6.4), 5.4, TP.weld[0], 2.6, TP.ink); }
+  for (let i = 0; i < 5; i++) { const a = (i * 72 - 90) * Math.PI / 180; s += circ(f(Math.cos(a) * 5.6), f(Math.sin(a) * 5.6), 4.4, TP.weld[0], 0, 'none'); }
+  return g(`scale(${fineV42(k)})`, s + circ(0, 0, 3.6, TP.madder[0], 1.6, TP.ink));
+};
+// The golden chain is a daisy chain: a fine golden thread with small golden
+// flowers on it, hanging loosely from one hand to the next. (Never metal
+// links: nobody here is tied to anybody.) k: how thick.
+function linksV42(a, b, k) {
+  const A = [a[0], a[1] + 4 * k], B = [b[0], b[1] + 4 * k], d = Math.hypot(B[0] - A[0], B[1] - A[1]), sag = Math.max(20, 46 - d * .16) * k;
+  const at = t => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t + sag * 4 * t * (1 - t)];
+  const way = `M${f(A[0])} ${f(A[1])} Q${f((A[0] + B[0]) / 2)} ${f((A[1] + B[1]) / 2 + sag * 2)} ${f(B[0])} ${f(B[1])}`;
+  let s = pth(way, 'none', 6.4 * k, TP.ink) + pth(way, 'none', 3.2 * k, TP.weld[0]);
+  const n = Math.max(1, Math.min(5, Math.round((d + sag) / (34 * k))));
+  for (let i = 0; i < n; i++) { const [x, y] = at((i + 1) / (n + 1)); s += g(`translate(${f(x)},${f(y)}) rotate(${(i * 31) % 72})`, flowerV42(k)); }
   return s;
 }
 const linkV42 = w => Math.max(.5, Math.min(1.1, w.h / 400 + .06));
@@ -520,4 +522,4 @@ function vVoiceV42() {
 }
 const TAPS_V42 = { askV42: tapAskV42, owlV42: tapOwlV42 };
 
-const NOTE_V42 = 'Tapestry: a golden chain of people, hand to hand, going back through time. Near us, in his tower by lantern light, stands the old third king with his white beard and spectacles, a great book open on the table before him. At his left hand is a small boy whose wooden lion has lost a front wheel, with a big golden question mark over it. The chain runs from the king’s other hand to people who wrote things down, each further off and longer ago: a scholar from Baghdad, a shipbuilder from China, a woman from India with a zero on her slate, the woman who wrote the book about mills, a farmer fast asleep on his feet, a potter with a pot on her head, a scribe from Egypt, and an old woman who scratches on a stone beside a wooden wheel. Behind her the people are only golden shapes, smaller and smaller, back into the light. The owl sits on the king’s shelf writing everything down, and the crowned robin is on the beam. Tap the king or the chain: the question climbs from hand to hand. The scholar shrugs, “not me!”, the shipbuilder nearly drops it, “whoops!”, it lands on the sleeping farmer, “BONK!”, and plops into the pot, until the old woman far back laughs, “Of course!”. Her answer comes sliding all the way down the chain, “WHOOOSH!”, into the king’s book: a wheel with a peg through the middle. “Aha!”, and he mends the toy. Tap again: the boy drives his lion off, “brrrum!”, and the wheel comes off again. Tap the owl: out of her beak rolls a paper ribbon that goes right across the sky, with everything on it, and springs back, “FWIP!”. Beside it, a voice fades and writing stays: a shout is gone in a moment, but marks pressed in clay five thousand years ago are still there to read.';
+const NOTE_V42 = 'Tapestry: people hand to hand, going back through time, joined by a golden daisy chain. Near us, in his tower by lantern light, stands the old third king with his white beard and spectacles, a great book open on the table before him. At his left hand is a small boy whose wooden lion has lost a front wheel, with a big golden question mark over it. The chain runs from the king’s other hand to people who wrote things down, each further off and longer ago: a scholar from Baghdad, a shipbuilder from China, a woman from India with a zero on her slate, the woman who wrote the book about mills, a farmer fast asleep on his feet, a potter with a pot on her head, a scribe from Egypt, and an old woman who scratches on a stone beside a wooden wheel. Behind her the people are only golden shapes, smaller and smaller, back into the light. The owl sits on the king’s shelf writing everything down, and the crowned robin is on the beam. Tap the king or the chain: the question climbs from hand to hand. The scholar shrugs, “not me!”, the shipbuilder nearly drops it, “whoops!”, it lands on the sleeping farmer, “BONK!”, and plops into the pot, until the old woman far back laughs, “Of course!”. Her answer comes sliding all the way down the chain, “WHOOOSH!”, into the king’s book: a wheel with a peg through the middle. “Aha!”, and he mends the toy. Tap again: the boy drives his lion off, “brrrum!”, and the wheel comes off again. Tap the owl: out of her beak rolls a paper ribbon that goes right across the sky, with everything on it, and springs back, “FWIP!”. Beside it, a voice fades and writing stays: a shout is gone in a moment, but marks pressed in clay five thousand years ago are still there to read.';

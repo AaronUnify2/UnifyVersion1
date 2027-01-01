@@ -103,10 +103,10 @@ function tpMotif(kind, i) {
     return tpLine('M-22 4 C-14 -10 -6 -10 0 2 C6 14 14 14 22 0', 3) + pth('M-14 -2 C-10 -8 -6 -8 -4 -2', 'none', 2, TP.woad[1]);
   }
   if (kind === 'chain') {
-    // three links of a golden chain: one lying flat, one on its edge, one flat
-    let s = '';
-    for (const x of [-15, 15]) s += ell(x, 0, 11, 7, 'none', 7, TP.ink) + ell(x, 0, 11, 7, 'none', 3.4, TP.weld[0]);
-    return s + pth('M-6 0 L6 0', 'none', 8, TP.ink) + pth('M-6 0 L6 0', 'none', 3.6, TP.weld[1]);
+    // a piece of golden daisy chain: a thread with a flower on it
+    let s = tpLine('M-26 -2 C-14 8 14 8 26 -2', 3);
+    for (let i = 0; i < 5; i++) { const a = (i * 72 - 90) * Math.PI / 180; s += circ(f(Math.cos(a) * 7), f(4 + Math.sin(a) * 7), 6, TP.weld[0], 2.2, TP.ink); }
+    return s + circ(0, 4, 4.4, TP.madder[0], 1.8, TP.ink);
   }
   if (kind === 'books') {
     const cols = ['madder', 'woad', 'sage'];
