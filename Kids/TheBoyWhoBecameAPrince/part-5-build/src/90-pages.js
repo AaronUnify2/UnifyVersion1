@@ -88,12 +88,12 @@ const PAGES = [
     taps: {},
     note: 'STAND-IN: sorry at every door' },
   // page 17
-  { text: '“But the raiders still had no food of their own. So the king made a deal: ‘Work for the kingdom, and you’ll never go hungry again.’”', theme: 'engineer', margin: 'tin17', art: p5Page7, vig: p5Vig7,
-    taps: { beckon7: tapBeckon7, wow7: tapWow7 },
-    note: 'The second king at the open gate, sacks of grain on one side and a heap of spades, hammers and buckets on the other, and the raiders peering in, very surprised. The lion looks over the top of the gate. Beside it, the market balance: a sack of grain in one pan, and a spade and a hammer in the other, perfectly even, just like the prince’s deal with the robbers in Part Four, page 6.' },
+  { text: '“But the raiders still had no food of their own. So the king made a deal: ‘Work for the kingdom, and you’ll never go hungry again.’”', theme: 'engineer', margin: 'tin17', art: pDealV17, vig: vJobV17,
+    taps: { dealV17: tapDealV17 },
+    note: 'Near and warm, at the king’s open gate. The second king holds out his hand, and the biggest, shaggiest raider is just about to take it, with the others crowding up behind him. A cook stirs the soup, and bread is waiting by the oven inside. All you can see of the lion is one huge paw over the wall, the tip of his tail, and one closed eye in the tower window. Tap the hands: they shake on it, so hard that the king’s crown hops and the raider’s furs shed a mouse, a nut and a snowball. One great eye opens. The gate swings wide, the smell of bread floats out in a ribbon and lifts all the raiders in by their noses, and there they are at the table, munching. Tap again and they come out, full. Beside it, a sack that is taken once is soon gone, but a job brings a sack again and again.' },
   // page 18
-  { text: '“‘Keep the peace,’ said the king, ‘and these walls will guard you too.’ And the king kept the rules as well, for a promise only works if everyone keeps it.”', theme: 'engineer', margin: 'tin18', art: pPromise5, vig: vPromise5, robin: ROBIN_Promise5,
-    taps: TAPS_Promise5, note: NOTE_Promise5 },
+  { text: '“‘Keep the peace,’ said the king, ‘and these walls will guard you too.’ And the king kept the rules as well, for a promise only works if everyone keeps it.”', theme: 'engineer', margin: 'tin18', art: pQueueV18, vig: vArchV18, robin: ROBIN_Promise5,
+    taps: { queueV18: tapQueueV18, archV18: tapArchV18 }, note: 'The queue at the store’s hatch: a raider, a farmer, a goose, the king in his crown with his bowl, and a very small child in front of him. On the wall hangs the rule, a picture of a queue with a king in it. Tap the king: he tiptoes past the child, everybody turns to look, somebody coughs, and the lion’s enormous toe taps the rule. Back he goes, very pink, and the child pats his hand. Tap again: he creeps along behind his bowl, and the goose honks. The third time he waits, and he is given the very last bun. He breaks it in two for the farmer and himself, the goose gulps his half, and the child shares hers with him. Beside it, a stone bridge: tap it and one stone comes out and they all tumble; tap again and it stands, and somebody walks over.' },
   // page 19
   { text: '“At first, the king paid them in grain. But a family can only eat so much, and the rest went damp, or the mice got it. All that hard work, gone by spring.”', theme: 'market', margin: 'tin19', art: pDamp5, vig: vDamp5, robin: ROBIN_Damp5,
     taps: TAPS_Damp5, note: NOTE_Damp5 },
@@ -106,9 +106,9 @@ const PAGES = [
     taps: { furnace9: tapFurnace9, clang9: tapClang9 },
     note: 'Tapestry smiths at a glowing furnace, one pumping the bellows, silver trickling into little round moulds, and another bringing his hammer down on a stamp with the king’s face. Tap the furnace: the bellows puff, the fire roars, and the silver drips into a mould. Tap the smith with the hammer: clang! and out pops a shiny coin. Beside it, from rock to coin in four steps: crush the ore, heat it in the furnace, pour the melted silver, and stamp the coin.' },
   // page 22
-  { text: '“The king paid the raiders in silver coins, and anyone could bring a coin to the king’s store and swap it for grain.”', theme: 'market', margin: 'tin22', art: p5Page10, vig: p5Vig10,
-    taps: { pay10: tapPay10, bite10: tapBite10, hatch10: tapHatch10 },
-    note: 'Out in the country the raiders mend the road, dig a ditch and cart stones; at the front, pay day: the king at his table with a chest of silver coins, one for each raider. The youngest bites his coin to see if it’s real, and at the store’s hatch a raider swaps his coin for a sack. The lion watches over the hill. Beside it, what a coin is worth: one coin, one sack, because the store behind the hatch is always full, so a coin can always buy something real.' },
+  { text: '“The king paid the raiders in silver coins, and anyone could bring a coin to the king’s store and swap it for grain.”', theme: 'market', margin: 'tin22', art: pCoinV22, vig: vCoinV22,
+    taps: { coinV22: tapCoinV22 },
+    note: 'Pay day, very near: the king holds a silver coin over the shaggy raider’s palm, his chest of coins beside him, and the store’s hatch is open at the other end, with sacks stacked to the top. A wooden runway slopes from the store all the way back to the chest. Each tap follows the one coin a step further. It drops into the raider’s palm; he bites it, ow, it’s real; he slides it over the counter; a sack of grain comes out, thump; and the coin rolls home along the runway and into the chest, clink, while the raider runs home with his sack and is back in time to be paid again. Beside it, what a coin is worth: one sack, as long as the store is full.' },
   // page 23
   { text: '“Soon everyone used coins. A coin is a favour saved for later: help today, and tomorrow spend it on bread or a tool.”', theme: 'market', margin: 'tin23', art: p5Page11, vig: p5Vig11,
     taps: { hammer11: tapHammer11, loaf11: tapLoaf11, coin11: tapCoin11 },
@@ -120,9 +120,9 @@ const PAGES = [
   { text: '“Even the squirrel buried a coin or two. And because the walls were strong and the farmers were brave, what you saved stayed yours.”', theme: 'market', margin: 'tin25', art: pSafe5, vig: vSafe5, robin: ROBIN_Safe5,
     taps: TAPS_Safe5, note: NOTE_Safe5 },
   // page 26
-  { text: '“The raiders settled outside the walls, and those who helped most were trusted with lands: the first lords and ladies.”', theme: 'market', margin: 'tin26', art: p5Page12, vig: dv5Vig12,
-    taps: { flag12: tapFlag12, me12: tapMe12 },
-    note: 'In front of the walled town, the king hands a little flag to a raider kneeling in his furs: the flag is for his new lands. A lady who was a raider too holds hers up high, and the youngest looks on. All round the walls the farms are spreading, a new farmer is sowing his field, and on the hill the lady’s new house flies her blue flag. Tap a flag: it flutters. Tap the kneeling raider: “me?”, “yes, you!”. The lion rises behind the town like a second sun. Beside it, the map: the walls, farms all round them, and the first lords’ and ladies’ houses out on the hills, each joined to the town by a thin golden chain.' },
+  { text: '“The raiders settled outside the walls, and those who helped most were trusted with lands: the first lords and ladies.”', theme: 'market', margin: 'tin26', art: pValleyV26, vig: vTrustV26,
+    taps: { flagV26: tapFlagV26 },
+    note: 'High up, from behind the lion’s back: two round ears, a great deal of mane, and the king sitting on him with a bundle of flags, looking out over a wide new valley with a river, the walled town and bare plots pegged out with string. The first lady has her house already, and waves. Tap: the king throws a flag, and where it lands a house springs up, then a garden, and children run out. After three, he holds out the last one to the shaggiest raider, who looks behind him and then points at himself: “Me?” He bursts into happy tears, and they water a flower, which opens. Tap again to start with a bare valley. Beside it, how trust grows, a step at a time: one sack, then a whole cartful, then the key.' },
   // page 27
   { text: '“At last the quarry was empty. Year after year, rain and springs filled the hole, until it became the Great Lake.”', theme: 'river', margin: 'tin27', art: p5Page13, vig: p5Vig13,
     taps: { rain13: tapRain13, spring13: tapSpring13 },
