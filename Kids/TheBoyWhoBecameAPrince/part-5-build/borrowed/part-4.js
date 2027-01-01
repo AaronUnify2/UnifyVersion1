@@ -1,7 +1,7 @@
 /* =====================================================================
    BORROWED FROM PART FOUR: a copy, made by tools/borrow4.mjs from
-   part-4.html at commit 466521c. Do not edit it here: Part Four is
-   where these are drawn. Taken for Part Five: northCoach, bareMountain, longShadow, mist, northMap, coachInside4, velvetSeat4, coachWindow4, longHair4, princeCapeSeated4, fineLines, manorHouse, eveningSky4, windmillMill, swaleField4, ROBBER_TALL_BARE, ROBBER_SHORT_BARE, princeTurned4, princeBack4, keepOutSign, manorGate, longRoom, ogreHead, ogreClothes4, sellerHatOnly, logHeap4, ranAway422, and what
+   part-4.html at commit af4a049. Do not edit it here: Part Four is
+   where these are drawn. Taken for Part Five: northCoach, bareMountain, longShadow, mist, northMap, coachInside4, velvetSeat4, coachWindow4, longHair4, princeCapeSeated4, fineLines, manorHouse, eveningSky4, windmillMill, swaleField4, ROBBER_TALL_BARE, ROBBER_SHORT_BARE, princeTurned4, princeBack4, keepOutSign, manorGate, longRoom, ogreHead, ogreClothes4, sellerHatOnly, logHeap4, ranAway422, rdCut, rdEdge, rdZed, rdDo, rdAt, rdBoot, rdBootFront, rdLeg, rdArm, rdTail, rdHead, rdRun, rdPuff, rdPeak, rdStone, rdLogEnd, rdPrint, rdAsleep, rdZeds, rdHen, rdSit, rdStand, rdFrog, cbHHead, cbHYawn, cbHNote, cbHTail, cbHLeg, cbHStars, cbHFingers, cbHThumb, cbHStool, ogre, lion, mouse, castKing, castPrincess, tin_N26b, tins_N26b, bootsUp, and what
    they need that Part Three doesn't already have.
    ===================================================================== */
 /* =====================================================================
@@ -49,6 +49,73 @@ function tornEdge(x0, y0, x1, y1, n, depth) {
     d += ` L${f(x0 + (x1 - x0) * t)} ${f(y0 + (y1 - y0) * t + depth * k)} L${f(x0 + (x1 - x0) * u)} ${f(y0 + (y1 - y0) * u)}`;
   }
   return d;
+}
+
+// One of his feet, flat on the floor, toes towards us. (x, 0) is its middle.
+function ogreFoot(x, side) {
+  const S = OGRE.skin;
+  let s = pth(`M${f(x - 62)} 2 C${f(x - 74)} -26 ${f(x - 40)} -58 ${f(x)} -58 C${f(x + 40)} -58 ${f(x + 74)} -26 ${f(x + 62)} 2Z`, S, 3);
+  for (const [dx, r] of [[-48, 15], [-18, 16], [13, 16], [side > 0 ? 46 : 46, 18]]) {
+    s += circ(x + dx, -9, r, S, 2.6) + pth(`M${f(x + dx - r * .5)} -10 Q${f(x + dx)} ${f(-10 - r * .9)} ${f(x + dx + r * .5)} -10 Q${f(x + dx)} -4 ${f(x + dx - r * .5)} -10Z`, OGRE.nail, 1.4);
+  }
+  return s + pth(`M${f(x - 22)} -40 q10 -6 20 -1 M${f(x + 8)} -46 q8 -4 16 1`, 'none', 1.6, OGRE.shade);
+}
+
+// A big lumpy hand. kind: fist | open (palm up) | point | claw.
+function ogreHand(x, y, side, kind) {
+  const S = OGRE.skin;
+  let s = '';
+  if (kind === 'point') s += limb(`M${f(x)} ${f(y - 4)} L${f(x + side * 56)} ${f(y - 16)}`, 19, S) + ell(x + side * 60, y - 18, 6, 5, OGRE.nail, 1.3);
+  if (kind === 'claw') for (const [dx, dy] of [[-30, -38], [-11, -50], [12, -50], [32, -36]]) s += limb(`M${f(x + dx * .5)} ${f(y - 12)} L${f(x + dx)} ${f(y + dy)}`, 17, S) + ell(x + dx * 1.08, y + dy - 6, 5, 7, OGRE.nail, 1.2);
+  // palm up, with nothing in it: the fingers spread out to the side
+  if (kind === 'open') {
+    for (const [dx, dy] of [[46, -40], [66, -24], [72, -4], [62, 14]]) s += limb(`M${f(x + side * 10)} ${f(y + dy * .2)} L${f(x + side * dx)} ${f(y + dy)}`, 18, S) + ell(x + side * (dx + 5), y + dy - 3, 6, 5, OGRE.nail, 1.2);
+    s += limb(`M${f(x - side * 14)} ${f(y - 8)} L${f(x - side * 22)} ${f(y - 38)}`, 18, S) + ell(x, y, 37, 26, S, 3) + ell(x + side * 10, y - 1, 24, 18, S, 0, 'none');
+    return s + pth(`M${f(x - 20)} ${f(y - 4)} q20 13 42 -2 M${f(x - side * 12)} ${f(y - 16)} q${f(side * 8)} 10 ${f(side * 4)} 24`, 'none', 2, OGRE.shade);
+  }
+  s += circ(x, y, 31, S, 3);
+  if (kind === 'fist' || !kind || kind === 'point') {
+    for (let i = 0; i < (kind === 'point' ? 3 : 4); i++) s += ell(x + side * (4 - i * 2) - 20 + i * 13, y + 15 + (i === 0 || i === 3 ? -3 : 0), 8.5, 12, S, 2.2);
+    s += limb(`M${f(x - side * 22)} ${f(y - 8)} L${f(x - side * 2)} ${f(y + 2)}`, 15, S);
+  }
+  if (kind === 'claw') s += circ(x, y - 8, 24, S, 0, 'none') + pth(`M${f(x - 16)} ${f(y - 2)} q16 12 32 -2 M${f(x - 12)} ${f(y + 10)} q12 6 24 0`, 'none', 1.8, OGRE.shade) + limb(`M${f(x - side * 24)} ${f(y + 4)} L${f(x - side * 42)} ${f(y - 14)}`, 15, S) + circ(x - side * 16, y + 4, 12, S, 0, 'none');
+  return s;
+}
+
+// Where his elbows and hands go: [elbow, hand, kind of hand], for the arm on
+// the right of the picture (mirrored for the left).
+const OGRE_ARMS = {
+  down: [[212, -262], [206, -146], 'fist'],
+  hip: [[262, -286], [170, -206], 'fist'],
+  chest: [[238, -268], [66, -322], 'fist'],
+  up: [[256, -446], [240, -566], 'claw'],
+  shrug: [[222, -262], [296, -352], 'open'],
+  point: [[262, -392], [366, -452], 'point'],
+  table: [[230, -262], [150, -176], 'fist']
+};
+function ogreArm(side, pose) {
+  const [e, h, kind] = OGRE_ARMS[pose];
+  return ogreArmAt(side, kind, [side * 142, -398], [side * e[0], e[1]], [side * h[0], h[1]]);
+}
+// The same arm from any shoulder, by any elbow, to any hand.
+function ogreArmAt(side, kind, [sx, sy], [ex, ey], [hx, hy]) {
+  const S = OGRE.skin;
+  // the bare forearm, and the burst sleeve down to the elbow
+  let s = limb(`M${f(ex)} ${f(ey)} L${f(hx)} ${f(hy)}`, 46, S);
+  s += pth(`M${f(ex + (hx - ex) * .42 - 8)} ${f(ey + (hy - ey) * .42)} q8 5 16 0 M${f(ex + (hx - ex) * .6 - 6)} ${f(ey + (hy - ey) * .6)} q7 4 13 0`, 'none', 1.8, OGRE.shade);
+  const u = unit([ex, ey], [hx, hy]), n = [-u[1], u[0]], c = along([ex, ey], u, 24);
+  const a = along(c, n, 32), b = along(c, n, -32), a0 = along([ex, ey], n, 32), b0 = along([ex, ey], n, -32);
+  let d = `M${pt(a0)} L${pt(a)}`;
+  for (let i = 1; i <= 5; i++) {
+    const t = (i - .5) / 5, q = i / 5, k = i % 2 ? 24 : 13;
+    d += ` L${f(a[0] + (b[0] - a[0]) * t + u[0] * k)} ${f(a[1] + (b[1] - a[1]) * t + u[1] * k)} L${f(a[0] + (b[0] - a[0]) * q)} ${f(a[1] + (b[1] - a[1]) * q)}`;
+  }
+  s += pth(`${d} L${pt(b0)}Z`, SELLER_PLUM, 2.6);
+  s += limb(`M${f(sx)} ${f(sy)} L${f(ex)} ${f(ey)}`, 64, SELLER_PLUM);
+  s += pth(`M${f(ex)} ${f(ey)} L${pt(along(c, u, 4))}`, 'none', 61, SELLER_PLUM, { 'stroke-linecap': 'butt' });
+  // creases where it bends
+  s += pth(`M${pt(along(along([ex, ey], n, -side * 4), u, -6))} q${f(u[0] * 4 - n[0] * side * 8)} ${f(u[1] * 4 - n[1] * side * 8)} ${f(u[0] * 18)} ${f(u[1] * 18)}`, 'none', 2, '#2c2033');
+  return s + ogreHand(hx, hy, side, kind);
 }
 
 // His head, its middle at 0,0, about 150 wide at the jaw and 150 tall: small
@@ -115,6 +182,161 @@ function ogreHead(o = {}) {
   s += pth('M-44 -66 C-40 -90 -16 -96 0 -95 C16 -96 40 -90 44 -66 C30 -78 14 -80 0 -78 C-14 -80 -30 -78 -44 -66Z', SELLER_INK, 2);
   if (!o.noHat) s += g('translate(6,-90) rotate(-9)', sellerHatOnly(21 * (o.hatK || 1)));
   return g(o.tilt ? `rotate(${o.tilt})` : '', s);
+}
+
+// The whole ogre. o.arms: { L, R } from OGRE_ARMS; o.eyes, o.mouth, o.tilt as
+// for his head; o.noLegs: only from the belt up (behind a table).
+function ogre(o = {}) {
+  const arms = Object.assign({ L: 'hip', R: 'chest' }, o.arms || {}), S = OGRE.skin, P = SELLER_PLUM;
+  let s = '';
+  if (!o.noLegs) {
+    s += ell(0, 4, 210, 16, 'rgba(40,25,15,.22)', 0, 'none');
+    // the tails of his long coat, hanging behind
+    s += pth(`M-150 -230 L-168 -78${tornEdge(-168, -78, -44, -72, 4, 22)} L-30 -150 L30 -150 L44 -72${tornEdge(44, -72, 168, -78, 4, 22)} L150 -230Z`, '#33253b', 2.8);
+    for (const k of [-1, 1]) {
+      s += limb(`M${k * 66} -150 L${k * 86} -34`, 54, S);
+      // trousers, split at the shin
+      s += pth(`M${k * 30} -170 L${k * 40} -92${tornEdge(k * 40, -92, k * 118, -90, 4, 18)} L${k * 112} -170Z`, OGRE.trousers, 2.8);
+      s += ogreFoot(k * 92, k);
+    }
+  }
+  // the great barrel of him: a shirt stretched tight, bare belly below it
+  s += pth('M-128 -428 C-186 -380 -206 -290 -186 -216 C-170 -158 -96 -128 0 -128 C96 -128 170 -158 186 -216 C206 -290 186 -380 128 -428Z', OGRE.shirt, 3.2);
+  s += pth('M-120 -196 C-70 -236 70 -236 120 -196 C92 -150 50 -134 0 -134 C-50 -134 -92 -150 -120 -196Z', S, 2.4) + circ(0, -176, 6, OGRE.shade, 1.8);
+  s += pth('M-6 -410 C-14 -350 -14 -290 -8 -226 M-40 -396 q-12 50 -8 90 M44 -396 q12 50 8 90', 'none', 1.8, '#a8936a');
+  // the last two buttons hanging on, and the gaps where the others were
+  for (const [y, on] of [[-372, 1], [-332, 1], [-292, 0], [-254, 0]]) s += on ? circ(-9, y, 7, GOLD, 1.8) : '';
+  s += pth('M-10 -312 C6 -302 6 -286 -9 -274 C-24 -286 -24 -302 -10 -312Z', S, 2.2) + pth('M-9 -272 C10 -260 10 -242 -8 -228 C-26 -242 -26 -260 -9 -272Z', S, 2.2);
+  // his belt, let out to its last hole
+  s += pth('M-176 -196 C-110 -150 110 -150 176 -196 L180 -176 C112 -128 -112 -128 -180 -176Z', '#5a3a24', 2.6) + rct(-18, -160, 36, 30, GOLD, 2.4, INK, { rx: 4 }) + rct(-9, -152, 18, 14, '#5a3a24', 1.6);
+  // the coat, burst open: it can't reach across his middle any more
+  for (const k of [-1, 1]) {
+    s += pth(`M${k * 66} -436 C${k * 108} -430 ${k * 140} -424 ${k * 152} -404 C${k * 206} -350 ${k * 214} -270 ${k * 190} -196 L${k * 176} -168 C${k * 150} -186 ${k * 120} -232 ${k * 112} -292 C${k * 106} -350 ${k * 80} -400 ${k * 48} -418Z`, P, 3);
+    // its collar, and a seam that has gone at the shoulder
+    s += pth(`M${k * 40} -432 L${k * 78} -440 L${k * 92} -384 L${k * 62} -400Z`, '#5c4569', 2.2);
+    s += pth(`M${k * 134} -412 l${k * 10} 12 l${k * -8} 8 l${k * 14} 10 l${k * -6} 10 l${k * 13} 10 l${k * -24} -8 l${k * 4} -12 l${k * -11} -8 l${k * 6} -12Z`, OGRE.shirt, 1.8);
+    s += pth(`M${k * 130} -318 l${k * 10} 6 M${k * 134} -300 l${k * 10} 5 M${k * 142} -280 l${k * 9} 4`, 'none', 1.8, '#cbb98f');
+  }
+  if (o.behindHead) s += o.behindHead;
+  // an arm held across his chest goes in front of him; the rest go at his sides
+  s += `<g class="ogrearm">${ogreArm(-1, arms.L)}</g><g class="ogrearm">${ogreArm(1, arms.R)}</g>`;
+  s += g('translate(0,-470)', `<g class="ogrehead">${ogreHead(o)}</g>`);
+  return s;
+}
+
+/* ---------- the lion ----------
+   Enormous and rather pleased with himself: a tawny body, seen from the
+   side, under a great mane as black as the seller's hair, and his face
+   turned to us, with the moustache. Paws at 0,0, facing right; about 470
+   tall to the top of his mane and 640 long.
+   o.mouth: roar | hmph | smile; o.eyes: cross | open | aside | closed. */
+const LION = { fur: '#d9a04a', dark: '#b27a2c', light: '#f0c987', mane: '#2b2129', maneLight: '#4d3a52', nose: '#7a3f3a' };
+
+function lionHead(o = {}) {
+  const F = LION.fur, mouth = o.mouth || 'roar', eyes = o.eyes || 'cross';
+  let s = '';
+  // the mane: two rings of wavy locks, longest under his chin
+  const q = rng(41), at = (r, t) => [Math.cos(t) * r, Math.sin(t) * r * .97 + 6];
+  for (const [n, R, len, col] of [[21, 112, 48, LION.mane], [17, 84, 44, LION.maneLight]]) {
+    for (let i = 0; i < n; i++) {
+      const a = (i + q() * .3) / n * Math.PI * 2 - Math.PI / 2, w = Math.PI / n * 1.5, L = len * (.78 + q() * .5) + Math.max(0, Math.sin(a)) * 34, bend = (q() > .5 ? 1 : -1) * w * .5;
+      const b0 = at(R * .55, a - w), b1 = at(R * .55, a + w), tip = at(R + L, a + bend * .9 + Math.cos(a) * .1), c0 = at(R + L * .35, a - w * 1.12), c1 = at(R + L * .28, a + w * 1.12);
+      s += pth(`M${pt(b0)} C${pt(at(R * .9, a - w * 1.25))} ${pt(c0)} ${pt(tip)} C${pt(c1)} ${pt(at(R * .9, a + w * 1.25))} ${pt(b1)}Z`, col, 2.4);
+    }
+  }
+  s += circ(0, 6, 92, LION.maneLight, 0, 'none');
+  // ears
+  for (const k of [-1, 1]) s += circ(k * 66, -70, 25, F, 3) + circ(k * 66, -66, 14, LION.nose, 0, 'none', { opacity: .55 });
+  // the face
+  s += pth('M-74 -22 C-76 -66 -36 -88 0 -88 C36 -88 76 -66 74 -22 C72 14 62 34 46 52 C28 70 -28 70 -46 52 C-62 34 -72 14 -74 -22Z', F, 3);
+  s += pth('M-24 -82 C-20 -50 -22 -24 -20 2 L20 2 C22 -24 20 -50 24 -82Z', LION.light, 0, 'none', { opacity: .55 });
+  // muzzle and mouth
+  if (mouth === 'roar') {
+    s += pth('M-56 36 C-44 22 44 22 56 36 C62 76 40 112 0 112 C-40 112 -62 76 -56 36Z', '#5a1f22', 3.2);
+    s += pth('M-32 96 C-26 70 26 70 32 96 C18 112 -18 112 -32 96Z', '#d0727a', 1.8) + ln(0, 78, 0, 102, '#a8505a', 1.8);
+    for (const x of [-36, 36]) s += pth(`M${x - 10} 28 L${x * .97} 62 L${x + 10} 28Z`, '#fbf6e6', 2) + pth(`M${x * .8 - 8} 104 L${x * .84} 80 L${x * .8 + 9} 102Z`, '#fbf6e6', 2);
+    for (const x of [-16, -5, 6, 17]) s += pth(`M${x - 5} 30 L${x} 41 L${x + 6} 30Z`, '#fbf6e6', 1.4);
+  }
+  s += ell(-23, 24, 30, 23, LION.light, 2.6) + ell(23, 24, 30, 23, LION.light, 2.6);
+  if (mouth === 'hmph') s += pth('M-26 54 Q0 42 26 54', 'none', 4) + pth('M-12 62 q12 -5 24 0', 'none', 2, LION.dark);
+  if (mouth === 'smile') s += pth('M0 40 Q-4 54 -24 52 M0 40 Q4 54 24 52', 'none', 3);
+  for (const k of [-1, 1]) for (const [x, y] of [[30, 20], [38, 28], [28, 33]]) s += circ(k * x, y, 1.8, LION.dark, 0, 'none');
+  s += pth('M-24 -14 C-16 -22 16 -22 24 -14 C22 6 10 14 0 14 C-10 14 -22 6 -24 -14Z', LION.nose, 2.8) + ell(-8, -8, 6, 3, 'rgba(255,255,255,.4)', 0, 'none');
+  // the same thin moustache
+  s += thinMoustache(0, 24, 100, 5.4);
+  // eyes and brows
+  for (const k of [-1, 1]) {
+    const x = k * 34, y = -38;
+    if (eyes === 'closed') s += pth(`M${x - 14} ${y} Q${x} ${y + 9} ${x + 14} ${y}`, 'none', 3.4);
+    else {
+      const px = eyes === 'aside' ? (o.look || 1) * 6 : 0, py = eyes === 'aside' ? -2 : 0;
+      s += ell(x, y, 15, 14, '#f6ecc0', 2.6) + circ(x + px, y + py, 6, INK, 0, 'none') + circ(x + px + 2, y + py - 2, 1.9, '#fff', 0, 'none');
+      if (eyes === 'aside') s += pth(`M${x - 17} ${y} Q${x} ${y - 20} ${x + 17} ${y} Q${x} ${y - 7} ${x - 17} ${y}Z`, F, 2.2);
+    }
+  }
+  if (eyes === 'cross') s += pth('M-58 -62 Q-34 -62 -14 -46 M58 -62 Q34 -62 14 -46', 'none', 8, SELLER_INK);
+  else s += pth('M-54 -64 Q-34 -72 -16 -62 M16 -66 Q36 -82 56 -68', 'none', 7, SELLER_INK);
+  return g(o.tilt ? `rotate(${o.tilt})` : '', s);
+}
+function lion(o = {}) {
+  const F = LION.fur, D = LION.dark;
+  // a leg that grows out of the body: filled all over, inked only down its
+  // sides, with a big soft paw
+  const paw = (x, col) => pth(`M${x - 40} 2 C${x - 50} -24 ${x - 28} -40 ${x} -40 C${x + 30} -40 ${x + 54} -26 ${x + 48} 2Z`, col, 3) + pth(`M${x - 4} 0 q-3 -10 0 -17 M${x + 18} 0 q-2 -9 1 -16`, 'none', 2.2);
+  const hind = (dx, col) => pth(`M${dx - 244} -214 C${dx - 262} -140 ${dx - 252} -112 ${dx - 238} -80 C${dx - 232} -56 ${dx - 232} -36 ${dx - 230} -18 L${dx - 176} -18 C${dx - 178} -36 ${dx - 184} -54 ${dx - 172} -74 C${dx - 136} -100 ${dx - 112} -130 ${dx - 116} -186`, col, 3) + paw(dx - 200, col);
+  const fore = (dx, col) => pth(`M${dx + 142} -200 C${dx + 136} -130 ${dx + 148} -70 ${dx + 150} -18 L${dx + 204} -18 C${dx + 208} -70 ${dx + 230} -130 ${dx + 236} -200`, col, 3) + paw(dx + 180, col);
+  let s = ell(0, 4, 290, 17, 'rgba(40,25,15,.2)', 0, 'none');
+  // the tail, with a black tuft
+  s += `<g class="liontail">${limb('M-232 -252 C-304 -250 -326 -312 -300 -372', 16, F)}${pth('M-310 -356 C-338 -384 -330 -424 -292 -442 C-276 -412 -272 -378 -292 -354 C-298 -350 -304 -350 -310 -356Z', LION.mane, 2.8)}${pth('M-298 -366 q-8 -24 4 -48', 'none', 1.8, LION.maneLight)}</g>`;
+  s += hind(66, D) + fore(-62, D);
+  // a deep chest, a tucked-up belly and a round haunch
+  s += pth('M-250 -206 C-262 -286 -204 -330 -134 -326 C-70 -322 -24 -300 46 -306 C108 -312 150 -340 202 -328 C252 -308 264 -222 242 -162 C226 -118 180 -98 130 -106 C62 -118 4 -142 -58 -148 C-96 -150 -128 -138 -160 -122 C-206 -110 -242 -140 -250 -206Z', F, 3.2);
+  s += pth('M-40 -150 C30 -138 90 -110 160 -106 C110 -134 40 -156 -40 -150Z', LION.light, 0, 'none', { opacity: .75 });
+  s += hind(0, F) + fore(0, F);
+  // where the leg meets his side: the fur again, so no seam shows
+  s += pth('M-236 -216 C-210 -262 -150 -262 -122 -190 L-160 -150 L-236 -170Z', F, 0, 'none') + pth('M146 -206 C160 -250 220 -250 232 -206 L226 -160 L150 -160Z', F, 0, 'none');
+  s += pth('M-118 -178 C-112 -214 -132 -244 -162 -256 M-226 -286 q24 -18 52 -18', 'none', 2.4, D);
+  s += g('translate(196,-330)', `<g class="lionhead">${lionHead(o)}</g>`);
+  return s;
+}
+
+/* ---------- the mouse ----------
+   Sitting up, paws on his hips, as proud as ever: small, grey and smug, his
+   moustache wider than his face. About 100 tall at this size; the pages
+   draw him at a fraction of it. o.eyes: smug | open | closed;
+   o.pose: proud | bow. */
+const MOUSE = { fur: '#aaa39c', dark: '#857d77', light: '#d8d2c8', pink: '#e6a9a6' };
+function mouse(o = {}) {
+  const F = MOUSE.fur, D = MOUSE.dark, eyes = o.eyes || 'smug';
+  let s = ell(4, 2, 46, 6, 'rgba(40,25,15,.2)', 0, 'none');
+  // his tail, curling round
+  s += pth('M22 -8 C56 2 84 -8 80 -28 C78 -42 60 -42 60 -30', 'none', 7.4, INK) + pth('M22 -8 C56 2 84 -8 80 -28 C78 -42 60 -42 60 -30', 'none', 4.2, MOUSE.pink);
+  // feet
+  for (const k of [-1, 1]) s += ell(k * 16, -3, 15, 6, MOUSE.pink, 2) + pth(`M${k * 16 - 8} -3 l-3 3 M${k * 16} -2 l0 4 M${k * 16 + 8} -3 l3 3`, 'none', 1.2);
+  // a pear of a body, with a pale tummy
+  s += pth('M0 -66 C-18 -64 -32 -34 -30 -16 C-28 0 28 0 30 -16 C32 -34 18 -64 0 -66Z', F, 2.6);
+  s += pth('M0 -50 C-11 -46 -19 -28 -18 -16 C-16 -4 16 -4 18 -16 C19 -28 11 -46 0 -50Z', MOUSE.light, 0, 'none');
+  // arms: paws on his hips
+  for (const k of [-1, 1]) s += limb(`M${k * 17} -46 L${k * 36} -34 L${k * 24} -22`, 5, F) + circ(k * 24, -22, 4.6, MOUSE.pink, 1.6);
+  // ears
+  let h = '';
+  for (const k of [-1, 1]) h += circ(k * 26, -27, 20, F, 2.6) + circ(k * 26, -26, 13, MOUSE.pink, 0, 'none');
+  // head, coming to a little pointed nose
+  h += pth('M0 -26 C-22 -26 -30 -8 -26 6 C-20 18 -8 24 0 24 C8 24 20 18 26 6 C30 -8 22 -26 0 -26Z', F, 2.6);
+  h += ell(0, 12, 13, 10, MOUSE.light, 0, 'none');
+  for (const k of [-1, 1]) {
+    const x = k * 11, y = -5;
+    if (eyes === 'closed') h += pth(`M${x - 6} ${y} Q${x} ${y + 5} ${x + 6} ${y}`, 'none', 2);
+    else {
+      h += ell(x, y, 5.4, 6, '#fff', 1.6) + circ(x, y + .6, 2.8, INK, 0, 'none') + circ(x + 1, y - .6, .9, '#fff', 0, 'none');
+      if (eyes === 'smug') h += pth(`M${x - 6.6} ${y - .5} Q${x} ${y - 9} ${x + 6.6} ${y - .5} Q${x} ${y - 3.4} ${x - 6.6} ${y - .5}Z`, D, 1.2);
+    }
+  }
+  h += pth('M-18 -15 Q-11 -19 -5 -14 M5 -17 Q13 -24 19 -17', 'none', 2.6, SELLER_INK);
+  h += pth('M-5 16 Q2 22 10 14', 'none', 1.8);
+  h += g('translate(0,12) scale(1,.6)', thinMoustache(0, 0, 66, 3)) + ell(0, 5, 5, 4, MOUSE.pink, 1.6);
+  s += g('translate(0,-80)', `<g class="mousehead">${h}</g>`);
+  return o.pose === 'bow' ? g('rotate(14)', s) : s;
 }
 
 /* =====================================================================
@@ -194,6 +416,203 @@ function combOver(cx, cy, r) {
 }
 const ROBBER_TALL_BARE = Object.assign({}, ROBBER_TALL, { hairStyle: 'bald', more: (cx, cy, r) => tallRobberFace(cx, cy, r) + combOver(cx, cy, r) });
 const ROBBER_SHORT_BARE = RUNNER_SHORT;
+// The king: crown, spectacles and long white beard.
+function castKing(face) {
+  return { svg: castBust(KING, { r: 21, x: -6, cut: 2.3, face: Object.assign({ eyes: 'open', brows: 'normal', mouth: 'smile', specs: true }, face) }), box: [-42, -104, 30] };
+}
+// The princess, peeping over the line.
+function castPrincess(face) {
+  return { svg: castBust(PRINCESS, { r: 23, x: -6, cut: 1.95, hands: true, face: Object.assign({ eyes: 'open', brows: 'normal', mouth: 'smile' }, face) }), box: [-40, -98, 28] };
+}
+
+/* =====================================================================
+   PART FOUR · the corner, on the road
+   While the prince mends things, Boots has his own journey in the corner,
+   racing ahead to the old house. Onward is always to the right. He runs,
+   he tires, he falls asleep on a log, the log is driven off the wrong way,
+   and he has it all to run again. One small scene for each page, each with
+   one tap that ends where it began. How things move is in
+   14-corner-road.css; all its names begin with rd.
+   ===================================================================== */
+
+// Only what is left of right and above floor can be seen. rdEdge is for
+// something going round the right-hand edge: it is hidden past the gold line.
+let rdClipUses = 0;
+function rdCut(right, inner, floor = 30) {
+  const id = 'rdcut' + (++rdClipUses);
+  return `<clipPath id="${id}"><rect x="-200" y="-300" width="${200 + right}" height="${300 + floor}"/></clipPath>` + g('', inner, { 'clip-path': `url(#${id})` });
+}
+const rdEdge = inner => rdCut(55.5, inner);
+const rdZed = (x, y, r) => pth(`M${x - r} ${y - r} L${x + r} ${y - r} L${x - r} ${y + r} L${x + r} ${y + r}`, 'none', 2.6, '#4a5f96');
+
+/* ---------- Boots, small and bold ---------- */
+// The same Boots, side on, about 100 tall, with thick lines so that he
+// reads when he is the size of a thumb.
+
+const rdDo = (how, s) => `<g class="${how}">${s}</g>`;
+// Something that turns or stretches about the point (x, y).
+const rdAt = (x, y, how, s) => g(`translate(${x},${y})`, rdDo(how, g(`translate(${-x},${-y})`, s)));
+
+// One boot. (x, y) is his ankle, and the sole is 6 below it; rot tips it
+// (90: toe down, kicked out behind). Toe to the right.
+const rdBoot = (x, y, rot = 0, k = 1) => g(`translate(${x},${y}) rotate(${rot}) scale(${k})`,
+  pth('M-6 -14 L-6 3 L16 3 C17 -4 9 -6 6 -7 L6 -14Z', LEATHER.boot, 2.2) + pth('M-6 5 L16 5', 'none', 3.4, LEATHER.sole) +
+  pth('M-10 -22 L10 -22 L7.5 -12 L-7.5 -12Z', LEATHER.cuff, 2.2) + rct(-2.6, -9, 5.4, 5.4, GOLD, 1.1));
+// A boot seen from the front.
+const rdBootFront = (x, y, k = 1) => g(`translate(${x},${y}) scale(${k})`,
+  pth('M-7 -14 L-7 0 C-10 2 -10 6 -6 6 L6 6 C10 6 10 2 7 0 L7 -14Z', LEATHER.boot, 2.2) + pth('M-8 6 L8 6', 'none', 3, LEATHER.sole) +
+  pth('M-10 -22 L10 -22 L7.5 -12 L-7.5 -12Z', LEATHER.cuff, 2.2) + rct(-2.7, -9, 5.4, 5.4, GOLD, 1.1));
+// A leg: hip, knee, and its boot [x, y, rot]. The fur goes into the boot's top.
+function rdLeg(hip, knee, [x, y, rot = 0]) {
+  const a = rot * Math.PI / 180, tx = x + Math.sin(a) * 17, ty = y - Math.cos(a) * 17;
+  return limb(`M${hip[0]} ${hip[1]} Q${knee[0]} ${knee[1]} ${f(tx)} ${f(ty)}`, 9, CAT.fur) + rdBoot(x, y, rot);
+}
+// An arm: shoulder, elbow, and a white paw.
+const rdArm = (sh, el, paw) => limb(`M${sh[0]} ${sh[1]} Q${el[0]} ${el[1]} ${paw[0]} ${paw[1]}`, 7, CAT.fur) + circ(paw[0], paw[1], 5.6, CAT.white, 2);
+const rdTail = d => limb(d, 7, CAT.fur) + pth(d, 'none', 7, CAT.dark, { 'stroke-dasharray': '3.5 8', 'stroke-dashoffset': '-5', 'stroke-linecap': 'butt' });
+// His head. o.look: [x, y], which way his eyes are turned, each -1 to 1.
+function rdHead(x, y, r, o = {}) {
+  let s = catHead(x, y, r, o.eyes || 'open', false, o.talk);
+  if (o.look) for (const k of [-1, 1]) {
+    const ex = x + k * r * .4, ey = y - r * .12;
+    s += ell(ex, ey, r * .27, r * .28, '#a5d465', 1.6) + ell(ex + o.look[0] * r * .12, ey + o.look[1] * r * .12, r * .12, r * .16, INK, 0, 'none') + circ(ex + o.look[0] * r * .12 + 1.2, ey + o.look[1] * r * .12 - 1.8, 1.1, '#fff', 0, 'none');
+  }
+  return o.tilt ? g(`rotate(${o.tilt} ${x} ${y + r * .8})`, s) : s;
+}
+
+// Boots running to the right, both boots off the ground. He is drawn with two
+// sets of arms and legs, one each way round: rdStrideA shows, and rdStrideB
+// takes turns with it when he is tapped, so his legs fly.
+//   o.head: his head, if it is not his running one; o.hat: on top of it
+//   o.legs: a class of their own for his legs (the wheel of boots hides them)
+function rdRun(o = {}) {
+  const A = s => rdDo('rdStrideA', s), B = s => rdDo('rdStrideB', s), leg = s => o.legs ? rdDo(o.legs, s) : s;
+  const fore = hip => leg(rdLeg(hip, [18, -40], [29, -15, -38])), aft = hip => leg(rdLeg(hip, [-16, -22], [-40, -19, 72]));
+  const up = sh => rdArm(sh, [26, -38], [36, -53]), back = sh => rdArm(sh, [-4, -38], [-17, -45]);
+  const far = [-3, -34], near = [-9, -33], shF = [13, -54], shN = [5, -53];
+  return A(up(shF)) + B(back(shF)) + A(aft(far)) + B(fore(far)) +
+    rdAt(-16, -38, 'rdStream', rdTail('M-16 -38 C-30 -42 -36 -58 -52 -57')) +
+    catTorso([-9, -35], [9, -58], 14, 12, 1) +
+    A(fore(near)) + B(aft(near)) +
+    rdAt(14, -58, 'rdNod', (o.head || rdHead(20, -76, 19, { tilt: 5, eyes: 'bright' })) + (o.hat || '')) +
+    A(back(shN)) + B(up(shN));
+}
+// Puffs of dust kicked up behind him.
+const rdPuff = (x, y, k = 1) => g(`translate(${x},${y}) scale(${k})`, pth('M-10 4 C-16 3 -15 -5 -9 -5 C-8 -12 2 -12 4 -7 C11 -9 14 1 8 4Z', '#fbf1d6', 2, '#8a6a42'));
+
+/* ---------- the things he passes ---------- */
+
+// The Northern Mountain, very small: w wide, h tall, standing on (0,0).
+const rdPeak = (w, h) => pth(`M${-w / 2} 0 C${-w * .28} ${-h * .3} ${-w * .12} ${-h * .96} 0 ${-h} C${w * .12} ${-h * .96} ${w * .28} ${-h * .3} ${w / 2} 0Z`, '#8f95b8', 2) +
+  pth(`M${-w * .17} ${-h * .62} C${-w * .1} ${-h * .84} ${-w * .06} ${-h * .98} 0 ${-h} C${w * .06} ${-h * .98} ${w * .1} ${-h * .84} ${w * .17} ${-h * .62} L${w * .07} ${-h * .7} L0 ${-h * .56} L${-w * .07} ${-h * .7}Z`, '#fff', 1.4);
+// The milestone: a round-topped stone with the mountain on it, and an arrow
+// pointing onward. Standing on (0,0), 42 wide and 46 tall.
+const rdStone = () => pth('M-21 2 L-21 -26 C-21 -50 21 -50 21 -26 L21 2Z', '#c9c4b6', 2.4) + pth('M-16 -2 L-16 -25 C-15 -36 -8 -40 -2 -41', 'none', 2, '#ece8dc') +
+  g('translate(0,-18)', rdPeak(27, 18)) + pth('M-11 -9 L9 -9 M3 -14 L10 -9 L3 -4', 'none', 3, '#9e2b2f') +
+  pth('M-25 3 q2 -8 4 -1 q2 -7 4 1 M14 3 q2 -8 4 -1 q3 -7 5 1', 'none', 2.2, '#5f8a3c');
+// A log seen from its end.
+const rdLogEnd = (x, y, r) => circ(x, y, r, '#dcae6c', 2.3) + circ(x, y, r * .62, 'none', 1.3, '#9a6a34') + circ(x, y, r * .26, 'none', 1.3, '#9a6a34');
+// Someone's footprint, much too big, with four toes, pressed into the mud. It
+// points to the right; (0,0) is the middle of it. Each toe is a group of its own.
+const rdPrint = () => pth('M-53 -6 C-56 -24 -40 -28 -24 -23 C-12 -20 -6 -27 8 -27 C24 -26 27 8 12 12 C-2 14 -8 6 -20 9 C-38 13 -51 9 -53 -6Z', '#bd8d57', 2.4, '#5d3d22') +
+  pth('M-47 -6 C-49 -19 -37 -22 -23 -18 C-11 -15 -4 -22 8 -21 C18 -19 20 5 11 7 C0 9 -9 2 -21 5 C-36 8 -46 5 -47 -6Z', '#83552f', 0, 'none') +
+  [[28, -26, 10.5, 8], [42, -16.5, 9, 7], [47, -3, 8, 6.2], [40, 9, 7.4, 5.6]].map(([x, y, a, b], i) => rdAt(x, y, 'rdToe rdToe' + i, ell(x, y, a, b, '#bd8d57', 2.3, '#5d3d22') + ell(x, y + .6, a - 3.4, b - 2.8, '#83552f', 0, 'none'))).join('');
+
+// Fast asleep along the top of a log, arms and boots hanging down, facing
+// right. The top of the log is y = 0 and he is about 40 tall. rdSnore is his
+// round back going up and down; rdBubble blows up out of his nose.
+const rdAsleep = () => rdAt(-38, -14, 'rdDangleB', rdLeg([-30, -14], [-44, -18], [-52, 4, 20])) +
+  rdTail('M-30 -18 C-46 -24 -46 -44 -32 -44') +
+  rdAt(-4, 0, 'rdSnore', pth('M-40 -4 C-44 -24 -22 -34 -2 -32 C18 -31 30 -22 30 -8 C28 3 -36 4 -40 -4Z', CAT.fur, 2.4) + pth('M-24 -28 Q-19 -20 -23 -12 M-10 -31 Q-5 -22 -9 -13 M4 -31 Q9 -22 5 -13', 'none', 2.4, CAT.dark)) +
+  rdAt(-22, -8, 'rdDangle', rdLeg([-24, -10], [-16, -4], [-20, 22, 4])) + rdAt(14, -6, 'rdDangle', rdArm([13, -6], [20, 2], [14, 16])) +
+  rdHead(28, -15, 16.5, { tilt: 9, eyes: 'closed' }) +
+  g('translate(33,-11)', rdDo('rdBubble', circ(7, -5, 7, 'rgba(190,225,240,.85)', 1.6) + pth('M3 -7 q1 -3 4 -3', 'none', 1.5, '#fff')));
+const rdZeds = (x, y) => rdDo('rdZeds', rdZed(x, y, 4) + rdZed(x + 12, y - 14, 6));
+
+// A white hen, her beak to the left, standing on (x, y); k = 1 is 48 tall.
+// wing: false leaves her wing out, when she is using it for something else.
+const rdHen = (x, y, k = 1, wing = true) => g(`translate(${x},${y}) scale(${k})`,
+  pth('M-1 -8 L-1 -1 M-7 1 L-1 -1 L4 1 M8 -8 L8 -1 M2 1 L8 -1 L13 1', 'none', 3, '#c98a2a') +
+  pth('M-20 -42 C-26 -50 -19 -54 -16 -49 C-16 -57 -9 -57 -9 -49 C-5 -53 -2 -47 -7 -42Z', '#d0342c', 2) + pth('M-20 -42 L-31 -38 L-20 -34Z', '#e8b030', 2) +
+  pth('M-18 -32 C-25 -30 -22 -23 -18 -24 C-15 -25 -15 -30 -18 -32Z', '#d0342c', 1.8) +
+  pth('M-21 -38 C-22 -49 -6 -49 -6 -38 C-6 -31 2 -29 9 -30 C15 -31 17 -38 24 -43 C25 -39 24 -37 23 -35 C27 -36 28 -36 30 -35 C31 -20 24 -8 12 -6 C0 -4 -12 -6 -17 -16 C-20 -23 -21 -30 -21 -38Z', '#fbf6ea', 2.4) +
+  circ(-15, -39, 2, INK, 0, 'none') + (wing ? pth('M-4 -22 C-2 -10 14 -10 18 -22 C10 -20 4 -20 -4 -22Z', '#efe6d2', 2.2) : ''));
+
+// Boots sitting, facing us, with no arms yet, (0,0) between his boots.
+const rdSit = (tail = true) => cbBooted20on(tail ? undefined : '');
+
+// Standing on two legs, facing us, his arms a little out from his sides.
+const rdStand = (head, tail = 'M14 -26 C38 -26 44 -46 38 -58') => rdTail(tail) + limb('M-8 -34 L-10 -22', 9, CAT.fur) + limb('M8 -34 L10 -22', 9, CAT.fur) + rdBootFront(-11, -6) + rdBootFront(11, -6) +
+  catTorso([0, -34], [0, -58], 15, 13, 0) + rdArm([-11, -54], [-26, -44], [-22, -30]) + rdArm([11, -54], [26, -44], [22, -30]) + head;
+// A frog sitting, looking at us, its feet on (0,0), about 22 tall.
+const rdFrog = () => ell(-10, -3, 6, 4, '#5f9a3c', 2) + ell(10, -3, 6, 4, '#5f9a3c', 2) + pth('M-12 -2 C-15 -14 -9 -18 0 -18 C9 -18 15 -14 12 -2 Q0 2 -12 -2Z', '#7dbb4e', 2.2) + pth('M-7 -8 Q0 -3 7 -8', 'none', 1.8) +
+  [-6, 6].map(x => circ(x, -18, 4.6, '#7dbb4e', 2) + circ(x, -18.5, 2, INK, 0, 'none')).join('');
+
+/* =====================================================================
+   PART FOUR · the corner, in the ogre's house
+   The second half of Boots's own story in the corner. The big picture shows
+   what he does; the corner shows what he thinks about it. One small scene
+   for each page, each with one tap that ends where it began. He is drawn
+   with the helpers in 14-corner-road.js (rdHead, rdLeg, rdArm...). How
+   things move is in 15-corner-house.css; all its names begin with cbH.
+   ===================================================================== */
+
+/* ---------- a few more faces ---------- */
+
+// His head again, as rdHead draws it, but with parts that can be changed:
+//   ears: [left, right], how far each is turned, in degrees (up is 0)
+//   eyes: as for catHead, or 'tight' (squeezed shut), or 'huge'
+//   look: [x, y], which way his eyes are turned, each -1 to 1
+//   brow: how far his eyebrows slope: above 0 cross, below 0 worried
+//   mouth: drawn in place of his own; whisk: whiskers in place of his own
+//   talk: his mouth open, 0 to 1; under, over: drawn behind him, on top of him
+function cbHHead(x, y, r, o = {}) {
+  const parts = eyes => catHead(x, y, r, eyes).match(/<[^>]+>/g);
+  // ears 0-3, face 4-7, the two shut eyes 8-9, his nose and mouth, and six whiskers
+  const all = parts('closed'), nose = all.slice(10, -6), ears = o.ears || [0, 0];
+  const ear = (side, i) => g(`rotate(${ears[side < 0 ? 0 : 1]} ${f(x + side * r * .55)} ${f(y - r * .5)})`, all[i] + all[i + 1]);
+  const both = draw => draw(-1, x - r * .4, y - r * .12) + draw(1, x + r * .4, y - r * .12);
+  let eyes;
+  if (o.eyes === 'tight') eyes = both((k, ex, ey) => pth(`M${f(ex + k * r * .2)} ${f(ey - r * .17)} L${f(ex - k * r * .17)} ${f(ey)} L${f(ex + k * r * .2)} ${f(ey + r * .15)}`, 'none', 2.2));
+  else if (o.look || o.eyes === 'huge') {
+    const [lx, ly] = o.look || [0, 0], R = o.eyes === 'huge' ? .35 : .27;
+    eyes = both((k, ex, ey) => ell(ex, ey, r * R, r * (R + .02), '#a5d465', 1.6) + ell(ex + lx * r * .12, ey + ly * r * .12, r * .12, r * .16, INK, 0, 'none') + circ(ex + lx * r * .12 + 1.2, ey + ly * r * .12 - 1.8, 1.1, '#fff', 0, 'none'));
+  } else eyes = parts(o.eyes || 'open').slice(8, -6 - nose.length).join('');
+  if (o.brow) eyes += both((k, ex, ey) => pth(`M${f(ex - k * r * .24)} ${f(ey - r * .3 + o.brow * r * .1)} L${f(ex + k * r * .26)} ${f(ey - r * .34 - o.brow * r * .1)}`, 'none', 2.6));
+  const s = (o.under || '') + ear(-1, 0) + ear(1, 2) + all.slice(4, 8).join('') + (o.talk ? catLow(x, y, r, o.talk) : '') + eyes +
+    (o.mouth ? nose[0] + o.mouth : nose.join('')) + (o.whisk === undefined ? all.slice(-6).join('') : o.whisk) + (o.over || '');
+  return o.tilt ? g(`rotate(${o.tilt} ${x} ${f(y + r * .8)})`, s) : s;
+}
+// A yawn with a cat round it: ears back, eyes squeezed, and the rest is mouth.
+function cbHYawn(x, y, r) {
+  const X = v => f(x + v * r), Y = v => f(y + v * r), all = catHead(x, y, r, 'closed').match(/<[^>]+>/g);
+  return [[-1, 0, -42], [1, 2, 42]].map(([k, i, a]) => g(`rotate(${a} ${X(k * .55)} ${Y(-.5)})`, all[i] + all[i + 1])).join('') +
+    pth(`M${X(-1)} ${Y(-.1)} C${X(-1)} ${Y(-1.12)} ${X(1)} ${Y(-1.12)} ${X(1)} ${Y(-.1)} C${X(1)} ${Y(.7)} ${X(.8)} ${Y(1.56)} ${X(0)} ${Y(1.56)} C${X(-.8)} ${Y(1.56)} ${X(-1)} ${Y(.7)} ${X(-1)} ${Y(-.1)}Z`, CAT.fur, 2.3) + all[5] +
+    pth(`M${X(0)} ${Y(-.32)} C${X(.86)} ${Y(-.3)} ${X(.9)} ${Y(1.44)} ${X(0)} ${Y(1.44)} C${X(-.9)} ${Y(1.44)} ${X(-.86)} ${Y(-.3)} ${X(0)} ${Y(-.32)}Z`, CAT.white, 0, 'none') +
+    ell(x, y + r * .68, r * .52, r * .62, '#7a2a24', 1.8) + pth(`M${X(-.36)} ${Y(1.05)} C${X(-.3)} ${Y(.66)} ${X(-.06)} ${Y(.66)} ${X(0)} ${Y(.78)} C${X(.06)} ${Y(.66)} ${X(.3)} ${Y(.66)} ${X(.36)} ${Y(1.05)} Q${X(0)} ${Y(1.4)} ${X(-.36)} ${Y(1.05)}Z`, '#e8858a', 0, 'none') +
+    [-1, 1].map(k => pth(`M${X(k * .36)} ${Y(.24)} L${X(k * .27)} ${Y(.46)} L${X(k * .15)} ${Y(.12)}Z`, '#fff', 1) + pth(`M${X(k * .68)} ${Y(-.5)} L${X(k * .28)} ${Y(-.38)} L${X(k * .66)} ${Y(-.26)}`, 'none', 2.2) +
+      pth(`M${X(k * .66)} ${Y(.1)} L${X(k * 1.34)} ${Y(-.14)} M${X(k * .7)} ${Y(.22)} L${X(k * 1.4)} ${Y(.14)}`, 'none', .9)).join('') +
+    pth(`M${X(-.14)} ${Y(-.12)} L${X(.14)} ${Y(-.12)} L${X(0)} ${Y(.03)}Z`, CAT.pink, 1.3);
+}
+// Lines of music, or anything else that floats up beside him.
+const cbHNote = (x, y, k = 1) => g(`translate(${x},${y}) scale(${k})`, ell(-3, 0, 4, 3, INK, 0, 'none', { transform: 'rotate(-20 -3 0)' }) + pth('M.6 -1 L.6 -15 C2 -10 8 -11 7 -5', 'none', 2.2));
+// His tail, as thick as you like.
+const cbHTail = (d, w) => limb(d, w, CAT.fur) + pth(d, 'none', w, CAT.dark, { 'stroke-dasharray': '5 11', 'stroke-dashoffset': '-8', 'stroke-linecap': 'butt' });
+// Half a boot-height of leg and a boot, seen from the front; side -1 or 1.
+const cbHLeg = side => limb(`M${side * 8} -34 L${side * 10} -22`, 9, CAT.fur) + rdBootFront(side * 11, -6);
+// A puff of dust, and little stars going round a bumped head.
+const cbHStars = (x, y, w) => star4(x - w, y, 6, '#ffe28a') + star4(x, y - 6, 7, '#ffe28a') + star4(x + w, y, 6, '#ffe28a');
+
+/* ---------- other people's hands and hats ---------- */
+
+// The ogre's hand, reaching in from the right to pinch something at (0,0):
+// the fingers go behind it and the thumb in front.
+const cbHFingers = () => [[-20, -13], [-15, -3], [-11, 7]].map(([x, y], i) => limb(`M36 ${y * .8 - 4} Q10 ${y - 9} ${x} ${y}`, 12.5, OGRE.skin) + ell(x - 2.5, y + .5, 3.6, 4.4, OGRE.nail, 1.5)).join('');
+const cbHThumb = () => pth('M20 -26 C36 -34 60 -30 96 -32 L96 24 C60 26 36 24 24 17 C12 8 10 -18 20 -26Z', OGRE.skin, 2.5) + limb('M34 14 C20 22 8 18 1 9', 13, OGRE.skin) + pth('M34 14 C38 11 40 8 44 8', 'none', 11, OGRE.skin) +
+  ell(0, 7.5, 4, 4.4, OGRE.nail, 1.5) + pth('M26 -18 q7 3 6 9 M24 -8 q7 2 6 8', 'none', 2, OGRE.shade) +
+  pth('M52 -40 L62 -30 L54 -18 L64 -6 L54 6 L64 16 L54 28 L100 34 L100 -44Z', SELLER_PLUM, 2.5);
+// A three-legged stool, standing on (0,0), its seat 38 up.
+const cbHStool = () => limb('M0 -32 L0 -2', 4.5, '#7d5430') + limb('M-22 -32 L-31 1', 4.5, '#9a6b3f') + limb('M22 -32 L31 1', 4.5, '#9a6b3f') + pth('M-34 -38 C-34 -43 34 -43 34 -38 L33 -32 C28 -28 -28 -28 -33 -32Z', '#b98550', 2.4);
 
 /* =====================================================================
    PART FOUR · the windmill sawmill
@@ -453,7 +872,7 @@ function manorGate(o = {}) {
 
 /* =====================================================================
    PART FOUR · the long room
-   One room, always the same, for pages 20 to 31: from the left, the tall
+   One room, always the same, for pages 21 to 35: from the left, the tall
    window with its long curtains; the stack of books nobody has opened; the
    old lord's portrait, hanging crooked; the long polished table; and the
    great fireplace, stone cold. Only the light and what is going on in it
@@ -646,6 +1065,8 @@ function northCoach(o = {}) {
   return royalCarriage(Object.assign({ king: { eyes: 'open', mouth: 'smile' }, princess: false, boots: '', flagCls: 'flag31' }, o)) + (o.two === false ? '' : twoAtWindow(-56, -156, 42, 40));
 }
 
+/* ---------- page 1 ---------- */
+
 /* ---------- the map of the north ---------- */
 // Grown from Part Three's “Two Roads North”. The bridge on the left, the
 // bare mountain in the middle, and the road running east round its foot:
@@ -686,7 +1107,7 @@ function northMap(title, seed, o = {}) {
   const upTo = t => { const c = alongCurve(NORTH_ROAD, 40).filter(p => p[3] <= t); return c.map(p => [p[0], p[1]]); };
   if (o.boots) {
     s += pawTrail(upTo(o.boots), () => 1, () => 13, 1, '#b4551e');
-    if (o.showBoots !== false) { const [x, y] = at(o.boots); s += g(`translate(${f(x + 14)},${f(y + 5)}) scale(.36)`, bootsDash()); }
+    if (o.showBoots !== false) { const [x, y] = at(o.boots); s += g(`translate(${f(x + 14)},${f(y + 5)}) scale(.36)`, bootsDashN00()); }
   }
   const went = [[28, 374], [56, 364]].concat(upTo(o.coach || .001));
   s += pth(smooth(went), 'none', 4, '#9e2b2f', { 'stroke-dasharray': '3 9', 'stroke-linecap': 'round' });
@@ -714,8 +1135,9 @@ function fineLines(svg, k) {
 /* ---------- the prince from behind ----------
    Standing with his back to us in his crimson cape, his head turned to the
    right far enough to see his cheek, one eye and the end of his nose. arms:
-   { L: [elbow, hand], R: [elbow, hand] }, in his own units. Feet at 0,0. */
-function princeBack4(arms) {
+   { L: [elbow, hand], R: [elbow, hand] }, in his own units. Feet at 0,0.
+   talk: true opens his mouth, for when he is the one speaking. */
+function princeBack4(arms, talk) {
   const sp = PRINCE, H = sp.H, r = sp.headR, cy = -H + r * 1.15, neckY = cy + r * .92, shY = neckY + H * .03, shW = H * .14, w = H * .06;
   let s = '';
   // legs and shoes
@@ -742,7 +1164,7 @@ function princeBack4(arms) {
   const X = u => f(u * r), Y = v => f(cy + v * r);
   let hd = pth(`M${X(.55)} ${Y(-.86)} C${X(.86)} ${Y(-.6)} ${X(.94)} ${Y(-.34)} ${X(.96)} ${Y(-.06)} Q${X(1.2)} ${Y(.1)} ${X(1.14)} ${Y(.2)} Q${X(1.08)} ${Y(.28)} ${X(.96)} ${Y(.25)} C${X(.98)} ${Y(.5)} ${X(.86)} ${Y(.86)} ${X(.5)} ${Y(.97)} C${X(.1)} ${Y(1.08)} ${X(-.5)} ${Y(.9)} ${X(-.7)} ${Y(.6)} L${X(-.4)} ${Y(-.7)}Z`, sp.skin, 2.5);
   hd += circ(r * .58, cy + r * .38, r * .18, '#e88f7e', 0, 'none', { opacity: .45 });
-  hd += ell(r * .74, cy + r * .02, r * .13, r * .16, '#fff', 1.4) + ell(r * .8, cy + r * .02, r * .075, r * .11, INK, 0, 'none') + pth(`M${X(.58)} ${Y(-.3)} Q${X(.74)} ${Y(-.42)} ${X(.88)} ${Y(-.27)}`, 'none', 1.8) + pth(`M${X(.66)} ${Y(.6)} Q${X(.78)} ${Y(.52)} ${X(.9)} ${Y(.55)}`, 'none', 1.8);
+  hd += ell(r * .74, cy + r * .02, r * .13, r * .16, '#fff', 1.4) + ell(r * .8, cy + r * .02, r * .075, r * .11, INK, 0, 'none') + pth(`M${X(.58)} ${Y(-.3)} Q${X(.74)} ${Y(-.42)} ${X(.88)} ${Y(-.27)}`, 'none', 1.8) + (talk ? ell(r * .68, cy + r * .58, r * .1, r * .1, '#7a2a24', 1.5) : pth(`M${X(.66)} ${Y(.6)} Q${X(.78)} ${Y(.52)} ${X(.9)} ${Y(.55)}`, 'none', 1.8));
   hd += pth(`M${X(.94)} ${Y(-.34)} L${X(.76)} ${Y(-.5)} L${X(.62)} ${Y(-.28)} L${X(.5)} ${Y(-.46)} L${X(.42)} ${Y(.06)} L${X(.26)} ${Y(-.06)} C${X(.1)} ${Y(.1)} ${X(.14)} ${Y(.5)} ${X(.2)} ${Y(.62)} L${X(.06)} ${Y(.82)} L${X(-.06)} ${Y(.7)} L${X(-.22)} ${Y(.98)} L${X(-.36)} ${Y(.78)} L${X(-.56)} ${Y(.96)} L${X(-.66)} ${Y(.66)} L${X(-.92)} ${Y(.62)} C${X(-1.26)} ${Y(-.1)} ${X(-1.1)} ${Y(-1.04)} ${X(-.34)} ${Y(-1.24)} L${X(-.2)} ${Y(-1.36)} L${X(-.04)} ${Y(-1.25)} C${X(.5)} ${Y(-1.28)} ${X(1.02)} ${Y(-.9)} ${X(.94)} ${Y(-.34)}Z`, sp.hair, 2.5);
   hd += pth(`M${X(-.62)} ${Y(-.7)} q${X(.3)} ${f(-r * .34)} ${X(.7)} ${f(-r * .26)} M${X(-.78)} ${Y(-.1)} q${X(.04)} ${f(r * .3)} ${X(.2)} ${f(r * .5)} M${X(-.3)} ${Y(-.2)} q${X(-.04)} ${f(r * .34)} ${X(.08)} ${f(r * .6)} M${X(.1)} ${Y(-.86)} q${X(.3)} ${f(r * .06)} ${X(.44)} ${f(r * .3)}`, 'none', 1.5, '#5a3418');
   hd += ell(r * .3, cy + r * .2, r * .16, r * .22, sp.skin, 2) + pth(`M${X(.27)} ${Y(.12)} q${X(.1)} ${f(r * .06)} ${X(.03)} ${f(r * .18)}`, 'none', 1.3, 'rgba(120,60,30,.7)');
@@ -805,7 +1227,7 @@ function swaleField4(o = {}) {
 
 /* =====================================================================
    INSIDE THE CARRIAGE · page 18 (and Part Five uses it again)
-   Purple velvet seats, facing each other, as on Part Three's page 38: the
+   Purple velvet seats, facing each other, as on Part Three's page 43: the
    king on the left, the princess and the prince side by side on the right.
    ===================================================================== */
 const VELVET4 = { seat: '#7a5288', back: '#694577', dark: '#4b2f58', lit: '#9a72a8', wall: '#8c2a33', wallDark: '#6e1f28' };
@@ -893,7 +1315,7 @@ function logHeap4(x, y, n, r) {
   return s;
 }
 
-/* ---------- page 28 ---------- */
+/* ---------- page 31 ---------- */
 // What the ogre leaves on the floor: his long coat in a heap, his belt, and
 // (unless o.noHat) his hat, still no bigger than it ever was. Its foot at 0,0, about 250 wide.
 function ogreClothes4(o = {}) {
@@ -911,4 +1333,23 @@ function ogreClothes4(o = {}) {
 // The seven o'clock sky: gold along the hills, and the first star.
 function eveningSky4() {
   return `<linearGradient id="skyEve4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="470"><stop offset="0" stop-color="#4c5a94"/><stop offset=".42" stop-color="#b98fa6"/><stop offset=".74" stop-color="#f2b277"/><stop offset="1" stop-color="#ffdf9a"/></linearGradient>` + rct(-10, -10, 1220, 500, 'url(#skyEve4)', 0, 'none');
+}
+
+/* ---------- Boots, running, with his own two boots on ---------- */
+// The same as bootsDash(), but with boots on his back feet only, as he wears
+// them everywhere else: his front paws are bare and white.
+function bootsDashN00() {
+  return bootsDash().replace(/<ellipse cx="(-?\d+)" cy="(-?\d+)" rx="10" ry="7" fill="#3a2a1e"[^>]*>/g, (m, x, y) => (+x < 0 ? ell(+x, +y, 11, 7.5, '#7a4a22', 2) : ell(+x, +y, 9.5, 7, CAT.white, 2) + pth(`M${+x + 3} ${+y - 3} h5 M${+x + 3} ${+y + 1.5} h5`, 'none', 1.2)));
+}
+
+/* ---------- things ---------- */
+// The tin a pie comes in, empty (the same one it has in Part Three). Foot at 0,0.
+function tin_N26b() {
+  return pth('M-44 -14 L-36 0 L36 0 L44 -14Z', '#9aa3aa', 2.4) + ell(0, -14, 45, 6, '#c8ced2', 2.2) + ell(2, -13, 34, 3.4, '#7f888f', 0, 'none') + pth('M-22 -13 l7 -3 l6 3Z M8 -12 l6 -3 l8 3Z', '#dca04a', 1.2);
+}
+// n of them, one inside another, leaning about a little.
+function tins_N26b(n, seed = 0) {
+  let s = '';
+  for (let i = 0; i < n; i++) s += g(`translate(${f(Math.sin(i * 1.7 + seed) * 4)},${-i * 8}) rotate(${f(Math.sin(i * 2.3 + seed) * 3)})`, tin_N26b());
+  return s;
 }

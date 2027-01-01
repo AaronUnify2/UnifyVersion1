@@ -1,0 +1,33 @@
+/* =====================================================================
+   PART FIVE · the corner, and the pie tins: first half
+   ===================================================================== */
+Object.assign(CORNER_LIFE, {
+  tin0: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin1: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin2: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin3: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin4: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin5: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin6: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin7: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin8: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin9: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin10: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin11: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin12: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin13: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin14: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin15: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin16: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin17: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin18: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin19: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin20: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin21: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin22: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin23: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin24: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin25: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin26: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+  tin27: { h: 112, says: ['mrrp!'], draw: () => cbSit20on() + cbHead(cbFace('open')) },
+});
