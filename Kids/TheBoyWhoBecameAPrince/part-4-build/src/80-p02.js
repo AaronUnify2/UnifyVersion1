@@ -224,7 +224,7 @@ function printN02() {
 /* ---------- the page ---------- */
 function pCaughtN02() {
   const coach = `<g data-tap="whoaN02" data-px="700" data-py="250">${g('translate(668,436) scale(.64)', `<g class="joltN02">${northCoach({ king: { eyes: 'wide', brows: 'shock', mouth: 'small' } })}</g>`)}</g>`;
-  let s = turnipFarm({ road: longShadow(742, 438, 240, 12, .16) + coach });
+  let s = turnipFarm({ road: longShadow(742, 438, 240, 12, .16) + [[0, 536], [1, 590]].map(([n, x]) => g(`translate(${x},440) scale(.44)`, guardP4(n, 1, { look: n ? 1 : -1 }))).join('') + coach });
   s += turnipRow(514, .5, 431, [3, 9, 10, 17, 24, 30]) + turnipRow(560, .68, 432, [5, 7, 8, 13, 19]) + turnipRow(608, .88, 433, [3, 4, 5, 8, 9, 15]);
   // the path between the rows, all in soft soil
   s += pth('M-10 630 C300 622 800 622 1210 626 L1210 810 L-10 810Z', '#84572f', 1.6, '#5a3a20') + pth('M30 690 q30 -6 60 0 M170 734 q36 -6 70 0 M1120 716 q30 -6 60 0 M60 776 q40 -7 84 0 M980 764 q36 -6 72 0', 'none', 2.6, '#a87a4a', { 'stroke-linecap': 'round' });

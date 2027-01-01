@@ -224,7 +224,7 @@ function watchersN5() {
   const king = headsN4(KING, { arms: { L: 'down', R: 'down' } }, [['kSeeN5', { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' }, -.7, 0], ['kUpN5', { eyes: 'up', brows: 'shock', mouth: 'small' }, 0, 0], ['kProudN5', { eyes: 'closed', brows: 'normal', mouth: 'smile' }, 0, 0]]) +
     `<g class="crownWeedN5 offN4">${g(`translate(4,${f(cy - 50)}) scale(.72)`, weedN5(551, true))}</g>`;
   const princess = headsN4(PRINCESS, { arms: { L: 'down', R: 'down' } }, [['qSeeN5', { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' }, -.7, 0], ['qHaN5', { eyes: 'closed', brows: 'normal', mouth: 'grin' }, -.5, -5]]);
-  return `<clipPath id="hedgeN5"><rect x="400" y="0" width="600" height="468"/></clipPath><g clip-path="url(#hedgeN5)"><g class="princessN5">${putN5(p, .84, princess)}</g><g class="kingN5">${putN5(k, .84, king)}</g></g>`;
+  return `<clipPath id="hedgeN5"><rect x="400" y="0" width="600" height="468"/></clipPath><g clip-path="url(#hedgeN5)">${[[0, 580], [1, 912]].map(([n, x]) => g(`translate(${x},622) scale(1.14)`, fineLines(guardP4(n, n ? 1 : -1, { look: -1, mouth: n ? 'smile' : 'flat' }), .84))).join('')}<g class="princessN5">${putN5(p, .84, princess)}</g><g class="kingN5">${putN5(k, .84, king)}</g></g>`;
 }
 // Page 5: “So the robbers dug and weeded all morning, to pay for every turnip
 // they had taken. ‘We’re sorry,’ they said. The farmer thought about it, and he

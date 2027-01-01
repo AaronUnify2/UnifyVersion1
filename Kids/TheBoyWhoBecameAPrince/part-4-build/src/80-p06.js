@@ -242,13 +242,16 @@ function handshakeN6(st) {
 // The king's arm with the sceptre, and the one on the tall robber's shoulder.
 function rodArmN6([x, y, turn]) {
   const K = 2.0, S = pointN6(shoulderN6(KING, -1), AT_N6.king, {});
-  return g(`scale(${K})`, fineLines(armToN6(KING, [S[0] / K, S[1] / K], [x / K, y / K], 1, { cuff: true, a: .15, b: .15, hold: g(`translate(${f(x / K)},${f(y / K)}) rotate(${f(turn)})`, sceptreN6()) }), .8));
+  // his elbow hangs down: on the outside while his hand is out to the side,
+  // and swinging under as his hand comes across in front of him
+  const bend = Math.max(-1, Math.min(1, (x - S[0] + 20) / 50));
+  return g(`scale(${K})`, fineLines(armToN6(KING, [S[0] / K, S[1] / K], [x / K, y / K], bend, { cuff: true, a: .15, b: .15, hold: g(`translate(${f(x / K)},${f(y / K)}) rotate(${f(turn)})`, sceptreN6()) }), .8));
 }
 function patArmN6(st) {
   const K = 2.0, S = pointN6(shoulderN6(KING, 1), AT_N6.king, {}), T = pointN6([shoulderN6(TALL_N6, -1)[0] - 2, shoulderN6(TALL_N6, -1)[1] - 12], AT_N6.tall, st.tall);
   const P = [T[0] / K, (T[1] - st.pat) / K];
   const fingers = limb('M-2 -2 L9 1 M-2 1 L8 5 M-3 3 L5 8', 4.6, KING.skin) + ell(-3, 0, 8, 7.4, KING.skin, 2.2) + ell(-1, 1, 6, 5, KING.skin, 0, 'none');
-  return g(`scale(${K})`, fineLines(armToN6(KING, [S[0] / K, S[1] / K], P, -1, { cuff: true, bare: true, a: .13, b: .12 }) + g(`translate(${f(P[0] + 1)},${f(P[1])})`, fingers), .8));
+  return g(`scale(${K})`, fineLines(armToN6(KING, [S[0] / K, S[1] / K], P, 1, { cuff: true, bare: true, a: .13, b: .12 }) + g(`translate(${f(P[0] + 1)},${f(P[1])})`, fingers), .8));
 }
 // A bushel basket, heaped with the morning's turnips. Its foot at 0,0.
 function harvestN6() {

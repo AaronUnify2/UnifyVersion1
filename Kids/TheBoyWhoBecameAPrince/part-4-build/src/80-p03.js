@@ -121,12 +121,14 @@ function pLawN03() {
   s += farmHedge(-20, 1230, 408, 84, 4303) + pth('M-10 404 C300 396 800 410 1210 402 L1210 810 L-10 810Z', look.ground, 2.2, look.edge) + meadow(4304, 0, 1200, 410, 470, 34, '#5f7a2c');
   s += pth('M-10 500 C260 486 520 498 760 490 C960 486 1100 496 1210 488 L1210 810 L-10 810Z', '#7a5030', 2.4, '#4f331c');
   // the farmer, who has dozed off, a long way behind
-  s += g(`translate(20,480) scale(.37) translate(-764,-660)`, farmerN02() + g(`translate(${DOG_N02.x},${DOG_N02.y}) scale(${DOG_N02.k})`, fineLines(sittingDogN02(), .8)));
+  s += g(`translate(322,474) scale(.33) translate(-764,-660)`, farmerN02() + g(`translate(${DOG_N02.x},${DOG_N02.y}) scale(${DOG_N02.k})`, fineLines(sittingDogN02(), .8)));
   s += pth('M-10 620 C300 608 800 624 1210 612 M-10 726 C300 716 800 732 1210 720', 'none', 2, '#5a3a20') + pth('M560 560 q36 -7 74 0 M40 660 q36 -7 74 0 M610 676 q30 -6 60 0 M600 760 q30 -6 60 0', 'none', 3, '#a87a4a');
   for (const [x, y, k, hole] of [[646, 606, 1.15, 1], [30, 600, 1.1, 1]]) s += g(`translate(${x},${y}) scale(${k})`, fineLines(hole ? turnipHole() : turnipPlant(4400 + x), .9));
   // the prince, standing beside the king
   s += ell(1094, 712, 110, 14, 'rgba(44,30,70,.25)', 0, 'none') + g('translate(1094,712) scale(2.2)', fineLines(partN02('princeN03', person(PRINCE, { face: PRINCE_N03[0], arms: { L: 'heart', R: 'down' } })) + partN02('princegrinN03', person(PRINCE, { face: PRINCE_N03[1], arms: { L: 'heart', R: 'down' } })).replace('<g ', '<g visibility="hidden" '), .62));
   s += `<g data-tap="lawN03" data-px="860" data-py="240">${kingN03()}</g>`;
+  // the king's two guards, one on each side of the robbers
+  s += `<g data-tap="guardN03" data-px="130" data-py="150">${[[0, 178, 690, -1, 1], [1, 522, 690, 1, -1]].map(([n, x, y, side, look]) => ell(x, y, 92, 12, 'rgba(44,30,70,.25)', 0, 'none') + g(`translate(${x},${y}) scale(1.86)`, fineLines(guardP4(n, side, { look, lookDown: true }, n ? 'poleBN03' : 'poleAN03'), .62))).join('')}</g>`;
   s += ell(SIT_N03.x, SIT_N03.y, 330, 20, 'rgba(44,30,70,.25)', 0, 'none');
   s += `<g data-tap="tuneN03" data-px="340" data-py="280">${g(`translate(${SIT_N03.x},${SIT_N03.y})`, partN02('basketN03', g(`scale(${SIT_N03.k})`, fineLines(bushel4(), .7))))}${PAIR_N03.map(sitterN03).join('')}</g>`;
   return s;
@@ -168,10 +170,23 @@ function poseLawN03(part, t) {
   });
   setKingN03(part, { finger: [x, y], tilt: keysN02(t, [[0, 0], [.4, 4], [1.1, -5], [1.8, -3], [2.45, 4], [3.2, 0]]), face: t > 3.3 && t < 4.4 ? 'soft' : 'stern' });
 }
-function tapLawN03(c) {
-  playN02(c, 4.6, poseLawN03, 1.3, [[.3, 610, 210, 'up…', 42], [1.0, 590, 660, 'down…', 42], [1.7, 585, 566, 'left…', 42], [2.35, 800, 190, 'right…', 42], [3.1, 190, 240, 'GULP!', 60], [3.4, 560, 420, 'gulp.', 38]]);
+// First the guards thump the ground, both together, and the robbers jump.
+const THUMP_N03 = .42;
+function poseThumpN03(part, t) {
+  thumpN03(part, t <= 0 || t > THUMP_N03 ? 0 : softN02(t, 0, .3) * (t > .34 ? (THUMP_N03 - t) / .08 : 1));
+  const u = (t - THUMP_N03) / .36, air = u > 0 && u < 1 ? 4 * u * (1 - u) : 0;
+  PAIR_N03.forEach((P, i) => setSitterN03(part, P, t <= 0 ? {} : { up: air * 46, face: t > THUMP_N03 ? (t < 1 ? 'shock' : 'meek') : 'cross', look: t > THUMP_N03 ? [i ? 1.2 : -1.2, -.8] : LOOK_N03 }));
 }
-const TAPS_N03 = { tuneN03: tapTuneN03, lawN03: tapLawN03 };
+function tapLawN03(c) {
+  const wait = .95;
+  const pose = (part, t) => { if (t > 0 && t < wait) return poseThumpN03(part, t); thumpN03(part, 0); poseLawN03(part, t <= 0 ? 0 : t - wait); };
+  playN02(c, 4.6 + wait, pose, 1.3 + wait, [[.4, 350, 130, 'THUMP!', 70]].concat([[.3, 610, 210, 'up…', 42], [1.0, 590, 660, 'down…', 42], [1.7, 585, 566, 'left…', 42], [2.35, 800, 190, 'right…', 42], [3.1, 190, 240, 'GULP!', 60], [3.4, 560, 420, 'gulp.', 38]].map(w => [w[0] + wait].concat(w.slice(1)))));
+}
+// Tap a guard: thump, and the robbers sit up very straight.
+function tapGuardN03(c) {
+  playN02(c, 2.3, (part, t) => poseThumpN03(part, t), .9, [[.4, 350, 130, 'THUMP!', 70], [1.1, 560, 420, 'eek.', 38]]);
+}
+const TAPS_N03 = { tuneN03: tapTuneN03, lawN03: tapLawN03, guardN03: tapGuardN03 };
 
 /* ---------- beside the words: now who is hungry? ---------- */
 // Being hungry is why they stole, but the turnips were somebody's supper. The
