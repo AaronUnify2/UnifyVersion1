@@ -153,9 +153,13 @@ const PAGES = [
   { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'h26', art: p26_N26, vig: vPlant_N26, robin: [402, 577, 1, true],
     taps: { fellN26: tapFell_N26, sill425: tapSill425, plantN26: tapPlant_N26 },
     note: NOTE_N26 },
+  // page 26b
+  { text: '“And where is all the money?” asked Boots. “I bought pies,” said the ogre. “And where are all the pies?” The ogre patted his tummy.', theme: 'manor', margin: 'h26b', art: p26b_N26b, vig: vEat_N26b, robin: ROBIN_N26b,
+    taps: { pieN26b: tapPie_N26b, emptyN26b: tapEmpty_N26b, sellN26b: tapSell_N26b, eatItN26b: tapEatIt_N26b },
+    note: NOTE_N26b },
   // page 27
   { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'h27', art: p27_N27, vig: dv4SoilSlow, robin: [1134, 260, 1, true],
-    taps: { shrugN27: tapShrug_N27, coinsN27: tapCoins_N27, wellN27: tapWell_N27 },
+    taps: { shrugN27: tapShrug_N27, tinsN27: tapTins_N27, coinN27: tapCoin_N27, wellN27: tapWell_N27 },
     note: NOTE_N27 },
   // page 28
   { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Is that really true?”', theme: 'manor', margin: 'h28', art: pN28, vig: p4Vig27, robin: [1130, 206, 1, true],
