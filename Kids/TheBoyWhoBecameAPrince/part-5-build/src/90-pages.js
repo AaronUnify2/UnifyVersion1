@@ -24,7 +24,7 @@ const PAGES = [
     taps: { foodC5: tapGiftC5, coinsC5: tapGiftC5, wisdomC5: tapGiftC5, taleC5: tapTaleC5 },
     note: 'The gold medallion with its crown. Across the top hangs a tapestry banner, woven like the king’s tale: the three kings of long ago, the first with a sack of grain on his back, the second holding out a silver coin with his own head on it, and the third, old now, reading a book. Under them runs a woven band of sheaves, coins and books, with red and blue points along its edge. Below the banner, the golden carriage rolls along the last stretch of road at sunset, its lamps lit, the king at the front window and the princess and the prince at the back. The sun is going down behind it, and ahead, at the foot of the bare mountain, stands the old lord’s house among the stumps and muddy fields. On the left, a sheaf of wheat and a sack of grain; on the right, a pile of books and a silver coin. Tap a king: he holds his gift up, “food!”, “coins!”, “wisdom!”. Tap the carriage: it rocks along the road, and the king begins, “long, long ago…”.' },
 
-  /* ---- in the carriage, at sunset ---- */
+  /* ---- in the carriage, at dusk ---- */
   // page 1
   { text: 'At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, their lord must be missing.', theme: 'autumn', margin: 'tin1', art: p5Page1, vig: dv5Vig1, robin: [1104, 724, .9, true],
     taps: { hmm1: tapHmm1, clink1: tapClink1 },
