@@ -259,6 +259,39 @@ Aaron approved the whole audit of Part Two. Still 42 pages.
 - **New second pictures:** 23 a wet cloth keeps it cool, 38 why fields grow in
   rings (moved), 40 how a spyglass brings it near.
 
+## Part Three, tied together (1 January 2027)
+
+Aaron approved the whole audit of Part Three, and named its theme: **two kinds
+of chances.** Now 45 pages.
+
+- **The turkeys are the chance you make.** Nobody knows if it is a good idea.
+  The only way to find out is to catch some, raise some and try to sell them.
+  It takes planning, risk and turning up every single morning. 3 asks the
+  question ("And what if nobody wants to buy them?"), 4 says how to answer it
+  ("there's only one way to find out!") and 24 answers it.
+- **The carp are the chance that turns up.** An abundance that nobody did
+  anything for, so take it while it is there (19).
+- **25 puts the two side by side:** the fish coins were a lucky surprise, the
+  turkey coins took all year. Its second picture says the same. 33 uses "only
+  one way to find out" again, for the journey north.
+- **The morning board** (`morningBoard`): a plank in the clearing with one
+  chalk stroke for every morning. 5 starts it, then 9, 14, 20, 38 and 60
+  strokes on 6, 7, 8, 10 and in autumn. Never say anything about it.
+- **New pages:** 5 (sitting still while they come closer), 9 (the eggs hatch),
+  20 (the biggest carp is too big for the net) and 21 (the fishing rod, and the
+  big run up and down the river). Old 1 and 2, 5 and 6, and 41 and 42 were
+  joined.
+- **Boots is away from 1 until the carriage on 38,** so the corner belongs to
+  the littlest turkey (`CORNER_LIFE`): an egg, a chick, a gangly half-grown
+  bird, then grown, and friends with the fox who came for him. They wave
+  goodbye on 33. Then frogs, mud and the robbers, and Boots is back on 40.
+- **The fish get bigger** from 15 to 22.
+- **The clues to who is in the mountain** get bigger too, and stay funny: a
+  purple sleeve takes the hanging carp (22), someone very large queues in a
+  flowery tablecloth (24), the giant footprint (30), the rumble (31), and a
+  pair of ears in the corner of the end page. Never explain them: Part Four
+  does.
+
 ## 5. Real farm jobs, in old-world versions
 
 Aaron gave us real farm jobs as a source of ideas. The source is private
