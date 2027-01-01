@@ -146,9 +146,21 @@ function greenViewV52() {
   for (let i = 0; i < 9; i++) s += leafyTree(-10 + i * 50 + q() * 16, 424 + q() * 16, 44 + q() * 22, 300 + i, 'summer');
   return s;
 }
+// An order on the wall like the three false ones, but this one is true: it has
+// the king's own seal, in wax, and not a jam tart's. (The sheet is as big as
+// theirs, 236 by 316, about 0,0.)
+function trueOrderV52() {
+  let s = pth('M-119 -157 C-60 -161 20 -154 118 -159 C121 -90 116 -20 120 40 C118 80 121 120 117 158 C60 155 -30 161 -118 157 C-121 90 -116 30 -120 -40Z', '#f6ead0', 4) + `<text x="0" y="-106" font-family="${HAND}" font-size="33" font-weight="bold" fill="${INK}" text-anchor="middle">The king said:</text>` + pth('M-98 -90 Q0 -97 98 -91', 'none', 3.4, SEPIA);
+  // the house: two gables and a door between them, and smoke from the chimney
+  s += rct(-62, -66, 16, 34, '#b5603f', 3) + rct(44, -66, 16, 34, '#b5603f', 3) + pth('M-92 -6 L-76 -42 H76 L92 -6Z', '#5d5a78', 3) + rct(-84, -8, 168, 58, '#e6d3a3', 3);
+  for (const x of [-52, 52]) s += pth(`M${x - 30} 50 V-10 L${x} -46 L${x + 30} -10 V50Z`, '#e6d3a3', 3) + [-12, 12].map(d => rct(x + d - 7, 2, 14, 18, '#ffd98a', 2.4)).join('');
+  s += pth('M-13 50 V20 Q0 6 13 20 V50Z', '#2f6b46', 3) + circ(6, 35, 1.8, GOLD, 1);
+  return s + g('translate(0,106) rotate(-5)', waxSealO4(1.06)) + circ(0, -143, 7, '#8a8f94', 2.6);
+}
 function pKeyV52() {
   let s = `<defs>${BLUSH_V49}<radialGradient id="fireV52" gradientUnits="userSpaceOnUse" cx="610" cy="800" r="860"><stop offset="0" stop-color="#ffcf7e" stop-opacity=".95"/><stop offset=".4" stop-color="#f4ab5c" stop-opacity=".6"/><stop offset=".76" stop-color="#c97a4c" stop-opacity=".26"/><stop offset="1" stop-color="#8a5a4a" stop-opacity="0"/></radialGradient></defs>`;
   s += roomV49(590, .75) + `<g class="fireglowV52" style="pointer-events:none">${rct(-10, -10, 1220, 820, 'url(#fireV52)', 0, 'none')}</g>`;
+  s += g('translate(1107,122) rotate(2)', g('translate(6,7)', rct(-76, -101, 152, 202, 'rgba(40,20,30,.3)', 0, 'none')) + g('scale(.64)', trueOrderV52()));
   // the window, and the curtains held back on each side of it
   s += `<g data-tap="greenV52" data-px="600" data-py="150">${windowV49('viewV52', 404, 20, 392, 396, g('translate(404,20)', moonViewV52() + `<g class="greenV52" style="opacity:0">${greenViewV52()}</g>`), [], [])}`;
   s += rct(404, 168, 392, 12, '#9c8f9a', 2.6) + rct(534, 20, 12, 396, '#9c8f9a', 2.6) + rct(662, 20, 12, 396, '#9c8f9a', 2.6) + '</g>' + rct(364, 436, 472, 24, '#b79f97', 4);
@@ -208,7 +220,7 @@ function tapGreenV52(c) {
   requestAnimationFrame(step);
 }
 const TAPS_V52 = { keyV52: tapKeyV52, greenV52: tapGreenV52, lockV52: c => tapLockV52(c) };
-const NOTE_V52 = 'Close to them now, in the firelight. The king, on the left, is holding out the key of the house: a huge old iron key as long as an arm, with a red ribbon on its ring. The young man, his crimson cape on his shoulders again, has both hands open under it and can hardly believe it. Between them, through the window, the bare mountain stands under the moon, all stumps, and the robin sits on the window sill. Tap the key: the king lets go, and it is so heavy that the young man goes right down with it, “CLUNK!”. Boots gets underneath and pushes, “hnnngh…”, and it goes up a little and down again; then the king takes hold as well, “heave… HO!”, and up it comes, and all three of them laugh, “ha ha ha!”. They stay like that, holding it together. Tap again, and the king has it back, to give it once more. Tap the mountain in the window: for a moment it is green with trees, and then it is bare again. Beside it, how an old lock works, cut open: the key turns, its end pushes up the lever that was holding the bolt, and slides the bolt across into the door frame. Tap it, and the key locks the door, “clack!”, and unlocks it, “click!”.';
+const NOTE_V52 = 'Close to them now, in the firelight. The king, on the left, is holding out the key of the house: a huge old iron key as long as an arm, with a red ribbon on its ring. The young man, his crimson cape on his shoulders again, has both hands open under it and can hardly believe it. Between them, through the window, the bare mountain stands under the moon, all stumps, and the robin sits on the window sill. On the wall behind the young man hangs one more order, “The king said:”, with a picture of this house; and this one is true, for it has the king’s own seal in red wax, with the crown and the open book, and not a jam tart’s. Tap the key: the king lets go, and it is so heavy that the young man goes right down with it, “CLUNK!”. Boots gets underneath and pushes, “hnnngh…”, and it goes up a little and down again; then the king takes hold as well, “heave… HO!”, and up it comes, and all three of them laugh, “ha ha ha!”. They stay like that, holding it together. Tap again, and the king has it back, to give it once more. Tap the mountain in the window: for a moment it is green with trees, and then it is bare again. Beside it, how an old lock works, cut open: the key turns, its end pushes up the lever that was holding the bolt, and slides the bolt across into the door frame. Tap it, and the key locks the door, “clack!”, and unlocks it, “click!”.';
 
 /* ---------- beside the words: how an old lock works ---------- */
 

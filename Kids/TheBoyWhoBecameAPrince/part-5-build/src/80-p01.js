@@ -21,6 +21,12 @@ function windowV1(x, who, heads) {
   const id = 'winV1' + who, y = -156, w = 42, h = 40;
   return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/></clipPath><g clip-path="url(#${id})">${rct(x, y, w, h, '#ffe2a0', 0, 'none')}<g class="bobV1" data-who="${who}">${heads}</g></g>` + rct(x, y, w, h, 'none', 2, INK, { rx: 4 });
 }
+// The three false orders (they are in 56-orders.js), very small, on the sill
+// of the king's window: he has been reading them all the way.
+function ordersV1() {
+  const one = (x, y, a, marks) => g(`translate(${x},${y}) rotate(${a})`, rct(-7, -9.5, 14, 19, '#f6ead0', 1.3, INK, { rx: .6 }) + pth('M-4.4 -6.4 H4.4', 'none', 1.3, SEPIA) + marks + circ(0, 5.4, 2.5, JAM_O4, .8, JAM_DARK_O4));
+  return one(27.5, -109, -13, pth('M-4 -.6 h3.4 M1 -.6 h3', 'none', 1.6, '#a8703c')) + one(46.5, -109, 13, pth('M-3.6 .6 h2.6 M2.4 1.4 L2.4 -3.4 M.4 -.6 L2.4 -3.6 L4.4 -.6', 'none', 1.2, '#3f7a4c')) + one(37, -107.5, -1, circ(-3, -1.4, 1.9, '#f0c9a4', .8) + circ(3, -1, 1.6, TURNIP_P, .8));
+}
 // The coach and horse, as northCoach draws them, in groups that the tap can
 // move by themselves: the body on its springs, the wheels, the horse and its
 // four legs.
@@ -51,7 +57,7 @@ function coachPartsV1() {
   };
   const team = g('translate(250,0) scale(.9)', harnessBehind() + [0, 1, 2, 3].map(leg).join('') + `<g class="horseV1">${legless}${harnessOver([(h[0] - 250) / .9, h[1] / .9])}</g>`);
   // (the people at the windows are lit by the lamp inside, not by the evening)
-  return `<g class="bodyV1">${p5Evening(arms + body + man + flags)}${windowV1(-56, 'two', two)}${windowV1(14, 'king', king)}</g>` + p5Evening(wheels + team) + `<g class="lampsV1">${lamps}</g>`;
+  return `<g class="bodyV1">${p5Evening(arms + body + man + flags)}${windowV1(-56, 'two', two)}${windowV1(14, 'king', king)}${ordersV1()}</g>` + p5Evening(wheels + team) + `<g class="lampsV1">${lamps}</g>`;
 }
 // Puts the horse's four legs where they are after he has trotted dist, in his
 // own measure. go: 0 standing still, to 1 trotting. The legs go in pairs, one
