@@ -18,8 +18,8 @@ function hatShadow4() {
 // the foot of the bare mountain, is the old house, its logs heaped up round
 // it and one window lit, with the shape of somebody in a tall hat. On the
 // left is a turnip, and on the right is the hat. Tap the window and the shape
-// twirls its moustache; tap the carriage and it rolls; tap Boots and he
-// bounds; tap the hat and it hops.
+// swells up and blows its candle out (tapWindowN00); tap the carriage and it
+// rolls; tap Boots and he bounds; tap the hat and it hops.
 function p4Cover() {
   const cx = 600, cy = 440, R = 318;
   let s = '';
@@ -47,8 +47,7 @@ function p4Cover() {
   // the old house, with one window lit
   const H = [704, 512, .5], W = [H[0] - 40 * .5 - 8, H[1] - 252 * .5];
   v += g(`translate(${H[0]},${H[1]}) scale(${H[2]})`, fineLines(manorHouse({ ogre: true }), 1.25));
-  v += circ(H[0], W[1] + 22, 92, 'url(#glowWarm)', 0, 'none');
-  v += `<g data-tap="windowC4" data-px="704" data-py="330">${rct(H[0] - 80, W[1] - 66, 160, 150, 'transparent', 0, 'none')}` + rct(H[0] - 31, W[1] - 8, 62, 60, MANOR.trim, 2.6) + rct(H[0] - 26, W[1] - 3, 52, 50, '#ffd978', 2) + `<clipPath id="winC4"><rect x="${H[0] - 26}" y="${W[1] - 3}" width="52" height="50"/></clipPath><g clip-path="url(#winC4)">${g(`translate(${H[0]},${W[1] + 48}) scale(.84)`, hatShadow4())}</g>` + ln(H[0] - 26, W[1] + 18, H[0] - 10, W[1] + 18, MANOR.trim, 0) + '</g>';
+  v += coverWindowN00(H[0], W[1] + 22);
   // the sunny verge, and Boots, far ahead
   v += `<g data-tap="dashC4" data-px="806" data-py="506">${rct(726, 496, 160, 136, 'transparent', 0, 'none')}<g class="boltC4">${g('translate(806,590) scale(-.56,.56)', fineLines(bootsDash(), 1.1))}${pth('M858 566 l24 4 M860 577 l30 4 M856 587 l20 2', 'none', 2.6, '#fff8dc', { 'stroke-linecap': 'round' })}</g></g>`;
   v += `<g data-tap="coachC4" data-px="520" data-py="500">${g('translate(458,720) rotate(-3) scale(.87)', `<g class="trundle">${northCoach({ king: { eyes: 'open', mouth: 'grin' } })}</g>`)}</g>`;
@@ -95,7 +94,7 @@ function goose4(late = 0) {
 // the end of autumn, a long way north. The mountain is bare. The geese are
 // going south, and so is another cartload of logs, creaking down the hill;
 // only our road goes north. Boots has been and gone. Tap the geese and they
-// honk; tap the cart and it rolls; tap the tree and down come the leaves.
+// honk; tap the cart and it rolls away downhill (tapCartNA); tap the tree and down come the leaves.
 function p4Autumn() {
   let s = `<linearGradient id="skyAut4" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="470"><stop offset="0" stop-color="#86aec8"/><stop offset=".55" stop-color="#cbd9d6"/><stop offset="1" stop-color="#fae2b0"/></linearGradient>` + rct(0, 0, 1200, 800, 'url(#skyAut4)', 0, 'none');
   for (const [x, y, w] of [[860, 128, 260], [520, 296, 300], [960, 238, 220], [400, 96, 180]]) s += pth(`M${x - w / 2} ${y} Q${x - w / 4} ${y - 16} ${x} ${y - 6} Q${x + w / 4} ${y - 19} ${x + w / 2} ${y} Q${x} ${y + 12} ${x - w / 2} ${y}Z`, '#fbf3e0', 0, 'none', { opacity: .8 });
@@ -115,7 +114,7 @@ function p4Autumn() {
   [[300, 210, .5], [352, 178, .47], [402, 152, .44], [454, 128, .42], [506, 106, .39], [362, 236, .47], [424, 262, .45], [488, 286, .42], [552, 308, .4]].forEach(([x, y, k], i) => { geese += g(`translate(${x},${y}) scale(${k})`, goose4((i * .13) % .9)); });
   s += `<g data-tap="geese4" data-px="430" data-py="130">${pth('M220 190 L540 60 L590 150 L470 200 L620 310 L540 350Z', 'transparent', 0, 'none')}<g class="geese4">${geese}</g></g>`;
   // the log cart, creaking down
-  s += `<g data-tap="cartA4" data-px="560" data-py="470">${rct(380, 490, 330, 170, 'transparent', 0, 'none')}${g('translate(598,622) rotate(-12)', `<g class="cartA4">${ell(-30, 2, 170, 10, 'rgba(60,45,20,.25)', 0, 'none')}${g('scale(-1.02,1.02)', logCart())}</g>`)}</g>`;
+  s += `<g data-tap="cartNA" data-px="560" data-py="470">${rct(380, 490, 330, 170, 'transparent', 0, 'none')}${g('translate(598,622) rotate(-12)', runawayCartNA())}</g>`;
   // the big beech, letting go of its leaves
   s += `<g data-tap="leavesA4" data-px="270" data-py="330">${leafyTree(206, 716, 470, 4013, 'autumn')}` + fallingLeaves([[250, 360, 0], [330, 400, 2.4], [290, 330, 4.6], [370, 440, 6.3], [210, 420, 7.6]]) +
     `<g class="flurry">${fallingLeaves([[220, 330, 0], [260, 360, .2], [300, 310, .4], [340, 380, .1], [380, 340, .5], [280, 400, .3], [320, 420, .6], [240, 290, .15], [360, 300, .35]], true)}</g></g>`;
