@@ -2,7 +2,7 @@
    PART FOUR · page 2b: “But the king said we could!”
    The robbers show THE KING a notice that says what the king said. They are
    so pleased with it that they have not noticed who he is. He bends right
-   down to read it, his crown under their noses.
+   down to read it, one hand on his back, his crown under their noses.
    One tap plays the scene: they tap the paper; he reads it; he stands up, and
    up, and points at his crown; their eyes climb slowly from his beard to his
    crown, and their jaws drop; in the silence the dog, fast asleep, licks the
@@ -32,7 +32,10 @@ function reachN02b(S, W, L) {
 function armN02b(S, W, L, bend, w, sleeve, cuff) {
   const dx = W[0] - S[0], dy = W[1] - S[1], n = Math.hypot(dx, dy) || 1, d = Math.min(n, L * 1.98), m = Math.sqrt(L * L - d * d / 4) * bend;
   const E = [S[0] + dx / 2 + dy / n * m, S[1] + dy / 2 - dx / n * m], a = Math.atan2(W[1] - E[1], W[0] - E[0]) * 180 / Math.PI;
-  const line = `M${f(S[0])} ${f(S[1])} L${f(E[0])} ${f(E[1])} L${f(W[0])} ${f(W[1])}`;
+  // the elbow is a soft bend, not a corner; and a sleeve with a cuff stops at the
+  // cuff, so that none of it shows past the hand
+  const stop = cuff ? .24 : 0;
+  const half = P => `${f((P[0] + E[0]) / 2)} ${f((P[1] + E[1]) / 2)}`, line = `M${f(S[0])} ${f(S[1])} L${half(S)} Q${f(E[0])} ${f(E[1])} ${half(W)} L${f(W[0] - (W[0] - E[0]) * stop)} ${f(W[1] - (W[1] - E[1]) * stop)}`;
   let s = pth(line, 'none', w + 7, INK) + pth(line, 'none', w, sleeve);
   if (cuff) s += g(`translate(${f(E[0] + (W[0] - E[0]) * .84)},${f(E[1] + (W[1] - E[1]) * .84)}) rotate(${f(a + 90)})`, rct(-34, -18, 68, 36, '#fbf6ea', 3.4, INK, { rx: 14 }) + pth('M-18 -6 l5 9 l5 -9 M8 -6 l5 9 l5 -9', 'none', 3, '#3a3330'));
   return [s, a];
@@ -44,6 +47,14 @@ function openHandN02b(W, a, k, skin, side) {
   let s = '';
   for (const [r, l] of [[-34, 25], [-12, 31], [10, 31], [31, 26]]) s += g(`rotate(${r})`, limb(`M0 -8 L0 ${-l}`, 7.4, skin));
   s += g(`rotate(${side * 74})`, limb('M0 -4 L0 -22', 7.8, skin)) + pth('M-13 4 C-16 -8 -12 -19 0 -19 C12 -19 16 -8 13 4 C8 11 -8 11 -13 4Z', skin, 2.4) + pth('M-11 -9 C-7 -17 7 -17 11 -9 L8 2 L-8 2Z', skin, 0, 'none') + pth('M-7 2 C-3 -4 4 -5 8 -3', 'none', 1.3, '#b98a6a');
+  return g(`translate(${f(W[0])},${f(W[1])}) rotate(${f(a + 90)}) scale(${f(k)})`, fineLines(s, .62));
+}
+// A hand laid flat on something, seen from behind, its fingers along a; side:
+// which side the thumb is on.
+function restHandN02b(W, a, k, skin, side) {
+  let s = limb(`M${side * 6} 3 L${side * 14} -6`, 5.6, skin);
+  for (const [x, l, r] of [[-7.6, 15, -9], [-2.6, 19, -3], [2.6, 19, 3], [7.6, 15, 9]]) s += g(`translate(${x},-5) rotate(${r})`, limb(`M0 0 L0 ${-l}`, 4.9, skin));
+  s += pth('M-10.5 5 C-12.5 -6 -10 -11 0 -11 C10 -11 12.5 -6 10.5 5 C7 11 -7 11 -10.5 5Z', skin, 2.2) + pth('M-8.6 -5 C-6 -10.6 6 -10.6 8.6 -5 L7 2 L-7 2Z', skin, 0, 'none');
   return g(`translate(${f(W[0])},${f(W[1])}) rotate(${f(a + 90)}) scale(${f(k)})`, fineLines(s, .62));
 }
 // A hand that has hold of the edge of a sheet: the palm beyond the edge, along a,
@@ -108,10 +119,14 @@ const KING_N02b = { x: 1004, y: 886, k: 2.62, waist: -146, L: 124, w: 50 };
 function kingBodyN02b() {
   const e = { eyes: 'open', brows: 'normal', mouth: 'smile' }, sp = KING, W = KING_N02b.waist;
   const all = fineLines(armlessN03(sp, headlessN02(sp, person(sp, { face: e, arms: { L: 'stubN03', R: 'stubN03' } }), e)[0]), .62);
-  const top = `<clipPath id="ktopN02b"><rect x="-120" y="-330" width="240" height="${330 + W}"/></clipPath><g clip-path="url(#ktopN02b)">${all}</g>`;
-  const low = `<clipPath id="klowN02b"><rect x="-120" y="${W}" width="240" height="${-W}"/></clipPath><g clip-path="url(#klowN02b)">${all}</g>`;
+  // His two halves. Each is cut straight across at the waist, and again along the
+  // belt (poseN02b turns those cuts as he leans), so that no end of an outline
+  // pokes out on the inside of the bend. The outside of it is a round.
+  const cut = (id, part, y, h) => `<clipPath id="${id}"><rect x="-120" y="${y}" width="240" height="${h}"/></clipPath><clipPath id="${id}b"><rect data-part="${part}" x="-220" y="${y}" width="440" height="${h}"/></clipPath><g clip-path="url(#${id})"><g clip-path="url(#${id}b)">${all}</g></g>`;
+  const top = cut('ktopN02b', 'ktcutN02b', -400, 400 + W), low = cut('klowN02b', 'klcutN02b', W, 300);
+  const round = pth(`M0 ${W + 5} L0 ${W - 53.5} A53.5 53.5 0 0 1 53.5 ${W} L51 ${W + 5}Z`, KING.shirt, 0, 'none') + pth(`M0 ${W - 53.5} A53.5 53.5 0 0 1 53.5 ${W}`, 'none', 1.6);
   const belt = pth('M-54 -7 Q0 5 54 -7 L55 5 Q0 18 -55 5Z', GOLD, 1.5) + rct(-9, -3, 18, 17, '#f3d34a', 1.4, INK, { rx: 3 });
-  return partN02('klowN02b', circ(0, W, 53.5, KING.shirt, 1.6) + low) + partN02('ktopN02b', top) + partN02('kbeltN02b', belt);
+  return partN02('klowN02b', round + low) + partN02('ktopN02b', top) + partN02('kbeltN02b', belt);
 }
 const KING_FACES_N02b = {
   read: { eyes: 'open', brows: 'normal', mouth: 'small' }, hm: { eyes: 'open', brows: 'puzzled', mouth: 'flat' }, say: { eyes: 'open', brows: 'normal', mouth: 'say' },
@@ -183,6 +198,8 @@ function poseN02b(part, t) {
   const F = { x: KING_N02b.x - K([W.rise, 0], [W.up, 84], [W.back, 84], [W.end, 0]), y: KING_N02b.y + sink, k: KING_N02b.k, turn: -lean, px: 0, py: KING_N02b.waist };
   moveN02(part, 'klowN02b', `translate(${F.x},${f(F.y)}) scale(${F.k})`);
   moveN02(part, 'ktopN02b', standN02b(F));
+  moveN02(part, 'ktcutN02b', `rotate(${f(lean * .5)} 0 ${KING_N02b.waist})`);
+  moveN02(part, 'klcutN02b', `rotate(${f(-lean * .5)} 0 ${KING_N02b.waist})`);
   moveN02(part, 'kbeltN02b', `translate(${f(F.x)},${f(F.y + KING_N02b.waist * F.k)}) scale(${F.k}) rotate(${f(-lean * .5)})`);
   const neck = placeN02b(F, 0, -246), bent = lean / 55, headTurn = -bent * 24 + (boom ? away * 1.6 : 0) + (t > .9 && t < W.rise ? wave(3.4, 2) : 0) + K([W.turnip + .1, 0], [W.turnip + .4, -7], [W.back, -7], [W.back + .3, 0]);
   moveN02(part, 'kheadN02b', `translate(${f(neck[0])},${f(neck[1])}) scale(${F.k}) rotate(${f(headTurn)}) translate(0,246)`);
@@ -201,30 +218,29 @@ function poseN02b(part, t) {
   const gave = softN02(t, W.back, W.end - .1), before = t < W.never;
   const from = before ? mix(mix(edge, outL, up), mix(outL, crownL, up), up) : mix(restL, edge, gave);
   const wl = reachN02b(sl, mix(from, wideL, toWide), KING_N02b.L), holds = t <= W.rise - .1 || gave === 1;
-  const [armL, aL] = armN02b(sl, wl, KING_N02b.L, K([W.rise - .1, -1], [W.rise + .25, 1], [W.back + .2, 1], [W.end - .2, -1]), KING_N02b.w, KING.shirt, true);
+  const nearly = K([W.rise - .1, 100], [W.up, KING_N02b.L], [W.back, KING_N02b.L], [W.end - .1, 100]);
+  const [armL, aL] = armN02b(sl, wl, nearly, 1, KING_N02b.w, KING.shirt, true);
   drawN02b(part, 'karmLN02b', armL + (holds ? pinchN02b(wl, 180 + P.turn, 27, KING.skin) : toWide < .5 && before && up > .6 ? pointHandN02b(wl, -52, 2.5, KING.skin, -1) : openHandN02b(wl, aL, 2.5, KING.skin, 1)));
-  const hold = placeN02b({ x: neck[0], y: neck[1], k: F.k, turn: headTurn }, 27, -66), hip = [F.x + 142, F.y - 392];
-  const onCrown = K([W.rise, 1], [W.up - .1, 0], [W.back + .1, 0], [W.end - .1, 1]), wr = reachN02b(sr, mix(mix(hip, hold, onCrown), wideR, toWide), KING_N02b.L);
-  const [armR, aR] = armN02b(sr, wr, KING_N02b.L, K([W.rise + .1, -1], [W.up - .1, 1], [W.never - .25, 1], [W.never, -1], [W.never + .9, -1], [W.never + 1.1, 1], [W.back + .1, 1], [W.back + .4, -1]), KING_N02b.w, KING.shirt, true);
+  // his right hand is on the small of his back while he is bent, and on his hip
+  // when he stands up
+  const hip = [F.x + 146, F.y - 392], back = placeN02b(F, 42, -158), bentR = K([W.rise, 1], [W.up, 0], [W.back + .1, 0], [W.end - .1, 1]);
+  const wr = reachN02b(sr, mix(mix(hip, back, bentR), wideR, toWide), KING_N02b.L);
+  const [armR, aR] = armN02b(sr, wr, KING_N02b.L, K([W.never - .25, 1], [W.never, -1], [W.never + .9, -1], [W.never + 1.1, 1]), KING_N02b.w, KING.shirt, true);
   drawN02b(part, 'karmRN02b', armR);
-  drawN02b(part, 'khandRN02b', toWide > .5 ? openHandN02b(wr, aR, 2.5, KING.skin, -1) : g(`translate(${f(wr[0])},${f(wr[1])})`, circ(0, 0, 27, KING.skin, 3.6) + pth('M-14 8 q8 5 15 2 M-16 -3 q8 5 16 2', 'none', 2.4, '#a87a58')));
+  drawN02b(part, 'khandRN02b', toWide > .5 ? openHandN02b(wr, aR, 2.5, KING.skin, -1) : restHandN02b(wr, 168 - bentR * 62, 2.5, KING.skin, 1));
 
-  // the short one holds the paper: one hand behind it, his fingers over the
-  // top, and the other on its edge. In hiding they hold it by its sides
-  const sS = [-1, 1].map(k => placeN02b(S, ...shoulderN02b(S.sp, k))), low = placeN02b(P, -118 * Math.abs(spin), 86), top = placeN02b(P, -60, -158), hid = hide > .5;
+  // the short one holds the paper out by its edge, with his other hand on his
+  // hip. In hiding they hold it by its sides
+  const sS = [-1, 1].map(k => placeN02b(S, ...shoulderN02b(S.sp, k))), low = placeN02b(P, -118 * Math.abs(spin), 84), belt = placeN02b(S, -31, -92), hid = hide > .5;
   const side = k => placeN02b(P, k * 119 * Math.abs(spin), 20);
-  drawN02b(part, 'sbackN02b', hid ? '' : armN02b(sS[1], [top[0], top[1] + 16], S.L, -1, S.w, S.sp.shirt)[0]);
   drawN02b(part, 'sfrontN02b', hid ? fingersN02b(side(-1), P.turn - 90, 17, S.sp.skin) + fingersN02b(side(1), P.turn + 90, 22, T.sp.skin) :
-    armN02b(sS[0], [low[0] - 12, low[1]], S.L, 1, S.w, S.sp.shirt)[0] + pinchN02b(low, P.turn, 19, S.sp.skin) + fingersN02b(top, P.turn, 17, S.sp.skin));
-  // the tall one has a hand on his friend's shoulder
-  const pal = placeN02b(S, -31, -150);
-  drawN02b(part, 'tpalarmN02b', hid ? '' : armN02b(placeN02b(T, ...shoulderN02b(T.sp, -1)), pal, T.L, 1, T.w, T.sp.shirt)[0]);
-  const palm = 'M1 8 L2 27 M13 5 L15 22 M-11 8 L-12 25';
-  drawN02b(part, 'tpalN02b', hid ? '' : g(`translate(${f(pal[0])},${f(pal[1])})`, circ(0, 0, 24, T.sp.skin, 3.6) + pth(palm, 'none', 17, INK, { 'stroke-linecap': 'round' }) + pth(palm, 'none', 10.5, T.sp.skin, { 'stroke-linecap': 'round' }) + circ(0, 0, 21, T.sp.skin, 0, 'none')));
+    armN02b(sS[0], belt, 84, -1, S.w, S.sp.shirt)[0] + restHandN02b(belt, 24, 1.75, S.sp.skin, -1) + armN02b(sS[1], [low[0] - 14, low[1]], 84, -1, S.w, S.sp.shirt)[0] + pinchN02b(low, P.turn, 19, S.sp.skin));
+  // the tall one's arm is round his friend, and goes out of sight behind him
+  drawN02b(part, 'tpalarmN02b', hid ? '' : armN02b(placeN02b(T, ...shoulderN02b(T.sp, -1)), placeN02b(S, -8, -118), T.L, 1, T.w, T.sp.shirt)[0]);
   // he points at it with the other; and later a turnip comes out from behind it
   const sT = placeN02b(T, ...shoulderN02b(T.sp, 1)), out = K([W.turnip, 0], [W.turnip + .25, 1], [W.back, 1], [W.back + .25, 0]);
-  const at = placeN02b(P, 4, -149 - (1 - taps) * 16), point = hide < .15;
-  drawN02b(part, 'tfrontN02b', point ? armN02b(sT, [at[0] - 8, at[1] - 62], T.L, 1, T.w, T.sp.shirt)[0] + pointHandN02b([at[0] - 8, at[1] - 62], 82, 2.1, T.sp.skin) : '');
+  const at = placeN02b(P, 52, -144 - (1 - taps) * 16), point = hide < .15, wp = [at[0] + 16, at[1] - 76];
+  drawN02b(part, 'tfrontN02b', point ? armN02b(sT, wp, Math.max(90, Math.hypot(wp[0] - sT[0], wp[1] - sT[1]) * .54), 1, T.w, T.sp.shirt)[0] + pointHandN02b(wp, 102, 2.1, T.sp.skin) : '');
   const give = [P.x + 40 + out * 190, P.y + 20 - out * 50 + (out > .9 ? wave(16, 5) : 0)];
   drawN02b(part, 'tbackN02b', point ? '' : armN02b(sT, give, T.L, -1, T.w, T.sp.shirt)[0] + (out > .02 ? g(`translate(${f(give[0] + 12)},${f(give[1] - 52)}) rotate(14) scale(1.7)`, fineLines(turnip(), .7)) + circ(give[0], give[1] + 4, 27, T.sp.skin, 3.6) + pth(`M${f(give[0] + 2)} ${f(give[1] - 7)} h22 M${f(give[0])} ${f(give[1] + 4)} h25 M${f(give[0] + 2)} ${f(give[1] + 15)} h21`, 'none', 2.6) : ''));
 
@@ -246,9 +262,9 @@ function pKingSaidN02b() {
   s += partN02('napN02b', g('translate(1066,694) scale(1.56)', fineLines(person(TURNIP_FARMER, { face: nap, arms: { L: 'down', R: 'down' }, tilt: 10 }), .75)), 'rotate(9 1080 690)');
   s += turnipRow(726, 1.5, 4334, [5]);
   let who = kingBodyN02b() + partN02('karmRN02b', '') + partN02('kheadN02b', '') + partN02('khandRN02b', '');
-  who += robberN02b(TALL_N02b, { L: 'stubN03', R: 'stubN03' }) + partN02('tbackN02b', '') + partN02('sbackN02b', '') + partN02('tpalarmN02b', '') + robberN02b(SHORT_N02b, { L: 'stubN03', R: 'stubN03' });
+  who += robberN02b(TALL_N02b, { L: 'stubN03', R: 'stubN03' }) + partN02('tbackN02b', '') + partN02('tpalarmN02b', '') + robberN02b(SHORT_N02b, { L: 'stubN03', R: 'stubN03' });
   who += partN02('paperN02b', partN02('paperfrontN02b', paperPartsN02b()) + partN02('paperbackN02b', pth('M-119 -157 C-60 -161 20 -154 118 -159 C121 -90 116 -20 120 40 C118 80 121 120 117 158 C60 155 -30 161 -118 157 C-121 90 -116 30 -120 -40Z', '#e9d9b4', 2.6)).replace('<g ', '<g visibility="hidden" '));
-  who += partN02('tfrontN02b', '') + partN02('sfrontN02b', '') + partN02('tpalN02b', '') + partN02('karmLN02b', '');
+  who += partN02('tfrontN02b', '') + partN02('sfrontN02b', '') + partN02('karmLN02b', '');
   who += g(`translate(${DOG_N02b.x},${DOG_N02b.y}) scale(${DOG_N02b.k})`, dogPartsN02b());
   s += `<g data-tap="saidN02b" data-px="600" data-py="300">${firstN02b(who)}</g>`;
   return s + g('translate(40,826) scale(1.8)', turnipPlant(4410)) + g('translate(168,842) scale(1.7)', turnipPlant(4411)) + g('translate(1158,838) scale(1.8)', turnipPlant(4413));
@@ -265,6 +281,8 @@ function tapSaidN02b(c) {
   if (c.pg.playingN02) return;
   const W = WHEN_N02b;
   playN02(c, W.end, poseN02b, W.never + .5, [[.15, 230, 62, 'the KING said!', 52], [1.0, 590, 200, 'hmm…', 48], [W.up - .1, 610, 92, 'I’m the king…', 56], [W.gape + .1, 232, 130, '…oh.', 68], [W.lick, 728, 516, 'sluuurp!', 52], [W.never, 490, 112, 'I NEVER said that!', 86], [W.turnip + .15, 566, 292, '…turnip?', 52]]);
+  // the dog has finished, and “…oh.” has faded, before the king begins
+  for (const [word, ms] of [['sluuurp!', 850], ['…oh.', 1450]]) for (const p of c.svg.querySelectorAll('.pop')) if (p.textContent === word && !reduceMotion.matches) p.style.animationDuration = ms + 'ms';
   if (!reduceMotion.matches) c.later(() => c.sparks(KING_N02b.x - 84, 84, 9, ['#f0c94e', '#fff3c0', '#e6bd55'], 110, 1), (W.up + .75) * 1000);
 }
 
