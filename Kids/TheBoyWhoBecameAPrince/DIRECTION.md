@@ -228,6 +228,37 @@ Aaron approved the whole audit of Part One. Still 41 pages.
   alike. Old ones are kept in the file, and a note above the page says how to
   bring them back.
 
+## Part Two, tied together (1 January 2027)
+
+Aaron approved the whole audit of Part Two. Still 42 pages.
+
+- **Eight lines reworded.** Pages 19, 26 and 37 no longer end with the same
+  words.
+- **The lords and ladies moved to 15**, straight after the royal family, so
+  the gift (16), the turkey feast (17) and the copying (18) run on.
+- **The old lord of the north** (`OLD_LORD`) stands with the court on 15 and 16
+  and eats turkey on 17 and 18. His owl chair is empty at the fish feast (24,
+  25) and has a cobweb at the bread feast (35, 36). Nobody explains it: Part
+  Four does.
+- **The copycat joke grows** (`closeHall`): 18 they wipe beards they don't
+  have, 25 parsley behind the ear and fishbone moustaches, 36 a cat on every
+  lap.
+- **One machine to fix:** the turkey spit on 17.
+- **12 and 13 are one story:** the question climbs to the king, and the bees
+  take his answer back to the farmer's tree.
+- **20 and 27 are the same view,** green and then clear. 23 is now a picture
+  of the palace steps, where Boots and the princess become friends.
+- **29 is a night shift,** one tap a night. Show tails and ears only: what is
+  in the bag is the surprise on 32.
+- **Boots's plan comes back** (`planAgain`) on 19, 27, 37 and the end page,
+  with one more tick each time. The crown is still to come.
+- **Boots in the corner** has a pose for every page, and may talk. He has no
+  boots on his feet before page 5.
+- **One quiet clue on 39:** a great thud, and a row of trees goes down. Never
+  show or say who did it.
+- **New second pictures:** 23 a wet cloth keeps it cool, 38 why fields grow in
+  rings (moved), 40 how a spyglass brings it near.
+
 ## 5. Real farm jobs, in old-world versions
 
 Aaron gave us real farm jobs as a source of ideas. The source is private
