@@ -58,7 +58,7 @@ function p5WelcomeSign() {
   return g('rotate(13 -44 -22)', board);
 }
 // Page 43: When at last they reached the old lord's house, Boots was waiting
-// on the doorstep. The house from the road, as on Part Four's page 19, but
+// on the doorstep. The house from the road, as on Part Four's page 22, but
 // the day is over: the sky is deep blue, the first stars are out and a new
 // moon is up over the bare mountain. The carriage has pulled up outside the
 // gate, its lamps lit, the king at its window and the prince and princess
