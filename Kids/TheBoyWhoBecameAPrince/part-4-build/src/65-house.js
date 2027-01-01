@@ -52,12 +52,15 @@ function p4Vig29() {
   let s = vigSheet('A Mouse and a Paw', 429, 32);
   const gy = 304;
   s += ln(60, gy, 540, gy, SEPIA, 2.4);
-  // the paw, reaching down from the top of the sheet, soft side towards us
-  s += `<clipPath id="paw429"><rect x="60" y="96" width="480" height="212"/></clipPath><g clip-path="url(#paw429)">` + limb('M206 70 L206 250', 62, CAT.fur) + pth('M178 120 q14 8 28 8 M176 160 q14 8 30 8 M236 140 q-14 8 -26 8', 'none', 4, CAT.dark) + '</g>';
-  s += pth('M160 262 C150 222 262 222 252 262 C254 296 238 304 206 304 C174 304 158 296 160 262Z', CAT.white, 2.6);
-  for (const [x, y, r] of [[174, 264, 9], [194, 254, 10], [218, 254, 10], [238, 264, 9]]) s += ell(x, y, r * .8, r, CAT.pink, 1.6);
-  s += pth('M188 284 C190 272 222 272 224 284 C226 296 214 294 206 294 C198 294 186 296 188 284Z', CAT.pink, 1.6);
-  s += g(`translate(400,${gy}) scale(1.12)`, mouse());
+  // the paw, soft side towards us, its leg fading away upwards. A big cat's
+  // paw is about half as wide as a mouse sitting up is tall.
+  s += `<linearGradient id="leg429" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="130"><stop offset="0" stop-color="#f6ecd0"/><stop offset=".2" stop-color="#f6ecd0"/><stop offset="1" stop-color="#f6ecd0" stop-opacity="0"/></linearGradient>`;
+  let p = limb('M206 70 L206 250', 62, CAT.fur) + pth('M178 120 q14 8 28 8 M176 160 q14 8 30 8 M236 140 q-14 8 -26 8', 'none', 4, CAT.dark) + rct(166, 30, 80, 102, 'url(#leg429)', 0, 'none');
+  p += pth('M160 262 C150 222 262 222 252 262 C254 296 238 304 206 304 C174 304 158 296 160 262Z', CAT.white, 2.6);
+  for (const [x, y, r] of [[174, 264, 9], [194, 254, 10], [218, 254, 10], [238, 264, 9]]) p += ell(x, y, r * .8, r, CAT.pink, 1.6);
+  p += pth('M188 284 C190 272 222 272 224 284 C226 296 214 294 206 294 C198 294 186 296 188 284Z', CAT.pink, 1.6);
+  s += g(`translate(206,${gy}) scale(.86) translate(-206,${-gy})`, p);
+  s += g(`translate(400,${gy}) scale(1.2)`, mouse());
   s += ln(84, 100, 84, gy, SEPIA, 0);
   s += note(300, 346, 'one cat weighs as much as two hundred mice:', 24, 'middle');
   // two hundred mice: ears, face and nose

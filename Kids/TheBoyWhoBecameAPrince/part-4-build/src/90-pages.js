@@ -158,13 +158,13 @@ const PAGES = [
     taps: { puff427: tapPuff427, polite427: tapPolite427, tip427: tapTip427 },
     note: 'Boots sitting politely, his tail curled round his boots, and the enormous ogre puffing out his chest.' },
   // page 30
-  { text: 'ROAR! In a puff of smoke, the ogre became an enormous lion, and Boots shot straight up the curtains.', shout: 'ROAR!', theme: 'manor', margin: 'h30', art: p4Page28, vig: p4Vig28, cls: 'pre428', onShow: start428, robin: [1130, 206, 1, true],
-    taps: { roar428: tapRoar428, sway428: tapSway428, smoke428: tapSmoke428, coat428: tapCoat428 },
-    note: 'A huge lion with a thin moustache in the middle of the room, the ogre’s coat and tiny hat on the floor, and Boots clinging to the curtain rail with his fur on end.' },
+  { text: 'ROAR! In a puff of smoke, the ogre became an enormous lion, and Boots shot straight up the curtains.', shout: 'ROAR!', theme: 'manor', margin: 'h30', art: pRoarN30, vig: p4Vig28, cls: 'ogreN30 sittingN30', onShow: startN30, robin: [1130, 206, 1, true],
+    taps: TAPS_N30,
+    note: 'As the page opens, the ogre holds his breath, smoke curling at his feet, and Boots looks up politely. Tap the ogre, or wait five seconds: rumble, POOF, an enormous lion with the same thin moustache breathes in, and the ROAR blows back the curtains, the papers and the portrait and sends Boots up the curtain, where he stays, hanging from the rail with his fur on end. That is the picture that is printed. Tap the lion and he roars again and Boots bumps his head on the ceiling; tap the empty coat and the ogre is back, to do it once more; tap the curtain and the rail sags and springs; tap the smoke and it drifts. Beside it, how high a cat can jump: six times his own height, and the rest with his claws.' },
   // page 31
-  { text: '“Very good,” said Boots, climbing down, “but I bet you can’t turn into something tiny, like a mouse.”', theme: 'manor', margin: 'h31', art: p4Page29, vig: p4Vig29, robin: [440, 50, 1, true],
-    taps: { offended429: tapOffended429, claws429: tapClaws429, sway429: tapSway429 },
-    note: 'Boots strolling down the curtain with his eyes half closed, as if he doesn’t care at all, and the lion looking offended.' },
+  { text: '“Very good,” said Boots, climbing down, “but I bet you can’t turn into something tiny, like a mouse.”', theme: 'manor', margin: 'h31', art: pTinyN31, vig: p4Vig29, onShow: startN31, robin: [440, 62, 1, true],
+    taps: TAPS_N31,
+    note: 'Boots hanging by one paw near the top of the curtain, looking at his claws, and the lion, close to, very offended. Tap Boots or the curtain and he slides all the way down, riiiip, a strip of curtain curling away above him, lands, dusts himself off and looks at his claws, while the lion’s face follows him down; then the curtain mends, zip, and takes him back up. Tap the lion: “Tiny?!” He counts on his claws and scratches his mane. Beside it, a mouse next to a cat’s paw, and the two hundred mice it takes to weigh as much as one cat.' },
   // page 32
   { text: 'POOF! There stood a mouse as big as a cow. “Smaller,” said Boots. POOF! A mouse as big as a pumpkin. “Smaller,” yawned Boots.', theme: 'manor', margin: 'h32', art: pSmaller4, vig: vSmaller4, robin: ROBIN_Smaller4,
     taps: TAPS_Smaller4,
