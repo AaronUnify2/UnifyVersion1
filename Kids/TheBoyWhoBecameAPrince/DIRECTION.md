@@ -275,8 +275,8 @@ of chances.** Now 45 pages.
   turkey coins took all year. Its second picture says the same. 33 uses "only
   one way to find out" again, for the journey north.
 - **The morning board** (`morningBoard`): a plank in the clearing with one
-  chalk stroke for every morning. 5 starts it, then 9, 14, 20, 38 and 60
-  strokes on 6, 7, 8, 10 and in autumn. Never say anything about it.
+  chalk stroke for every morning. 5 starts it, then 9, 14, 20, 30 and 38
+  strokes on 6 to 10, and 60 in autumn. Never say anything about it.
 - **New pages:** 5 (sitting still while they come closer), 9 (the eggs hatch),
   20 (the biggest carp is too big for the net) and 21 (the fishing rod, and the
   big run up and down the river). Old 1 and 2, 5 and 6, and 41 and 42 were
