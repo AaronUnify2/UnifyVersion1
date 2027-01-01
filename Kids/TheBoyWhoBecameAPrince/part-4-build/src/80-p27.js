@@ -4,8 +4,8 @@
    The bare mountain in the window, the ogre in front of it with his hands
    turned up, and little Boots waiting for an answer. Tap the ogre, and it is
    the biggest shrug there ever was: up go his shoulders, past his ears, and
-   up with them go the curtains, the coins, the carpet on the table and Boots.
-   They all hang there. Then down it all comes, but for one coin, which comes
+   up with them go the curtains, the pie tins, the carpet on the table and Boots.
+   They all hang there. Then down it all comes, but for the last coin, which comes
    down a little later, on the end of his nose. Plink.
    ===================================================================== */
 const OGRE_N27 = { x: 600, y: 934, k: 1.24 };
@@ -49,6 +49,10 @@ function carpet_N27(lift) {
   return s + pth(d, 'none', 3.4, '#ead9a6');
 }
 
+function fork_N27() {
+  return pth('M-46 -3 L8 -2 L8 2 L-46 4 Q-52 0 -46 -3Z', '#b9c1c6', 2) + pth('M8 -3 C14 -10 20 -10 44 -9 M10 0 L46 0 M8 3 C14 10 20 10 44 9', 'none', 5.4, INK) + pth('M8 -3 C14 -10 20 -10 44 -9 M10 0 L46 0 M8 3 C14 10 20 10 44 9', 'none', 2.6, '#b9c1c6');
+}
+
 function p27_N27() {
   const W = { x: 300, y: 64, w: 600, h: 470 };
   let s = rct(-10, -10, 1220, 600, '#b3a286', 0, 'none');
@@ -78,17 +82,23 @@ function p27_N27() {
   const whole = ogre({ noLegs: true }), coatAt = whole.indexOf(pth('M66 -436 C108 -430 140 -424 152 -404 C206 -350 214 -270 190 -196 L176 -168 C150 -186 120 -232 112 -292 C106 -350 80 -400 48 -418Z', SELLER_PLUM, 3)), leftCoat = whole.indexOf(pth('M-66 -436 C-108 -430 -140 -424 -152 -404 C-206 -350 -214 -270 -190 -196 L-176 -168 C-150 -186 -120 -232 -112 -292 C-106 -350 -80 -400 -48 -418Z', SELLER_PLUM, 3));
   const front = whole.slice(0, leftCoat > 0 ? leftCoat : coatAt);
   s += `<g data-tap="shrugN27" data-px="600" data-py="230">${g(`translate(${OGRE_N27.x},${OGRE_N27.y}) scale(${OGRE_N27.k})`, `${fineLines(front, .9)}<g class="coatN27">${fineLines(shrug_N27(0), .9)}</g><g class="faceN27" transform="translate(0,-470)">${fineLines(faces_N27(), .9)}</g>`)}</g>`;
-  // the table, end to end, the carpet on it, and his heaps of coins
+  // the table, end to end, the carpet on it, and what is left of the pies:
+  // towers of empty tins, and the very last coin
   s += rct(-10, 700, 1220, 120, '#56331c', 3) + pth('M-10 664 L1210 664 L1210 704 L-10 704Z', '#95603a', 3.2) + ln(-10, 672, 1210, 672, 'rgba(255,230,180,.45)', 4);
   s += `<g data-tap="shrugN27" data-hint="no"><g class="carpetN27">${carpet_N27(0)}</g></g>`;
-  const q = rng(426), T = 672;
+  const T = 672;
   let heap = '', j = 0;
-  const loose = (x, high, turn, svg) => g(`translate(${f(x)},${T})`, `<g class="coinN27" data-h="${high}" data-r="${turn}">${svg}</g>`);
-  for (const k of [-1, 1]) {
-    for (const [dx, n, sil] of [[560, 13, 1], [522, 19, 0], [484, 24, 0], [446, 16, 1], [408, 20, 0], [370, 11, 0], [332, 6, 1]]) heap += loose(600 + k * dx, dx > 460 ? 90 + (j * 47) % 80 : (j * 13) % 34, ((j++ * 7) % 5 - 2) * 4, coinStack(0, 0, n + Math.round(q() * 2), 19, !!sil));
-    for (let part = 0; part < 4; part++) { let bit = ''; for (let i = part; i < 26; i += 4) { const t = i / 26; bit += coinTilt((q() - .5) * 120 * (1 - t), -3 - t * 40 - q() * 4, 14, (q() - .5) * 56); } heap += loose(600 + k * 262, 90 + part * 46, (part - 1.5) * 8, bit); }
+  const loose = (x, high, turn, svg) => g(`translate(${f(x)},${T})`, `<g class="tinN27" data-h="${high}" data-r="${turn}">${svg}</g>`);
+  // each tower in two parts, so that it comes apart in the air
+  for (const [x, n] of [[56, 15], [158, 10], [1144, 17], [1042, 11]]) {
+    const half = Math.ceil(n / 2), far = x < 100 || x > 1100;
+    heap += loose(x, far ? (x < 100 ? 96 : 50) : 16, j % 2 ? 7 : -7, tins_N26b(half, x)) + loose(x, far ? (x < 100 ? 176 : 100) : 74, j++ % 2 ? -12 : 12, g(`translate(0,${-half * 8})`, tins_N26b(n - half, x + 2)));
   }
-  s += `<g data-tap="coinsN27" data-px="880" data-py="540">${rct(770, 560, 430, 120, 'transparent', 0, 'none')}${rct(0, 560, 430, 120, 'transparent', 0, 'none')}${heap}<g class="roll426">${g('translate(800,648)', `<g class="lateN27">${coin_N27()}</g>`)}</g></g>`;
+  // four more with a fork on top, and crumbs
+  heap += loose(940, 70, 9, tins_N26b(4, 5)) + loose(940, 150, 50, g('translate(2,-46) rotate(-10)', fork_N27()));
+  heap += loose(372, 120, 30, crumbs_N26b([[-34, 2, 7], [26, 2, 6], [2, 1, 5]])) + loose(856, 120, -26, crumbs_N26b([[-26, 2, 6], [10, 2, 7], [34, 1, 5]]));
+  s += `<g data-tap="tinsN27" data-px="150" data-py="560">${rct(0, 540, 430, 140, 'transparent', 0, 'none')}${rct(880, 540, 320, 140, 'transparent', 0, 'none')}${heap}${loose(276, 110, -16, `<g class="spinN27">${tin_N26b()}</g>`)}</g>`;
+  s += `<g data-tap="coinN27" data-px="780" data-py="648">${g('translate(780,655)', rct(-34, -34, 68, 62, 'transparent', 0, 'none') + `<g class="lateN27">${coin_N27()}</g>`)}</g>`;
   // Boots, waiting
   return s + `<g data-tap="wellN27" data-px="600" data-py="530">${g('translate(600,836) scale(2)', `<g class="bootsN27">${fineLines(bootsBehind4(), .8)}</g>`)}</g>`;
 }
@@ -119,11 +129,11 @@ function pose_N27(pg, t) {
   pg.querySelectorAll('.curtainN27').forEach((el, i) => { const u = height_N27(t, i * .05); tr(el, u ? `scale(1,${f((1 - .56 * u) * 1000) / 1000})` : ''); });
   const lift = Math.max(0, 84 * height_N27(t, .05));
   if (q('carpet').dataset.now !== String(f(lift))) { q('carpet').dataset.now = f(lift); q('carpet').innerHTML = carpet_N27(lift); }
-  pg.querySelectorAll('.coinN27').forEach((el, i) => { const late = .04 + (i % 5) * .025, u = Math.max(0, height_N27(t, late)); tr(el, u ? `translate(0,${f(-u * (84 + +el.dataset.h))}) rotate(${f(u * +el.dataset.r + (u > .5 ? 2.5 * Math.sin(t * 5 + i) : 0))})` : ''); });
+  pg.querySelectorAll('.tinN27').forEach((el, i) => { const late = .04 + (i % 5) * .025, u = Math.max(0, height_N27(t, late)); tr(el, u ? `translate(0,${f(-u * (84 + +el.dataset.h))}) rotate(${f(u * +el.dataset.r + (u > .5 ? 2.5 * Math.sin(t * 5 + i) : 0))})` : ''); });
   const b = Math.max(0, height_N27(t, .06));
   tr(q('boots'), b ? `translate(0,${f(-b * 52)}) rotate(${f(b * 7 * Math.sin(t * 4))} 0 -60)` : '');
   // and the one that is late: over the top, on to his nose, and off again
-  const el = q('late'), from = [0, 0], air = [NOSE_N27[0] + 60 - 800, 84 - 648], nose = [NOSE_N27[0] - 800, NOSE_N27[1] - 20 - 648];
+  const el = q('late'), from = [0, 0], air = [NOSE_N27[0] + 60 - 780, 84 - 655], nose = [NOSE_N27[0] - 780, NOSE_N27[1] - 20 - 655];
   let p = from, turn = 0;
   if (t > T.up && t < T.slip + .7) {
     if (t < T.coin) { const u = e(t, T.up, T.top + .25); p = [air[0] * u, air[1] * u + 6 * Math.sin(t * 5)]; turn = 300 * u; }
@@ -139,11 +149,40 @@ function tapShrug_N27(c) {
   play_N24(pg, T.end, t => pose_N27(pg, t), () => pose_N27(pg, 0), T.top + .5);
   if (reduceMotion.matches) return;
   quick_N24(c, 450, 170, '…', 120, T.top + .1, 1500);
-  c.later(() => c.sparks(290, 640, 12, ['#f0c94e', '#fff3c0', '#e6bd55'], 150, 2), T.down * 1000);
-  c.later(() => c.sparks(910, 640, 12, ['#f0c94e', '#fff3c0', '#e6bd55'], 150, 2), T.down * 1000);
+  c.later(() => c.sparks(190, 640, 12, ['#dca04a', '#f0cf96', '#c5822f'], 150, 2), T.down * 1000);
+  c.later(() => c.sparks(1000, 640, 12, ['#dca04a', '#f0cf96', '#c5822f'], 150, 2), T.down * 1000);
   say(106, 400, 'clatter!', 44, T.down); say(1106, 420, 'crash!', 50, T.down + .08);
   say(800, 262, 'plink.', 52, T.plink);
 }
-function tapCoins_N27(c) { if (!c.pg.playing_N24) tapRoll426(c); }
+// A tin jumps up, comes down on its edge, and goes round and round and round,
+// lower and faster, as they do; and stops.
+const SPIN_N27 = { land: .5, end: 4 };
+function poseSpin_N27(pg, t) {
+  const el = pg.querySelector('.spinN27'), S = SPIN_N27;
+  if (!el) return;
+  pg.querySelectorAll('.tinN27').forEach((q, i) => { const a = t > 0 && t < .6 ? 2.4 * Math.sin(t * 46 + i) * (1 - t / .6) : 0; if (a) q.setAttribute('transform', `rotate(${f(a)})`); else q.removeAttribute('transform'); });
+  if (t <= 0 || t >= S.end - .15) { el.removeAttribute('transform'); return; }
+  if (t < S.land) { const u = t / S.land; el.setAttribute('transform', `translate(0,${f(-150 * 4 * u * (1 - u))}) rotate(${f(360 * u)})`); return; }
+  // tip: how far it leans over; turn: how far round it has gone
+  const u = (t - S.land) / (S.end - .15 - S.land), tip = 32 * Math.pow(1 - u, .8), turn = 15 * u + 34 * u * u;
+  el.setAttribute('transform', `translate(${f(16 * Math.sin(u * 9) * (1 - u))},${f(-36 * Math.sin(Math.abs(tip * Math.cos(turn)) * Math.PI / 180))}) rotate(${f(tip * Math.cos(turn))})`);
+}
+function tapTins_N27(c) {
+  const pg = c.pg;
+  if (pg.playing_N24) return;
+  if (reduceMotion.matches) { c.pop(276, 560, 'rattle!', 50); return; }
+  play_N24(pg, SPIN_N27.end, t => poseSpin_N27(pg, t), () => poseSpin_N27(pg, 0));
+  quick_N24(c, 104, 500, 'rattle!', 50, .05, 700);
+  quick_N24(c, 290, 600, 'round…', 44, .7, 900); quick_N24(c, 290, 600, 'and round…', 44, 1.55, 900); quick_N24(c, 290, 600, 'and round and round…', 40, 2.4, 1300);
+  quick_N24(c, 290, 600, 'clonk.', 54, 3.84, 1100);
+}
+// The very last coin. It hops up, spins on its edge, and there it is again.
+function tapCoin_N27(c) {
+  const pg = c.pg, el = pg.querySelector('.lateN27');
+  if (pg.playing_N24) return;
+  c.pop(800, 590, 'the last one!', 46);
+  if (reduceMotion.matches) return;
+  play_N24(pg, 1.9, t => { const u = t / 1.9; el.setAttribute('transform', `translate(0,${f(-40 * Math.max(0, Math.sin(Math.PI * Math.min(1, t / .45))))}) scale(${f(Math.cos(Math.PI * 6 * u * (2 - u)) * 1000) / 1000},1)`); }, () => el.removeAttribute('transform'));
+}
 function tapWell_N27(c) { if (!c.pg.playing_N24) tapWait426(c); }
-const NOTE_N27 = 'The ogre behind the long table, spread with the old lord’s best carpet and heaped with coins, his hands turned up; behind him in the window the bare mountain and the muddy fields; and in front of him Boots, seen from behind, waiting for an answer. Tap the ogre and it is the biggest shrug there ever was: his shoulders go up past his ears, and the curtains, the coins, the carpet and Boots all go up too, and hang there. Then everything comes down with a clatter, except one coin, which comes down late, plink, on the end of his nose; he squints at it until it slides off. Tap the coins and one rolls off the edge, tink, tink, and nobody picks it up; tap Boots and he says “well?” Beside it, soil is slow: under trees, a finger’s depth of topsoil takes hundreds of years to make, and on bare ground one storm washes it into the river.';
+const NOTE_N27 = 'The ogre behind the long table, spread with the old lord’s best carpet and piled with empty pie tins, his hands turned up; there is exactly one coin left; behind him in the window the bare mountain and the muddy fields; and in front of him Boots, seen from behind, waiting for an answer. Tap the ogre and it is the biggest shrug there ever was: his shoulders go up past his ears, and the curtains, the pie tins, the carpet and Boots all go up too, and hang there. Then everything comes down with a clatter, except the very last coin, which comes down late, plink, on the end of his nose; he squints at it until it slides off. Tap the tins and they rattle, and one goes round and round and round, and stops; tap the last coin and it spins; tap Boots and he says “well?” Beside it, soil is slow: under trees, a finger’s depth of topsoil takes hundreds of years to make, and on bare ground one storm washes it into the river.';
