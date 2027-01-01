@@ -17288,6 +17288,334 @@ function tapTie8(c) {
   c.pop(+c.el.dataset.px, +c.el.dataset.py, 'nice and tight!', 28);
 }
 
+/* ---------- page 7, come closer: the roost at dusk, and the fox's three tries ----------
+   The roost is big and near, six turkeys on its perches, a lantern under
+   them, and the young man ties the last knot. One tap plays one try, and the
+   next tap plays the next:
+   1. the fox leaps for the perch, misses, and slides down the pole;
+   2. he brings a ladder, and a turkey pushes it gently over, into the hay;
+   3. he comes dressed as a turkey and says “gobble?”, and every turkey turns
+      its back on him.
+   Each try ends with the fox sitting where he began. */
+
+// Plays a little scene: calls draw(t) for every moment t, in seconds, and
+// always finishes on the last one, so nothing is left half done. A new scene
+// on the same thing takes over from the old one. With reduced motion it only
+// shows the moments in stills, one after another.
+function playN7(el, secs, draw, stills, done) {
+  const me = {};
+  el.sceneN7 = me;
+  const mine = () => el.sceneN7 === me && el.isConnected;
+  const end = () => { el.sceneN7 = null; if (done) done(); };
+  if (reduceMotion.matches) {
+    const list = (stills || []).concat(secs);
+    list.forEach((t, i) => setTimeout(() => { if (mine()) { draw(t); if (i === list.length - 1) end(); } }, i * 1000));
+    return;
+  }
+  const t0 = performance.now();
+  const step = now => {
+    if (!mine()) return;
+    const t = Math.min(secs, Math.max(0, (now - t0) / 1000));
+    draw(t);
+    if (t < secs) requestAnimationFrame(step); else end();
+  };
+  requestAnimationFrame(step);
+}
+// How far t is from a to b, 0 to 1, starting and stopping gently.
+function easeN7(t, a, b) { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); }
+// The same, but falling: slow at first, then faster and faster.
+function fallN7(t, a, b) { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u; }
+// Puts a drawing into el, only if it is not there already.
+function setN7(el, html) { if (el.hasN7 !== html) { el.innerHTML = html; el.hasN7 = html; } }
+
+// The roost's two poles, and the height of each perch, lowest first.
+const ROOST_N7 = { l: 500, r: 850, gy: 712, top: 108, rungs: [420, 294, 168] };
+function poleN7(side, y) { const R = ROOST_N7, lean = (R.gy - y) * .03; return side < 0 ? R.l + lean : R.r - lean; }
+// The turkeys: [x, perch, which way it faces, a tom?]. The first is the one
+// that does the pushing.
+const TURKEYS_N7 = [[524, 0, -1, false], [716, 0, -1, true], [556, 1, 1, false], [762, 1, -1, false], [590, 2, -1, true], [742, 2, 1, false]];
+const TURKEYK_N7 = .58;
+
+// A turkey from behind: a round back, folded tail feathers hanging down it,
+// and the back of its head. Feet on 0,0.
+function turkeyBackN7(tom) {
+  const T = TURKEY;
+  let s = '';
+  for (const x of [-18, 18]) s += limb(`M${x} -44 L${x} -4`, 7, T.legs) + pth(`M${x - 11} 0 L${x} -6 L${x + 11} 0`, 'none', 7, INK) + pth(`M${x - 11} 0 L${x} -6 L${x + 11} 0`, 'none', 3, T.legs);
+  s += limb('M0 -130 Q5 -156 0 -178', 18, T.neck) + circ(0, -190, 16, T.skin, 2) + pth('M-5 -204 C-4 -214 6 -214 7 -205Z', T.red, 1.6) + pth('M-7 -178 q7 5 14 0 M-7 -168 q7 4 14 0', 'none', 1.4, '#8a9ab0');
+  s += ell(0, -96, 62, 56, T.body, 2.6);
+  let sc = '';
+  for (let row = 0; row < 4; row++) for (let x = -42 + (row % 2) * 7; x < 40; x += 14) if (Math.abs(x + 7) < 50 - (3 - row) * 5) sc += `M${x} ${-140 + row * 12} q7 9 14 0`;
+  s += pth(sc, 'none', 1.6, T.tip, { opacity: .75 });
+  for (const a of [-62, 62, -42, 42, -21, 21, 0]) s += g(`translate(0,-98) rotate(${a})`, pth('M-7 0 L-13 56 Q0 70 13 56 L7 0Z', a % 2 ? '#8a5836' : T.dark, 2) + pth('M-12 52 Q0 64 12 52 L11 45 Q0 56 -11 45Z', T.tip, 1.2) + ln(0, 6, 0, 42, 'rgba(232,201,154,.5)', 1.6));
+  return tom ? s : s.replace(/#7a4a2a/g, '#957049');
+}
+// One turkey on the roost, drawn three ways: looking about, leaning over to
+// look down, and with its back to us. Only the first shows until a tap.
+function roosterN7([x, rung, dir, tom], i) {
+  const body = o => castThick((tom ? turkeyFull : turkeyHen)(o), 1.5), T = TURKEY;
+  let down = body({ head: 'peck' }), up = body({ eyes: i === 5 ? 'closed' : 'open' });
+  // the pusher stands on one leg, and has a long one for the ladder
+  if (i === 0) {
+    const leg = castThick(limb('M12 -50 L18 -4', 7, T.legs), 1.5), foot = d => castThick(pth(d, 'none', 4.5, INK) + pth(d, 'none', 2.6, T.legs), 1.5), toes = 'M18 -2 l20 1 M18 -2 l14 7 M18 -2 l-11 3';
+    const loose = b => b.replace(leg, '').replace(foot(toes), `<g class="legN7">${leg + foot(toes)}</g>`);
+    down = loose(down);
+    up = loose(up);
+  }
+  const at = ROOST_N7.rungs[rung] - 5;
+  return `<g class="turkN7" data-i="${i}">${g(`translate(${x},${at}) scale(${TURKEYK_N7})`, `<g class="flipN7" transform="scale(${dir},1)"><g class="upN7">${up}</g><g class="downN7" style="display:none">${down}</g><g class="backN7" style="display:none">${castThick(turkeyBackN7(tom), 1.5)}</g></g>`)}</g>`;
+}
+// look: 0 to 1, leaning over to look down at the fox on the left; back: 0 to
+// 1, turning its back.
+function setTurkeyN7(svg, i, look, back) {
+  const el = svg.querySelector(`.turkN7[data-i="${i}"]`), dir = TURKEYS_N7[i][2];
+  let sx = dir + (-1 - dir) * look, view = look > .5 ? 'down' : 'up';
+  if (back > 0) { sx = back < .5 ? sx * (1 - 2 * back) : 2 * back - 1; view = back < .5 ? view : 'back'; }
+  if (Math.abs(sx) < .06) sx = .06;
+  el.querySelector('.flipN7').setAttribute('transform', `scale(${f3(sx)},1)`);
+  for (const v of ['up', 'down', 'back']) el.querySelector(`.${v}N7`).style.display = v === view ? '' : 'none';
+}
+
+// The fox sitting, looking up at all those turkeys.
+function foxSitN7(eyes = 'open') {
+  return fox('sit', eyes).replace(g('translate(30,-130)', foxHead(eyes)), g('translate(28,-128) rotate(-26)', foxHead(eyes)));
+}
+// The fox trotting on four legs, facing right. ph: where his legs are in
+// their step; leap: 0 to 1, stretched right out.
+function foxTrotN7(ph, leap = 0) {
+  const F = FOX, sw = (k, out) => Math.sin(ph + k) * 20 * (1 - leap) + out * 44 * leap;
+  const leg = (x, d, y = -48) => limb(`M${x} ${y} L${f(x + d * .5)} -26 L${f(x + d)} -5`, 11, F.fur) + limb(`M${f(x + d * .75)} -16 L${f(x + d)} -5`, 11, F.sock) + ell(f(x + d + 5), -4, 9, 5.5, F.sock, 1.8);
+  let s = leg(-30, sw(0, -1)) + leg(32, sw(3.1, 1));
+  s += foxTail('M-40 -70 C-74 -104 -118 -100 -140 -74 C-116 -50 -74 -42 -40 -50Z') + pth('M-140 -74 C-130 -88 -118 -95 -106 -96 C-112 -84 -112 -70 -106 -58 C-120 -60 -132 -66 -140 -74Z', F.white, 1.8);
+  s += pth('M-48 -62 C-46 -88 -10 -84 20 -88 C44 -92 62 -84 60 -62 C58 -40 30 -36 0 -40 C-26 -42 -48 -40 -48 -62Z', F.fur, 2.4) + pth('M58 -74 C58 -50 40 -38 14 -40 C30 -48 44 -60 46 -78Z', F.white, 0, 'none');
+  s += leg(-36, sw(3.1, -1)) + leg(40, sw(0, 1));
+  return s + g(`translate(62,-96) rotate(${f(-8 - leap * 14)})`, foxHead('open'));
+}
+// The fox up on his hind legs, facing right, about 215 tall. ph: his step
+// (nothing for standing still); arms: [near paw, far paw], from his shoulder;
+// dressed: in his turkey costume; eyes, tilt: his face and how his head leans.
+function foxUpN7(o = {}) {
+  const F = FOX, sw = o.ph === undefined ? 0 : Math.sin(o.ph) * 17, arms = o.arms || [[30, 30], [34, 22]];
+  const leg = (x, d) => limb(`M${x} -66 L${f(x + d * .4 + 5)} -36 L${f(x + d)} -6`, 13, F.fur) + limb(`M${f(x + d * .7 + 2)} -20 L${f(x + d)} -6`, 12, F.sock) + ell(f(x + d + 7), -4, 12, 6, F.sock, 1.8);
+  const arm = ([x, y]) => limb(`M2 -134 Q${f(x * .5 - 6)} ${f(-134 + y * .6 + 10)} ${x} ${-134 + y}`, 11, F.fur) + ell(x + 2, -134 + y, 9, 7.5, F.sock, 1.8);
+  let s = '';
+  // the costume: a fan of feathers, tied on behind
+  if (o.dressed) s += g(`translate(-14,-100) rotate(${o.flop || 0}) scale(1.35)`, turkeyFan(72));
+  s += foxTail('M-14 -58 C-50 -44 -84 -58 -96 -92 C-76 -104 -62 -84 -40 -80 C-28 -76 -16 -78 -8 -80Z') + pth('M-96 -92 C-94 -80 -88 -70 -80 -64 C-76 -74 -74 -84 -72 -93 C-80 -98 -88 -96 -96 -92Z', F.white, 1.8);
+  s += leg(-6, -sw) + arm(arms[1]);
+  s += pth('M-24 -62 C-32 -104 -20 -150 2 -154 C24 -152 28 -110 20 -62 C10 -50 -14 -50 -24 -62Z', F.fur, 2.4) + pth('M10 -148 C24 -130 25 -92 17 -66 C5 -80 2 -122 10 -148Z', F.white, 0, 'none');
+  if (o.dressed) s += pth('M-26 -96 Q-2 -84 23 -98', 'none', 7, INK) + pth('M-26 -96 Q-2 -84 23 -98', 'none', 4, '#d9b47c') + pth('M14 -92 l12 10 M14 -92 l2 15', 'none', 4.5, INK) + pth('M14 -92 l12 10 M14 -92 l2 15', 'none', 2.4, '#d9b47c');
+  s += leg(6, sw);
+  // his head, and for a wattle, one red sock
+  let hd = foxHead(o.eyes || 'open');
+  if (o.dressed) hd += pth('M26 12 L44 13 L45 42 C46 48 62 46 62 55 C62 64 36 65 30 56 C26 48 27 28 26 12Z', '#d0453a', 2.2) + pth('M26 19 L44 20', 'none', 4.5, '#fbf3e4') + pth('M31 54 q7 2 11 -5', 'none', 1.6, '#8e2b22') + pth('M14 -22 C12 -2 16 14 34 15', 'none', 2, '#d9b47c');
+  s += g(`translate(4,-172) rotate(${o.tilt || 0})`, hd);
+  return s + arm(arms[0]);
+}
+// The ladder, its foot at 0,0, standing straight up, 350 long.
+function ladderN7() {
+  const rail = x => ln(x, 4, x * .86, -350, INK, 13) + ln(x, 4, x * .86, -350, '#c49a62', 8.5);
+  let s = '';
+  for (let i = 0; i < 9; i++) s += ln(-19, -26 - i * 38, 19, -26 - i * 38, INK, 9.5) + ln(-18, -26 - i * 38, 18, -26 - i * 38, '#dcb780', 5.5);
+  return rail(-22) + rail(22) + s;
+}
+// A heap of hay, its foot at (x, gy).
+function hayN7(x, gy, w, h) {
+  const r = rng(77);
+  let s = pth(`M${x - w} ${gy} C${x - w * .96} ${gy - h * .5} ${x - w * .6} ${gy - h * .92} ${x - w * .12} ${gy - h} C${x + w * .4} ${gy - h * 1.02} ${x + w * .84} ${gy - h * .6} ${x + w} ${gy} Q${x} ${gy + 14} ${x - w} ${gy}Z`, '#dcb44e', 3);
+  let dark = '', light = '';
+  for (let i = 0; i < 90; i++) {
+    const u = r() * 2 - 1, v = r() * (1 - u * u) * .86, px = x + u * w * .86, py = gy - 6 - v * h, a = (r() - .5) * 2.4 + (u > 0 ? .7 : 2.4), len = 14 + r() * 18;
+    const d = `M${f(px)} ${f(py)} l${f(Math.cos(a) * len)} ${f(-Math.abs(Math.sin(a)) * len * .5)}`;
+    if (i % 2) dark += d; else light += d;
+  }
+  s += pth(dark, 'none', 2.2, '#a67c26') + pth(light, 'none', 2.2, '#f5dc8c');
+  for (const [u, v, dx, dy] of [[-.5, .8, -16, -14], [-.1, 1, 4, -18], [.3, .97, 16, -12], [.7, .66, 20, -8], [-.84, .4, -18, -6]]) s += ln(x + u * w, gy - v * h + 4, x + u * w + dx, gy - v * h + dy, INK, 5) + ln(x + u * w, gy - v * h + 4, x + u * w + dx, gy - v * h + dy, '#ecca6c', 2.6);
+  return s;
+}
+
+// One arm out to the knot, and the other pulling the rope's end in tight.
+// (The left hand's place is the knot's, in the young man's own size.)
+EXTRA_POSES.knotN7 = ({ sx, sy, side, H }) => [[sx + side * H * .1, sy + H * .1], [-79, -165]];
+EXTRA_POSES.pullN7 = ({ sx, sy, side, H }) => [[sx + side * H * .09, sy + H * .15], [-6, sy + H * .15]];
+const MAN_N7 = [1002, 752, 2];
+function manN7(face, tilt) {
+  return castThick(youngMan({ arms: { L: 'knotN7', R: 'pullN7' }, face, tilt }), .62);
+}
+
+function pRoostN7() {
+  const R = ROOST_N7, r = rng(707);
+  let s = '<defs><linearGradient id="duskN7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a8c"/><stop offset=".55" stop-color="#4a74c8"/><stop offset=".84" stop-color="#a9a6dc"/><stop offset="1" stop-color="#ffc79a"/></linearGradient></defs>';
+  s += rct(0, 0, 1200, 560, 'url(#duskN7)', 0, 'none');
+  // the moon and the first stars
+  s += pth('M1119 130 A46 46 0 1 1 1076 62 A40 40 0 0 0 1119 130Z', '#fdf3cf', 2, '#8a7a5a');
+  for (const [x, y, k] of [[60, 60, 9], [196, 120, 6], [322, 52, 8], [420, 150, 6], [668, 44, 7], [946, 66, 8], [1160, 226, 6], [110, 214, 6], [930, 214, 5]]) s += star4(x, y, k, '#fff3c0');
+  // the far hills and the edge of the woods, going blue
+  s += pth('M0 470 C160 420 330 440 520 452 C760 430 980 436 1200 452 L1200 600 L0 600Z', '#6b83b8', 2.2, '#4a5f92');
+  const wood = (x, gy, h) => { let t = rct(x - h * .03, gy - h * .2, h * .06, h * .2, '#3a3850', 1.6, '#26304e'); for (let i = 0; i < 4; i++) { const y = gy - h * .12 - i * h * .2, w = h * .27 * (1 - i * .2); t += pth(`M${x} ${f(y - h * .32)} Q${f(x - w * .4)} ${f(y - h * .1)} ${f(x - w)} ${f(y)} Q${x} ${f(y - h * .05)} ${f(x + w)} ${f(y)} Q${f(x + w * .4)} ${f(y - h * .1)} ${x} ${f(y - h * .32)}Z`, i % 2 ? '#3a6c78' : '#33616f', 2, '#213f52'); } return t; };
+  for (const [x, h] of [[24, 280], [104, 232], [186, 300], [262, 214], [334, 250], [404, 190], [938, 176], [1150, 232], [1080, 190]]) s += wood(x, 506 + (x % 7), h);
+  // the clearing, still green, warm where the lantern shines
+  s += pth('M0 500 C240 488 520 508 800 496 C960 490 1100 500 1200 494 L1200 800 L0 800Z', '#6fa165', 2.6, '#3f6a52');
+  s += pth('M0 640 C300 604 800 620 1200 640 L1200 800 L0 800Z', '#7fb068', 0, 'none');
+  s += ell(675, 690, 470, 96, '#ffdf7e', 0, 'none', { opacity: .28 });
+  let blades = '';
+  for (let i = 0; i < 120; i++) { const x = r() * 1200, y = 520 + r() * 270; blades += `M${f(x)} ${f(y)} l-3 -9 M${f(x + 3)} ${f(y)} l0 -12 M${f(x + 6)} ${f(y)} l4 -8`; }
+  s += pth(blades, 'none', 1.8, '#4b7f4c');
+  for (let i = 0; i < 20; i++) { const x = r() * 1200, y = 540 + r() * 240; s += circ(x, y, 3.6, i % 3 ? '#fbf6ea' : '#f5c6d8', 1, '#7a6a8a'); }
+  // the morning board: two weeks of mornings now
+  s += morningBoard(190, 628, 14, 1.12);
+  // a young sapling by its stump, behind him
+  s += stump(1128, 566, 22) + sapling(1172, 574, 64);
+  // the roost: two long poles, three perches lashed across
+  s += ell(675, 716, 250, 16, 'rgba(30,50,40,.28)', 0, 'none');
+  const pole = k => { const x0 = poleN7(k, R.gy), x1 = poleN7(k, R.top), b = k * 74; return ln(x0 + b, R.gy + 2, poleN7(k, 590), 590, INK, 15) + ln(x0 + b, R.gy + 2, poleN7(k, 590), 590, '#a87f4c', 10) + ln(x0, R.gy, x1, R.top, INK, 23) + ln(x0, R.gy, x1, R.top, '#c0965e', 17.5) + ln(x0 + 4, R.gy - 4, x1 + 4, R.top + 4, '#e3c08a', 4) + [.2, .42, .63, .86].map(u => pth(`M${f(x0 + (x1 - x0) * u - 6)} ${f(R.gy + (R.top - R.gy) * u)} q5 -6 9 1`, 'none', 1.8, '#7a5630')).join(''); };
+  s += `<g data-tap="foxN7" data-hint="no">` + pole(-1) + pole(1);
+  R.rungs.forEach((y, i) => {
+    const a = poleN7(-1, y), b = poleN7(1, y);
+    s += ln(a - 46, y, b + 46, y, INK, 19) + ln(a - 46, y, b + 46, y, '#cfa468', 13.5) + ln(a - 42, y - 3, b + 42, y - 3, '#ecca94', 3);
+    for (const x of [a, b]) if (!(i === 0 && x === b)) for (const d of [-7, 0, 7]) s += pth(`M${f(x - 13 + d)} ${y - 13} l20 26 M${f(x + 13 + d * .6)} ${y - 13} l-20 26`, 'none', 2.6, '#8a6234') + pth(`M${f(x - 13 + d)} ${y - 13} l20 26`, 'none', 1.6, '#f0dcae');
+  });
+  // the lantern, hung under the lowest perch
+  s += circ(675, 486, 300, 'url(#glowWarm)', 0, 'none', { opacity: .42 }) + hangingLantern(675, 426, 34);
+  // the turkeys, back to front
+  s += [5, 4, 3, 2, 1].map(i => roosterN7(TURKEYS_N7[i], i)).join('') + '</g>';
+  // the last knot, and the young man pulling it tight
+  const kx = poleN7(1, R.rungs[0]), ky = R.rungs[0], [mx, my, mk] = MAN_N7;
+  s += ell(mx, my + 2, 84, 11, 'rgba(30,50,40,.3)', 0, 'none');
+  const rope = (d, w = 6.5) => pth(d, 'none', w, INK) + pth(d, 'none', w - 2.8, '#ecd9a8');
+  let knot = '';
+  for (const d of [-10, -3, 4, 11]) knot += rope(`M${f(kx - 15)} ${ky + d - 9} L${f(kx + 15)} ${ky + d + 6}`, 5.6);
+  s += `<g data-tap="tieN7" data-px="${mx}" data-py="${my - 500}"><g class="manN7"><g class="m1N7">${g(`translate(${mx},${my}) scale(${mk})`, manN7({ eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' }, -4))}</g>` +
+    `<g class="m2N7" style="display:none">${g(`translate(${mx},${my}) scale(${mk})`, manN7({ eyes: 'wide', brows: 'shock', mouth: 'O' }, -9))}</g>` +
+    `<g class="m3N7" style="display:none">${g(`translate(${mx},${my}) scale(${mk})`, manN7({ eyes: 'closed', brows: 'normal', mouth: 'grin' }, 7))}</g></g></g>`;
+  // his right hand has the rope: from the knot, in under his thumb, and its
+  // loose end hanging down
+  const hx = mx - 12, hy = my - mk * 139;
+  s += `<g style="pointer-events:none">${knot}${rope(`M${f(kx + 12)} ${ky + 8} Q${f((kx + hx) / 2)} ${ky + 42} ${hx - 9} ${hy + 1}`)}${rope(`M${hx + 9} ${hy + 4} q14 30 2 62 q-12 30 4 52`)}</g>`;
+  // the ladder (out of sight), the fox, and the hay in front of them
+  s += `<g class="ladderN7" transform="translate(-200,712)">${ladderN7()}</g>`;
+  s += `<g data-tap="foxN7" data-px="330" data-py="540"><g class="foxN7" transform="translate(340,722) scale(.95)">${foxSitN7()}</g></g>`;
+  // the turkey that does the pushing stands in front of the ladder's top
+  s += `<g data-tap="foxN7" data-hint="no">${roosterN7(TURKEYS_N7[0], 0)}</g>`;
+  s += `<g data-tap="foxN7" data-hint="no"><g class="popN7"></g><g class="hayN7">${hayN7(162, 766, 166, 132)}</g></g>`;
+  // long grass along the front
+  s += longGrass(420, 812, 120, 46, 71, '#548a4e') + longGrass(812, 814, 130, 44, 72, '#548a4e') + longGrass(1150, 812, 130, 56, 73, '#548a4e') + longGrass(20, 812, 90, 60, 74, '#548a4e');
+  return s;
+}
+
+// Puts the fox somewhere: a drawing, where his feet are, which way he faces
+// (1 right, -1 left), and how he leans or stretches.
+function foxAtN7(svg, pose, x, y, dir = 1, rot = 0, sx = 1, sy = 1) {
+  const el = svg.querySelector('.foxN7');
+  setN7(el, pose);
+  el.setAttribute('transform', `translate(${f(x)},${f(y)}) rotate(${f(rot)}) scale(${f3(.95 * dir * sx)},${f3(.95 * sy)})`);
+}
+function manFaceN7(svg, n) { for (const k of [1, 2, 3]) svg.querySelector(`.m${k}N7`).style.display = k === n ? '' : 'none'; }
+const FOXHOME_N7 = 340;
+
+// Everything as it was before any tap.
+function foxRestN7(svg) {
+  foxAtN7(svg, foxSitN7(), FOXHOME_N7, 722);
+  svg.querySelector('.ladderN7').setAttribute('transform', 'translate(-200,712)');
+  setN7(svg.querySelector('.popN7'), '');
+  svg.querySelector('.hayN7').removeAttribute('transform');
+  TURKEYS_N7.forEach((_, i) => setTurkeyN7(svg, i, 0, 0));
+  manFaceN7(svg, 1);
+}
+
+// The first try: a great big leap… and a long slide down the pole.
+function foxJumpN7(svg, t) {
+  const px = poleN7(-1, 560) - 8;
+  TURKEYS_N7.forEach((_, i) => setTurkeyN7(svg, i, easeN7(t, .5 + i * .05, .8 + i * .05) * (1 - easeN7(t, 2.3 + i * .07, 2.6 + i * .07)), 0));
+  manFaceN7(svg, t > .95 && t < 2.5 ? 2 : 1);
+  if (t < .5) foxAtN7(svg, foxSitN7('sly'), FOXHOME_N7 + Math.sin(t * 50) * 3, 722, 1, 0, 1 + .1 * easeN7(t, .1, .5), 1 - .2 * easeN7(t, .1, .5));
+  else if (t < .95) { const u = (t - .5) / .45; foxAtN7(svg, foxTrotN7(0, 1), FOXHOME_N7 + (px - 96 - FOXHOME_N7) * u, 722 - 150 * Math.sin(u * 1.5), 1, -52 - 14 * u); }
+  else if (t < 2.05) { const d = fallN7(t, 1.35, 2.05); foxAtN7(svg, t < 1.35 ? fox('climb', 'squeeze') : fox('slide'), px + 2, 638 + 92 * d + (t < 1.35 ? Math.abs(Math.sin(t * 16)) * 12 : 0), 1, 1.7); }
+  else if (t < 2.6) foxAtN7(svg, fox('sit', 'dizzy'), px - 66, 722, 1, Math.sin((t - 2.05) * 12) * 5 * (2.6 - t) * 2, 1, 1 - .22 * (1 - easeN7(t, 2.05, 2.25)));
+  else if (t < 3.15) foxAtN7(svg, foxTrotN7(Math.round(t * 20) * .95), px - 66 + (FOXHOME_N7 - px + 66) * easeN7(t, 2.6, 3.15), 722, -1);
+  else foxRestN7(svg);
+}
+
+// The second try: a ladder. He is nearly there, nose to nose with a turkey,
+// when one foot comes out and pushes, ever so gently.
+function foxLadderN7(svg, t) {
+  const lad = svg.querySelector('.ladderN7'), legs = svg.querySelectorAll('.legN7'), pop = svg.querySelector('.popN7'), hay = svg.querySelector('.hayN7');
+  const FOOT = 390, LEAN = 14, HOME = FOXHOME_N7;
+  TURKEYS_N7.forEach((_, i) => setTurkeyN7(svg, i, easeN7(t, 1.7 + i * .1, 2 + i * .1) * (1 - easeN7(t, 5.4 + i * .06, 5.7 + i * .06)), 0));
+  // the pusher looks the other way, as if it were nothing to do with her.
+  // The pushing leg: out, and the ladder goes with it
+  if (t > 3.1 && t < 4.5) setTurkeyN7(svg, 0, 0, 0);
+  const push = easeN7(t, 3.25, 3.6) * (1 - easeN7(t, 4, 4.3));
+  for (const leg of legs) leg.setAttribute('transform', `translate(0,${f(-push * 14)}) rotate(${f(-push * 78)} 12 -50) translate(0,-50) scale(1,${f3(1 + push * .95)}) translate(0,50)`);
+  manFaceN7(svg, t > 3.5 && t < 4.7 ? 2 : t >= 4.7 && t < 5.9 ? 3 : 1);
+  const fall = fallN7(t, 3.35, 4.45), away = easeN7(t, 5.15, 5.7);
+  const ladAt = (x, a, y = 712) => lad.setAttribute('transform', `translate(${f(x)},${y}) rotate(${f(a)})`);
+  // on the ladder, s up from its foot, leaning a
+  const foxOn = (s, a, eyes, wob = 0) => { const b = a * Math.PI / 180; foxAtN7(svg, fox('climb', eyes), FOOT + Math.sin(b) * s + wob, 712 - Math.cos(b) * s, 1, a); };
+  setN7(pop, '');
+  hay.removeAttribute('transform');
+  if (t < .45) { foxAtN7(svg, foxTrotN7(Math.round(t * 22) * .95), HOME - 480 * fallN7(t, 0, .45), 722, -1); ladAt(-200, 0); }
+  else if (t < 1.45) { const x = -130 + (FOOT + 130) * easeN7(t, .45, 1.45), w = Math.sin(t * 13) * 7; ladAt(x, w); foxAtN7(svg, foxUpN7({ ph: t * 15, arms: [[46, -2], [46, 34]], tilt: -6 }), x - 44, 722, 1, w * .3); }
+  else if (t < 1.8) { ladAt(FOOT, LEAN * easeN7(t, 1.45, 1.7)); foxAtN7(svg, foxUpN7({ arms: [[46, -12], [48, 20]], tilt: -22 }), FOOT - 44, 722); }
+  else if (t < 3.35) { ladAt(FOOT, LEAN); foxOn(10 + 76 * easeN7(t, 1.8, 2.65), LEAN, t < 2.65 ? 'squeeze' : 'open', t < 2.65 ? Math.sin(t * 24) * 3 : 0); }
+  else if (t < 4.45) { const a = LEAN - 84 * fall; ladAt(FOOT, a); foxOn(86, a, t < 3.7 ? 'open' : 'wide'); }
+  else if (t < 5.7) {
+    // poof! Then up comes a face, with straw on top
+    const up = easeN7(t, 4.7, 4.95) * (1 - easeN7(t, 5.2, 5.4)), b = Math.exp(-(t - 4.45) * 5) * Math.sin((t - 4.45) * 20);
+    foxAtN7(svg, '', HOME, 722);
+    ladAt(FOOT - 560 * away, -70, 712);
+    setN7(pop, g('rotate(-14)', foxHead('dizzy', false)) + pth('M-34 -24 L-8 -38 M-24 -42 L10 -26 M-8 -48 L2 -22 M14 -40 L-2 -28', 'none', 6, INK) + pth('M-34 -24 L-8 -38 M-24 -42 L10 -26 M-8 -48 L2 -22 M14 -40 L-2 -28', 'none', 3, '#f0d27c'));
+    pop.setAttribute('transform', `translate(150,${f(700 - 92 * up)}) scale(1.1)`);
+    hay.setAttribute('transform', `translate(162,766) scale(${f3(1 + b * .09)},${f3(1 - b * .22)}) translate(-162,-766)`);
+  } else if (t < 6.2) { ladAt(-200, 0); foxAtN7(svg, foxTrotN7(Math.round(t * 20) * .95), -120 + (HOME + 120) * easeN7(t, 5.7, 6.2), 722); }
+  else foxRestN7(svg);
+}
+
+// The third try: nobody would ever guess.
+function foxTurkeyN7(svg, t) {
+  const HOME = FOXHOME_N7;
+  TURKEYS_N7.forEach((_, i) => {
+    const back = easeN7(t, 2.75 + i * .13, 3.1 + i * .13) * (1 - easeN7(t, 5.05 + i * .07, 5.35 + i * .07));
+    setTurkeyN7(svg, i, t < 4.6 ? easeN7(t, 1 + i * .08, 1.3 + i * .08) : 1 - easeN7(t, 5.2 + i * .07, 5.21 + i * .07), back);
+  });
+  manFaceN7(svg, t > 1.2 && t < 2.5 ? 2 : t >= 2.5 && t < 4.9 ? 3 : 1);
+  const walk = { dressed: true, arms: [[20, 22], [-20, 30]] };
+  if (t < .45) foxAtN7(svg, foxTrotN7(Math.round(t * 22) * .95), HOME - 480 * fallN7(t, 0, .45), 722, -1);
+  else if (t < 1.75) foxAtN7(svg, foxUpN7(Object.assign({ ph: t * 13, tilt: Math.sin(t * 13) * 7 }, walk)), -130 + (HOME + 170) * Math.min(1, (t - .45) / 1.3), 722, 1, Math.sin(t * 6.5) * 4);
+  else if (t < 4.3) {
+    const ask = t > 2 && t < 2.6, flop = -44 * easeN7(t, 3.75, 4) + (t > 4 ? Math.sin((t - 4) * 24) * 5 * (4.3 - t) * 3 : 0);
+    foxAtN7(svg, foxUpN7({ dressed: true, arms: ask ? [[36, -4], [34, 10]] : [[20, 24], [22, 22]], tilt: ask ? -34 : t > 3.6 ? 8 : -24, eyes: t > 3.5 ? 'wide' : 'open', flop }), HOME + 40, 722, 1, 0, 1, ask ? 1.05 : 1);
+  } else if (t < 5.3) foxAtN7(svg, foxUpN7(Object.assign({ ph: t * 12, tilt: 14, flop: -44 }, walk)), HOME + 40 - 560 * easeN7(t, 4.3, 5.5) * 1.1, 722, -1);
+  else if (t < 5.9) foxAtN7(svg, foxTrotN7(Math.round(t * 20) * .95), -140 + (HOME + 140) * easeN7(t, 5.3, 5.9), 722);
+  else foxRestN7(svg);
+}
+
+const FOXTRIES_N7 = [
+  { ms: 3.2, draw: foxJumpN7, stills: [.7, 1.2, 2.3], says: [[236, 560, 'hup!', 34, 450], [360, 430, 'so close…', 34, 1000], [596, 610, 'squeeeak!', 34, 1450], [470, 530, 'bump!', 34, 2050]] },
+  { ms: 6.25, draw: foxLadderN7, stills: [1.3, 2.9, 4, 5.1], says: [[300, 470, 'hee hee!', 34, 1900], [330, 300, 'cluck?', 32, 2700], [560, 600, 'gently…', 32, 3300], [230, 380, 'whoaaa!', 38, 3700], [372, 650, 'FLUMP!', 46, 4450]] },
+  { ms: 5.95, draw: foxTurkeyN7, stills: [1.9, 2.4, 3.9], says: [[330, 470, 'gobble?', 42, 2000], [404, 110, 'hmph!', 40, 3100], [1000, 250, 'ha ha!', 32, 3300], [330, 490, '…gobble?', 30, 3600]] }
+];
+function tapFoxN7(c) {
+  const svg = c.svg;
+  if (svg.busyN7) return;
+  svg.busyN7 = true;
+  svg.tryN7 = ((svg.tryN7 ?? -1) + 1) % 3;
+  const T = FOXTRIES_N7[svg.tryN7];
+  if (!reduceMotion.matches) {
+    for (const [x, y, text, size, at] of T.says) c.pop(x, y, text, size, at);
+    if (svg.tryN7 === 1) c.later(() => c.sparks(150, 650, 22, ['#f5dc8c', '#dcb44e', '#ecca6c'], 190), 4450);
+  } else T.says.slice(-2).forEach(([x, y, text, size], i) => c.pop(x, y, text, size, 800 + i * 1000));
+  playN7(svg, T.ms, t => T.draw(svg, t), T.stills, () => { foxRestN7(svg); svg.busyN7 = false; });
+}
+// The young man gives the last knot a good tug.
+function tapTieN7(c) {
+  const man = c.svg.querySelector('.manN7');
+  if (man.sceneN7) return;
+  c.pop(+c.el.dataset.px, +c.el.dataset.py + 10, 'nice and tight!', 32);
+  if (reduceMotion.matches) return;
+  playN7(man, 1, t => man.setAttribute('transform', `rotate(${f3(Math.sin(t * Math.PI * 2) ** 2 * 1.6)} ${MAN_N7[0]} ${MAN_N7[1]})`), [], () => man.removeAttribute('transform'));
+}
+
 // Page 8, beside the words: why turkeys sleep up high. A fox can only
 // reach so far up the pole.
 function p3Vig8() {
@@ -17361,6 +17689,195 @@ function tapLittle9(c) {
 function tapLaugh9(c) {
   c.once(c.el, 'cheer', 1900);
   c.pop(560, 440, 'ha ha ha!', 30);
+}
+
+/* ---------- page 10, come closer: they all follow HIM ----------
+   The chicks from page 9, big enough to love, in a line behind the young man,
+   the littlest last of all, his tuft poking through the bit of shell that is
+   still on his head. Behind them one hen has her own chicks in a line, and
+   another wonders where hers have got to. One tap: he walks off round the
+   clearing, and the whole line follows; he stops, and they bump into each
+   other, pom pom pom; he tiptoes back along the front, and they tiptoe after
+   him; he looks round, and they all look innocent. That brings everybody
+   back to where they began. */
+
+// The way round: along the front to the right, round the bend, along the back
+// to the left, and round again. Gives the place s along it.
+const LANE_N10 = { x0: 250, x1: 866, front: 748, back: 650, bend: 62, turn: 180 };
+function laneN10(s) {
+  const L = LANE_N10, len = L.x1 - L.x0, mid = (L.front + L.back) / 2, h = (L.front - L.back) / 2;
+  s = (s % (2 * (len + L.turn)) + 2 * (len + L.turn)) % (2 * (len + L.turn));
+  if (s < len) return [L.x0 + s, L.front, 1];
+  s -= len;
+  if (s < L.turn) { const a = s / L.turn * Math.PI; return [L.x1 + Math.sin(a) * L.bend, mid + Math.cos(a) * h, Math.cos(a)]; }
+  s -= L.turn;
+  if (s < len) return [L.x1 - s, L.back, -1];
+  s -= len;
+  const a = s / L.turn * Math.PI;
+  return [L.x0 - Math.sin(a) * L.bend, mid - Math.cos(a) * h, -Math.cos(a)];
+}
+// Things further back are a little smaller.
+function depthN10(y) { return .86 + .14 * (y - LANE_N10.back) / (LANE_N10.front - LANE_N10.back); }
+
+// A fluffy chick with a good big eye. o.step: walking; o.peep: beak open;
+// o.look: where its eye points, [across, down]; o.little: the littlest, with
+// half a shell for a hat and his tuft poking out through the top of it.
+function fluffyN10(o = {}) {
+  const [lx, ly] = o.look || [2, -2];
+  let s = chick({ step: o.step, peep: o.peep });
+  // soft down all round him
+  s += pth('M-60 -96 l-9 -4 l8 -5 M-52 -112 l-7 -7 l11 -1 M-62 -76 l-10 1 l7 -8 M36 -142 l-3 -9 l9 4 M24 -50 l5 7 l-11 -2', 'none', 2, '#7a5a34');
+  s += circ(38, -102, 6, '#e8937e', 0, 'none', { opacity: .45 });
+  s += ell(60, -120, 10, 11, '#fff', 1.8) + circ(60 + lx * 1.6, -120 + ly * 1.7, 6, INK, 0, 'none') + circ(62 + lx * 1.6, -122.5 + ly * 1.7, 2, '#fff', 0, 'none');
+  if (o.little) s += `<g transform="translate(0,${f(o.hat || 0)})">${g('translate(46,-158) rotate(-10)', littleTuft(1.7))}${kShell(45, -134, -9, 1.5)}${pth('M36 -166 L42 -160 L47 -166 L53 -160 L58 -165', 'none', 2, INK)}</g>`;
+  return castThick(s, 1.25);
+}
+
+// Arms swinging as he walks: how far forward is kept here while he is drawn.
+let SWING_N10 = 0;
+EXTRA_POSES.swingN10 = ({ sx, sy, side, H }) => [[sx + side * H * .05 + SWING_N10 * side * H * .03, sy + H * .14], [sx + side * H * .02 + SWING_N10 * side * H * .13, sy + H * .25]];
+// The young man walking. how: 'stand', 'walk' or 'tip' (on tiptoe); ph: where
+// his legs are in their step; dir: 1 right, -1 left; face, arms, tilt: as for
+// person(). His body is person()'s, down to the waist; his legs are drawn
+// here so that they can move.
+function walkerN10(how, ph, dir, face, arms, tilt = 0) {
+  const B = BOY_OLDER, leg = k => {
+    const p = ph + (k < 0 ? 0 : Math.PI), tip = how === 'tip', still = how === 'stand';
+    const fx = still ? k * 16 : Math.sin(p) * (tip ? 20 : 31) * dir + k * 5, lift = still ? 0 : Math.max(0, Math.cos(p)) * (tip ? 36 : 15);
+    const fy = -7 - lift - (tip ? 6 : 0), kx = still ? k * 15 : (k * 9 + fx) / 2 + dir * (8 + lift * .5), ky = still ? -54 : -56 - lift * .55;
+    return limb(`M${k * 13} -106 L${f(kx)} ${f(ky)}`, 21, B.pants) + limb(`M${f(kx)} ${f(ky)} L${f(fx)} ${f(fy)}`, 16.5, B.socks) +
+      g(`translate(${f(fx)},${f(fy + 2)}) rotate(${tip ? 26 * dir : still ? 0 : f(Math.sin(p) * -10)})`, ell((still ? k : dir) * 5, 0, 13, 6.6, B.shoes, 2.5));
+  };
+  SWING_N10 = how === 'walk' ? Math.sin(ph) * dir : 0;
+  const far = Math.sin(ph) * dir > 0 ? -1 : 1;
+  const bob = how === 'walk' ? Math.abs(Math.cos(ph)) * 4 : how === 'tip' ? -4 + Math.abs(Math.cos(ph)) * 6 : 0;
+  return castThick(`<clipPath id="waistN10"><rect x="-140" y="-300" width="280" height="204"/></clipPath>` + g(`translate(0,${f(-bob)})`, leg(far) + leg(-far) + `<g clip-path="url(#waistN10)">${person(B, { arms, face, tilt })}</g>`), .68);
+}
+
+// Where everybody is, t seconds into the walk. (At 0, and again at the end,
+// they stand still.)
+const WALK_N10 = { go: .2, stop: 1.95, tip: 3.15, home: 5.25, look: 5.35, end: 6.5, bump: i => 2.05 + i * .15 };
+const MANK_N10 = 1.86, CHICKK_N10 = .75;
+function manAlongN10(t) {
+  const W = WALK_N10, L = LANE_N10, len = L.x1 - L.x0, half = len + L.turn;
+  // off fairly briskly, and stopping quickly
+  const go = (a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u + Math.sin(u * 2 * Math.PI) * -.06; };
+  return len + half * go(W.go, W.stop) + half * go(W.tip, W.home);
+}
+function walkN10(svg, t) {
+  const W = WALK_N10, pulse = u => u < 0 || u > .32 ? 0 : Math.sin(u / .32 * Math.PI), put = [];
+  // the young man
+  const s = manAlongN10(t), [mx, my, md] = laneN10(s), walking = t > W.go && t < W.stop, tip = t > W.tip && t < W.home, dir = md < 0 ? -1 : 1;
+  let face = { eyes: 'open', look: -1, lookDown: true, brows: 'normal', mouth: 'smile' }, arms = { L: 'hip', R: 'heart' }, tilt = -5;
+  if (walking) { face = { eyes: 'open', look: dir, brows: 'normal', mouth: 'smile' }; arms = { L: 'swingN10', R: 'swingN10' }; tilt = 0; }
+  else if (t >= W.stop && t <= W.tip) { face = t < 2.9 ? { eyes: 'wide', brows: 'shock', mouth: 'O' } : { eyes: 'open', look: 1, brows: 'puzzled', mouth: 'small' }; arms = { L: 'fling', R: 'fling' }; tilt = 3; }
+  else if (tip) { face = { eyes: 'open', look: dir, brows: 'shock', mouth: 'small' }; arms = { L: 'clapOpen', R: 'clapOpen' }; tilt = dir * 4; }
+  else if (t > W.home && t < W.end - .1) { face = { eyes: 'open', look: -1.3, lookDown: true, brows: 'puzzled', mouth: 'puzzled' }; arms = { L: 'hip', R: 'hip' }; tilt = -11; }
+  const jolt = [0, 1, 2, 3, 4, 5].reduce((a, i) => a + pulse(t - W.bump(i) - i * .02) * (i ? .35 : 1), 0);
+  const how = walking ? 'walk' : tip ? 'tip' : 'stand', k = MANK_N10 * depthN10(my);
+  put.push(['.manN10', my, `translate(${f(mx - jolt * 7)},${f(my)}) rotate(${f(-jolt * 2.4)}) scale(${f3(k)})`, walkerN10(how, s / (walking ? 41 : 30), dir, face, arms, tilt)]);
+  // the chicks, one behind another
+  for (let i = 0; i < 6; i++) {
+    const open = 122 + i * 97, shut = 74 + i * 56, bump = W.bump(i), nudge = i < 5 ? pulse(t - W.bump(i + 1)) * 9 : 0;
+    const close = Math.pow(Math.min(1, Math.max(0, (t - bump + .3) / .3)), 2) * (1 - easeN7(t, W.tip + .1 + i * .06, W.tip + 1.1 + i * .06));
+    const at = (tt, c) => manAlongN10(tt - .05 * (i + 1)) - open + (open - shut) * c;
+    const sc = at(t, close) + nudge, [x, y, d] = laneN10(sc), moving = (t > W.go && t < bump) || (t > W.tip && t < W.home + .3);
+    const little = i === 5, squash = pulse(t - bump), after = t > W.look + i * .04 && t < W.end - .12;
+    // innocent: all gazing at the sky, and the littlest has turned his back
+    const away = after && little, face2 = away ? -1 : 1;
+    const ph = sc / 15, hop = moving ? Math.abs(Math.sin(ph)) * 9 : 0;
+    const look = after ? (i % 2 ? [1, -4] : [-3, -3]) : t <= W.go || t >= W.end - .12 ? [2, -3] : squash ? [3, 1] : [3, 0];
+    const kk = CHICKK_N10 * depthN10(y) * (little ? .8 : 1), turn = Math.abs(d) < .15 ? .15 * (d < 0 ? -1 : 1) : d;
+    const hat = little && t > bump && t < W.tip + .2 ? 30 * Math.min(1, (t - bump) / .1) * (1 - easeN7(t, W.tip - .35, W.tip)) : 0;
+    put.push([`.chickN10[data-i="${i}"]`, y + 6 + i % 2 * 5, `translate(${f(x)},${f(y + 6 + i % 2 * 5 - hop)}) rotate(${f(squash * 7 * (d < 0 ? 1 : -1))}) scale(${f3(kk * turn * face2 * (1 - squash * .2))},${f3(kk * (1 + squash * .12))})`,
+      fluffyN10({ step: moving && Math.sin(ph) > 0, peep: after ? i % 2 === 0 : t <= W.go || t >= W.end - .12 ? i % 3 === 1 : moving && i % 2 === 0, look, little, hat })]);
+  }
+  for (const [sel, , tr, html] of put) { const el = svg.querySelector(sel); setN7(el, html); el.setAttribute('transform', tr); }
+  // whoever is nearest to us is drawn last
+  const order = put.slice().sort((a, b) => a[1] - b[1]).map(p => p[0]), box = svg.querySelector('.lineN10');
+  if (box.orderN10 !== order.join()) { box.orderN10 = order.join(); order.forEach(sel => box.appendChild(svg.querySelector(sel))); }
+}
+
+function pFollowN10() {
+  const L = FARM_LOOK.spring, r = rng(1010);
+  let s = rct(0, 0, 1200, 480, 'url(#skyDay)', 0, 'none') + cloud(560, 84, 130) + cloud(930, 128, 90);
+  s += pth('M0 396 C200 360 460 384 700 372 C900 364 1060 380 1200 370 L1200 800 L0 800Z', L.far, 2.2, L.farEdge);
+  for (const [x, gy, h, sd] of [[40, 448, 330, 101], [168, 452, 270, 102], [292, 448, 230, 103], [396, 450, 190, 104]]) s += leafyTree(x, gy, h, sd, 'fresh');
+  s += pth('M0 446 C260 430 560 452 840 440 C1000 434 1120 444 1200 438 L1200 800 L0 800Z', L.ground, 2.6, L.edge);
+  // the sawmill and its river
+  s += riverBand([[966, 420, 14], [976, 452, 30], [1030, 496, 52], [1110, 540, 80], [1240, 590, 110]], 'url(#water)') + g('translate(1000,442) scale(.46)', millSite({ season: 'spring', mill: sawmill({ mach: true }) }));
+  // the roost, with somebody having a doze
+  s += turkeyRoost(590, 500, 260) + g(`translate(672,${f(500 - 260 * .96 - 3)}) scale(.34)`, castThick(turkeyHen({ eyes: 'closed' }), 1.5));
+  s += pth('M0 600 C300 566 860 570 1200 604 L1200 800 L0 800Z', '#a6ce6e', 0, 'none');
+  let blades = '';
+  for (let i = 0; i < 130; i++) { const x = r() * 1200, y = 470 + r() * 320, k = .6 + (y - 460) / 330; blades += `M${f(x)} ${f(y)} l${f(-3 * k)} ${f(-9 * k)} M${f(x + 3)} ${f(y)} l0 ${f(-12 * k)} M${f(x + 6)} ${f(y)} l${f(4 * k)} ${f(-8 * k)}`; }
+  s += pth(blades, 'none', 2, '#74a04a') + meadow(1011, 20, 1180, 480, 790, 50, '#74a04a', ['#ffffff', '#f3d34a', '#e8708a']);
+  s += stump(840, 520, 17) + sapling(884, 524, 50) + stump(300, 528, 18) + sapling(346, 530, 52);
+  s += morningBoard(118, 566, 38, 1.15);
+  // one hen, with all her own chicks in a line behind her
+  s += `<g data-tap="followN10" data-hint="no">` + [[552, 580], [502, 584], [454, 580]].map(([x, y], i) => g(`translate(${x},${y}) scale(.34)`, castThick(chick({ step: i % 2 === 0 }), 1.9))).join('') + g('translate(660,582) scale(.56)', castThick(turkeyHen({ head: 'up' }), 1.3)) + '</g>';
+  // and another, who has lost hers
+  s += `<g data-tap="followN10" data-hint="no">${ell(1122, 634, 84, 9, 'rgba(40,70,20,.2)', 0, 'none')}<g class="henN10" transform="translate(1122,634)">${g('scale(-.94,.94)', castThick(turkeyHen({ head: 'up' }), 1.05))}</g></g>`;
+  // him, and the chicks (walkN10 puts them in their places)
+  s += `<g class="lineN10" data-tap="followN10" data-px="560" data-py="640">${lineN10()}</g>`;
+  s += longGrass(60, 812, 150, 60, 105, '#5d9440') + longGrass(1120, 812, 170, 66, 106, '#5d9440');
+  return s;
+}
+// The line, standing still, as it is before any tap: walkN10's first moment,
+// written out as a picture.
+function lineN10() {
+  const at = {}, made = [];
+  const thing = sel => at[sel] || (at[sel] = { setAttribute(_, v) { this.tr = v; }, set innerHTML(v) { this.html = v; } });
+  walkN10({ querySelector: thing2 => thing2 === '.lineN10' ? { appendChild(e) { made.push(e); } } : Object.assign(thing(thing2), { sel: thing2 }) }, 0);
+  return made.map(e => `<g class="${e.sel.slice(1).split('[')[0]}"${e.sel.includes('data-i') ? ` data-i="${e.sel.match(/\d+(?="\])/)[0]}"` : ''} transform="${e.tr}">${e.html}</g>`).join('');
+}
+
+function tapFollowN10(c) {
+  const svg = c.svg, W = WALK_N10;
+  if (svg.sceneN7) return;
+  const still = reduceMotion.matches;
+  if (!still) {
+    c.pop(1010, 262, 'off I go!', 32, 250);
+    for (let i = 0; i < 6; i++) { const [x, y] = laneN10(manAlongN10(2.9) - 74 - i * 56); c.pop(x, y - 130 - i % 2 * 30, 'pom!', 30 + (i === 5 ? 12 : 0), W.bump(i) * 1000); }
+    c.pop(1040, 400, 'cluck?!', 34, 2700);
+    ['tip', 'toe', 'tip', 'toe'].forEach((text, i) => { const at = 3.7 + i * .38; c.pop(laneN10(manAlongN10(at))[0] - 138, 440, text, 32, at * 1000); });
+  }
+  const d = still ? 2000 : 5400;
+  c.pop(866, 250, 'hmm?', 36, d);
+  c.pop(690, 590, '♪', 40, d + 150);
+  c.pop(500, 600, '♫', 40, d + 350);
+  c.pop(310, 610, '♪', 40, d + 550);
+  const hen = svg.querySelector('.henN10');
+  playN7(svg, W.end, t => {
+    walkN10(svg, t);
+    hen.setAttribute('transform', `translate(1122,${f(634 - Math.max(0, Math.sin((t - 2.6) * 9)) * (t > 2.6 && t < 3.6 ? 16 : 0))})`);
+  }, [2.9, 4.2, 5.8]);
+}
+
+/* ---------- page 10, beside the words: why chicks follow ----------
+   True of turkeys, ducks and geese: soon after it hatches, a chick learns
+   what “mother” looks like from the first big thing it sees moving, and then
+   it keeps close to that. Top row: it sees a hen, so it follows the hen,
+   which keeps it warm and safe. Bottom row: it sees a pair of boots, so it
+   follows the boots. */
+function vFollowN10() {
+  let s = vigSheet('Why Chicks Follow', 310, 32);
+  const box = (id, x, y, w, h, inner) => `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/></clipPath><g clip-path="url(#${id})">${rct(x, y, w, h, '#e3eef0', 0, 'none')}${pth(`M${x} ${y + h - 36} Q${x + w / 2} ${y + h - 46} ${x + w} ${y + h - 36} L${x + w} ${y + h} L${x} ${y + h}Z`, '#a9c46e', 2, '#6f8a3e')}${inner}</g>` + rct(x, y, w, h, 'none', 2.4, SEPIA, { rx: 12 });
+  // a chick half out of its egg, looking up
+  const hatch = (x, y, k) => g(`translate(${x},${y}) scale(${k})`, ell(0, -31, 25, 9, '#c9b184', 1.6) + wetChickN9() + pth('M-26 -30 C-27 -10 -18 0 0 0 C18 0 27 -10 26 -30 L17 -37 L9 -29 L1 -39 L-7 -29 L-15 -38Z', '#f4ead2', 2) + circ(-10, -16, 2.6, '#b98d5c', 0, 'none') + circ(10, -12, 2.4, '#b98d5c', 0, 'none') + circ(2, -24, 2, '#b98d5c', 0, 'none'));
+  // what it sees: a dotted line from its eye
+  const see = (x0, y0, x1, y1) => pth(`M${x0} ${y0} L${x1} ${y1}`, 'none', 3, '#c0502a', { 'stroke-dasharray': '3 8', 'stroke-linecap': 'round' });
+  const hen = (x, y, k) => g(`translate(${x},${y}) scale(${k})`, castThick(turkeyHen({ head: 'up' }), 1.1));
+  const small = (x, y, k, o) => g(`translate(${x},${y}) scale(${k})`, castThick(chick(o), 1.5));
+  const boots = (x, y, k) => g(`translate(${x},${y}) scale(${k})`, g('translate(-4,-7) rotate(-5)', bootAlone(1)) + g('translate(34,0) rotate(4)', bootAlone(1)));
+  s += note(154, 101, 'it sees this first…', 25, 'middle') + note(438, 101, '…so it follows!', 25, 'middle');
+  s += box('boxAN10', 36, 113, 236, 148, hatch(80, 248, 1.05) + see(108, 174, 146, 166) + g('translate(198,246) scale(-.6,.6)', castThick(turkeyHen({ head: 'up' }), 1.1)));
+  s += box('boxBN10', 312, 113, 252, 148, hen(486, 246, .6) + small(430, 248, .34, { step: true, peep: true }) + small(386, 250, .34, {}) + small(342, 248, .34, { step: true }));
+  s += box('boxCN10', 36, 280, 236, 148, hatch(80, 416, 1.05) + see(104, 342, 150, 350) + boots(188, 412, 1.35));
+  s += box('boxDN10', 312, 280, 252, 148, boots(484, 412, 1.35) + small(428, 416, .34, { step: true, peep: true }) + small(384, 418, .34, {}) + small(340, 416, .34, { step: true }));
+  for (const y of [187, 354]) s += arrow(278, y, 306, y, 3.4);
+  s += note(300, 466, 'Close to mother, it is safe and warm.', 26, 'middle');
+  return s;
 }
 
 // Page 10, beside the words: the turkey year, on the same wheel of the year
@@ -17501,6 +18018,319 @@ function dv3TurkeyEgg() {
   s += note(300, 474, 'Four weeks in the egg, and walking the day it hatches.', 24, 'middle');
   return s;
 }
+
+/* ---------- page 9: the eggs hatch ----------
+   Low down in the long spring grass, hens sitting on their nests all round,
+   and right in front of us one big nest of six speckled eggs. The young man
+   lies on his tummy behind it, his chin in his hands, watching. Tap an egg:
+   it rocks, tap, tap, CRACK!, and a wet chick pops up with the top of the
+   shell on its head, counted one to five, and looks straight at the young
+   man. The sixth egg is the littlest's. It only rocks; tap it again and two
+   legs pop out of the bottom, and it runs right round the nest, still an egg,
+   and sits down again. When the five are out, tap one of them to begin again. */
+
+// The eggs, left to right: [x, foot, size]. The last is the littlest's. They
+// are drawn by kEgg, like the egg in the corner of the page.
+const EGGS_N9 = [[272, 706, 2.1], [402, 720, 2.1], [532, 727, 2.1], [662, 727, 2.1], [792, 720, 2.1], [910, 706, 1.72]];
+// The jagged line where an egg breaks, from left to right.
+const CRACK_N9 = 'M-34 -33 L-23 -28 L-15 -38 L-7 -29 L1 -39 L9 -29 L17 -37 L24 -28 L34 -34';
+
+// A chick just out of the egg: damp, spiky, and all eyes. Facing right and
+// looking up; the bottom of it is hidden in the shell. Drawn to fit kEgg.
+function wetChickN9() {
+  const D = '#b08a5a', DK = '#7a5a34', L = '#c9a46e';
+  let s = pth('M-17 -4 C-24 -22 -20 -42 -8 -50 L10 -50 C21 -40 23 -20 17 -4Z', D, 1.5);
+  s += pth('M-17 -34 L-25 -36 L-19 -28 L-26 -25 L-19 -20 M17 -32 L24 -33 L20 -26', D, 1.3) + pth('M-10 -36 l3 6 M-4 -30 l3 6 M4 -36 l3 6 M-9 -20 l3 6 M3 -22 l3 6', 'none', 1.3, DK);
+  // a small damp wing
+  s += pth('M-13 -34 C-4 -36 4 -28 3 -19 L-3 -22 L-4 -15 L-9 -20 L-13 -16 C-17 -22 -17 -30 -13 -34Z', '#c49c6a', 1.3);
+  // the head: round, with wet down sticking up at the back
+  s += pth('M-10 -72 L-20 -76 L-14 -67 L-22 -66 L-14 -60Z', L, 1.3) + circ(3, -65, 16.5, L, 1.6);
+  s += pth('M-7 -62 l3 4 M-9 -70 l3 3 M-3 -54 l4 2', 'none', 1.2, DK);
+  s += `<g class="beakN9">${pth('M17 -71 L32 -75 L19 -63Z', TURKEY.beak, 1.3)}</g>` + pth('M18 -66 L29 -66 L17 -61Z', '#d69a36', 1.2);
+  // one great big eye
+  return s + ell(8, -68, 6, 6.8, '#fff', 1.2) + circ(9.8, -69.6, 3.9, INK, 0, 'none') + circ(11.2, -71.4, 1.4, '#fff', 0, 'none');
+}
+// One egg, and everything that is in it. Its foot is at 0,0.
+function eggN9(i) {
+  const flip = EGGS_N9[i][0] > 590 ? -1 : 1;
+  const half = (which, inner) => `<g clip-path="url(#${which}N9)">${inner}</g>`;
+  return `<g class="rockN9"><g class="wholeN9">${kEgg()}<g class="crackN9" style="display:none">${pth(CRACK_N9.replace('M-34 -33 L-23 -28', 'M-22 -30').replace('L24 -28 L34 -34', 'L22 -31'), 'none', 2.2)}</g></g>` +
+    `<g class="openN9" style="display:none">${ell(0, -31, 25, 9, '#c9b184', 1.6)}<g clip-path="url(#inN9)"><g class="chickN9">${g(`scale(${flip},1)`, wetChickN9())}</g></g>${half('low', kEgg())}${pth(CRACK_N9.replace('M-34 -33 L-23 -28', 'M-26 -30 L-23 -28').replace('L24 -28 L34 -34', 'L24 -28 L26 -30'), 'none', 2)}` +
+    `<g class="hatN9">${half('top', kEgg())}${pth(CRACK_N9.replace('M-34 -33 L-23 -28', 'M-26 -30 L-23 -28').replace('L24 -28 L34 -34', 'L24 -28 L26 -30'), 'none', 2)}</g></g></g>`;
+}
+// The littlest's egg up on two legs. ph: where they are in their step.
+function runnerN9(ph, up = 1) {
+  const T = TURKEY, leg = (x, d, lift) => limb(`M${x} -14 L${f(x + d * .4 + 3)} ${f(8 - lift * .5)} L${f(x + d)} ${f(22 - lift)}`, 3.6, T.legs).replace(/stroke-width="8.6"/, 'stroke-width="6.6"') +
+    pth(`M${f(x + d)} ${f(22 - lift)} l9 0 M${f(x + d)} ${f(22 - lift)} l6 4 M${f(x + d)} ${f(22 - lift)} l-6 2`, 'none', 4, INK) + pth(`M${f(x + d)} ${f(22 - lift)} l9 0 M${f(x + d)} ${f(22 - lift)} l6 4 M${f(x + d)} ${f(22 - lift)} l-6 2`, 'none', 2, T.legs);
+  const a = Math.sin(ph), b = Math.cos(ph);
+  return g(`translate(0,${f(-24 * up)})`, leg(-7, -a * 12, Math.max(0, b) * 9) + leg(7, a * 12, Math.max(0, -b) * 9) + kEgg());
+}
+
+// A nest: a low bowl woven out of grass and straw. Its back and its front
+// are drawn apart, so that the eggs can sit between them.
+function nestN9(cx, cy, rx, ry, part, seed, n) {
+  const r = rng(seed);
+  if (part === 'back') {
+    let s = ell(cx, cy, rx, ry, '#8d6a34', 3) + ell(cx, cy + ry * .16, rx * .9, ry * .74, '#5f4422', 0, 'none'), a = '', b = '';
+    for (let i = 0; i < n; i++) { const t = Math.PI + r() * Math.PI, k = .9 + r() * .14, x = cx + Math.cos(t) * rx * k, y = cy + Math.sin(t) * ry * k, l = 18 + r() * 24, d = `M${f(x)} ${f(y)} q${f(l * .5)} ${f((r() - .5) * 14 - 6)} ${f(l)} ${f((r() - .5) * 12)}`; if (i % 2) a += d; else b += d; }
+    return s + pth(a, 'none', 3, '#d9b866') + pth(b, 'none', 2.6, '#a8853e');
+  }
+  // the front wall, higher at the two ends
+  let s = pth(`M${cx - rx} ${cy - 4} C${cx - rx * .8} ${f(cy + ry * .62)} ${cx - rx * .4} ${f(cy + ry * .66)} ${cx} ${f(cy + ry * .66)} C${cx + rx * .4} ${f(cy + ry * .66)} ${cx + rx * .8} ${f(cy + ry * .62)} ${cx + rx} ${cy - 4} C${cx + rx * 1.03} ${f(cy + ry * .9)} ${cx + rx * .6} ${f(cy + ry * 1.36)} ${cx} ${f(cy + ry * 1.38)} C${cx - rx * .6} ${f(cy + ry * 1.36)} ${cx - rx * 1.03} ${f(cy + ry * .9)} ${cx - rx} ${cy - 4}Z`, '#b08c44', 3);
+  const c = ['#7d5d2a', '#e6c878', '#94713a', '#d2ae5c'], lines = ['', '', '', ''];
+  for (let i = 0; i < n * 2; i++) {
+    const u = r() * 1.9 - .95, e = Math.sqrt(1 - u * u), v = .7 + r() * .6, x = cx + u * rx, y = cy + e * ry * v + 2, l = 24 + r() * 34, tilt = -u * 16 + (r() - .5) * 16;
+    lines[i % 4] += `M${f(x - l / 2)} ${f(y - tilt / 2)} q${f(l / 2)} ${f((r() - .5) * 12)} ${f(l)} ${f(tilt)}`;
+  }
+  s += lines.map((d, i) => pth(d, 'none', 2.8, c[i])).join('');
+  // a few ends sticking out
+  for (const [u, dx, dy] of [[-.98, -26, -18], [-.9, -24, 6], [-.5, -14, 20], [.1, 12, 20], [.55, 20, 16], [.93, 26, 2], [1, 24, -20]]) { const x = cx + u * rx, y = cy + Math.sqrt(Math.max(0, 1 - u * u)) * ry * 1.3; s += ln(x, y, x + dx, y + dy, INK, 5) + ln(x, y, x + dx, y + dy, '#dcb964', 2.6); }
+  return s;
+}
+// A hen sitting on her own nest, half hidden in the grass. Her nest's foot is
+// at (x, gy); dir: 1 facing right, -1 left.
+function sittingHenN9(x, gy, k, dir, eyes, seed) {
+  // (sitting down, so her legs are not drawn)
+  let hen = turkeyHen({ eyes });
+  for (const [lx, lean] of [[-18, -4], [12, 6]]) {
+    const toes = `M${lx + lean} -2 l20 1 M${lx + lean} -2 l14 7 M${lx + lean} -2 l-11 3`;
+    for (const part of [limb(`M${lx} -50 L${lx + lean} -4`, 7, TURKEY.legs), pth(toes, 'none', 4.5, INK), pth(toes, 'none', 2.6, TURKEY.legs)]) hen = hen.replace(part, '');
+  }
+  return g(`translate(${x},${gy + 22 * k}) scale(${k * dir},${k})`, castThick(hen, .8 / k + .25) + nestN9(-6, -52, 88, 24, 'front', seed, 22)) + longGrass(x - 84 * k, gy + 4, 70 * k, 70 * k, seed + 1, '#5d9440') + longGrass(x + 80 * k, gy + 4, 74 * k, 62 * k, seed + 2, '#5d9440');
+}
+
+// His head, chin in his hands. look: -1.4 to 1.4, left to right; mood:
+// 'watch', 'oh' (a crack!), or 'joy'.
+function headN9(look, mood) {
+  const r = 62, cy = 0;
+  const e = mood === 'joy' ? { eyes: 'open', look: look || .01, lookDown: true, brows: 'shock', mouth: 'grin' } : mood === 'oh' ? { eyes: 'open', look: look || .01, lookDown: true, brows: 'shock', mouth: 'O' } : { eyes: 'open', look: look || .01, lookDown: true, brows: 'normal', mouth: 'small' };
+  return g(`rotate(${f(look * 3)} 0 60)`, castThick(head(BOY_OLDER, 0, cy, r, e), .82));
+}
+const HEADAT_N9 = [596, 332, 1.5];
+
+function pHatchN9() {
+  const B = BOY_OLDER, r = rng(909), [HX, HY, HK] = HEADAT_N9;
+  let s = `<defs><clipPath id="lowN9"><path d="${CRACK_N9} L34 8 L-34 8Z"/></clipPath><clipPath id="topN9"><path d="${CRACK_N9} L34 -70 L-34 -70Z"/></clipPath><clipPath id="inN9"><rect x="-60" y="-200" width="120" height="188"/></clipPath></defs>`;
+  s += rct(0, 0, 1200, 420, 'url(#skyDay)', 0, 'none') + cloud(300, 74, 110) + cloud(880, 60, 120);
+  // the edge of the woods, and the sunny meadow
+  for (const [x, h, sd] of [[-20, 250, 91], [110, 220, 92], [236, 190, 93], [1210, 260, 94], [1084, 220, 95], [972, 186, 96]]) s += leafyTree(x, 252, h, sd, 'fresh');
+  s += pth('M0 232 C260 214 520 236 800 222 C960 216 1100 228 1200 222 L1200 800 L0 800Z', '#a9cf70', 2.6, '#6f8f4e');
+  s += pth('M0 420 C300 380 840 384 1200 420 L1200 800 L0 800Z', '#93c05c', 0, 'none');
+  let blades = '';
+  for (let i = 0; i < 90; i++) { const x = r() * 1200, y = 262 + r() * 220, k = .6 + (y - 250) / 260; blades += `M${f(x)} ${f(y)} l${f(-4 * k)} ${f(-12 * k)} M${f(x + 3)} ${f(y)} l0 ${f(-16 * k)} M${f(x + 6)} ${f(y)} l${f(5 * k)} ${f(-11 * k)}`; }
+  s += pth(blades, 'none', 2.2, '#6b9c42');
+  s += meadow(919, 20, 1180, 290, 560, 46, '#6b9c42', ['#ffffff', '#f3d34a', '#e8708a']);
+  // hens on their nests, far and near
+  s += sittingHenN9(440, 300, .44, 1, 'closed', 31) + sittingHenN9(800, 306, .46, -1, 'open', 34);
+  s += morningBoard(316, 378, 30, .95);
+  s += `<g data-tap="henN9" data-hint="no" data-px="150" data-py="250">${sittingHenN9(130, 520, 1.12, 1, 'closed', 41)}</g>`;
+  // the mother of the big nest, standing by, with one eye on the young man
+  s += `<g data-tap="henN9" data-hint="no" data-px="1010" data-py="222">${g('translate(1086,560) scale(-1.3,1.3)', castThick(turkeyHen({ head: 'up' }), .86))}</g>` + longGrass(1060, 572, 150, 62, 51, '#5d9440') + longGrass(1160, 590, 110, 90, 52, '#5d9440');
+
+  // the young man, lying on his tummy: his feet up behind him, then his back
+  // and shoulders, his arms with the elbows on the ground, and his head
+  let man = '';
+  const calf = (x0, x1, y1, cls) => `<g class="${cls}">${limb(`M${x0} 330 L${x1} ${y1}`, 40, B.socks)}${pth(`M${x1 - 30} ${y1 + 8} C${x1 - 40} ${y1 - 34} ${x1 - 26} ${y1 - 56} ${x1} ${y1 - 56} C${x1 + 26} ${y1 - 56} ${x1 + 40} ${y1 - 34} ${x1 + 30} ${y1 + 8} Q${x1} ${y1 + 20} ${x1 - 30} ${y1 + 8}Z`, B.shoes, 3.4)}${pth(`M${x1 - 20} ${y1 - 8} Q${x1} ${y1 - 1} ${x1 + 20} ${y1 - 8}`, 'none', 3, '#8a6a50')}</g>`;
+  man += calf(540, 496, 120, 'kickAN9') + calf(654, 704, 138, 'kickBN9');
+  man += pth('M448 452 C440 372 486 336 596 332 C706 336 752 372 744 452 L716 566 L476 566Z', B.vest, 3.4);
+  man += pth('M540 400 L596 520 L652 400Z', B.shirt, 3);
+  man += rct(570, 404, 52, 40, B.skin, 3.2);
+  man += `<g class="headN9" transform="translate(${HX},${HY}) scale(${HK})">${headN9(0, 'watch')}</g>`;
+  for (const k of [-1, 1]) {
+    const X = x => HX + k * x;
+    // the upper arm, down to the elbow, then the forearm up to his cheek
+    man += limb(`M${X(138)} 424 L${X(172)} 566`, 46, B.shirt) + limb(`M${X(172)} 566 L${X(94)} 436`, 42, B.shirt);
+    man += pth(`M${X(112)} 452 L${X(76)} 474`, 'none', 3.2);
+    // the hand, its heel under his chin and its fingers up his cheek
+    man += pth(`M${X(110)} 448 C${X(118)} 424 ${X(112)} 396 ${X(102)} 378 C${X(96)} 368 ${X(86)} 372 ${X(87)} 384 C${X(80)} 376 ${X(70)} 384 ${X(74)} 396 C${X(64)} 392 ${X(58)} 404 ${X(64)} 414 C${X(50)} 414 ${X(46)} 428 ${X(56)} 436 C${X(64)} 452 ${X(84)} 464 ${X(98)} 458 Q${X(106)} 456 ${X(110)} 448Z`, B.skin, 3.2);
+    man += pth(`M${X(87)} 384 L${X(93)} 408 M${X(74)} 396 L${X(84)} 418 M${X(64)} 414 L${X(77)} 428`, 'none', 2.2, '#b98a62');
+  }
+  s += `<g data-tap="manN9" data-px="596" data-py="190">${g('translate(0,46)', man)}</g>`;
+  s += longGrass(420, 590, 90, 56, 61, '#5d9440') + longGrass(790, 592, 90, 54, 62, '#5d9440');
+
+  // the nest, with room behind the eggs for somebody to run
+  const N = [596, 676, 410, 74];
+  s += ell(N[0], N[1] + 70, 440, 44, 'rgba(50,80,20,.24)', 0, 'none') + nestN9(...N, 'back', 71, 60);
+  s += '<g class="runBackN9" style="pointer-events:none"></g>';
+  EGGS_N9.forEach(([x, y, k], i) => {
+    s += `<g class="eggN9" data-tap="eggN9" data-i="${i}"${i === 1 || i === 4 ? '' : ' data-hint="no"'}>${g(`translate(${x},${y}) rotate(${[-7, 4, -3, 5, -4, 7][i]}) scale(${k})`, eggN9(i) + rct(-30, -62, 60, 62, 'transparent', 0, 'none'))}</g>`;
+  });
+  s += nestN9(...N, 'front', 72, 90);
+  s += '<g class="runFrontN9" data-tap="eggN9" data-hint="no" data-i="5"></g>';
+  // long grass and flowers, close to us
+  for (const [x, w, h, sd] of [[40, 130, 130, 81], [150, 90, 78, 82], [1160, 140, 128, 83], [1056, 90, 70, 84]]) s += longGrass(x, 810, w, h, sd, '#4f8a38');
+  for (const [x, y, c] of [[84, 706, '#fbf6ea'], [1120, 714, '#f5b6c8'], [1184, 690, '#fbf6ea'], [26, 730, '#f5b6c8']]) { s += ln(x, y, x + 4, 808, '#3f6427', 3.4); for (let i = 0; i < 6; i++) s += g(`translate(${x},${y}) rotate(${i * 60})`, ell(0, -11, 6, 10, c, 1.6, SEPIA)); s += circ(x, y, 6, '#f3c74a', 1.6, SEPIA); }
+  return s;
+}
+
+// What the young man is looking at, and how he takes it.
+function watchN9(svg, x, mood) { setN7(svg.querySelector('.headN9'), headN9(f((x - HEADAT_N9[0]) / 230), mood)); }
+const COUNT_N9 = ['one!', 'two!', 'three!', 'four!', 'five!'];
+
+// Egg i, t seconds into its hatching: tap, tap, CRACK!
+function hatchN9(svg, i, t) {
+  const el = svg.querySelector(`.eggN9[data-i="${i}"]`), q = c => el.querySelector('.' + c + 'N9'), [x] = EGGS_N9[i];
+  const rock = at => t > at && t < at + .36 ? Math.sin((t - at) / .36 * Math.PI * 3) * 9 * (1 - (t - at) / .36) : 0;
+  q('rock').setAttribute('transform', `rotate(${f(rock(0) - rock(.48) + (t > .95 && t < 1.15 ? Math.sin(t * 90) * 3 : 0))})`);
+  q('crack').style.display = t > .95 ? '' : 'none';
+  const open = t >= 1.15;
+  q('whole').style.display = open ? 'none' : '';
+  q('open').style.display = open ? '' : 'none';
+  // up it comes, a little too fast, and the shell comes along as a hat
+  const u = Math.min(1, Math.max(0, (t - 1.15) / .5)), up = u === 0 ? 0 : 1 - Math.pow(1 - u, 3) * Math.cos(u * 7), side = x > 590 ? -1 : 1;
+  q('chick').setAttribute('transform', `translate(0,${f(24 - 30 * up)})`);
+  q('hat').setAttribute('transform', `translate(${f(-3 * side * up)},${f(-62 * up)}) rotate(${f(-13 * side * up)}) scale(${f3(1 - .36 * up)})`);
+  watchN9(svg, x, t < .95 ? 'watch' : t < 1.5 ? 'oh' : 'joy');
+}
+// An egg as it was at first.
+function shutN9(svg, i) {
+  const el = svg.querySelector(`.eggN9[data-i="${i}"]`);
+  el.querySelector('.rockN9').removeAttribute('transform');
+  el.querySelector('.wholeN9').style.display = '';
+  el.querySelector('.crackN9').style.display = el.querySelector('.openN9').style.display = 'none';
+}
+// The littlest's egg gets up and runs once round the nest: down over the
+// edge, along the front, round the far end, back behind the other eggs, and
+// home. a: how far round, 0 to 1.
+const RUNROUND_N9 = [600, 690, 482, 84];
+function runN9(svg, t) {
+  const [cx, cy, rx, ry] = RUNROUND_N9, [hx, hy, hk] = EGGS_N9[5], home = svg.querySelector('.eggN9[data-i="5"]');
+  const back = svg.querySelector('.runBackN9'), front = svg.querySelector('.runFrontN9');
+  const out = easeN7(t, .35, .8), round = Math.min(1, Math.max(0, (t - .8) / 2.9)), inn = easeN7(t, 3.7, 4.05), A0 = .5;
+  const a = A0 + round * Math.PI * 2, ex = cx + Math.cos(a) * rx, ey = cy + Math.sin(a) * ry;
+  const on = Math.min(out, 1 - inn), x = hx + (ex - hx) * on, hop = (Math.sin(out * Math.PI) + Math.sin(inn * Math.PI)) * 46, y = hy + (ey - hy) * on - hop;
+  const k = hk * (1 + .1 * Math.sin(a) * on), behind = Math.sin(a) < -.08 && on > .9, dir = Math.sin(a) > 0 ? -1 : 1;
+  const pop = Math.min(1, t / .14) * (t < .35 ? 1 : 1), legs = t > 4.05 ? 1 - Math.min(1, (t - 4.05) / .16) : pop;
+  const html = g(`translate(${f(x)},${f(y)}) rotate(${f((t < .8 || t > 3.7 ? 0 : dir * 7) + Math.sin(t * 26) * 5 * on)}) scale(${f3(dir * k)},${f3(k)})`, legs > .05 ? runnerN9(on > .05 ? t * 26 : 0, legs) : kEgg());
+  home.style.display = 'none';
+  back.innerHTML = behind ? html : '';
+  front.innerHTML = behind ? '' : html;
+  watchN9(svg, x, t < .3 ? 'oh' : 'joy');
+}
+function runHomeN9(svg) {
+  svg.querySelector('.runBackN9').innerHTML = svg.querySelector('.runFrontN9').innerHTML = '';
+  svg.querySelector('.eggN9[data-i="5"]').style.display = '';
+}
+
+function tapEggN9(c) {
+  const svg = c.svg, i = +c.el.dataset.i, el = svg.querySelector(`.eggN9[data-i="${i}"]`), [x, y, k] = EGGS_N9[i], still = reduceMotion.matches;
+  const out = svg.outN9 || (svg.outN9 = new Set());
+  if (el.sceneN7) return;
+  if (i === 5) {
+    // the littlest: first it only rocks, and next time it runs
+    svg.runN9 = !svg.runN9;
+    if (svg.runN9) {
+      c.pop(x, y - 120, 'tap?', 30, 0);
+      c.pop(x + 20, y - 150, '…tap?', 30, 550);
+      playN7(el, 1.3, t => { const q = el.querySelector('.rockN9'), u = t % .65; q.setAttribute('transform', `rotate(${f(u < .4 ? Math.sin(u / .4 * Math.PI * 3) * 11 * (1 - u / .4) : 0)})`); watchN9(svg, x, 'watch'); }, [], () => watchN9(svg, x, 'watch'));
+      return;
+    }
+    c.pop(x, y - 130, 'pop!', 34, 0);
+    c.pop(596, 782, 'pitter patter…', 32, 1700);
+    c.pop(600, 190, 'hey!', 34, 2600);
+    playN7(el, 4.25, t => runN9(svg, t), [.2, 1.7], () => { runHomeN9(svg); watchN9(svg, 600, 'joy'); });
+    return;
+  }
+  if (out.has(i)) {
+    // out already: a peep for the young man, or, when all five are out, back
+    // into their eggs to begin again
+    const all = [0, 1, 2, 3, 4].every(j => out.has(j) && !svg.querySelector(`.eggN9[data-i="${j}"]`).sceneN7);
+    if (!all) { c.pop(x, y - 210, 'peep!', 32); watchN9(svg, x, 'joy'); return; }
+    out.clear();
+    [0, 1, 2, 3, 4].forEach(j => {
+      const e = svg.querySelector(`.eggN9[data-i="${j}"]`);
+      playN7(e, .4 + j * .07, t => hatchN9(svg, j, 1.65 - .5 * easeN7(t, j * .07, .36 + j * .07)), [], () => { shutN9(svg, j); watchN9(svg, 596, 'watch'); });
+    });
+    return;
+  }
+  out.add(i);
+  const n = out.size;
+  if (!still) { c.pop(x - 56, y - 126, 'tap', 30, 0); c.pop(x + 56, y - 126, 'tap', 30, 480); }
+  c.pop(x, y - 218, 'CRACK!', 44, still ? 0 : 1000);
+  c.pop(x, y + 52, COUNT_N9[n - 1], 48, still ? 700 : 1750);
+  if (!still) c.later(() => c.sparks(x, y - 80, 9, ['#f4ead2', '#fbf6ea', '#e3d2ae'], 130), 1150);
+  if (n === 5 && !still) c.later(() => c.sparks(596, 560, 24, ['#f9cb3a', '#fff3c0', '#f5b6c8'], 320), 2000);
+  playN7(el, 1.9, t => hatchN9(svg, i, t), [], () => { if (n === 5) watchN9(svg, 596, 'joy'); });
+}
+// He kicks his feet: waiting is hard.
+function tapManN9(c) {
+  const A = c.svg.querySelector('.kickAN9'), B = c.svg.querySelector('.kickBN9');
+  if (A.sceneN7) return;
+  c.pop(+c.el.dataset.px, +c.el.dataset.py - 20, 'come on, little one…', 32);
+  if (reduceMotion.matches) return;
+  playN7(A, 1.6, t => { const w = Math.sin(t / 1.6 * Math.PI * 6) * 13; A.setAttribute('transform', `rotate(${f(w)} 540 330)`); B.setAttribute('transform', `rotate(${f(-w)} 654 330)`); }, [], () => { A.removeAttribute('transform'); B.removeAttribute('transform'); });
+}
+function tapHenN9(c) { c.pop(+c.el.dataset.px, +c.el.dataset.py, 'shhh…', 32); }
+
+/* ---------- page 9, beside the words: inside a turkey egg, week by week ----------
+   First the egg cut in half on its last day, with the three things that the
+   chick needs, and the four weeks in a row underneath. Each tap shows one
+   week, big: one, two, three, and then out it comes and walks. One more tap
+   and it is as it was at first. (A turkey egg takes about 28 days.) */
+const BIGEGG_N9 = { x: 176, y: 224, rx: 101, ry: 130 };
+// What is in the egg after w weeks, drawn round 0,0 to fill the big egg.
+function weekInEggN9(w) {
+  const V = '#c0503a', P = '#f0b6a2';
+  if (w === 1) {
+    // almost all yolk, with a web of blood vessels, and a tiny curled-up chick
+    let s = circ(0, 34, 66, '#f2c84a', 3, '#b8862a');
+    s += pth('M0 14 C-18 8 -34 20 -50 10 M-24 14 q-8 16 -24 24 M0 14 C18 6 32 18 50 12 M26 13 q8 18 24 26 M0 16 C-4 34 -14 44 -22 62 M-7 40 q12 14 16 34', 'none', 3, V);
+    return s + pth('M-10 8 C-18 -4 -8 -18 4 -15 C14 -12 14 0 6 2 C12 8 6 18 -2 16 C-8 15 -12 12 -10 8Z', P, 2.4) + circ(5, -7, 3.4, INK, 0, 'none');
+  }
+  if (w === 2) {
+    // half the size of the egg now: a big eye, a beak, little legs and wings
+    let s = circ(-4, 66, 46, '#f2c84a', 3, '#b8862a') + pth('M-34 52 q14 -8 22 6 q10 10 24 2 M-30 78 q18 -10 34 2', 'none', 2.8, V);
+    s += limb('M-22 26 C-34 34 -36 44 -28 52 M4 32 C4 44 10 50 18 52', 7, P);
+    s += pth('M-36 6 C-42 -22 -18 -34 2 -26 C22 -18 24 14 8 30 C-8 42 -32 32 -36 6Z', P, 2.6);
+    s += pth('M-20 0 C-8 -8 4 0 2 12 C-6 18 -18 14 -20 0Z', '#e8a08c', 2.2);
+    s += circ(20, -42, 29, P, 2.6) + pth('M44 -52 L62 -46 L45 -36Z', TURKEY.beak, 2.2) + circ(28, -46, 11, '#4a3a4a', 2.2) + circ(31, -50, 3.4, '#fff', 0, 'none');
+    return s + pth('M-32 -6 l-7 -3 M-30 -16 l-6 -5 M-22 -24 l-4 -6', 'none', 2.4, '#8a6238');
+  }
+  // week three: fluffy, eyes shut, nearly filling it; the yolk is going
+  return g('translate(0,10) scale(.72)', dv3ChickInEgg().replace(/<circle[^>]*fill="#ffffff"[^>]*\/>/, ''));
+}
+function vEggN9() {
+  const E = BIGEGG_N9;
+  let s = vigSheet('Inside a Turkey Egg', 309, 32);
+  const lead = (x0, y0, x1, y1) => ln(x0, y0, x1, y1, SEPIA, 1.8) + circ(x1, y1, 3.6, SEPIA, 0, 'none');
+  const big = (id, air, inner) => dv3CutEgg(id, E.x, E.y, E.rx, E.ry, air, g(`translate(${E.x},${E.y})`, inner), 3.4);
+  const say = (x, y, lines) => lines.map((t, i) => note(x, y + i * 30, t, 26, 'start')).join('');
+  // each picture is a group; only one shows at a time
+  const show0 = big('eggBN9', .26, g('translate(-2,24) scale(.84)', dv3ChickInEgg())) +
+    lead(320, 132, E.x + 44, E.y - 104) + say(326, 126, ['air,', 'to breathe']) +
+    lead(320, 222, E.x + 53, E.y - 76) + say(326, 220, ['a tiny tooth,', 'to chip out']) +
+    lead(320, 308, E.x - 30, E.y + 106) + say(326, 314, ['yolk, to eat']);
+  const show1 = big('eggCN9', .14, weekInEggN9(1)) + say(312, 190, ['Week 1:', 'a tiny dot,', 'and lots of yolk']);
+  const show2 = big('eggDN9', .17, weekInEggN9(2)) + say(312, 190, ['Week 2:', 'an eye, a beak', 'and little legs']);
+  const show3 = big('eggEN9', .21, weekInEggN9(3)) + say(312, 190, ['Week 3:', 'fluffy, and', 'filling it up']);
+  // out: the shell in two halves, and the chick walking about
+  const shell = (inner, x, y, rot) => g(`translate(${x},${y}) rotate(${rot}) scale(1.5)`, inner);
+  const half = pth('M-26 0 C-25 20 -14 30 0 30 C14 30 25 20 26 0 L18 -8 L10 1 L1 -8 L-8 1 L-17 -8Z', '#f4ead2', 2.2) + pth('M-22 1 L-17 -8 L-8 1 L1 -8 L10 1 L18 -8 L22 0', 'none', 2.2) + circ(-8, 14, 2.6, '#b98d5c', 0, 'none') + circ(9, 10, 2.2, '#b98d5c', 0, 'none') + circ(2, 22, 2.2, '#b98d5c', 0, 'none');
+  let show4 = pth('M52 322 Q180 308 306 322 Q300 350 180 352 Q58 350 52 322Z', '#a9c46e', 2, '#6f8a3e') + shell(half, 92, 300, -14) + shell(half, 272, 312, 150);
+  show4 += `<g class="strollN9">${g('translate(176,338) scale(1.15)', chick({ step: true, peep: true }))}</g>` + say(326, 190, ['Week 4:', 'out, and walking', 'the same day!']);
+  s += [show0, show1, show2, show3, show4].map((p, i) => `<g class="weekN9" data-w="${i}"${i ? ' style="display:none"' : ''}>${p}</g>`).join('');
+  // the four weeks in a row
+  const xs = [92, 224, 356, 488], airs = [.14, .17, .21];
+  xs.forEach((x, i) => {
+    s += `<g class="ringN9" data-w="${i + 1}" style="display:none">${rct(x - 50, 366, 100, 112, '#f3dc98', 2.4, '#c98a2a', { rx: 14 })}</g>`;
+    if (i < 3) s += dv3CutEgg('eggS' + i + 'N9', x, 408, 27, 35, airs[i], g(`translate(${x},408) scale(.265)`, castThick(weekInEggN9(i + 1), 1.9)), 2.2) + arrow(x + 53, 408, x + 79, 408, 2.4);
+    else s += g(`translate(${x - 4},441) scale(.45)`, castThick(chick({ step: true }), 1.5));
+    s += note(x, 470, 'week ' + (i + 1), 24, 'middle');
+  });
+  return `<g data-tap="weekN9">${rct(0, 0, 600, 500, 'transparent', 0, 'none')}${s}</g>`;
+}
+function tapWeekN9(c) {
+  const el = c.el;
+  el.weekN9 = ((el.weekN9 || 0) + 1) % 5;
+  for (const p of el.querySelectorAll('.weekN9')) p.style.display = +p.dataset.w === el.weekN9 ? '' : 'none';
+  for (const p of el.querySelectorAll('.ringN9')) p.style.display = +p.dataset.w === el.weekN9 ? '' : 'none';
+  if (el.weekN9 === 4) {
+    c.pop(210, 120, 'peep!', 38);
+    const ch = el.querySelector('.strollN9');
+    if (!reduceMotion.matches) playN7(ch, 1.3, t => ch.setAttribute('transform', `translate(${f(-62 * (1 - easeN7(t, 0, 1.2)))},${f(-Math.abs(Math.sin(t * 13)) * 7 * (1 - easeN7(t, 1, 1.3)))})`), [], () => ch.removeAttribute('transform'));
+  }
+}
+
 /* ==== END PART THREE FILE: 42-spring.js ==== */
 
 /* ==== PART THREE FILE: 50-summer.js ==== */
@@ -28321,21 +29151,21 @@ const PAGES = [
     taps: { penN6: tapPenN6, propN6: tapPropN6 }, robin: [560, 247, .8, false],
     note: 'Close to the little pen: five wild turkeys line up along the trail of grain on the left, its gate is held up on a stick, and the young man looks over a bush on the right with the string in his hands. His morning board, behind the pen, has nine strokes. Each tap sends in the next turkey, and he counts. The fifth will not go: she looks at the gate, looks at us and sits down. The next tap gives her one grain, the next makes her lean, and the next she strolls in with her eyes shut as if it had been her own idea; he pulls the string and the gate drops: clunk. One more tap opens it up and they all come out. Beside it, how the trap gate works: tap it and the string is pulled, the stick slips and the heavy gate falls; tap again and it is propped up.' },
   // page 7
-  { text: 'He built them a tall roost from long wooden poles, so they could sleep up high, safe from the foxes.', theme: 'twilight', margin: 'k7', art: p3Page8, vig: p3Vig8,
-    taps: { fox8: tapFox8, flap8: tapFlap8, tie8: tapTie8 }, robin: [668, 322, .7, true],
-    note: 'The young man pulling tight the rope that lashes a tall roost of long, straight poles at dusk, turkeys perched on the rungs, a crescent moon, and a curious fox looking up from the bushes beside it.' },
+  { text: 'He built them a tall roost from long wooden poles, so they could sleep up high, safe from the foxes.', theme: 'twilight', margin: 'k7', art: pRoostN7, vig: p3Vig8,
+    taps: { foxN7: tapFoxN7, tieN7: tapTieN7 }, robin: [840, 104, .9, true],
+    note: 'Dusk in the clearing, close up: a deep blue sky, a crescent moon and a warm lantern. Six turkeys sit on the three perches of a big roost, the young man ties the last knot, and a fox sits beside a heap of hay, looking up at them. Each tap is a new try: he leaps, misses and slides down the pole; he climbs a ladder, and a turkey pushes it gently over into the hay; he comes dressed as a turkey, and every turkey turns its back. Beside it, why turkeys sleep up high: a fox can only reach so far up a smooth pole.' },
   // page 8
   { text: 'He sowed sunflowers too, so there would be seeds for the turkeys when winter came.', theme: 'farm', margin: 'k8', art: pSunflower3, vig: vSunflower3,
     taps: TAPS_Sunflower3, robin: ROBIN_Sunflower3,
     note: NOTE_Sunflower3 },
   // page 9
-  { text: 'Soon every hen was sitting on eggs. The young man waited, and waited, and then… tap, tap, CRACK!', theme: 'spring', margin: 'k9', art: p3Page9, vig: dv3TurkeyEgg,
-    taps: {}, robin: [150, 588, .7, false],
-    note: 'The eggs hatch.' },
+  { text: 'Soon every hen was sitting on eggs. The young man waited, and waited, and then… tap, tap, CRACK!', theme: 'spring', margin: 'k9', art: pHatchN9, vig: vEggN9,
+    taps: { eggN9: tapEggN9, manN9: tapManN9, henN9: tapHenN9, weekN9: tapWeekN9 }, robin: [340, 250, .8, true],
+    note: 'Low down in the long spring grass, hens sit on their nests, and close to us is one big nest of six speckled eggs. The young man lies on his tummy behind it with his chin in his hands, watching. Tap an egg and it rocks, cracks, and a wet chick pops up in half a shell, counted one to five, looking straight at him. The sixth, the littlest, only rocks; tap it again and it grows two legs and runs round the nest, still an egg. Beside it, inside a turkey egg: what the chick needs, and how it grows in four weeks, one week for each tap.' },
   // page 10
-  { text: 'By the end of spring, fluffy chicks were following their mothers everywhere.', theme: 'spring', margin: 'k10', art: p3Page9, vig: dv3TurkeyEgg,
-    taps: { peeps9: tapPeeps9, little9: tapLittle9, laugh9: tapLaugh9, run9: tapRun9 }, robin: [150, 588, .7, false],
-    note: 'Turkey hens leading lines of fluffy chicks between the saplings, the young man laughing as they weave around his feet (one peeps out between them), the littlest chick hurrying to catch up, and the roost behind with a hen dozing on top.' },
+  { text: 'By the end of spring, fluffy chicks were following their mothers everywhere.', theme: 'spring', margin: 'k10', art: pFollowN10, vig: vFollowN10,
+    taps: { followN10: tapFollowN10 }, robin: [746, 238, .85, true],
+    note: 'The young man in the clearing, with six fluffy chicks in a line behind him, the littlest last, his tuft poking through the bit of shell on his head. Behind them one hen leads her own chicks, and another wonders where hers have gone. Tap, and he walks away round the clearing with all of them after him; he stops and they bump into each other; he tiptoes back, they follow; he looks round, and they all look innocent. Beside it, why chicks follow: they keep close to the first big thing they see moving, a mother hen or even a pair of boots.' },
   { kind: 'chapter', title: 'Summer', theme: 'summer', margin: 'kSu', art: sceneSummer3, robin: [280, 544, 1, false],
     taps: { sun: tapSun, leap: tapLeap, dragonfly: tapDragonfly, brood: tapBrood },
     note: 'The sawmill in high summer: a dragonfly, a hot sun, and the river just starting to look green.' },
