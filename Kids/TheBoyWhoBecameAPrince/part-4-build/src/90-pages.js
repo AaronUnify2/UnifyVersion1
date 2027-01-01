@@ -114,20 +114,20 @@ const PAGES = [
     taps: { sign419: tapSign419, peer419: tapPeer419, log419: tapLog419, boots419: tapBoots419 },
     note: 'A handsome old manor half buried in logs, its garden trampled, its flagpole empty and a crooked KEEP OUT sign on the gate; Boots on the path, tail high; and through a window, muddy boots on a polished table and a crooked portrait.' },
   // page 17
-  { text: 'The hall was full of muddy footprints, each one as big as a bathtub. “Somebody,” said Boots, “should wipe his feet.”', theme: 'manor', margin: 'h17', art: pHall4, vig: vHall4, robin: ROBIN_Hall4,
-    taps: TAPS_Hall4,
+  { text: 'The hall was full of muddy footprints, each one as big as a bathtub. “Somebody,” said Boots, “should wipe his feet.”', theme: 'manor', margin: 'h17', art: pHall4, vig: vigQ4N17, robin: ROBIN_Hall4,
+    taps: Object.assign({ mudQ4N17: tapMudQ4N17 }, TAPS_Hall4),
     note: NOTE_Hall4 },
   // page 18
-  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'h18', art: p4Page20, vig: dv4CoinRing, robin: [1000, 208, 1, true],
-    taps: { clink420: tapClink420, twirl420: tapTwirl420, candle420: tapCandle420, ears420: tapEars420 },
-    note: 'The long room, seen over Boots’s shoulder: the sneaky seller at the far end of a long table behind walls of coins, one candle lit, and rain at the window.' },
+  { text: 'Boots marched straight in, and there sat the foreman, counting his coins: the very same sneaky seller from the market!', theme: 'manor', margin: 'h18', art: pageQ4N18, vig: dv4CoinRing, robin: [1000, 208, 1, true],
+    taps: { clink420: tapCountQ4N18, twirl420: tapTwirlQ4N18, candle420: tapCandle420, ears420: tapEars420 },
+    note: 'The long room, seen over Boots’s shoulder: the sneaky seller at the far end of a long table behind walls of coins, one candle lit, and rain at the window. Tap the table and he counts with us: each tap is one more gold coin on the pile in front of him, clink, and the number comes up big, 1 to 10. At seven two enormous grey ears spring out from under his hat; he pushes one in, the other grows, he pushes that in too, looks left and right, and carries on. After ten the pile slides away behind the others and he starts again. Tap his head and he twirls his moustache; tap the candle and it gutters; tap Boots and his ears go up. Beside it, a coin of real silver rings when it is dropped on stone and a fake one thuds, with the fake cut in half to show why.' },
   // page 19
-  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'h19', art: p4Page21, vig: dv4LookBigger, cls: 'pre421', onShow: start421, robin: [1076, 332, 1, true],
-    taps: { roar421: tapRoar421, feet421: tapFeet421, beam421: tapBeam421, jump421: tapJump421, huh421: tapHuh421 },
-    note: 'From Boots’s height, looking up: the foreman swollen into a huge, lumpy ogre, his coat bursting at the seams and his hat perched on top like a thimble; Boots looking up, unimpressed.' },
+  { text: 'But when he stood up, he grew, and grew, and grew… for the foreman was really an ogre!', theme: 'manor', margin: 'h19', art: pageQ4N19, vig: vigQ4N19, cls: 'pre421', onShow: startQ4N19, robin: [1076, 332, 1, true],
+    taps: { roar421: tapAgainQ4N19, feet421: tapAgainQ4N19, beam421: tapBeam421, jump421: tapJump421, huh421: tapRoarQ4N19, puff0Q4N19: tapPuffQ4N19(0), puff1Q4N19: tapPuffQ4N19(1), puff2Q4N19: tapPuffQ4N19(2) },
+    note: 'From Boots’s height, looking up. The page opens on the sneaky seller on his feet, who grows in three jumps, each in a puff of smoke, his coat ripping and a button pinging away over the floor, into a huge, lumpy ogre with his hand against the ceiling and his hat perched on top like a thimble. Boots, hands on hips, is unimpressed. Tap the ogre and, pffft, he goes down like a balloon to the seller again and grows all over again; tap Boots and the ogre roars so hard that his shirt button flies off, and Boots, yawning, bats it back; tap the beam and it creaks; tap the coins and they jump. Beside it, a cat, a toad and an owl as they usually are, and below each the same animal made big to scare off an enemy; tap one and it puffs up where it stands, and settles.' },
   // page 20
-  { text: 'So that was who ate the plates! That was who left the footprint! And that rumble in the night was never thunder at all.', theme: 'manor', margin: 'h20', art: pClue4, vig: vClue4, robin: ROBIN_Clue4,
-    taps: TAPS_Clue4,
+  { text: 'So that was who ate the plates! That was who left the footprint! And that rumble in the night was never thunder at all.', theme: 'manor', margin: 'h20', art: pageQ4N20, vig: vClue4, robin: ROBIN_Clue4,
+    taps: TAPS_Q4N20,
     note: NOTE_Clue4 },
   // page 21
   { text: '“Where is the lord of this house?” asked Boots. The ogre laughed. “He was clever, but he wasn’t strong. One roar, and away he ran!”', theme: 'manor', margin: 'h21', art: p4Page22, vig: dv4CleverBalance, robin: [1040, 100, 1, true],
