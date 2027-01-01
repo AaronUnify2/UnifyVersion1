@@ -150,13 +150,13 @@ const PAGES = [
     taps: { shrug426: tapShrug426, roll426: tapRoll426, wait426: tapWait426 },
     note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
   // page 28
-  { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Is that really true?”', theme: 'manor', margin: 'h28', art: p4Page27, vig: p4Vig27, robin: [1130, 206, 1, true],
-    taps: { puff427: tapPuff427, polite427: tapPolite427, tip427: tapTip427 },
-    note: 'Boots sitting politely, his tail curled round his boots, and the enormous ogre puffing out his chest.' },
-  // page 29 (stand-in picture, from old page 30)
-  { text: 'POOF! The ogre was a teapot. POOF! He was a giraffe. “Not bad,” said Boots. “But a lion would be much too hard for you.”', theme: 'manor', margin: 'h29', art: p4Page27, vig: () => vigSketch('How Tall Is a Giraffe?', 4129), robin: [1130, 206, 1, true],
-    taps: { puff427: tapPuff427, polite427: tapPolite427, tip427: tapTip427 },
-    note: 'Boots sitting politely, his tail curled round his boots, and the enormous ogre puffing out his chest.' },
+  { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Is that really true?”', theme: 'manor', margin: 'h28', art: pN28, vig: p4Vig27, robin: [1130, 206, 1, true],
+    taps: TAPS_N28,
+    note: NOTE_N28 },
+  // page 29
+  { text: 'POOF! The ogre was a teapot. POOF! He was a giraffe. “Not bad,” said Boots. “But a lion would be much too hard for you.”', theme: 'manor', margin: 'h29', art: pN29, vig: vN29, onShow: startN29, robin: [1130, 206, 1, true],
+    taps: TAPS_N29,
+    note: NOTE_N29 },
   // page 30
   { text: 'ROAR! In a puff of smoke, the ogre became an enormous lion, and Boots shot straight up the curtains.', shout: 'ROAR!', theme: 'manor', margin: 'h30', art: p4Page28, vig: p4Vig28, cls: 'pre428', onShow: start428, robin: [1130, 206, 1, true],
     taps: { roar428: tapRoar428, sway428: tapSway428, smoke428: tapSmoke428, coat428: tapCoat428 },

@@ -88,7 +88,7 @@ function p4Vig27() {
   s += g(`translate(222,${gy}) scale(${k})`, fineLines(lion({ mouth: 'smile', eyes: 'aside', look: 1 }), 1.05));
   s += g(`translate(478,${gy}) scale(${f(one / 62)})`, fineLines(bootsCat('walk'), 1.1));
   s += note(300, 356, 'one lion weighs as much as forty cats:', 25, 'middle');
-  for (let i = 0; i < 40; i++) s += tinyCat4(102 + (i % 10) * 44, 384 + Math.floor(i / 10) * 27, 11.5);
+  for (let i = 0; i < 40; i++) s += tinyCat4(102 + (i % 10) * 44, 383 + Math.floor(i / 10) * 28, 10.4);
   return s;
 }
 
