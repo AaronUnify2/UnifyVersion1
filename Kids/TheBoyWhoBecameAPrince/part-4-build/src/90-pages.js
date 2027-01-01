@@ -92,13 +92,17 @@ const PAGES = [
     taps: { line415: tapLine415, dig415: tapDig415, drop415: tapDrop415 },
     note: 'Down at ground level: the prince’s stick scratching one level line right across the picture, the farmer’s family gathered behind it with their spades, and the cloud overhead.' },
   // page 14
-  { text: 'When the next rain came, the swales caught the water, and it soaked slowly into the ground instead of washing the field away.', theme: 'river', margin: 'r14', art: p4Page16, vig: p4Vig16, robin: [1136, 470, 1, true],
-    taps: { pour416: tapPour416, ribbon416: tapRibbon416, jig416: tapJig416, palm416: tapPalm416 },
-    note: 'From high up, in the rain: the swales lying across the hill like long silver ribbons, and the farmer’s family dancing.' },
+  { text: 'When the next rain came, the swales caught the water, and it soaked slowly into the ground instead of washing the field away.', theme: 'river', margin: 'r14', art: pageN14, vig: vigN14, robin: [46, 562, 1.1, false],
+    taps: { rainN14: tapRainN14, budgeN14: tapBudgeN14, hillsN14: tapHillsN14 },
+    note: 'The ditches are dug and quite empty, and the first drops are falling. Nobody knows yet whether it will work: the farmer’s family, the prince, the princess and the king are all squashed under one tiny frilly parasol, looking anxiously up at the mountain. Tap the cloud, the mountain or the ditches: the rain pours, “whoosh!”, the water rushes down the bare mountain, the first swale catches it, fills, and tips over gently into the second, and the second into the third. The very last drop wobbles on the edge of the last bank, “will it…?”, and stays. “IT WORKED!” The parasol flies up and everybody dances in the rain, while the water soaks away, the earth goes dark, and a green shoot pops up; then the ditches are empty again, and every rain brings up one more shoot. Tap the people: “budge up!” Beside it, the same hill twice in the same rain: without swales the seeds are washed away, with swales the water soaks in; tap it and it rains on both.' },
   // page 15
-  { text: 'Along the banks they planted bushes, so the roots would hold the soil. “This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'clear', margin: 'r15', art: p4Page17, vig: dv4UnderBank, robin: [850, 232, 1.05, true],
-    taps: { bush417: tapBush417, nod417: tapNod417, peek417: tapPeek417 },
-    note: 'After the rain, everything shining: the family planting bushes along the banks, the king nodding in the carriage, and the princess looking at the prince, not at the field.' },
+  { text: 'Along the banks they planted bushes, so the roots would hold the soil, and the king nodded slowly to himself.', theme: 'clear', margin: 'r15', art: pageN15, vig: dv4UnderBank, robin: [1132, 563, 1.05, true],
+    taps: { plantN15: tapPlantN15, kingN15: tapKingN15 },
+    note: 'After the rain, with a rainbow. Close to us, the prince and the princess stand in the last ditch with one bush held between them, over its hole; behind them the bank runs away round the field, a row of holes all ready, with the farmer’s family at work, and the king watches beside the carriage, a hand at his beard. Tap the bank or the two of them: pop, pop, pop, the bushes spring up one by one, from far away to near; then the last one goes in, “pat, pat”, and neither of them lets go of it. She goes pink, a heart floats up, and the king looks at us and nods. The bushes stay in; tap again and they are all planted again. Tap the king: he strokes his beard and nods, “hmmm… yes.” Beside it, under the bank: a bush’s net of fine roots holding the soil together.' },
+  // page 15b
+  { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'r15b', art: pageN15b, vig: dv4Blush, robin: [416, 62, 1, false],
+    taps: { bumpN15b: tapBumpN15b, lampN15b: tapLampN15b },
+    note: 'Inside the carriage as it rolls on, full of evening light: the king telling the princess behind his hand, the princess a little pink, and the prince by himself on the other seat, gazing out of the window, who hasn’t heard a word. Tap anywhere: “BUMP!” All three fly up in the air, crown and all, and come down, plop, plop, plop, in different seats, with the princess next to the prince. She goes very pink and a heart floats up. The next bump puts them all back. Tap the lamp and it swings. Beside it, why cheeks go pink: the tiny blood tubes near the skin open wide.' },
 
   /* ---- the ogre’s house: that same afternoon ---- */
   // page 16
