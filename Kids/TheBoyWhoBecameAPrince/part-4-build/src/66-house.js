@@ -146,11 +146,11 @@ function p4EndScene() {
   s += rct(232, -10, 50, 662, MANOR.trim, 3) + rct(224, 40, 66, 22, MANOR.trim, 3) + rct(222, 628, 70, 24, MANOR.trim, 3) + pth('M246 62 V628 M266 62 V628', 'none', 2, MANOR.shade);
   s += manorIvy(4321, [[214, 650], [222, 540], [206, 430], [220, 320], [208, 230]], 30);
   // a lantern by the door
-  s += pth('M282 214 L330 214 L330 226', 'none', 6) + circ(330, 262, 70, 'url(#glowWarm)', 0, 'none') + g('translate(330,226) scale(1.5)', lantern());
+  s += pth('M282 112 L330 112 L330 124', 'none', 6) + circ(330, 160, 70, 'url(#glowWarm)', 0, 'none') + g('translate(330,124) scale(1.5)', lantern());
   // the doorstep
   for (const [w, y, h] of [[620, 722, 60], [548, 686, 40], [476, 650, 40]]) s += rct(-10, y, w, h, '#cfc3a6', 3) + rct(-10, y, w, 11, '#e6dcc2', 2.4);
-  // Boots, watching the road
-  s += ell(388, 652, 92, 8, 'rgba(40,25,15,.3)', 0, 'none') + `<g data-tap="purrE4" data-px="390" data-py="390">${rct(300, 410, 190, 246, 'transparent', 0, 'none')}<g class="purrE4">${g('translate(386,640) scale(1.86)', fineLines(bootsSitSide4('smug', 'closed'), .8))}</g></g>`;
+  // Boots, watching the road, with his plan rolled up in his boot
+  s += bootsPlanN36();
   return s;
 }
 function tapCoachE4(c) {

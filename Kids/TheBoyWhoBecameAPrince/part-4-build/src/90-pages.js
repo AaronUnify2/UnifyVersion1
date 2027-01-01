@@ -174,19 +174,19 @@ const PAGES = [
     taps: TAPS_N31,
     note: 'Boots hanging by one paw near the top of the curtain, looking at his claws, and the lion, close to, very offended. Tap Boots or the curtain and he slides all the way down, riiiip, a strip of curtain curling away above him, lands, dusts himself off and looks at his claws, while the lion’s face follows him down; then the curtain mends, zip, and takes him back up. Tap the lion: “Tiny?!” He counts on his claws and scratches his mane. Beside it, a mouse next to a cat’s paw, and the two hundred mice it takes to weigh as much as one cat.' },
   // page 32
-  { text: 'POOF! There stood a mouse as big as a cow. “Smaller,” said Boots. POOF! A mouse as big as a pumpkin. “Smaller,” yawned Boots.', theme: 'manor', margin: 'h32', art: pSmaller4, vig: vSmaller4, robin: ROBIN_Smaller4,
-    taps: TAPS_Smaller4,
-    note: NOTE_Smaller4 },
+  { text: 'POOF! There stood a mouse as big as a cow. “Smaller,” said Boots. POOF! A mouse as big as a pumpkin. “Smaller,” yawned Boots.', theme: 'manor', margin: 'h32', art: pSmaller4, vig: vFoldN32, robin: ROBIN_Smaller4,
+    taps: { ...TAPS_Smaller4, foldN32: tapFoldN32 },
+    note: NOTE_N32 },
   // page 33
-  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'h33', art: p4Page30, vig: dv4RoarSqueak, cls: 'pre430', onShow: start430, robin: [1110, 394, 1, true],
-    taps: { bow430: tapBow430, eyes430: tapEyes430, twitch430: tapTwitch430 },
-    note: 'A little grey mouse with a thin moustache in the middle of a great empty floor, very pleased with itself, and Boots’s eyes going wide.' },
+  { text: '“Easy!” squeaked the ogre, and there on the floor sat a tiny mouse…', theme: 'manor', margin: 'h33', art: p4PageN33, vig: vRoarN33, cls: 'preN33', onShow: startN33, robin: [1110, 394, 1, true],
+    taps: { trickN33: tapTrickN33, lionN33: tapLionN33, catN33: tapCatN33, mouseN33: tapMouseN33, allN33: tapAllN33 },
+    note: 'The middle of a great empty floor, and in a patch of sun a little grey mouse with a thin moustache, paws on hips. Right behind him, filling the top of the picture, is Boots, chin on the floor and bottom in the air, all ready to pounce, with the mouse in both his eyes. Every tap, the mouse shows off one more trick: a grand bow, his muscles, a walk on his front paws, and a great big roar that comes out as a squeak. Each time Boots’s eyes get bigger and his bottom wiggles more; after the last trick he freezes, one drop falls, and he covers his mouth politely and is a good cat again. Beside it, a lion, a cat and a mouse, each with the shape of its sound and a bell: big animals make low sounds and small ones high; tap one and its wave goes by, slow for the lion and very fast for the mouse, or tap the sheet to hear all three.' },
   // page 34
-  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'h34', art: p4Page31, vig: dv4CatTongue, robin: [1120, 206, 1, true],
-    taps: { lick431: tapLick431, hat431: tapHat431, dust431: tapDust431 },
-    note: 'The long room again, empty and golden: Boots sitting on the ogre’s coat and hat, licking his paw.' },
+  { text: '…and GULP! That was the end of the ogre.', shout: 'GULP!', theme: 'manor', margin: 'h34', art: p4PageN34, vig: dv4CatTongue, cls: 'preN34', onShow: startN34, robin: [1120, 206, 1, true],
+    taps: { gulpN34: tapGulpN34, coatN34: tapCoatN34, lick431: hicN34, hat431: hicN34, dust431: tapDust431 },
+    note: 'The long room again, empty and golden: Boots, with a very round tummy, sitting on the ogre’s big coat and licking a paw, and the hat on the floor beside it. On the screen the page opens just before: the mouse bowing on top of the coat, and Boots behind it, wiggling. Tap (or wait five seconds): wiggle, wiggle, LEAP! They both go down behind the coat, and the coat jumps about, with a tail here and two boots there, and the hat flies off the top of the picture. GULP! It is very quiet. Then Boots strolls out as the evening turns gold, licks a paw, pats his tummy and sits down, and the hat comes down, plop. HIC! Out comes one tiny squeak in a bubble, and for a moment Boots has a thin curly moustache. Tap Boots or the hat for the hiccup, the coat to see it all again, or the sunbeam. Beside it, a cat’s tongue close up: it is covered in tiny hooks and works like a comb.' },
   { kind: 'end', theme: 'twilight', margin: 'hEnd', art: p4EndScene, vig: dv4RedSky, robin: [691, 448, .9, false],
-    taps: { coachE4: tapCoachE4, sailsE4: tapSailsE4, purrE4: tapPurrE4 },
-    note: 'Boots settled on the doorstep in the golden evening, the KEEP OUT sign gone, and the carriage’s lamps a speck far down the road.' }
+    taps: { coachE4: tapCoachE4, sailsE4: tapSailsE4, planN36: tapPlanN36 },
+    note: 'Boots settled on the doorstep in the golden evening, his plan rolled up in his boot, the KEEP OUT sign gone, and the carriage’s lamps a speck far down the road. Tap Boots: he gets up, unrolls the plan from Part Two over his head, and with the pencil in his tail he draws a little house on it, scritch, and ticks it. Then he looks at the last picture, the crown, and down the road at the coach… not yet, and he rolls it up again. Tap the coach or the windmill too. Beside it, why the sky is red at sunset: the light comes a long way through the air, and only the red gets through.' }
 ];
 PAGES.forEach((p, i) => p.n = i);
