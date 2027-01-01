@@ -53,11 +53,11 @@ const tnAClang = (x, y, r = 12, from = 0, to = 360, n = 7) => pth(Array.from({ l
 // The robin in the corner (it has no crown: the crowned one hides in the big
 // pictures). It looks to the right, its feet on (x, y), and is 44 tall when
 // k = 1. flip: it looks to the left. o.wing: 'up' (flying), 'out' (waving),
-// 'down' (how it usually is); o.eye: 'open', 'shut', 'glad', 'sad';
+// 'down' (how it usually is); o.eye: 'open', 'shut', 'glad', 'sad' (cast down);
 // o.legs: false to leave them out; o.beak: 'open'; o.low: its head hangs.
 function tnARobin(x, y, k = 1, flip = false, o = {}) {
   const B = '#8f6440', R = '#e2602c', wing = o.wing || 'down', low = o.low ? g : (t, s) => s;
-  const eye = { open: () => circ(11, -35, 2.7, INK, 0, 'none') + circ(12, -36, .9, '#fff', 0, 'none'), shut: () => pth('M8 -35 q3 2.600 6 0', 'none', 2), glad: () => pth('M8 -33.500 q3 -4.500 6 0', 'none', 2.2), sad: () => circ(11, -33.5, 2.5, INK, 0, 'none') + pth('M5.500 -35.500 L13 -41', 'none', 2.2) }[o.eye || 'open']();
+  const eye = { open: () => circ(11, -35, 2.7, INK, 0, 'none') + circ(12, -36, .9, '#fff', 0, 'none'), shut: () => pth('M8 -35 q3 2.600 6 0', 'none', 2), glad: () => pth('M8 -33.500 q3 -4.500 6 0', 'none', 2.2), sad: () => pth('M6.500 -33.500 q4 4 8.500 .5', 'none', 2.3) }[o.eye || 'open']();
   return g(`translate(${f(x)},${f(y)}) scale(${f(flip ? -k : k)},${f(k)})`,
     (o.legs === false ? '' : tnALegs(0)) + pth('M-10 -20 L-31 -27 L-31 -16 L-10 -9Z', '#6e4a30', 2.2) +
     low('rotate(16 0 -12)', pth('M-15 -13 C-19 -29 -8 -45 7 -45 C19 -45 23 -35 19 -25 C21 -12 12 -4 2 -4 C-7 -4 -13 -7 -15 -13Z', B, 2.5) +
@@ -264,8 +264,8 @@ Object.assign(CORNER_LIFE, {
   tin10: { h: 108, says: ['Bonk!', 'My nose!', 'Strong wall!'], draw: () => {
     const face = o => cbHHead(4, -75, 20, o);
     // laid like bricks: two small tins, then one wide one on top of both
-    const wall = [0, 1, 2, 3, 4].map(i => i % 2 ? tnADome(32, 4 - i * 14, 46, { d: 13, e: 2.5 }) : tnADome(20.500, 4 - i * 14, 23, { d: 13, e: 2.5 }) + tnADome(43.500, 4 - i * 14, 23, { d: 13, e: 2.5 })).join('') + tnADome(46, -66, 17, { d: 11 });
-    return tnABeat(470, 260, 2, { x: 3 }, wall) + tnAGo(470, 620, { y: -19, r: 30, p: [18, -72] }, tnADome(18, -66, 17, { d: 11 })) +
+    const wall = [0, 1, 2, 3, 4].map(i => i % 2 ? tnADome(32, 4 - i * 14, 46, { d: 13, e: 2.5 }) : tnADome(20.500, 4 - i * 14, 23, { d: 13, e: 2.5 }) + tnADome(43.500, 4 - i * 14, 23, { d: 13, e: 2.5 })).join('') + tnADome(46, -66, 18, { d: 11, e: 3 });
+    return tnABeat(470, 260, 2, { x: 3 }, wall) + tnAGo(470, 620, { y: -19, r: 30, p: [18, -72] }, tnADome(18, -66, 18, { d: 11, e: 3 })) +
       tnAWhen(470, 260, tnAClang(8, -76, 19, 200, 300, 4)) +
       g('translate(-36,0)', rdDo('tnABonk10', tnASide(tnATurns(face({ eyes: 'closed', tilt: -9 }), [470, tnABeat(470, 200, 1, { kx: .8, p: [22, -75] }, face({ eyes: 'tight', ears: [-30, 30], talk: .35 }))], [700, face({ eyes: 'tight', ears: [-30, 30], over: circ(4, -73, 5, '#e2574c', 1.7) })], [1180, face({ look: [0, .6], over: circ(4, -73, 4.4, '#e2574c', 1.7) })], [1720]),
         { tail: 'M-12 -30 C-22 -32 -28 -22 -24 -8', near: tnABeat(40, 440, 2, { r: -22, p: [-8, -32] }, rdLeg([-8, -32], [-12, -26], [-17, -6])), far: tnABeat(40, 440, 2, { r: 20, p: [4, -32] }, rdLeg([4, -32], [12, -30], [14, -9, -16])) }) +
