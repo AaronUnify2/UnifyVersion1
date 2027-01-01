@@ -176,6 +176,23 @@ Object.assign(CORNER_LIFE, {
       rdDo('cbH26Sly', face({ look: [-1, -.1], tilt: -6 })) + rdDo('cbH26Work', face({ look: [1, .8], tilt: 9 })) + rdDo('cbH26Joy', face({ eyes: 'bright', talk: .55, tilt: 8 })) +
       rdAt(2, -40, 'cbH26Pat', rdArm([0, -41], [14, -36], [20, -17]))); } },
 
+  // page 26b: the very last pie. Nobody looking? Tap: he lifts the lid. Empty. One crumb, and a burp
+  h26b: { h: 106, says: ['Burp.', 'One crumb.', 'All gone!'], draw: () => {
+    const face = o => cbHHead(-22, -72, 20, o);
+    // the lid's own rim is a row of crimps; it is hinged at its right-hand end (51,-25)
+    let crimp = 'M-4 -25'; for (let i = 0; i < 7; i++) crimp += ' q4 8 7.86 0';
+    const lid = ell(23.5, -25, 27, 6, '#c5822f', 2.3) + pth('M-2 -26 C0 -56 47 -56 49 -26 Q23.5 -18 -2 -26Z', '#dca04a', 2.5) + pth(crimp + ' Q23.5 -36 -4 -25Z', '#c5822f', 2.2) +
+      pth('M12 -41 l4 7 M23.5 -44 l0 8 M35 -41 l-4 7', 'none', 2.6, '#7d4a1a') + pth('M4 -36 Q8 -44 15 -46', 'none', 2.4, 'rgba(255,240,200,.8)');
+    return rdTail('M-38 -28 C-58 -26 -66 -44 -56 -56') + rdLeg([-16, -32], [-13, -26], [-15, -6]) + catTorso([-26, -34], [-22, -56], 14, 12, 1) + rdLeg([-31, -32], [-35, -26], [-37, -6]) +
+      rdDo('cbH26bSteam', pth('M14 -56 q-6 -6 0 -12 t0 -12 M32 -57 q-6 -6 0 -12 t0 -10', 'none', 2.8, '#93a3aa')) +
+      ell(23.5, -23, 25, 6.5, '#4a2f1c', 2.4) + ell(27, -20.5, 4, 2.6, '#dca04a', 1.5) +
+      pth('M-2 -23 L6 1 L41 1 L49 -23 C45 -14 2 -14 -2 -23Z', '#9aa3aa', 2.5) + pth('M6 -12 L10 -3', 'none', 2.6, '#d5dbe0') +
+      rdAt(51, -25, 'cbH26bLid', lid) +
+      rdAt(-22, -54, 'cbH26bNod', rdDo('cbH26bHope', face({ look: [1, .8], tilt: 6 })) + rdDo('cbH26bWest', face({ look: [-1, 0], tilt: -5 })) + rdDo('cbH26bEast', face({ look: [1, -.2], tilt: 5 })) + rdDo('cbH26bPeer', face({ look: [1, .9], tilt: 12 })) + rdDo('cbH26bFlat', face({ eyes: 'smug', mouth: pth('M-27 -61 L-17 -61', 'none', 2.2) }))) +
+      rdDo('cbH26bClasp', rdArm([-31, -52], [-38, -36], [-19, -41]) + rdArm([-13, -52], [-3, -38], [-13, -43])) +
+      rdDo('cbH26bReach', rdAt(-14, -51, 'cbH26bArm', rdArm([-14, -51], [0, -50], [15, -62])) + rdArm([-31, -52], [-44, -42], [-34, -33])) +
+      g('translate(17,-30)', rdDo('cbH26bBurp', rdPuff(0, 0, 1.1))); } },
+
   // page 27: the ogre only shrugs. So does he. Tap: so hard that he leaves his boots behind
   h27: { h: 126, says: ['Shruuug!', 'Who knows?', 'Oops!'], draw: () => {
     const palm = (x, y) => circ(x, y, 6.6, CAT.white, 2) + ell(x, y + 1.2, 2.8, 2.2, CAT.pink, 0, 'none') + [-3, 0, 3].map(d => circ(x + d, y - 2.6 - (d ? 0 : 1), 1.2, CAT.pink, 0, 'none')).join('');
