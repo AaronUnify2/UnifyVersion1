@@ -167,7 +167,7 @@ function mudLumpN4(seed, r = 16) {
 }
 
 /* ---------- the page ---------- */
-const AT_N4 = { prince: [566, 770, 2.3], farmer: [962, 772, 2.56], king: [742, 742, 1.62], tall: [190, 1060, 1.9], short: [386, 934, 1.9] };
+const AT_N4 = { prince: [556, 770, 2.12], farmer: [962, 772, 2.56], king: [742, 748, 2.12], tall: [190, 1060, 1.9], short: [386, 934, 1.9] };
 // Page 4: “The robbers had once tipped the prince into the mud. ‘I forgive you
 // for the mud,’ he told them. ‘But only the farmer can forgive you for the
 // turnips.’” Low down among the turnips the two robbers look up at the prince in
@@ -187,14 +187,14 @@ function pageN4() {
   s += pth('M-10 690 C300 678 800 694 1210 682 L1210 810 L-10 810Z', FARM_LOOK.autumn.ground, 2.4, FARM_LOOK.autumn.edge);
   s += pth('M-10 734 C300 722 800 740 1210 726 L1210 810 L-10 810Z', '#7a5030', 2.4, '#4f331c') + pth('M660 766 q30 -6 60 0 M1050 776 q30 -6 60 0', 'none', 2.6, '#a87a4a');
   const put = ([x, y, k], thin, inner) => g(`translate(${x},${y}) scale(${k})`, fineLines(inner, thin));
-  s += ell(742, 744, 130, 12, 'rgba(44,30,70,.2)', 0, 'none') + `<g data-tap="askN4" data-hint="no">${put(AT_N4.king, .82, kingN4())}</g>`;
+  s += ell(742, 750, 166, 13, 'rgba(44,30,70,.2)', 0, 'none') + `<g data-tap="askN4" data-hint="no">${put(AT_N4.king, .82, kingN4())}</g>`;
   // his turnips: a basket of them beside him
   s += ell(1128, 764, 84, 10, 'rgba(44,30,70,.24)', 0, 'none');
   for (const [x, y, a, k] of [[1100, 678, -38, 1.3], [1158, 680, 34, 1.3], [1128, 662, -4, 1.36]]) s += g(`translate(${x},${y}) rotate(${a}) scale(${k})`, fineLines(turnip(), .8));
   s += g('translate(1128,694) scale(.78,-1.24)', bushel4().replace('fill="url(#crossHatch)"', 'fill="none"'));
   s += ell(fx, fy + 2, 150, 15, 'rgba(44,30,70,.26)', 0, 'none');
   s += `<g data-tap="askN4" data-px="930" data-py="130"><g class="farmN4">${put(AT_N4.farmer, .6, farmerN4())}</g></g>`;
-  s += ell(566, 774, 150, 13, 'rgba(44,30,70,.24)', 0, 'none');
+  s += ell(556, 774, 140, 13, 'rgba(44,30,70,.24)', 0, 'none');
   s += `<g data-tap="askN4" data-hint="no"><g class="princeN4">${put(AT_N4.prince, .64, princeN4())}</g></g>`;
   s += `<g data-tap="splatN4" data-px="186" data-py="60">${splatMemoryN4()}</g>`;
   s += `<g data-tap="jawN4" data-px="280" data-py="470"><g class="duckN4">${put(AT_N4.tall, .68, robberN4(TALL_JAW, 't'))}${put(AT_N4.short, .68, robberN4(SHORT_JAW, 's'))}</g></g>`;
@@ -238,7 +238,7 @@ function beginN4(c) {
 function tapAskN4(c) {
   if (!beginN4(c)) return;
   const q = sel => c.pg.querySelector(sel);
-  lookN4(c, 'p', 1); c.pop(560, 196, 'Ask him!', 46);
+  lookN4(c, 'p', 1); c.pop(520, 232, 'Ask him!', 46);
   c.later(() => lookN4(c, 's', 2), 420);
   c.later(() => lookN4(c, 't', 2), 620);
   c.later(() => lookN4(c, 'k', 1), 820);
@@ -269,7 +269,7 @@ function tapSplatN4(c) {
     c.once(q('.splatN4'), 'bigN4', 1300);
     c.once(q('.ringN4'), 'shakeN4', 500);
     c.once(q('.boomN4'), 'burstN4', 750);
-    c.pop(530, 130, 'SPLAT!', 100);
+    c.pop(490, 130, 'SPLAT!', 92);
     [[700, 90, 300], [470, 640, 180], [40, 560, 120], [330, 60, 90], [640, 690, 260]].forEach(([x, y, h], i) => {
       const el = q(`.lump${i + 2}N4`);
       throwN4(c, el, [px, py, .6, 0], [x, y, 1.1, 400], h, 700, () => el.classList.add('offN4'));
@@ -279,14 +279,14 @@ function tapSplatN4(c) {
       q('.lump1N4').classList.add('offN4');
       lookN4(c, 'p', 2);
       c.once(q('.calmN4'), 'dripsN4', 1300);
-      c.pop(620, 196, 'plip!', 46);
+      c.pop(570, 216, 'plip!', 46);
     });
   });
-  c.later(() => { showN4(c.pg, ['calmN4', 'wipeN4'], 'wipeN4'); c.once(q('.wipeN4'), 'rubbingN4', 800); c.pop(440, 220, 'wipe, wipe', 34); }, 2850);
+  c.later(() => { showN4(c.pg, ['calmN4', 'wipeN4'], 'wipeN4'); c.once(q('.wipeN4'), 'rubbingN4', 800); c.pop(402, 318, 'wipe, wipe', 34); }, 2850);
   c.later(() => {
     showN4(c.pg, ['calmN4', 'wipeN4'], 'calmN4'); lookN4(c, 'p', 3);
     c.once(q('.princeN4'), 'laughN4', 1500);
-    c.pop(480, 120, 'ha ha ha!', 56);
+    c.pop(520, 190, 'ha ha ha!', 52);
     lookN4(c, 'k', 2);
   }, 3650);
   c.later(() => { lookN4(c, 't', 3); lookN4(c, 's', 3); c.pop(290, 440, 'hee hee?', 38); }, 4250);

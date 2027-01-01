@@ -277,11 +277,11 @@ function p4Page6N6() {
   s += pth('M-10 418 C300 408 800 414 1210 406 L1210 810 L-10 810Z', '#7a5030', 2.4, '#4f331c');
   s += turnipRow(478, .6, 661, [], -20, 1220) + turnipRow(540, .8, 662, [], -20, 1220) + turnipRow(614, 1.02, 663, [], -20, 1220);
   s += pth('M-10 650 C300 642 800 642 1210 646 L1210 810 L-10 810Z', '#84572f', 1.6, '#5a3a20') + pth('M210 776 q36 -6 72 0 M540 772 q40 -7 80 0 M860 776 q36 -6 72 0 M1120 760 q30 -6 60 0', 'none', 2.6, '#a87a4a');
-  for (const [x, y, w] of [[140, 686, 80], [350, 756, 118], [704, 758, 112], [806, 720, 176], [1034, 724, 110]]) s += ell(x - 10, y, w, 12, 'rgba(44,30,40,.28)', 0, 'none');
+  for (const [x, y, w] of [[140, 724, 100], [350, 756, 118], [704, 758, 112], [806, 720, 176], [1034, 724, 110]]) s += ell(x - 10, y, w, 12, 'rgba(44,30,40,.28)', 0, 'none');
   const fl = (t, k = .8) => fineLines(t, k);
   // the prince, to one side
   const glad = { eyes: 'closed', brows: 'normal', mouth: 'grin' };
-  s += `<g data-tap="princeN6" data-px="150" data-py="300" data-f="0">${g('translate(142,686) scale(1.52)', fl(actorN6(PRINCE, 1, [{ eyes: 'open', look: 1, brows: 'normal', mouth: 'smile' }, glad], { arms: { L: 'hip', R: 'ideaN6' }, held: { R: limb('M0 0 L2 -17', 5, PRINCE.skin) } }), .9))}</g>`;
+  s += `<g data-tap="princeN6" data-px="150" data-py="300" data-f="0">${g('translate(132,724) scale(1.88)', fl(actorN6(PRINCE, 1, [{ eyes: 'open', look: 1, brows: 'normal', mouth: 'smile' }, glad], { arms: { L: 'hip', R: 'ideaN6' }, held: { R: limb('M0 0 L2 -17', 5, PRINCE.skin) } }), .9))}</g>`;
   // the tall robber, his spade stuck in the ground, and the king
   const proud = { eyes: 'closed', brows: 'shock', mouth: 'smile' }, st = REST_N6;
   let law = g('translate(1160,556) scale(1.5)', fl(spade(200), .9)) + pth('M1122 726 C1120 706 1136 700 1148 702 C1164 702 1176 712 1184 726Z', '#8a5c34', 1.8, '#5a3a20');
@@ -347,7 +347,7 @@ function tapPrinceN6(c) {
   c.el.setAttribute('data-f', 1);
   clearTimeout(c.el.backN6);
   c.el.backN6 = setTimeout(() => c.el.setAttribute('data-f', 0), 1500);
-  c.pop(180, 300, 'good idea!', 32);
+  c.pop(140, 240, 'good idea!', 36);
 }
 // Up pops a hat, and another, and another… and then they all duck at once.
 // All but the one behind the little bush, who shuts his eyes instead.
