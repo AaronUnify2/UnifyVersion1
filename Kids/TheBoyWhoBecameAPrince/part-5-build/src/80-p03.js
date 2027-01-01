@@ -161,7 +161,7 @@ function tapTreeV3(c) {
   c.pop(330, 130, 'whoooosh', 64, 500);
   EMPTY_V3.forEach((e, i) => c.pop(POTS_V3[i][0], [552, 500, 552][i], 'tonk!', 46, e));
   c.pop(258, 728, 'bup?', 38, 3800); c.pop(160, 300, 'brrr…', 40, 3300);
-  c.pop(330, 150, 'spring!', 56, 5300);
+  c.pop(330, 150, 'summer!', 56, 5300);
 }
 // A fish jumps right over his line, and he gets wet.
 function tapFishV3(c) {
