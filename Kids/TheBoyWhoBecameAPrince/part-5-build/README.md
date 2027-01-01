@@ -8,7 +8,8 @@ tools are adapted from Part Four's (`part-4-build/`, on the `part-4` branch).
   in `part-5.html`, between `PART FIVE FILE` markers. `90-pages.js` is the
   page list, with the words exactly as in the Google Doc.
   The numbers in `80-p16.js` and the rest are the printed page numbers
-  (page 16 of 52). The older files, `30-` to `55-`, hold the pages that were
+  up to 48; `80-p48b.js` is page 49, and from `80-p49.js` on they are one later
+  (page 53 is `80-p52.js`). The older files, `30-` to `55-`, hold the pages that were
   kept from the first version, and the drawings the new pages share with
   them. Boots's own story with the empty pie tins, in the bottom corner of
   every page, is `24-corner-a.js` (cover to page 27) and `24-corner-b.js`

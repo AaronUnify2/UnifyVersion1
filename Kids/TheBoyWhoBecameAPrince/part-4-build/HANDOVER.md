@@ -1,5 +1,8 @@
 # Part Four, "The Road North": handover
 
+> **1 January 2027, later:** six new pages, the "but the king said" thread, so it has 43. See
+> that section of `../DIRECTION.md`, which also says how file names match printed pages.
+
 > **1 January 2027:** reworked after Aaron's read-through, and now 37 pages. Read "Part Four,
 > tied together" in `../DIRECTION.md` first: it has the story decisions and how the file names
 > match the printed pages. Almost every page now has its own `src/80-pNN.js` (and `.css`), and

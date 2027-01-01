@@ -330,6 +330,38 @@ numbers here are the ones printed in the book.
   working number: the same as the printed one up to 13; 13b is 14, 14 and 15
   are 15 and 16, 15b is 17, 17 to 26 are NN + 2, 26b is 29, and from 27 on printed = NN + 3.
 
+## "But the king said…" (1 January 2027)
+
+Aaron's own idea, and the thread that ties Part Four together. Part Four now has
+43 pages and Part Five 53.
+
+- **The refrain.** At each of the three troubles somebody says "but the king said
+  so", and the king says **"I never said that!"** You may steal if you're hungry
+  (3); sell a whole pile of boards for one silver coin (11); cut down all the
+  trees (15, where the prince and the princess say it with him). It is always a
+  whole **pile** for one coin: in Part Five a coin buys a whole sack of grain.
+- **The clue.** Each order is a notice with a picture on it, sealed with a **jam
+  tart**: crown and *pie*, where the king's real wax seal has crown and *book*
+  (Part Two, page 11; Part Three, page 41). Nobody mentions it until the king
+  lays the three side by side in the carriage (21): "Somebody is pretending to
+  be me." The drawings are in `part-4-build/src/78-orders.js`, and the same file
+  is `part-5-build/src/56-orders.js`.
+- **The ogre owns up (30, 31).** "Nobody does what an ogre says. But everybody
+  does what the king says." And nobody ever asked the king if he really said it.
+- **The payoff, in Part Five.** Boots tells the king (47). "If you ever hear that
+  the king said something silly, come and ask me if I really did" (49). That is
+  also why the young man owns up on 50 that he isn't a prince: he has just heard
+  about somebody pretending. And on 53, "this time, the king really did say so."
+- **What it teaches.** Even if "the king said", what is wrong still has to be put
+  right. People trust a good king's word, and a trick spends that trust. When
+  something sounds silly, go and ask the one who is meant to have said it.
+- File names keep the working numbers: 2b, 9b, 12b, 15c, 23b, 23c, and 48b in
+  Part Five. In Part Four, printed = working number up to 2; then 2b is 3, 3 to 9
+  are one later, 9b is 11, 10 to 12 are two later, 12b is 15, 13 is 16, 13b is 17,
+  14 and 15 are 18 and 19, 15b is 20, 15c is 21, 16 to 23 are six later, 23b is
+  30, 23c is 31, 24 to 26 are eight later, 26b is 35, and 27 to 34 are nine later.
+- The page numbers in the sections above are the ones from before this.
+
 ## 5. Real farm jobs, in old-world versions
 
 Aaron gave us real farm jobs as a source of ideas. The source is private
