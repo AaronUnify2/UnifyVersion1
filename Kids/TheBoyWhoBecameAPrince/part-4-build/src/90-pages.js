@@ -142,21 +142,21 @@ const PAGES = [
     taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
     note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
   // page 24 (stand-in picture, from old page 29)
-  { text: 'The ogre was hungry, so he ate a chair. Then he ate all the other chairs. “Where will you sit now?” asked Boots. The ogre hadn’t thought of that.', theme: 'manor', margin: 'h24', art: p4Page26, vig: () => vigSketch('What Is It Made From?', 4124), robin: [1160, 570, 1, true],
-    taps: { shrug426: tapShrug426, roll426: tapRoll426, wait426: tapWait426 },
-    note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
+  { text: 'The ogre was hungry, so he ate a chair. Then he ate all the other chairs. “Where will you sit now?” asked Boots. The ogre hadn’t thought of that.', theme: 'manor', margin: 'h24', art: p24_N24, vig: vMade_N24, robin: ROBIN_N24,
+    taps: { eatN24: tapEat_N24, askN24: tapAsk_N24, madeN24: tapMade_N24 },
+    note: NOTE_N24 },
   // page 25
-  { text: 'The clock had stopped, so the ogre thumped it. BOING! Now it was worse. So Boots looked inside, and moved one little cog. Tick, tock.', theme: 'manor', margin: 'h25', art: pClock4, vig: vClock4, robin: ROBIN_Clock4,
-    taps: TAPS_Clock4,
-    note: NOTE_Clock4 },
+  { text: 'The clock had stopped, so the ogre thumped it. BOING! Now it was worse. So Boots looked inside, and moved one little cog. Tick, tock.', theme: 'manor', margin: 'h25', art: pClock4, vig: vSwing_N25, robin: ROBIN_Clock4,
+    taps: Object.assign({ swingN25: tapSwing_N25 }, TAPS_Clock4),
+    note: NOTE_N25 },
   // page 26
-  { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'h26', art: p4Page25, vig: () => vigSketch('Plant It Now', 4126), robin: [402, 577, 1, true],
-    taps: { chop425: tapChop425, proud425: tapProud425, sill425: tapSill425 },
-    note: 'Over the ogre’s shoulder, out of the big window: the woodlot, nothing but stumps, and the axes working their way up the mountain.' },
+  { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'h26', art: p26_N26, vig: vPlant_N26, robin: [402, 577, 1, true],
+    taps: { fellN26: tapFell_N26, sill425: tapSill425, plantN26: tapPlant_N26 },
+    note: NOTE_N26 },
   // page 27
-  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'h27', art: p4Page26, vig: dv4SoilSlow, robin: [1160, 570, 1, true],
-    taps: { shrug426: tapShrug426, roll426: tapRoll426, wait426: tapWait426 },
-    note: 'The ogre shrugging among his heaps of coins, with the bare mountain and the muddy fields framed in the window behind him.' },
+  { text: '“And when all the trees are gone?” asked Boots. The ogre just shrugged.', theme: 'manor', margin: 'h27', art: p27_N27, vig: dv4SoilSlow, robin: [1134, 260, 1, true],
+    taps: { shrugN27: tapShrug_N27, coinsN27: tapCoins_N27, wellN27: tapWell_N27 },
+    note: NOTE_N27 },
   // page 28
   { text: 'Boots decided it was time to deal with this ogre. “I hear you can turn into anything you like,” he said. “Is that really true?”', theme: 'manor', margin: 'h28', art: pN28, vig: p4Vig27, robin: [1130, 206, 1, true],
     taps: TAPS_N28,
