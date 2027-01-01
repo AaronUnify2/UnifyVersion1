@@ -28,7 +28,7 @@ const PAGES = [
   // page 1
   { text: 'At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, and full of orders he had never given. Their lord must be missing.', theme: 'autumn', margin: 'tin1', art: p5Page1V1, vig: dv5Vig1, robin: [1104, 718, 1, true],
     taps: { rollV1: tapRollV1, hmmV1: tapHmmV1, clink1: tapClink1 },
-    note: 'The golden carriage in the low evening light, with its lamps lit. The sun is going down behind it, and its long shadow lies across the ploughed mud in front of the road, bending over every furrow and stump. At the front window the king looks out, quiet and a little worried, at stumps and muddy fields with the sunset in their puddles, and a broken fence. Far off, at the foot of the bare mountain, stands the old lord’s house, its windows dark and logs heaped against its walls, and its flagpole empty. Tap the coach: “giddy-up!” Off it rolls along the road, the horse trotting, the wheels turning, everybody inside hopping in their seats at each stone, and its shadow rolling over the stumps and humps beside it; it goes out of the picture on the right, comes in again on the left, and stops where it began. Tap the king: “Hmm…” Beside it, how to tell whether a great house’s lord is at home: the same house twice. On the left, its windows lit, a flag flies from its pole and smoke rises from a chimney: the lord is home. On the right, the pole is bare and the windows dark: he is away.' },
+    note: 'The golden carriage in the low evening light, with its lamps lit. The sun is going down behind it, and its long shadow lies across the ploughed mud in front of the road, bending over every furrow and stump. At the front window the king looks out, quiet and a little worried, at stumps and muddy fields with the sunset in their puddles, and a broken fence. On the sill in front of him are the three orders he never gave, each with its blob of red jam for a seal. Far off, at the foot of the bare mountain, stands the old lord’s house, its windows dark and logs heaped against its walls, and its flagpole empty. Tap the coach: “giddy-up!” Off it rolls along the road, the horse trotting, the wheels turning, everybody inside hopping in their seats at each stone, and its shadow rolling over the stumps and humps beside it; it goes out of the picture on the right, comes in again on the left, and stops where it began. Tap the king: “Hmm…” Beside it, how to tell whether a great house’s lord is at home: the same house twice. On the left, its windows lit, a flag flies from its pole and smoke rises from a chimney: the lord is home. On the right, the pole is bare and the windows dark: he is away.' },
   // page 2
   { text: '“Do you know how my family came to be kings?” he asked the prince.', theme: 'royal', margin: 'tin2', art: p5Page2V2, vig: dv5VigV2, robin: [1120, 43, 1, true],
     taps: { spinV2: tapSpinV2, heartV2: tapHeartV2 },
@@ -209,9 +209,8 @@ const PAGES = [
   { text: '“If only the old lord had asked for help,” said the king. “Nobody is too grand to ask.”', theme: 'hearth', margin: 'tin48', art: pPortraitV48, vig: vTwoV48, robin: null, taps: TAPS_V48,
     note: NOTE_V48 },
   // page 48b
-  { text: '“And if you ever hear that the king said something silly,” he added, “come and ask me if I really did.”', theme: 'hearth', margin: 'tin48', art: pPortraitV48, vig: vTwoV48, robin: [60, 60, 1, false],
-    taps: {},
-    note: 'STAND-IN' },
+  { text: '“And if you ever hear that the king said something silly,” he added, “come and ask me if I really did.”', theme: 'hearth', margin: 'tin48b', art: pReallyV48b, vig: vPassItOnV48b, robin: [806, 124, 1.25, true],
+    taps: TAPS_V48B, note: NOTE_V48B },
   // page 49
   { text: 'The young man’s cheeks went pink. “Your Majesty, I’m not really a prince. I’m a farmer’s son, and Boots is my cat.”', theme: 'hearth', margin: 'tin49', art: pTruthV49, vig: vNotPrince5, robin: [214, 430, 1.5, true],
     taps: TAPS_V49, note: NOTE_V49 },

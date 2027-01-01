@@ -2,7 +2,8 @@
    PAGE 47 · the shadow play
    “An ogre chased the old lord away. I have dealt with him.” It is the best
    story Boots has, and he tells it with one candle and a big pale wall. Each
-   tap is the next shadow: the ogre; the ROARING lion; the mouse, smaller and
+   tap is the next shadow: the ogre; the ogre in a tiny crown, sealing a false
+   order with a jam tart, SPLAT; the ROARING lion; the mouse, smaller and
    smaller; the cat, and GULP; and a bow. The king, the princess and the
    prince watch from the near side, and lean back from the big ones.
    (The helpers are in 80-p45.js.)
@@ -27,8 +28,33 @@ function ogreShadowV47() {
   // with a tusk top and bottom, his jaw, his little pointed beard, his neck
   const head = inkV47('M-60 120 C-84 60 -84 -4 -66 -40 C-54 -76 -30 -92 2 -92 C34 -92 52 -76 58 -52 C76 -54 82 -40 68 -32 C96 -44 136 -28 134 4 C132 24 106 28 86 20 L102 28 L96 32 L91 48 L80 33 L20 46 L84 102 L84 74 L99 100 C110 116 102 134 86 134 L72 170 L46 138 C30 140 34 170 40 220 L-60 220Z') +
     inkV47('M98 32 C124 38 150 32 156 12 C158 -2 144 -8 140 4', 7) + inkV47('M-50 -24 C-80 -64 -128 -62 -144 -30 L-120 -26 L-128 -4 C-106 12 -78 12 -56 4Z') + g('translate(-8,-90) rotate(-12)', shadowV47(sellerHatOnly(27)));
-  return shadowV47(all.slice(0, cut)).replace('<g class="ogrearm">', '<g class="armLV47">').replace('<g class="ogrearm">', '<g class="armRV47">') + `<g class="oheadV47">${g('translate(4,-556) rotate(-13) scale(1.12)', head)}</g>`;
+  // what he holds in the act with the orders goes inside his right arm
+  const held = `<g class="sealV47" style="display:none">${sealHeldV47()}</g>`, parts = shadowV47(all.slice(0, cut)).replace('<g class="ogrearm">', '<g class="armLV47">').split('<g class="ogrearm">');
+  return parts[0] + '<g class="armRV47">' + held + parts[1] + `<g class="oheadV47">${g('translate(4,-556) rotate(-13) scale(1.12)', head)}<g class="crownV47" style="display:none">${g('translate(-32,-672) rotate(-16)', inkV47('M-38 4 L-46 -46 L-24 -24 L-14 -56 L0 -26 L14 -56 L24 -24 L46 -46 L38 4Z') + [[-46, -48], [-14, -59], [14, -59], [46, -48]].map(q => blobV47(...q, 6)).join(''))}</g></g>`;
 }
+// The ogre's raised paw is at 244,-588. In it, a jam tart; or, afterwards, the
+// order, with the candle shining through the paper, and the jam through that.
+const PAW_V47 = [244, -588];
+function sealHeldV47() {
+  const [x, y] = PAW_V47;
+  return `<g class="tartV47">${g(`translate(${x + 4},${y - 52})`, tartShadowV47())}</g><g class="paperV47">${g(`translate(${x + 114},${y + 6})`, paperShadowV47())}</g>`;
+}
+const tartShadowV47 = () => inkV47('M-54 -12 C-44 -34 44 -34 54 -12 L62 -12 L42 24 L-42 24 L-62 -12Z') + [-44, -22, 0, 22, 44].map(x => blobV47(x, -13, 13, 9)).join('');
+// A round splash with its drops, r across the middle.
+function splashV47(r, col) {
+  let d = '', s = '';
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, b = a + Math.PI / 12, k = [1.5, 1.2, 1.7, 1.15][i % 4]; d += `${i ? 'Q' : 'M'}${i ? `${f(Math.cos(a - Math.PI / 12) * r * .8)} ${f(Math.sin(a - Math.PI / 12) * r * .8)} ` : ''}${f(Math.cos(a) * r * k)} ${f(Math.sin(a) * r * k)} `; if (k > 1.4) s += circ(f(Math.cos(b - .2) * r * 2), f(Math.sin(b - .2) * r * 1.9), r * .13, col, 0, 'none'); }
+  return pth(d + `Q${f(Math.cos(-Math.PI / 12) * r * .8)} ${f(Math.sin(-Math.PI / 12) * r * .8)} ${f(r * 1.5)} 0Z`, col, 0, 'none') + s;
+}
+// It hangs from 0,0, about 200 wide and 250 tall.
+function paperShadowV47() {
+  return pth('M-98 -8 C-40 -14 40 -2 102 -10 C98 70 106 160 100 246 C40 240 -40 252 -100 244 C-96 160 -104 70 -98 -8Z', '#b9834f', 5, DARK_V47) +
+    `<text x="0" y="42" font-family="${HAND}" font-size="31" font-weight="bold" fill="${DARK_V47}" text-anchor="middle">The king said:</text>` +
+    pth('M-76 72 q10 -12 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M-76 100 q10 -12 20 0 t20 0 t20 0 t20 0 t20 0', 'none', 6, DARK_V47) + g('translate(2,176)', splashV47(32, '#7c1733'));
+}
+// The table he bangs it on, and the jam that flies up. The table top is at 0,0.
+const tableShadowV47 = () => inkV47('M-92 0 H92 V16 H78 L84 176 H66 L58 16 H-58 L-66 176 H-84 L-78 16 H-92Z');
+const dropsShadowV47 = () => [[-70, -26, 9], [-52, -66, 6], [-26, -92, 9], [10, -108, 6], [40, -84, 10], [66, -50, 6], [84, -20, 8], [-92, -6, 5], [98, -4, 5]].map(q => blobV47(...q)).join('');
 // The lion, in the middle of a roar, facing left: his mane like a sunburst,
 // and that moustache again.
 function lionShadowV47() {
@@ -77,10 +103,29 @@ function fullBootsV47(eyes, wide) {
   s += g(`rotate(${t} ${hx} ${hy + 18})`, catHead(hx, hy, 22, eyes, false, wide ? .35 : 0) + (wide ? '' : pth(`M${hx - 9} ${hy + 8} Q${hx} ${hy + 18} ${hx + 9} ${hy + 8}`, 'none', 2, '#7a2a24')));
   return s + catArm([-16, -100], [-38, -84], [-16, -62]) + `<g class="patV47">${catArm([16, -100], [39, -86], [15, -74])}</g>`;
 }
-const ACTS_V47 = ['ogre', 'lion', 'mouse', 'creep', 'full', 'hic', 'bow'];
+// Boots being the ogre being the king: a cake tin for a crown, a stool for a
+// table, a real piece of paper and a real jam tart.
+Object.assign(BOOTS_POSES, {
+  liftV47: Object.assign({}, BOOTS_POSES.stand, { head: [0, -126, -5], arms: [[[-16, -98], [-36, -80], [-18, -62]], [[16, -98], [44, -106], [50, -138]]] }),
+  bangV47: Object.assign({}, BOOTS_POSES.stand, { head: [6, -122, 9], arms: [[[-16, -98], [-36, -80], [-18, -62]], [[16, -98], [42, -88], [54, -58]]] })
+});
+const tinCrownV47 = () => pth('M-15 0 L-21 -21 L-14 -16 L-9 -25 L-3 -17 L3 -26 L8 -17 L14 -24 L16 -15 L22 -20 L15 0 Q0 5 -15 0Z', '#c3ccd4', 2.2) + pth('M-10 0 L-13 -15 M-4 2 L-4 -16 M4 2 L5 -16 M10 0 L13 -14', 'none', 1.3, '#56626f');
+const realTartV47 = () => pth('M-15 -3 C-12 -11 12 -11 15 -3Z', JAM_O4, 1.6) + pth('M-17 -3 L17 -3 L11 7 L-11 7Z', '#e0b066', 1.8) + pth('M-9 -2 L-7 6 M-3 -2 L-2 6 M3 -2 L2 6 M9 -2 L7 6', 'none', 1.1, '#9a6a2c');
+const stoolV47 = paper => pth('M38 -34 L34 2 M66 -34 L70 2', 'none', 7.5) + pth('M38 -34 L34 2 M66 -34 L70 2', 'none', 4.2, '#8a5a30') + rct(30, -42, 44, 9, '#a8703c', 2, INK, { rx: 2 }) + (paper ? pth('M33 -43 L38 -48 L72 -48 L70 -43Z', '#f6ead0', 1.5) : '');
+function sealBootsV47(how) {
+  const pose = BOOTS_POSES[how === 'bang' ? 'bangV47' : 'liftV47'], [hx, hy, t] = pose.head;
+  let s = bootsUp(how === 'bang' ? 'bangV47' : 'liftV47', { eyes: how === 'bang' ? 'closed' : 'bright', talk: how === 'bang' ? .9 : 0 }) + g(`rotate(${t} ${hx} ${hy + 18}) translate(${hx},${hy - 16})`, tinCrownV47());
+  if (how === 'lift') s += stoolV47(true) + g('translate(51,-150) rotate(6)', realTartV47());
+  if (how === 'bang') s += stoolV47(true) + g('translate(54,-54)', realTartV47()) + [[34, -62, 2.6], [28, -74, 1.8], [75, -66, 2.8], [82, -78, 1.9], [66, -84, 2.2], [44, -84, 1.7]].map(q => circ(...q, JAM_O4, 1, JAM_DARK_O4)).join('');
+  // held up by its top corner for everybody to see
+  if (how === 'show') s += stoolV47(false) + g('translate(53,-142) rotate(3)', pth('M-18 -5 L20 -6 L21 43 L-19 42Z', '#f6ead0', 1.7) + pth('M-12 3 h25 M-12 9 h19', 'none', 1.8, SEPIA) + g('translate(1,26)', splashV47(7, JAM_O4))) + circ(50, -142, 7.2, CAT.white, 1.7) + pth('M47.6 -140 v4 M52.4 -140 v4', 'none', 1.2);
+  return s;
+}
+const ACTS_V47 = ['ogre', 'lift', 'bang', 'show', 'lion', 'mouse', 'creep', 'full', 'hic', 'bow'];
 function actorV47() {
   const B = {
     ogre: bootsUp('ogreV47', { eyes: 'closed', talk: .62 }) + g('rotate(5 0 -108)', eyesV45(0, -126, .9, 0)),
+    lift: sealBootsV47('lift'), bang: sealBootsV47('bang'), show: sealBootsV47('show'),
     lion: bootsUp('lionV47', { eyes: 'closed', talk: 1 }),
     mouse: bootsUp('mouseV47', { eyes: 'bright' }),
     creep: bootsUp('crouch', { eyes: 'bright' }),
@@ -128,7 +173,7 @@ function pShadowsV47() {
   // the shadows, one at a time
   s += `<g data-tap="playV47" data-px="470" data-py="120">${rct(-10, -10, 860, 820, 'transparent', 0, 'none')}<g class="swayV47">`;
   const one = (n, d) => `<g class="s${n}V47"${n === 'ogre' ? ` transform="translate(520,${F + 4}) scale(.89)"` : ' style="display:none"'}>${d}</g>`;
-  s += one('ogre', ogreShadowV47()) + one('lion', lionShadowV47()) + one('cat', scaredShadowV47()) + one('mouse', mouseShadowV47()) + one('creep', creepShadowV47()) + one('spring', springShadowV47()) + one('full', fullShadowV47()) + one('bow', shadowV47(bootsUp('bow', {}))) + one('pat', shadowV47(fullBootsV47('closed')));
+  s += one('table', tableShadowV47()) + one('ogre', ogreShadowV47()) + one('drops', dropsShadowV47()) + one('lion', lionShadowV47()) + one('cat', scaredShadowV47()) + one('mouse', mouseShadowV47()) + one('creep', creepShadowV47()) + one('spring', springShadowV47()) + one('full', fullShadowV47()) + one('bow', shadowV47(bootsUp('bow', {}))) + one('pat', shadowV47(fullBootsV47('closed')));
   s += '</g></g>';
   // Boots, and the candle in front of him
   s += `<g data-tap="playV47" data-px="150" data-py="470">${rct(50, 470, 340, 320, 'transparent', 0, 'none')}${ell(152, 776, 84, 10, 'rgba(20,10,30,.45)', 0, 'none')}<g class="bootsV47" transform="translate(${BOOTS_V47[0]},${BOOTS_V47[1]}) scale(${BOOTS_V47[3]})">${actorV47()}</g></g>`;
@@ -140,26 +185,38 @@ function pShadowsV47() {
 
 /* ---------- how it is played ---------- */
 
-const SHADOWS_V47 = ['ogre', 'lion', 'cat', 'mouse', 'creep', 'spring', 'full', 'bow', 'pat'];
+const SHADOWS_V47 = ['ogre', 'table', 'drops', 'lion', 'cat', 'mouse', 'creep', 'spring', 'full', 'bow', 'pat'];
 function partsV47(pg) {
   return pg.partsV47 || (pg.partsV47 = (() => {
     const one = s => pg.querySelector(s), P = { s: {}, a: {}, m: {} };
     for (const n of SHADOWS_V47) P.s[n] = one(`.s${n}V47`);
     for (const n of ACTS_V47) P.a[n] = one(`.a${n}V47`);
     for (const n of MOODS_V47) P.m[n] = [...pg.querySelectorAll(`.${n}V47`)];
-    Object.assign(P, { boots: one('.bootsV47'), glow: one('.glowgV47'), lean: [...pg.querySelectorAll('.leanV47')], armL: one('.armLV47'), armR: one('.armRV47'), ohead: one('.oheadV47'), lhead: one('.lheadV47'), rump: one('.crumpV47'), ctail: one('.ctailV47'), mtail: one('.mtailV47'), tum: one('.tumV47') });
+    Object.assign(P, { boots: one('.bootsV47'), glow: one('.glowgV47'), lean: [...pg.querySelectorAll('.leanV47')], armL: one('.armLV47'), armR: one('.armRV47'), ohead: one('.oheadV47'), lhead: one('.lheadV47'), crown: one('.crownV47'), seal: one('.sealV47'), tart: one('.tartV47'), paper: one('.paperV47'), rump: one('.crumpV47'), ctail: one('.ctailV47'), mtail: one('.mtailV47'), tum: one('.tumV47') });
     return P;
   })());
 }
 // One moment of the play. o.act: what Boots is doing; o.at: where the shadows
 // on the wall are, by name: [x, y, turn, size, size up]; o.mood, and o.lean
 // (degrees: back from the wall, or, below nothing, in towards it); o.light: 0
-// to 1, for when the candle gutters between one picture and the next.
+// to 1, for when the candle gutters between one picture and the next. o.order,
+// for the act with the orders: crown (how far on, 0 to 1), arm (degrees, from
+// straight up), hold ('tart' or 'paper').
 function setV47(pg, o) {
   const P = partsV47(pg);
   for (const n of SHADOWS_V47) { const a = o.at[n]; seenV45(P.s[n], !!a); if (a) putV45(P.s[n], a[0], a[1], a[2] || 0, a[3], a[4] === undefined ? a[3] : a[4]); }
   for (const n of ACTS_V47) seenV45(P.a[n], n === o.act);
   for (const n of MOODS_V47) P.m[n].forEach(el => seenV45(el, n === o.mood));
+  const q = o.order;
+  seenV45(P.crown, !!q); seenV45(P.seal, !!q);
+  if (q) {
+    P.crown.setAttribute('transform', `translate(0,${f(-170 * (1 - q.crown))})`); P.crown.style.opacity = Math.min(1, q.crown * 3).toFixed(2);
+    P.armL.setAttribute('transform', 'rotate(0)'); P.ohead.setAttribute('transform', `rotate(${f(q.nod || 0)} 0 -420)`);
+    P.armR.setAttribute('transform', `rotate(${f(q.arm)} 142 -398)`);
+    seenV45(P.tart, q.hold === 'tart'); seenV45(P.paper, q.hold === 'paper');
+    // whichever way his arm goes, the tart stays flat and the paper hangs down
+    P.tart.setAttribute('transform', `rotate(${f(-q.arm)} ${PAW_V47[0]} ${PAW_V47[1]}) translate(0,${f(q.under || 0)})`); P.paper.setAttribute('transform', `rotate(${f(-q.arm + (q.swing || 0))} ${PAW_V47[0]} ${PAW_V47[1]})`);
+  }
   const b = o.boots || [0, 0];
   putV45(P.boots, BOOTS_V47[0] + b[0], BOOTS_V47[1] + b[1], b[2] || 0, BOOTS_V47[3] * (2 - (b[3] || 1)), BOOTS_V47[3] * (b[3] || 1));
   seenV45(P.mtail, false); P.tum.setAttribute('transform', `translate(14,-52) scale(${o.act === 'full' ? 1.34 : 1}) translate(-14,52)`);
@@ -170,6 +227,7 @@ function setV47(pg, o) {
 const G_V47 = WALL_V47 + 4;
 const REST_V47 = [
   { act: 'ogre', at: { ogre: [520, G_V47, 0, .89] }, mood: 'ooh' },
+  { act: 'show', at: { ogre: [400, G_V47, 0, .8] }, order: { crown: 1, arm: 12, hold: 'paper' }, boots: [-44, 0], mood: 'ooh' },
   { act: 'lion', at: { lion: [650, G_V47, 0, .92], cat: [366, G_V47, 0, .76] }, mood: 'gasp', lean: 5 },
   { act: 'mouse', at: { mouse: [560, G_V47, 0, .36] }, mood: 'ooh', lean: -3 },
   { act: 'full', at: { full: [520, G_V47, 0, 2.3] }, mood: 'laugh' },
@@ -183,28 +241,40 @@ const PLAYS_V47 = [
   // 0 · the ogre: stamp, stamp, arms in the air
   { secs: 3.1, at(pg, t) {
     const P = partsV47(pg), u = jumpV47(t, .25), st = t > .9 && t < 2.6 ? Math.sin((t - .9) * 7.4) : 0, hop = Math.abs(st) * 20;
-    setV47(pg, t < .25 ? Object.assign({}, REST_V47[4], { light: dimV47(t, .25) }) : { act: 'ogre', at: { ogre: [520 + st * 16, G_V47 - hop, st * 4, .89 * u + .03 * Math.abs(st)] }, mood: t < .5 ? 'laugh' : t < 2.6 ? 'gasp' : 'ooh', lean: 6 * partV45(t, .4, .7) * (1 - partV45(t, 2.5, 3)), boots: [st * 8, -hop * .5, st * 5], light: dimV47(t, .25) });
+    setV47(pg, t < .25 ? Object.assign({}, REST_V47[5], { light: dimV47(t, .25) }) : { act: 'ogre', at: { ogre: [520 + st * 16, G_V47 - hop, st * 4, .89 * u + .03 * Math.abs(st)] }, mood: t < .5 ? 'laugh' : t < 2.6 ? 'gasp' : 'ooh', lean: 6 * partV45(t, .4, .7) * (1 - partV45(t, 2.5, 3)), boots: [st * 8, -hop * .5, st * 5], light: dimV47(t, .25) });
     wavesV47(P, t > .9 && t < 2.7 ? Math.sin(t * 11) * 9 : 0);
   } },
-  // 1 · the ogre once more, and then the lion: ROAR!
+  // 1 · the ogre puts on a tiny crown, and bangs a jam tart down on a paper
+  { secs: 4.5, at(pg, t) {
+    const go = partV45(t, .05, .5), at = { ogre: [mixV45(520, 400, go), G_V47 - (t < .5 ? Math.abs(Math.sin(t * 12.6)) * 12 : 0), 0, mixV45(.89, .8, go)] };
+    const SPLAT = 1.9, down = partV45(t, 1.6, SPLAT) ** 2 * (1 - partV45(t, 2.95, 3.45)), after = t - SPLAT, held = t > 2.97;
+    const order = { crown: partV45(t, .6, 1.05), arm: (held ? 12 : -8 * partV45(t, 1.25, 1.6)) * (1 - down) + 100 * down, hold: held ? 'paper' : 'tart', under: 116 * down, nod: 7 * down - 4 * partV45(t, 1.25, 1.6) * (1 - down), swing: held ? Math.sin((t - 2.97) * 9) * 9 * Math.exp(-2.4 * (t - 2.97)) : 0 };
+    const tall = partV45(t, .3, .6) * (1 - partV45(t, 3.4, 3.65));
+    if (tall > .01) at.table = [660, G_V47 - 176 * tall, 0, 1, tall];
+    if (after > 0 && after < .55) at.drops = [660, 462 + after * after * 240, 0, .5 + after * 2.1];
+    const jolt = after > 0 && after < .5 ? Math.sin(after * 40) * Math.exp(-7 * after) : 0;
+    if (at.table) at.table[1] += Math.abs(jolt) * 8;
+    setV47(pg, { act: t < .3 ? 'ogre' : t < SPLAT - .06 ? 'lift' : held ? 'show' : 'bang', at, order, mood: after < 0 ? 'ooh' : after < 1.5 ? 'gasp' : 'ooh', lean: after > 0 ? 5 * (1 - partV45(after, .9, 1.6)) : -2 * partV45(t, .6, 1.4) * (1 - partV45(t, 1.7, 1.9)), shake: jolt * 1.5, boots: [-44 * partV45(t, .1, .4), 0, 0, 1 + (t > 1.25 && t < SPLAT ? .05 : 0) - Math.abs(jolt) * .08], light: dimV47(t, .3) });
+  } },
+  // 2 · the ogre once more, and then the lion: ROAR!
   { secs: 3.9, at(pg, t) {
     const P = partsV47(pg), st = t < .8 ? Math.sin(t * 7.8) : 0;
-    if (t < .85) { setV47(pg, { act: 'ogre', at: { ogre: [520 + st * 16, G_V47 - Math.abs(st) * 20, st * 4, .89 + .04 * Math.abs(st)] }, mood: 'ooh', lean: 3 * partV45(t, 0, .4), boots: [st * 8, -Math.abs(st) * 10, st * 5], light: dimV47(t, .95) }); wavesV47(P, Math.sin(t * 11) * 9); return; }
+    if (t < .85) { setV47(pg, { act: 'ogre', at: { ogre: [520 + st * 16, G_V47 - Math.abs(st) * 20, st * 4, .89 + .04 * Math.abs(st)] }, mood: 'ooh', lean: 3 * partV45(t, 0, .4), boots: [st * 8, -Math.abs(st) * 10, st * 5], light: Math.min(dimV47(t, 0), dimV47(t, .95)) }); wavesV47(P, Math.sin(t * 11) * 9); return; }
     const u = jumpV47(t, .95), roar = partV45(t, 1.3, 1.5) * (1 - partV45(t, 2.9, 3.3)), q = Math.sin(t * 46) * roar;
     wavesV47(P, 0);
     setV47(pg, t < .95 ? { act: 'lion', at: {}, mood: 'ooh', lean: 3, light: dimV47(t, .95) } : { act: 'lion', at: { lion: [650 - roar * 22 + q * 4, G_V47, 0, .92 * u * (1 + roar * .07)], cat: [366 - roar * 20 + q * 5, G_V47, -roar * 9, .76 * Math.min(1, u), .76 * Math.min(1, u) * (1 + roar * .14)] }, mood: 'gasp', lean: 5 + 5 * roar, shake: q * .5, boots: [roar * 4, 0, -4 * roar, 1 + .05 * roar], light: dimV47(t, .95) * (1 - .1 * Math.abs(q)) });
     P.lhead.setAttribute('transform', `rotate(${f(-9 * roar + q * 1.6)} 120 -230)`);
   } },
-  // 2 · smaller… smaller… smaller
+  // 3 · smaller… smaller… smaller
   { secs: 3.3, at(pg, t) {
     const sizes = [[.3, 2.5], [1.05, 1.5], [1.75, .8], [2.45, .36]];
     let i = -1; for (let j = 0; j < 4; j++) if (t >= sizes[j][0]) i = j;
-    if (i < 0) { setV47(pg, Object.assign({}, REST_V47[1], { light: dimV47(t, .3) })); return; }
+    if (i < 0) { setV47(pg, Object.assign({}, REST_V47[2], { light: dimV47(t, .3) })); return; }
     const [a, k] = sizes[i], was = i ? sizes[i - 1][1] : 3, u = jumpV47(t, a), size = was + (k - was) * u;
     const light = Math.min(...sizes.map(z => dimV47(t, z[0])));
     setV47(pg, { act: 'mouse', at: { mouse: [560, G_V47, Math.sin((t - a) * 20) * 5 * Math.exp(-4 * (t - a)), Math.max(.1, size)] }, mood: i < 1 ? 'gasp' : 'ooh', lean: mixV45(5, -3, partV45(t, .6, 2.6)), boots: [0, -Math.max(0, Math.sin((t - a) * 9)) * 12 * (t - a < .35 ? 1 : 0), 0, 1 - i * .03], light });
   } },
-  // 3 · along comes a cat
+  // 4 · along comes a cat
   { secs: 4.3, at(pg, t) {
     const P = partsV47(pg), at = {}, mouse = [560, G_V47, 0, .36];
     const wig = t > 1.1 && t < 1.75 ? Math.sin(t * 34) : 0;
@@ -219,10 +289,10 @@ const PLAYS_V47 = [
     P.mtail.setAttribute('transform', `translate(58,-172) scale(${f(1 - .1 * (1 - s))},${s.toFixed(2)}) translate(-58,172)`); seenV45(P.mtail, s > .02);
     P.tum.setAttribute('transform', `translate(14,-52) scale(${f(1 + .34 * partV45(t, 3.1, 3.35))}) translate(-14,52)`);
   } },
-  // 4 · a bow; and then he pats his tummy. Hic.
+  // 5 · a bow; and then he pats his tummy. Hic.
   { secs: 4, at(pg, t) {
     const down = partV45(t, .25, .6), up = t > 1.9, pat = t > 2.1 && t < 2.8 ? Math.abs(Math.sin((t - 2.1) * 13)) : 0, hic = t > 2.95 && t < 3.25 ? Math.sin((t - 2.95) / .3 * Math.PI) : 0;
-    if (t < .25) { setV47(pg, Object.assign({}, REST_V47[3], { light: dimV47(t, .25) })); return; }
+    if (t < .25) { setV47(pg, Object.assign({}, REST_V47[4], { light: dimV47(t, .25) })); return; }
     const k = jumpV47(t, up ? 1.9 : .25);
     setV47(pg, up ? { act: t > 2.95 && t < 3.5 ? 'hic' : 'full', at: { pat: [520, G_V47 - hic * 46, 0, 3.3 * k * (1 + pat * .02), 3.3 * k * (1 - pat * .03)] }, mood: 'laugh', boots: [0, -hic * 30, 0, 1 - pat * .03], light: dimV47(t, 1.9), bounce: -Math.abs(Math.sin(t * 9)) * 6 }
       : { act: 'bow', at: { bow: [450, G_V47, (1 - down) * -14 + Math.sin(t * 5) * 2, 3.5 * k] }, mood: 'laugh', light: dimV47(t, .25), bounce: -Math.abs(Math.sin(t * 9)) * 7 });
@@ -238,16 +308,17 @@ function wavesV47(P, a) {
 function tapPlayV47(c) {
   const pg = c.pg;
   if (pg.playingV45) return;
-  const n = ((pg.actV47 || 0) + 1) % 5, A = PLAYS_V47[n];
+  const n = ((pg.actV47 || 0) + 1) % 6, A = PLAYS_V47[n];
   pg.actV47 = n;
-  playV45(pg, A.secs, t => A.at(pg, t), () => { setV47(pg, REST_V47[n]); wavesV47(partsV47(pg), 0); partsV47(pg).lhead.removeAttribute('transform'); });
+  playV45(pg, A.secs, t => A.at(pg, t), () => { wavesV47(partsV47(pg), 0); setV47(pg, REST_V47[n]); partsV47(pg).lhead.removeAttribute('transform'); });
   const say = (...a) => sayV45(c, ...a);
-  if (reduceMotion.matches) { c.pop(...[[520, 420, 'GRRRAAAH!', 80], [500, 110, 'ROOOOAAR!', 104], [560, 480, 'squeak.', 40], [236, 260, 'GULP!', 110], [300, 400, 'hic!', 54]][n]); return; }
+  if (reduceMotion.matches) { c.pop(...[[520, 420, 'GRRRAAAH!', 80], [750, 480, 'SPLAT!', 96], [500, 110, 'ROOOOAAR!', 104], [560, 480, 'squeak.', 40], [236, 260, 'GULP!', 110], [300, 400, 'hic!', 54]][n]); return; }
   if (n === 0) { say(520, 420, 'GRRRAAAH!', 80, .8); say(330, 610, 'STOMP!', 54, 1.1); say(720, 610, 'STOMP!', 54, 1.6); }
-  if (n === 1) { say(520, 420, 'GRRR…', 60, .1); say(500, 124, 'ROOOOAAAAR!', 104, 1.35); say(1010, 380, 'eek!', 44, 1.7); }
-  if (n === 2) { say(250, 110, 'Smaller…', 74, .35); say(260, 220, 'smaller…', 54, 1.1); say(270, 310, 'smaller…', 38, 1.8); say(620, 530, 'squeak.', 32, 2.7); }
-  if (n === 3) { say(330, 330, 'wiggle, wiggle…', 42, 1.1); say(760, 330, 'sluuurp…', 46, 2.55); say(236, 260, 'GULP!', 116, 3.12); say(1010, 370, 'ha ha ha!', 52, 3.4); }
-  if (n === 4) { say(960, 360, 'clap, clap, clap!', 46, .5); say(290, 430, 'pat, pat…', 38, 2.1); say(330, 320, 'HIC!', 76, 2.95); }
+  if (n === 1) { say(212, 330, '“The king said…”', 40, 1.1); say(850, 330, 'SPLAT!', 104, 1.9); }
+  if (n === 2) { say(520, 420, 'GRRR…', 60, .1); say(500, 124, 'ROOOOAAAAR!', 104, 1.35); say(1010, 380, 'eek!', 44, 1.7); }
+  if (n === 3) { say(250, 110, 'Smaller…', 74, .35); say(260, 220, 'smaller…', 54, 1.1); say(270, 310, 'smaller…', 38, 1.8); say(620, 530, 'squeak.', 32, 2.7); }
+  if (n === 4) { say(330, 330, 'wiggle, wiggle…', 42, 1.1); say(760, 330, 'sluuurp…', 46, 2.55); say(236, 260, 'GULP!', 116, 3.12); say(1010, 370, 'ha ha ha!', 52, 3.4); }
+  if (n === 5) { say(960, 360, 'clap, clap, clap!', 46, .5); say(290, 430, 'pat, pat…', 38, 2.1); say(330, 320, 'HIC!', 76, 2.95); }
 }
 
 /* ---------- beside it: why a shadow grows ---------- */
@@ -306,4 +377,4 @@ function tapGrowV47(c) {
   requestAnimationFrame(step);
 }
 const TAPS_V47 = { playV47: tapPlayV47, growV47: tapGrowV47 };
-const NOTE_V47 = 'Night in the long room, and one candle on the floor. Boots tells the king how he dealt with the ogre, and it is the best story he has, so he acts it out, and the candle throws it on to the big pale wall behind him. In the still picture he stands with both paws in the air, and the shadow on the wall is the ogre: enormous, arms up, with his big nose, his tusk, his moustache and his tiny hat. The king, the princess and the prince watch from the near side with wide eyes, and so does the old lord in his portrait. Each tap is the next part of the story: the ogre stamps, and there is the lion, “ROOOOAAAAR!”, with Boots’s own small shadow in front of him, every hair on end, and everybody leans back; then the mouse, smaller, smaller, smaller, and everybody leans in; then a cat’s shadow comes creeping, wiggles, springs, the tail goes in like spaghetti, and GULP; then he takes a bow, pats his tummy, and hic. The next tap is the ogre again. Beside it, why a shadow grows: the same little wooden cat between a candle and a wall, once near the candle, where its shadow is big, and once near the wall, where it is small, with the light drawn going straight past it; and with a tap each little cat walks over to the other’s place and back, and its shadow shrinks or grows all the way.';
+const NOTE_V47 = 'Night in the long room, and one candle on the floor. Boots tells the king how he dealt with the ogre, and it is the best story he has, so he acts it out, and the candle throws it on to the big pale wall behind him. In the still picture he stands with both paws in the air, and the shadow on the wall is the ogre: enormous, arms up, with his big nose, his tusk, his moustache and his tiny hat. The king, the princess and the prince watch from the near side with wide eyes, and so does the old lord in his portrait. Each tap is the next part of the story: the ogre’s shadow puts on a tiny crown, lifts a jam tart, and bangs it down on a paper, “SPLAT!”, and there is a false order, “The king said:”, with the candle shining through it; and Boots, in a cake tin for a crown, does just the same on a stool with a real tart; then the ogre stamps, and there is the lion, “ROOOOAAAAR!”, with Boots’s own small shadow in front of him, every hair on end, and everybody leans back; then the mouse, smaller, smaller, smaller, and everybody leans in; then a cat’s shadow comes creeping, wiggles, springs, the tail goes in like spaghetti, and GULP; then he takes a bow, pats his tummy, and hic. The next tap is the ogre again. Beside it, why a shadow grows: the same little wooden cat between a candle and a wall, once near the candle, where its shadow is big, and once near the wall, where it is small, with the light drawn going straight past it; and with a tap each little cat walks over to the other’s place and back, and its shadow shrinks or grows all the way.';
