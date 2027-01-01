@@ -28,17 +28,17 @@ function vigSketch(title, seed) {
 
 const PAGES = [
   { kind: 'cover', theme: 'royal', margin: 'rCover', art: p4Cover, robin: [884, 252, 1.4, false],
-    taps: { windowC4: tapWindowC4, coachC4: tapCoachC4, dashC4: tapDashC4, hatC4: tapHatC4 },
-    note: 'The gold medallion with its crown: the carriage on the north road, Boots racing far ahead, and the old house small at the foot of the bare mountain, one window lit with the shape of a wide hat in it.' },
+    taps: { windowN00: tapWindowN00, coachC4: tapCoachC4, dashC4: tapDashC4, hatC4: tapHatC4 },
+    note: 'The gold medallion with its crown: the carriage on the north road, Boots racing far ahead, and the old house small at the foot of the bare mountain, one window lit by a candle, with the shape of a man in a tall hat in it. Tap the window: it comes up close, “heh, heh…”, and the shape swells up, bigger and bigger, until it fills the window; out pop two long ears, “poing! poing!”, they flap, and “pfff!”, they blow out the candle. Dark. “Oops…” Then the window goes back to its place, and the candle is lit again. Tap the carriage: it rolls. Tap Boots: he bounds. Tap the hat: it hops.' },
   { kind: 'chapter', title: 'Autumn', theme: 'autumn', margin: 'rAu', art: p4Autumn, robin: [914, 543, 1, true],
-    taps: { geese4: tapGeese4, cartA4: tapCartA4, leavesA4: tapLeavesA4 },
-    note: 'The north road in late autumn: falling leaves, geese flying south, and a log cart creaking down from the bare mountain.' },
+    taps: { geese4: tapGeese4, cartNA: tapCartNA, leavesA4: tapLeavesA4 },
+    note: 'The north road in late autumn: falling leaves, geese flying south, and an ox pulling a cart of logs down from the bare mountain. Tap the cart: “creeeak…”, it rolls away down the hill, hits a bump, and the top log bounces off behind, “bonk!” The ox stops, “moo?”, the cart rolls all the way back, and the log hops up on top again, “hup!” Tap the geese: they honk. Tap the tree: down come the leaves.' },
 
   /* ---- the turnip farm: morning ---- */
   // page 1
-  { text: 'The golden carriage rolled on into the northern lands, with Boots racing far ahead.', theme: 'autumn', margin: 'r1', art: p4Page1, vig: p4Vig1, robin: [154, 448, .9, false],
-    taps: { roll41: tapRoll41, far41: tapFar41, plank41: tapPlank41, fire41: tapFire41 },
-    note: 'Morning. The carriage big and near, just past the bridge, the king, the princess and the prince at its windows, a campfire still smoking on the verge, and the road curling away round the foot of the bare mountain to a tiny Boots.' },
+  { text: 'The golden carriage rolled on into the northern lands, with Boots racing far ahead.', theme: 'autumn', margin: 'r1', art: p4PageN1, vig: p4Vig1, robin: [972, 742, .95, true],
+    taps: { dashN1: tapDashN1, bounceN1: tapBounceN1, fireN1: tapFireN1 },
+    note: 'Morning. The carriage big and near, the princess and the prince at one window and the king at the other, holding on to the sill; a campfire still smoking on the verge; and just ahead of them Boots, racing for the bend in the road. Tap Boots: “zoom!”, he is gone; then “WHOOSH!”, he flies right past our noses, enormous, all four boots flat out, and the carriage goes bouncing after him, and out he runs from behind it, back to where he was. Tap the carriage: “boing! boing!”, it bounces along, everybody pops up and holds on tight, and the king’s crown hops on his head. Tap the fire: it puffs. Beside it, a map of the road north, with the farm, the windmill, the field and the old house, and how far ahead Boots is.' },
   // page 2
   { text: 'Soon they came to a little farm, where a very tired farmer had just caught two robbers in his turnip patch. “Every night,” he yawned, “somebody steals my turnips!”', theme: 'farm', margin: 'r2', art: p4Page2, vig: dv4Tracks, robin: [1128, 516, .9, true],
     taps: { drop42: tapDrop42, yawn42: tapYawn42, swing42: tapSwing42, whoa42: tapWhoa42 },
@@ -70,9 +70,9 @@ const PAGES = [
     taps: { gust48: tapGust48, clunk48: tapClunk48, scratch48: tapScratch48, follow48: tapFollow48 },
     note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw. Tap the saw: one sad “clunk”. Tap the woodcutters: they scratch their heads, “hmm…?”. Tap the sails: “whoooosh!”, the two men in front duck out of the way, and the tower’s wall turns see-through, so you can follow the turning and find where it stops. Each tap on the tower goes one step further: the shaft, “rumble”, and the big wheel, “trundle”, each get a green tick; then the cog, “clunk…”: its teeth are broken, and it gets a red ring and a question mark, “here!”, and the saw only shivers. Then the wall closes again, with the cog still broken. Beside it, how a windmill saws, in four steps: the wind turns the sails, the sails turn the shaft, the cogs pass it on, and the saw spins.' },
   // page 9
-  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to mend them. Our foreman sells all our wood for next to nothing.”', theme: 'engineer', margin: 'r9', art: p4Page9, vig: p4Vig10, robin: [600, 198, 1.1, true],
-    taps: { tooth49: tapTooth49, moth49: tapMoth49, purse49: tapPurse49 },
-    note: 'Two woodcutters holding up a cog as big as a cartwheel, its teeth snapped off, their pockets hanging inside out.' },
+  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to mend them. Our foreman sells all our wood for next to nothing.”', theme: 'engineer', margin: 'r9', art: p4PageN9, vig: p4Vig10, robin: [548, 204, 1.05, true],
+    taps: { toothN9: tapToothN9, mothN9: tapMothN9, signN9: tapSignN9 },
+    note: 'Close up, past the prince’s shoulder: the great cog on its post in front of the mill, with only six crooked, broken teeth left in it. The biggest woodcutter pulls out an empty pocket, a moth on the other one, his hand on the shoulder of the youngest, who is holding the foreman’s sign: a whole pile, one coin! Somebody has taken an enormous bite out of its corner, and nobody mentions it. Tap the cog: a tooth drops out and bounces, “plink!”, and the woodcutters wince; after six taps the cog is quite smooth, it turns round once, “creeeeak…”, and all the teeth hop back in. Tap the moth: it flutters round and home again. Tap the sign: it rocks, and crumbs fall from the bite. Beside it, what comes in and what is needed: a whole heap of boards brings in one coin, and one new cog costs twelve.' },
   // page 10 (stand-in picture, from old page 11)
   { text: '“Never sell a tree for less than it’s worth,” said the prince. Then he took a block of hard wood and carved a brand-new cog. Chip, chip, chip, one tooth at a time.', theme: 'autumn', margin: 'r10', art: p4Page11, vig: () => vigSketch('What Makes a Good Tooth', 4110), robin: [806, 223, .9, true],
     taps: { shake411: tapShake411, nod411: tapNod411, mill411: tapMill411 },
