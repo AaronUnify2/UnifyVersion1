@@ -47,3 +47,7 @@ function devScene(kind) {
   if (kind === 'lion') return longRoom({ light: 'clear', noTable: true }) + g('translate(760,760) scale(1.12)', lion({})) + g('translate(270,66) scale(1)', bootsCat('sit', { eyes: 'wide', boots: true }));
   return longRoom({ light: 'gold', noCoins: true }) + g('translate(330,772) scale(1.05)', bootsCat('lick'));
 }
+function devOrders() {
+  return rct(0, 0, 1000, 620, '#c9b184', 0, 'none') + ['steal', 'coin', 'trees'].map((k, i) => g(`translate(${150 + i * 270},190)`, orderO4(k) + nailO4())).join('') +
+    g('translate(900,120)', jamSealO4(1.3)) + g('translate(900,300)', waxSealO4(1.3)) + g('translate(150,480)', jamSealO4(2.3)) + g('translate(420,480)', waxSealO4(2.3)) + g('translate(700,480) scale(.6)', orderO4('steal', { licked: true })) + g('translate(880,480) scale(.6)', orderO4('coin', { seal: false }));
+}

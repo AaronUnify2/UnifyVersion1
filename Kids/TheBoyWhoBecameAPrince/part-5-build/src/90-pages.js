@@ -26,7 +26,7 @@ const PAGES = [
 
   /* ---- in the carriage, at dusk ---- */
   // page 1
-  { text: 'At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, their lord must be missing.', theme: 'autumn', margin: 'tin1', art: p5Page1V1, vig: dv5Vig1, robin: [1104, 718, 1, true],
+  { text: 'At sunset, on the last stretch of road, the king grew quiet. These lands were in such a muddle, and full of orders he had never given. Their lord must be missing.', theme: 'autumn', margin: 'tin1', art: p5Page1V1, vig: dv5Vig1, robin: [1104, 718, 1, true],
     taps: { rollV1: tapRollV1, hmmV1: tapHmmV1, clink1: tapClink1 },
     note: 'The golden carriage in the low evening light, with its lamps lit. The sun is going down behind it, and its long shadow lies across the ploughed mud in front of the road, bending over every furrow and stump. At the front window the king looks out, quiet and a little worried, at stumps and muddy fields with the sunset in their puddles, and a broken fence. Far off, at the foot of the bare mountain, stands the old lord’s house, its windows dark and logs heaped against its walls, and its flagpole empty. Tap the coach: “giddy-up!” Off it rolls along the road, the horse trotting, the wheels turning, everybody inside hopping in their seats at each stone, and its shadow rolling over the stumps and humps beside it; it goes out of the picture on the right, comes in again on the left, and stops where it began. Tap the king: “Hmm…” Beside it, how to tell whether a great house’s lord is at home: the same house twice. On the left, its windows lit, a flag flies from its pole and smoke rises from a chimney: the lord is home. On the right, the pole is bare and the windows dark: he is away.' },
   // page 2
@@ -203,11 +203,15 @@ const PAGES = [
   { text: 'When at last they reached the old lord’s house, Boots was waiting on the doorstep.', theme: 'twilight', margin: 'tin46', art: pDoorstepV46, vig: dv5Vig24, robin: null, taps: TAPS_V46,
     note: 'The old lord’s house from the road, as on Part Four’s page 19, as night falls: a deep blue sky, the first stars, a new moon over the bare mountain, and the logs still heaped against the walls. The carriage has pulled up outside the gate with its lamps lit, the king smiling at the front window and the prince and princess at the back one. The front door stands open with the hall lit inside, and on the top step, in the light, Boots bows low, with one forgotten pie tin on his head. A lantern hangs on the gatepost, and in its light the KEEP OUT sign is back on its nail on the open gate. Tap the sign: it flips over to show WELCOME, chalked on the back by Boots with a paw print for his name, and then flips back. Tap Boots, and we go in close: he looks up, sees the tin, whips it behind his back, CLANG, and smiles sweetly; then he bows again, and up it pops onto his head. Beside it, where chalk comes from: a stick of chalk, and a close look at it through a lens: tiny chalky plates of tiny sea plants. Below, a warm sea long ago, the tiny plants floating near the top and their plates sinking to the sea floor, layer on layer; and later, when the land rose, white chalk cliffs.' },
   // page 47
-  { text: '“Your Majesty,” said Boots, “an ogre chased the old lord away. I have dealt with him, and the house stands empty.”', theme: 'hearth', margin: 'tin47', art: pShadowsV47, vig: vShadowV47, robin: [660, 734, 1, true], taps: TAPS_V47,
+  { text: '“Your Majesty,” said Boots, “an ogre chased the old lord away, and gave all those orders in your name. I have dealt with him, and the house stands empty.”', theme: 'hearth', margin: 'tin47', art: pShadowsV47, vig: vShadowV47, robin: [660, 734, 1, true], taps: TAPS_V47,
     note: NOTE_V47 },
   // page 48
   { text: '“If only the old lord had asked for help,” said the king. “Nobody is too grand to ask.”', theme: 'hearth', margin: 'tin48', art: pPortraitV48, vig: vTwoV48, robin: null, taps: TAPS_V48,
     note: NOTE_V48 },
+  // page 48b
+  { text: '“And if you ever hear that the king said something silly,” he added, “come and ask me if I really did.”', theme: 'hearth', margin: 'tin48', art: pPortraitV48, vig: vTwoV48, robin: [60, 60, 1, false],
+    taps: {},
+    note: 'STAND-IN' },
   // page 49
   { text: 'The young man’s cheeks went pink. “Your Majesty, I’m not really a prince. I’m a farmer’s son, and Boots is my cat.”', theme: 'hearth', margin: 'tin49', art: pTruthV49, vig: vNotPrince5, robin: [214, 430, 1.5, true],
     taps: TAPS_V49, note: NOTE_V49 },
@@ -218,7 +222,7 @@ const PAGES = [
   { text: '“I have met princes who never mended a thing,” said the king. “You mended a farm, a mill and a field in a single day. What would you call that?”', theme: 'hearth', margin: 'tin51', art: pCapeV51, vig: vJointV51, robin: [724, 538, 1.15, false],
     taps: TAPS_V51, note: NOTE_V51 },
   // page 52
-  { text: '“These lands need a wise lord,” said the king to the prince. “This house is yours, and the mountain with it.”', theme: 'hearth', margin: 'tin52', art: pKeyV52, vig: vLockV52, robin: [800, 436, 1.3, true],
+  { text: '“These lands need a wise lord,” said the king to the prince. “This house is yours, and the mountain with it.” And this time, the king really did say so.', theme: 'hearth', margin: 'tin52', art: pKeyV52, vig: vLockV52, robin: [800, 436, 1.3, true],
     taps: TAPS_V52, note: NOTE_V52 },
   { kind: 'end', theme: 'twilight', margin: 'tinEnd', art: p5EndSceneV53, vig: dv5EndVig, robin: [330, 709, .7, false],
     taps: { dreamE5: tapDreamV53, hootE5: tapHootE5, starE5: tapStarE5 },

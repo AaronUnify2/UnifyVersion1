@@ -38,6 +38,10 @@ const PAGES = [
   { text: 'Soon they came to a little farm, where a very tired farmer had just caught two robbers in his turnip patch. “Every night,” he yawned, “somebody steals my turnips!”', theme: 'farm', margin: 'r2', art: pCaughtN02, vig: vTracksN02, robin: [872, 752, 1, true],
     taps: TAPS_N02,
     note: 'First light in the turnip patch. The two bareheaded robbers are frozen on tiptoe, their arms piled with turnips and their eyes sliding round to the farmer, who stands behind them in his nightcap with his lantern still lit, in the middle of an enormous yawn. He is so tired that he leans, and his big shaggy dog, fast asleep sitting up, props him up. The royal carriage is pulling up beyond the hedge, with the king’s two guards beside it. In the soft soil in front of them all is one enormous footprint with four round toes, as big as a bath, with two squashed turnips in it; the little crowned robin stands beside it, and nobody says whose it is. Tap the robbers and they tiptoe off, freeze when the farmer’s head comes round, tiptoe again, and freeze so suddenly that the turnips go bouncing all over the patch (one off his nightcap), until every one is caught and they are back where they began. Tap the farmer and he breathes in and in, the robbers catch the yawn, and he keels right over on to his dog, who shoves him up again without waking. Tap the footprint and the robbers look at it, look at their own small feet, and shake their heads: “Not us!” Tap the carriage: “whoa!” Beside it, the patch from above with the tracks in it: big prints far apart for the tall robber, little ones close together for the short one; tap it and the turnips are all back, and then the prints come one step at a time and the turnips go as they pass.' },
+  // page 2b
+  { text: '“But the king said we could!” said the robbers. “He said you may steal if you’re hungry.” “I’m the king,” said the king, “and I never said that!”', theme: 'farm', margin: 'r2', art: pLawN03, vig: vHungerN03, robin: [60, 60, 1, false],
+    taps: {},
+    note: 'STAND-IN' },
   // page 3
   { text: '“We only steal because we’re hungry,” grumbled the robbers. “Hungry or not,” said the king, “stealing is against the law. You must put it right.”', theme: 'farm', margin: 'r3', art: pLawN03, vig: vHungerN03, robin: [732, 316, .95, false],
     taps: TAPS_N03,
@@ -65,9 +69,13 @@ const PAGES = [
     taps: { gust48: tapGust48, clunk48: tapClunk48, scratch48: tapScratch48, follow48: tapFollow48, chainN8: tapChainN8 },
     note: 'From low down: a tall wooden windmill on the lower slopes, its sails whirling, logs piled all round it, the woodcutters’ tents beside it, and a small crowd scratching their heads at the silent saw. Tap the saw: one sad “clunk”. Tap the woodcutters: they scratch their heads, “hmm…?”. Tap the sails: “whoooosh!”, the two men in front duck out of the way, and the tower’s wall turns see-through, so you can follow the turning and find where it stops. Each tap on the tower goes one step further: the shaft, “rumble”, and the big wheel, “trundle”, each get a green tick; then the cog, “clunk…”: its teeth are broken, and it gets a red ring and a question mark, “here!”, and the saw only shivers. Then the wall closes again, with the cog still broken. Beside it, how a windmill saws, in four steps: the wind turns the sails, the sails turn the shaft, the cogs pass it on, and the saw spins. Tap it and the turning travels along the chain, each link lighting up and starting the next, as far as the saw.' },
   // page 9
-  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to mend them. Our foreman sells all our wood for next to nothing.”', theme: 'engineer', margin: 'r9', art: p4PageN9, vig: p4Vig10, robin: [548, 204, 1.05, true],
+  { text: '“The cogs are broken,” said the woodcutters, “and we haven’t a single coin to mend them.”', theme: 'engineer', margin: 'r9', art: p4PageN9, vig: p4Vig10, robin: [548, 204, 1.05, true],
     taps: { toothN9: tapToothN9, mothN9: tapMothN9, signN9: tapSignN9 },
     note: 'Close up, past the prince’s shoulder: the great cog on its post in front of the mill, with only six crooked, broken teeth left in it. The biggest woodcutter pulls out an empty pocket, a moth on the other one, his hand on the shoulder of the youngest, who is holding the foreman’s sign: a whole pile, one coin! Somebody has taken an enormous bite out of its corner, and nobody mentions it. Tap the cog: a tooth drops out and bounces, “plink!”, and the woodcutters wince; after six taps the cog is quite smooth, it turns round once, “creeeeak…”, and all the teeth hop back in. Tap the moth: it flutters round and home again. Tap the sign: it rocks, and crumbs fall from the bite. Beside it, what comes in and what is needed: a whole heap of boards brings in one coin, and one new cog costs twelve.' },
+  // page 9b
+  { text: '“Our foreman told us the king said to sell a whole pile of boards for one silver coin.” “I never said that!” said the king.', theme: 'engineer', margin: 'r9', art: p4PageN9, vig: p4Vig10, robin: [60, 60, 1, false],
+    taps: {},
+    note: 'STAND-IN' },
   // page 10
   { text: '“Never sell a tree for less than it’s worth,” said the prince. Then he took a block of hard wood and carved a brand-new cog. Chip, chip, chip, one tooth at a time.', theme: 'autumn', margin: 'r10', art: p4Page10N10, vig: p4Vig10N10, robin: [258, 154, .95, false],
     taps: { chipN10: tapChipN10, sneezeN10: tapSneezeN10, meshN10: tapMeshN10 },
@@ -82,6 +90,10 @@ const PAGES = [
   { text: 'That afternoon, they came to a farmer in a field of nothing but mud. “Every time it rains,” he said, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'r12', art: pMudN12, vig: vMudN12, robin: ROBIN_N12,
     taps: { rainN12: tapRainN12, swimN12: tapSwimN12, washN12: tapWashN12 },
     note: 'The farmer, up close, holding his empty seed sack upside down in a field of mud, with the bare mountain and its dry channels behind him and the prince and the king listening. Tap, and the cloud bursts: the water comes down the channels and takes the seeds, the scarecrow and the fence, and very nearly the farmer’s trousers, before it all drains away. The puddle at the front has four toes, which nobody mentions; tap it and a frog swims a length. Beside it, the same little field before and after the rain, and a tap washes the seeds away.' },
+  // page 12b
+  { text: '“The trees used to hold the rain back. But the king said to cut them all down.” “I NEVER said that!” said the king, and the prince and the princess said it with him.', theme: 'autumn', margin: 'r12', art: pMudN12, vig: vMudN12, robin: [60, 60, 1, false],
+    taps: {},
+    note: 'STAND-IN' },
   // page 13
   { text: 'The prince remembered his books. “Dig long ditches across the hill, as level as a tabletop. They’re called swales.”', theme: 'autumn', margin: 'r13', art: pLineN13, vig: vLevelN13, robin: ROBIN_N13,
     taps: TAPS_N13,
@@ -102,6 +114,10 @@ const PAGES = [
   { text: '“This young man,” said the king to the princess, “is very wise indeed.” And the princess quite agreed.', theme: 'royal', margin: 'r15b', art: pageN15b, vig: dv4Blush, robin: [416, 62, 1, false],
     taps: { bumpN15b: tapBumpN15b, lampN15b: tapLampN15b },
     note: 'Inside the carriage as it rolls on, full of evening light: the king telling the princess behind his hand, the princess a little pink, and the prince by himself on the other seat, gazing out of the window, who hasn’t heard a word. Tap anywhere: “BUMP!” All three fly up in the air, crown and all, and come down, plop, plop, plop, in different seats, with the princess next to the prince. She goes very pink and a heart floats up. The next bump puts them all back. Tap the lamp and it swings. Beside it, why cheeks go pink: the tiny blood tubes near the skin open wide.' },
+  // page 15c
+  { text: '“Three orders,” said the king, “and I never gave one of them. Somebody is pretending to be me.”', theme: 'royal', margin: 'r15b', art: pageN15b, vig: dv4Blush, robin: [60, 60, 1, false],
+    taps: {},
+    note: 'STAND-IN' },
 
   /* ---- the ogre’s house: that same afternoon ---- */
   // page 16
@@ -136,6 +152,14 @@ const PAGES = [
   { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'h23', art: p4Page24, vig: dv4BrokenStep, robin: [1060, 333, 1, true],
     taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
     note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
+  // page 23b
+  { text: '“Nobody does what an ogre says,” said the ogre. “But everybody does what the king says. So I just say the king said it!”', theme: 'manor', margin: 'h23', art: p4Page24, vig: dv4BrokenStep, robin: [60, 60, 1, false],
+    taps: {},
+    note: 'STAND-IN' },
+  // page 23c
+  { text: '“And did nobody ask the king if he really said it?” asked Boots. “Nobody ever did,” chuckled the ogre.', theme: 'manor', margin: 'h23', art: p4Page24, vig: dv4BrokenStep, robin: [60, 60, 1, false],
+    taps: {},
+    note: 'STAND-IN' },
   // page 24
   { text: 'The ogre was hungry, so he ate a chair. Then he ate all the other chairs. “Where will you sit now?” asked Boots. The ogre hadn’t thought of that.', theme: 'manor', margin: 'h24', art: p24_N24, vig: vMade_N24, robin: ROBIN_N24,
     taps: { eatN24: tapEat_N24, askN24: tapAsk_N24, madeN24: tapMade_N24 },
@@ -145,7 +169,7 @@ const PAGES = [
     taps: Object.assign({ swingN25: tapSwing_N25 }, TAPS_Clock4),
     note: NOTE_N25 },
   // page 26
-  { text: '“I had my woodcutters cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'h26', art: p26_N26, vig: vPlant_N26, robin: [402, 577, 1, true],
+  { text: '“I told my woodcutters the king said to cut down every tree in the woodlot, and plant none. And when those were gone, I sent them up the mountain!”', theme: 'manor', margin: 'h26', art: p26_N26, vig: vPlant_N26, robin: [402, 577, 1, true],
     taps: { fellN26: tapFell_N26, sill425: tapSill425, plantN26: tapPlant_N26 },
     note: NOTE_N26 },
   // page 26b
