@@ -153,9 +153,9 @@ const PAGES = [
     taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
     note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
   // page 23b
-  { text: '“Nobody does what an ogre says,” said the ogre. “But everybody does what the king says. So I just say the king said it!”', theme: 'manor', margin: 'h23', art: p4Page24, vig: dv4BrokenStep, robin: [60, 60, 1, false],
-    taps: {},
-    note: 'STAND-IN' },
+  { text: '“Nobody does what an ogre says,” said the ogre. “But everybody does what the king says. So I just say the king said it!”', theme: 'manor', margin: 'h23b', art: page_N23b, vig: vig_N23b, robin: [1136, 598, 1, true],
+    taps: { playN23b: tapPlay_N23b, jarsN23b: tapJars_N23b },
+    note: NOTE_N23b },
   // page 23c
   { text: '“And did nobody ask the king if he really said it?” asked Boots. “Nobody ever did,” chuckled the ogre.', theme: 'manor', margin: 'h23', art: p4Page24, vig: dv4BrokenStep, robin: [60, 60, 1, false],
     taps: {},
