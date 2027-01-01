@@ -21,8 +21,9 @@ EXTRA_POSES.aloft2 = ({ sx, sy, side, H }) => [[sx + side * H * .09, sy - H * .1
 // but this one is as big as a cartwheel. The old one leans on the wall. The
 // king is impressed, and the princess is smiling. Tap the prince or his cog and
 // it goes on with a click: everything turns, the saw sings, the sawdust flies
-// and the woodcutters cheer, each with a silver coin held up in his hand (the
+// and the woodcutters cheer, with silver coins held up in their hands (the
 // coins come only once the saw is cutting, a moment after it starts: “soon”).
+// Then pop, pop, the coins hop down into their pockets, and there they stay.
 // Tap again and it comes off, to be fitted again.
 function p4Page12() {
   const C = COG412, S = SAW412, fy = 610, r2 = 42, c2x = C.x + C.R + r2 + 13;
@@ -53,9 +54,16 @@ function p4Page12() {
   // like the coins beside the words
   const pay = `<g class="pay412">${marketCoin(0, -17, 14, 'silver')}</g>`;
   s += '<g data-tap="cheer412" data-px="800" data-py="200">';
-  [[WOODCUTTER, 960, 646, -1, 'hip'], [CUTTER_THIN, 652, 644, -1, 'tie'], [CUTTER_YOUNG, 1038, 628, -1, 'clap'], [CUTTER_BIG, 868, 650, -1, 'clasp4']].forEach(([sp, x, y, look, pose], i) => {
+  let front = '';
+  [[WOODCUTTER, 984, 646, -1, 'hip'], [CUTTER_THIN, 652, 644, -1, 'tie'], [CUTTER_BIG, 868, 650, -1, 'clasp4'], [CUTTER_YOUNG, 562, 782, -1, 'clap']].forEach(([sp, x, y, look, pose], i) => {
     const at = `translate(${x},${y}) scale(${f(K * (sp === CUTTER_BIG ? 1.1 : 1) * 100) / 100},${K})`, d = `style="animation-delay:${i * 90}ms"`;
-    s += `<g class="wait412">${g(at, fineLines(person(sp, { arms: { L: pose, R: pose }, face: Object.assign({ look }, HOPE) }), .86))}</g><g class="joy412"><g class="hop412" ${d}>${g(at, fineLines(person(sp, { arms: { L: 'up', R: 'up' }, held: { R: pay }, face: JOY }), .86))}</g></g>`;
+    // the youngest is in front of the turning cogs, so he keeps his hands lower
+    const kx = K * (sp === CUTTER_BIG ? 1.1 : 1), high = sp === CUTTER_YOUNG ? 'wave' : 'up';
+    let man = `<g class="wait412">${g(at, fineLines(person(sp, { arms: { L: pose, R: pose }, face: Object.assign({ look }, HOPE) }), .86))}</g><g class="joy412"><g class="hop412" ${d}>${g(at, fineLines(person(sp, { arms: { L: high, R: high }, held: { L: pay, R: pay }, face: JOY }), .86))}</g></g>`;
+    // the coins hop into his pockets, and then he stands there, proud and jingling
+    man += hoppingCoins11(sp, x, y, kx, K, i * 60, high) + `<g class="richMenN11"><g class="patN11" ${d}>${g(at, fineLines(person(wealthy11(sp), { arms: { L: 'hip', R: 'hip' }, face: { eyes: 'closed', brows: 'normal', mouth: 'grin' } }), .86))}</g></g>`;
+    // the youngest is at the front, where we can see his pockets best
+    if (sp === CUTTER_YOUNG) front = ell(x, y + 2, 62, 8, 'rgba(50,30,10,.28)', 0, 'none') + man; else s += man;
   });
   s += '</g>';
   // the long shaft out to the saw, on its trestles
@@ -73,6 +81,7 @@ function p4Page12() {
   let dust = '';
   for (const [x, y, q, d] of [[-40, 64, 5, 0], [-66, 92, 4, .12], [-20, 108, 5, .24], [-88, 70, 3.4, .36], [-54, 124, 4, .48], [-4, 84, 3.6, .18], [-104, 110, 3.4, .06], [-30, 140, 4.4, .42], [-76, 146, 3.6, .3]]) dust += `<g class="dust412" style="animation-delay:${d}s">${circ(S.x + x, S.y + y, q, '#f0d59c', 1, '#a8834a')}</g>`;
   s += sawdust4(760, 652, 66) + `<g class="run412">${dust}${sawdust4(736, 656, 88)}</g>`;
+  s += `<g data-tap="cheer412" data-px="562" data-py="560">${front}</g>`;
   // ---- the king and the princess, who have come in to see ----
   s += `<g data-tap="proud412" data-px="1080" data-py="330">`;
   s += ell(984, 778, 78, 9, 'rgba(50,30,10,.28)', 0, 'none') + g('translate(984,776) scale(1.3)', fineLines(person(PRINCESS, { arms: { L: 'clap', R: 'clap' }, face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' }, altFace: { eyes: 'closed', brows: 'normal', mouth: 'grin' } }), .82));
@@ -83,7 +92,7 @@ function p4Page12() {
   // his shavings and tools
   const r = rng(412);
   for (let i = 0; i < 13; i++) s += shaving(290 + r() * 250, 716 + r() * 58, 1.1 + r() * .6, r() * 360);
-  s += mallet(330, 766, -10) + chisel(462, 752, 12);
+  s += mallet(300, 766, -10) + chisel(424, 756, 8);
   s += `<g data-tap="fit412" data-px="${C.x}" data-py="300">`;
   // the place where the cog goes
   s += `<g class="unfit412">${circ(C.x, C.y, C.R + 15, 'rgba(255,246,220,.26)', 2.8, '#fff3d0', { 'stroke-dasharray': '9 7' })}${circ(C.x, C.y, 13, '#3a2617', 2.4)}${haloNote(C.x - 22, C.y + 62, 'here', 30)}</g>`;
@@ -106,6 +115,7 @@ function tapFit412(c) {
   pg._fitting = true; setTimeout(() => { pg._fitting = false; }, 1500);
   if (pg.classList.contains('fitted412')) {
     pg.classList.remove('sawing412');
+    emptyAgain11(pg);
     c.later(() => pg.classList.remove('fitted412'), 250);
     return;
   }
@@ -116,6 +126,7 @@ function tapFit412(c) {
     c.pop(COG412.x, COG412.y - 120, 'click!', 44);
     sing412(c, 500);
     c.pop(850, 150, 'clink, clink!', 34, 1700);
+    payDay11(c, 2900);
   }, 1050);
 }
 function tapSaw412(c) {
@@ -125,7 +136,7 @@ function tapSaw412(c) {
 }
 function tapCheer412(c) {
   c.once(c.pg, 'cheering412', 2000);
-  c.pop(840, 180, 'hooray!', 44);
+  c.pop(840, 180, c.pg.classList.contains('richN11') ? 'jingle, jingle!' : 'hooray!', 44);
 }
 function tapProud412(c) {
   c.once(c.el, 'cheer', 2200);
