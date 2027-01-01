@@ -95,11 +95,6 @@ function seatPorts5(id, sp, o = {}) {
   return s;
 }
 function seatDropPorts5(sp) { return sp.H * .27 - 14; }
-// Where a sitting person's hand is, in the picture.
-function seatHandPorts5(x, gy, k, sp, arms, face = 1, which = 'near') {
-  const [px, py] = tpArms(sp, arms)[which].slice(2);
-  return [x + face * k * px, gy + k * (py + seatDropPorts5(sp))];
-}
 // Lines that stand for writing, n of them, w wide, from (x, y) down: some
 // curling, some up and down, some in dashes, so that each scholar's looks
 // different; but never real letters.
@@ -135,12 +130,6 @@ function palmPorts5(x, gy, h, lean = 0, nuts = 'walnut') {
 
 /* ---------- page 29: PastMaps5 ---------- */
 
-// The torn edge of the king's biggest map, down across the picture.
-const TORN_PastMaps5 = (() => {
-  const r = rng(2901), pts = [];
-  for (let i = 0; i <= 38; i++) { const t = i / 38; pts.push([f(424 - 96 * t + 20 * Math.sin(t * 9) + (r() - .5) * 20), f(TP_TOP + t * (TP_BOTTOM - TP_TOP))]); }
-  return pts;
-})();
 // A little place drawn on the map: a patch of land with a castle, a
 // spire or a farm on it. Drawn the way he draws his own home.
 function placePastMaps5(x, y, k, kind, flag) {
@@ -154,29 +143,6 @@ function placePastMaps5(x, y, k, kind, flag) {
     s += tpShape('M-24 0 L-24 -14 L24 -14 L24 0Z', 'lime', 'a', 2.4) + tpShape('M-30 -12 L-16 -32 L16 -32 L30 -12Z', 'weld', 'c', 2.6);
   }
   return g(`translate(${x},${y}) scale(${k})`, s);
-}
-// The map itself: the sea in pale ink, home at the top with its red flag,
-// the neighbours' lands all down the coast, each with its castle, and the
-// ship's way past them in red stitches, off the edge.
-function mapPastMaps5() {
-  const edge = TORN_PastMaps5.map(p => p.join(' ')).join(' L');
-  const sheet = `M0 ${TP_TOP} L${edge} L0 ${TP_BOTTOM}Z`;
-  let s = pth(sheet, tpFill('lime', 'a'), 0, 'none');
-  const r = rng(2902);
-  for (let i = 0; i < 26; i++) { const x = 180 + r() * 150, y = 80 + r() * 640; s += pth(`M${f(x)} ${f(y)} q6 -5 12 0 q6 5 12 0`, 'none', 2, TP.woad[1]); }
-  // the coast, with a blue line along it
-  const land = 'M0 58 L150 58 C176 92 128 120 150 158 C170 192 226 188 224 230 C222 264 168 262 160 300 C152 336 212 340 218 380 C222 416 168 424 160 458 C152 492 196 506 190 548 C186 590 146 596 150 642 C154 690 176 700 170 742 L0 742Z';
-  s += pth(land, 'none', 13, TP.woad[1]) + tpShape(land, 'sage1', 'b', 3);
-  // the lines between one land and the next
-  s += pth('M0 210 C60 196 90 180 150 168 M0 372 C60 350 100 330 158 306 M0 520 C60 500 100 476 158 462', 'none', 3, TP.walnut[0], { 'stroke-dasharray': '10 7' });
-  s += placePastMaps5(74, 158, 1.25, 'castle', 'madder') + placePastMaps5(160, 238, .95, 'spire') + placePastMaps5(66, 304, .95, 'farm') + placePastMaps5(64, 454, .95, 'castle', 'sage') + placePastMaps5(158, 402, .95, 'castle', 'weld') + placePastMaps5(70, 660, 1, 'spire') + placePastMaps5(146, 556, .8, 'farm');
-  for (const [x, y] of [[24, 236], [48, 246], [116, 516], [22, 570], [112, 700], [24, 716], [24, 112], [124, 112]]) s += tpTree(x, y, 40, 'sage', 'a');
-  // the way he has come: down past them all, and off the edge
-  s += pth('M170 126 C250 130 268 200 262 290 C256 390 236 440 246 510 C254 566 290 602 342 612', 'none', 5, TP.madder[0], { 'stroke-dasharray': '13 10' });
-  // the torn edge: a pale band of torn threads, then the edge itself
-  const inner = TORN_PastMaps5.map(([x, y], i) => `${f(x - 9 - (i % 3) * 3)} ${y}`).reverse().join(' L');
-  s += pth(`M${edge} L${inner}Z`, TP.snow[0], 0, 'none') + pth(`M${inner}`, 'none', 1.4, TP.inkLight) + tpLine(`M${edge}`, 3.4);
-  return s;
 }
 // The Southern Cross and the two bright stars that point to it, from their
 // true places in the sky, tilted as it rises: [x, y, size].
@@ -193,116 +159,7 @@ const CROSS_PastMaps5 = (() => {
   });
 })();
 
-// Night, and the ship sails right off the edge of the map. On the left is
-// the map, with home and the neighbours' lands and the ship's way past them
-// in red stitches; its edge is torn, and beyond it is the real dark sea,
-// with stars the king has never seen, the Southern Cross among them. He
-// holds a map that is no use at all now. The enormous owl is green with
-// seasickness and hugs the mast.
-function pPastMaps5() {
-  const SX = 608, SY = 636, SK = 1, HZ = 470;
-  let s = tpGround();
-  // the night and the sea
-  s += rct(0, TP_TOP, 1200, HZ - TP_TOP, tpFill('woad', 'c'), 0, 'none') + rct(0, TP_TOP, 1200, HZ - TP_TOP, TP.ink, 0, 'none', { opacity: .46 });
-  s += rct(0, HZ, 1200, 60, tpFill('woad', 'c'), 0, 'none') + tpLine(`M0 ${HZ} L1200 ${HZ}`, 3);
-  const C = CROSS_PastMaps5, keep = C.map(([x, y]) => [x, y, 56]).concat([[1096, 184, 110]]), r = rng(2903);
-  let stars = '';
-  for (let i = 0, n = 0; i < 700 && n < 36; i++) {
-    const x = 440 + r() * 740, y = 76 + r() * (HZ - 100);
-    if (x > SX - 226 && x < SX + 186 && y > 150) continue;
-    if (keep.some(([kx, ky, d]) => Math.hypot(x - kx, y - ky) < d)) continue;
-    keep.push([x, y, 50]);
-    stars += tpStar(x, y, 5 + r() * 6, r() < .3 ? 'weld1' : 'snow');
-    n++;
-  }
-  s += stars;
-  // the Southern Cross (tap it: its lines are drawn, star to star)
-  let cross = rct(800, 74, 390, 340, 'transparent', 0, 'none');
-  cross += pth(`M${C[0][0]} ${C[0][1]} L${C[1][0]} ${C[1][1]}`, 'none', 5, TP.weld[1], { pathLength: 1, class: 'lnPastMaps5' }) + pth(`M${C[3][0]} ${C[3][1]} L${C[2][0]} ${C[2][1]}`, 'none', 5, TP.weld[1], { pathLength: 1, class: 'lnPastMaps5 ln2PastMaps5' });
-  for (const [x, y, q] of C) cross += circ(x, y, q * 1.5, TP.weld[1], 0, 'none', { opacity: .16 });
-  cross += `<g class="starsPastMaps5">${C.slice(0, 5).map(([x, y, q], i) => tpStar(x, y, q, i ? 'snow' : 'weld1')).join('')}</g>` + C.slice(5).map(([x, y, q]) => tpStar(x, y, q, 'snow')).join('');
-  s += `<g data-tap="crossPastMaps5" data-px="1096" data-py="130">${cross}</g>`;
-  // the far waves
-  s += p5WaveRow(506, 10, 90, 20, 'a') + p5WaveRow(548, 14, 120, 70, 'b') + p5WaveRow(596, 18, 150, 0, 'c');
-  // the map, with the ship half off it
-  s += mapPastMaps5();
-
-  // the ship, and everyone on board
-  const K = TP_KING3, sailors = TP_SAILORS;
-  const look = tpAt(P5S.mast - 18, P5S.nest + 26, tpPerson(sailors[2], { arms: 'point', mouth: 'o', eyes: 'big' }), 1, .4);
-  const ship = p5Ship({ id: 'p5cPastMaps5', sail: 'full', lookout: look });
-  let crew = p5Aboard(-212, P5S.castleFloor, sailors[3], { arms: 'push', eyes: 'big', mouth: 'o' }) + tpLimb(`M-196 ${P5S.castleFloor} L-176 -148`, 5, 'walnut');
-  crew += p5Aboard(212, P5S.castleFloor, sailors[1], { arms: 'skyward', mouth: 'o', eyes: 'big' });
-  // the king, with his map held out: the known world in one corner, and
-  // all the rest of it blank
-  const map = g('rotate(6)', tpShape('M-24 -46 C-4 -52 24 -40 46 -48 L44 26 C24 34 0 20 -22 28Z', 'lime', 'a', 2.8) + tpShape('M-23 -45 C-14 -48 -8 -48 -2 -47 C2 -38 -8 -34 -6 -26 C-6 -18 -16 -16 -23 -16Z', 'sage1', 'b', 2) + pth('M-14 -10 C0 0 10 -10 20 2', 'none', 2.6, TP.madder[0], { 'stroke-dasharray': '5 4' }));
-  crew += p5Aboard(-100, P5S.waistFloor, K, { arms: 'read', eyes: 'big', mouth: 'o', hold: map });
-  // the owl, hugging the mast with one wing
-  const owl = cls => {
-    let o = tpOwl({ sick: true, eyes: cls === 'green2PastMaps5' ? 'shut' : 'half' });
-    if (cls === 'green2PastMaps5') o = o.replace(/tp-sage1/g, 'tp-sage0') + ell(-52, -196, 16, 11, TP.sage[1], 0, 'none', { opacity: .7 }) + ell(52, -196, 16, 11, TP.sage[1], 0, 'none', { opacity: .7 });
-    return `<g class="${cls}">${o}</g>`;
-  };
-  const wing = tpShape('M-54 -186 C-82 -194 -112 -184 -138 -166 C-154 -172 -174 -164 -170 -152 C-182 -146 -180 -134 -168 -132 C-174 -122 -166 -112 -152 -116 C-128 -100 -88 -66 -48 -48 C-36 -92 -36 -146 -54 -186Z', 'walnut1', 'b', 3.4) + pth('M-164 -150 L-136 -146 M-164 -133 L-134 -130 M-150 -118 L-126 -120', 'none', 2.6, TP.walnut[0]) + tpFeathers([[-104, -160], [-78, -168], [-114, -134], [-88, -142], [-64, -148], [-94, -114], [-68, -122], [-72, -92], [-54, -98]], TP.walnut[0], 18, 2.6);
-  const oy = P5S.waistFloor + 6;
-  crew += `<g class="owlPastMaps5" data-tap="owlPastMaps5" data-px="${SX + 60}" data-py="${SY - 260}">${g(`translate(62,${oy}) rotate(-5) scale(${P5S.pk})`, owl('green1PastMaps5') + owl('green2PastMaps5') + wing)}</g>`;
-  s += `<g class="shipPastMaps5">${g(`translate(${SX},${SY}) scale(${SK})`, ship.back + crew + ship.front)}</g>`;
-  // the near waves, which stop at the torn edge of the map
-  s += `<clipPath id="p5cPastMaps5m"><path d="M${TORN_PastMaps5.map(p => p.join(' ')).join(' L')} L1200 742 L1200 58Z"/></clipPath>` + g('', p5WaveRow(652, 24, 190, 40, 'a') + p5WaveRow(706, 24, 240, 120, 'b'), { 'clip-path': 'url(#p5cPastMaps5m)' });
-  // the robin, on a corner of the map
-  s += tpRobin(372, 118, .72, false);
-  return s + tpBorder('waves', tpSunAt(16.4));
-}
-function tapOwl_PastMaps5(c) {
-  c.once(c.el.closest('svg'), 'queasyPastMaps5', 3200);
-  c.pop(690, 340, 'hoooo…', 36, 500);
-}
-function tapCross_PastMaps5(c) {
-  c.once(c.el.closest('svg'), 'drawingPastMaps5', 3800);
-  c.pop(1010, 380, 'the Southern Cross!', 30, 1300);
-}
-
-// Beside it: why the stars change. The Earth is round. A ship far north
-// sees the North Star high in the sky; at the equator it is right down on
-// the horizon; further south the bulge of the Earth hides it, and new
-// stars have come up. True from anywhere: it says which way each looks.
-function vPastMaps5() {
-  let s = vigSheet('New Stars in the South', 529, 32);
-  // the Earth, with its equator, and the North Star straight above the
-  // North Pole
-  const cx = 142, cy = 298, R = 98;
-  s += circ(cx, cy, R, '#8fb8dc', 2.6, SEPIA);
-  const lands = 'M88 232 C104 214 134 210 146 224 C156 236 130 244 132 260 C134 276 108 282 96 268 C84 258 78 244 88 232Z M116 300 C138 292 160 306 158 326 C156 348 142 366 132 372 C124 358 122 340 112 326 C106 316 108 304 116 300Z';
-  s += pth(lands, '#d9c49a', 1.6, SEPIA) + hatchFill(lands, 'hatch', .35);
-  s += pth(`M${cx - R} ${cy} Q${cx} ${cy + 24} ${cx + R} ${cy}`, 'none', 1.8, SEPIA, { 'stroke-dasharray': '7 5' });
-  s += ln(cx, 200, cx, 160, SEPIA, 2, { 'stroke-dasharray': '6 5' }) + star4(cx, 128, 22, GOLD);
-  s += note(cx + 24, 122, 'North', 24) + note(cx + 24, 146, 'Star', 24);
-  // the ship in three places down the side, each standing on the Earth
-  const ship = g('scale(1.15)', pth('M-15 -4 L15 -4 L10 4 L-11 4Z', '#a87d53', 1.4, SEPIA) + ln(0, -4, 0, -27, '#6a4327', 2) + pth('M-9 -24 L9 -24 C12 -17 12 -11 9 -7 L-9 -7 C-6 -11 -6 -17 -9 -24Z', '#f7edd3', 1.4, SEPIA));
-  const rows = [[-46, 162], [0, 284], [38, 406]];
-  rows.forEach(([a, y], i) => {
-    const t = a * Math.PI / 180, x0 = cx + R * Math.cos(t), y0 = cy + R * Math.sin(t);
-    s += g(`translate(${f(x0)},${f(y0)}) rotate(${a + 90})`, ship);
-    s += circ(x0 - 26 * Math.cos(t), y0 - 26 * Math.sin(t), 13, '#f7edd3', 1.4, SEPIA) + note(x0 - 26 * Math.cos(t), y0 - 26 * Math.sin(t) + 8, String(i + 1), 24, 'middle');
-    // what the sailors see from there: sky, sea and stars
-    const X = 326, W = 118, H = 92, top = y - 52, sea = top + 68;
-    s += rct(X, top, W, H, '#33506e', 0, 'none') + rct(X, sea, W, H - 68, '#6d9cc6', 0, 'none') + ln(X, sea, X + W, sea, SEPIA, 2);
-    for (const [dx, dy] of [[12, 14], [100, 30], [26, 44], [104, 56], [84, 12]]) if (!(i === 2 && dx > 80 && dy < 20)) s += circ(X + dx, top + dy, 1.8, '#f7edd3', 0, 'none');
-    if (i < 2) { s += star4(X + W / 2, i ? sea - 9 : top + 18, 13, '#f3d34a'); }
-    else {
-      const P = [[62, 8, 7], [56, 58, 8], [40, 32, 7], [76, 24, 7], [68, 40, 3.6]];
-      s += pth(`M${X + 62} ${top + 8} L${X + 56} ${top + 58} M${X + 40} ${top + 32} L${X + 76} ${top + 24}`, 'none', 1.6, '#f3d34a') + P.map(([dx, dy, q]) => star4(X + dx, top + dy, q, '#f7edd3')).join('');
-    }
-    s += rct(X, top, W, H, 'none', 2.4, SEPIA) + circ(X, top, 15, '#f7edd3', 1.6, SEPIA) + note(X, top + 8, String(i + 1), 24, 'middle');
-    const words = [['up high'], ['very low'], ['gone! New', 'stars rise']][i];
-    s += note(X + W + 12, top + (words.length > 1 ? 40 : 54), words[0], 24) + (words[1] ? note(X + W + 12, top + 68, words[1], 24) : '');
-  });
-  s += note(142, 436, 'the round', 24, 'middle') + note(142, 462, 'Earth hides it', 24, 'middle');
-  return s;
-}
 const ROBIN_PastMaps5 = null;
-const TAPS_PastMaps5 = { owlPastMaps5: tapOwl_PastMaps5, crossPastMaps5: tapCross_PastMaps5 };
-const NOTE_PastMaps5 = 'Tapestry night. On the left lies the king’s map: home at the top with its red flag, and all down the coast the neighbours’ lands, each with its own castle, spire or farm. Red stitches show the way he has come, past every one of them, and right off the edge. The edge is torn paper, and beyond it is the real sea, dark and wide. The ship is sailing out over the tear under stars the king has never seen, with the Southern Cross high on the right and the two bright stars that point to it. The king holds out a little map that has hardly anything on it. Beside him the enormous owl is green and seasick, with one wing wrapped round the mast. The robin sits on the map. Tap the owl: the ship rolls and she turns even greener, “hoooo…”. Tap the stars: golden lines join up the Southern Cross. Beside it, the round Earth with a ship in three places. Far north, the North Star is up high; at the equator it is very low; and in the south the round Earth hides it, and new stars rise.';
 
 /* ---------- page 31: China5 ---------- */
 
@@ -810,25 +667,6 @@ function tapBoard_India5(c) {
   c.pop(600, 540, 'zero!', 34, 1700);
 }
 
-// Beside it: what a zero can do. One mango; put a zero on the end, and it
-// is ten mangoes; one more zero, and it is ten rows of ten.
-function vIndia5() {
-  let s = vigSheet('What Zero Can Do', 532, 34);
-  const RED = '#b03a2c';
-  const num = (x, y, t, size) => `<text x="${x}" y="${y}" font-family="${HAND}" font-size="${size}" fill="${SEPIA}" text-anchor="middle">1${t ? `<tspan fill="${RED}">${t}</tspan>` : ''}</text>`;
-  const mango = (x, y, k, leaf) => g(`translate(${f(x)},${f(y)}) scale(${k})`, pth('M-13 6 C-17 -3 -6 -13 4 -12 C14 -11 17 -1 11 4 C6 8 0 6 -4 9 C-8 12 -12 10 -13 6Z', '#eeb443', 1.8 / k, SEPIA) + pth('M4 -12 C14 -11 17 -1 11 4 C6 8 0 6 -4 9 C4 2 10 -4 4 -12Z', '#d9713a', 0, 'none', { opacity: .6 }) + (leaf ? ln(4, -12, 7, -18, SEPIA, 2 / k) + pth('M7 -16 C12 -24 22 -24 26 -18 C20 -12 12 -12 7 -16Z', '#7f9e54', 1.5 / k, SEPIA) : ''));
-  // one
-  s += mango(108, 246, 3.1, true);
-  // ten: two rows of five
-  for (let i = 0; i < 10; i++) s += mango(212 + (i % 5) * 30, 232 + Math.floor(i / 5) * 34, .92, false);
-  // a hundred: ten rows of ten
-  for (let i = 0; i < 100; i++) s += mango(400 + (i % 10) * 17.4, 164 + Math.floor(i / 10) * 17.4, .52, false);
-  s += num(108, 390, '', 58) + num(272, 390, '0', 58) + num(478, 390, '00', 58);
-  s += pth('M136 366 C160 344 196 344 220 362', 'none', 2.4, SEPIA) + arrowHead(220, 362, .7, 12, 2.4) + pth('M318 370 C344 354 384 354 412 368', 'none', 2.4, SEPIA) + arrowHead(412, 368, .6, 12, 2.4);
-  s += note(178, 334, '× 10', 26, 'middle') + note(364, 344, '× 10', 26, 'middle');
-  s += note(300, 436, 'A zero on the end of a number', 26, 'middle') + note(300, 466, 'makes it ten times bigger.', 26, 'middle');
-  return s;
-}
 const ROBIN_India5 = null;
 const TAPS_India5 = { owlIndia5: tapOwl_India5, boardIndia5: tapBoard_India5 };
 const NOTE_India5 = 'Tapestry: a warm port in the south of India about a thousand years ago. A carved stone temple tower stands behind the palms, an elephant carries a log, and boats lie on the sand with their planks sewn together with rope. The king’s own ship is at anchor. A woman carries fruit on her head and a merchant weighs pepper. In the shade of a banyan an old teacher sits by his dust board, a tray of fine sand to write in, and the king sits cross-legged with the other pupils. On the board are 2, 1 and 0, and in front of it a dish of two mangoes, a dish of one, and an empty dish. The owl has been at the pepper, and it is all down her front. The robin sits on a boat. Tap the owl: “ah… ah… HOO!”, and she sneezes with her wings wide open in a cloud of pepper. Tap the dust board: the zero is smoothed away and written again, “zero!”. Beside it, what zero can do: one mango, ten mangoes and a hundred mangoes. A zero on the end of a number makes it ten times bigger.';
@@ -1003,45 +841,6 @@ function tapLamp_Baghdad5(c) {
   c.pop(+c.el.dataset.px, +c.el.dataset.py + 110, 'fwoosh!', 28, 150);
 }
 
-// Beside it: how one book becomes many. One person reads it aloud and four
-// write it down, so there are four copies; each of those is copied by four
-// more, and there are sixteen, enough to send to other cities. If one city
-// loses its books, the others still have theirs.
-function vBaghdad5() {
-  let s = vigSheet('One Book Becomes Many', 533, 32);
-  const COL = ['#a5483a', '#3f6e9a', '#c9962f', '#5e7f45'];
-  // a closed book, standing a little open
-  const book = (x, y, w, col) => g(`translate(${f(x)},${f(y)})`, rct(-w / 2, -w * .66, w, w * 1.32, col, 2, SEPIA, { rx: 2 }) + rct(w / 2 - w * .16, -w * .6, w * .16, w * 1.2, '#f7edd3', 1.2, SEPIA) + rct(-w * .24, -w * .34, w * .48, w * .24, '#f0d58a', 1.2, SEPIA));
-  // a scribe at his desk: head, cap and robe, with a pen on a page
-  const scribe = (x, y, col, face) => g(`translate(${x},${y}) scale(${face},1)`, pth('M-24 24 C-24 -4 -14 -14 0 -14 C14 -14 20 0 22 24Z', col, 1.8, SEPIA) + circ(0, -25, 11, '#d8a274', 1.8, SEPIA) + pth('M-13 -27 C-14 -44 12 -44 12 -28 C4 -32 -6 -32 -13 -27Z', '#f7edd3', 1.8, SEPIA) + pth('M2 -4 L20 6', 'none', 6, SEPIA) + pth('M2 -4 L20 6', 'none', 3, col) + ln(16, 14, 28, -10, SEPIA, 2.2) + pth('M8 24 L12 13 L36 13 L40 24Z', '#fffaf0', 1.6, SEPIA));
-  s += book(300, 118, 40, COL[0]) + note(340, 128, '1 book', 28);
-  const xs = [110, 236, 362, 488];
-  // four people write it down at once
-  xs.forEach((x, i) => {
-    s += arrow(300 + (x - 300) * .2, 156, x + (300 - x) * .06, 176, 2);
-    s += scribe(x, 226, COL[i], i < 2 ? 1 : -1);
-    // and each book is copied four times more
-    for (let j = 0; j < 4; j++) {
-      const bx = x - 45 + j * 30;
-      s += ln(x, 262, bx, 296, SEPIA, 1.8) + book(bx, 316, 23, COL[(i + j) % 4]);
-    }
-  });
-  s += note(56, 140, '4 people copy it', 26);
-  s += note(300, 368, '16 books', 28, 'middle');
-  // and off they go to other cities
-  const roads = [[108, 'dome'], [236, 'pagoda'], [364, 'temple'], [492, 'castle']];
-  for (const [x, kind] of roads) {
-    s += pth(`M${300 + (x - 300) * .42} 376 Q${300 + (x - 300) * .8} 380 ${x} 398`, 'none', 2.2, SEPIA, { 'stroke-dasharray': '7 6' });
-    let c = '';
-    if (kind === 'dome') c = rct(-26, -18, 52, 18, '#d9c49a', 1.8, SEPIA) + pth('M-14 -18 C-20 -34 -6 -42 0 -46 C6 -42 20 -34 14 -18Z', '#5f9a84', 1.8, SEPIA);
-    if (kind === 'pagoda') for (let i = 0; i < 3; i++) c += rct(-14 + i * 3, -14 - i * 16, 28 - i * 6, 14, '#e8dcc0', 1.6, SEPIA) + pth(`M${-24 + i * 4} ${-13 - i * 16} Q${-14 + i * 3} ${-15 - i * 16} ${-10 + i * 3} ${-21 - i * 16} L${10 - i * 3} ${-21 - i * 16} Q${14 - i * 3} ${-15 - i * 16} ${24 - i * 4} ${-13 - i * 16}Z`, '#7d8590', 1.6, SEPIA);
-    if (kind === 'temple') for (let i = 0; i < 5; i++) c += rct(-24 + i * 4.4, -10 - i * 9, 48 - i * 8.8, 9, i % 2 ? '#d9c49a' : '#c08e5e', 1.6, SEPIA) + (i === 4 ? circ(0, -50, 5, GOLD, 1.6, SEPIA) : '');
-    if (kind === 'castle') c = rct(-24, -20, 48, 20, '#d9c49a', 1.8, SEPIA) + rct(-8, -42, 16, 42, '#cdb585', 1.8, SEPIA) + pth('M-8 -42 v-6 h5 v6 M3 -42 v-6 h5 v6 M-24 -20 v-6 h6 v6 M18 -20 v-6 h6 v6', '#cdb585', 1.6, SEPIA);
-    s += g(`translate(${x},446)`, c);
-  }
-  s += note(300, 474, 'and off to other cities', 26, 'middle');
-  return s;
-}
 const ROBIN_Baghdad5 = null;
 const TAPS_Baghdad5 = { owlBaghdad5: tapOwl_Baghdad5, lampBaghdad5: tapLamp_Baghdad5 };
 const NOTE_Baghdad5 = 'Tapestry: Baghdad at night, about twelve hundred years ago. Across the river is the round city, with its ring of walls, and in the very middle a great green dome with a golden horseman on top. A boatman crosses in a round boat like a basket, with books on board. On the right the House of Wisdom is cut open to show arches full of books lying flat on their shelves, lamps on chains, and an astrolabe on the wall. A scholar reads aloud while three others, each dressed as they do in his own land, write it down, each in his own kind of writing. The king carries a pile of books. The owl has fallen asleep on a scroll that another scholar needs. The robin sits on the roof. Tap the owl: the scholar tugs and tuuugs, but she doesn’t budge, “zzz…”. Tap a lamp: “fwoosh!”, it flares up. Beside it, how one book becomes many: four people copy it, then each of those is copied four times, and there are sixteen, enough to send off to other cities.';

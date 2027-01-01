@@ -155,12 +155,6 @@ function p5EndScene() {
   s += p5EndShootingStar() + p5EndDream();
   return s;
 }
-// The prince dreams of his mountain, green again: "one day…"
-function tapDreamE5(c) {
-  if (c.pg.classList.contains('dreamingE5')) return;
-  c.once(c.pg, 'dreamingE5', 4800);
-  c.pop(350, 190, 'one day…', 34, 1500);
-}
 // The owl ruffles its wings and hoots.
 function tapHootE5(c) {
   const [x, y] = p5EndAt(...P5_END_OWL);
@@ -193,74 +187,6 @@ function p5EndPrince() {
 }
 // The colour of the drawing on the bare linen, before it is stitched.
 const P5_END_PEN = '#5d6b8c';
-// A tree the way tpTree weaves one, but only drawn on the linen, ready to
-// be stitched: its outline, dashed. Foot at (x, gy).
-function p5EndSketchTree(x, gy, h) {
-  const cr = h * .34, cy = gy - h + cr, pen = { 'stroke-dasharray': '9 7', 'stroke-linecap': 'round' };
-  return pth(`M${f(x - h * .05)} ${gy} L${f(x - h * .035)} ${f(cy + cr * .5)} M${f(x + h * .035)} ${f(cy + cr * .5)} L${f(x + h * .05)} ${gy}`, 'none', 4.6, P5_END_PEN, pen) +
-    pth(`M${f(x - cr)} ${f(cy)} C${f(x - cr)} ${f(cy - cr * 1.3)} ${f(x + cr)} ${f(cy - cr * 1.3)} ${f(x + cr)} ${f(cy)} C${f(x + cr)} ${f(cy + cr * .9)} ${f(x - cr)} ${f(cy + cr * .9)} ${f(x - cr)} ${f(cy)}Z`, 'none', 4.6, P5_END_PEN, pen);
-}
-// One picture of the tapestry, w × h with its top left at (x, y): bare
-// linen with a woven band round it. inner is drawn k times smaller, from
-// its own top left. band: how much of the band is stitched, from the left
-// (0 to 1); the rest is only drawn in. id: a name for its clip.
-function p5EndPanel(id, x, y, w, h, k, inner, band = 1) {
-  const b = 11;
-  let s = `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`;
-  s += g('', rct(x, y, w, h, 'url(#tp-linen)', 0, 'none') + g(`translate(${x},${y}) scale(${k})`, inner), { 'clip-path': `url(#${id})` });
-  // the band, with slanting bars across it, as along the tale's own pages
-  const ring = `M${x} ${y} H${x + w} V${y + h} H${x}Z M${x + b} ${y + b} V${y + h - b} H${x + w - b} V${y + b}Z`;
-  let woven = pth(ring, tpFill('oat1', 'c'), 0, 'none'), bars = '';
-  for (let t = x + 8; t < x + w - 4; t += 18) bars += `M${t} ${y + b - 1.5} L${t + 6} ${y + 1.5} M${t} ${y + h - 1.5} L${t + 6} ${y + h - b + 1.5} `;
-  for (let t = y + 20; t < y + h - 14; t += 18) bars += `M${x + 1.5} ${t + 6} L${x + b - 1.5} ${t} M${x + w - b + 1.5} ${t + 6} L${x + w - 1.5} ${t} `;
-  woven += tpLine(bars, 1.6) + tpLine(`M${x + b} ${y + b} V${y + h - b} H${x + w - b} V${y + b}Z`, 2);
-  s += `<clipPath id="${id}b"><rect x="${x - 4}" y="${y - 4}" width="${f(w * band + 4)}" height="${h + 8}"/></clipPath>` + g('', woven, { 'clip-path': `url(#${id}b)` });
-  // where it is not stitched yet, only its pencil lines
-  if (band < 1) s += pth(`M${f(x + w * band)} ${y} H${x + w} V${y + h} H${f(x + w * band)} M${f(x + w * band)} ${y + b} H${x + w - b} V${y + h - b} H${f(x + w * band)}`, 'none', 2.4, P5_END_PEN, { 'stroke-dasharray': '6 4' });
-  // and its outer edge, as far as it goes
-  return s + (band < 1 ? pth(`M${f(x + w * band)} ${y} H${x} V${y + h} H${f(x + w * band)}`, 'none', 2.4, TP.ink) : rct(x, y, w, h, 'none', 2.4, TP.ink));
-}
-// The end, beside the words: the tale goes on. The king's tale as one
-// tapestry in four pictures. Three are finished: the first king carrying
-// grain into his store (food), the second king holding up a silver coin
-// before his walls (coins), and the third king reading by his tower of
-// books (wisdom). The fourth is the prince's, and it is only half done:
-// he is stitched in already, holding up the key to the old lord's house,
-// but his bare mountain is still only drawn on the linen, dotted with the
-// trees still to come. Two little trees are already stitched in green, and
-// the needle is threaded with green wool for the next.
-function p5EndVig() {
-  let s = vigSheet('The Tale Goes On', 528, 30);
-  const PW = 236, PH = 148, k = .4, gy = 318, xs = [52, 312], ys = [92, 284];
-  const ground = tpShape(`M-10 ${gy} C150 ${gy - 8} 400 ${gy - 4} 600 ${gy - 10} L600 380 L-10 380Z`, 'sage', 'a');
-  // 1: the first king, and his grain store
-  const one = ground + g(`translate(300,${gy}) scale(.66)`, tpStore(0, 0, 330, { hoist: false, beam: false })) + tpTree(70, gy, 160, 'sage', 'b') +
-    tpAt(176, gy + 4, tpPerson(TP_KING1, { arms: 'carry', stride: .6, lean: 4, mouth: 'smile', load: tpSack(60, 84, 'oat', false) }), 1, 1);
-  // 2: the second king, his walls, and a silver coin
-  const two = tpWall(-20, 610, 176, gy) + tpTower(380, 520, 104, gy, [450]) + ground +
-    tpAt(210, gy + 4, tpPerson(TP_KING2, { arms: 'show', stride: .3, mouth: 'smile', hold: tpCoin(22) }), 1, 1);
-  // 3: the third king, old now, reading, and his tower of books
-  const three = ground + tpTree(330, gy, 170, 'sage', 'b') + tpTree(548, gy, 140, 'sage1', 'a') + g(`translate(440,${gy}) scale(.42)`, tpTallTower(0, 0, { id: 'ttE5' })) +
-    tpAt(172, gy + 4, tpPerson(TP_KING3_OLD, { arms: 'read', mouth: 'smile', hold: g('translate(-6,6)', tpBookOpen(44, 'woad')) }), 1, 1);
-  // 4: the prince, and his mountain, still to do
-  const P = (u, v) => [380 + u * 460, gy - v * 250];
-  const sil = [P(-.5, 0), P(-.41, .2), P(-.33, .45), P(-.27, .55), P(-.21, .5), P(-.11, .78), P(0, 1), P(.1, .8), P(.17, .67), P(.25, .7), P(.33, .5), P(.42, .22), P(.5, 0)];
-  const pen = { 'stroke-dasharray': '14 9', 'stroke-linecap': 'round' };
-  let four = pth(smooth(sil), 'none', 6, P5_END_PEN, pen) + pth(`M${pt(P(-.09, .8))} L${pt(P(-.03, .86))} L${pt(P(.02, .8))} L${pt(P(.07, .84))}`, 'none', 5, P5_END_PEN, pen);
-  four += pth(`M-10 ${gy} C150 ${gy - 8} 400 ${gy - 4} 600 ${gy - 10}`, 'none', 6, P5_END_PEN, pen);
-  for (const [x, y, h] of [[372, 300, 60], [430, 262, 54], [496, 296, 58], [318, 252, 50], [386, 214, 48], [458, 196, 44], [540, 250, 50]]) four += p5EndSketchTree(x, y, h);
-  four += tpTree(256, gy - 4, 64, 'sage', 'a') + tpTree(312, gy - 2, 58, 'sage', 'b');
-  four += tpAt(120, gy + 4, p5EndPrince(), 1, 1);
-  s += p5EndPanel('teE5a', xs[0], ys[0], PW, PH, k, one) + p5EndPanel('teE5b', xs[1], ys[0], PW, PH, k, two) + p5EndPanel('teE5c', xs[0], ys[1], PW, PH, k, three) + p5EndPanel('teE5d', xs[1], ys[1], PW, PH, k, four, .55);
-  // the needle, threaded with green wool, and the ball the wool comes from
-  const nx = xs[1] + 372 * k, ny = ys[1] + 254 * k;
-  s += pth(`M${f(nx + 26)} ${f(ny - 22)} C${f(nx + 60)} ${f(ny - 30)} ${f(nx + 64)} ${f(ny + 40)} 538 452`, 'none', 5.6, TP.ink) + pth(`M${f(nx + 26)} ${f(ny - 22)} C${f(nx + 60)} ${f(ny - 30)} ${f(nx + 64)} ${f(ny + 40)} 538 452`, 'none', 3.6, TP.sage[0]);
-  s += g(`translate(${f(nx)},${f(ny)}) rotate(-38)`, pth('M0 0 L32 -3.2 C39 -3.2 41 0 39 3.2 L32 3.2Z', '#d5dae2', 1.8, TP.ink) + ell(34.5, 0, 3.4, 1.4, TP.linen, .8, TP.ink));
-  s += circ(538, 452, 19, tpFill('sage', 'a'), 2.6, TP.ink) + pth('M524 444 C532 436 548 438 554 448 M522 456 C532 448 548 450 556 460 M528 466 C538 460 548 462 552 468', 'none', 2, TP.sage[1]);
-  // and what each one gave
-  [['food', 0, 0], ['coins', 1, 0], ['wisdom', 0, 1], ['and next…', 1, 1]].forEach(([t, i, j]) => { s += note(xs[i] + PW / 2, ys[j] + PH + 28, t, 26, 'middle'); });
-  return s;
-}
 
 // The end, beside the words: how a tapestry is made. The prince's picture
 // on an upright wooden loom. Threads are stretched tight from top to

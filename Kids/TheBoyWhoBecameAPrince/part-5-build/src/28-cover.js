@@ -165,13 +165,6 @@ function p5Cover() {
   }
   return s + crown(cx, cy - R - 30, 1.15);
 }
-// Tap a king on the banner: he holds his gift up in front of him, bobs it
-// twice and puts it down again, and says what it is.
-function tapGiftC5(c) {
-  const K = P5_COVER_KINGS.find(k => k.tap === c.el.dataset.tap);
-  c.once(c.el, 'holdingC5', 1900);
-  c.pop(K.pop[0], K.pop[1], K.word, 32);
-}
 // Tap the carriage: it rocks along the road, its wheels turning and its
 // flags fluttering, and from the window the king begins: “long, long ago…”
 function tapTaleC5(c) {

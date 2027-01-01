@@ -163,112 +163,10 @@ function tpRowTrain5(xs, gy, o = {}) {
 /* ---------- page 10: Train5 ---------- */
 // “But a wall is only as strong as the people who stand on it. So the farmers trained with spear and shield and bow, until they were as fierce as they were hard-working.”
 
-// An archer, facing right: drawn (the string pulled back to her cheek) or
-// just after letting go. Feet at (0,0).
-function tpArcherTrain5(sp, drawn, o = {}) {
-  const r = sp.H * .11, sy = -sp.H + r * 2 + 3, bx = 64, by = sy + 2, hx = r * 1.02, hy = by;
-  const tip = drawn ? [bx - 26, 74] : [bx - 12, 82];
-  const bow = `M${tip[0]} ${f(by - tip[1])} Q${bx + 14} ${f(by - 44)} ${bx} ${f(by)} Q${bx + 14} ${f(by + 44)} ${tip[0]} ${f(by + tip[1])}`;
-  const string = drawn ? `M${tip[0]} ${f(by - tip[1])} L${f(hx)} ${f(hy)} L${tip[0]} ${f(by + tip[1])}` : `M${tip[0]} ${f(by - tip[1])} L${tip[0]} ${f(by + tip[1])}`;
-  let s = tpPosedTrain5(sp, Object.assign({ stride: 1.1, far: [34, 6, bx, 2], near: drawn ? [-22, 6, hx, 2] : [-24, 0, -4, -8] }, o));
-  s = tpLimb(bow, 5, 'walnut1') + pth(string, 'none', 2.4, TP.ink) + s;
-  // over the body again: the bow in the hand, the string and the arrow
-  s += tpLimb(`M${bx} ${f(by - 16)} L${bx} ${f(by + 16)}`, 5, 'walnut') + circ(bx, by, 6.5, sp.skin, 2.6, TP.ink);
-  if (drawn) s += pth(string, 'none', 2, TP.ink) + g(`translate(${f(hx + 74)},${f(hy)})`, tpArrowTrain5()) + circ(hx, hy, 6.5, sp.skin, 2.6, TP.ink);
-  return s;
-}
 // An arrow pointing right, its point at (0,0), 76 long.
 function tpArrowTrain5() {
   return tpLimb('M-72 0 L-8 0', 2.4, 'walnut1') + tpShape('M-12 -5 L0 0 L-12 5Z', 'snow1', 'c', 2) + tpShape('M-76 -7 L-60 -7 L-54 0 L-60 7 L-76 7 L-70 0Z', 'madder', 'c', 1.8);
 }
-// The farmers' smallest: a girl with a pot lid for a shield and a wooden
-// spoon for a spear, half a beat behind the rest.
-const TP_KID_Train5 = { H: 128, skin: TP_SKIN[1], hair: 'weld', tunic: 'madder1', k: 'b', hose: 'walnut1' };
-
-function pTrain5() {
-  let s = tpGround();
-  s += tpCloud(330, 122, 170, 'snow') + tpCloud(930, 108, 140, 'snow');
-  s += tpHills([[-20, 300], [200, 262], [440, 286], [700, 250], [960, 276], [1220, 246]], 'sage1', 'a', 10, 101);
-  // the walls they are learning to stand on, and the cottages inside
-  for (const [x, flip] of [[190, false], [330, true], [560, false]]) s += tpCottage(x, 352, { smoke: true, k: .5, flip });
-  s += tpWall(60, 700, 372, 470, { mw: 30, gw: 20, mh: 22 }) + tpTower(0, 96, 306, 470) + tpTower(664, 762, 306, 470);
-  s += tpTree(850, 440, 130, 'sage', 'b') + tpTree(1150, 436, 110, 'sage1', 'a');
-  // the stubble field after the harvest, in rows, with sheaves stood to dry
-  s += tpHills([[-20, 466], [300, 456], [640, 468], [940, 452], [1220, 464]], 'weld1', 'c', 0, 102);
-  for (let row = 0; row < 7; row++) {
-    const y = 492 + row * 37;
-    let d = '';
-    for (let x = (row % 2) * 13; x < 1200; x += 26) d += `M${x} ${y} l-3 -8 M${x + 4} ${y} l2 -9`;
-    s += pth(d, 'none', 2, tpDarker(TP.weld[1], .3));
-  }
-  for (const [x, y] of [[590, 526], [646, 530], [884, 530]]) s += tpStook(x, y, .8);
-  // the king, walking along the line
-  s += tpAt(66, 706, tpPerson(TP_KING2, { arms: 'point', stride: .9, mouth: 'smile' }), 1, .94);
-  // the shield row, turnips on their spears, and the smallest at the end
-  const kidSpoon = tpLimb('M0 26 L0 -40', 4, 'walnut1') + tpShape('M-9 -52 C-9 -70 9 -70 9 -52 C9 -40 -9 -40 -9 -52Z', 'walnut1', 'a', 2.6);
-  s += `<g data-tap="huhTrain5" data-px="370" data-py="430"><g class="rowTrain5">${tpRowTrain5([212, 284, 356, 428, 500], 700, { turnip: true, spear: 268, shout: 'shoutTrain5', shieldClass: 'thrustTrain5' })}</g>` +
-    `<g class="kidTrain5">${tpAt(592, 706, tpAt(-34, -58, kidSpoon) + tpFrontTrain5(TP_KID_Train5, { shout: 'shoutTrain5' }) + tpAt(12, -56, circ(0, 0, 31, tpFill('slate1', 'c'), 3.6, TP.ink) + circ(0, 0, 23, 'none', 2, TP.ink) + tpShape('M-6 6 L-6 -6 L6 -6 L6 6Z', 'walnut', 'c', 2.4)))}</g></g>`;
-  // the straw target, on its legs, with two arrows already in it
-  const tx = 1010, ty = 566, ring = q => `M${tx - q * .5} ${ty} A${q * .5} ${q} 0 1 1 ${tx + q * .5} ${ty} A${q * .5} ${q} 0 1 1 ${tx - q * .5} ${ty}Z`;
-  s += `<g class="targetTrain5">${tpLimb(`M${tx + 8} ${ty - 40} L${tx + 50} 706`, 7, 'walnut') + tpLimb(`M${tx + 6} ${ty} L${tx - 24} 710`, 7, 'walnut')}` +
-    pth(`M${tx} ${ty - 78} L${tx + 20} ${ty - 78} A39 78 0 0 1 ${tx + 20} ${ty + 78} L${tx} ${ty + 78}Z`, tpFill('weld', 'a'), 3.6, TP.ink) +
-    tpShape(ring(78), 'weld1', 'c') + tpShape(ring(56), 'madder', 'a', 2.4) + tpShape(ring(35), 'oat', 'c', 2.4) + tpShape(ring(15), 'madder', 'a', 2.4) +
-    g(`translate(${tx + 8},${ty + 44}) rotate(6)`, tpArrowTrain5()) + g(`translate(${tx - 4},${ty - 52}) rotate(10)`, tpArrowTrain5()) +
-    `<g class="stuckTrain5">${g(`translate(${tx + 8},${ty - 3})`, tpArrowTrain5())}</g></g>`;
-  // the farmer's hat on a post, with an arrow through it: oh dear
-  s += tpLimb('M1128 706 L1128 500', 8, 'walnut');
-  s += g('translate(1128,500) rotate(7) scale(1.35)', tpShape('M-19 2 C-19 -30 19 -30 19 2Z', 'weld1', 'a', 3) + tpShape('M-38 4 Q0 -8 38 4 Q0 14 -38 4Z', 'weld1', 'c', 3) + pth('M-18 -5 Q0 -11 18 -5', 'none', 4, TP.madder[0]));
-  // (the arrow's tail on one side of the hat, its point on the other)
-  s += `<clipPath id="hatTrain5"><path d="M1040 440 H1112 V520 H1040Z M1144 440 H1200 V520 H1144Z"/></clipPath><g clip-path="url(#hatTrain5)">${g('translate(1178,484) rotate(4) scale(1.3)', tpArrowTrain5())}</g>`;
-  // the archers: one waiting her turn, one with his bow drawn
-  const waiter = Object.assign({}, TP_FOLK[3], { kerchief: 'woad1' }), bowDown = pth('M-20 -78 Q18 -40 6 0 Q18 40 -20 78', 'none', 11, TP.ink) + pth('M-20 -78 Q18 -40 6 0 Q18 40 -20 78', 'none', 5, TP.walnut[1]) + ln(-20, -78, -20, 78, TP.ink, 2);
-  s += tpAt(700, 640, tpPosedTrain5(waiter, { near: [22, 42, 38, 62], nearItem: g('translate(-2,0) rotate(24)', bowDown), mouth: 'smile' }), 1, .88);
-  s += `<g data-tap="thunkTrain5" data-px="820" data-py="480">${rct(745, 480, 150, 240, 'transparent', 0, 'none')}<g class="drawnTrain5">${tpAt(792, 706, tpArcherTrain5(TP_FOLK[2], true), 1, .94)}</g><g class="loosedTrain5">${tpAt(792, 706, tpArcherTrain5(TP_FOLK[2], false, { mouth: 'o', eyes: 'big' }), 1, .94)}</g></g>`;
-  s += `<g class="flyTrain5">${g('translate(884,563)', tpArrowTrain5())}</g>`;
-  // the robin, on top of the target, which is brave of him
-  s += tpRobin(1016, 471, .8, true);
-  return s + tpBorder('stones', tpSunAt(6.2));
-}
-function tapHuhTrain5(c) {
-  c.once(c.el.querySelector('.rowTrain5'), 'huhingTrain5', 1300);
-  c.once(c.el.querySelector('.kidTrain5'), 'kiddingTrain5', 1900);
-  c.pop(370, 440, 'HUH!', 60, 250);
-  c.pop(612, 540, 'huh!', 30, 900);
-}
-function tapThunkTrain5(c) {
-  c.once(c.svg, 'shootingTrain5', 2600);
-  c.pop(1000, 440, 'thunk!', 38, 420);
-}
-
-// Beside page 10: how a bow stores your strength. The same bow twice: bent,
-// with your pull saved up in the wood; and let go, the wood springing
-// straight and the arrow gone.
-function vTrain5() {
-  let s = vigSheet('How a Bow Stores Your Strength', 110, 29);
-  const cy = 262;
-  const limb = (d, hot) => pth(d, 'none', 17, SEPIA) + pth(d, 'none', 13, hot ? '#d9803f' : '#b98a52') + pth(d, 'none', 2, hot ? '#f6d9a0' : '#d9b27a', { 'stroke-dasharray': '16 9' });
-  const arrowAt = (x, y) => ln(x - 160, y, x - 8, y, SEPIA, 6) + ln(x - 160, y, x - 8, y, '#c9a068', 3) + pth(`M${x - 18} ${y - 9} L${x + 4} ${y} L${x - 18} ${y + 9}Z`, '#b8bec4', 1.8, SEPIA) + pth(`M${x - 158} ${y - 11} L${x - 134} ${y - 11} L${x - 122} ${y} L${x - 134} ${y + 11} L${x - 158} ${y + 11} L${x - 148} ${y}Z`, '#9e2b2f', 1.6, SEPIA);
-  // a fist, holding the bow or the string
-  const fist = (x, y) => pth(`M${x - 13} ${y - 15} Q${x + 14} ${y - 20} ${x + 14} ${y - 6} L${x + 14} ${y + 12} Q${x + 8} ${y + 20} ${x - 13} ${y + 15}Z`, '#e8c9a0', 2, SEPIA) + pth(`M${x} ${y - 7} H${x + 14} M${x} ${y + 1} H${x + 14} M${x} ${y + 9} H${x + 13}`, 'none', 1.4, SEPIA);
-  s += ln(302, 100, 302, 420, SEPIA, 1.4, { 'stroke-dasharray': '6 7', opacity: .7 });
-  // bent: the tips pulled back, the string in a V to the hand
-  s += pth(`M174 ${cy - 112} L82 ${cy} L174 ${cy + 112}`, 'none', 2.6, SEPIA);
-  s += limb(`M174 ${cy - 112} C216 ${cy - 92} 236 ${cy - 46} 236 ${cy} C236 ${cy + 46} 216 ${cy + 92} 174 ${cy + 112}`, true);
-  s += arrowAt(262, cy) + fist(236, cy) + fist(84, cy);
-  s += arrow(122, 172, 54, 172, 4.4);
-  s += note(90, 150, 'pull…', 28, 'middle') + note(158, 416, 'strength goes in', 25, 'middle');
-  // let go: nearly straight, the string trembling, the arrow away
-  s += pth(`M352 ${cy - 124} L352 ${cy + 124}`, 'none', 2.6, SEPIA) + pth(`M352 ${cy - 90} Q343 ${cy} 352 ${cy + 90} M352 ${cy - 90} Q361 ${cy} 352 ${cy + 90}`, 'none', 1.3, SEPIA, { opacity: .7 });
-  s += limb(`M352 ${cy - 124} C382 ${cy - 84} 386 ${cy - 40} 386 ${cy} C386 ${cy + 40} 382 ${cy + 84} 352 ${cy + 124}`, false) + fist(386, cy);
-  s += arrowAt(560, cy);
-  s += pth(`M444 ${cy - 26} H500 M430 ${cy + 26} H486`, 'none', 2, SEPIA, { opacity: .7 });
-  s += note(466, 128, 'let go!', 28, 'middle') + note(446, 416, 'it all comes out at once', 24, 'middle');
-  s += note(300, 456, 'Bent wood wants to spring straight again.', 25, 'middle');
-  return s;
-}
-const ROBIN_Train5 = null;
-const TAPS_Train5 = { huhTrain5: tapHuhTrain5, thunkTrain5: tapThunkTrain5 };
-const NOTE_Train5 = 'Tapestry: training in the stubble after the harvest, with the new walls behind. Five farmers, men and women, stand in a row with round painted shields; one wears a cooking pot for a helmet, and every spear has a turnip stuck on its point so nobody gets hurt. At the end is the smallest, with a pot lid and a wooden spoon. The second king walks along the line. On the right a farmer draws his bow at a straw target while a woman waits her turn, and beyond the target somebody’s hat hangs on a post with an arrow through it. The robin sits on the target. Tap the row: they stamp, “HUH!”, and the smallest does it too, a bit late. Tap the archer: the arrow flies, “thunk!”. Beside it, the same bow twice: pulled, with your strength saved up in the bent wood, and let go, when it all comes out at once and the arrow flies.';
 
 /* ---------- page 12: Whoop5 ---------- */
 // “The next winter, the raiders came whooping down from the hills, every one running his own way.”
@@ -389,42 +287,8 @@ function tapMmfWhoop5(c) {
   c.pop(1090, 540, 'mmf!', 36);
 }
 
-// Beside page 12: six people and one cart stuck in the mud. Three pulling
-// each way: the pulls cancel out, and it stays put. All six the same way:
-// the pulls add up, and out it comes.
-function vWhoop5() {
-  let s = vigSheet('Pull Together', 112, 32);
-  const cols = ['#c9635a', '#7da2c5', '#e0c068', '#a6b97c', '#c9b48a', '#a87d53'];
-  // someone leaning into a rope, pulling right (or left)
-  const puller = (x, gy, i, left) => g(`translate(${x},${gy}) scale(${left ? -1 : 1},1) rotate(16)`, p5InkPerson(0, 0, 74, { tunic: cols[i] }) + ln(1, -52, -20, -42, SEPIA, 2.6) + ln(1, -52, 14, -44, SEPIA, 2.6));
-  const cart = (x, gy, sink) => {
-    const y = gy + sink;
-    let c = pth(`M${x - 50} ${y - 62} L${x + 50} ${y - 62} L${x + 42} ${y - 26} L${x - 42} ${y - 26}Z`, '#b98a52', 2.2, SEPIA) + hatchFill(`M${x - 50} ${y - 62} L${x + 50} ${y - 62} L${x + 42} ${y - 26} L${x - 42} ${y - 26}Z`, 'hatch', .4);
-    for (const [dx, dy] of [[-24, -62], [22, -62], [0, -84]]) c += g(`translate(${x + dx},${y + dy}) scale(.9)`, grainSack(42, 40));
-    c += circ(x, y - 22, 24, '#8a6038', 2.4, SEPIA) + circ(x, y - 22, 17, '#efe2c0', 1.6, SEPIA);
-    for (let k = 0; k < 4; k++) c += ln(x - 17 * Math.cos(k * Math.PI / 4), y - 22 - 17 * Math.sin(k * Math.PI / 4), x + 17 * Math.cos(k * Math.PI / 4), y - 22 + 17 * Math.sin(k * Math.PI / 4), SEPIA, 2.4);
-    return c + circ(x, y - 22, 5, '#8a6038', 1.6, SEPIA);
-  };
-  const big = (x0, x1, y) => pth(`M${x0} ${y - 6} L${x1 - Math.sign(x1 - x0) * 20} ${y - 6} L${x1 - Math.sign(x1 - x0) * 20} ${y - 15} L${x1} ${y} L${x1 - Math.sign(x1 - x0) * 20} ${y + 15} L${x1 - Math.sign(x1 - x0) * 20} ${y + 6} L${x0} ${y + 6}Z`, '#9e2b2f', 1.6, SEPIA);
-  // half one way, half the other
-  const g1 = 222, g2 = 398;
-  s += ln(48, g1, 552, g1, SEPIA, 2);
-  s += ln(62, g1 - 45, 538, g1 - 45, '#8a6038', 3.4) + cart(300, g1, 9);
-  s += pth(`M250 ${g1} Q300 ${g1 - 12} 350 ${g1} Q340 ${g1 + 16} 300 ${g1 + 16} Q258 ${g1 + 16} 250 ${g1}Z`, '#7a5c3c', 1.6, SEPIA);
-  [[84, 0], [142, 1], [200, 2]].forEach(([x, i]) => { s += puller(x, g1, i, true); });
-  [[400, 3], [458, 4], [516, 5]].forEach(([x, i]) => { s += puller(x, g1, i); });
-  s += big(200, 92, 122) + big(400, 508, 122) + note(300, 262, 'half each way: stuck', 26, 'middle');
-  // all the same way
-  s += ln(48, g2, 552, g2, SEPIA, 2);
-  s += pth(`M56 ${g2} Q98 ${g2 - 5} 140 ${g2} Q130 ${g2 + 13} 98 ${g2 + 13} Q64 ${g2 + 13} 56 ${g2}Z`, '#7a5c3c', 1.6, SEPIA) + pth(`M76 ${g2 - 64} H102 M66 ${g2 - 46} H98`, 'none', 2, SEPIA, { opacity: .7 });
-  s += ln(160, g2 - 45, 546, g2 - 45, '#8a6038', 3.4) + cart(166, g2, 0);
-  for (let i = 0; i < 6; i++) s += puller(250 + i * 55, g2, i);
-  s += big(262, 520, 300) + note(300, 446, 'all one way: out it comes!', 26, 'middle');
-  return s;
-}
 const ROBIN_Whoop5 = null;
 const TAPS_Whoop5 = { whoopWhoop5: tapWhoopWhoop5, oofWhoop5: tapOofWhoop5, rollWhoop5: tapRollWhoop5, wheeWhoop5: tapWheeWhoop5, mmfWhoop5: tapMmfWhoop5 };
-const NOTE_Whoop5 = 'Tapestry: snowy hills all at a slant, and the raiders a scribble all over them, in fur hats, clubs waving, their footprints looping through each other in a great tangle. One runs the wrong way entirely, back up the hill; one has rolled himself into a snowball; one is tripping over his own club; one has his sack over his head; two are about to run into each other; one slides down on his bottom; and one is head first in a snowdrift, with only his legs showing. The robin keeps out of it on a bare bush. Tap a running raider: “whoop!” and he runs in a circle. Tap the two on the left: they bump, “oof!”. The snowball rolls, the slider slides (“wheeee!”), and the legs in the snowdrift kick (“mmf!”). Beside it, six people and a cart stuck in the mud: three pulling each way, and it stays put; all six pulling one way, and out it comes.';
 
 /* ---------- page 13: Line5 ---------- */
 // “But there stood the farmers, shoulder to shoulder and shield to shield, with the king in the middle. Not one of them moved.”
@@ -542,135 +406,10 @@ function tapSorryFell5(c) {
   c.pop(100, 480, 'sorry…', 36, 700);
 }
 
-// Beside page 14: one stick snaps; ten tied together don't.
-function vFell5() {
-  let s = vigSheet('One Stick, Ten Sticks', 114, 32);
-  // a hand gripping from above or below, its arm coming in from the side (m:
-  // -1 from the left, 1 from the right), turned a degrees
-  const hand = (x, y, m, a, h) => g(`translate(${x},${y}) scale(${-m},1) rotate(${a})`,
-    pth(`M-96 ${-20} L-18 ${-15} L-18 17 L-96 24Z`, '#7da2c5', 2, SEPIA) + hatchFill('M-96 4 L-18 4 L-18 17 L-96 24Z', 'hatch', .5) +
-    pth(`M-20 -14 C-8 ${-h / 2 - 12} 20 ${-h / 2 - 12} 26 ${-h / 2} L26 ${h / 2 - 2} C22 ${h / 2 + 10} -6 ${h / 2 + 10} -20 14Z`, '#e8c9a0', 2.2, SEPIA) +
-    pth(`M4 ${-h / 2 - 8} V${h / 2 + 5} M15 ${-h / 2 - 8} V${h / 2 + 4}`, 'none', 1.6, SEPIA) + pth(`M-14 ${-h / 2} C4 ${-h / 2 - 24} 30 ${-h / 2 - 20} 30 ${-h / 2 - 8} C24 ${-h / 2} 6 ${-h / 2 - 2} -8 -4`, '#e8c9a0', 2, SEPIA));
-  const stick = (x0, y0, x1, y1) => ln(x0, y0, x1, y1, SEPIA, 13) + ln(x0, y0, x1, y1, '#b98a52', 9) + ln(x0, y0 - 2, x1, y1 - 2, '#dcb67e', 2);
-  // one: snapped upwards in the middle, with splinters
-  const y1 = 188;
-  s += stick(138, y1 + 24, 286, y1 - 20) + stick(462, y1 + 24, 314, y1 - 20);
-  s += pth(`M280 ${y1 - 26} L294 ${y1 - 30} L286 ${y1 - 21} L298 ${y1 - 18} L284 ${y1 - 13}Z M320 ${y1 - 26} L306 ${y1 - 31} L313 ${y1 - 21} L303 ${y1 - 15} L317 ${y1 - 13}Z`, '#f0d6a0', 1.6, SEPIA);
-  s += pth(`M300 ${y1 - 46} V${y1 - 66} M280 ${y1 - 42} L268 ${y1 - 58} M320 ${y1 - 42} L332 ${y1 - 58}`, 'none', 3, '#9e2b2f');
-  s += hand(168, y1 + 15, -1, -14, 18) + hand(432, y1 + 15, 1, -14, 18);
-  s += note(300, y1 + 58, 'One: snap!', 28, 'middle');
-  s += ln(110, 272, 490, 272, SEPIA, 1.3, { 'stroke-dasharray': '6 7', opacity: .6 });
-  // ten: a bundle, tied twice, dead straight
-  const y2 = 350;
-  for (const [dy, n] of [[-24, 0], [-12, 1], [0, 0], [12, 1], [24, 0]]) s += stick(116 + n * 8, y2 + dy, 484 - n * 6, y2 + dy);
-  for (const x of [236, 364]) for (const d of [-7, 0, 7]) s += pth(`M${x + d} ${y2 - 32} Q${x + d + 5} ${y2} ${x + d} ${y2 + 32}`, 'none', 6, SEPIA) + pth(`M${x + d} ${y2 - 32} Q${x + d + 5} ${y2} ${x + d} ${y2 + 32}`, 'none', 3.4, '#e6d3a8');
-  s += hand(168, y2, -1, 0, 64) + hand(432, y2, 1, 0, 64);
-  s += note(300, y2 + 74, 'Ten, tied together: no snap!', 28, 'middle');
-  s += note(300, y2 + 108, 'Each one helps to hold the others.', 25, 'middle');
-  return s;
-}
 const ROBIN_Fell5 = null;
 const TAPS_Fell5 = { yawnFell5: tapYawnFell5, sorryFell5: tapSorryFell5 };
-const NOTE_Fell5 = 'Tapestry: the same flat, quiet snow. On the right the farmers stand exactly as they were, the king in the middle of them and the huge lion behind. On the left the raiders have made a neat, sheepish queue on the very same level, so that the two lines are nearly one: fur hats in their hands, the first one adding his club to a tidy heap, and each one behind looking a little higher up at the lion. Behind them their scribble of footprints runs out into a straight line. Nobody has fought and nobody is hurt. The last raider is not quite in line yet. The robin sits on the clubs. Tap the lion: he yawns an enormous yawn, and the hats blow out of the raiders’ hands. Tap the last raider: he shuffles into line, “sorry…”. Beside it, one stick snaps in two hands, but ten tied together don’t snap, because each one helps to hold the others.';
 
 /* ---------- page 16: Promise5 ---------- */
 // “‘Keep the peace,’ said the king, ‘and these walls will guard you too.’ And the king kept the rules as well, for a promise only works if everyone keeps it.”
 
-// Two scenes side by side, as on page 21, with a tree between them: the
-// promise at the gate, and the king keeping it, waiting his turn.
-function pPromise5() {
-  let s = tpGround();
-  s += tpCloud(700, 116, 150, 'snow');
-  const inside = [[-20, 330], [240, 300], [520, 322], [820, 296], [1220, 318]];
-  s += tpHills(inside, 'sage1', 'a', 12, 161);
-  // the lion, sitting behind the wall, looking over the top of the gate
-  const ax = 290, ar = 128, gy = 640, aTop = 416;
-  s += `<g data-tap="prrPromise5"><g class="lionPromise5">${tpAt(ax, 262, tpLion({ pose: 'head', eyes: 'open', mouth: 'calm' }))}</g><g class="lionShutPromise5">${tpAt(ax, 262, tpLion({ pose: 'head', eyes: 'shut', mouth: 'calm' }))}</g></g>`;
-  // the wall, running on behind the store, with cottages looking over it
-  for (const [x, flip] of [[760, false], [900, true]]) s += tpCottage(x, 420, { smoke: true, k: .56, flip });
-  s += tpWall(500, 1200, 430, gy) + tpWall(0, 80, 430, gy) + tpTower(62, 518, 372, gy, [102, 478]);
-  // the great arch: its opening, then its ring of cut stones
-  const arch = `M${ax - ar} ${gy} L${ax - ar} ${aTop + ar} A${ar} ${ar} 0 0 1 ${ax + ar} ${aTop + ar} L${ax + ar} ${gy}Z`;
-  s += `<clipPath id="archPromise5"><path d="${arch}"/></clipPath><g clip-path="url(#archPromise5)">${tpGround()}${tpHills([[-20, 540], [200, 520], [400, 544], [640, 520]], 'sage', 'b', 0, 162)}${pth(`M0 600 H600 V${gy} H0Z`, tpFill('sage1', 'a'), 0, 'none')}${tpCottage(226, 604, { k: .5, smoke: true })}</g>`;
-  for (let k = 0; k < 11; k++) {
-    const a0 = Math.PI * (1 + k / 11), a1 = Math.PI * (1 + (k + 1) / 11), cy = aTop + ar, R = ar + 28, p = (q, a) => `${f(ax + q * Math.cos(a))} ${f(cy + q * Math.sin(a))}`;
-    s += tpShape(`M${p(ar, a0)} L${p(R, a0)} L${p(R, a1)} L${p(ar, a1)}Z`, k === 5 ? 'weld1' : k % 2 ? 'oat' : 'oat1', 'c', 2.6);
-  }
-  s += tpLine(arch, 3.8);
-  s += pth(`M0 ${gy} H1200 V742 H0Z`, tpFill('sage1', 'a'), 0, 'none') + tpLine(`M0 ${gy} H1200`, 3.6);
-  // the king and the raiders' leader, shaking hands on it
-  s += `<g data-tap="shakePromise5" data-px="290" data-py="450">${rct(190, 460, 200, 240, 'transparent', 0, 'none')}` +
-    tpAt(236, 700, tpPosedTrain5(TP_RAIDERS[0], { mouth: 'smile', near: [28, 34, 57, 26], nearClass: 'armPromise5', farItem: tpFurHatTrain5('walnut'), eyes: 'big' }), 1, .92) +
-    tpAt(342, 700, tpPosedTrain5(TP_KING2, { mouth: 'o', near: [28, 56, 57, 48], nearClass: 'armPromise5' }), -1, .92) + '</g>';
-  // two more raiders, come to see, with their hats off
-  s += tpAt(96, 706, tpPosedTrain5(TP_RAIDERS[3], { mouth: 'smile', near: [16, 42, 32, 56], nearItem: g('translate(2,4)', tpFurHatTrain5()) }), 1, .88);
-  s += tpAt(30, 702, tpPosedTrain5(TP_RAIDERS[2], { mouth: 'smile', near: [16, 42, 32, 56], nearItem: g('translate(2,4)', tpFurHatTrain5('walnut')) }), 1, .88);
-  // the tree between the two scenes
-  s += tpTree(588, 700, 270, 'sage', 'b');
-  // the store, its hatch open, and the keeper with a sack
-  const sx = 1030, hatch = `M${sx + 18} 520 H${sx + 118} V610 H${sx + 18}Z`;
-  s += tpStones(sx, 1200, 430, 700) + tpLine(`M${sx} 430 V700 H1200`, 3.8);
-  s += tpShape(`M${sx - 28} 440 L${sx + 44} 316 L1200 316 L1200 440Z`, 'walnut1', 'c', 3.8) + tpLine(`M${sx + 24} 350 H1200 M${sx + 4} 384 H1200 M${sx - 14} 414 H1200`, 2.2);
-  s += pth(hatch, tpFill('walnut', 'c'), 0, 'none') + `<clipPath id="hatchPromise5"><path d="M${sx - 60} 440 H${sx + 118} V610 H${sx - 60}Z"/></clipPath>`;
-  s += `<g clip-path="url(#hatchPromise5)">${tpAt(sx + 84, 700, tpPosedTrain5(TP_FOLK[1], { mouth: 'smile', near: [24, 36, 46, 34], nearItem: g('translate(4,14) scale(.8)', tpSack(46, 56)) }), -1, .92)}</g>`;
-  s += tpLine(hatch, 3.8) + tpShape(`M${sx + 4} 608 H${sx + 130} V620 H${sx + 4}Z`, 'walnut1', 'a', 3);
-  // the queue: a very small boy first, then the king, then everybody else
-  const boy = { H: 122, skin: TP_SKIN[0], hair: 'madder', tunic: 'woad1', k: 'b', hose: 'walnut1' }, bag = tpEmptySack('oat');
-  s += tpAt(702, 704, tpPosedTrain5(Object.assign({}, TP_FOLK[3], { kerchief: 'woad' }), { mouth: 'smile', nearItem: bag }), 1, .92);
-  s += tpAt(790, 704, tpPosedTrain5(TP_RAIDERS[4], { nearItem: bag, mouth: 'smile' }), 1, .92);
-  s += `<g data-tap="queuePromise5" data-px="880" data-py="450">${rct(836, 470, 176, 240, 'transparent', 0, 'none')}` +
-    tpAt(884, 704, tpPosedTrain5(TP_KING2, { nearItem: bag, mouth: 'smile', headClass: 'noPromise5' }), 1, .92) +
-    `<g class="boyPromise5"><g class="boyAPromise5">${tpAt(976, 704, tpPosedTrain5(boy, { nearItem: g('scale(.72)', bag), mouth: 'smile', far: [-4, 24, -4, 42], near: [8, 26, 12, 44] }), 1, .92)}</g><g class="boyBPromise5">${tpAt(976, 704, tpPosedTrain5(boy, { mouth: 'o', far: [-4, 24, -4, 42], near: [18, 18, 38, 14], farItem: g('scale(.72)', bag) }), -1, .92)}</g></g></g>`;
-  // the robin, waiting his turn as well
-  s += tpRobin(640, 682, .84, false);
-  return s + tpBorder('stones', tpSunAt(7.4));
-}
-function tapShakePromise5(c) {
-  c.once(c.el, 'shakingPromise5', 1500);
-  c.pop(290, 470, 'shake, shake!', 32);
-}
-function tapQueuePromise5(c) {
-  c.once(c.el, 'askingPromise5', 3000);
-  c.pop(990, 566, 'You first?', 28);
-  c.pop(880, 470, 'No, no!', 34, 1100);
-}
-function tapPrrPromise5(c) {
-  c.once(c.el, 'purringPromise5', 1800);
-  c.pop(600, 250, 'prrrrrrr…', 48);
-}
-
-// Beside page 16: a stone arch. Every stone leans on the ones beside it, so
-// they all stay up, with no glue at all; take one away, and down they come.
-function vPromise5() {
-  let s = vigSheet('Every Stone Holds the Others', 116, 30);
-  const cy = 300, r0 = 62, r1 = 104, n = 9, foot = 372;
-  const stone = (cx, k, dx = 0, dy = 0, turn = 0, fill = '#ddcca6') => {
-    const a0 = Math.PI * (1 + k / n), a1 = Math.PI * (1 + (k + 1) / n), p = (q, a) => `${f(cx + q * Math.cos(a))} ${f(cy + q * Math.sin(a))}`;
-    const d = `M${p(r0, a0)} L${p(r1, a0)} A${r1} ${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 0 0 ${p(r0, a0)}Z`, am = (a0 + a1) / 2, mx = cx + 83 * Math.cos(am), my = cy + 83 * Math.sin(am);
-    return g(`translate(${dx},${dy}) rotate(${turn} ${f(mx)} ${f(my)})`, pth(d, fill, 2, SEPIA) + hatchFill(d, 'hatch', .22));
-  };
-  const piers = cx => [-1, 1].map(m => { const x = m < 0 ? cx - r1 : cx + r0; return rct(x, cy, 42, 36, '#cdb68e', 2, SEPIA) + rct(x - 3, cy + 36, 48, 36, '#cdb68e', 2, SEPIA); }).join('');
-  s += ln(44, foot, 556, foot, SEPIA, 2);
-  // whole: the pushes run round from stone to stone, down into the ground
-  const A = 170, B = 430;
-  s += piers(A);
-  for (let k = 0; k < n; k++) s += stone(A, k, 0, 0, 0, k === 4 ? '#e8c25a' : '#ddcca6');
-  for (const m of [-1, 1]) {
-    const q = (r, a) => [A + m * r * Math.sin(a), cy - r * Math.cos(a)];
-    const a = q(122, .3), b = q(122, 1.36), c = q(122, .84);
-    s += pth(`M${f(a[0])} ${f(a[1])} A122 122 0 0 ${m > 0 ? 1 : 0} ${f(b[0])} ${f(b[1])}`, 'none', 4, '#9e2b2f') + pth(`M${f(b[0] - 10)} ${f(b[1] - 4)} L${f(b[0] + m * 3)} ${f(b[1] + 18)} L${f(b[0] + 11)} ${f(b[1] - 6)}Z`, '#9e2b2f', 1.2, SEPIA);
-  }
-  s += note(A, 150, 'each leans on the next', 24, 'middle') + note(A, 412, 'It stands!', 28, 'middle');
-  // the same arch with the gold stone gone: the rest tumbling in
-  s += piers(B);
-  s += stone(B, 0) + stone(B, 8) + stone(B, 1, 10, 3, 9) + stone(B, 7, -10, 3, -9) + stone(B, 2, 22, 28, 26) + stone(B, 6, -24, 34, -30) + stone(B, 3, 14, 104, 48) + stone(B, 5, -4, 126, -72);
-  s += pth(`M${B - 26} 226 V250 M${B + 6} 220 V250 M${B + 30} 230 V256`, 'none', 2, SEPIA, { opacity: .7 });
-  // the missing one, taken away
-  s += stone(B, 4, 0, -34, 0, '#e8c25a') + pth(`M${B} 152 V128`, 'none', 4, '#9e2b2f') + pth(`M${B - 10} 131 L${B} 112 L${B + 10} 131Z`, '#9e2b2f', 1.2, SEPIA);
-  s += note(B, 412, 'One gone: crash!', 28, 'middle');
-  s += note(300, 452, 'No glue: only every stone doing its bit.', 25, 'middle');
-  return s;
-}
 const ROBIN_Promise5 = null;
-const TAPS_Promise5 = { shakePromise5: tapShakePromise5, queuePromise5: tapQueuePromise5, prrPromise5: tapPrrPromise5 };
-const NOTE_Promise5 = 'Tapestry, in two scenes with a tree between them. On the left, under the great gate arch, the second king and the raiders’ leader shake hands, with two more raiders looking on, their hats in their hands. The lion sits behind the wall, his enormous head looking over the top of the gate, being very good. On the right, the king keeps his own rules: he is queueing for grain at the store’s hatch with his empty sack, behind a very small boy, with a raider and a farmer behind him. The robin is waiting his turn too. Tap the hands: they shake. Tap the king in the queue: the boy offers him his place, and the king shakes his head, “No, no!”. Tap the lion: he shuts his eyes and purrs. Beside it, a stone arch twice: whole, each stone leaning on the next, and then with the top stone taken away and all the others tumbling down.';

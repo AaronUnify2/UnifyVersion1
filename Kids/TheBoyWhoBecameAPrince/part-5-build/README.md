@@ -7,6 +7,12 @@ tools are adapted from Part Four's (`part-4-build/`, on the `part-4` branch).
 - `src/`: everything new in Part Five, one file per subject. Each also appears
   in `part-5.html`, between `PART FIVE FILE` markers. `90-pages.js` is the
   page list, with the words exactly as in the Google Doc.
+  The numbers in `80-p16.js` and the rest are the printed page numbers
+  (page 16 of 52). The older files, `30-` to `55-`, hold the pages that were
+  kept from the first version, and the drawings the new pages share with
+  them. Boots's own story with the empty pie tins, in the bottom corner of
+  every page, is `24-corner-a.js` (cover to page 27) and `24-corner-b.js`
+  (page 28 to the end). A file `80-pNN.css` holds that page's styles.
 - `dev/`: drawings used only for checking (review sheets). Never built into
   the book.
 - `borrow.json`: pieces taken from other parts. Today that is one file,
@@ -29,7 +35,7 @@ tools are adapted from Part Four's (`part-4-build/`, on the `part-4` branch).
   BUILD_TOOLS=/some/tools/folder node build.mjs --dev  # out/dev.html
   ```
 
-  Then copy `out/part-5.html` to `../part-5.html`.
+  Add `--save` and it is also copied to `../part-5.html`.
 
   While other parts are being edited, `BOOK_DIR` points the build (and
   `tools/borrow4.mjs`) at a frozen copy of `part-1.html` to `part-4.html`

@@ -80,7 +80,7 @@ function tapStepV6(c) {
     const over = t >= long;
     LINE_V6.forEach((R, i) => {
       // three steps on tiptoe, one after another down the line
-      const w = goV3(t, 80 + i * 60, 1280 + i * 60), P = Object.assign({ n: LOW_V6 }, R.rest), on = w > 0 && w < 1;
+      const w = goV3(t, 80 + i * 60, 1280 + i * 60), P = Object.assign({ n: LOW_V6, head: 0 }, R.rest), on = w > 0 && w < 1;
       let x = R.x + from + STEP_V6 * w, y = FEET_V6, face = 1;
       if (on) { const b = Math.abs(Math.sin(w * Math.PI * 3)); y -= 24 * b; P.bend += 6 * b; P.head -= 5 * b; }
       if (!last) {

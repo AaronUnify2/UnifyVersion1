@@ -24,16 +24,6 @@ const YOUNGMAN_NotPrince5 = Object.assign({}, PRINCE, { back: null, front: G => 
 // something laid across them.
 EXTRA_POSES.offerNearNotPrince5 = ({ sx, sy, side, H }) => [[sx + side * H * .07, sy + H * .15], [sx + side * H * .24, sy + H * .15]];
 EXTRA_POSES.offerFarNotPrince5 = ({ sx, sy, side, H }) => [[sx + side * H * .01, sy + H * .17], [sx - side * H * .24, sy + H * .2]];
-// The velvet cape, folded once over the two arms: its top fold at (0, 0),
-// hanging down in soft folds, its gold hem and two gold clasps showing.
-function capeOverArmsNotPrince5() {
-  let s = pth('M-40 -6 C-44 26 -50 62 -46 88 Q-34 96 -22 88 Q-10 96 2 88 Q16 96 28 87 Q38 92 46 84 C48 56 42 24 40 -4 Q20 -16 0 -13 Q-22 -16 -40 -6Z', '#a3243a', 2.5);
-  s += pth('M-45 83 Q-34 91 -22 83 Q-10 91 2 83 Q16 91 28 82 Q38 87 46 79', 'none', 4, GOLD);
-  s += pth('M-24 -6 C-20 24 -30 58 -26 80 M0 -8 C4 24 -4 56 0 80 M22 -6 C18 26 28 52 26 78', 'none', 1.6, '#7a1a2a') + pth('M-34 -2 C-34 20 -38 40 -38 60 M10 -4 C12 14 10 30 11 46', 'none', 2, '#c9485c', { opacity: .8 });
-  // the front edge, folded over the top, and its clasps
-  s += pth('M-42 -4 C-42 8 -40 18 -36 26 Q0 36 38 24 C41 14 41 4 40 -4 Q20 -16 0 -13 Q-22 -16 -42 -4Z', '#b52b43', 2.2) + pth('M-36 24 Q0 34 38 22', 'none', 2.4, GOLD);
-  return s + circ(-22, 12, 4.4, GOLD, 1.4) + circ(24, 11, 4.4, GOLD, 1.4);
-}
 // Boots's eyes, wide, with the pupils slid to one side (look: -1 left, 1
 // right, dy up or down): drawn over a catHead whose middle is at (hx, hy).
 // The pupils are in their own group (cls), so that a tap can move only them.
@@ -53,42 +43,6 @@ BOOTS_POSES.tiptoeNotPrince5 = {
   arms: [[[9, -100], [30, -92], [36, -112]], [[-1, -100], [14, -80], [30, -90]]],
   tail: 'M-18 -56 C-40 -60 -36 -88 -52 -92 C-68 -96 -60 -118 -48 -122'
 };
-const KING_NotPrince5 = { x: 516, y: 792, k: 1.36 }, YOUNG_NotPrince5 = { x: 750, y: 768, k: 1.22 }, BOOTS_NotPrince5 = { x: 944, y: 782, k: 1.5 };
-function pNotPrince5() {
-  const K = KING_NotPrince5, Y = YOUNG_NotPrince5, B = BOOTS_NotPrince5, YM = YOUNGMAN_NotPrince5;
-  let s = p5NightRoom('nightNotPrince5');
-  // the lantern set down on the floor between them, and its light
-  s += circ(640, 700, 260, 'url(#glowWarm)', 0, 'none', { opacity: .8 }) + circ(760, 480, 230, 'url(#glowWarm)', 0, 'none', { opacity: .45 });
-  s += g('translate(626,690) scale(1.6)', lantern());
-  // the princess by the hearth, kindly, and not at all surprised
-  s += g('translate(1104,740) scale(1.16)', longHair4(PRINCESS, -207) + person(PRINCESS, { arms: { L: 'clap', R: 'clap' }, tilt: -6, face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' } }));
-  // the king, bending his head to listen
-  s += g(`translate(${K.x},${K.y}) scale(${K.k})`, person(KING, { arms: { L: 'down', R: 'down' }, tilt: 5, face: { eyes: 'open', look: 1, lookDown: true, brows: 'normal', mouth: 'smile' } }));
-  // the young man, pink to the ears, holding out the cape; tap him and
-  // his cheeks glow pinker
-  const r = YM.headR, cy = -YM.H + r * 1.15;
-  const glow = [-1, 1].map(q => circ(q * r * .56, cy + r * .34, r * .3, '#e8433a', 0, 'none', { opacity: .4 })).join('');
-  const hot = [-1, 1].map(q => circ(q * r * .56, cy + r * .34, r * .42, '#f0382e', 0, 'none', { opacity: .75 }) + circ(q * r * 1.0, cy + r * .1, r * .2, '#f0382e', 0, 'none', { opacity: .7 })).join('');
-  const him = person(YM, { arms: { L: 'offerNearNotPrince5', R: 'offerFarNotPrince5' }, face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'say' } });
-  const cape = g('translate(-76,-142)', capeOverArmsNotPrince5());
-  // his thumbs, over the top of the cape
-  const thumbs = circ(-100, -152, 7, YM.skin, 2.2) + circ(-46, -150, 7, YM.skin, 2.2);
-  s += `<g data-tap="blushNotPrince5" data-px="${Y.x}" data-py="${f(Y.y - 262 * Y.k)}">${rct(Y.x - 60, Y.y - 245 * Y.k, 120, 245 * Y.k, 'transparent', 0, 'none')}${g(`translate(${Y.x},${Y.y}) scale(${Y.k})`, him + glow + `<g class="hotNotPrince5">${hot}</g>` + cape + thumbs)}</g>`;
-  // Boots, frozen in the middle of a step, his eyes sliding back to them
-  s += ell(B.x + 4, B.y + 2, 60, 8, 'rgba(20,10,20,.35)', 0, 'none');
-  const boots = bootsUp('tiptoeNotPrince5', { eyes: 'wide' }) + sideEyesNotPrince5(12, -129, 22, -1, 0, 'pupilsNotPrince5');
-  s += `<g data-tap="eyesNotPrince5" data-px="${B.x + 20}" data-py="${B.y - 250}">${rct(B.x - 92, B.y - 240, 178, 244, 'transparent', 0, 'none')}${g(`translate(${B.x},${B.y}) scale(${B.k})`, boots)}</g>`;
-  return s;
-}
-function tapBlushNotPrince5(c) {
-  if (c.el.classList.contains('glowNotPrince5')) return;
-  c.once(c.el, 'glowNotPrince5', 2600);
-}
-// Nothing moves but his eyes: to the door, to the king, to us, and back.
-function tapEyesNotPrince5(c) {
-  if (c.el.classList.contains('shiftyNotPrince5')) return;
-  c.once(c.el, 'shiftyNotPrince5', 3000);
-}
 
 // SECOND PICTURE. What your body does when you have something hard to say,
 // and what one long, slow breath out does about it. The top half of the
@@ -122,9 +76,6 @@ function vNotPrince5() {
   s += note(300, 440, 'A long, slow breath out', 25, 'middle') + note(300, 468, 'tells a fast heart to slow down.', 25, 'middle');
   return s;
 }
-const ROBIN_NotPrince5 = [1030, 206, .9, false];
-const TAPS_NotPrince5 = { blushNotPrince5: tapBlushNotPrince5, eyesNotPrince5: tapEyesNotPrince5 };
-const NOTE_NotPrince5 = 'The old lord’s long room again, the same night, the candles lit on the mantel. The young man has taken off his velvet cape and holds it out over his two hands to the king, his cheeks pink to the ears; without it he stands in the same blue coat and white sleeves. The king bends his head to listen, the lantern on the floor between them. The princess, by the hearth, looks on kindly, not at all surprised. Boots, who was tiptoeing away behind him, has frozen with one boot in the air and his eyes slid back to the king. The robin is on the mantel. Tap the young man: his cheeks glow pinker. Tap Boots: only his eyes move. Beside it, what your body does when something is hard to say: the young man with warm cheeks, a fast heart and butterflies in his tummy; then, after a long breath out, “phew…”, calm again. Under each, a line of heartbeats, quick and then slow. “A long, slow breath out tells a fast heart to slow down.”';
 
 /* ---------- page 47: Tail5 ---------- */
 // Boots became very interested in his own tail.
@@ -250,7 +201,6 @@ function vTail5() {
   return s + note(300, 470, 'Look at the tail, and you’ll know.', 25, 'middle');
 }
 const ROBIN_Tail5 = [262, 286, 1.4, false];
-const TAPS_Tail5 = { chaseTail5: tapChaseTail5 };
 const NOTE_Tail5 = 'Close to the floor of the same room. Boots sits in his boots with his tail wrapped round him, holding the end of it in both paws and washing it with enormous concentration, but his eyes have slid sideways to the ermine hem and the great buckled shoes at the edge of the picture: the king’s. The robin is on the pile of books behind him. Tap Boots: he chases his tail, “round and round and…”, falls flat on his back with stars going round, “bump.”, and goes back to washing as if nothing had happened, “lick, lick”. Beside it, four cats and what their tails are saying: straight up, “Hello!”; fluffed out like a brush, “I’m frightened!”; swishing from side to side, “I’m cross.”; and tucked round his feet, “Leave me be.”';
 
 /* ---------- page 48: WhatCall5 ---------- */
@@ -261,11 +211,6 @@ const NOTE_Tail5 = 'Close to the floor of the same room. Boots sits in his boots
 // field. The princess beams. Boots, forgiven, stands very tall. Tap a
 // vision: the turnips wiggle, the sails turn, the swales fill. Tap Boots:
 // he bows, too low, and topples.
-
-// The room is seen from a little lower than on the pages before (its
-// drawing moved down), to make space over the hearth for the visions.
-const DOWN_WhatCall5 = 74;
-const FARM_WhatCall5 = [724, 122], MILL_WhatCall5 = [908, 116], FIELD_WhatCall5 = [1092, 122], R_WhatCall5 = 88;
 
 // A turnip plant and its leaf, copied from Part Four's farm (turnipPlant).
 const LEAVES_WhatCall5 = ['#4f8a3c', '#62a046', '#78b254', '#57923f', '#6ca84c'];
@@ -278,46 +223,6 @@ function turnipWhatCall5() {
   s += pth('M-20 2 C-24 -12 -12 -19 0 -18 C12 -19 24 -12 20 2 Q0 8 -20 2Z', '#f8f2e4', 2.2) + pth('M-21 -3 C-22 -14 -12 -19 0 -18 C12 -19 22 -14 21 -3 C14 0 10 -4 4 -2 C-2 1 -8 -4 -21 -3Z', '#9c4f92', 0, 'none');
   return s + pth('M-20 2 C-24 -12 -12 -19 0 -18 C12 -19 24 -12 20 2', 'none', 2.2) + pth('M-28 3 q7 -5 13 0 t13 0 t13 0 t15 0 L24 8 L-24 8Z', '#7a5230', 0, 'none');
 }
-// Each vision is a round picture, R across from its middle, in evening gold.
-function visionWhatCall5(id, [x, y], tap, inner) {
-  const R = R_WhatCall5;
-  return circ(x, y, R * 1.9, 'url(#glowWarm)', 0, 'none') + `<g data-tap="${tap}" data-px="${x}" data-py="${y + 20}"><clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath>` +
-    `<g clip-path="url(#${id})">${g(`translate(${x},${y})`, inner)}</g>` + circ(x, y, R + 3, 'none', 7, 'rgba(255,224,140,.55)') + circ(x, y, R, 'none', 2.4, '#ffe9a8') + '</g>';
-}
-function farmWhatCall5() {
-  let s = rct(-95, -95, 190, 190, '#fbe3a6', 0, 'none') + circ(-44, -48, 15, '#fff3c4', 0, 'none');
-  s += pth('M-95 4 Q-40 -22 10 -8 T95 -12 L95 95 L-95 95Z', '#a9c465', 1.6, '#6f8a3a');
-  // the cottage: low, whitewashed, thatched
-  s += g('translate(30,16) scale(.4)', rct(48, -236, 24, 70, '#b9a58a', 3) + rct(-100, -96, 200, 96, '#f4ead2', 3.4) + pth('M-132 -88 L-60 -196 L74 -196 L134 -88 Q0 -76 -132 -88Z', '#dcb456', 3.6) + pth('M-100 -96 L-50 -184 M-40 -92 L-14 -190 M24 -92 L20 -190 M84 -94 L52 -188', 'none', 2.4, '#a87c2a') + pth('M-20 0 L-20 -44 Q0 -66 20 -44 L20 0Z', '#4f7d3a', 3) + rct(-76, -62, 34, 30, '#ffd77a', 3) + rct(46, -62, 34, 30, '#ffd77a', 3));
-  s += pth('M-95 34 Q0 22 95 32 L95 95 L-95 95Z', '#80562f', 1.6, '#5a3a1e') + pth('M-95 54 Q0 42 95 52', 'none', 2, '#5a3a1e');
-  // the turnips, in their row
-  [[-54, 74, .8], [0, 82, .96], [54, 74, .8]].forEach(([tx, ty, k], i) => { s += g(`translate(${tx},${ty}) scale(${k})`, `<g class="turnipWhatCall5" style="animation-delay:${i * .12}s">${turnipWhatCall5()}</g>`); });
-  return s;
-}
-function millWhatCall5() {
-  let s = rct(-95, -95, 190, 190, '#f9d99a', 0, 'none') + pth('M-95 40 L-62 -2 L-40 14 L-14 -14 L30 40Z', '#b9a2a8', 1.4, '#8a7480');
-  s += pth('M-95 52 Q0 36 95 50 L95 95 L-95 95Z', '#b8b060', 1.6, '#7a7a3a');
-  // the saw shed, and the timber tower on its stone foot
-  s += rct(20, 26, 62, 44, '#6b4c34', 2) + pth('M14 28 L78 18 L90 34 L16 40Z', '#8a7360', 2) + circ(56, 52, 13, '#d5dbe0', 1.8) + circ(56, 52, 4, '#6d777e', 1);
-  s += pth('M-26 66 L-15 -22 L15 -22 L26 66Z', '#b39a7c', 2.2) + pth('M5 -22 L15 -22 L26 66 L9 66Z', '#8f7860', 0, 'none', { opacity: .6 }) + pth('M-17 -6 h34 M-19 10 h38 M-21 26 h42 M-23 42 h46', 'none', 1.2, '#6f5c49');
-  s += pth('M-30 74 L-27 60 L27 60 L30 74Z', '#a8a08e', 1.8) + pth('M-9 72 L-9 50 Q0 40 9 50 L9 72Z', '#2f2219', 1.8) + pth('M-17 -20 Q-14 -42 0 -44 Q14 -42 17 -20Z', '#57493f', 2.2);
-  let sails = '';
-  for (let i = 0; i < 4; i++) sails += g(`rotate(${i * 90 + 24})`, rct(12, 1.4, 44, 12, '#f3ead2', 1.6) + pth('M21 2 v11 M30 2 v11 M39 2 v11 M48 2 v11', 'none', 1, '#a8926e') + rct(0, -2, 58, 4, '#7c5f43', 1.4));
-  s += g('translate(0,-26)', `<g class="sailsWhatCall5">${circ(0, 0, 58, 'none', 0, 'none') + sails + circ(0, 0, 5, GOLD, 1.6)}</g>`);
-  return s;
-}
-function fieldWhatCall5() {
-  let s = rct(-95, -95, 190, 190, '#fbdfa2', 0, 'none') + pth('M-95 -14 L-30 -70 L-8 -52 L18 -66 L95 0Z', '#b7a0ac', 1.4, '#8a7480') + pth('M-46 -56 L-30 -70 L-14 -57 L-24 -52 L-32 -58Z', '#fbf6ee', 1, '#8a7480');
-  s += pth('M-95 -10 Q0 -34 95 -10 L95 95 L-95 95Z', '#a87a4c', 1.8, '#6b4a2a');
-  for (const [y, w] of [[2, 9], [32, 12], [68, 16]]) {
-    const d = dy => `M-100 ${f(y + dy)} Q0 ${f(y + dy - 24)} 100 ${f(y + dy)}`;
-    // the bank below, the empty ditch, and the water that fills it
-    s += pth(d(w * .95), 'none', w * .9 + 3, '#6b4a2a') + pth(d(w * .95), 'none', w * .9, '#8aae52') + pth(d(0), 'none', w + 3, '#5a3a1e') + pth(d(0), 'none', w, '#6e4a2c');
-    s += pth(d(0), 'none', w * .5, '#a9cfe0') + `<g class="waterWhatCall5">${pth(d(0), 'none', w, '#6db3d6') + pth(d(-w * .15), 'none', w * .28, '#e8f7fc', { 'stroke-dasharray': '34 16 12 22' })}</g>`;
-  }
-  for (const [x, y, k] of [[-60, 0, .8], [-8, -8, .8], [52, -3, .8], [-44, 38, 1.1], [36, 38, 1.1]]) s += g(`translate(${x},${y}) scale(${k})`, circ(-6, 0, 7, '#5f8f3c', 1.4) + circ(6, 0, 7, '#6fa046', 1.4) + circ(0, -7, 8, '#7ab050', 1.4) + circ(-3, -5, 1.8, '#d8453a', 0, 'none') + circ(5, 0, 1.8, '#d8453a', 0, 'none'));
-  return s;
-}
 // The king's arms come round the young man from behind, one hand on each
 // shoulder: where the hands must be is worked out from where the two stand.
 const KING_WhatCall5 = { x: 560, y: 792, k: 1.36 }, YOUNG_WhatCall5 = { x: 606, y: 790, k: 1.2 }, BOOTS_WhatCall5 = { x: 268, y: 784, k: 1.62 };
@@ -329,104 +234,7 @@ EXTRA_POSES.capeWhatCall5 = ({ sx, sy, side, H }) => {
   const h = HANDS_WhatCall5[side < 0 ? 0 : 1];
   return [[(sx + h[0]) / 2 + side * H * .1, (sy + h[1]) / 2 + 12], h];
 };
-// One of the king's hands on a shoulder, over the velvet: ermine cuff, the
-// back of the hand and four fingers. q: -1 left, 1 right.
-function kingHandWhatCall5(q) {
-  let s = ell(q * 15, 1, 9, 12, '#fbf6ea', 2, INK, { transform: `rotate(${q * 14})` }) + pth(`M${q * 14} -4 l${q} 4 M${q * 17} 3 l${q} 4`, 'none', 1.6, INK);
-  s += pth(`M${q * 12} -9 C${q * 2} -13 ${-q * 8} -9 ${-q * 9} -2 C${-q * 9} 6 ${q * 2} 11 ${q * 12} 9Z`, KING.skin, 2.2);
-  for (const [x, y] of [[-8, -4], [-7, 2], [-3, 7]]) s += limb(`M${q * 2} ${f(y * .7)} L${q * x} ${y + 5}`, 4.4, KING.skin).replace(/stroke-width="9.4"/, 'stroke-width="7.6"');
-  return s + ell(q * 5, -1, 7, 6, KING.skin, 0, 'none');
-}
-function pWhatCall5() {
-  const K = KING_WhatCall5, Y = YOUNG_WhatCall5, B = BOOTS_WhatCall5, dn = DOWN_WhatCall5;
-  // the ceiling, above the room's own drawing
-  let s = rct(-10, -10, 1220, dn, '#2a2233', 0, 'none');
-  for (let x = 40; x < 1200; x += 118) s += rct(x, -10, 34, dn - 2, '#3a2f43', 2, '#19131f');
-  s = g(`translate(0,${dn})`, p5NightRoom('nightWhatCall5')) + s;
-  // what the king sees, in the light rising from the candles
-  s += pth(`M952 ${dn + 166} C930 ${dn + 120} 800 250 660 210 C600 60 760 0 930 -20 C1100 0 1230 40 1220 190 C1190 250 1140 ${dn + 130} 1108 ${dn + 166} C1080 ${dn + 130} 980 ${dn + 130} 952 ${dn + 166}Z`, '#ffd77a', 0, 'none', { opacity: .16 });
-  s += visionWhatCall5('farmWhatCall5', FARM_WhatCall5, 'farmWhatCall5', farmWhatCall5());
-  s += visionWhatCall5('millWhatCall5', MILL_WhatCall5, 'millWhatCall5', millWhatCall5());
-  s += visionWhatCall5('fieldWhatCall5', FIELD_WhatCall5, 'fieldWhatCall5', fieldWhatCall5());
-  for (const [x, y, r] of [[816, 40, 6], [1000, 40, 6], [818, 216, 7], [1000, 222, 6], [648, 66, 5], [960, 232, 4], [1100, 246, 4]]) s += star4(x, y, r, '#ffe9a8', { stroke: '#d9a948', 'stroke-width': .8 });
-  // the lantern on the floor, and the warm light on them all
-  s += circ(720, 640, 270, 'url(#glowWarm)', 0, 'none', { opacity: .7 }) + circ(600, 500, 300, 'url(#glowWarm)', 0, 'none', { opacity: .45 });
-  s += g('translate(742,700) scale(1.6)', lantern());
-  // the princess, beaming
-  s += g('translate(884,770) scale(1.2)', longHair4(PRINCESS, -207) + person(PRINCESS, { arms: { L: 'heart', R: 'heart' }, tilt: -5, face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'grin' } }));
-  // the king, behind the young man, bending his head to him
-  s += g(`translate(${K.x},${K.y}) scale(${K.k})`, person(KING, { arms: { L: 'capeWhatCall5', R: 'capeWhatCall5' }, tilt: 7, face: { eyes: 'open', look: 1, lookDown: true, brows: 'normal', mouth: 'talk' } }));
-  // the young man, in his cape again, looking up at him
-  s += g(`translate(${Y.x},${Y.y}) scale(${Y.k})`, person(PRINCE, { arms: { L: 'down', R: 'down' }, tilt: -7, face: { eyes: 'up', brows: 'normal', mouth: 'smile' } }) + [-1, 1].map(q => circ(q * 13, -PRINCE.H + PRINCE.headR * 1.5, 6.4, '#e0564a', 0, 'none', { opacity: .35, transform: `rotate(-7 0 -186)` })).join(''));
-  // the king's own hands, on his shoulders
-  s += g(`translate(${K.x},${K.y}) scale(${K.k})`, HANDS_WhatCall5.map((h, i) => g(`translate(${f(h[0])},${f(h[1])})`, kingHandWhatCall5(i ? 1 : -1))).join(''));
-  // Boots, forgiven, as tall as a cat can stand; and his bow, one step
-  // after another, shown in turn by the styles
-  s += ell(B.x + 4, B.y + 2, 66, 9, 'rgba(20,10,20,.35)', 0, 'none');
-  const at = d => g(`translate(${B.x},${B.y}) scale(${B.k})`, d);
-  s += `<g data-tap="bowWhatCall5" data-px="${B.x + 20}" data-py="${B.y - 250}">${rct(B.x - 80, B.y - 260, 180, 266, 'transparent', 0, 'none')}` +
-    `<g class="tallWhatCall5">${at(g('scale(1,1.08)', bootsUp('stand', { eyes: 'closed' })))}</g>` +
-    `<g class="lowWhatCall5">${at(bootsUp('bow', { eyes: 'closed' }))}</g>` +
-    `<g class="overWhatCall5">${at(g('translate(6,-20) rotate(44)', bootsUp('bow', { eyes: 'wide' })))}</g>` +
-    `<g class="flatWhatCall5">${at(g('translate(-10,0)', flopTail5()))}</g></g>`;
-  return s;
-}
-function tapFarmWhatCall5(c) {
-  if (c.el.classList.contains('wiggleWhatCall5')) return;
-  c.once(c.el, 'wiggleWhatCall5', 2000);
-  c.pop(+c.el.dataset.px, +c.el.dataset.py + 110, 'wiggle, wiggle', 30);
-}
-function tapMillWhatCall5(c) {
-  if (c.el.classList.contains('turnWhatCall5')) return;
-  c.once(c.el, 'turnWhatCall5', 3200);
-  c.pop(+c.el.dataset.px, +c.el.dataset.py + 110, 'whirr!', 34);
-}
-function tapFieldWhatCall5(c) {
-  if (c.el.classList.contains('fillWhatCall5')) return;
-  c.once(c.el, 'fillWhatCall5', 3200);
-  c.pop(+c.el.dataset.px - 20, +c.el.dataset.py + 110, 'glug, glug', 30);
-}
-function tapBowWhatCall5(c) {
-  if (c.el.classList.contains('toppleWhatCall5')) return;
-  c.once(c.el, 'toppleWhatCall5', 4000);
-  c.pop(+c.el.dataset.px, +c.el.dataset.py - 10, 'your servant…', 32, 200);
-  c.pop(+c.el.dataset.px + 60, +c.el.dataset.py + 90, 'oof!', 40, 1750);
-}
 
 // SECOND PICTURE. A mortise and tenon, held with a peg: the two pieces
 // apart, then together, then cut open to show the peg going right through.
 const WOOD_WhatCall5 = { face: '#d9b27a', side: '#b98a52', top: '#ecd09c', grain: '#a87c46', hole: '#5a3a20', peg: '#8a5a30' };
-function vWhatCall5() {
-  const C = WOOD_WhatCall5;
-  let s = vigSheet('What Makes a Good Joint', 148, 30);
-  const grain = (x, y, w, h, up) => { let d = ''; for (let i = 1; i < 5; i++) d += up ? `M${f(x + w * i / 5)} ${y + 5} q${i % 2 ? 4 : -4} ${h / 2} 0 ${h - 10}` : `M${x + 5} ${f(y + h * i / 5)} q${w / 2} ${i % 2 ? 4 : -4} ${w - 10} 0`; return pth(d, 'none', 1.2, C.grain); };
-  // 1: apart. The post with its slot, the rail with its tongue, the peg
-  s += rct(50, 104, 56, 210, C.face, 2.4) + pth('M106 104 L128 92 L128 302 L106 314Z', C.side, 2.4) + pth('M50 104 L72 92 L128 92 L106 104Z', C.top, 2.4) + grain(50, 104, 56, 210, true);
-  s += pth('M111 176 L123 169 L123 233 L111 240Z', C.hole, 2.2) + circ(78, 206, 8, C.hole, 2);
-  s += rct(214, 176, 84, 64, C.face, 2.4) + pth('M214 176 L232 164 L316 164 L298 176Z', C.top, 2.4) + grain(214, 176, 84, 64);
-  s += pth('M214 240 L214 176 L222 170 L222 234Z', C.side, 1.6);
-  s += rct(160, 184, 56, 44, C.face, 2.4) + pth('M160 184 L168 178 L222 178 L216 184Z', C.top, 2) + circ(186, 206, 8, C.hole, 2) + pth('M165 196 h12 M196 214 h14', 'none', 1.2, C.grain);
-  s += arrow(156, 206, 134, 206, 3);
-  // labels for it
-  s += note(146, 134, 'a slot…', 25) + ln(152, 142, 122, 172, SEPIA, 1.6);
-  s += note(196, 276, '…and a tongue', 25) + ln(200, 258, 190, 232, SEPIA, 1.6) + note(196, 302, 'that just fits', 25);
-  // 2: together, cut open: the tongue inside the post, the peg through both
-  const x0 = 392;
-  s += rct(x0, 104, 70, 210, C.face, 2.4) + grain(x0, 104, 70, 210, true);
-  s += rct(x0 + 70, 176, 92, 64, C.face, 2.4) + grain(x0 + 70, 176, 92, 64);
-  s += rct(x0 + 10, 184, 62, 44, '#ecd3a0', 2.2, INK) + pth(`M${x0 + 14} 194 h52 M${x0 + 14} 218 h52`, 'none', 1.2, C.grain);
-  s += circ(x0 + 38, 206, 11, C.peg, 2.4) + circ(x0 + 38, 206, 5, 'none', 1.2, '#5a3a1e');
-  s += note(486, 134, 'a peg', 25) + note(486, 158, 'locks it', 25) + ln(484, 144, x0 + 46, 197, SEPIA, 1.6);
-  // the pull that cannot part them
-  s += arrow(530, 262, 566, 262, 3) + note(478, 290, 'pull:', 25) + note(478, 316, 'it holds!', 25);
-  s += arrow(332, 208, 374, 208, 3.4);
-  // under it: a mallet and pegs
-  s += g('translate(120,364) rotate(-20)', rct(-4, -4, 74, 9, '#a87c46', 2) + rct(-32, -20, 40, 40, '#8a5a30', 2.4, INK, { rx: 4 }) + pth('M-24 -10 h24 M-26 4 h28', 'none', 1.2, '#5a3a1e'));
-  for (const [px, py, a] of [[232, 354, 12], [268, 360, -8], [300, 352, 20]]) s += g(`translate(${px},${py}) rotate(${a + 90})`, pth('M-24 -6 L14 -6 L26 0 L14 6 L-24 6Z', C.peg, 2) + ell(-24, 0, 3, 6, '#b98a52', 1.6));
-  s += note(326, 356, 'wooden pegs,', 25) + note(326, 382, 'and not one nail', 25);
-  s += note(300, 436, 'Cut to fit and pegged tight, a wooden joint', 24, 'middle') + note(300, 464, 'can hold up a roof for hundreds of years.', 24, 'middle');
-  return s;
-}
-const ROBIN_WhatCall5 = [470, 122, .9, false];
-const TAPS_WhatCall5 = { farmWhatCall5: tapFarmWhatCall5, millWhatCall5: tapMillWhatCall5, fieldWhatCall5: tapFieldWhatCall5, bowWhatCall5: tapBowWhatCall5 };
-const NOTE_WhatCall5 = 'The same room. The king stands behind the young man and has put the velvet cape back round him with his own hands, which rest on his shoulders; the young man looks up at him, and the king looks down, smiling and talking. Over the hearth, in the light rising from the two candles, float three round golden visions of what he mended in Part Four: the farm with its turnips, the windmill and the field with its swales. The princess beams. Boots, forgiven, stands as tall as a cat can, paws on hips. The robin is on the curtain rail. Tap the farm: the turnips wiggle, “wiggle, wiggle”. Tap the mill: the sails go once round, “whirr!”. Tap the field: the swales fill to the brim, “glug, glug”, and it soaks away. Tap Boots: he bows, “your servant…”, too low, and topples over, “oof!”, then stands tall again. Beside it, how mended wood holds: a post with a slot, a rail with a tongue that just fits, and a wooden peg through them both that locks it. “Cut to fit and pegged tight, a wooden joint can hold up a roof for hundreds of years.”';

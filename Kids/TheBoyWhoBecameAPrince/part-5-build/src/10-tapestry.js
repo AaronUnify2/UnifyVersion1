@@ -375,19 +375,6 @@ function tpSun(x, y, r = 34) {
   }
   return s + tpShape(`M${x - r} ${y} A${r} ${r} 0 1 1 ${x + r} ${y} A${r} ${r} 0 1 1 ${x - r} ${y}Z`, 'weld1', 'a', 3);
 }
-// Ice on a winter river: flat white floes between x0 and x1.
-function tpIce(x0, x1, y0, y1, seed = 5) {
-  const r = rng(seed);
-  let s = '';
-  for (let row = 0; row < 3; row++) {
-    const y = y0 + 10 + row * (y1 - y0 - 20) / 3;
-    for (let x = x0 + r() * 40; x < x1 - 40; x += 70 + r() * 60) {
-      const w = 40 + r() * 50, h = 12 + r() * 8;
-      s += tpShape(`M${f(x)} ${f(y + h)} L${f(x + w * .1)} ${f(y)} L${f(x + w * .9)} ${f(y + 2)} L${f(x + w)} ${f(y + h - 2)}Z`, 'snow', row % 2 ? 'a' : 'b', 2.2);
-    }
-  }
-  return s;
-}
 // A bare bush poking out of the snow. Foot at (x, gy).
 function tpBareBush(x, gy, k = 1) {
   let s = '';

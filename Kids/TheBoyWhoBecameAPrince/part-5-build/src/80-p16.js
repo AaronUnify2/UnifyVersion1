@@ -335,7 +335,6 @@ function pageV16() {
 
 /* ---------- what the taps do ---------- */
 
-const RAIDERS_V16 = ['tall', 'sackman', 'young'];
 const addV16 = (m, more) => { for (const n in more) (m[n] = m[n] || []).push(...more[n]); return m; };
 // The three of them trot along to the next door. to: where each is to stand.
 function trotV16(cast, to, t0, t1) {

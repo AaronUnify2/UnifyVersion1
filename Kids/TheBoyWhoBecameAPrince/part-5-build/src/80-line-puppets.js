@@ -220,7 +220,6 @@ function actorV16(name, a) {
 function drawnV16(a) { return a.pose.show === false ? '' : (a.draw || manDrawV16)(a.pose, a.sp); }
 const manDrawV16 = (q, sp) => manV16(sp, q);
 function placeV16(q) { const k = q.k === undefined ? 1 : q.k; return `translate(${f(q.x || 0)},${f(q.y || 0)}) scale(${Math.round(k * (q.face === undefined ? 1 : q.face) * 1000) / 1000},${Math.round(k * 1000) / 1000})`; }
-const poseV16 = o => Object.assign({}, POSE_V16, o);
 // A fresh copy of a cast, so that one showing of the page can't change the next.
 function castV16(make) {
   const cast = make();

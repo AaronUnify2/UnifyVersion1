@@ -41,8 +41,6 @@
 function closeV3(svg, k) {
   return fineLines(svg, Math.min(1, 1.3 / k)).replace(/url\(#tp-(\w+)\)/g, k > 1.35 ? 'url(#tpf-$1)' : 'url(#tp-$1)');
 }
-// Places something close up: feet at (x, y), k times its size.
-function nearV3(x, y, inner, face, k) { return tpAt(x, y, closeV3(inner, k), face, k); }
 
 const DOLL_REST_V3 = { drop: 0, dx: 0, lean: 0, bend: 0, head: 0, n: null, f: null, N: [12, 0, 0], F: [-10, 0, 0], eyes: 'open', look: [0, 0], mouth: 'line', flat: 0, mid: [30, -90, 0, 0], hat: 0 };
 
