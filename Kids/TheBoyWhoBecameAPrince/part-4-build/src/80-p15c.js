@@ -24,24 +24,28 @@
      lx ly, rx ry   the king's hands (left and right of the picture)
      lb rb      how far along his beard each has hold of it; lg: his left hand
                 is on the magnifying glass
-     a.. b..    the prince's two hands, c.. d.. the princess's; ak, cn: they
-                have hold of the king, and of the third notice
+     a.. b..    the prince's two hands, c.. d.. the princess's; ak: he has hold of
+                the king; cn, dn: she has hold of the third notice
+                (cl: by its bottom corner)
      g...       the magnifying glass: its middle, its size, which way its handle
                 points, and how many times bigger it makes things
      n2. n3.    the second and third notices: place, turn, size
      sx sy      the king's stamp; jump: everything on the table hops */
 const REST_N15c = {
-  kx: 480, ky: 764, kr: 0, hx: 0, hy: 0, hr: 3, hs: 1, bs: 0, bx: 0, by: 0, jam: 0, nose: 0, lick: 0,
-  px: 200, py: 884, pr: 5, phx: 0, phy: 0, phr: 5, qx: 950, qy: 842, qr: -10, qhx: 0, qhy: 0, qhr: -6,
-  lx: 0, ly: 0, rx: 803, ry: 412, lb: 0, rb: 0, lg: 1, rs: 1,
-  ax: 92, ay: 442, bx2: 230, by2: 318, cx: 912, cy: 446, dx: 1040, dy: 446, ak: 0, cn: 0,
-  gx: 142, gy: 680, gr: 68, ga: -14, gm: 1.5, eye: 0, blink: 0,
-  n2x: 420, n2y: 590, n2r: 1, n2s: .95, n2q: .88, n2front: 0, n3x: 668, n3y: 590, n3r: -1, n3s: .95, n3q: .88, n3front: 0,
-  sx: 803, sy: 474, sr: 0, jump: 0, mine: 0, berry: 0,
+  kx: 454, ky: 813, kr: -3, hx: 0, hy: 10, hr: -1, hs: 1, bs: 0, bx: 0, by: 0, jam: 0, nose: 0, lick: 0,
+  px: 160, py: 866, pr: 4, phx: 0, phy: 0, phr: 5, qx: 978, qy: 812, qr: -5, qhx: 0, qhy: 0, qhr: -5,
+  lx: 0, ly: 0, rx: 752, ry: 400, lb: 0, rb: 0, lg: 1, rs: 1,
+  ax: 142, ay: 424, bx2: 192, by2: 306, cx: 938, cy: 428, dx: 1030, dy: 430, ak: 0, cn: 0, dn: 0, cl: 0,
+  gx: 139, gy: 658, gr: 68, ga: -43, gm: 1.5, eye: 0, blink: 0,
+  n2x: 392, n2y: 568, n2r: 1, n2s: .95, n2q: .88, n2front: 0, n3x: 629, n3y: 568, n3r: -1, n3s: .95, n3q: .88, n3front: 0,
+  sx: 752, sy: 462, sr: 0, jump: 0, mine: 0, berry: 0,
   kf: 'look', pf: 'look', qf: 'look'
 };
-const KING_K_N15c = 2.7, PRINCE_K_N15c = 3.08, PRINCESS_K_N15c = 2.97;
-const CARD_N15c = [930, 590];
+const KING_K_N15c = 2.95, PRINCE_K_N15c = 3.08, PRINCESS_K_N15c = 2.97;
+const CARD_N15c = [862, 568], FIRST_N15c = [135, 568];
+// How long their arms are, shoulder to hand: no hand may ever be asked to
+// reach further than this (the king, the prince, the princess).
+const ARM_N15c = { king: 226, prince: 200, princess: 180 };
 // What is drawn, and how: every moving piece has a name, and partsN15c gives
 // that piece's attributes. movingN15c draws one as it is at first.
 function movingN15c(at, name, inner = '', tag = 'g', extra = '') {
@@ -55,10 +59,11 @@ function spotN15c(x, y, k, r, [px, py]) {
   return [x + k * (px * c - Y * s), y + k * (px * s + Y * c - 100)];
 }
 const mixN15c = (a, b, t) => a + (b - a) * t, mix2N15c = (p, q, t) => [mixN15c(p[0], q[0], t), mixN15c(p[1], q[1], t)];
-// An arm from shoulder to hand, its elbow out to one side if there is arm to spare.
-function armN15c(S, H, long, side) {
-  const dx = H[0] - S[0], dy = H[1] - S[1], d = Math.hypot(dx, dy) || 1, out = d < long ? Math.sqrt(long * long - d * d) / 2 : 0;
-  // (the elbow goes out sideways and down, never up by the ear)
+// Where the elbow of an arm is: out to one side and down, never up by the ear.
+// (If the hand is close, the arm is bent towards us and looks shorter, so the
+// elbow never sticks out further than most.)
+function armN15c(S, H, long, side, most) {
+  const dx = H[0] - S[0], dy = H[1] - S[1], d = Math.hypot(dx, dy) || 1, out = d < long ? Math.min(most, Math.sqrt(long * long - d * d) / 2) : 0;
   const nx = -dy / d, ny = dx / d, way = nx * side + ny * 1.2 > 0 ? 1 : -1;
   return [(S[0] + H[0]) / 2 + nx * out * way, (S[1] + H[1]) / 2 + ny * out * way];
 }
@@ -110,34 +115,40 @@ function partsN15c(p) {
   at.nose = { opacity: r1(p.nose) }; show('tongue', p.lick > .02); at.tongue.transform = `translate(0,13) scale(1,${r1(Math.max(.05, p.lick) * 100) / 100})`;
 
   // ---- the magnifying glass: its ring, its handle and what it shows ----
-  const ga = p.ga * Math.PI / 180, grip = [p.gx + Math.cos(ga) * (p.gr + 34 + p.gr * .32), p.gy + jump + Math.sin(ga) * (p.gr + 34 + p.gr * .32)], ring = 7 + p.gr * .045;
+  const ga = p.ga * Math.PI / 180, hs = .95 + p.gr * .0018, grip = [p.gx + Math.cos(ga) * (p.gr + hs * 92), p.gy + jump + Math.sin(ga) * (p.gr + hs * 92)], ring = 7 + p.gr * .045;
   at.glass = { transform: `translate(${r1(p.gx)},${r1(p.gy + jump)})` };
   at.lensHole = { r: r1(p.gr) }; at.lensInk = { r: r1(p.gr), 'stroke-width': r1(ring + 5) }; at.lensGold = { r: r1(p.gr), 'stroke-width': r1(ring) };
-  at.handle = { transform: `rotate(${r1(p.ga)}) translate(${r1(p.gr)},0) scale(${r1((.8 + p.gr * .0042) * 100) / 100})` };
+  at.handle = { transform: `rotate(${r1(p.ga)}) translate(${r1(p.gr)},0) scale(${r1(hs * 100) / 100})` };
   at.lensShine = { transform: `scale(${r1(p.gr) / 100})` };
   at.seen = { transform: `scale(${r1(p.gm * 100) / 100}) translate(${-GLASS_ON_N15c[0]},${-GLASS_ON_N15c[1]})` };
   show('seen', !p.eye); show('bigEye', p.eye); at.bigEye.transform = `scale(${r1(p.gr) / 100})`; show('lid', p.blink);
 
   // ---- arms and hands ----
-  const arm = (name, S, H, reach, side) => { const E = armN15c(S, H, reach, side), d = `M${xy(S)} L${xy(E)} L${xy(H)}`; at[name + 'Ink'] = { d }; at[name] = { d }; const l = Math.hypot(H[0] - E[0], H[1] - E[1]) || 1, c = [H[0] - (H[0] - E[0]) / l * 25, H[1] - (H[1] - E[1]) / l * 25]; at[name + 'Cuff'] = { transform: `translate(${xy(c).replace(' ', ',')}) rotate(${r1(Math.atan2(H[1] - E[1], H[0] - E[0]) * 180 / Math.PI)})` }; at[name + 'Hand'] = { transform: `translate(${r1(H[0])},${r1(H[1])}) rotate(${r1(Math.atan2(H[1] - E[1], H[0] - E[0]) * 180 / Math.PI)})` }; };
+  const arm = (name, S, H, reach, side, most) => {
+    // (the sleeve stops at the cuff, at W; then comes the wrist)
+    const E = armN15c(S, H, reach, side, most), l = Math.hypot(H[0] - E[0], H[1] - E[1]) || 1, W = mix2N15c(H, E, Math.min(.9, 27 / l)), d = `M${xy(S)} L${xy(mix2N15c(S, E, .62))} Q${xy(E)} ${xy(mix2N15c(E, W, .38))} L${xy(W)}`, turn = `rotate(${r1(Math.atan2(H[1] - E[1], H[0] - E[0]) * 180 / Math.PI)})`;
+    at[name + 'Ink'] = { d }; at[name] = { d }; at[name + 'Top'] = { transform: `translate(${r1(S[0])},${r1(S[1])})` };
+    at[name + 'Cuff'] = { transform: `translate(${r1(W[0])},${r1(W[1])}) ${turn}` }; at[name + 'Hand'] = { transform: `translate(${r1(H[0])},${r1(H[1])}) ${turn}` };
+  };
   const ks = (x, y) => spotN15c(p.kx, p.ky, K, p.kr, [x, y]);
   const stampGrip = [p.sx, p.sy - 62 + (p.rs ? 0 : jump)];
   let L = mix2N15c([p.lx, p.ly], grip, p.lg), H = mix2N15c([p.rx, p.ry], stampGrip, p.rs);
-  if (p.lb) L = mix2N15c(L, beardAt(.38), p.lb); if (p.rb) H = mix2N15c(H, beardAt(.7), p.rb);
-  arm('kingL', ks(-40, -162), L, 346, -1); arm('kingR', ks(40, -162), H, 246, 1);
-  const ps = k => spotN15c(p.px, p.py, PRINCE_K_N15c, p.pr, [k * 28.4, -174]);
-  arm('princeL', ps(-1), mix2N15c([p.ax, p.ay], ks(-44, -130), p.ak), 196, -1); arm('princeR', ps(1), mix2N15c([p.bx2, p.by2], ks(-46, -152), p.ak), 200, 1);
-  // (she holds the notice by its edges, whichever way up it is)
-  const sideways = Math.max(0, Math.min(1, (p.n3r - 15) / 60)), qs = k => spotN15c(p.qx, p.qy, PRINCESS_K_N15c, p.qr, [k * 35, -161]);
-  arm('princessL', qs(-1), mix2N15c([p.cx, p.cy], onNoticeN15c(p, 'n3', mix2N15c([-119, 40], [118, -92], sideways)), p.cn), 158, -1); arm('princessR', qs(1), mix2N15c([p.dx, p.dy], onNoticeN15c(p, 'n3', mix2N15c([119, 40], [-60, -158], sideways)), p.cn), 176, 1);
+  if (p.lb) L = mix2N15c(L, beardAt(.26), p.lb); if (p.rb) H = mix2N15c(H, beardAt(.52), p.rb);
+  arm('kingL', ks(-39, -160), L, ARM_N15c.king, -1, 62); arm('kingR', ks(39, -160), H, ARM_N15c.king, 1, mixN15c(62, 36, p.rs));
+  const ps = k => spotN15c(p.px, p.py, PRINCE_K_N15c, p.pr, [k * 27, -172]);
+  arm('princeL', ps(-1), [p.ax, p.ay], ARM_N15c.prince, -1, 56); arm('princeR', ps(1), mix2N15c([p.bx2, p.by2], ks(-50, -152), p.ak), ARM_N15c.prince, 1, 90);
+  // (she holds the notice by its edge, whichever way up it is)
+  const sideways = Math.max(0, Math.min(1, (p.n3r - 15) / 60)), qs = k => spotN15c(p.qx, p.qy, PRINCESS_K_N15c, p.qr, [k * 33, -159]);
+  arm('princessL', qs(-1), mix2N15c([p.cx, p.cy], onNoticeN15c(p, 'n3', mix2N15c(mix2N15c([114, -40], [92, -152], sideways), [96, 136], p.cl)), p.cn), ARM_N15c.princess, -1, 50); arm('princessR', qs(1), mix2N15c([p.dx, p.dy], onNoticeN15c(p, 'n3', mix2N15c([114, 40], [20, -152], sideways)), p.dn), ARM_N15c.princess, 1, 50);
 
   // ---- the stamp, his second seal, and the smell of strawberries ----
-  at.stamp = { transform: `translate(${r1(p.sx)},${r1(p.sy + (p.rs ? 0 : jump))}) rotate(${r1(p.sr)})` };
+  at.stamp = at.stampBack = { transform: `translate(${r1(p.sx)},${r1(p.sy + (p.rs ? 0 : jump))}) rotate(${r1(p.sr)})` };
+  at.stamp = Object.assign({}, at.stamp); at.stampBack = Object.assign({}, at.stampBack); show('stamp', p.rs); show('stampBack', !p.rs);
   at.mine = { opacity: r1(p.mine) };
   [0, 1, 2].forEach(i => { const t = Math.max(0, Math.min(1, p.berry * 1.5 - i * .25)), up = 1 - Math.pow(1 - t, 2); at['berry' + i] = { opacity: r1(Math.min(1, t * 5, (1.5 * 1.02 - p.berry * 1.5) * 4)), transform: `translate(${r1([362, 606, 712][i] + Math.sin(t * 7 + i) * 14)},${r1([290, 280, 250][i] - up * [170, 190, 110][i])}) rotate(${r1(Math.sin(t * 6 + i) * 16)}) scale(${r1((.5 + up * .8) * 100) / 100})` }; });
   return at;
 }
-const GLASS_ON_N15c = [142, 680];
+const GLASS_ON_N15c = [139, 658];
 
 /* ---------- the people, in pieces ---------- */
 const FACES_N15c = {
@@ -187,18 +198,19 @@ function headsN15c(at, who, bare) {
   }).join('');
   return fineLines(under, FINE) + faces + fineLines(over, FINE);
 }
-// An arm in two lines (ink, then sleeve), its cuff, and by itself the hand:
-// hands are drawn later, on top of whatever they hold.
-function sleeveN15c(at, name, w, col, cuff) {
-  return movingN15c(at, name + 'Ink', '', 'path', ` fill="none" stroke="${INK}" stroke-width="${w + 7}" stroke-linecap="round" stroke-linejoin="round"`) + movingN15c(at, name, '', 'path', ` fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`) +
-    (cuff ? movingN15c(at, name + 'Cuff', rct(-cuff[1], -w / 2 - 4, cuff[1] * 2, w + 8, cuff[0], 3, INK, { rx: 7 })) : '');
+// An arm in two lines (ink, then sleeve), round at the shoulder, with its wrist
+// and its cuff. The hand is by itself: hands are drawn later, on top of
+// whatever they hold.
+function sleeveN15c(at, name, w, col, cuff, skin) {
+  const line = (n, c, wide) => movingN15c(at, n, '', 'path', ` fill="none" stroke="${c}" stroke-width="${wide}" stroke-linejoin="round"`), top = (c, wide) => movingN15c(at, name + 'Top', circ(0, 0, wide / 2, c, 0, 'none'));
+  return line(name + 'Ink', INK, w + 7) + top(INK, w + 7) + line(name, col, w) + top(col, w) + movingN15c(at, name + 'Cuff', rct(-2, -w * .24, 30, w * .48, skin, 3, INK) + rct(-cuff[1], -w / 2 - 4, cuff[1] * 2, w + 8, cuff[0], 3, INK, { rx: 7 }));
 }
 // A closed hand, its knuckles away from the wrist, and its thumb.
 const fistN15c = (at, name, r, skin) => movingN15c(at, name + 'Hand', circ(4, 0, r, skin, 3.4) + pth(`M${f(r * .5)} ${f(-r * .62)} q${f(r * .42)} ${f(r * .18)} ${f(r * .46)} ${f(r * .3)} M${f(r * .62)} ${f(-r * .1)} q${f(r * .3)} ${f(r * .06)} ${f(r * .44)} ${f(r * .12)} M${f(r * .5)} ${f(r * .42)} q${f(r * .32)} ${f(-r * .02)} ${f(r * .44)} 0`, 'none', 2.2, 'rgba(110,60,30,.7)'));
 
 /* ---------- the things on the table ---------- */
 // The magnifying glass's handle, pointing right from the ring.
-const handleN15c = () => rct(2, -7, 16, 14, '#d9a844', 2.6) + pth('M16 -9 L74 -12 Q88 -12 88 0 Q88 12 74 12 L16 9Z', '#6b3f26', 3) + pth('M24 -4 L70 -6', 'none', 3, '#a8714a');
+const handleN15c = () => rct(2, -7, 16, 14, '#d9a844', 2.6) + pth('M16 -9 L108 -12 Q122 -12 122 0 Q122 12 108 12 L16 9Z', '#6b3f26', 3) + pth('M24 -4 L104 -6', 'none', 3, '#a8714a');
 // The king's stamp, standing up, its brass end at 0,0.
 const stampN15c = () => ell(0, 0, 32, 10, '#b5842f', 3) + pth('M-32 -14 L-32 0 A32 10 0 0 0 32 0 L32 -14Z', '#d9a844', 3) + ell(0, -14, 32, 10, '#f0cd6a', 2.6) + pth('M-9 -16 L-7 -32 L7 -32 L9 -16 Q0 -12 -9 -16Z', '#d9a844', 2.6) + pth('M-10 -32 C-22 -52 -20 -88 0 -92 C20 -88 22 -52 10 -32 Q0 -28 -10 -32Z', '#7a2430', 3) + pth('M-9 -46 C-13 -62 -10 -76 -4 -82', 'none', 3.4, '#b85562');
 // A strawberry, about 60 tall, its middle at 0,0.
@@ -207,10 +219,10 @@ const berryN15c = () => pth('M0 34 C-30 16 -36 -14 -18 -22 C-8 -26 8 -26 18 -22 
 function cardN15c(at) {
   let s = pth('M-112 -150 L112 -150 L114 150 L-114 150Z', '#fffaf0', 2.8) + rct(-100, -138, 200, 276, 'none', 4, '#d9a844') + rct(-94, -132, 188, 264, 'none', 1.4, '#d9a844');
   s += `<text x="0" y="-92" font-family="${HAND}" font-size="33" font-style="italic" font-weight="bold" fill="${INK}" text-anchor="middle">My own seal</text>` + pth('M-78 -80 Q0 -86 78 -80', 'none', 2, '#9e2b2f');
-  s += g('translate(0,-16)', waxSealO4(1.25));
+  s += g('translate(0,78)', waxSealO4(1.14));
   // the wax, and what the stamp makes of it
-  s += pth('M-34 88 C-40 68 -18 58 0 62 C22 54 42 70 36 90 C40 108 14 116 -2 111 C-22 118 -40 106 -34 88Z', '#b8323a', 2.2, '#5f1418') + pth('M-22 80 C-16 70 -4 69 4 70', 'none', 4, '#e88a8c');
-  return s + movingN15c(at, 'mine', g('translate(0,87)', waxSealO4(1.04)));
+  s += g('translate(0,-105)', pth('M-34 88 C-40 68 -18 58 0 62 C22 54 42 70 36 90 C40 108 14 116 -2 111 C-22 118 -40 106 -34 88Z', '#b8323a', 2.2, '#5f1418') + pth('M-22 80 C-16 70 -4 69 4 70', 'none', 4, '#e88a8c'));
+  return s + movingN15c(at, 'mine', g('translate(0,-18)', waxSealO4(1.04)));
 }
 // One enormous eye, as it looks through the glass: the glass is 100 across its middle.
 function bigEyeN15c(at) {
@@ -276,24 +288,24 @@ function pageN15c() {
   s += M('princessHair', fineLines(longHair4(PRINCESS, 0), FINE)) + M('princess', fineLines(lady, FINE)) + neck('princessNeck', 40, PRINCESS.skin);
   s += M('king', fineLines(kingBody, FINE));
   // ---- the table and what is on it ----
-  s += tableN15c();
+  s += g('translate(0,-24)', tableN15c());
   // a little candle, for melting the wax, and the stick of wax
-  let things = g('translate(1122,592)', circ(0, -52, 96, 'url(#glowWarm)', 0, 'none', { opacity: .8 }) + ell(0, 2, 44, 15, '#c9952f', 3) + ell(0, -3, 34, 10, '#f0cd6a', 2.2) + pth('M-15 -4 L-15 -54 Q0 -60 15 -54 L15 -4 Q0 2 -15 -4Z', '#fbf2dc', 2.8) + pth('M-15 -46 q4 10 8 2 q3 12 8 0', 'none', 2, '#d8c49a') + ln(0, -56, 0, -66, INK, 3) + pth('M0 -62 C-14 -74 -4 -88 0 -102 C5 -88 15 -76 0 -62Z', '#ffb63a', 2, '#d9681a') + pth('M0 -65 C-5 -72 -1 -78 0 -84 C2 -78 6 -72 0 -65Z', '#fff3b8', 0, 'none'));
-  things += g('translate(1102,664) rotate(-24)', shadow(96, 20, 4, 8) + rct(-48, -10, 96, 20, '#b8323a', 3, INK, { rx: 4 }) + pth('M44 -10 C58 -12 64 -2 58 6 C54 12 48 10 44 10Z', '#8f1f28', 2.4) + pth('M-38 -4 h62', 'none', 3, '#e07a7e'));
+  let things = g('translate(1108,568)', circ(0, -52, 96, 'url(#glowWarm)', 0, 'none', { opacity: .8 }) + ell(0, 2, 44, 15, '#c9952f', 3) + ell(0, -3, 34, 10, '#f0cd6a', 2.2) + pth('M-15 -4 L-15 -54 Q0 -60 15 -54 L15 -4 Q0 2 -15 -4Z', '#fbf2dc', 2.8) + pth('M-15 -46 q4 10 8 2 q3 12 8 0', 'none', 2, '#d8c49a') + ln(0, -56, 0, -66, INK, 3) + pth('M0 -62 C-14 -74 -4 -88 0 -102 C5 -88 15 -76 0 -62Z', '#ffb63a', 2, '#d9681a') + pth('M0 -65 C-5 -72 -1 -78 0 -84 C2 -78 6 -72 0 -65Z', '#fff3b8', 0, 'none'));
+  things += g('translate(1060,660) rotate(-24)', shadow(96, 20, 4, 8) + rct(-48, -10, 96, 20, '#b8323a', 3, INK, { rx: 4 }) + pth('M44 -10 C58 -12 64 -2 58 6 C54 12 48 10 44 10Z', '#8f1f28', 2.4) + pth('M-38 -4 h62', 'none', 3, '#e07a7e'));
   things += g(`translate(${CARD_N15c}) scale(.95,.88)`, shadow(224, 300, 7, 10) + cardN15c(at));
-  const first = g('translate(135,590) rotate(-2) scale(.95,.88)', orderO4('steal'));
-  s += M('hop', things + g('translate(135,590) rotate(-2) scale(.95,.88)', shadow(236, 314, 7, 10)) + first);
+  const first = g(`translate(${FIRST_N15c}) rotate(-2) scale(.95,.88)`, orderO4('steal'));
+  s += M('hop', things + g(`translate(${FIRST_N15c}) rotate(-2) scale(.95,.88)`, shadow(236, 314, 7, 10)) + first);
   s += M('n2Flat', shadow(236, 314, 7, 10) + orderO4('coin')) + M('n3Flat', shadow(236, 314, 7, 10) + orderO4('trees'));
   // ---- arms, then heads, then whatever is held up, then hands ----
-  s += sleeveN15c(at, 'princeL', 43, PRINCE.shirt, ['#fffaf0', 7]) + sleeveN15c(at, 'princeR', 43, PRINCE.shirt, ['#fffaf0', 7]);
-  s += sleeveN15c(at, 'kingL', 46, '#9e2b2f', ['#fbf6ea', 12]) + sleeveN15c(at, 'kingR', 46, '#9e2b2f', ['#fbf6ea', 12]);
+  s += sleeveN15c(at, 'princeL', 46, PRINCE.shirt, ['#fffaf0', 7], PRINCE.skin) + sleeveN15c(at, 'princeR', 46, PRINCE.shirt, ['#fffaf0', 7], PRINCE.skin);
+  s += sleeveN15c(at, 'kingL', 62, '#9e2b2f', ['#fbf6ea', 12], KING.skin) + sleeveN15c(at, 'kingR', 62, '#9e2b2f', ['#fbf6ea', 12], KING.skin);
   // (their capes lie over the tops of their sleeves)
   const robe = kingBody.slice(kingBody.indexOf('<path d="M-52 -150')), G = { H, r: PRINCE.headR, headCY: hy, shY: hy + PRINCE.headR * .92 + H * .03, shW: H * .14, hipW: H * .112, tw: H * .121, waistY: hy + PRINCE.headR * .92 + H * (.03 + PRINCE.torso) }, trim = princeTrim(G), collar = trim.slice(trim.lastIndexOf('<path', trim.indexOf('#a3243a')));
   s += M('kingCape', fineLines(robe, FINE)) + M('princeCape', fineLines(collar, FINE));
   s += M('princeHead', headsN15c(at, 'prince', PRINCE));
-  s += M('n3Up', orderO4('trees'));
+  s += M('stampBack', stampN15c()) + M('n3Up', orderO4('trees'));
   s += M('kingHead', headsN15c(at, 'king', bareKing));
-  s += sleeveN15c(at, 'princessL', 44, PRINCESS.shirt, [GOLD, 6]) + sleeveN15c(at, 'princessR', 44, PRINCESS.shirt, [GOLD, 6]) + M('princessHead', headsN15c(at, 'princess', PRINCESS));
+  s += sleeveN15c(at, 'princessL', 47, PRINCESS.shirt, [GOLD, 6], PRINCESS.skin) + sleeveN15c(at, 'princessR', 47, PRINCESS.shirt, [GOLD, 6], PRINCESS.skin) + M('princessHead', headsN15c(at, 'princess', PRINCESS));
   s += M('beard', '', 'path', ` fill="${KING.hair}" stroke="${INK}" stroke-width="4.2" stroke-linejoin="round"`) + M('strands', '', 'path', ' fill="none" stroke="rgba(120,110,95,.6)" stroke-width="2.4" stroke-linecap="round"') + M('jammy', '', 'path', ` fill="${JAM_O4}" stroke="${JAM_DARK_O4}" stroke-width="3" stroke-linejoin="round"`);
   // his moustache, the jam on his nose, and his tongue
   const R = KING.headR, tash = [-1, 1].map(k => pth(`M${f(k * R * .06)} ${f(R * .3)} C${f(k * R * .3)} ${f(R * .22)} ${f(k * R * .5)} ${f(R * .3)} ${f(k * R * .62)} ${f(R * .5)}`, 'none', R * .14, KING.hair)).join('');
@@ -308,7 +320,7 @@ function pageN15c() {
   s += M('glass', M('handle', handleN15c()) + `<clipPath id="${lens}">${M('lensHole', '', 'circle')}</clipPath><g clip-path="url(#${lens})">${rct(-240, -240, 480, 480, '#f6ead0', 0, 'none')}${seen}${bigEyeN15c(at)}</g>` +
     M('lensShine', pth('M-76 -34 C-66 -62 -42 -78 -16 -82', 'none', 9, 'rgba(255,255,255,.75)') + pth('M62 52 C54 62 44 70 34 74', 'none', 7, 'rgba(255,255,255,.5)')) +
     M('lensInk', '', 'circle', ` fill="none" stroke="${INK}"`) + M('lensGold', '', 'circle', ' fill="none" stroke="#e0b04a"'));
-  s += fistN15c(at, 'kingL', 22, KING.skin) + fistN15c(at, 'kingR', 22, KING.skin);
+  s += fistN15c(at, 'kingL', 25, KING.skin) + fistN15c(at, 'kingR', 25, KING.skin);
   return `<g data-tap="clueN15c" data-px="600" data-py="400"><g class="rigN15c">${s}</g></g>`;
 }
 
@@ -323,60 +335,65 @@ const STEPS_N15c = [
   { long: 5600, still: 2400,
     moves: {
       // (the second time round, he has to pick the glass up again)
-      jam: [[300, 0]], mine: [[300, 0]], lg: [[220, 1]],
-      gx: [[200, 142], [700, 330], [3000, 330], [3500, 452], [4900, 452], [5500, 142]], gy: [[200, 680], [700, 566], [3000, 566], [3500, 214], [4900, 214], [5500, 680]],
-      gr: [[200, 68], [700, 212, 'out'], [3000, 212], [3500, 118], [4900, 118], [5500, 68]], gm: [[200, 1.5], [700, 4.2, 'out'], [3000, 4.2], [3500, 3], [5500, 1.5]],
-      ga: [[200, -14], [700, -12], [3000, -12], [3500, 112], [4900, 112], [5500, -14]],
+      jam: [[300, 0]], mine: [[300, 0]], lg: [[220, 1]], kx: [[220, 454]], kr: [[220, -3], [700, 0], [5000, 0], [5500, -3]],
+      gx: [[200, 139], [700, 226], [3000, 226], [3200, 290], [3500, 450], [4900, 450], [5100, 300], [5500, 139]], gy: [[200, 658], [700, 590], [3000, 590], [3200, 360], [3500, 214], [4900, 214], [5100, 330], [5500, 658]],
+      gr: [[200, 68], [700, 196, 'out'], [3000, 196], [3200, 120], [4900, 120], [5200, 90], [5500, 68]], gm: [[200, 1.5], [700, 4, 'out'], [3000, 4], [3500, 3], [5500, 1.5]],
+      ga: [[200, -43], [700, -24], [3120, -24], [3500, 105], [4900, 105], [5160, -20], [5500, -43]],
       eye: [[3260, 1, 'at once'], [5000, 0, 'at once']], blink: [[3850, 1, 'at once'], [3980, 0, 'at once'], [4240, 1, 'at once'], [4360, 0, 'at once']],
-      hr: [[700, -6], [3000, -6], [3500, 0], [5000, 0], [5500, 3]], hy: [[1800, 0], [2000, -12, 'out'], [2300, 0]], phx: [[700, 24], [3000, 24], [3500, 0]], phy: [[700, 10], [3000, 10], [3500, 0]], qhx: [[700, -26], [3000, -26], [3500, 0]], qhr: [[700, -12], [3000, -12], [3500, -6]]
+      hr: [[700, -5], [3000, -5], [3500, 0], [5000, 0], [5500, -1]], hy: [[1800, 10], [2000, -6, 'out'], [2300, 10]], pr: [[700, 7], [3000, 7], [3500, 4]], qx: [[700, 960], [3000, 960], [3500, 978]], cx: [[700, 918], [3000, 918], [3500, 938]], dx: [[700, 1008], [3000, 1008], [3500, 1030]]
     },
     faces: [[0, 'kf', 'look'], [0, 'pf', 'look'], [0, 'qf', 'look'], [1900, 'kf', 'oh'], [1900, 'pf', 'oh'], [1900, 'qf', 'oh'], [3200, 'kf', 'us'], [3300, 'pf', 'king'], [3300, 'qf', 'king'], [5300, 'kf', 'look2'], [5300, 'pf', 'look'], [5300, 'qf', 'look']],
-    says: [[750, 690, 190, 'A crown…', 64], [1850, 330, 790, 'and… a PIE?', 84], [3600, 740, 170, 'A pie?', 92]] },
+    says: [[750, 710, 190, 'A crown…', 64], [1850, 330, 790, 'and… a PIE?', 84], [3600, 740, 170, 'A pie?', 92]] },
   // 2: the second. He picks it up and sniffs, and so does everybody
   { long: 5000, still: 2900,
     moves: {
-      lg: [[260, 0]], lx: [[0, 268, 'at once'], [340, 306], [820, 366], [4100, 366], [4660, 306], [5000, 300]], ly: [[0, 650, 'at once'], [340, 600], [820, 392], [4100, 392], [4660, 600], [5000, 560]],
-      rs: [[260, 0]], rx: [[0, 803, 'at once'], [340, 536], [820, 594], [4100, 594], [4660, 534], [5000, 803]], ry: [[0, 412, 'at once'], [340, 600], [820, 392], [4100, 392], [4660, 600], [5000, 412]],
-      n2front: [[340, 1, 'at once'], [4660, 0, 'at once']], n2x: [[340, 420], [820, 480], [4100, 480], [4660, 420]], n2y: [[340, 590], [820, 412], [1020, 412], [1120, 398, 'out'], [1320, 412], [1620, 412], [1710, 398, 'out'], [1800, 412], [1890, 396, 'out'], [2080, 412], [4100, 412], [4660, 590]],
+      lg: [[260, 0]], lx: [[0, 261, 'at once'], [340, 284], [600, 280], [820, 342], [4100, 342], [4360, 280], [4660, 284], [5000, 261]], ly: [[0, 544, 'at once'], [340, 500], [600, 480], [820, 456], [4100, 456], [4360, 480], [4660, 500], [5000, 544]],
+      rs: [[260, 0]], rx: [[0, 752, 'at once'], [340, 496], [600, 572], [820, 566], [4100, 566], [4360, 572], [4660, 496], [5000, 752]], ry: [[0, 400, 'at once'], [340, 490], [600, 480], [820, 456], [4100, 456], [4360, 480], [4660, 490], [5000, 400]],
+      n2front: [[340, 1, 'at once'], [4660, 0, 'at once']], n2x: [[340, 392], [820, 454], [4100, 454], [4660, 392]], n2y: [[340, 568], [820, 412], [1020, 412], [1120, 402, 'out'], [1320, 412], [1620, 412], [1710, 402, 'out'], [1800, 412], [1890, 400, 'out'], [2080, 412], [4100, 412], [4660, 568]],
       n2r: [[340, 1], [860, 180], [4100, 180], [4660, 361]], n2q: [[340, .88], [820, .95], [4100, .95], [4660, .88]],
-      hy: [[820, 0], [1020, -4], [1120, 12, 'out'], [1320, 0], [1620, -4], [1710, 13, 'out'], [1800, 0], [1890, 15, 'out'], [2200, 0], [2500, -12], [3600, -12], [4200, 0]], hr: [[800, 0], [2100, 0], [2500, -9], [3000, 8], [3600, -6], [4200, 3]],
-      phx: [[900, 20], [2200, 20], [2700, 0]], phy: [[900, 14], [2200, 14], [2700, 0]], phr: [[900, 14], [2200, 14], [2700, 5]], qhx: [[900, -70], [2200, -70], [2700, 0]], qhy: [[900, 14], [2200, 14], [2700, 0]], qhr: [[900, -18], [2200, -18], [2700, -6]], px: [[900, 214], [2200, 214], [2700, 200]], qx: [[900, 830], [2200, 830], [2700, 950]],
+      kr: [[800, 0], [4200, 0], [5000, -4]], hy: [[820, 0], [1020, -4], [1120, 12, 'out'], [1320, 0], [1620, -4], [1710, 13, 'out'], [1800, 0], [1890, 15, 'out'], [2200, 0], [2500, -8], [3600, -8], [4200, 10]], hr: [[800, 0], [2100, 0], [2500, -8], [3000, 7], [3600, -5], [4200, -1]],
+      px: [[900, 196], [2200, 196], [2700, 160]], pr: [[900, 8], [2200, 8], [2700, 4]], bx2: [[900, 240], [2200, 240], [2700, 192]], by2: [[900, 314], [2200, 314], [2700, 306]], ax: [[900, 158], [2200, 158], [2700, 142]],
+      qx: [[900, 914], [2200, 914], [2700, 978]], qr: [[900, -8], [2200, -8], [2700, -5]], qhr: [[900, -8], [2200, -8], [2700, -5]], cx: [[900, 880], [2200, 880], [2700, 938]], dx: [[900, 972], [2200, 972], [2700, 1030]],
       berry: [[1900, 0], [4300, 1, 'even']]
     },
     faces: [[0, 'kf', 'look2'], [900, 'kf', 'sniff'], [1000, 'pf', 'sniff'], [1000, 'qf', 'sniff'], [2200, 'kf', 'think'], [2500, 'pf', 'king'], [2500, 'qf', 'king'], [4300, 'kf', 'look3'], [4300, 'pf', 'look'], [4300, 'qf', 'look']],
-    says: [[950, 240, 110, 'sniff…', 54], [1550, 720, 120, 'sniff sniff…', 62], [2400, 600, 660, 'Strawberry?', 104]],
-    end: { lg: 0, rs: 1, n2r: 1, lx: 300, ly: 560, berry: 0 } },
+    says: [[950, 240, 110, 'sniff…', 54], [1550, 720, 120, 'sniff sniff…', 62], [2400, 600, 690, 'Strawberry?', 104]],
+    end: { lg: 1, rs: 1, n2r: 1, berry: 0 } },
   // 3: the third. His beard gets stuck to it, and they all pull: pop!
   { long: 7000, still: 5500,
     moves: {
-      cn: [[260, 1], [4300, 1], [4700, 0]], cx: [[4300, 912]],
-      n3front: [[280, 1, 'at once'], [4860, 0, 'at once']], n3x: [[280, 668], [800, 640], [1250, 640], [1550, 770], [1900, 840, 'out'], [2200, 812], [2640, 884, 'out'], [3300, 896], [3460, 990, 'out'], [3900, 980], [4860, 668]],
-      n3y: [[280, 590], [800, 404], [1250, 404], [1550, 340], [1900, 322], [2640, 316], [3300, 312], [3460, 232, 'out'], [3900, 240], [4860, 590]], n3r: [[280, -1], [800, 2], [1250, 2], [1550, 88], [1900, 94], [2640, 94], [3300, 92], [3460, 16, 'out'], [3900, 4], [4860, -1]], n3q: [[280, .88], [800, .95], [3900, .95], [4860, .88]],
+      cl: [[3300, 0], [3440, 1], [4400, 1], [4420, 0]],
+      lg: [[150, 0]],
+      cn: [[560, 0], [800, 1], [4100, 1], [4350, 0]], dn: [[1300, 0], [1560, 1], [3290, 1], [3420, 0]], cx: [[1600, 980], [3900, 980], [4700, 938]], dx: [[1600, 1080], [3900, 1080], [4700, 1030]],
+      n3front: [[300, 1, 'at once'], [4860, 0, 'at once']], n3x: [[300, 629], [800, 690], [1250, 690], [1550, 790], [1900, 846, 'out'], [2200, 824], [2640, 882, 'out'], [3300, 890], [3460, 890, 'out'], [3900, 880], [4860, 629]],
+      n3y: [[300, 568], [800, 424], [1250, 424], [1550, 350], [1900, 330], [2640, 326], [3300, 322], [3460, 250, 'out'], [3900, 258], [4860, 568]], n3r: [[300, -1], [800, 2], [1250, 2], [1550, 88], [1900, 94], [2640, 94], [3300, 92], [3460, 12, 'out'], [3900, 4], [4300, -7], [4860, -1]], n3q: [[300, .88], [800, .95], [3900, .95], [4860, .88]],
       bs: [[860, 0], [1000, 1, 'out'], [3300, 1], [3340, 0, 'at once']], jam: [[900, 0], [1000, 1]],
-      bx: [[3300, 0], [3340, 5, 'at once'], [3470, -2.3, 'out'], [3620, 1.5], [3780, -.9], [3940, .5], [4100, 0]], by: [[3300, 0], [3340, -.6, 'at once'], [3470, -1.5, 'out'], [3620, -.4], [3800, .5], [4000, 0]],
-      kx: [[800, 530], [1200, 530], [1550, 496], [1900, 450, 'out'], [2200, 470], [2640, 404, 'out'], [3300, 394], [3470, 340, 'out'], [3900, 370], [4500, 480]], kr: [[800, 6], [1200, 6], [1550, 0], [1900, -8, 'out'], [2200, -4], [2640, -13, 'out'], [3300, -15], [3470, -22, 'out'], [3900, -10], [4500, 0]],
-      hx: [[800, 62], [1180, 62], [1480, 0], [1900, -6], [3300, -8], [3900, 0]], hy: [[800, 62], [1180, 62], [1480, -8], [1900, 0]], hr: [[800, 6], [1180, 6], [1500, -4], [1900, -6], [3300, -6], [3900, 0], [6600, 0], [7000, 3]],
-      lx: [[0, 300], [700, 380], [4500, 380], [7000, 300]], ly: [[0, 560], [700, 450], [4500, 450], [7000, 560]], lb: [[1300, 0], [1560, 1], [3330, 1], [3400, 0]],
-      rs: [[200, 0]], rx: [[0, 803, 'at once'], [700, 700], [1100, 700], [3500, 480, 'out'], [4300, 620], [6400, 660], [7000, 803]], ry: [[0, 412, 'at once'], [700, 440], [3500, 300, 'out'], [4300, 446], [6400, 446], [7000, 412]], rb: [[1300, 0], [1560, 1], [3330, 1], [3400, 0]],
-      ak: [[1400, 0], [1650, 1], [3900, 1], [4200, 0]], px: [[1100, 200], [1600, 226], [1900, 196, 'out'], [2200, 208], [2640, 160, 'out'], [3300, 156], [3470, 134, 'out'], [3900, 150], [4500, 200]], pr: [[1100, 5], [1600, 4], [1900, -6, 'out'], [2200, -3], [2640, -12, 'out'], [3300, -14], [3470, -20, 'out'], [4500, 5]], phr: [[1100, 5], [1900, -4], [3300, -6], [4500, 5]],
-      qx: [[280, 950], [800, 930], [1600, 1030], [1900, 1040, 'out'], [2200, 1020], [2640, 1062, 'out'], [3300, 1070], [3460, 1092, 'out'], [3900, 1076], [4600, 950]], qr: [[280, -10], [800, -2], [1600, 4], [1900, 8, 'out'], [2200, 5], [2640, 12, 'out'], [3300, 14], [3460, 18, 'out'], [4600, -10]], qhr: [[800, -6], [1600, 2], [3300, 6], [4600, -6]],
+      bx: [[3300, 0], [3340, 5, 'at once'], [3470, -2.1, 'out'], [3620, 1.4], [3780, -.9], [3940, .5], [4100, 0]], by: [[3300, 0], [3340, -.6, 'at once'], [3470, -1.3, 'out'], [3620, -.4], [3800, .5], [4000, 0]],
+      kx: [[800, 530], [1200, 530], [1550, 505], [1900, 470, 'out'], [2200, 490], [2640, 436, 'out'], [3300, 428], [3470, 396, 'out'], [3900, 412], [4500, 454]], kr: [[800, 9], [1200, 9], [1550, 0], [1900, -8, 'out'], [2200, -4], [2640, -12, 'out'], [3300, -14], [3470, -19, 'out'], [3900, -8], [4500, 0], [6600, 0], [7000, -3]],
+      hx: [[800, 20], [1180, 20], [1480, 0]], hy: [[800, 44], [1180, 44], [1480, 0], [3900, 4], [7000, 10]], hr: [[800, 6], [1180, 6], [1500, -4], [1900, -6], [3300, -6], [3900, 0], [6600, 0], [7000, -1]],
+      lx: [[0, 261, 'at once'], [700, 500], [1300, 500], [3470, 258], [4500, 262], [7000, 261]], ly: [[0, 544, 'at once'], [700, 450], [1300, 450], [3470, 536], [4500, 540], [7000, 544]], lb: [[1300, 0], [1560, 1], [3300, 1], [3380, 0]],
+      rs: [[200, 0]], rx: [[0, 752, 'at once'], [300, 530], [800, 588], [1100, 588], [3470, 590, 'out'], [4200, 560], [4860, 511], [6400, 511], [7000, 752]], ry: [[0, 400, 'at once'], [300, 490], [800, 436], [1100, 436], [3470, 340, 'out'], [4200, 430], [4860, 442], [6400, 442], [7000, 400]], rb: [[1300, 0], [1560, 1], [3300, 1], [3380, 0]],
+      ax: [[1400, 142], [1650, 150], [2640, 112], [3470, 92], [3900, 110], [4500, 142]], ak: [[1400, 0], [1650, 1], [3900, 1], [4200, 0]], px: [[1100, 160], [1600, 200], [1900, 184, 'out'], [2200, 194], [2640, 164, 'out'], [3300, 160], [3470, 146, 'out'], [3900, 150], [4500, 160]], pr: [[1100, 4], [1600, 3], [1900, -4, 'out'], [2200, -1], [2640, -7, 'out'], [3300, -8], [3470, -10, 'out'], [4500, 4]], phr: [[1100, 5], [1900, -4], [3300, -5], [4500, 5]],
+      qx: [[300, 978], [800, 944], [1250, 944], [1600, 990], [1900, 1022, 'out'], [2200, 1002], [2640, 1046, 'out'], [3300, 1052], [3460, 1074, 'out'], [3900, 1062], [4700, 978]], qr: [[300, -5], [800, -4], [1600, 2], [1900, 5, 'out'], [2200, 3], [2640, 7, 'out'], [3300, 8], [3460, 11, 'out'], [4600, -5]], qhr: [[800, -4], [1600, 2], [3300, 5], [4600, -5]],
       nose: [[3560, 0], [3600, 1, 'at once'], [5080, 1], [5300, 0]], lick: [[4760, 0], [5000, 1, 'out'], [5120, .8], [5240, 1], [5480, 0]],
-      ky: [[5480, 764], [5620, 734, 'out'], [5800, 764, 'in'], [5920, 750, 'out'], [6060, 764, 'in']]
+      ky: [[5480, 813], [5620, 794, 'out'], [5800, 813, 'in'], [5920, 800, 'out'], [6060, 813, 'in']]
     },
     faces: [[0, 'kf', 'look3'], [0, 'pf', 'look'], [0, 'qf', 'look'], [1120, 'kf', 'oh'], [1250, 'pf', 'oh'], [1250, 'qf', 'oh'], [1750, 'kf', 'pull'], [1750, 'pf', 'pull'], [1750, 'qf', 'pull'], [2200, 'kf', 'oh'], [2400, 'kf', 'pull'], [3320, 'kf', 'oh'], [3320, 'pf', 'oh'], [3320, 'qf', 'oh'], [3900, 'kf', 'cross'], [4400, 'pf', 'king'], [4500, 'qf', 'king'], [4760, 'kf', 'taste'], [5480, 'kf', 'yum'], [5700, 'pf', 'oh'], [5700, 'qf', 'oh'], [6600, 'kf', 'us'], [6600, 'pf', 'king'], [6600, 'qf', 'king']],
-    says: [[1150, 690, 740, 'Stuck!', 84], [1850, 660, 120, 'Pull!', 84], [2500, 690, 660, 'PULL!', 130], [3330, 750, 220, 'POP!', 170], [4780, 690, 300, 'slurp…', 50], [5480, 600, 700, 'JAM!', 190]],
-    end: { lx: 300, ly: 560, rs: 1, cn: 0, ak: 0, lb: 0, rb: 0 } },
+    says: [[1150, 620, 740, 'Stuck!', 84], [1850, 660, 120, 'Pull!', 84], [2500, 640, 680, 'PULL!', 130], [3330, 690, 220, 'POP!', 170], [4780, 720, 300, 'slurp…', 50], [5480, 600, 700, 'JAM!', 190]],
+    end: { lg: 1, rs: 1, cn: 0, dn: 0, ak: 0, lb: 0, rb: 0 } },
   // 4: his own seal beside them: crown and book, the same every time. So who…?
   { long: 3600, still: 3500,
     moves: {
-      rs: [[0, 1]], sx: [[520, 930], [1300, 930], [1900, 803]], sy: [[520, 500, 'out'], [640, 500], [740, 672, 'in'], [1050, 672], [1300, 560], [1900, 474]], sr: [[500, 8], [740, 0], [1300, -6], [1900, 0]],
-      kx: [[520, 590], [1300, 590], [1900, 480]], kr: [[520, 2], [740, 7, 'in'], [1300, 3], [1900, 0]], hr: [[520, 4], [740, 8, 'in'], [1900, 0], [2400, -4], [3500, -4]], hy: [[740, 0], [840, -22, 'out'], [980, 0, 'in']],
+      lg: [[150, 0]],
+      rs: [[0, 1]], sx: [[520, 862], [1300, 862], [1900, 752]], sy: [[520, 470, 'out'], [640, 470], [740, 560, 'in'], [1050, 560], [1300, 480], [1900, 462]], sr: [[500, 8], [740, 0], [1300, -6], [1900, 0]],
+      kx: [[520, 640], [1300, 640], [1900, 454]], kr: [[520, 2], [740, 7, 'in'], [1300, 3], [1900, -3]], hr: [[520, 4], [740, 6, 'in'], [1900, 0], [2400, -3], [3500, -3]], hy: [[740, 10], [840, -12, 'out'], [980, 10, 'in']], lx: [[0, 261, 'at once'], [520, 510], [1300, 510], [1900, 261]], ly: [[0, 544, 'at once'], [520, 446], [1300, 446], [1900, 544]],
       jump: [[740, 0], [840, -26, 'out'], [960, 0, 'in'], [1030, -9, 'out'], [1100, 0, 'in']], mine: [[740, 0], [745, 1, 'at once']],
-      py: [[740, 884], [850, 842, 'out'], [990, 884, 'in']], qy: [[740, 842], [850, 800, 'out'], [990, 842, 'in']], qx: [[500, 1000], [1400, 1000], [1900, 950]], phr: [[1900, 5], [2400, 11]], qhr: [[1900, -6], [2400, -12]],
-      cx: [[500, 1020], [1400, 1020], [1900, 912]], cy: [[740, 440], [850, 410, 'out'], [990, 440, 'in']], dx: [[500, 1080], [1400, 1080], [1900, 1040]]
+      py: [[740, 866], [850, 824, 'out'], [990, 866, 'in']], by2: [[740, 306], [850, 264, 'out'], [990, 306, 'in']], qy: [[740, 812], [850, 770, 'out'], [990, 812, 'in']], qx: [[500, 1030], [1400, 1030], [1900, 978]], phr: [[1900, 5], [2400, 8]], qhr: [[1900, -5], [2400, -8]],
+      cx: [[500, 986], [1400, 986], [1900, 938]], cy: [[740, 428], [850, 400, 'out'], [990, 428, 'in']], dx: [[500, 1078], [1400, 1078], [1900, 1030]], dy: [[740, 430], [850, 402, 'out'], [990, 430, 'in']]
     },
     faces: [[0, 'kf', 'look3'], [0, 'pf', 'king'], [0, 'qf', 'king'], [740, 'pf', 'oh'], [740, 'qf', 'oh'], [1250, 'kf', 'look3'], [1400, 'qf', 'glad'], [1400, 'pf', 'glad'], [2150, 'kf', 'us'], [2250, 'pf', 'us'], [2250, 'qf', 'us']],
-    says: [[740, 540, 600, 'THUMP!', 140], [1350, 930, 786, 'Mine!', 60], [2300, 772, 118, 'But… who?', 88]] }
+    says: [[740, 440, 640, 'THUMP!', 140], [1350, 852, 770, 'Mine!', 60], [2300, 772, 118, 'But… who?', 88]],
+    end: { lg: 1 } }
 ];
 const EASE_N15c = { in: t => t * t, out: t => 1 - (1 - t) * (1 - t), even: t => t, 'at once': t => t < 1 ? 0 : 1, gently: t => t * t * (3 - 2 * t) };
 // Every number, at time t of a step that began with the numbers in from.
