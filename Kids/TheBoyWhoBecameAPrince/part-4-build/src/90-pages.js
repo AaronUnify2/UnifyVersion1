@@ -134,9 +134,9 @@ const PAGES = [
     taps: { frame422: tapFrame422, ran422: tapRan422, roar422: tapRoar422, ask422: tapAsk422 },
     note: 'The ogre roaring at the old lord’s crooked portrait, and in a round picture the old lord hurrying off down the road, clutching his books.' },
   // page 22
-  { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'h22', art: p4Page23, vig: dv4Letter, robin: [1000, 78, 1, true],
-    taps: { duck423: tapDuck423, flat423: tapFlat423, heh423: tapHeh423 },
-    note: 'Boots, ears going back; and, big in a round picture, the old lord behind a haystack, red to the ears, with the king’s palace small and far away.' },
+  { text: '“And he was far too embarrassed to ask the king for help,” chuckled the ogre.', theme: 'manor', margin: 'h22', art: pageQ4N22, vig: vigQ4N22, robin: [1000, 78, 1, true],
+    taps: TAPS_Q4N22,
+    note: 'Boots, ears going back; and, big in a round picture, the old lord behind a haystack, red to the ears, with the king’s palace small and far away. Tap the round picture and he tries to ask, or a cow eats his hiding place; tap the ogre for a belly laugh and a hiccup. Beside it, a letter going from inn to inn, with a fresh horse at each.' },
   // page 23
   { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'h23', art: p4Page24, vig: dv4BrokenStep, robin: [1060, 333, 1, true],
     taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
