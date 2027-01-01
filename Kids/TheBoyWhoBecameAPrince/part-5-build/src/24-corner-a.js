@@ -57,7 +57,7 @@ const tnAClang = (x, y, r = 12, from = 0, to = 360, n = 7) => pth(Array.from({ l
 // o.legs: false to leave them out; o.beak: 'open'; o.low: its head hangs.
 function tnARobin(x, y, k = 1, flip = false, o = {}) {
   const B = '#8f6440', R = '#e2602c', wing = o.wing || 'down', low = o.low ? g : (t, s) => s;
-  const eye = { open: () => circ(11, -35, 2.7, INK, 0, 'none') + circ(12, -36, .9, '#fff', 0, 'none'), shut: () => pth('M8 -35 q3 2.600 6 0', 'none', 2), glad: () => pth('M8 -33.500 q3 -4.500 6 0', 'none', 2.2), sad: () => circ(11, -33.5, 2.5, INK, 0, 'none') + pth('M7 -36.500 L13.500 -39.500', 'none', 2) }[o.eye || 'open']();
+  const eye = { open: () => circ(11, -35, 2.7, INK, 0, 'none') + circ(12, -36, .9, '#fff', 0, 'none'), shut: () => pth('M8 -35 q3 2.600 6 0', 'none', 2), glad: () => pth('M8 -33.500 q3 -4.500 6 0', 'none', 2.2), sad: () => circ(11, -33.5, 2.5, INK, 0, 'none') + pth('M5.500 -35.500 L13 -41', 'none', 2.2) }[o.eye || 'open']();
   return g(`translate(${f(x)},${f(y)}) scale(${f(flip ? -k : k)},${f(k)})`,
     (o.legs === false ? '' : tnALegs(0)) + pth('M-10 -20 L-31 -27 L-31 -16 L-10 -9Z', '#6e4a30', 2.2) +
     low('rotate(16 0 -12)', pth('M-15 -13 C-19 -29 -8 -45 7 -45 C19 -45 23 -35 19 -25 C21 -12 12 -4 2 -4 C-7 -4 -13 -7 -15 -13Z', B, 2.5) +
@@ -238,7 +238,7 @@ Object.assign(CORNER_LIFE, {
   tin7: { h: 84, says: ['Half each?', 'Cheep!', 'Peck!'], draw: () => {
     const face = o => cbHHead(13, -37, 20, o);
     // flat on his tummy, his chin on a tin and his boots in the air behind him
-    return tnABeat(1180, 700, 3, { r: 12, p: [6, -30] }, rdTail('M6 -28 C2 -46 -16 -52 -10 -70')) + tnABeat(1180, 700, 3, { r: -9, p: [30, -26] }, rdLeg([26, -22], [29, -48], [28, -76, 180])) + tnABeat(1260, 600, 3, { r: 6, p: [40, -20] }, rdLeg([38, -16], [47, -34], [47, -52, 192])) +
+    return tnABeat(1180, 700, 3, { r: 12, p: [6, -30] }, rdTail('M6 -28 C2 -46 -16 -52 -10 -70')) + tnABeat(1180, 700, 3, { r: -9, p: [30, -26] }, rdLeg([24, -22], [26, -48], [25, -77, 176])) + tnABeat(1260, 600, 3, { r: 6, p: [40, -20] }, rdLeg([38, -16], [48, -38], [46, -64, 187])) +
       pth('M-10 0 C-14 -26 2 -36 17 -36 C32 -36 50 -26 45 0Z', CAT.fur, 2.4) + rdArm([36, -14], [50, -2], [38, 2]) +
       tnADome(16, 3, 42, { d: 16 }) + tnATurns(face({ look: [-1, .6], tilt: -5 }), [380, face({ look: [-1, 0], eyes: 'huge', tilt: -5 })], [1150, face({ eyes: 'bright', tilt: -9 })]) +
       rdArm([-3, -16], [-16, -14], [-15, -3]) + tnAGone(330, 840, tnACrumb(-16, -10, 1.15)) +
@@ -334,7 +334,7 @@ Object.assign(CORNER_LIFE, {
 
   // page 18: even a king waits his turn. Boots is the whole of this queue. Tap: one step forward
   tin18: { h: 110, says: ['One step!', 'After me, please.', 'Nearly there!'], draw: () => {
-    const face = o => cbHHead(3, -75, 20, o), post = x => limb(`M${x} -36 L${x} 4`, 4.600, GOLD) + ell(x, 5, 9, 3.6, GOLD, 2.2) + circ(x, -40, 5, GOLD, 2.2);
+    const face = o => cbHHead(3, -75, 20, o), post = x => rct(x - 2.6, -36, 5.2, 41, '#e0b650', 2.2) + ell(x, 5, 9, 3.6, GOLD, 2.2) + circ(x, -40, 5, GOLD, 2.2);
     const watch = () => pth('M8 -40 C14 -28 24 -30 27 -40', 'none', 2.2, '#9c7420') + circ(27, -49, 10.5, GOLD, 2.3) + circ(27, -49, 7.2, '#fffdf4', 1.6) + pth('M27 -54 L27 -49 L31 -47', 'none', 2.2);
     return g('translate(18,0) scale(-1,1)', rdDo('tnAQueue18', tnASide(tnATurns(face({ look: [1, .8], tilt: 7, brow: .5 }), [500, face({ look: [1, -.3], tilt: -3 })], [800, face({ eyes: 'closed', tilt: -7 })], [1500, face({ look: [1, 0] })], [1800]),
         { tail: 'M-12 -32 C-26 -30 -32 -44 -25 -58', near: tnABeat(60, 420, 3, { r: -7, p: [-16, 0] }, rdLeg([-8, -32], [-10, -26], [-11, -6])), far: tnABeat(800, 440, 2, { r: -16, p: [4, -32] }, rdLeg([4, -32], [7, -26], [7, -6])) }) +
@@ -396,7 +396,7 @@ Object.assign(CORNER_LIFE, {
     return g('translate(-20,0)', rdTail('M-14 -12 C-36 -10 -42 -28 -34 -42') + pth('M-19 2 C-24 -22 -18 -44 -12 -50 L12 -50 C18 -44 24 -22 19 2Z', CAT.fur, 2.4) + pth('M-10 -50 C-12 -34 -6 -22 0 -17 C6 -22 12 -34 10 -50Z', CAT.white, 0, 'none')) + rdBoot(-32, 0) +
       tnATurns(face({ look: [1, .9], tilt: 9, mouth: pth('M-25 -54 Q-20 -50.500 -15 -54', 'none', 2) }), [620, face({ eyes: 'closed', tilt: 11, mouth: pth('M-25 -54 Q-20 -50.500 -15 -54', 'none', 2) })], [1060, face({ look: [0, 0], tilt: 3, mouth: circ(-20, -54, 2.4, '#7a2a24', 1.6) })], [1740]) +
       pth('M48 8 L48 -44 C48 -50 56 -50 56 -44 L56 8Z', TNWOOD.frame, 2.4) + g('translate(40,-26) rotate(8)', pth('M-16 -12 C-10 -17 10 -17 13 -12 C16 -4 16 6 12 12 C4 15 -10 15 -16 12 C-19 4 -19 -5 -16 -12Z', '#fffdf4', 2.3)) + tnADisc(32, -28, 15) + pth('M26 -29 q3 2.600 6 0 M34.500 -28 q3 2.600 6 0', 'none', 2) +
-      tnAWhen(1000, 900, rdDo('rdZeds', rdZed(34, -58, 4) + rdZed(44, -72, 5.5))) + tnAGo(60, 1700, { x: 4, y: -6 }, quilt) + pth('M-16 9 L-16 -7 L55 -3 L55 9Z', TNWOOD.light, 2.4) +
+      tnAWhen(1000, 740, rdDo('rdZeds', rdZed(34, -58, 4) + rdZed(44, -72, 5.5))) + tnAGo(60, 1700, { x: 4, y: -6 }, quilt) + pth('M-16 9 L-16 -7 L55 -3 L55 9Z', TNWOOD.light, 2.4) +
       tnATurns(rdArm([-8, -44], [10, -44], [8, -26]) + rdArm([-32, -44], [-42, -24], [-12, -21]), [420, tnABeat(420, 560, 2, { y: -8 }, rdArm([-8, -44], [14, -52], [16, -32])) + rdArm([-32, -44], [-42, -24], [-12, -21])], [1060, rdArm([-32, -44], [-42, -24], [-12, -21]) + limb('M-8 -44 Q12 -42 -6 -48', 7, CAT.fur) + circ(-14, -47, 5.600, CAT.white, 2) + limb('M-17 -49 L-19.500 -56', 3.400, CAT.white)], [1740]); } },
 
   // page 25: what you saved stayed yours. He is asleep. Nearly. Tap: nobody gets past him
@@ -406,7 +406,7 @@ Object.assign(CORNER_LIFE, {
     return tnADome(-34, 5, 40) + tnADome(34, 5, 40) + tnATin(0, 5, 42) + tnATin(-20, -8, 42, { rot: 3 }) + tnATin(21, -8, 42, { rot: -3 }) +
       tnABeat(0, 1900, 2, { ky: 1.05, p: [0, -18] }, pth('M-36 -22 C-40 -44 -14 -60 10 -58 C36 -56 50 -40 46 -26 C44 -14 -30 -12 -36 -22Z', CAT.fur, 2.5) + pth('M-2 -57 Q4 -47 0 -38 M12 -57 Q18 -47 14 -38 M26 -53 Q31 -45 28 -37', 'none', 2.5, CAT.dark)) +
       rdBoot(40, -25, 14) + rdTail('M46 -36 C56 -54 40 -66 34 -74') + ell(-34, -24, 9, 5.6, CAT.white, 2) + ell(-15, -22, 9, 5.6, CAT.white, 2) +
-      tnATurns(one(1, 0), [150, one(1, -1)], [560, one(1, 1)], [960, one(0, 0)], [1180, one(-1, 0)], [1620, one(0, 0)], [1740]) + tnAWhen(960, 940, rdDo('rdZeds', rdZed(-6, -82, 4) + rdZed(8, -96, 5.5))); } },
+      tnATurns(one(1, 0), [150, one(1, -1)], [560, one(1, 1)], [960, one(0, 0)], [1180, one(-1, 0)], [1620, one(0, 0)], [1740]) + tnAWhen(960, 760, rdDo('rdZeds', rdZed(-6, -82, 4) + rdZed(8, -96, 5.5))); } },
 
   // page 26: the first lords planted their flags. So does he. Tap: somebody moves in
   tin26: { h: 116, says: ['Cheep! Home!', 'That was quick.', 'Hey! Oh, all right.'], draw: () => {
