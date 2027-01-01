@@ -56,13 +56,13 @@ const PAGES = [
     taps: { lid43: tapLid43, snore43: tapSnore43, listen43: tapListen43, rumble43: tapRumble43 },
     note: 'Close on the farmer, propping one eyelid open with a finger, his dog snoring on his feet, and the king listening from the carriage step.' },
   // page 6
-  { text: '“There are lots more robbers in these hills,” they warned. “Then you need guards,” said the prince, “and who knows robbers better?” So the farmer hired them, and the king gave his blessing.', theme: 'farm', margin: 'r6', art: p4Page6, vig: p4Vig6, robin: [73, 264, .7, false],
-    taps: { pump46: tapPump46, deal46: tapDeal46, supper46: tapSupper46 },
-    note: 'The prince in the very middle, the farmer on one side and the robbers on the other, shaking hands across him.' },
+  { text: '“There are lots more robbers in these hills,” they warned. “Then you need guards,” said the prince, “and who knows robbers better?” So the farmer hired them, and the king gave his blessing.', theme: 'farm', margin: 'r6', art: p4Page6N6, vig: swapVigN6, robin: [532, 764, 1, false],
+    taps: { hillsN6: tapHillsN6, shakeN6: tapShakeN6, kingN6: tapKingN6, princeN6: tapPrinceN6, swapN6: tapSwapN6 },
+    note: 'The farmer, in front, shakes hands with the short robber, both robbers muddy and bare-headed after their morning’s work. The king stands large behind them with his sceptre raised and a hand on the tall robber’s shoulder, and the prince keeps to one side behind a basket of turnips. All over the hills, hats and eyes peep from behind bushes and rocks. Tap the handshake and it goes faster and faster until the short robber is lifted off his feet; tap the king and he touches each robber on the shoulder, and up they stand, very straight; tap the hills and hat after hat pops up, and then they all duck, except the one behind a bush far too small for him; tap the prince: “good idea!”. Beside it, a balance with supper on one side and guarding on the other, which tips when the guarding is put on alone and comes level when the supper is put on too.' },
   // page 7
-  { text: 'That night, more robbers came creeping. But when they saw who was on guard, they tiptoed home again, and the farmer slept like a log.', theme: 'twilight', margin: 'r7', art: p4Page7, vig: dv4Night7, robin: [1030, 488, .9, true],
-    taps: { snore47: tapSnore47, munch47: tapMunch47, fox47: tapFox47 },
-    note: 'That night, the cottage wall cut away: the farmer snoring in bed, the robbers outside keeping watch by lantern light and munching their supper, and the fox slinking away from the henhouse.' },
+  { text: 'That night, more robbers came creeping. But when they saw who was on guard, they tiptoed home again, and the farmer slept like a log.', theme: 'twilight', margin: 'r7', art: p4Page7N7, vig: nightsVigN7, robin: [292, 172, .9, true],
+    taps: { eveningN7: tapEveningN7, snoreN7: tapSnoreN7 },
+    note: 'Night, with the cottage wall cut away: the farmer snoring in bed, our two robbers on guard outside with a lantern and their supper, and behind them, out of the dark, four more robbers on tiptoe with sacks, and a fox. Tap the robbers and they creep, and creep, until the lantern is lifted: “Evening.” They freeze, one pretends to be a bush, and they all tiptoe home backwards. Tap the farmer or the mountain for a snoring contest: the farmer, then the dog, and then a far bigger snore from the mountain that shakes everything, while the guards look at each other. Beside it, sleep drawn as deep water: last night he was woken again and again and never got down to the deep part, and tonight nobody wakes him and he does.' },
 
   /* ---- the windmill: midday ---- */
   // page 8
