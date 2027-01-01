@@ -23272,7 +23272,7 @@ BOOTS_POSES.hangN40 = {
 function fallCatN40(o) {
   const F = CAT.fur, D = CAT.dark, W = CAT.white, tuck = o.tuck || 0, land = o.land || 0;
   const mix = (a, b, c) => a.map((p, i) => [0, 1].map(q => p[q] + (b[i][q] - p[q]) * tuck + (c[i][q] - p[q]) * land));
-  const thin = v => (v < 0 ? -1 : 1) * Math.max(.3, Math.abs(v));
+  const thin = v => (v < 0 ? -1 : 1) * Math.max(.6, Math.abs(v));
   const hind = (x, k) => { const [a, b, c] = mix([[x, 6], [x - 6, 22], [x - 9, 36]], [[x, 6], [x - 14, 16], [x - 2, 24]], [[x, 6], [x - 20, 16], [x - 10, 34]]); return bootLeg(a, b, c, k); };
   const fore = x => { const [a, b, c] = mix([[x, 6], [x + 8, 22], [x + 12, 40]], [[x, 6], [x + 12, 18], [x + 22, 20]], [[x, 6], [x + 16, 20], [x + 12, 42]]); return catArm(a, b, c); };
   let back = catTail('M-52 -6 C-74 -10 -92 -4 -106 -18 C-114 -26 -110 -34 -104 -30') + hind(-46, 1);
@@ -23281,9 +23281,22 @@ function fallCatN40(o) {
   let front = fore(44);
   front += pth('M-6 -22 C20 -25 46 -22 56 -8 C60 6 46 18 20 18 C8 18 -2 18 -6 18 C-16 8 4 -10 -6 -22Z', F, 2.4) + pth('M-5 16.6 L20 16.6 C34 16 44 13 48 9 C34 7 12 8 -3 8Z', W, 0, 'none');
   front += pth('M14 -22 q4 9 10 1 M30 -21 q4 9 10 1', 'none', 2.2, D) + fore(34);
-  let s = g(`scale(1,${f(thin(o.back))})`, back) + g(`scale(1,${f(thin(o.front))})`, front);
+  // while the halves are turned differently each stops short of the waist,
+  // which is drawn on its own below (his legs may reach across it)
+  const wrung = Math.abs(o.front - o.back) >= .04, id = 'waistN40' + (++CAST_USES);
+  const half = (body, x) => wrung ? `<clipPath id="${id + x}"><path d="${x < 0 ? 'M-140 -70 H40 V-26 H-22 V21.5 H40 V70 H-140Z' : 'M22 -70 H140 V70 H22Z'}"/></clipPath>` + g('', body, { 'clip-path': `url(#${id + x})` }) : body;
+  let s = g(`scale(1,${f(thin(o.back))})`, half(back, -1)) + g(`scale(1,${f(thin(o.front))})`, half(front, 1));
   // in one piece again: no twist at the waist
   if (Math.abs(o.front - o.back) < .04) s += g(`scale(1,${f(thin(o.back))})`, rct(-16, -21, 28, 29, F, 0, 'none') + rct(-16, 8, 28, 8.6, W, 0, 'none') + pth('M-18 -23 L14 -23 M-18 18 L14 18', 'none', 2.4, INK));
+  // while he twists: his waist, wrung like a cloth, joining the two halves
+  else {
+    const edge = v => { const k = thin(v); return [Math.min(-22 * k, 18 * k), Math.max(-22 * k, 18 * k)]; };
+    const [bt, bb] = edge(o.back), [ft, fb] = edge(o.front), w = [(bt + ft) / 2 * .86, (bb + fb) / 2 * .86];
+    const top = `C-12 ${f(bt)} -10 ${f(w[0])} 0 ${f(w[0])} C10 ${f(w[0])} 12 ${f(ft)} 24 ${f(ft)}`, low = `C12 ${f(fb)} 10 ${f(w[1])} 0 ${f(w[1])} C-10 ${f(w[1])} -12 ${f(bb)} -24 ${f(bb)}`;
+    s += pth(`M-24 ${f(bt)} ${top} L24 ${f(fb)} ${low}Z`, F, 0, 'none') + pth(`M-24 ${f(bt)} ${top} M24 ${f(fb)} ${low}`, 'none', 2.4);
+    // the white of his tummy winds round from one side to the other
+    if (o.front * o.back < 0) s += pth(o.back < 0 ? `M-24 ${f(bt + 1.5)} L-6 ${f(w[0] + 2)} L24 ${f(fb - 1.5)} L4 ${f(w[1] - 2)}Z` : `M-24 ${f(bb - 1.5)} L-6 ${f(w[1] - 2)} L24 ${f(ft + 1.5)} L4 ${f(w[0] + 2)}Z`, W, 0, 'none');
+  }
   const h = o.head === undefined ? 1 : o.head;
   return s + g(`translate(70,${f(-20 * h)}) rotate(${f(14 * h)}) scale(1,${f(thin(h))})`, catHead(0, 0, 21, o.eyes || 'wide'));
 }
