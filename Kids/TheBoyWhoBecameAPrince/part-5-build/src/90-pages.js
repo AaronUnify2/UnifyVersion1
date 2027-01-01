@@ -154,11 +154,13 @@ const PAGES = [
   { text: '“He came to a great city of curved roofs and bridges, where people made paper from bark and printed whole pages at a time.”', theme: 'clear', margin: 'tin33', art: pChina5, vig: vChina5, robin: ROBIN_China5,
     taps: TAPS_China5, note: NOTE_China5 },
   // page 34
-  { text: '“He came to a warm, bright port that smelled of pepper, where a teacher showed him a number for nothing at all: zero.”', theme: 'clear', margin: 'tin34', art: pIndia5, vig: vIndia5, robin: ROBIN_India5,
-    taps: TAPS_India5, note: NOTE_India5 },
+  { text: '“He came to a warm, bright port that smelled of pepper, where a teacher showed him a number for nothing at all: zero.”', theme: 'clear', margin: 'tin34', art: pIndia5, vig: vZeroV34, robin: ROBIN_India5,
+    taps: { ...TAPS_India5, zeroV34: tapZeroV34 },
+    note: NOTE_India5.replace(/Beside it, [^]*$/, 'Beside it, what zero can do: one mango, ten mangoes and a hundred mangoes, truly drawn, because a zero on the end of a number makes it ten times bigger. Tap it: the zeros walk off on little legs, and there are only ones; then one zero walks back and ten mangoes tumble down, “ten!”, and two more walk back and there are “a hundred!”.') },
   // page 35
-  { text: '“And he came to a round city of domes, where scholars gathered books from every land and copied them out by lamplight.”', theme: 'clear', margin: 'tin35', art: pBaghdad5, vig: vBaghdad5, robin: ROBIN_Baghdad5,
-    taps: TAPS_Baghdad5, note: NOTE_Baghdad5 },
+  { text: '“And he came to a round city of domes, where scholars gathered books from every land and copied them out by lamplight.”', theme: 'clear', margin: 'tin35', art: pBaghdad5, vig: vManyV35, robin: ROBIN_Baghdad5,
+    taps: { ...TAPS_Baghdad5, manyV35: tapManyV35 },
+    note: NOTE_Baghdad5.replace(/Beside it, [^]*$/, 'Beside it, how one book becomes many: four people copy it, each makes four, and there are sixteen, enough to send off to other cities. Tap it: all the books jump back into the one; the four scribes scribble, sixteen books pop out again, and off they fly to the cities.') },
   // page 36
   { text: '“He gathered books in every land, and sailed home with all his ship could carry. A book is knowledge saved for later.”', theme: 'clear', margin: 'tin36', art: p5Page18, vig: p5Vig18,
     taps: { anchor18: tapAnchor18, pets18: tapPets18 },
@@ -168,8 +170,8 @@ const PAGES = [
     taps: { mason19: tapMason19, book19: tapBook19 },
     note: 'The tall tower going up in the middle of the walls, beside the old grain store with ivy growing on it. Its roof is still bare beams, and a mason on the scaffold chisels the stone. In the arched room at the top sits the third king, old now, with a long white beard and spectacles, reading among shelves and piles of books. Below, a man hauls up another crate of books on a rope and pulley, and a donkey has brought a cart of more. Tap the mason: his hammer goes “tap, tap!” and chips of stone fly. Tap the room at the top: a book on the pile flaps open, “flap, flap!”. All three kings’ animals are here: the owl on the roof of the grain store, the squirrel by the rope, and the lion behind the wall. Beside it, the map of the kingdom with the tall tower at its centre, the Great Lake below it, new noble houses with their flags, and farms reaching all the way to the mountains.' },
   // page 38
-  { text: '“Then one day the great mill stopped, and nobody in the whole kingdom knew how to mend it.”', theme: 'tower', margin: 'tin38', art: pStopped5, vig: vStopped5, robin: ROBIN_Stopped5,
-    taps: TAPS_Stopped5, note: NOTE_Stopped5 },
+  { text: '“Then one day the great mill stopped, and nobody in the whole kingdom knew how to mend it.”', theme: 'tower', margin: 'tin38', art: pMillV38, vig: vStuckV38, robin: null,
+    taps: TAPS_V38, note: NOTE_V38 },
   // page 39
   { text: '“So the king and his owl searched the shelves for the one person who had solved that very problem best. She had lived a thousand years before, on the other side of the sea.”', theme: 'tower', margin: 'tin39', art: pSearch5, vig: vSearch5, robin: ROBIN_Search5,
     taps: TAPS_Search5, note: NOTE_Search5 },
@@ -181,9 +183,9 @@ const PAGES = [
     taps: { mill20: tapMill20, wheat20: tapWheat20, water20: tapWater20, hello20: tapHello20 },
     note: 'Four little scenes side by side, with a tall tree between each. In the first, the third king, old now, with his white beard and spectacles, mends the water wheel of a mill with a mallet. The cracked old paddle lies on the bank and the new one is in its place. In the second he stands in the ripe wheat by a thatched cottage, holding up an ear to look at it, eyes wide. In the third, by a stump in the forest, he kneels to water a young tree he has just planted. In the fourth, outside the town walls with his tower behind, he shakes hands with a farmer, and a crowd waves to him: a child, a woman, a sailor, a baker and the mason who built his tower. Tap the mill: the mallet goes “tonk, tonk!” and the wheel turns, “splish, splosh!”. Tap the wheat: it sways in the breeze, “whoosh…”. Tap the young tree: the king tips the pot, “drip, drip!”, and the tree stretches up. Tap the crowd: they all wave, “hello, Your Majesty!”. The owl sits on the town wall. Beside it, a tall bookcase in four sections, each with a carved sign: a cog for machines, wheat for crops, a tree for forests and two faces for people. A question on a slip of paper, “my wheel won’t turn”, has an arrow straight to the machines shelf. Sorted by subject, any answer is quick to find.' },
   // page 42
-  { text: '“People took hard questions to the wisest person they knew, and the hardest came up the golden chain to him.”', theme: 'tower', margin: 'tin42', art: p5Page21, vig: dv5Vig21,
-    taps: { ask21: tapAsk21 },
-    note: 'Up the hill to the town. At the bottom, a farmer stands by his field, its furrows full of puddles after the rain, holding up his question: a little note with a “?” on it. Golden arrows, each with a red question mark, show the way it goes. It goes to the wise old woman on the road, whose cottage is just below; she points on up the hill to a lord in a red tunic and a fur cape, with his flag on a tall staff; and he points up at the tower, where the old king stands at the window among his books, holding a scroll: the answer. Tap the farmer: his question goes up the line from hand to hand to the king, “hmm…”, and the answer comes all the way back down to him, “thank you!”. On the hill lies the old lion, one eye open, with the squirrel on his back, and the owl flies over with another scroll in her beak. Beside it, the kingdom map linked by golden chains. Every farm is joined by a fine golden thread to a wise neighbour (each in a golden ring), every neighbour to a lord’s or lady’s house, and every house by a big chain to the king’s tower. Questions go up toward the tower and scrolls, the answers, come back down, each with an arrow the way it is going.' },
+  { text: '“People took hard questions to the wisest person they knew, and the hardest came up the golden chain to him.”', theme: 'tower', margin: 'tin42', art: pChainV42, vig: vVoiceV42, robin: null,
+    taps: TAPS_V42,
+    note: NOTE_V42 },
 
   /* ---- in the carriage, at dusk ---- */
   // page 43
