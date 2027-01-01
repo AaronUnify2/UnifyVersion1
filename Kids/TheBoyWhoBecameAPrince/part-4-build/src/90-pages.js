@@ -115,9 +115,9 @@ const PAGES = [
     taps: { bumpN15b: tapBumpN15b, lampN15b: tapLampN15b },
     note: 'Inside the carriage as it rolls on, full of evening light: the king telling the princess behind his hand, the princess a little pink, and the prince by himself on the other seat, gazing out of the window, who hasn’t heard a word. Tap anywhere: “BUMP!” All three fly up in the air, crown and all, and come down, plop, plop, plop, in different seats, with the princess next to the prince. She goes very pink and a heart floats up. The next bump puts them all back. Tap the lamp and it swings. Beside it, why cheeks go pink: the tiny blood tubes near the skin open wide.' },
   // page 15c
-  { text: '“Three orders,” said the king, “and I never gave one of them. Somebody is pretending to be me.”', theme: 'royal', margin: 'r15b', art: pageN15b, vig: dv4Blush, robin: [60, 60, 1, false],
-    taps: {},
-    note: 'STAND-IN' },
+  { text: '“Three orders,” said the king, “and I never gave one of them. Somebody is pretending to be me.”', theme: 'royal', margin: 'r15c', art: pageN15c, vig: dv4SpotN15c, robin: [1140, 756, 1, true],
+    taps: { clueN15c: tapClueN15c, spotN15c: tapSpotN15c },
+    note: 'Close to, looking down over a folding table in the carriage, with evening at the windows. On it lie all three notices and the king’s own card, with his own neat seal; the king holds his magnifying glass over the first seal, a little sad, and the prince and the princess lean in to look. Each tap is one step of detecting. One: the glass swells up until the seal fills it, “A crown… and… a PIE?”, and then the king’s own eye is enormous in it. Two: he picks up the second and sniffs, they all sniff, and strawberries float up: “Strawberry?” Three: his beard gets stuck in the third; the princess pulls the notice, the prince pulls the king, his beard stretches right across the picture, and POP! There is jam on his nose, he licks it off, “JAM!”, and his beard stays red at the tip. Four: THUMP! goes his own stamp, and it makes the very same crown and book as before; and all three look at us: “But… who?” Nobody knows yet. The next tap starts again. In the corner, Boots has found a trail of jam tarts leading to the old house. Beside it, the king’s seal and the false one, side by side: each tap rings another difference, a book or a pie, a tidy edge or drips, hard wax or sticky jam.' },
 
   /* ---- the ogre’s house: that same afternoon ---- */
   // page 16
