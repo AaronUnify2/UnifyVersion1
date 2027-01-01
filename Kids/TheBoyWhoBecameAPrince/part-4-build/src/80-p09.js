@@ -49,18 +49,18 @@ function baldCogN9(R) {
    “a whole pile, one coin!”, its middle at 0,0. Somebody has taken an
    enormous bite out of one corner. Nobody mentions it. */
 function bittenSignN9() {
-  const w = 130, h = 70, B = 84, n = 3;
-  const at = i => { const a = Math.PI - i / n * Math.PI / 2; return [w + Math.cos(a) * B, -h + Math.sin(a) * B]; };
-  // the marks of the teeth: one wide scoop for each
+  const w = 140, h = 92, B = 94, n = 3;
+  // along the bite, from the left edge of the board round to the top edge: the
+  // mark of one big round tooth after another, each a scoop out of the wood
+  const at = i => { const a = Math.PI / 2 * (1 - i / n); return `${f(-w + Math.cos(a) * B)} ${f(-h + Math.sin(a) * B)}`; };
   let bite = '';
-  for (let i = 1; i <= n; i++) { const a = Math.PI - (i - .5) / n * Math.PI / 2, [x, y] = at(i); bite += ` Q${f(w + Math.cos(a) * (B + 28))} ${f(-h + Math.sin(a) * (B + 28))} ${f(x)} ${f(y)}`; }
-  const [x0, y0] = at(0);
-  const edge = `M${-w + 5} ${-h} L${f(x0)} ${f(y0)}${bite} L${w} ${h - 5} Q${w} ${h} ${w - 5} ${h} L${-w + 5} ${h} Q${-w} ${h} ${-w} ${h - 5} L${-w} ${-h + 5} Q${-w} ${-h} ${-w + 5} ${-h}Z`;
+  for (let i = 1; i <= n; i++) bite += ` A26.5 26.5 0 0 0 ${at(i)}`;
+  const edge = `M${at(0)}${bite} L${w - 5} ${-h} Q${w} ${-h} ${w} ${-h + 5} L${w} ${h - 5} Q${w} ${h} ${w - 5} ${h} L${-w + 5} ${h} Q${-w} ${h} ${-w} ${h - 5}Z`;
   let s = pth(edge, '#ecd9ae', 0, 'none');
-  s += pth(`M${-w + 10} ${-h + 20} q60 -6 110 0 M${-w + 12} ${h - 10} q90 -7 180 1`, 'none', 1.3, '#c9b184');
+  s += pth(`M${w - 130} ${-h + 16} q60 -6 118 0 M${-w + 40} ${h - 12} q90 -7 190 1`, 'none', 1.3, '#c9b184');
   // fresh, pale wood all along the bite
-  s += `<clipPath id="biteN9"><path d="${edge}"/></clipPath><g clip-path="url(#biteN9)">${pth(`M${f(x0)} ${f(y0)}${bite}`, 'none', 17, '#fffaf0', { 'stroke-linecap': 'butt' })}</g>` + pth(edge, 'none', 2.8);
-  s += note(-42, -18, 'a whole pile,', 28, 'middle') + note(-46, 22, 'one coin!', 28, 'middle') + marketCoin(50, 22, 18, 'silver');
+  s += `<clipPath id="biteN9"><path d="${edge}"/></clipPath><g clip-path="url(#biteN9)">${pth(`M${at(0)}${bite}`, 'none', 13, '#fffaf0', { 'stroke-linecap': 'butt' })}</g>` + pth(edge, 'none', 2.8);
+  s += note(46, -12, 'a whole pile,', 28, 'middle') + note(10, 32, 'one coin!', 28, 'middle') + marketCoin(92, 22, 16, 'silver');
   return s;
 }
 
@@ -110,15 +110,15 @@ function p4PageN9() {
   for (let i = 0; i < 4; i++) s += limb(`M${pinch[0] + 4} ${pinch[1] - 11 + i * 7} L${pinch[0] - 15 + Math.abs(i - 1.5) * 2} ${pinch[1] - 10 + i * 7}`, 5, CUTTER_BIG.skin);
 
   // the youngest, holding up the foreman's sign
-  const yX = 868, yY = 790, yK = 1.95, sign = [862, 578], inYoung = (x, y) => [(x - yX) / yK, (y - yY) / yK];
-  const hL = [sign[0] - 132, sign[1] + 48], hR = [sign[0] + 132, sign[1] + 38];
-  EXTRA_POSES.signLN9 = () => [inYoung(756, 552), inYoung(...hL)];
-  EXTRA_POSES.signRN9 = () => [inYoung(978, 552), inYoung(...hR)];
+  const yX = 868, yY = 790, yK = 1.95, sign = [858, 596], inYoung = (x, y) => [(x - yX) / yK, (y - yY) / yK];
+  const hL = [sign[0] - 142, sign[1] + 60], hR = [sign[0] + 142, sign[1] + 60];
+  EXTRA_POSES.signLN9 = () => [inYoung(836, 584), inYoung(...hL)];
+  EXTRA_POSES.signRN9 = () => [inYoung(946, 560), inYoung(...hR)];
   s += ell(yX, yY + 2, 92, 12, 'rgba(70,50,20,.24)', 0, 'none');
   s += `<g class="facesN9">${g(`translate(${yX},${yY}) scale(${yK})`, fineLines(person(penniless4(CUTTER_YOUNG), { arms: { L: 'signLN9', R: 'signRN9' }, face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'frown' }, altFace: { eyes: 'closed', brows: 'worried', mouth: 'small' } }), .68))}</g>`;
   // the biggest one's hand on his shoulder
   for (let i = 0; i < 4; i++) s += limb(`M${onYoung[0] - 2 - i * 1} ${onYoung[1] - 10 + i * 8} L${onYoung[0] - 24 + i * 2} ${onYoung[1] - 2 + i * 8}`, 7, CUTTER_BIG.skin);
-  s += `<g data-tap="signN9" data-px="${sign[0]}" data-py="480">${g(`translate(${sign})`, `<g class="signN9">${fineLines(bittenSignN9(), .9)}${rimFingers4(hL[0] - sign[0], hL[1] - sign[1], 0, 40, CUTTER_YOUNG.skin, 10)}${rimFingers4(hR[0] - sign[0], hR[1] - sign[1], 0, 40, CUTTER_YOUNG.skin, 10)}</g>`)}</g>`;
+  s += `<g data-tap="signN9" data-px="${sign[0]}" data-py="480">${g(`translate(${sign})`, `<g class="signN9">${fineLines(bittenSignN9(), .9)}${rimFingers4(hL[0] - sign[0], hL[1] - sign[1], 0, 56, CUTTER_YOUNG.skin, 10)}${rimFingers4(hR[0] - sign[0], hR[1] - sign[1], 0, 56, CUTTER_YOUNG.skin, 10)}</g>`)}</g>`;
 
   // the moth, asleep on his other pocket
   s += `<g data-tap="mothN9" data-px="1030" data-py="500">${rct(982, 536, 96, 96, 'transparent', 0, 'none')}${g('translate(1030,590)', `<g class="mothN9">${g('rotate(-18) scale(1.25)', moth4())}</g>`)}</g>`;
@@ -179,6 +179,6 @@ function tapMothN9(c) {
 }
 function tapSignN9(c) {
   c.once(c.el, 'rockingN9', 1500);
-  c.sparks(944, 556, 7, ['#f1e2bf', '#fffaf0', '#d9bf88'], 60);
-  c.pop(790, 486, 'creak, creak', 32);
+  c.sparks(770, 560, 7, ['#f1e2bf', '#fffaf0', '#d9bf88'], 60);
+  c.pop(760, 480, 'creak, creak', 32);
 }

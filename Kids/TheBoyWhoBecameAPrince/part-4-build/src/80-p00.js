@@ -34,6 +34,13 @@ function throughN00(t, list) {
   return list[list.length - 1][1];
 }
 
+/* ---------- Boots, running, with his own two boots on ---------- */
+// The same as bootsDash(), but with boots on his back feet only, as he wears
+// them everywhere else: his front paws are bare and white.
+function bootsDashN00() {
+  return bootsDash().replace(/<ellipse cx="(-?\d+)" cy="(-?\d+)" rx="10" ry="7" fill="#3a2a1e"[^>]*>/g, (m, x, y) => (+x < 0 ? ell(+x, +y, 11, 7.5, '#7a4a22', 2) : ell(+x, +y, 9.5, 7, CAT.white, 2) + pth(`M${+x + 3} ${+y - 3} h5 M${+x + 3} ${+y + 1.5} h5`, 'none', 1.2)));
+}
+
 /* ---------- the shape in the window ---------- */
 // The same outline twice: a thin man's head and shoulders (his hat, his nose
 // and his moustache are to the left), and somebody very much bigger, who only

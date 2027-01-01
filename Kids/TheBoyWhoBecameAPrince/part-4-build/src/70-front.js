@@ -49,7 +49,7 @@ function p4Cover() {
   v += g(`translate(${H[0]},${H[1]}) scale(${H[2]})`, fineLines(manorHouse({ ogre: true }), 1.25));
   v += coverWindowN00(H[0], W[1] + 22);
   // the sunny verge, and Boots, far ahead
-  v += `<g data-tap="dashC4" data-px="806" data-py="506">${rct(726, 496, 160, 136, 'transparent', 0, 'none')}<g class="boltC4">${g('translate(806,590) scale(-.56,.56)', fineLines(bootsDash(), 1.1))}${pth('M858 566 l24 4 M860 577 l30 4 M856 587 l20 2', 'none', 2.6, '#fff8dc', { 'stroke-linecap': 'round' })}</g></g>`;
+  v += `<g data-tap="dashC4" data-px="806" data-py="506">${rct(726, 496, 160, 136, 'transparent', 0, 'none')}<g class="boltC4">${g('translate(806,590) scale(-.56,.56)', fineLines(bootsDashN00(), 1.1))}${pth('M858 566 l24 4 M860 577 l30 4 M856 587 l20 2', 'none', 2.6, '#fff8dc', { 'stroke-linecap': 'round' })}</g></g>`;
   v += `<g data-tap="coachC4" data-px="520" data-py="500">${g('translate(458,720) rotate(-3) scale(.87)', `<g class="trundle">${northCoach({ king: { eyes: 'open', mouth: 'grin' } })}</g>`)}</g>`;
   v += pth('M250 752 C420 738 640 744 950 722 L950 800 L250 800Z', '#93a04c', 2.4, '#66742f') + meadow(4003, 400, 800, 750, 764, 14, '#5d6f2c', ['#e3b03a', '#d9822b']);
   v += fallingLeaves([[380, 300, 0], [470, 260, 3.2], [330, 380, 6.1]]);
