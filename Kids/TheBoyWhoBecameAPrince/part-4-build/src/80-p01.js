@@ -11,13 +11,20 @@ function flyingBootN1() {
     pth('M70 -24 C88 -26 106 -18 110 -6', 'none', 5, '#b57a40') +
     rct(-26, -39, 32, 78, '#a8692f', 4, INK, { rx: 8 }) + rct(24, -33, 15, 65, '#5a3418', 2.6) + rct(21, -10, 21, 20, '#d9a83e', 2.6, INK, { rx: 3 });
 }
+// One of his front paws, bare, white and soft, reaching forward: the leg comes
+// in at 0,0 from the left, and the toes are at the right.
+function flyingPawN1() {
+  return pth('M-34 -25 C-20 -29 -6 -27 6 -33 C34 -46 72 -34 78 -12 C84 -4 84 8 77 15 C68 36 32 40 6 28 C-8 24 -22 26 -34 25 L-26 12 L-36 2 L-26 -10Z', CAT.white, 0, 'none') +
+    pth('M-34 -27.2 C-20 -29 -6 -28 6 -34 C34 -47 72 -35 78 -13 C85 -4 85 8 77 16 C68 37 32 41 6 30 C-8 27 -20 27.5 -34 27.2', 'none', 4.5) +
+    pth('M79 -12 C68 -15 58 -14 50 -10 M78 14 C68 13 58 11 50 8', 'none', 4);
+}
 // Boots at full stretch, going right, about 1050 from his tail to his toes;
 // the middle of his back at 0,0. His legs and his tail are groups of their
 // own, so that they can swing: each has its hip or shoulder at 0,0.
 function bootsFlyN1() {
   const F = CAT.fur, D = CAT.dark, W = CAT.white;
   const big = (d, w, col) => pth(d, 'none', w + 9, INK) + pth(d, 'none', w, col);
-  const leg = (cls, x, y, turn, len, far, flip) => g(`translate(${x},${y})`, `<g class="${cls}N1">${g(`rotate(${turn})`, (far ? big(`M0 0 L${len} 0`, 42, D) : pth(`M56 0 L${len} 0`, 'none', 59, INK, { 'stroke-linecap': 'butt' }) + pth(`M0 0 L${len} 0`, 'none', 50, F)) + (far ? '' : pth(`M${len * .34} -23 q9 20 0 40 M${len * .56} -24 q8 18 0 36`, 'none', 7, D)) + g(`translate(${len},0) scale(1,${flip})`, flyingBootN1()))}</g>`);
+  const leg = (cls, x, y, turn, len, far, flip) => g(`translate(${x},${y})`, `<g class="${cls}N1">${g(`rotate(${turn})`, (far ? big(`M0 0 L${len} 0`, 42, D) : pth(`M56 0 L${len} 0`, 'none', 59, INK, { 'stroke-linecap': 'butt' }) + pth(`M0 0 L${len} 0`, 'none', 50, F)) + (far ? '' : pth(`M${len * .34} -23 q9 20 0 40 M${len * .56} -24 q8 18 0 36`, 'none', 7, D)) + g(`translate(${len},0) scale(1,${flip})`, cls === 'fore' ? flyingPawN1() : flyingBootN1()))}</g>`);
   let s = leg('hind', -232, -34, 170, 150, true, -1) + leg('fore', 176, -44, -6, 170, true, 1);
   // his tail, streaming out behind
   const tail = 'M0 0 C-70 -74 -130 -96 -196 -70 C-256 -46 -290 -76 -318 -122';
@@ -105,7 +112,7 @@ function p4PageN1() {
   s += pawTrail([[900, 640], [960, 634], [1016, 622], [1052, 612]], () => 1.7, () => 30, .5, '#8a5a2c');
   // Boots, racing ahead
   const [bx, by, bk] = FAR_BOOTS_N1;
-  s += `<g data-tap="dashN1" data-px="1092" data-py="490">${rct(1006, 484, 190, 140, 'transparent', 0, 'none')}<g class="farN1" transform="translate(${bx},${by}) scale(${bk})">${ell(0, 4, 74, 8, 'rgba(60,45,20,.22)', 0, 'none')}<g class="farlegsN1">${fineLines(bootsDash(), .9)}</g>${pth('M-112 -46 l-34 0 M-108 -30 l-46 0 M-114 -14 l-28 0', 'none', 3.4, '#fff8dc', { 'stroke-linecap': 'round' })}</g></g>`;
+  s += `<g data-tap="dashN1" data-px="1092" data-py="490">${rct(1006, 484, 190, 140, 'transparent', 0, 'none')}<g class="farN1" transform="translate(${bx},${by}) scale(${bk})">${ell(0, 4, 74, 8, 'rgba(60,45,20,.22)', 0, 'none')}<g class="farlegsN1">${fineLines(bootsDashN00(), .9)}</g>${pth('M-112 -46 l-34 0 M-108 -30 l-46 0 M-114 -14 l-28 0', 'none', 3.4, '#fff8dc', { 'stroke-linecap': 'round' })}</g></g>`;
   // the carriage
   const C = COACH_N1;
   s += longShadow(470, 702, 470, 26) + longShadow(900, 694, 250, 18, .15);
