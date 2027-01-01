@@ -45,35 +45,41 @@ function baldCogN9(R) {
   return g(`scale(${f(R / 164 * 1000) / 1000})`, greatCog4(164).slice(teeth.length) + scars + crack + pin);
 }
 
-/* ---------- the foreman's sign ----------
-   “a whole pile, one coin!”, its middle at 0,0. Somebody has taken an
-   enormous bite out of one corner. Nobody mentions it. */
-function bittenSignN9() {
-  const w = 140, h = 92, B = 94, n = 3;
-  // along the bite, from the left edge of the board round to the top edge: the
-  // mark of one big round tooth after another, each a scoop out of the wood
-  const at = i => { const a = Math.PI / 2 * (1 - i / n); return `${f(-w + Math.cos(a) * B)} ${f(-h + Math.sin(a) * B)}`; };
-  let bite = '';
-  for (let i = 1; i <= n; i++) bite += ` A26.5 26.5 0 0 0 ${at(i)}`;
-  const edge = `M${at(0)}${bite} L${w - 5} ${-h} Q${w} ${-h} ${w} ${-h + 5} L${w} ${h - 5} Q${w} ${h} ${w - 5} ${h} L${-w + 5} ${h} Q${-w} ${h} ${-w} ${h - 5}Z`;
-  let s = pth(edge, '#ecd9ae', 0, 'none');
-  s += pth(`M${w - 130} ${-h + 16} q60 -6 118 0 M${-w + 40} ${h - 12} q90 -7 190 1`, 'none', 1.3, '#c9b184');
-  // fresh, pale wood all along the bite
-  s += `<clipPath id="biteN9"><path d="${edge}"/></clipPath><g clip-path="url(#biteN9)">${pth(`M${at(0)}${bite}`, 'none', 13, '#fffaf0', { 'stroke-linecap': 'butt' })}</g>` + pth(edge, 'none', 2.8);
-  s += note(46, -12, 'a whole pile,', 28, 'middle') + note(10, 32, 'one coin!', 28, 'middle') + marketCoin(92, 22, 16, 'silver');
+/* ---------- the money tin ----------
+   Held upside down, and there is nothing in it. Its label is upside down too.
+   0,0 is the middle of it, and its open end is at the bottom. */
+const TIN_N9 = { x: 868, y: 590, w: 76, h: 56 };
+function moneyTinN9() {
+  const { w, h } = TIN_N9;
+  let s = pth(`M${-w} ${-h} L${-w} ${h} A${w} 15 0 0 0 ${w} ${h} L${w} ${-h} A${w} 11 0 0 0 ${-w} ${-h}Z`, '#8fa3ad', 2.8);
+  s += pth(`M${w * .5} ${-h - 8} L${w * .5} ${h + 12} A${w} 15 0 0 0 ${w - 1} ${h} L${w - 1} ${-h}Z`, 'rgba(50,70,85,.28)', 0, 'none') + pth(`M${-w + 11} ${-h + 4} V${h - 4}`, 'none', 5, 'rgba(255,255,255,.5)');
+  s += pth(`M${-w} ${-h} A${w} 11 0 0 1 ${w} ${-h} A${w} 11 0 0 1 ${-w} ${-h}Z`, '#a9bac2', 2.4);
+  // the label, with a coin on it, the wrong way up
+  s += g('rotate(180)', pth(`M${-w + 7} -29 Q0 -39 ${w - 7} -29 V31 Q0 21 ${-w + 7} 31Z`, '#f3e6c4', 2) + `<text x="0" y="0" text-anchor="middle" font-family="${HAND}" font-style="italic" font-weight="bold" font-size="31" fill="${INK}">coins</text>` + marketCoin(0, 14, 9, 'silver'));
+  // and the open end, quite dark inside
+  s += ell(0, h, w, 15, '#6f828c', 2.8) + ell(0, h + .5, w - 8, 10, '#2a211b', 1.6);
   return s;
+}
+// What comes out of it. Each has the place where it comes out at 0,0.
+function buttonN9() { return circ(0, 0, 12, '#b5392f', 2.2) + circ(0, 0, 8.4, 'none', 1.4, '#7d1f1c') + [[-3, -3], [3, -3], [-3, 3], [3, 3]].map(([x, y]) => circ(x, y, 1.5, INK, 0, 'none')).join(''); }
+function spiderN9() {
+  let s = '';
+  for (const k of [-1, 1]) s += pth(`M${k * 7} -3 Q${k * 20} -20 ${k * 27} -4 M${k * 8} 0 Q${k * 24} -8 ${k * 30} 8 M${k * 8} 3 Q${k * 22} 4 ${k * 26} 19 M${k * 6} 6 Q${k * 15} 12 ${k * 17} 26`, 'none', 2.4);
+  s += circ(0, 0, 14, '#5b4a66', 2.4) + pth('M-8 -10 q8 -4 16 0', 'none', 2, '#8d7a9a');
+  for (const k of [-1, 1]) s += circ(k * 5.2, -1, 4.8, '#fff', 1.4) + circ(k * 5.2, 0, 2.1, INK, 0, 'none');
+  return s + pth('M-4 7.5 Q0 11 4 7.5', 'none', 1.8);
 }
 
 /* ---------- page 9 ---------- */
 // Page 9: “The cogs are broken,” said the woodcutters, “and we haven’t a
-// single coin to mend them. Our foreman sells all our wood for next to
-// nothing.” We have come in close, and are looking past the prince's shoulder
+// single coin to mend them.” We have come in close, and are looking past the prince's shoulder
 // at the great cog, on its post in front of the mill. There are only six teeth
 // left in it, all of them broken. The biggest woodcutter pulls out an empty
-// pocket, with one hand on the shoulder of the youngest, who is holding the
-// foreman's sign. Tap the cog and a tooth drops out, plink; when the last one
+// pocket, with one hand on the shoulder of the youngest, who is holding their
+// money tin upside down. Tap the cog and a tooth drops out, plink; when the last one
 // has gone the cog turns round once, sadly, and all the teeth hop back. Tap
-// the moth and it flutters out and home again; tap the sign and it rocks.
+// the moth and it flutters out and home again; tap the tin and he shakes it,
+// and out comes an old leaf; then a button; then a spider, who waves.
 function p4PageN9() {
   const { x: cx, y: cy, R } = COG_N9;
   let s = middaySky('skyN9', 560);
@@ -109,16 +115,17 @@ function p4PageN9() {
   s += circ(pinch[0] + 4, pinch[1], 15, CUTTER_BIG.skin, 1.7);
   for (let i = 0; i < 4; i++) s += limb(`M${pinch[0] + 4} ${pinch[1] - 11 + i * 7} L${pinch[0] - 15 + Math.abs(i - 1.5) * 2} ${pinch[1] - 10 + i * 7}`, 5, CUTTER_BIG.skin);
 
-  // the youngest, holding up the foreman's sign
-  const yX = 868, yY = 790, yK = 1.95, sign = [858, 596], inYoung = (x, y) => [(x - yX) / yK, (y - yY) / yK];
-  const hL = [sign[0] - 142, sign[1] + 60], hR = [sign[0] + 142, sign[1] + 60];
-  EXTRA_POSES.signLN9 = () => [inYoung(836, 584), inYoung(...hL)];
-  EXTRA_POSES.signRN9 = () => [inYoung(946, 560), inYoung(...hR)];
+  // the youngest, holding their money tin upside down
+  const yX = 868, yY = 790, yK = 1.95, T = TIN_N9, inYoung = (x, y) => [(x - yX) / yK, (y - yY) / yK];
+  const hL = [T.x - T.w - 5, T.y + 4], hR = [T.x + T.w + 5, T.y + 4];
+  EXTRA_POSES.tinLN9 = () => [inYoung(770, 566), inYoung(...hL)];
+  EXTRA_POSES.tinRN9 = () => [inYoung(966, 566), inYoung(...hR)];
   s += ell(yX, yY + 2, 92, 12, 'rgba(70,50,20,.24)', 0, 'none');
-  s += `<g class="facesN9">${g(`translate(${yX},${yY}) scale(${yK})`, fineLines(person(penniless4(CUTTER_YOUNG), { arms: { L: 'signLN9', R: 'signRN9' }, face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'frown' }, altFace: { eyes: 'closed', brows: 'worried', mouth: 'small' } }), .68))}</g>`;
+  s += `<g class="facesN9">${g(`translate(${yX},${yY}) scale(${yK})`, fineLines(person(penniless4(CUTTER_YOUNG), { arms: { L: 'tinLN9', R: 'tinRN9' }, face: { eyes: 'open', look: -1, brows: 'worried', mouth: 'frown' }, altFace: { eyes: 'closed', brows: 'worried', mouth: 'small' } }), .68))}</g>`;
   // the biggest one's hand on his shoulder
   for (let i = 0; i < 4; i++) s += limb(`M${onYoung[0] - 2 - i * 1} ${onYoung[1] - 10 + i * 8} L${onYoung[0] - 24 + i * 2} ${onYoung[1] - 2 + i * 8}`, 7, CUTTER_BIG.skin);
-  s += `<g data-tap="signN9" data-px="${sign[0]}" data-py="480">${g(`translate(${sign})`, `<g class="signN9">${fineLines(bittenSignN9(), .9)}${rimFingers4(hL[0] - sign[0], hL[1] - sign[1], 0, 56, CUTTER_YOUNG.skin, 10)}${rimFingers4(hR[0] - sign[0], hR[1] - sign[1], 0, 56, CUTTER_YOUNG.skin, 10)}</g>`)}</g>`;
+  s += `<g data-tap="tinN9" data-px="${T.x}" data-py="480">${rct(T.x - 100, T.y - 78, 200, 156, 'transparent', 0, 'none')}${g(`translate(${T.x},${T.y})`, `<g class="tinN9">${fineLines(moneyTinN9(), .9)}${rimFingers4(-T.w - 6, 4, 0, 4, CUTTER_YOUNG.skin, 10)}${rimFingers4(T.w + 6, 4, 0, 4, CUTTER_YOUNG.skin, 10)}</g>`)}`;
+  s += `<g transform="translate(${T.x},${T.y + T.h + 4})"><g class="outN9" data-out="leaf" opacity="0">${g('scale(2.1)', autumnLeaf('#b8662a'))}</g><g class="outN9" data-out="button" opacity="0">${g('scale(1.35)', buttonN9())}</g><g class="outN9" data-out="thread" opacity="0">${ln(0, 0, 0, 100, '#fffdf4', 4) + ln(0, 0, 0, 100, '#6f6a60', 1.8)}</g><g class="outN9" data-out="spider" opacity="0">${g('scale(1.3)', spiderN9())}</g></g></g>`;
 
   // the moth, asleep on his other pocket
   s += `<g data-tap="mothN9" data-px="1030" data-py="500">${rct(982, 536, 96, 96, 'transparent', 0, 'none')}${g('translate(1030,590)', `<g class="mothN9">${g('rotate(-18) scale(1.25)', moth4())}</g>`)}</g>`;
@@ -177,8 +184,33 @@ function tapMothN9(c) {
   c.once(c.el, 'flutteringN9', 3600);
   c.pop(880, 290, 'flutter, flutter', 30, 500);
 }
-function tapSignN9(c) {
-  c.once(c.el, 'rockingN9', 1500);
-  c.sparks(770, 560, 7, ['#f1e2bf', '#fffaf0', '#d9bf88'], 60);
-  c.pop(760, 480, 'creak, creak', 32);
+// Shake, shake, shake: and each time something different comes out, and it is
+// never a coin. A dry leaf, which the wind takes; then a button, which
+// bounces and rolls away; then a spider on her thread, who looks at us, and
+// goes home again.
+function tapTinN9(c) {
+  const pg = c.pg;
+  if (pg.tinBusyN9) return;
+  pg.tinBusyN9 = true;
+  const n = pg.tinN9 = ((pg.tinN9 ?? -1) + 1) % 3, tin = pg.querySelector('.pic .tinN9'), out = k => pg.querySelector(`.pic .outN9[data-out="${k}"]`);
+  const SHAKE = 750, ms = [2900, 2500, 3900][n], ground = 128;
+  c.pop(796, 322, 'shake, shake!', 40);
+  c.later(() => c.pop([716, 690, 706][n], [740, 748, 740][n], ['…a leaf.', 'plink! A button.', '…oh! Hello.'][n], 38), SHAKE + [500, 380, 700][n]);
+  playN00(c, ms, t => {
+    const over = t >= ms, shake = t < SHAKE ? Math.sin(t / 26) * (1 - t / SHAKE * .4) : 0, u = Math.max(0, (t - SHAKE) / (ms - SHAKE));
+    tin.setAttribute('transform', over || !shake ? '' : `translate(0,${f(shake * 9)}) rotate(${f(Math.sin(t / 41) * 4)})`);
+    const put = (k, show, d) => { const e = out(k); e.setAttribute('opacity', over || !show ? 0 : show); e.setAttribute('transform', d); };
+    if (n === 0) put('leaf', t < SHAKE ? 0 : u > .8 ? f((1 - u) * 5) : 1, `translate(${f(Math.sin(u * 11) * 34 * (1 - u) - 420 * Math.max(0, u - .55) ** 1.4)},${f(Math.min(1, u / .6) * 116 - Math.max(0, u - .6) * 90)}) rotate(${f(u * 300)})`);
+    if (n === 1) {
+      // falls, bounces twice, and rolls off behind the biggest woodcutter's shoes
+      const w = t - SHAKE, h = w < 380 ? (w / 380) ** 2 : w < 680 ? 1 - .42 * (1 - ((w - 530) / 150) ** 2) : w < 860 ? 1 - .14 * (1 - ((w - 770) / 90) ** 2) : 1, x = 130 * Math.max(0, w - 200) / 1500;
+      put('button', w < 0 ? 0 : w > 1500 ? f(Math.max(0, 1 - (w - 1500) / 240)) : 1, `translate(${f(x)},${f(ground * h)}) rotate(${f(x * 4.6)})`);
+    }
+    if (n === 2) {
+      // down, a look round, and up again
+      const w = t - SHAKE, d = throughN00(w, [[0, 0], [650, 96], [850, 84], [1000, 92], [2100, 92], [3000, 0]]), sway = Math.sin(w / 190) * 7 * Math.min(1, d / 90);
+      put('thread', w > 0 && d > 1 ? 1 : 0, `rotate(${f(-sway * .55)}) scale(1,${f(d) / 100})`);
+      put('spider', w > 0 && d > 1 ? f(Math.min(1, d / 14)) : 0, `rotate(${f(-sway * .55)}) translate(0,${f(d)}) rotate(${w > 1000 && w < 2100 ? f(Math.sin(w / 70) * 13) : 0})`);
+    }
+  }, [SHAKE + 900, SHAKE + 900, SHAKE + 1400][n], () => { pg.tinBusyN9 = false; });
 }
