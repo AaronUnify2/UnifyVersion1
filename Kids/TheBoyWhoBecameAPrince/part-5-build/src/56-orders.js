@@ -80,5 +80,3 @@ function orderO4(kind, o = {}) {
   if (o.seal !== false) s += g('translate(4,102) rotate(-8)', o.licked ? lickedSealO4() : jamSealO4(.92));
   return s;
 }
-// The nail it hangs from.
-const nailO4 = () => circ(0, -146, 5.5, '#8a8f94', 1.8) + pth('M-2 -148 l3 -1', 'none', 1.4, '#e8edf0');
