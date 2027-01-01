@@ -157,9 +157,9 @@ const PAGES = [
     taps: { playN23b: tapPlay_N23b, jarsN23b: tapJars_N23b },
     note: NOTE_N23b },
   // page 23c
-  { text: '“And did nobody ask the king if he really said it?” asked Boots. “Nobody ever did,” chuckled the ogre.', theme: 'manor', margin: 'h23', art: p4Page24, vig: dv4BrokenStep, robin: [60, 60, 1, false],
-    taps: {},
-    note: 'STAND-IN' },
+  { text: '“And did nobody ask the king if he really said it?” asked Boots. “Nobody ever did,” chuckled the ogre.', theme: 'manor', margin: 'h23c', art: p23c_N23c, vig: vAsk_N23c, robin: ROBIN_N23c,
+    taps: { splatN23c: tapSplat_N23c, askN23c: tapAsk_N23c },
+    note: NOTE_N23c },
   // page 24
   { text: 'The ogre was hungry, so he ate a chair. Then he ate all the other chairs. “Where will you sit now?” asked Boots. The ogre hadn’t thought of that.', theme: 'manor', margin: 'h24', art: p24_N24, vig: vMade_N24, robin: ROBIN_N24,
     taps: { eatN24: tapEat_N24, askN24: tapAsk_N24, madeN24: tapMade_N24 },
