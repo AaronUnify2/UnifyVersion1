@@ -1,5 +1,8 @@
 # The Boy Who Became a Prince — Part Four: the plan
 
+> **Out of date since 1 January 2027.** Part Four now has 36 pages and a new running order: see
+> "Part Four, tied together" in `DIRECTION.md` and the page list in `part-4-build/src/90-pages.js`.
+
 **The Road North.** Built from the script in the Google Doc, as it stood on
 15 December 2026 (31 pages), with Aaron's answers of the same day.
 

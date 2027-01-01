@@ -115,7 +115,7 @@ function p4Page1() {
   // Boots's paw prints, all the way round the bend
   s += pawTrail([[900, 650], [1010, 632], [1100, 608], [1150, 576], [1124, 544], [1056, 525], [1006, 513], [1026, 502]], u => 1.75 - 1.2 * u, u => 30 - 19 * u, .5, '#8a5a2c');
   // Boots himself, tiny, already past the bend
-  s += `<g data-tap="far41" data-px="1086" data-py="440">${ell(1096, 462, 92, 74, 'transparent', 0, 'none')}<g class="far41">${g('translate(1088,500) scale(.36)', bootsDash())}${pth('M1050 478 l-22 0 M1052 486 l-30 0 M1050 494 l-18 0', 'none', 2, '#fff8dc', { 'stroke-linecap': 'round' })}${circ(1050, 500, 5, '#f1e2bd', 1, '#c9b48a')}${circ(1040, 498, 3.4, '#f1e2bd', 1, '#c9b48a')}</g></g>`;
+  s += `<g data-tap="far41" data-px="1086" data-py="440">${ell(1096, 462, 92, 74, 'transparent', 0, 'none')}<g class="far41">${g('translate(1088,500) scale(.36)', bootsDashN00())}${pth('M1050 478 l-22 0 M1052 486 l-30 0 M1050 494 l-18 0', 'none', 2, '#fff8dc', { 'stroke-linecap': 'round' })}${circ(1050, 500, 5, '#f1e2bd', 1, '#c9b48a')}${circ(1040, 498, 3.4, '#f1e2bd', 1, '#c9b48a')}</g></g>`;
   // the carriage, climbing a little as the road climbs
   s += longShadow(560, 690, 500, 34) + longShadow(900, 662, 210, 18, .15);
   s += `<g data-tap="roll41" data-px="400" data-py="250">${g('translate(372,682) rotate(-2.4) scale(1.72)', `<g class="trundle">${northCoach({ king: { eyes: 'open', mouth: 'grin' } })}</g>`)}</g>`;
@@ -190,7 +190,7 @@ function northMap(title, seed, o = {}) {
   const upTo = t => { const c = alongCurve(NORTH_ROAD, 40).filter(p => p[3] <= t); return c.map(p => [p[0], p[1]]); };
   if (o.boots) {
     s += pawTrail(upTo(o.boots), () => 1, () => 13, 1, '#b4551e');
-    if (o.showBoots !== false) { const [x, y] = at(o.boots); s += g(`translate(${f(x + 14)},${f(y + 5)}) scale(.36)`, bootsDash()); }
+    if (o.showBoots !== false) { const [x, y] = at(o.boots); s += g(`translate(${f(x + 14)},${f(y + 5)}) scale(.36)`, bootsDashN00()); }
   }
   const went = [[28, 374], [56, 364]].concat(upTo(o.coach || .001));
   s += pth(smooth(went), 'none', 4, '#9e2b2f', { 'stroke-dasharray': '3 9', 'stroke-linecap': 'round' });

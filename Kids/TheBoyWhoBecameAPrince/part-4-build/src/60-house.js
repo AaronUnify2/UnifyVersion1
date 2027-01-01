@@ -125,7 +125,7 @@ function dv4CrowFlies() {
   s += g(`translate(${H[0]},${H[1]}) scale(1.05)`, MINI.house()) + note(570, 160, 'the old house', 24, 'end');
   s += pth(`M${B[0] + 18} ${B[1] - 2} L${H[0] - 50} ${H[1] - 2}`, 'none', 3, '#b4551e', { 'stroke-dasharray': '2 8' });
   s += pawTrail([[B[0] + 24, B[1] - 2], [(B[0] + H[0]) / 2 - 30, (B[1] + H[1]) / 2 - 3], [H[0] - 96, H[1] - 3]], () => 1.15, () => 22, 1, '#b4551e');
-  s += g(`translate(${H[0] - 66},${H[1] - 2}) scale(.26)`, bootsDash());
+  s += g(`translate(${H[0] - 66},${H[1] - 2}) scale(.26)`, bootsDashN00());
   s += note(36, 212, 'Boots:', 25) + note(36, 240, 'straight across', 25);
   s += g('translate(118,150) rotate(4) scale(-1,1)', dv4Crow(1.05));
   return s + note(300, 474, 'A straight line is the shortest way.', 24, 'middle');

@@ -1,5 +1,10 @@
 # Part Four, "The Road North": handover
 
+> **1 January 2027:** reworked after Aaron's read-through, and now 36 pages. Read "Part Four,
+> tied together" in `../DIRECTION.md` first: it has the story decisions and how the file names
+> match the printed pages. Almost every page now has its own `src/80-pNN.js` (and `.css`), and
+> most second pictures can be tapped. Much of what follows describes the first version.
+>
 > **31 December 2026:** four new pages went in (20 the hall, 23 the clues, 27 the clock,
 > 33 the shrinking mouse), so the part has 35. Page numbers below, and the numbers inside
 > function names (`p4Page22`), are the old ones: old 20-21 are now one later, 22-24 two,

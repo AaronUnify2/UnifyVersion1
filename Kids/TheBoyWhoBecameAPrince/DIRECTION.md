@@ -292,6 +292,39 @@ of chances.** Now 45 pages.
   pair of ears in the corner of the end page. Never explain them: Part Four
   does.
 
+## Part Four, tied together (1 January 2027)
+
+Aaron approved the whole audit of Part Four, with one big change of his own:
+**the robbers must put it right before they are trusted.** Now 36 pages. Page
+numbers here are the ones printed in the book.
+
+- **Justice, in order (2 to 7).** They stole, so they are caught (2, 3). "Hungry
+  or not, stealing is against the law," says the king (3). The prince can only
+  forgive what was done to *him*: "only the farmer can forgive you for the
+  turnips" (4). They work, they say sorry, and the farmer thinks about it and
+  forgives them (5). Only then does the farmer hire them, because there are
+  many more robbers in the hills, and the king gives his blessing (6). That
+  night the others come, see who is on guard, and tiptoe home (7). Never let
+  the prince hand out someone else's forgiveness, or make a strange decision
+  about the law without the king.
+- **The first half runs faster** and the ogre's house is reached on 18. Two
+  pages came back because they earn their place: everybody digs (14) and the
+  carriage ride, "is very wise indeed" (17). Aaron: don't worry too much about
+  being short, if longer is better.
+- **Boots has his own journey in the corner** (`r1` to `r15b`, then `h16` to
+  `hEnd`): he goes ahead to the ogre's house while the others are on the road.
+  The old lord in the haystack has the corner on 32.
+- **The ogre's own gags:** ears that spring out at seven coins (20), growing in
+  three jumps (21), eating the chairs (26), swelling with praise (30), the
+  teapot, giraffe, snail and goose (31), the lion (32), the GULP (36). The
+  table stays; the chairs are gone from 26 on.
+- **His coat** is worn by every shape on 31 and lies on the floor from 32 on.
+- **Boots's plan** gains a house on the end page, and it is ticked. The crown
+  is **not** ticked: "not yet." That waits for the last page of Part Seven.
+- Most pages have their own file now: `part-4-build/src/80-pNN.js`. NN is the
+  working number: the same as the printed one up to 13; 13b is 14, 14 and 15
+  are 15 and 16, 15b is 17, and from there on printed = NN + 2.
+
 ## 5. Real farm jobs, in old-world versions
 
 Aaron gave us real farm jobs as a source of ideas. The source is private
