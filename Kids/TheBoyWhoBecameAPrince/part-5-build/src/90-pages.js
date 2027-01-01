@@ -36,20 +36,20 @@ const PAGES = [
 
   /* ---- the first king ---- */
   // page 3
-  { text: '“Long, long ago, people here grew food by the river. But every winter, it ran out, and everyone went hungry.”', theme: 'river', margin: 'tin3', art: p5Page3, vig: p5Vig3,
-    taps: { scritch3: tapScritch3, snow3: tapSnow3, tonk3: tapTonk3 },
-    note: 'Drawn like an old tapestry: a few thatched English cottages by the river, smoke from their chimneys and people scratching at the soil with sticks in summer; the same cottages deep in snow, no smoke, and empty pots, in winter. Beside it, the map of the land, with only the river, the hills and the first homes.' },
+  { text: '“Long, long ago, people here grew food by the river. But every winter, it ran out, and everyone went hungry.”', theme: 'river', margin: 'tin3', art: pV3, vig: vV3,
+    taps: TAPS_V3,
+    note: NOTE_V3 },
   // page 4
   { text: '“But the first king had a squirrel. All autumn long he buried nuts, and all winter long he ate them.”', theme: 'harvest', margin: 'tin4', art: pSquirrel5, vig: vSquirrel5, robin: ROBIN_Squirrel5,
     taps: TAPS_Squirrel5, note: NOTE_Squirrel5 },
   // page 5
-  { text: '“So the first king cut stone from the hills and built a grain store, and filled it every autumn with food for the winter.”', theme: 'harvest', margin: 'tin5', art: p5Page4, vig: p5Vig4,
-    taps: { heft4: tapHeft4, block4: tapBlock4 },
-    note: 'Tapestry people hauling stone blocks down from a little quarry in the hills, and carrying sacks into the big stone grain store by the river, with the first king, sleeves rolled up, carrying one too. The first king’s giant squirrel joins the queue, his cheeks full, with one more nut for the store. Beside it, the year’s food, month by month: without a store, it runs out by midwinter; with one, it lasts until spring.' },
+  { text: '“So the first king cut stone from the hills and built a grain store, and filled it every autumn with food for the winter.”', theme: 'harvest', margin: 'tin5', art: pV5, vig: vV5,
+    taps: TAPS_V5,
+    note: NOTE_V5 },
   // page 6
-  { text: '“But the people in the hills had no store. So every winter, hungry raiders came down to take the king’s grain.”', theme: 'harvest', margin: 'tin6', art: p5Page5, vig: p5Vig5,
-    taps: { tummy5: tapTummy5, tiptoe5: tapTiptoe5 },
-    note: 'Tapestry raiders creeping down the snowy hills with empty sacks, thin and hungry, more sneaky than scary, all eyeing the one full store by the river. The giant squirrel, busy burying something, has just noticed them. Beside it, the map, with poor, hungry homes in the hills all around, the one full store by the river, and an arrow from every hill pointing at it.' },
+  { text: '“But the people in the hills had no store. So every winter, hungry raiders came down to take the king’s grain.”', theme: 'harvest', margin: 'tin6', art: pV6, vig: vV6,
+    taps: TAPS_V6,
+    note: NOTE_V6 },
   // page 7
   { text: '“Every sack they took was a sack some family had worked all summer to grow. And that winter, the farmers’ own children went hungry.”', theme: 'winter', margin: 'tin7', art: pSacks5, vig: vSacks5, robin: ROBIN_Sacks5,
     taps: TAPS_Sacks5, note: NOTE_Sacks5 },
@@ -65,9 +65,9 @@ const PAGES = [
   { text: '“‘Being hungry does not make it yours,’ said the second king. ‘If we cannot keep what we grow, soon nobody will grow anything at all.’”', theme: 'royal', margin: 'tin9', art: pNotYours5, vig: vNotYours5, robin: ROBIN_NotYours5,
     taps: TAPS_NotYours5, note: NOTE_NotYours5 },
   // page 10
-  { text: '“So the second king built great walls around the store, and the raiders bumped their noses on the stones.”', theme: 'engineer', margin: 'tin10', art: p5Page6, vig: p5Vig6,
-    taps: { bonk6: tapBonk6, peer6: tapPeer6 },
-    note: 'Tapestry walls rising in a ring around the grain store and the cottages, built from stone carted down from the quarry in the hills (much bigger now), with the people safe inside and the raiders outside rubbing their noses. Tap a raider: he bonks his nose on the wall, wobbles, and rubs it. Behind the king, as big as the grain store, sits his enormous lion. Beside it, the wall cut in half: a deep stone footing so nobody can dig underneath, thick walls too heavy to push over, and a walkway along the top where the guards keep watch.' },
+  { text: '“So the second king built great walls around the store, and the raiders bumped their noses on the stones.”', theme: 'engineer', margin: 'tin10', art: pV10, vig: vV10,
+    taps: TAPS_V10,
+    note: NOTE_V10 },
   // page 11
   { text: '“But a wall is only as strong as the people who stand on it. So the farmers trained with spear and shield and bow, until they were as fierce as they were hard-working.”', theme: 'engineer', margin: 'tin11', art: pageV11, vig: vigV11, robin: null,
     taps: TAPS_V11, note: 'Tapestry: we are standing just behind the second king, with his crown and his red hair close to us, and the farmers face him, and us, with their new walls behind them. There are five: a man with his shield on the wrong way round, a woman with her spear upside down, a man with a bow, a man whose helmet is a cooking pot and has slipped down over his eyebrows, and the smallest, with a pot lid and a wooden spoon, who is the only one ready. Every spear has a turnip on its point, so that nobody gets hurt. Five hens are pecking about, and the robin sits on a hat on a post, with yesterday’s arrow through it. Each tap is another try. The first is a muddle: they bump, the arrow goes straight up, everybody looks up after it, and it comes down in a turnip. The second is better, but they all shout at different moments, and one of them much too late. The third is one sharp line, one stamp, “HUH!”, and the hens have lined up too. The fourth tap lets them all breathe out, and it starts again. Beside it, the same bow twice, pulled and let go; with a tap an archer draws it slowly, the bow bends and fills with colour as his strength goes in, and then it all comes out at once in the arrow.' },
