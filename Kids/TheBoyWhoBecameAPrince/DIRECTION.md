@@ -295,7 +295,7 @@ of chances.** Now 45 pages.
 ## Part Four, tied together (1 January 2027)
 
 Aaron approved the whole audit of Part Four, with one big change of his own:
-**the robbers must put it right before they are trusted.** Now 36 pages. Page
+**the robbers must put it right before they are trusted.** Now 37 pages. Page
 numbers here are the ones printed in the book.
 
 - **Justice, in order (2 to 7).** They stole, so they are caught (2, 3). "Hungry
@@ -313,17 +313,22 @@ numbers here are the ones printed in the book.
   being short, if longer is better.
 - **Boots has his own journey in the corner** (`r1` to `r15b`, then `h16` to
   `hEnd`): he goes ahead to the ogre's house while the others are on the road.
-  The old lord in the haystack has the corner on 32.
+  The old lord in the haystack has the corner on 33.
 - **The ogre's own gags:** ears that spring out at seven coins (20), growing in
-  three jumps (21), eating the chairs (26), swelling with praise (30), the
-  teapot, giraffe, snail and goose (31), the lion (32), the GULP (36). The
+  three jumps (21), eating the chairs (26), swelling with praise (31), the
+  teapot, giraffe, snail and goose (32), the lion (33), the GULP (37). The
   table stays; the chairs are gone from 26 on.
-- **His coat** is worn by every shape on 31 and lies on the floor from 32 on.
+- **He ate the profits (29, Aaron's own idea).** Every tree he sold went on
+  pies, and he ate the pies. So no trees, no money and no pies: that is what
+  the shrug on 30 means, and why the woodcutters never had a coin to mend
+  their cog (9). He counts coins on 20, but never show him rich after 29.
+  Its second picture is the other way to do it: keep a little back and plant.
+- **His coat** is worn by every shape on 32 and lies on the floor from 33 on.
 - **Boots's plan** gains a house on the end page, and it is ticked. The crown
   is **not** ticked: "not yet." That waits for the last page of Part Seven.
 - Most pages have their own file now: `part-4-build/src/80-pNN.js`. NN is the
   working number: the same as the printed one up to 13; 13b is 14, 14 and 15
-  are 15 and 16, 15b is 17, and from there on printed = NN + 2.
+  are 15 and 16, 15b is 17, 17 to 26 are NN + 2, 26b is 29, and from 27 on printed = NN + 3.
 
 ## 5. Real farm jobs, in old-world versions
 

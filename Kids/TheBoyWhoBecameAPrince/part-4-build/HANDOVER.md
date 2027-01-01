@@ -1,6 +1,6 @@
 # Part Four, "The Road North": handover
 
-> **1 January 2027:** reworked after Aaron's read-through, and now 36 pages. Read "Part Four,
+> **1 January 2027:** reworked after Aaron's read-through, and now 37 pages. Read "Part Four,
 > tied together" in `../DIRECTION.md` first: it has the story decisions and how the file names
 > match the printed pages. Almost every page now has its own `src/80-pNN.js` (and `.css`), and
 > most second pictures can be tapped. Much of what follows describes the first version.
