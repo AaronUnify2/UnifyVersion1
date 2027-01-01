@@ -221,6 +221,13 @@ function printN02() {
   return s + partN02('squashA', squashedN02(510, 728, .95, -8)) + partN02('squashB', squashedN02(622, 717, 1.1, 5));
 }
 
+// The notice on a post at the edge of the patch: what the robbers say the king
+// said (page 2b is about it). They tiptoe straight past it.
+function orderPostN02() {
+  return ell(90, 700, 34, 7, 'rgba(48,40,60,.3)', 0, 'none') + timber(80, 480, 20, 220, '#8a6038') + pth('M68 702 q8 -12 18 -5 q8 -9 16 0 q9 -6 14 5Z', '#9a6c3e', 1.8, '#4f331c') +
+    g('translate(91,572) rotate(-3) scale(.6)', fineLines(orderO4('steal') + nailO4(), 1));
+}
+
 /* ---------- the page ---------- */
 function pCaughtN02() {
   const coach = `<g data-tap="whoaN02" data-px="700" data-py="250">${g('translate(668,436) scale(.64)', `<g class="joltN02">${northCoach({ king: { eyes: 'wide', brows: 'shock', mouth: 'small' } })}</g>`)}</g>`;
@@ -230,6 +237,7 @@ function pCaughtN02() {
   s += pth('M-10 630 C300 622 800 622 1210 626 L1210 810 L-10 810Z', '#84572f', 1.6, '#5a3a20') + pth('M30 690 q30 -6 60 0 M170 734 q36 -6 70 0 M1120 716 q30 -6 60 0 M60 776 q40 -7 84 0 M980 764 q36 -6 72 0', 'none', 2.6, '#a87a4a', { 'stroke-linecap': 'round' });
   s += `<g data-tap="printN02" data-px="690" data-py="640">${printN02()}</g>`;
   s += longShadow(250, 656, 200, 16, .22) + longShadow(520, 658, 130, 14, .22) + longShadow(880, 660, 170, 18, .22);
+  s += orderPostN02();
   s += `<g data-tap="yawnN02" data-px="880" data-py="260">${farmerN02()}${g(`translate(${DOG_N02.x},${DOG_N02.y}) scale(${DOG_N02.k})`, partN02('dogN02', fineLines(sittingDogN02(), .8)))}</g>`;
   s += `<g data-tap="sneakN02" data-px="400" data-py="150">${robberN02(SHORT_N02)}${robberN02(TALL_N02)}</g>`;
   // the same turnips again, for when they fly about (see flyN02)
