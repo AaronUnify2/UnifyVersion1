@@ -84,13 +84,17 @@ const PAGES = [
 
   /* ---- the muddy field: a rainy afternoon ---- */
   // page 12
-  { text: 'That afternoon, they came to a farmer in a field of nothing but mud. “Every time it rains,” he said, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'r12', art: p4Page13, vig: p4Vig13, robin: [1120, 571, 1, true],
-    taps: { seed413: tapSeed413, blorp413: tapBlorp413, worm413: tapWorm413, cloud413: tapCloud413 },
-    note: 'One small farmer in a huge brown field cut into channels, holding an empty seed sack upside down, and one dark cloud on the mountain.' },
-  // page 13 (stand-in picture, from old page 15)
-  { text: 'The prince remembered his books. “Dig long ditches across the hill, as level as a tabletop. They’re called swales.” So everybody dug, even the king.', theme: 'autumn', margin: 'r13', art: p4Page15, vig: () => vigSketch('Is It Level?', 4113), robin: [424, 464, 1, true],
-    taps: { line415: tapLine415, dig415: tapDig415, drop415: tapDrop415 },
-    note: 'Down at ground level: the prince’s stick scratching one level line right across the picture, the farmer’s family gathered behind it with their spades, and the cloud overhead.' },
+  { text: 'That afternoon, they came to a farmer in a field of nothing but mud. “Every time it rains,” he said, “the water rushes down the mountain and washes all my seeds away.”', theme: 'autumn', margin: 'r12', art: pMudN12, vig: vMudN12, robin: ROBIN_N12,
+    taps: { rainN12: tapRainN12, swimN12: tapSwimN12, washN12: tapWashN12 },
+    note: 'The farmer, up close, holding his empty seed sack upside down in a field of mud, with the bare mountain and its dry channels behind him and the prince and the king listening. Tap, and the cloud bursts: the water comes down the channels and takes the seeds, the scarecrow and the fence, and very nearly the farmer’s trousers, before it all drains away. The puddle at the front has four toes, which nobody mentions; tap it and a frog swims a length. Beside it, the same little field before and after the rain, and a tap washes the seeds away.' },
+  // page 13
+  { text: 'The prince remembered his books. “Dig long ditches across the hill, as level as a tabletop. They’re called swales.”', theme: 'autumn', margin: 'r13', art: pLineN13, vig: vLevelN13, robin: ROBIN_N13,
+    taps: TAPS_N13,
+    note: 'The prince, with a picture from his book in a bubble over his head, scratching a line across the muddy field with his stick while the king and the farmer’s family watch. Each tap scratches one more stretch, until the line goes right across; then a turnip is put down on it, and it does not roll, because the line is level. Tap the boy’s own turnip and it gets away from him down the hill. Beside it, two ditches with water in them: in the tilted one it all runs to one end, and in the level one it lies still and even; a tap pours it again.' },
+  // page 13b
+  { text: 'So everybody dug. The farmer dug, and the children dug, and even the king took off his crown and dug.', theme: 'autumn', margin: 'r13b', art: pDigN13b, vig: p4Vig15, robin: ROBIN_N13b,
+    taps: { digN13b: tapDigN13b },
+    note: 'Everybody in a row along the line with a spade: the farmer, his boy and girl, the king in striped socks with his robe hitched up, the prince, and the farmer’s wife. Each tap digs one more stretch of the ditch. The boy gets a lump of earth on his head; the king digs so well that he goes right out of sight, while his crown shuffles off by itself, with a worm under it; and at last the ditch is all the way across and everybody cheers. The next tap fills it in again. Beside it, a swale cut in half, with the ditch, the bank and the level line.' },
   // page 14
   { text: 'When the next rain came, the swales caught the water, and it soaked slowly into the ground instead of washing the field away.', theme: 'river', margin: 'r14', art: p4Page16, vig: p4Vig16, robin: [1136, 470, 1, true],
     taps: { pour416: tapPour416, ribbon416: tapRibbon416, jig416: tapJig416, palm416: tapPalm416 },
