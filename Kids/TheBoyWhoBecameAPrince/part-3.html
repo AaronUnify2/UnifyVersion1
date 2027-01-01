@@ -1447,6 +1447,10 @@
   100% { opacity: 0; transform: scale(1.3); }
 }
 @keyframes tip35 { 0% { transform: none; } 22% { transform: rotate(84deg); } 100% { transform: rotate(84deg); } }
+/* page 42: Boots's plan unrolls */
+.rollN42 { transform-box: fill-box; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) { .unrollN42 { animation: unrollN42 .5s ease-out; } }
+@keyframes unrollN42 { 0% { transform: scaleX(.08); } 75% { transform: scaleX(1.05); } }
 
 /* page 41: the princess leans across to listen */
 .lean36 { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -1481,6 +1485,10 @@
 /* the end: Boots bounds on up the road and back */
 .bounding .boundE { animation: boundE 1.2s ease-in-out; }
 @keyframes boundE { 25% { transform: translate(10px, -16px); } 50% { transform: translate(22px, -10px); } 75% { transform: translate(12px, -18px); } }
+/* the end: the round hill behind the mountain is breathing, very slowly */
+.breathN49 { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) { .breathN49 { animation: breathN49 5.6s ease-in-out infinite; } }
+@keyframes breathN49 { 45%, 55% { transform: scaleY(1.05); } }
 .flickering .campfire { animation: twinkle .4s ease-in-out 6; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19718,6 +19726,186 @@ function tapLean34(c) {
   c.pop(660, 400, 'oh!', 28);
 }
 
+/* ---- page 41, closer: “Me?” “YES, you!” ---- */
+
+// Plays a little scene, step by step: draw(t) is called about sixty times a
+// second while t runs from 0 to ms, and once more at the end with t = ms,
+// which must look just like the picture before the tap. cues: [when, what to
+// do then]. While a scene is playing on a host (the page, or one drawing on
+// it), another tap there does nothing. For people who have asked for less
+// movement, only the moments in stills are shown, one after another.
+function playSceneN41(host, c, ms, draw, cues, stills) {
+  if (host.busyN41) return;
+  host.busyN41 = true;
+  const waiting = cues.slice();
+  const say = t => { while (waiting.length && waiting[0][0] <= t) waiting.shift()[1](); };
+  const here = () => c.pg.classList.contains('current');
+  const end = () => { draw(ms); host.busyN41 = false; };
+  if (reduceMotion.matches) {
+    stills.forEach((t, i) => setTimeout(() => { if (here()) { draw(t); say(t); } }, i * 1500));
+    setTimeout(end, stills.length * 1500);
+    return;
+  }
+  const t0 = performance.now();
+  const step = now => {
+    const t = now - t0;
+    if (t >= ms || !here()) { end(); return; }
+    draw(Math.max(0, t));
+    say(t);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+// How far along something is that goes from time a to time b: 0 before, 1
+// after, and an easy start and stop in between.
+function easeN41(t, a, b) {
+  const k = Math.max(0, Math.min(1, (t - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+}
+function showN41(el, on) { el.setAttribute('opacity', on ? 1 : 0); }
+
+// Boots telling a secret: leaning over to his friend, one paw held up beside
+// his mouth so that the king can't see; and with both arms flung wide.
+BOOTS_POSES.whisperN41 = Object.assign({}, BOOTS_POSES.stand, {
+  S: [-8, -103], head: [-16, -125, -12],
+  arms: [[[-24, -96], [-38, -78], [-25, -62]], [[8, -98], [32, -92], [13, -115]]]
+});
+BOOTS_POSES.tadaN41 = Object.assign({}, BOOTS_POSES.stand, {
+  arms: [[[-16, -98], [-40, -94], [-62, -112]], [[16, -98], [40, -94], [62, -112]]]
+});
+// Boots standing tall and side on, one arm flung back towards his friend.
+BOOTS_POSES.presentN41 = {
+  facing: 1, H: [0, -58], S: [4, -106], wh: 24, ws: 18, head: [14, -129, -8],
+  legs: [[[-4, -58], [-10, -33], [-14, -10]], [[4, -58], [10, -33], [12, -10]]],
+  arms: [[[12, -98], [28, -84], [22, -66]], [[-4, -100], [-34, -114], [-64, -130]]],
+  tail: 'M-16 -50 C-40 -44 -58 -58 -60 -80 C-60 -94 -46 -94 -48 -82'
+};
+// The muddy young man pointing at himself: “me?”
+EXTRA_POSES.meN41 = ({ sx, sy, side, H, r, headCY }) => [[sx + side * H * .11, sy + H * .13], [side * H * .045, sy + H * .035]];
+
+// A huge lump of wet mud, sitting on something: its foot is at y = 0, and it
+// is about 2 * w wide.
+function lumpN41(w) {
+  const P = (x, y) => `${f(x * w)} ${f(y * w)}`;
+  let s = pth(`M${P(-1, .1)} C${P(-1.16, -.3)} ${P(-.84, -.5)} ${P(-.7, -.56)} C${P(-.6, -1.06)} ${P(-.1, -1.16)} ${P(.1, -.96)} C${P(.5, -1.1)} ${P(.78, -.8)} ${P(.72, -.5)} C${P(1.06, -.5)} ${P(1.16, -.1)} ${P(1, .1)} C${P(.94, .34)} ${P(.72, .3)} ${P(.62, .14)} C${P(.5, .46)} ${P(.3, .4)} ${P(.22, .16)} C${P(0, .26)} ${P(-.2, .22)} ${P(-.34, .14)} C${P(-.44, .5)} ${P(-.68, .46)} ${P(-.72, .14)} C${P(-.84, .24)} ${P(-.96, .2)} ${P(-1, .1)}Z`, MUD.mid, 2.4);
+  s += mudBlob(w * .3, -w * .36, w * .26, 411, MUD.dark, 0) + mudBlob(-w * .5, -w * .12, w * .18, 412, MUD.dark, 0);
+  s += ell(-w * .32, -w * .72, w * .24, w * .09, 'rgba(255,248,225,.6)', 0, 'none', { transform: `rotate(-22 ${f(-w * .32)} ${f(-w * .72)})` });
+  return s + ell(w * .5, -w * .7, w * .12, w * .05, 'rgba(255,248,225,.5)', 0, 'none');
+}
+
+// The king leaning right out of the back window of the carriage, big and
+// close. The carriage stands at (cx, gy), k times its usual size; the king is
+// kk times his. looks: a list of [class, how he looks, clapping or stroking
+// his beard or neither]; only the first one shows until a tap changes it.
+function coachKingN41(cx, gy, k, kk, looks) {
+  const x = cx - 35 * k, top = gy - 158 * k, sill = gy - 116 * k, w = 54 * k;
+  // the lamp's iron bracket, then the carriage, and the window let down wide
+  let s = ln(cx - 94 * k, gy - 152 * k, cx - 60 * k, gy - 152 * k, INK, 3.4 * k) + g(`translate(${cx},${gy}) scale(${k})`, royalCoach());
+  s += rct(x - w / 2, top, w, sill - top, '#3a2430', 2.4, INK, { rx: 14 });
+  s += `<clipPath id="sillN41k${Math.round(k * 10)}"><rect x="${f(x - 260)}" y="${f(sill - 420)}" width="520" height="420"/></clipPath>`;
+  // gold frame under his arms, and his two hands on it
+  const bar = rct(x - w / 2 - 20, sill - 7, w + 40, 20, GOLD, 2.4, INK, { rx: 5 });
+  const hand = (hx, side) => circ(hx + side * 7 * kk, sill - 7 * kk, 8.6 * kk, '#9e2b2f', 2.4) + circ(hx + side * 2 * kk, sill - 3 * kk, 8 * kk, '#fbf6ea', 2) + ell(hx, sill + 2, 8.4 * kk, 6.4 * kk, KING.skin, 2.4) + pth(`M${f(hx - 3 * kk)} ${f(sill + 5 * kk)} v${f(-4 * kk)} M${f(hx + 1.4 * kk)} ${f(sill + 5.4 * kk)} v${f(-4 * kk)}`, 'none', 1.5);
+  looks.forEach(([cls, face, arms], i) => {
+    const armsOn = arms === 'clap' ? { L: 'clap', R: 'clap' } : arms === 'beard' ? { L: 'beard', R: 'down' } : { L: 'down', R: 'down' };
+    const king = person(KING, { face, arms: armsOn }) + (arms === 'beard' ? beardHand(KING, -1) : '');
+    let m = `<g clip-path="url(#sillN41k${Math.round(k * 10)})">${g(`translate(${f(x - 4 * kk)},${f(sill)}) rotate(-9) translate(0,${f(160 * kk)}) scale(${kk})`, king)}</g>` + bar;
+    if (arms !== 'clap') m += hand(x + 33 * kk, 1);
+    if (!arms) m += hand(x - 40 * kk, -1);
+    s += g('', m, { class: cls, opacity: i ? 0 : 1 });
+  });
+  return s;
+}
+
+// Page 41: “‘Your Majesty,’ said Boots with a bow, ‘this is the Prince who
+// sent you all those gifts!’” Close to: the young man, black with mud from
+// head to foot, a great lump of it on his head; Boots bowing low, one paw
+// sweeping back to him; and the king leaning right out of the carriage
+// window. Tap any of them: Boots flings out an arm (“the PRINCE!”), leans
+// over and whispers behind his paw: “that’s YOU!” “Me?” “YES, you!” So the
+// young man tries a princely bow, the lump slides off his head, and plop,
+// lands on Boots. A long pause. “Ta-da,” says Boots from under it, and the
+// king is delighted. Then Boots shakes, and it flies back where it was.
+const MAN_N41 = { x: 216, y: 782, k: 2.2 }, BOOTS_N41 = { x: 476, y: 784, k: 2.1 };
+function p3PageN41() {
+  let s = roadside(FARM_LOOK.autumn) + roadsideTree();
+  const M = MAN_N41, B = BOOTS_N41, tap = (inner, px, py) => `<g data-tap="princeN41" data-px="${px}" data-py="${py}">${inner}</g>`;
+  const wonder = { eyes: 'wide', brows: 'shock', mouth: 'small' };
+  s += tap(coachKingN41(1146, 866, 4, 1.95, [['kingA', wonder], ['kingB', { eyes: 'closed', brows: 'normal', mouth: 'grin' }, 'clap']]), 980, 200);
+  // the young man: his legs, and his top half, which can bend at the waist.
+  // (The round piece at his waist fills the gap when he bows.)
+  s += ell(M.x, M.y + 2, 150, 16, '#8a6438', 2, '#5a3c22');
+  const man = (face, L, R) => person(MUDMAN, { face, arms: { L, R } });
+  const wide = { eyes: 'wide', brows: 'normal', mouth: 'flat' };
+  let m = `<clipPath id="topN41"><rect x="-200" y="-340" width="400" height="234"/></clipPath><clipPath id="legN41"><rect x="-200" y="-108" width="400" height="130"/></clipPath>`;
+  m += `<g class="hipN41" opacity="0">${circ(0, -106, 31, MUD.mid, 5)}</g><g clip-path="url(#legN41)">${man(wide, 'heart', 'heart')}</g>`;
+  m += `<g class="hipN41" opacity="0">${circ(0, -106, 31.4, MUD.mid, 0, 'none')}</g><g class="bendN41">`;
+  m += `<g clip-path="url(#topN41)"><g class="manA">${man(wide, 'heart', 'heart')}</g><g class="manB" opacity="0">${man({ eyes: 'wide', brows: 'shock', mouth: 'O' }, 'gesture', 'meN41')}</g><g class="manC" opacity="0">${man({ eyes: 'closed', brows: 'normal', mouth: 'smile' }, 'fling', 'heart')}</g></g></g>`;
+  s += tap(g(`translate(${M.x},${M.y}) scale(${M.k})`, m), 216, 300);
+  // Boots, in each way he stands: bowing, presenting, whispering, and with
+  // his arms out (that last one is also how he stands when the lump lands)
+  const talk = { eyes: 'upRight', talk: true };
+  let b = `<g class="catA">${bootsUp('bow', talk)}</g><g class="catB" opacity="0">${bootsUp('presentN41', { eyes: 'bright', talk: true })}</g>`;
+  b += `<g class="catC" opacity="0" transform="rotate(-7) translate(-6,0)">${bootsUp('whisperN41', { eyes: 'bright', talk: true })}</g><g class="catD" opacity="0">${bootsUp('stand', { eyes: 'up', talk: true })}</g><g class="catE" opacity="0">${bootsUp('tadaN41', { eyes: 'up', talk: true })}</g>`;
+  s += tap(g(`translate(${B.x},${B.y}) scale(${B.k})`, ell(6, 2, 52, 6, 'rgba(60,40,20,.2)', 0, 'none') + `<g class="squashN41">${b}</g>`), 480, 540);
+  // the lump of mud, on its own, so that it can fall
+  const [lx, ly] = lumpAtN41(0);
+  return s + tap(g(`translate(${f(lx)},${f(ly)})`, lumpN41(54), { class: 'lumpN41' }), 216, 210);
+}
+// Where the lump sits while he is bowing by a (in degrees): on top of his
+// head, going round with it.
+function lumpAtN41(a) {
+  const M = MAN_N41, up = 128 * M.k, q = a * Math.PI / 180;
+  return [M.x + Math.sin(q) * up, M.y - 106 * M.k - Math.cos(q) * up];
+}
+function tapPrinceN41(c) {
+  const pg = c.pg, q = n => pg.querySelector('.' + n), B = BOOTS_N41;
+  const cat = ['catA', 'catB', 'catC', 'catD', 'catE'].map(q), man = ['manA', 'manB', 'manC'].map(q);
+  const only = (list, i) => list.forEach((el, j) => showN41(el, i === j));
+  const bend = q('bendN41'), hips = pg.querySelectorAll('.hipN41'), lump = q('lumpN41'), squash = q('squashN41');
+  const speak = (i, ms) => playMouth(cat[i].querySelectorAll('.catlow'), ms, catTalk, true);
+  // the lump on Boots: over his eyes, so that only his mouth shows
+  const onCat = [B.x + 2, B.y - 127 * B.k];
+  const A = 40, END = 8300;
+  const draw = t => {
+    if (t >= END) t = 0;
+    only(cat, t <= 0 ? 0 : t < 1250 ? 1 : t < 4700 ? 2 : t < 5750 ? 3 : t < 7500 ? 4 : 0);
+    only(man, t < 2150 ? 0 : t < 3750 ? 1 : t < 6000 ? 2 : 0);
+    showN41(q('kingA'), t < 6350 || t >= 8000);
+    showN41(q('kingB'), t >= 6350 && t < 8000);
+    // he bows, and straightens up again slowly
+    const a = A * (easeN41(t, 3750, 4350) - easeN41(t, 5150, 5900));
+    bend.setAttribute('transform', `rotate(${f(a)} 0 -106)`);
+    hips.forEach(el => showN41(el, a > 1));
+    // the lump: on his head, sliding off it, falling, on Boots, flying home
+    let x, y, r = a;
+    const slide = easeN41(t, 4300, 4560), fall = Math.max(0, Math.min(1, (t - 4500) / 220)), home = Math.max(0, Math.min(1, (t - 7500) / 480));
+    const [hx, hy] = lumpAtN41(a);
+    if (t < 4500) { x = hx + slide * 46; y = hy + slide * 34; r = a + slide * 16; }
+    else if (fall < 1) { const [sx, sy] = lumpAtN41(A); x = sx + 46 + (onCat[0] - sx - 46) * fall; y = sy + 34 + (onCat[1] - sy - 34) * fall * fall; r = (A + 16) * (1 - fall); }
+    else if (home > 0) { const [sx, sy] = lumpAtN41(0); x = onCat[0] + (sx - onCat[0]) * home; y = onCat[1] + (sy - onCat[1]) * home - Math.sin(home * Math.PI) * 130; r = -360 * home; }
+    else { x = onCat[0]; y = onCat[1]; r = 0; }
+    // Boots sinks a little as it lands, and shakes at the end
+    const hit = t > 4720 ? Math.exp(-(t - 4720) / 130) * Math.cos((t - 4720) / 55) : 0, shake = t > 7150 && t < 7500 ? Math.sin(t / 18) * 5 : 0;
+    squash.setAttribute('transform', `translate(${f(shake)},0) scale(${f(1 + hit * .1)},${f(1 - hit * .16)})`);
+    if (fall >= 1 && !home) y += hit * 46;
+    const flat = fall >= 1 && !home ? 1 - hit * .35 : 1;
+    lump.setAttribute('transform', `translate(${f(x + shake * 2)},${f(y)}) rotate(${f(r)}) scale(${f(2 - flat)},${f(flat)})`);
+  };
+  const mud = ['#8a6438', '#7a5632', '#5a3c22'];
+  playSceneN41(pg, c, END, draw, [
+    [100, () => { c.pop(560, 330, 'the PRINCE!', 50); speak(1, 800); }],
+    [1400, () => { c.pop(500, 420, 'that’s YOU!', 46); speak(2, 700); }],
+    [2250, () => c.pop(216, 186, 'Me?', 48)],
+    [3000, () => { c.pop(630, 470, 'YES, you!', 46); speak(2, 700); }],
+    [4720, () => { c.sparks(onCat[0], onCat[1], 14, mud, 120); c.pop(610, 480, 'plop.', 40); }],
+    [5850, () => { c.pop(650, 640, 'Ta-da.', 48); speak(4, 420); }],
+    [6450, () => c.pop(640, 130, 'Ho, ho, ho!', 54)],
+    [7500, () => c.sparks(onCat[0], onCat[1], 16, mud, 150)],
+    [7980, () => c.sparks(216, 250, 10, mud, 90)]
+  ], [700, 1700, 2600, 3300, 4400, 5000, 6900]);
+}
+
 // Three rat tails hanging out over the front of an open bag w wide (Part
 // Two's ratTails, with fewer tails), its rim at (0,0).
 function fewRatTails(w) {
@@ -19797,9 +19985,10 @@ function dv3Seal() {
 // water on the back of the carriage. When the page opens he is still
 // muddy for a moment; then a sparkling splash of clean water hides him,
 // and there he stands, tall, in a velvet cape and a fancy tunic. Boots
-// gives him a paw up, and the princess, shy at first, peeks out and
-// smiles. Tap him and the splash comes again; tap the princess and she
-// smiles; tap Boots and he winks.
+// holds up his plan from Part Two, every step ticked but the last, and the
+// princess, shy at first, peeks out and smiles. Tap him and the splash comes
+// again; tap the princess and she smiles; tap Boots and he looks the prince
+// up and down, his pencil over the crown: “nearly…”
 function washTub(x, gy) {
   let s = ell(x, gy, 120, 18, 'rgba(60,40,20,.2)', 0, 'none');
   s += pth(`M${x - 110} ${gy - 80} L${x - 92} ${gy} L${x + 92} ${gy} L${x + 110} ${gy - 80}Z`, '#b0844f', 2.4);
@@ -19869,7 +20058,7 @@ function p3Page35() {
   s += barrelRack(790, 930, 560) + waterBarrel(852, 560);
   s += g('translate(1080,668) scale(1.7)', royalCarriage({ king: false, princess: false, boots: '', doorOpen: true }));
   s += barrelStraps(812, 936, [470, 526]);
-  s += washTub(170, 724);
+  s += washTub(146, 724);
   // the princess, shy at first (hands folded, eyes down), then smiling
   const shy = g('rotate(-4)', person(PRINCESS, { face: { eyes: 'down', mouth: 'small' }, arms: { L: 'hold', R: 'hold' } }));
   const glad = person(PRINCESS, { face: { eyes: 'closed', mouth: 'grin' }, arms: { L: 'clap', R: 'clap' } });
@@ -19879,16 +20068,15 @@ function p3Page35() {
   // the young man: muddy, and then a prince
   const muddy = person(MUDMAN, { face: MUD_FACE, arms: { L: 'down', R: 'down' } });
   const prince = person(PRINCE, { face: { eyes: 'open', brows: 'normal', mouth: 'smile' }, arms: { L: 'hip', R: 'hip' } });
-  s += `<g data-tap="splash35" data-px="520" data-py="560">${g('translate(520,716) scale(1.12)', `<g class="muddy35">${muddy}</g><g class="dressed35">${prince}</g>`)}</g>`;
+  s += `<g data-tap="splash35" data-px="520" data-py="560">${g('translate(520,716) scale(1.12)', `<g class="muddy35">${muddy}</g><g class="dressed35"><g class="tallN42">${prince}</g></g>`)}</g>`;
   // the splash that hides the change (it only shows while it is thrown)
   s += `<g class="burst35">${g('translate(520,584)', waterBurst(150, 186))}</g>`;
   // Boots: first with a full pail of water from the barrel, which he
-  // flings over his friend; then, the pail empty on the grass, a paw up:
-  // well done!
+  // flings over his friend; then, the pail empty on the grass, he holds up
+  // his plan from Part Two beside the new prince: only the crown is left
   const pail = `<g class="tip35">${g('translate(50,-98)', bucket(true))}</g>`;
   const fling = bootsUp('lift', { eyes: 'bright', between: pail });
-  const cheer = bootsUp('cheer', { eyes: 'bright', altEyes: 'wink' }) + g('translate(64,-16) rotate(90) scale(.9)', bucket(false));
-  s += `<g data-tap="wink35" data-px="340" data-py="540">${g('translate(330,724) scale(1.3)', `<g class="boots35a">${fling}</g><g class="boots35b">${cheer}</g>`)}</g>`;
+  s += `<g data-tap="planN42" data-px="300" data-py="400"><g class="boots35a">${g('translate(330,724) scale(1.3)', fling)}</g><g class="boots35b">${bootsPlanN42()}</g></g>`;
   return s;
 }
 // The burst breaking up into drops.
@@ -19908,7 +20096,7 @@ function washNow(c) {
   c.later(() => { c.once(pg.querySelector('.burst35'), 'bursting', 1500); c.pop(520, 380, 'splish, splash!', 30); }, 150);
   c.later(() => pg.classList.remove('pre35'), 520);
   c.later(() => splash35(c, 520, 584), 980);
-  c.later(() => pg.classList.remove('pre35b'), 1100);
+  c.later(() => { pg.classList.remove('pre35b'); c.once(pg.querySelector('.rollN42'), 'unrollN42', 500); }, 1100);
 }
 function wash35(c) {
   if (reduceMotion.matches) { c.pg.classList.remove('pre35', 'pre35b', 'pre35p'); return; }
@@ -19920,7 +20108,7 @@ function wash35(c) {
 function tapSplash35(c) {
   const pg = c.pg;
   if (reduceMotion.matches) { c.pop(520, 380, 'splish, splash!', 30); return; }
-  if (pg._wash35 > Date.now()) return;
+  if (pg._wash35 > Date.now() || pg.busyN41) return;
   pg._wash35 = Date.now() + 3000;
   c.once(pg.querySelector('.burst35'), 'bursting', 1500);
   c.later(() => pg.classList.add('pre35', 'pre35b'), 330);
@@ -19934,6 +20122,94 @@ function tapSmile35(c) {
 function tapWink35(c) {
   c.once(c.el, 'winking', 1000);
   c.pop(350, 500, 'well done!', 26);
+}
+
+/* ---- page 42: Boots's plan, and the crown that is still to come ---- */
+
+// Boots's plan from Part Two (planAgain there): a strip of parchment between
+// two rollers, its middle at (0,0), about 400 wide. Gold, boots and bag, the
+// three gifts, and last of all the crown. Everything before the crown is
+// ticked. done: how many gifts it holds.
+function planN42(done) {
+  let s = g('translate(-200,-58)', parchment(400, 116, 12));
+  for (const x of [-204, 204]) s += rct(x - 8, -66, 16, 132, '#d9c39a', 2, SEPIA, { rx: 7 });
+  const tick = (x, y) => pth(`M${x} ${y} l7 8 l13 -19`, 'none', 5, '#3f7a35', { 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const gift = [
+    g('translate(0,11) scale(.13)', roastTurkey()),
+    g('translate(0,7) scale(.105)', fishPlatter({ still: true, lemon: true })),
+    g('translate(0,4)', ell(-1, 2, 12, 8, '#8b8580', 1.5) + circ(10, 0, 6, '#8b8580', 1.5) + circ(8, -6, 3.6, '#e9a9ae', 1.1) + circ(13, -1, 1.2, INK, 0, 'none') + pth('M-12 4 C-22 6 -20 -6 -26 -3', 'none', 2, '#e08f98'))
+  ];
+  const xs = [-152, -78, 40, 158];
+  s += circ(xs[0], 0, 32, '#f7edd3', 2, SEPIA) + g(`translate(${xs[0]},0)`, goldCoin(18)) + tick(xs[0] + 10, 24);
+  s += circ(xs[1], 0, 32, '#f7edd3', 2, SEPIA) + g(`translate(${xs[1]},0)`, g('translate(-10,17) scale(.36)', bootAlone(1)) + g('translate(12,-8) scale(.3)', sack(32, 66))) + tick(xs[1] + 10, 24);
+  s += rct(xs[2] - 74, -34, 148, 68, '#f7edd3', 2, SEPIA, { rx: 32 });
+  for (let i = 0; i < done; i++) {
+    const x = xs[2] + (i - 1) * 46;
+    s += g(`translate(${x},-2)`, gift[i]) + tick(x + 4, 24);
+  }
+  s += `<g class="crownN42">${circ(xs[3], 0, 32, '#f7edd3', 2, SEPIA) + g(`translate(${xs[3]},0)`, courtHat({ hat: 'crown' }, 0, 20, 21))}</g>`;
+  return s;
+}
+// Boots holding his plan up over his head in both paws. His tail is drawn
+// apart (tailN42), because he has his pencil in it.
+BOOTS_POSES.holdN42 = Object.assign({}, BOOTS_POSES.stand, {
+  arms: [[[-16, -98], [-36, -124], [-33, -164]], [[16, -98], [36, -124], [33, -164]]],
+  tail: 'M0 -50 L0 -49'
+});
+// His tail with the pencil held in its tip. up: 0 while he waits, 1 with the
+// pencil's point over the crown.
+function tailN42(up) {
+  const at = (a, b) => f(a + (b - a) * up), tx = 58 + 22 * up, ty = -112 - 66 * up, turn = 38 - 62 * up;
+  let s = catTail(`M14 -46 C${at(44, 74)} ${at(-40, -34)} ${at(70, 106)} ${at(-70, -92)} ${f(tx)} ${f(ty)}`);
+  s += g(`translate(${f(tx)},${f(ty)}) rotate(${f(turn)})`,
+    rct(-4, -20, 8, 42, '#b5452f', 1.8, INK, { rx: 1.5 }) + pth('M-4 -20 L0 -33 L4 -20Z', '#ecd2a0', 1.6) + pth('M-1.6 -28 L0 -33 L1.6 -28Z', INK, 1, INK) + rct(-4, 16, 8, 6, GOLD, 1.4));
+  // the tip of his tail, curled round it
+  return s + pth('M-7 5 C-3 11 6 9 8 2', 'none', 12, INK, { transform: `translate(${f(tx)},${f(ty)})` }) + pth('M-7 5 C-3 11 6 9 8 2', 'none', 8, CAT.dark, { transform: `translate(${f(tx)},${f(ty)})` });
+}
+// His eyes looking any way at all: drawn over an open-eyed head at (0,-127).
+function lookN42(dx, dy) {
+  let s = '';
+  for (const k of [-1, 1]) {
+    const x = k * 8.8, y = -128.8;
+    s += ell(x, y, 5.4, 4.9, CAT.eye, 1.2) + ell(x + dx * 2.6, y + dy * 2, 2, 2.9, INK, 0, 'none') + circ(x + dx * 2.6 + .9, y + dy * 2 - 1.2, .9, '#fff', 0, 'none');
+  }
+  return s;
+}
+const PLAN_N42 = { x: 262, y: 440, k: .82, bx: 312, by: 726, bk: 1.35 };
+// Boots with his plan, for after the wash. The empty pail lies behind him.
+function bootsPlanN42() {
+  const P = PLAN_N42, at = inner => g(`translate(${P.bx},${P.by}) scale(${P.bk})`, inner);
+  let s = at(g('translate(84,-16) rotate(90) scale(.84)', bucket(false)));
+  s += `<g class="rollN42">${g(`translate(${P.x},${P.y}) scale(${P.k})`, planN42(3))}</g>`;
+  s += at(`<g class="tailN42">${tailN42(0)}</g>`);
+  return s + at(bootsUp('holdN42', { eyes: 'bright' }).replace('<g class="chead">', '<g class="headN42">').replace(/(<g class="headN42">[\s\S]*?)(<\/g>)/, `$1<g class="eyesN42">${lookN42(.9, 0)}</g>$2`));
+}
+// Tap Boots, or his plan: he looks the prince up, and down, and up. Out comes
+// the pencil, over the crown… nearer… nearer… “nearly…” And he takes it away
+// again: no tick yet.
+function tapPlanN42(c) {
+  const pg = c.pg, q = n => pg.querySelector('.' + n);
+  if (pg.classList.contains('pre35b') || pg._wash35 > Date.now()) return;
+  const tail = q('tailN42'), head = q('headN42'), eyes = q('eyesN42'), crown = q('crownN42'), prince = q('tallN42'), END = 5200;
+  const draw = t => {
+    if (t >= END) t = 0;
+    // up and down the prince, then at the crown
+    const look = easeN41(t, 100, 400), down = easeN41(t, 700, 1150) - easeN41(t, 1450, 1850), plan = easeN41(t, 2100, 2400) - easeN41(t, 4300, 4700);
+    const dy = t < 2100 ? look * (-.8 + 1.8 * down) : -1.1 * plan;
+    eyes.innerHTML = lookN42(t > 4700 ? .9 : .9 - plan * .3, dy);
+    const no = t > 3700 && t < 4300 ? Math.sin((t - 3700) / 600 * Math.PI * 3) * 7 : 0;
+    head.setAttribute('transform', `rotate(${f(t < 2100 ? look * (1 - easeN41(t, 1850, 2100)) * (-7 + 16 * down) : no)} 0 -109)`);
+    // the pencil: up it goes, then nearer and nearer in little steps
+    const up = easeN41(t, 1950, 2500) * .84 + easeN41(t, 2650, 2800) * .06 + easeN41(t, 2950, 3100) * .06 - easeN41(t, 3750, 4400) * .96;
+    tail.innerHTML = tailN42(up + (t > 2500 && t < 3600 ? Math.sin(t / 60) * .006 : 0));
+    crown.setAttribute('transform', `translate(158,0) scale(${f(1 + .34 * (easeN41(t, 2300, 2600) - easeN41(t, 3750, 4100)))}) translate(-158,0)`);
+    // the prince stands as tall as he can while he is looked at
+    prince.setAttribute('transform', `scale(1,${f(1 + .035 * (easeN41(t, 500, 900) - easeN41(t, 3900, 4200)))})`);
+  };
+  playSceneN41(pg, c, END, draw, [
+    [500, () => c.pop(262, 366, 'hmm…', 36)],
+    [3500, () => c.pop(330, 364, 'nearly…', 46)]
+  ], [900, 3100, 3600]);
 }
 
 // An earthenware crock standing on (x, gy), w wide and h high; top: what
@@ -20076,6 +20352,76 @@ function tapLean36(c) {
 function tapBoots36(c) {
   c.once(c.el, 'react', 1900);
   c.pop(420, 560, 'tell him!', 26);
+}
+
+/* ---- page 43: the question, the answer, and the wrong way ---- */
+
+// The prince's arm held out and up, to the mountain; and his other hand
+// reaching down to take Boots by the shoulder.
+EXTRA_POSES.northN43 = ({ sx, sy, side, H }) => [[sx + side * H * .14, sy - H * .03], [sx + side * H * .28, sy - H * .12]];
+EXTRA_POSES.turnN43 = ({ sx, sy, side, H }) => [[sx + side * H * .09, sy + H * .15], [sx + side * H * .2, sy + H * .25]];
+// Boots pointing, very grandly, chest out and chin up.
+BOOTS_POSES.pointN43 = {
+  facing: 1, H: [0, -58], S: [0, -106], wh: 24, ws: 19, head: [6, -130, -12],
+  legs: [[[-4, -58], [-12, -33], [-18, -10]], [[4, -58], [14, -35], [18, -10]]],
+  arms: [[[8, -98], [-14, -84], [-8, -66]], [[6, -98], [34, -117], [61, -141]]],
+  tail: 'M-16 -50 C-42 -46 -58 -66 -54 -90 C-50 -104 -36 -102 -40 -92'
+};
+// Page 43: “‘And where were you headed, young Prince?’ asked the king.
+// ‘North, Your Majesty, to see who is cutting down all the trees on the
+// mountain.’” The king leans out of the carriage window, big and close; the
+// prince, clean and dressed, holds his arm out to the bare mountain far
+// away; and Boots points just as grandly the wrong way. Tap any of them: the
+// king asks, the prince answers, Boots points (“THAT way!”), everyone looks at
+// him, and the prince turns him round. “THAT way!” says Boots, exactly as
+// grandly. And then back he goes.
+const BOOTS_N43 = { x: 232, y: 780, k: 1.95 }, PRINCE_N43 = { x: 452, y: 778, k: 1.98 };
+function p3PageN43() {
+  const L = FARM_LOOK.autumn, B = BOOTS_N43, P = PRINCE_N43;
+  const tap = (inner, px, py) => `<g data-tap="northN43" data-px="${px}" data-py="${py}">${inner}</g>`;
+  let s = rct(0, 0, 1200, 800, 'url(#skyDay)', 0, 'none') + cloud(250, 96, 120) + cloud(520, 60, 80);
+  s += tap(northMountain(612, 470, 620, 400, CUTTING.later, { wash: true, track: true }), 612, 90);
+  s += pth('M-10 470 C300 456 800 476 1210 462 L1210 810 L-10 810Z', L.far, 2, L.farEdge) + pth('M-10 540 C300 530 800 546 1210 536 L1210 810 L-10 810Z', L.ground, 2.5, L.edge);
+  // the north road, going away from the carriage to the foot of the mountain
+  s += pth('M-10 620 C300 600 800 606 1210 596 L1210 706 C800 718 300 722 -10 730Z', '#d8c08c', 1.6, '#a8916a');
+  s += pth('M560 612 C640 580 672 556 648 524 C634 504 668 488 706 474 L718 476 C690 490 664 506 680 524 C716 566 700 594 690 611Z', '#d8c08c', 1.6, '#a8916a') + rct(566, 609, 122, 8, '#d8c08c', 0, 'none');
+  s += roadsideTree();
+  const curious = { eyes: 'open', look: -1, brows: 'puzzled', mouth: 'small' };
+  s += tap(coachKingN41(1158, 884, 4.3, 2.2, [['kingA', curious, 'beard'], ['kingB', Object.assign({}, curious, { mouth: 'say' }), 'beard'], ['kingC', { eyes: 'closed', brows: 'normal', mouth: 'grin' }, 'clap']]), 980, 170);
+  const prince = (face, l, r) => person(PRINCE, { face, arms: { L: l, R: r } });
+  s += ell(P.x, P.y, 104, 12, 'rgba(60,40,20,.2)', 0, 'none');
+  const man = `<g class="manA">${prince({ eyes: 'open', look: 1, mouth: 'smile' }, 'hip', 'northN43')}</g><g class="manB" opacity="0">${prince({ eyes: 'open', look: 1, brows: 'puzzled', mouth: 'small' }, 'hip', 'heart')}</g>` +
+    `<g class="manC" opacity="0">${prince({ eyes: 'open', look: -1, lookDown: true, brows: 'puzzled', mouth: 'flat' }, 'hip', 'northN43')}</g><g class="manD" opacity="0">${prince({ eyes: 'open', look: -1, lookDown: true, mouth: 'smile' }, 'turnN43', 'down')}</g>`;
+  const boots = `<g class="turnN43" transform="scale(-1,1)">${bootsUp('pointN43', { eyes: 'closed', talk: true })}</g>`;
+  s += tap(`<g class="walkN43">${g(`translate(${P.x},${P.y}) scale(${P.k})`, man)}</g>`, 452, 320);
+  s += ell(B.x, B.y, 66, 9, 'rgba(60,40,20,.2)', 0, 'none') + tap(g(`translate(${B.x},${B.y}) scale(${B.k})`, boots), 200, 500);
+  return s;
+}
+function tapNorthN43(c) {
+  const pg = c.pg, q = n => pg.querySelector('.' + n), END = 7000;
+  const man = ['manA', 'manB', 'manC', 'manD'].map(q), king = ['kingA', 'kingB', 'kingC'].map(q);
+  const only = (list, i) => list.forEach((el, j) => showN41(el, i === j));
+  const turn = q('turnN43'), walk = q('walkN43');
+  const speak = ms => playMouth(turn.querySelectorAll('.catlow'), ms, catTalk, true);
+  const draw = t => {
+    if (t >= END) t = 0;
+    only(king, t > 100 && t < 1200 ? (Math.floor(t / 170) % 2 ? 0 : 1) : t > 4900 && t < 6900 ? 2 : 0);
+    only(man, t <= 0 ? 0 : t < 1300 ? 1 : t < 2750 ? 0 : t < 3350 ? 2 : t < 4500 ? 3 : 0);
+    walk.setAttribute('transform', `translate(${f(-74 * (easeN41(t, 3250, 3600) - easeN41(t, 4450, 4850)))},0)`);
+    // round he goes, as flat as a playing card; and at the end, by himself,
+    // all the way back
+    const half = easeN41(t, 3750, 4100) + easeN41(t, 6050, 6500);
+    const hop = Math.sin(Math.PI * easeN41(t, 2050, 2350)) + Math.sin(Math.PI * easeN41(t, 4250, 4550)) + .6 * Math.sin(Math.PI * easeN41(t, 6050, 6500));
+    turn.setAttribute('transform', `translate(0,${f(-12 * hop)}) scale(${f(-Math.cos(half * Math.PI))},1)`);
+  };
+  playSceneN41(pg, c, END, draw, [
+    [120, () => c.pop(440, 190, 'Where to, young Prince?', 46)],
+    [1350, () => c.pop(600, 300, 'North!', 56)],
+    [2100, () => { c.pop(170, 430, 'THAT way!', 46); speak(700); }],
+    [4300, () => { c.pop(236, 440, 'THAT way!', 46); speak(700); }],
+    [5000, () => c.pop(560, 130, 'Ho, ho!', 52)],
+    [6150, () => { c.pop(170, 440, 'or that way?', 42); speak(600); }]
+  ], [700, 1800, 2500, 4400, 5200]);
 }
 
 // Page 41's second picture: the king's road and the young man's road, the
@@ -20338,6 +20684,147 @@ function dv3SpyglassView() {
   return s;
 }
 
+/* ---- page 43's second picture: what the spyglass saw ---- */
+
+let VIEWS_N43 = 0;
+const SEE_N43 = { R: 118, gap: 340 };
+// The stranger's hat on its own, as he is always drawn (see sellerHead), its
+// brim at (0,0), r a third of its width; with the back of his dark head.
+function hatN43(r) {
+  let s = pth(`M${f(-r * .78)} 0 C${f(-r * .84)} ${f(r * .7)} ${f(-r * .5)} ${f(r * 1.3)} 0 ${f(r * 1.3)} C${f(r * .5)} ${f(r * 1.3)} ${f(r * .84)} ${f(r * .7)} ${f(r * .78)} 0Z`, '#1f1a1c', 2);
+  const hat = ell(0, 0, r * 1.5, r * .3, '#2a2430', 2.2) +
+    pth(`M${f(-r * .8)} 0 C${f(-r * .86)} ${f(-r * .9)} ${f(-r * .5)} ${f(-r * 1.06)} 0 ${f(-r * 1.02)} C${f(r * .5)} ${f(-r * 1.06)} ${f(r * .86)} ${f(-r * .9)} ${f(r * .8)} 0 Q0 ${f(r * .14)} ${f(-r * .8)} 0Z`, '#2a2430', 2.2) +
+    pth(`M${f(-r * .8)} ${f(-r * .04)} Q0 ${f(r * .1)} ${f(r * .8)} ${f(-r * .04)} L${f(r * .78)} ${f(-r * .26)} Q0 ${f(-r * .12)} ${f(-r * .78)} ${f(-r * .26)}Z`, '#8e2430', 1.4) +
+    pth(`M${f(r * .5)} ${f(-r * .2)} C${f(r * .9)} ${f(-r * .5)} ${f(r * 1.3)} ${f(-r * .7)} ${f(r * 1.6)} ${f(-r * .62)} C${f(r * 1.3)} ${f(-r * .5)} ${f(r * .9)} ${f(-r * .26)} ${f(r * .5)} ${f(-r * .12)}Z`, '#d8402e', 1.6);
+  return s + g('rotate(-9)', hat);
+}
+// One very big ear, standing up: its foot at (0,0), about 130 tall, with a
+// notch in its edge and a tuft inside.
+function earN43() {
+  let s = pth('M-30 46 C-66 -4 -66 -84 -14 -122 C-2 -131 9 -124 8 -112 C7 -102 10 -96 18 -97 C25 -98 31 -96 35 -86 C56 -40 52 10 34 46Z', '#8a90aa', 3, '#3c425e');
+  s += pth('M-16 42 C-42 0 -42 -62 -8 -94 C-4 -76 8 -70 18 -68 C32 -36 30 8 18 42Z', '#737a98', 2, '#4c5372') + pth('M-6 42 C-26 6 -26 -38 -6 -66 C12 -44 18 2 10 42Z', '#b895a4', 0, 'none');
+  return s + pth('M-4 22 C-12 4 -18 -10 -28 -18 M2 20 C0 0 -4 -18 -12 -34 M8 22 C10 4 10 -12 6 -28', 'none', 3.4, '#3c425e');
+}
+// The four things to see, side by side in one long strip, so that the
+// spyglass can swing along from one to the next: each one's middle is at
+// (i * gap, 0), and R is the radius of the round view.
+function stripN43() {
+  const R = SEE_N43.R, G = SEE_N43.gap, r = rng(4343), x0 = -R - 20, x1 = G * 3 + R + 20;
+  let s = rct(x0, -R - 10, x1 - x0, R * 2 + 20, '#b9d6ea', 0, 'none');
+  // far hills, and the few firs that are left
+  s += pth(`M${x0} ${R} L${x0} -50 C60 -96 170 -40 300 -74 C430 -104 540 -44 660 -70 C760 -92 850 -50 ${G * 3 - 130} -40 C${G * 3 - 90} -36 ${G * 3 - 50} -14 ${G * 3 - 10} 40 L${G * 3 - 10} ${R}Z`, '#a3a3c0', 2, '#6a6a90');
+  for (const [x, y, h] of [[-96, -40, 50], [-70, -36, 62], [66, -44, 56], [196, -36, 58], [232, -40, 70], [396, -44, 54], [520, -36, 66], [554, -38, 50], [716, -40, 60]]) s += fir(x, y, h);
+  // the bare ground
+  s += pth(`M${x0} ${R + 10} L${x0} -34 C60 -60 180 -22 300 -40 C420 -56 560 -24 720 -44 C${G * 3 - 240} -40 ${G * 3 - 130} -16 ${G * 3 - 60} 50 L${G * 3 - 60} ${R + 10}Z`, '#d2ab6e', 2.4, '#8a6a3c');
+  // 1: nothing but stumps, and one axe left in one of them
+  for (const [x, y, w] of [[-88, -8, 12], [-30, -14, 11], [22, -12, 11], [84, -8, 12], [-62, 32, 18], [6, 26, 17], [66, 36, 18], [-100, 74, 23], [-22, 84, 26], [80, 92, 27]]) s += stump(x, y, w);
+  s += g('translate(-8,50) rotate(-52)', rct(-3.5, -66, 7, 74, '#b08758', 1.8) + pth('M5 -9 L5 5 L-10 9 Q-22 16 -28 14 Q-34 -2 -28 -18 Q-22 -18 -10 -13Z', '#b9c2c8', 1.8) + ln(-27, -12, -27, 9, '#f2f5f7', 2.4));
+  // 2: the woodcutters' tents, and their fire
+  for (const [x, y, k, col] of [[G - 58, 14, .8, '#d8c79c'], [G + 62, 10, .76, '#cdb98a'], [G - 2, 62, 1.24, '#eadbb4']]) {
+    s += g(`translate(${x},${y}) scale(${k})`, pth('M-56 0 L0 -78 L56 0Z', col, 2.4, '#5a4a30') + pth('M-16 0 L0 -66 L16 0Z', '#5a4a3a', 2, '#5a4a30') + pth('M0 -66 L-26 0 L-14 0Z', col, 1.8, '#5a4a30') + ln(-6, -86, 2, -76, '#5a4a30', 3) + ln(6, -86, -2, -76, '#5a4a30', 3) + ln(-56, 0, -70, 6, '#5a4a30', 2) + ln(56, 0, 70, 6, '#5a4a30', 2));
+  }
+  s += ln(G + 40, 102, G + 76, 94, '#6b4526', 8) + ln(G + 42, 92, G + 78, 102, '#6b4526', 8) + dv3Flame(G + 58, 96, 44);
+  // 3: somebody in a hat, walking along behind a long heap of logs
+  const H = G * 2;
+  s += `<g class="hatN43" transform="translate(${H - 172},-22)">${hatN43(30)}</g>`;
+  for (const [n, y, dx] of [[6, 20, 30], [7, 62, 0], [8, 104, -30]]) for (let i = 0; i < n; i++) s += circ(H - 120 + dx * .8 + i * 45, y, 23, '#e3c08a', 2.4, '#6b4526') + circ(H - 120 + dx * .8 + i * 45, y, 14, 'none', 1.4, '#a87a42') + circ(H - 120 + dx * .8 + i * 45, y, 6, 'none', 1.4, '#a87a42');
+  // 4: the end of it all: a quiet hill, and behind it…
+  const E = G * 3;
+  s += `<g class="earN43" transform="translate(${E + 8},150)">${earN43()}</g>`;
+  s += pth(`M${E - 170} ${R + 10} L${E - 170} 30 C${E - 90} -10 ${E - 20} 4 ${E + 30} 18 C${E + 90} 34 ${E + 130} 30 ${E + 170} 24 L${E + 170} ${R + 10}Z`, '#9db06a', 2.6, '#5f7a3c');
+  for (const [x, y, w] of [[-84, 46, 14], [-34, 84, 19], [54, 66, 16], [20, 112, 21]]) s += stump(E + x, y, w);
+  return s;
+}
+// The little spyglass seen from the side, lying along y = 0, its big end at
+// x = 250. out: how far the thin tube is pulled out of the thick one.
+function tubeN43(out) {
+  const x = 84 - out;
+  let s = rct(x, -13, 84 + 10 - x, 26, '#e2c069', 2.2, INK, { rx: 2 }) + rct(x, 4, 94 - x, 8, 'rgba(110,70,10,.28)', 0, 'none');
+  s += rct(x - 12, -17, 14, 34, '#7a4a2a', 2.2, INK, { rx: 3 });
+  s += rct(84, -21, 140, 42, '#c9963a', 2.4, INK, { rx: 3 }) + rct(84, 7, 140, 12, 'rgba(90,50,0,.28)', 0, 'none') + rct(84, -24, 12, 48, '#9a7024', 2.2, INK, { rx: 2 }) + rct(140, -21, 46, 42, '#7a4a2a', 2, INK);
+  s += pth('M222 -22 L240 -28 L240 28 L222 22Z', '#c9963a', 2.4) + rct(238, -31, 12, 62, '#9a7024', 2.2, INK, { rx: 3 });
+  // the eye, looking in at the thin end
+  const e = x - 46;
+  return s + pth(`M${f(e - 24)} 0 Q${f(e)} -24 ${f(e + 24)} 0 Q${f(e)} 24 ${f(e - 24)} 0Z`, '#fbf6ea', 2.2, SEPIA) + circ(e + 8, 0, 9.5, '#5f8fcf', 1.6, SEPIA) + circ(e + 11, 0, 4.4, INK, 0, 'none') + pth(`M${f(e - 26)} -16 Q${f(e)} -38 ${f(e + 26)} -16`, 'none', 2.8, '#8a5a30');
+}
+// How far the thin tube is out when the view is half clear, and sharp. (Too
+// far in or too far out, and it is all a blur.)
+const OUT_N43 = { half: 34, sharp: 58, far: 84, near: 10 };
+// Page 43's second picture: a spyglass must be focused. Slide the thin tube
+// in and out until the picture is sharp. Before any tap the view is half
+// clear: stumps. Each tap makes it sharp, or swings along to the next thing
+// and makes that sharp: stumps, tents, a hat going by behind the logs, and at
+// the very edge a great big ear, just going down behind a hill. Then it is
+// all a blur again.
+function dv3SpyglassSawN43() {
+  const R = SEE_N43.R, n = ++VIEWS_N43, cx = 300, cy = 214;
+  let s = vigSheet('What the Spyglass Saw', 437, 32);
+  s += `<filter id="blurN43_${n}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.6"/></filter><clipPath id="seeN43_${n}"><circle r="${R}"/></clipPath>`;
+  let v = circ(0, 0, R + 8, '#2a2320', 0, 'none') + `<g clip-path="url(#seeN43_${n})"><g class="softN43" filter="url(#blurN43_${n})"><g class="stripN43">${stripN43()}</g></g></g>`;
+  v += circ(0, 0, R + 7, 'none', 14, '#3a3330') + circ(0, 0, R + 14, 'none', 4, GOLD) + circ(0, 0, R, 'none', 2, INK);
+  v = g(`translate(${cx},${cy})`, v) + g('translate(190,390)', `<g class="tubeN43">${tubeN43(OUT_N43.half)}</g>`);
+  // slide it: an arrow each way, under the thin tube
+  v += arrow(232, 436, 192, 436, 3) + arrow(226, 436, 268, 436, 3) + note(280, 443, 'slide it in and out', 24);
+  s += `<g data-tap="spyN43" data-px="300" data-py="218">${v}${rct(60, 84, 480, 352, 'transparent', 0, 'none')}</g>`;
+  return s + note(300, 474, 'Only one place makes the picture sharp.', 24, 'middle');
+}
+function tapSpyN43(c) {
+  const el = c.el, q = n => el.querySelector('.' + n), G = SEE_N43.gap, O = OUT_N43;
+  if (el.busyN41) return;
+  const blur = el.querySelector('.softN43'), dev = document.getElementById(blur.getAttribute('filter').slice(5, -1)).firstElementChild;
+  const strip = q('stripN43'), tube = q('tubeN43'), hat = q('hatN43'), ear = q('earN43');
+  const at = el.seenN43 || 0, next = (at + 1) % 5;     // 0 half clear; 1 stumps; 2 tents; 3 the hat; 4 the ear
+  const place = (x, soft, out) => {
+    strip.setAttribute('transform', `translate(${f(-x)},0)`);
+    dev.setAttribute('stdDeviation', f(Math.max(0, soft)));
+    tube.innerHTML = tubeN43(out);
+  };
+  const from = Math.max(0, at - 1) * G, to = (next - 1) * G;
+  // sharpen: the tube goes too far, comes back, and stops just right
+  const focus = (t, a) => {
+    const over = easeN41(t, a, a + 350), back = easeN41(t, a + 400, a + 800), start = next === 1 ? O.half : O.near;
+    const out = start + (O.far - start) * over - (O.far - O.sharp) * back;
+    return [out, Math.abs(out - O.sharp) * .11];
+  };
+  const begin = next === 1 ? 100 : 650, sharpAt = begin + 820;
+  const words = ['', 'stumps…', 'tents…', 'that hat!', 'an ear?!'];
+  const END = next === 3 ? sharpAt + 1400 : next === 4 ? sharpAt + 3200 : sharpAt + 200;
+  const draw = t => {
+    if (next > 1 && t < begin) {
+      // all a blur while the spyglass swings along
+      const k = easeN41(t, 0, begin);
+      place(from + (to - from) * k, 7 * Math.sin(Math.min(1, k * 1.2) * Math.PI / 2), O.sharp + (O.near - O.sharp) * k);
+    } else {
+      const [out, soft] = focus(t, begin);
+      place(to, soft, out);
+    }
+    if (next === 3) {
+      // he goes along behind the logs, stops, and goes on, to the last log
+      const k = t - sharpAt + 300, go = easeN41(k, 0, 900) * 168 + easeN41(k, 1150, 1650) * 58;
+      hat.setAttribute('transform', `translate(${f(G * 2 - 172 + go)},${f(-22 - Math.abs(Math.sin(go / 15)) * 5)})`);
+    }
+    if (next === 4) {
+      const k = t - sharpAt, down = easeN41(k, 1100, 2300), up = easeN41(t, 0, begin);
+      const twitch = k > 300 && k < 900 ? Math.sin((k - 300) / 600 * Math.PI * 4) * 9 : 0;
+      ear.setAttribute('transform', `translate(${G * 3 + 8},${f(150 - 128 * up + 128 * down)}) rotate(${f(10 + twitch)})`);
+      // and then it is all a blur again, back where we began
+      if (k > 2350) {
+        const m = easeN41(k, 2350, 2750), b = easeN41(k, 2750, 3150);
+        place(k < 2750 ? to : 0, k < 2750 ? 8 * m : 8 - 5.4 * b, O.sharp + (O.near - O.sharp) * m + (O.half - O.near) * b);
+      }
+    }
+    if (t >= END && next === 4) {
+      place(0, 2.6, O.half);
+      hat.setAttribute('transform', `translate(${G * 2 - 172},-22)`);
+      ear.setAttribute('transform', `translate(${G * 3 + 8},150)`);
+    }
+  };
+  el.seenN43 = next === 4 ? 0 : next;
+  playSceneN41(el, c, END, draw, [
+    [sharpAt - 150, () => c.pop(next === 1 ? 92 : 88, 240, words[next], 32)]
+  ], next === 3 ? [sharpAt + 1000] : next === 4 ? [sharpAt + 200] : [sharpAt + 100]);
+}
+
 /* ---------- page 43 ---------- */
 
 // Page 43: “Why, so am I,” said the king. “Come, ride with us!” At the
@@ -20592,6 +21079,156 @@ function tapCamp(c) {
 function tapBootsE(c) {
   c.once(c.el, 'bounding', 1300);
   c.pop(784, 470, 'hurry up!', 26);
+}
+
+/* ---- the end, closer: somebody is asleep behind the mountain ---- */
+
+const BIG_N49 = { fill: '#2a3158', edge: '#12162f', rim: '#7c85b8' };
+const WHERE_N49 = { x: 440, y: 520, down: 450, hill: 404 };
+// Somebody enormous, sitting up with his back to us: nothing but a dark
+// shape, with two big ears. His seat is at (0,0). The arms are drawn apart.
+function bigBodyN49() {
+  const C = BIG_N49;
+  let s = pth('M-200 40 C-216 -90 -190 -214 -128 -262 C-84 -292 84 -292 128 -262 C190 -214 216 -90 200 40Z', C.fill, 4, C.edge);
+  return s + pth('M-184 -40 C-188 -130 -166 -206 -116 -244', 'none', 5, C.rim, { opacity: .55 });
+}
+function bigHeadN49() {
+  const C = BIG_N49;
+  let s = '';
+  for (const k of [-1, 1]) s += `<g class="ear${k < 0 ? 'L' : 'R'}N49">${pth(`M${k * 58} -22 C${k * 92} -62 ${k * 138} -58 ${k * 156} -20 L${k * 134} -14 L${k * 142} 6 C${k * 118} 24 ${k * 84} 20 ${k * 60} 14Z`, C.fill, 4, C.edge)}</g>`;
+  s += pth('M-38 -84 C-62 -76 -68 -44 -76 -14 C-96 8 -96 46 -72 64 C-46 80 46 80 72 64 C96 46 96 8 76 -14 C68 -44 62 -76 38 -84 C16 -93 -16 -93 -38 -84Z', C.fill, 4, C.edge);
+  // three hairs, standing up as they do when anybody has just woken
+  s += pth('M-10 -88 C-14 -102 -22 -108 -30 -108 M0 -90 C0 -106 2 -112 6 -118 M10 -88 C14 -100 22 -104 30 -102', 'none', 5, C.edge);
+  return s + pth('M-60 -18 C-58 -46 -50 -66 -34 -74', 'none', 5, C.rim, { opacity: .55 });
+}
+// One of his arms: from the shoulder, by the elbow, to a great round fist.
+function bigArmN49(side, elbow, hand) {
+  const C = BIG_N49, d = `M${side * 138} -214 L${f(elbow[0])} ${f(elbow[1])} L${f(hand[0])} ${f(hand[1])}`;
+  // the fist, its knuckles pointing on from the forearm
+  const a = Math.atan2(hand[1] - elbow[1], hand[0] - elbow[0]);
+  let fist = '';
+  for (const q of [-.85, -.28, .28, .85]) fist += circ(hand[0] + Math.cos(a + q) * 33, hand[1] + Math.sin(a + q) * 33, 13, C.fill, 4, C.edge);
+  return pth(d, 'none', 66, C.edge) + fist + circ(hand[0], hand[1], 35, C.fill, 4, C.edge) + pth(d, 'none', 58, C.fill);
+}
+// The carriage at the foot of the picture: as it always is, and with
+// everybody's eyes wide open.
+function coachN49(wide) {
+  const f1 = wide ? { eyes: 'wide', brows: 'shock', mouth: 'O' } : { eyes: 'open', mouth: 'smile' };
+  let s = royalTeam({ coachman: wide ? f1 : undefined });
+  const id = 'cw' + (++CW_USES), x = -56, y = -156, w = 42, h = 40;
+  s += `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/></clipPath>` + rct(x, y, w, h, '#ffe3a0', 0, 'none', { rx: 4 }) +
+    `<g clip-path="url(#${id})">${head(PRINCESS, x + w * .29, y + h * .64, 9.4, f1)}${head(BOY_OLDER, x + w * .75, y + h * .62, 9.4, f1)}</g>` + rct(x, y, w, h, 'none', 2, INK, { rx: 4 });
+  s += rct(14, y, w, h, '#ffe3a0', 0, 'none', { rx: 4 }) + windowFace(KING, 14, y, w, h, f1, 11.5);
+  for (const px of [-58, 58]) s += ln(px, -184, px, -252, INK, 2.6) + `<g class="flagN49">${pth(`M${px} -252 L${px + 34} -243 L${px} -232Z`, '#9e2b2f', 1.4, INK)}</g>`;
+  return s;
+}
+const FIRES_N49 = [[812, 524, 30], [894, 514, 24], [968, 528, 34]];
+// The end: dusk on the north road, the sky still glowing behind the bare
+// mountain. In front, the golden carriage, its lamps and windows lit; far up
+// the road, Boots; at the foot of the mountain, the woodcutters' tents and
+// fires. And behind the mountain a round, dark hill, which, if you look long
+// enough, is breathing. Tap the mountain and somebody huge sits up behind it,
+// stretches, and yawns: the cloud is sucked in and blown out again, the fires
+// lean over, the lamps and flags flicker, he scratches an ear, and lies down
+// again. In the carriage everyone's eyes are wide. “…thunder?”
+function p3EndN49() {
+  const r = rng(4949), W = WHERE_N49, C = BIG_N49;
+  let s = `<linearGradient id="duskN49" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#32498f"/><stop offset=".2" stop-color="#6679ba"/><stop offset=".42" stop-color="#bda2c8"/><stop offset=".64" stop-color="#fbc294"/><stop offset="1" stop-color="#fbc294"/></linearGradient>`;
+  s += rct(0, 0, 1200, 800, 'url(#duskN49)', 0, 'none');
+  for (let i = 0; i < 30; i++) s += star4(14 + r() * 1170, 14 + r() * 150, 3 + r() * 4, '#ffe9ae', i % 4 === 0 ? { class: 'twinkle', style: `animation-delay:${f(r() * 2.4)}s` } : {});
+  s += pth('M1040 60 A48 48 0 1 0 1096 134 A39 39 0 1 1 1040 60Z', GOLD, 2);
+  // the cloud, somebody, and the mountain that hides him
+  let cl = '';
+  const puffs = [[-50, 6, 24], [-22, -12, 30], [14, -16, 34], [46, 2, 26]];
+  for (const [x, y, q] of puffs) cl += circ(x, y, q + 2.4, '#6a6796', 0, 'none');
+  cl += rct(-60, 2, 120, 28, '#6a6796', 0, 'none', { rx: 14 });
+  for (const [x, y, q] of puffs) cl += circ(x, y, q, '#e8d3e4', 0, 'none');
+  cl += rct(-57, 4, 114, 23, '#e8d3e4', 0, 'none', { rx: 11 });
+  let m = rct(0, 0, 1200, 520, 'transparent', 0, 'none') + `<g class="cloudN49" transform="translate(150,196)">${cl}</g>`;
+  m += `<g class="hillN49" transform="translate(${W.hill},520)"><g class="breathN49">${pth('M-216 10 C-206 -116 -106 -200 10 -200 C120 -200 200 -106 216 10Z', C.fill, 4, C.edge) + pth('M-184 -50 C-164 -120 -106 -168 -34 -180', 'none', 5, C.rim, { opacity: .5 })}</g></g>`;
+  let big = `<g class="armLN49">${bigArmN49(-1, [-190, -120], [-160, -40])}</g><g class="armRN49">${bigArmN49(1, [190, -120], [160, -40])}</g>` + bigBodyN49();
+  big += g('translate(0,-322)', `<g class="bheadN49">${bigHeadN49()}</g>`);
+  m += `<g class="bigN49" transform="translate(${W.x},${W.y + W.down})">${big}</g>`;
+  m += northMountain(800, 524, 880, 396, CUTTING.later, { night: true, wash: true, track: true });
+  s += `<g data-tap="yawnN49" data-px="700" data-py="170" data-hint="no">${m}</g>`;
+  // (this one only shows where to tap)
+  s += `<g data-tap="yawnN49">${rct(380, 190, 250, 210, 'transparent', 0, 'none')}</g>`;
+  // the land in front, and the road going north
+  s += pth('M-10 512 C200 498 560 530 760 520 C960 510 1100 520 1210 508 L1210 810 L-10 810Z', '#54704c', 2.4, '#2f4a34');
+  s += pth('M-10 700 C240 690 520 696 720 668 C850 648 930 620 936 590 C940 570 900 560 870 540 L892 538 C940 556 1000 568 1000 596 C998 650 900 700 760 732 C540 776 240 780 -10 786Z', '#b8a47e', 1.8, '#7a6a4a');
+  // the woodcutters' camp: tents, and fires that lean when the wind blows
+  let camp = rct(760, 456, 260, 86, 'transparent', 0, 'none');
+  for (const [x, y, k] of [[776, 516, 1.5], [854, 512, 1.3], [932, 512, 1.5], [1004, 518, 1.2]]) camp += pth(`M${f(x - 20 * k)} ${y} L${x} ${f(y - 30 * k)} L${f(x + 20 * k)} ${y}Z`, '#d9c9a0', 1.8, '#4a3c28') + pth(`M${f(x - 5 * k)} ${y} L${x} ${f(y - 24 * k)} L${f(x + 5 * k)} ${y}Z`, '#6a5a44', 1.2, '#4a3c28');
+  for (const [x, y, h] of FIRES_N49) camp += `<g class="campfire">${circ(x, y - 10, 46, 'url(#glowWarm)', 0, 'none')}</g>` + ln(x - 12, y + 2, x + 12, y - 3, '#4a2e18', 5) + ln(x - 12, y - 3, x + 12, y + 2, '#4a2e18', 5) + g(`translate(${x},${y})`, `<g class="fireN49">${dv3Flame(0, 0, h)}</g>`);
+  s += `<g data-tap="campN49" data-px="890" data-py="470">${camp}</g>`;
+  // Boots, far ahead up the road
+  s += `<g data-tap="bootsN49" data-px="936" data-py="560">${ell(930, 604, 84, 42, 'transparent', 0, 'none')}<g class="boundE">${g('translate(930,636) scale(.44)', bootsDash())}</g></g>`;
+  // the carriage, and everyone in it
+  s += ell(380, 754, 380, 12, 'rgba(20,20,40,.28)', 0, 'none');
+  s += `<g data-tap="coachN49" data-px="330" data-py="520">${g('translate(226,752) scale(1.5)', `<g class="calmN49">${coachN49(false)}</g><g class="wideN49" opacity="0">${coachN49(true)}</g>`)}</g>`;
+  s += rct(0, 0, 1200, 800, 'rgba(36,30,90,.16)', 0, 'none', { 'pointer-events': 'none' });
+  // nearest, the grass, and the signpost
+  s += pth('M-10 778 C300 764 700 776 1210 752 L1210 810 L-10 810Z', '#3f5a34', 2, '#2a4028');
+  s += timber(1092, 610, 15, 176, '#6b4a2e') + pth('M1020 634 L1152 634 L1180 659 L1152 684 L1020 684Z', '#c9a46a', 2.2) + note(1094, 669, 'North', 30, 'middle');
+  return s + meadow(4950, 0, 1200, 764, 800, 30, '#2f4a28', ['#c9a43a', '#b9722b']);
+}
+// Three places his arms can be: down, stretched right up, and up at his ear.
+const ARMS_N49 = { down: [[190, -120], [160, -40]], up: [[222, -330], [150, -436]], ear: [[236, -268], [150, -344]] };
+function tapYawnN49(c) {
+  const pg = c.pg, q = n => pg.querySelector('.' + n), W = WHERE_N49, END = 7600;
+  const big = q('bigN49'), head = q('bheadN49'), armL = q('armLN49'), armR = q('armRN49'), earL = q('earLN49'), earR = q('earRN49');
+  const hill = q('hillN49'), cloud = q('cloudN49'), fires = pg.querySelectorAll('.fireN49'), lamps = pg.querySelectorAll('.calmN49 .lampglow, .wideN49 .lampglow'), flags = pg.querySelectorAll('.flagN49');
+  const mix = (a, b, k) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * k, p[1] + (b[i][1] - p[1]) * k]);
+  const draw = t => {
+    if (t >= END) t = 0;
+    const sit = easeN41(t, 100, 1100) - easeN41(t, 5000, 5900);
+    big.setAttribute('transform', `translate(${W.x},${f(W.y + W.down * (1 - sit))})`);
+    // the hill he makes when he lies down; afterwards it goes up and down
+    const puff = t > 5900 ? Math.sin((t - 5900) / 850 * Math.PI) * .13 : 0;
+    hill.setAttribute('transform', `translate(${W.hill},520) scale(1,${f(1 - .8 * (easeN41(t, 150, 900) - easeN41(t, 5250, 5900)) + puff)})`);
+    // arms up, and down; then one hand up to scratch an ear
+    const up = easeN41(t, 1000, 1700) - easeN41(t, 3550, 4050), scratch = easeN41(t, 3700, 4100) - easeN41(t, 4850, 5150);
+    const rub = scratch > .9 ? Math.sin(t / 32) * 11 : 0;
+    let R = mix(ARMS_N49.down, ARMS_N49.up, up);
+    R = mix(R, ARMS_N49.ear, scratch);
+    const L = mix(ARMS_N49.down, ARMS_N49.up, up), wob = up > .9 ? Math.sin(t / 90) * 3 : 0;
+    armR.innerHTML = bigArmN49(1, [R[0][0] + wob, R[0][1]], [R[1][0] + wob + rub * .5, R[1][1] + rub]);
+    armL.innerHTML = bigArmN49(-1, [-L[0][0] + wob, L[0][1]], [-L[1][0] + wob, L[1][1]]);
+    // he breathes in (1400 to 2400) and out (2400 to 3600)
+    const inn = easeN41(t, 1300, 1900) - easeN41(t, 2350, 2500), out = easeN41(t, 2400, 2550) - easeN41(t, 3250, 3700);
+    head.setAttribute('transform', `translate(0,${f(-16 * inn - 6 * out)}) rotate(${f(scratch * 9)}) scale(${f(1 + .05 * inn)},${f(1 + .1 * inn + .04 * out)})`);
+    earL.setAttribute('transform', `rotate(${f(-20 * inn + 16 * out)} -62 0)`);
+    earR.setAttribute('transform', `rotate(${f(20 * inn - 16 * out + rub * .9)} 62 0)`);
+    // the cloud: in it goes, and out again, a bit squashed
+    const gone = easeN41(t, 1700, 2380) - easeN41(t, 2420, 3000), far = Math.sin(Math.PI * easeN41(t, 2700, 4300));
+    cloud.setAttribute('transform', `translate(${f(150 + 290 * gone - 46 * far)},${f(196 + 10 * gone)}) scale(${f(1 - .92 * gone + .24 * far)},${f(1 - .92 * gone - .1 * far)})`);
+    const shake = Math.sin(t / 38) * 5;
+    fires.forEach((el, i) => el.setAttribute('transform', t <= 0 ? '' : `skewX(${f(34 * inn - 58 * out + shake * (out + inn) + Math.sin(t / 90 + i) * 4)}) scale(1,${f(1 - .35 * out)})`));
+    lamps.forEach(el => el.setAttribute('opacity', out > .1 ? (Math.floor(t / 90) % 2 ? .15 : 1) : 1));
+    flags.forEach(el => el.setAttribute('transform', `translate(${(el.xN49 = el.xN49 || el.getBBox().x)},-242) scale(${f(1 + .25 * out)},1) skewY(${f(out * (-14 + shake * 2.4))}) translate(${-el.xN49},242)`));
+    const wide = t > 2500 && t < 7300;
+    showN41(q('calmN49'), !wide);
+    showN41(q('wideN49'), wide);
+  };
+  playSceneN41(pg, c, END, draw, [
+    [1350, () => c.pop(800, 120, 'aaaaAAAAH…', 56)],
+    [2450, () => c.pop(800, 350, '…HHOOOOOMMM!', 70)],
+    [4100, () => c.pop(830, 130, 'scratch, scratch', 40)],
+    [5750, () => c.pop(600, 420, 'flump.', 44)],
+    [6000, () => c.pop(236, 396, '…thunder?', 40)]
+  ], [1800, 2800, 4400, 6300]);
+}
+function tapCoachN49(c) {
+  c.once(c.el, 'twinkling', 2400);
+  c.pop(620, 520, 'clip-clop, clip-clop…', 30);
+}
+function tapCampN49(c) {
+  c.once(c.el, 'flickering', 2400);
+  c.pop(890, 450, 'crackle, crackle…', 30);
+}
+function tapBootsN49(c) {
+  c.once(c.el, 'bounding', 1300);
+  c.pop(930, 560, 'hurry up!', 32);
 }
 
 // The end page's second picture: finding north at night. They travel
@@ -21917,16 +22554,16 @@ const PAGES = [
     note: 'Boots up on the carriage roof in his boots, and the young man’s muddy face breaking into a huge grin, arms flung wide. Tap him and Boots leaps down into a muddy hug.' },
   // page 41
   { text: '“Your Majesty,” said Boots with a bow, “this is the Prince who sent you all those gifts!”', theme: 'royal', margin: 'k41',
-    art: p3Page34, vig: dv3Seal, taps: { bow34: tapBow34, blink34: tapBlink34, ho34: tapHo34, lean34: tapLean34 }, robin: [962, 355, .6, true],
-    note: 'The muddy young man blinking, the king and princess gazing at him in wonder, and Boots bowing.' },
+    art: p3PageN41, vig: dv3Seal, taps: { princeN41: tapPrinceN41 }, robin: [778, 138, .8, true],
+    note: 'Close to: the young man, black with mud from head to foot and with a great lump of it on his head, Boots bowing low with one paw sweeping back to him, and the king leaning right out of the carriage window in wonder. Tap any of them: Boots presents him (“the PRINCE!”), then leans over and whispers behind his paw, “that’s YOU!” “Me?” “YES, you!” He tries a princely bow, and the lump of mud slides off his head and plop, on to Boots. A pause. “Ta-da,” says Boots from under it, and the king is delighted. Beside it, how a seal pressed into hot wax shows who sent a letter.' },
   // page 42
   { text: 'The king gave him a fine new set of clothes, and once he was washed and dressed, he looked every bit a prince.', theme: 'royal', margin: 'k42',
-    art: p3Page35, vig: dv3Soap, cls: 'pre35 pre35b pre35p', onShow: wash35, taps: { splash35: tapSplash35, smile35: tapSmile35, wink35: tapWink35 }, robin: [846, 440, .6, true],
-    note: 'The young man standing tall in a velvet cape and a fancy tunic. The princess peeks out shyly, then smiles, and Boots gives a paws-up.' },
+    art: p3Page35, vig: dv3Soap, cls: 'pre35 pre35b pre35p', onShow: wash35, taps: { splash35: tapSplash35, smile35: tapSmile35, planN42: tapPlanN42 }, robin: [846, 440, .6, true],
+    note: 'A splash, and the muddy young man stands tall in a velvet cape and a fancy tunic. The princess peeks out shyly, then smiles. Boots holds up his plan from Part Two beside the new prince: everything is ticked but the crown. Tap the prince and the wash happens again; tap Boots and he looks the prince up and down, holds his pencil over the crown with his tail, “nearly…”, and does not tick it. Beside it, how soap was made from wood ash and fat.' },
   // page 43
   { text: '“And where were you headed, young Prince?” asked the king. “North, Your Majesty, to see who is cutting down all the trees on the mountain.”', theme: 'royal', margin: 'k43',
-    art: p3Page36, vig: dv3SpyglassView, taps: { ho36: tapHo36, lean36: tapLean36, boots36: tapBoots36 }, robin: [610, 146, .6, false],
-    note: 'The king leaning out of the carriage window, curious, the princess listening at the other window, and the young prince looking up at him with Boots.' },
+    art: p3PageN43, vig: dv3SpyglassSawN43, taps: { northN43: tapNorthN43, spyN43: tapSpyN43 }, robin: [762, 102, .8, true],
+    note: 'The king, big and close, leaning out of the carriage window; the prince, clean and dressed, holding his arm out to the bare mountain far away; and Boots pointing just as grandly the wrong way. Tap any of them: the king asks, the prince answers “North!”, Boots points the wrong way (“THAT way!”), everyone looks at him, and the prince turns him round: “THAT way!” Beside it, what the spyglass saw: each tap slides the tube until the next thing is sharp, first stumps, then the woodcutters’ tents, then a dark hat with a red feather going by behind the logs, and last a very big ear going down behind a hill.' },
   // page 44
   { text: '“Why, so am I,” said the king. “Come, ride with us!”', theme: 'royal', margin: 'k44',
     art: p3Page38, vig: dv3HorseCollar, taps: { door38: tapDoor38, room38: tapRoom38, come38: tapCome38, hop38: tapHop38 }, robin: [672, 302, .6, true],
@@ -21936,8 +22573,8 @@ const PAGES = [
     art: p3Page39, vig: dv3Sprinter, taps: { coach39: tapCoach39, boots39: tapBoots39, hat39: tapHat39 }, robin: [350, 386, .6, false],
     note: 'The carriage rolling north over the bridge, Boots dashing far in front, tail held high, and a robber’s hat floating away down the creek.' },
   { kind: 'end', theme: 'twilight', margin: 'kEnd',
-    art: p3EndScene, vig: dv3NorthStar, taps: { coachE: tapCoachE, camp: tapCamp, bootsE: tapBootsE }, robin: [1050, 577, .6, true],
-    note: 'Dusk on the north road: the carriage small in the distance, its lamps lit, the bare mountain under the first stars, and the woodcutters’ campfires at its foot.' }
+    art: p3EndN49, vig: dv3NorthStar, taps: { yawnN49: tapYawnN49, coachN49: tapCoachN49, campN49: tapCampN49, bootsN49: tapBootsN49 }, robin: [1060, 620, .8, true],
+    note: 'Dusk on the north road: the carriage with its lamps and windows lit, Boots far ahead, the woodcutters’ campfires at the foot of the bare mountain, and behind it a round dark hill that seems to breathe. Tap the mountain: somebody huge, just a dark shape with two big ears, sits up behind it, stretches, and yawns so hard that a cloud is sucked in and blown out again and the campfires lean right over; he scratches an ear and lies down. In the carriage everyone’s eyes are wide: “…thunder?” Beside it, how to find north at night by the stars.' }
 ];
 PAGES.forEach((p, i) => p.n = i);
 
