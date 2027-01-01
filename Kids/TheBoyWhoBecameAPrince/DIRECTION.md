@@ -204,6 +204,30 @@ can mend.** Lessons should land cleanly and come back in later parts.
   Part Three, 18; Part Four, 8; Part Five, 36.
 - Every fix ends by quietly going back to the start, so it can be done again.
 
+## Part One, tied together (1 January 2027)
+
+Aaron approved the whole audit of Part One. Still 41 pages.
+
+- **Ten lines reworded** to read more smoothly aloud. The four fixing pages
+  (28, 30, 33 and 35) all begin "The boy remembered his books."
+- **The market page moved to 9**, so the farm work comes before the trees and
+  the mill: 9 market, 10 trees, 11 sawmill, 12 pulley, 13 boards to market.
+- **Boots in the corner has a story of his own** (`CORNER_BOOTS`): a pose for
+  each page, with something small to tap. He makes noises but never says a
+  word before page 39; page 36 is his near slip.
+- **Winter to spring:** page 1 deep winter, pages 2 and 4 to 6 the thaw, page 7
+  on spring.
+- **Four books plant the four answers.** `pictureBookPg22(w, h, which)`: 0 cog
+  (page 28), 1 apple tree (30), 2 pig (33), 3 pond (35). They are seen on pages
+  22 to 26, and the second pictures on 28, 30, 33 and 35 are their open pages
+  (`bookSheetPg30`).
+- **The far hill** is on pages 14, 15, 18 and 21, and only snores on 18.
+- **The boy on pages 36 to 41** is older and bigger; keep him one size.
+- **New second pictures:** 9 a fresh egg sinks (moved), 13 a triangle stands
+  firm, 18 a tree grows slowly, 27 it clunks once each turn, 28 ten teeth, all
+  alike. Old ones are kept in the file, and a note above the page says how to
+  bring them back.
+
 ## 5. Real farm jobs, in old-world versions
 
 Aaron gave us real farm jobs as a source of ideas. The source is private
