@@ -143,23 +143,6 @@ let FARM4_USES = 0;
 EXTRA_POSES.armful4 = ({ sx, sy, side, H }) => [[sx + side * H * .1, sy + H * .15], [side * H * .075, sy + H * .23]];
 // A hand stretched out to take hold of someone by the scruff of the neck.
 EXTRA_POSES.scruff4 = ({ sx, sy, side, H }) => [[sx + side * H * .13, sy + H * .04], [sx + side * H * .27, sy + H * .01]];
-// Someone frozen in the middle of a tiptoe: one knee up high, the other
-// heel off the ground. dir: the way they are creeping (-1 left). Their top
-// half is person()'s; the legs are drawn here. Toes at 0,0.
-let TIP_USES = 0;
-function tiptoe(sp, dir, o = {}) {
-  const H = sp.H, r = sp.headR, shY = -H + r * 1.15 + r * .92 + H * .03, waistY = shY + H * sp.torso, hipW = H * .14 * .8;
-  const cut = sp.coat ? waistY + H * .2 : waistY + H * .03, legW = H * .09, id = 'tip' + (++TIP_USES);
-  const P = (x, y) => `${f(x * dir)} ${f(y)}`;
-  const foot = (x, y, a) => g(`translate(${f(x * dir)},${f(y)}) rotate(${f(a * dir)})`, ell(H * .02 * dir, 0, H * .062, H * .03, sp.shoes, 2.5));
-  // the leg behind, stretched, up on its toes
-  let legs = foot(-H * .05, -H * .035, 38) + limb(`M${P(-hipW * .4, waistY)} L${P(-H * .02, waistY * .48)} L${P(-H * .085, -H * .07)}`, legW, sp.pants);
-  // the leg in front, its knee up and its toes pointing down
-  legs += foot(H * .17, waistY * .36 + H * .03, 48) + limb(`M${P(hipW * .4, waistY)} L${P(H * .21, waistY * .78)} L${P(H * .135, waistY * .4)}`, legW, sp.pants);
-  const top = person(sp, o);
-  return ell(-H * .05 * dir, 0, H * .15, H * .026, 'rgba(48,40,60,.28)', 0, 'none') + legs +
-    `<clipPath id="${id}"><rect x="${-H}" y="${f(-H * 1.6)}" width="${2 * H}" height="${f(H * 1.6 + cut + 3)}"/></clipPath><g clip-path="url(#${id})">${top}</g>`;
-}
 // An armful of turnips, held against someone's chest: [x, y, turn, size].
 function armful(list) {
   return list.map(([x, y, a, k]) => g(`translate(${x},${y}) rotate(${a}) scale(${k})`, turnip({ limp: Math.abs(a) > 40 }))).join('');
@@ -178,66 +161,6 @@ function fineLines(svg, k) {
 }
 
 /* ---------- page 2 ---------- */
-const CAUGHT = { eyes: 'open', look: 1, brows: 'shock', mouth: 'small' };
-const YAWN4 = { eyes: 'closed', brows: 'worried', mouth: 'flat', yawn: 1 };
-
-// Page 2: “Soon they came to a little farm, where a very tired farmer had
-// just caught two robbers in his turnip patch.” First light at the turnip
-// farm. Down among the turnips the two robbers are frozen on tiptoe, their
-// arms full, their eyes sliding round to see who has got hold of them. It is
-// the farmer, in his nightcap, with his lantern still lit, in the middle of
-// an enormous yawn; his dog has slept through the whole thing. Beyond the
-// hedge, the royal carriage is just pulling up. Tap the tall robber and a
-// turnip bounces out of his arms and back; tap the farmer and he yawns; tap
-// the lantern and it swings; tap the carriage: “whoa!”
-function p4Page2() {
-  const coach = `<g data-tap="whoa42" data-px="880" data-py="190">${g('translate(884,438) scale(.88)', `<g class="trundle">${northCoach({ king: { eyes: 'wide', brows: 'shock', mouth: 'small' } })}</g>`)}</g>`;
-  let s = turnipFarm({ road: longShadow(990, 440, 330, 14, .16) + coach });
-  s += turnipRow(514, .5, 431, [9, 10, 17, 24]);
-  s += turnipRow(560, .68, 432, [5, 7, 8, 13]);
-  s += turnipRow(620, .9, 433, [4, 5, 6, 9]);
-  // the farmer's dog, asleep between the rows
-  s += pth('M-10 648 C300 640 800 640 1210 644 L1210 740 L-10 740Z', '#84572f', 1.6, '#5a3a20') + pth('M40 672 q30 -6 60 0 M240 706 q36 -6 70 0 M980 668 q30 -6 60 0 M1100 712 q30 -6 60 0 M820 716 q24 -5 48 0', 'none', 2.4, '#a87a4a', { 'stroke-linecap': 'round' });
-  const k = 1.14, gy = 690;
-  s += g('translate(986,684) scale(1.04)', sleepyDog());
-  // his spade, left standing in the soil
-  s += g('translate(1128,610) scale(1.08)', spade(128)) + pth('M1090 700 C1100 676 1116 668 1130 670 C1146 670 1160 682 1168 700Z', '#8a5c34', 1.8, '#5a3a20') + pth('M1108 692 q8 -8 16 -9 M1140 686 q6 2 10 8', 'none', 1.8, '#a87a4a');
-  // the tall robber, in front, creeping left
-  s += longShadow(424, gy + 4, 190, 18, .22) + longShadow(604, gy + 6, 150, 16, .22) + longShadow(754, gy + 6, 130, 18, .2);
-  const tallLoad = armful([[-34, -196, -64, .74], [34, -198, 62, .74], [-16, -214, -16, .8], [20, -216, 20, .78]]);
-  // the top turnip, drawn twice: in his arms, behind the others, and (only
-  // seen while it falls) in front of him
-  const hop = cls => `<g class="hop42 ${cls}">${g('translate(2,-238) rotate(6) scale(.8)', turnip())}</g>`;
-  s += `<g data-tap="drop42" data-px="414" data-py="316">${g(`translate(416,${gy}) rotate(-3) scale(${k})`, tiptoe(ROBBER_TALL_BARE, -1, { face: CAUGHT, arms: { L: 'armful4', R: 'armful4' }, between: hop('hopA42') + tallLoad }) + hop('hopB42'))}</g>`;
-  // the short one, held by the scruff of his jacket
-  const shortLoad = armful([[-30, -100, -80, .58], [30, -102, 76, .58], [-12, -114, -22, .66], [14, -116, 18, .66]]);
-  s += pth('M624 514 C636 502 646 498 660 498 C658 510 650 524 632 536Z', '#9a4a34', 2.3);
-  s += g(`translate(602,${gy + 2}) rotate(4) scale(${k})`, tiptoe(ROBBER_SHORT_BARE, -1, { face: { eyes: 'open', look: 1, brows: 'worried', mouth: 'frown' }, arms: { L: 'armful4', R: 'armful4' }, between: shortLoad }));
-  // the farmer, yawning
-  const lamp = `<g data-tap="swing42" data-px="852" data-py="416">${circ(14, 34, 68, 'transparent', 0, 'none')}<g class="swing42">${g('scale(1.35)', lantern())}</g></g>`;
-  const man = person(TURNIP_FARMER, { face: YAWN4, altFace: Object.assign({}, YAWN4, { yawn: 1.35 }), arms: { L: 'scruff4', R: 'hammer' }, held: { R: lamp }, tilt: 5 });
-  s += `<g data-tap="yawn42" data-px="754" data-py="396">${g(`translate(752,${gy + 2}) scale(${k})`, man)}</g>`;
-  // a turnip they have already dropped, and the row nearest to us
-  s += g('translate(500,704) rotate(100) scale(.7)', turnip());
-  s += turnipRow(800, 1.34, 434, [3, 4, 6, 9, 10], -50);
-  return s;
-}
-function tapDrop42(c) {
-  c.once(c.el, 'dropping42', 2000);
-  c.pop(236, 620, 'plop!', 30, 520);
-}
-function tapYawn42(c) {
-  c.once(c.el, 'cheer', 1900);
-  c.pop(636, 404, 'yaaaawn…', 32);
-}
-function tapSwing42(c) {
-  c.once(c.el, 'swinging42', 2400);
-  c.pop(946, 520, 'squeak, squeak', 26);
-}
-function tapWhoa42(c) {
-  c.once(c.el, 'rolling', 2600);
-  c.pop(900, 180, 'whoa!', 30);
-}
 
 // Page 2's second picture: the patch from above, and whose feet have been
 // round and round it (dv4Tracks, below).
@@ -245,20 +168,6 @@ function tapWhoa42(c) {
 function bootPrint4(x, y, ang, k, col, left) {
   return g(`translate(${f(x)},${f(y)}) rotate(${f(ang * 180 / Math.PI + 90)}) scale(${f((left ? -1 : 1) * k * 100) / 100},${k})`,
     pth('M-6 3 C-9 -5 -8 -15 -1 -16 C7 -16 8 -6 5 3 Q0 6 -6 3Z', col, 0, 'none') + pth('M-5 7 Q0 9 5 7 C6 12 4 16 0 16 C-4 16 -6 12 -5 7Z', col, 0, 'none'));
-}
-// Boot prints all the way round a closed track, left and right in turn.
-function bootTrack4(pts, stepLen, k, col, wide) {
-  const loop = pts.concat([pts[0]]), c = alongCurve(loop, 600);
-  let total = 0; for (let i = 1; i < c.length; i++) total += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
-  const n = Math.round(total / stepLen / 2) * 2, gap = total / n; let run = 0, next = gap / 2, side = 1, s = '';
-  for (let i = 1; i < c.length; i++) {
-    run += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
-    if (run < next) continue;
-    const [x, y, a] = c[i];
-    s += bootPrint4(x - Math.sin(a) * side * wide, y + Math.cos(a) * side * wide, a, k, col, side < 0);
-    side = -side; next += gap;
-  }
-  return s;
 }
 // A turnip seen from straight above: a ring of leaves round its purple top.
 function turnipAbove(k, seed) {
@@ -273,24 +182,4 @@ const TALL_PRINT = '#3c4a6b', SHORT_PRINT = '#8e2f22';
 // prints are bigger and further apart; the holes are where turnips were.
 function dv4RoundRect(x0, y0, x1, y1, c) {
   return [[x0 + c, y0], [(x0 + x1) / 2, y0], [x1 - c, y0], [x1, y0 + c], [x1, (y0 + y1) / 2], [x1, y1 - c], [x1 - c, y1], [(x0 + x1) / 2, y1], [x0 + c, y1], [x0, y1 - c], [x0, (y0 + y1) / 2], [x0, y0 + c]];
-}
-function dv4Tracks() {
-  let s = vigSheet('Round and Round the Turnips', 402, 30);
-  // the patch, from straight above, with its rows
-  s += rct(42, 84, 516, 284, '#d3a772', 3, SEPIA, { rx: 18 });
-  for (let i = 0; i < 4; i++) s += pth(`M138 ${f(160 + i * 46)} q81 -5 162 0 t162 0`, 'none', 2.2, '#b5834c');
-  const gone = [1, 4, 7, 8, 12];
-  for (let i = 0; i < 15; i++) {
-    const x = 160 + (i % 5) * 70, y = 184 + Math.floor(i / 5) * 44;
-    s += gone.includes(i) ? ell(x, y, 19, 15, '#b5834c', 2, '#7a5230') + ell(x, y + 2, 13, 10, '#5d3d22', 0, 'none') : g(`translate(${x},${y})`, turnipAbove(.72, 70 + i));
-  }
-  // the tall one's big boots, outside; the short one's little ones, inside
-  s += bootTrack4(dv4RoundRect(76, 114, 524, 338, 40), 54, 1.25, TALL_PRINT, 10);
-  s += bootTrack4(dv4RoundRect(110, 146, 490, 306, 30), 34, .8, SHORT_PRINT, 7);
-  // the key
-  // (each key is two steps, as far apart as in the patch)
-  s += bootPrint4(58, 403, 0, 1.25, TALL_PRINT) + bootPrint4(112, 393, 0, 1.25, TALL_PRINT, true) + note(150, 406, 'the tall one', 25);
-  s += bootPrint4(324, 402, 0, .8, SHORT_PRINT) + bootPrint4(358, 395, 0, .8, SHORT_PRINT, true) + note(390, 406, 'the short one', 25);
-  s += ell(186, 430, 19, 15, '#b5834c', 2, '#7a5230') + ell(186, 432, 13, 10, '#5d3d22', 0, 'none') + note(214, 438, 'where a turnip was', 25);
-  return s + note(300, 474, 'Bigger feet, longer steps.', 24, 'middle');
 }

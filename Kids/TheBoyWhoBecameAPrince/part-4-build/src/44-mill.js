@@ -156,19 +156,3 @@ function coinArrow4(x1, y1, x2, y2, n) {
   for (let i = 0; i < n; i++) { const t = (i + .55) / (n + .6); s += marketCoin(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 13, 'silver'); }
   return s;
 }
-function p4Vig12() {
-  let s = vigSheet('Where the Coins Go', 412, 32);
-  // the boards, sold at a fair price
-  for (let i = 0; i < 4; i++) s += plank(40 + (i % 2) * 8, 162 - i * 20, 132, 20, ['#e3c08a', '#d9b27a', '#e8c894'][i % 3]);
-  s += note(112, 212, 'a fair price', 25, 'middle') + coinArrow4(188, 142, 266, 142, 2);
-  // the woodcutter, his pockets full now
-  s += ell(312, 262, 34, 6, 'rgba(92,58,30,.2)', 0, 'none') + g('translate(312,260) scale(.56,.52)', person(CUTTER_BIG, { arms: { L: 'up', R: 'hip' }, face: { eyes: 'open', mouth: 'grin' } }));
-  for (const [x, y] of [[293, 206], [300, 200], [326, 206], [332, 199]]) s += marketCoin(x, y, 7, 'silver');
-  s += note(362, 160, 'the woodcutters', 25) + note(362, 190, 'get paid', 25);
-  // and on to the baker, the smith and the market
-  s += coinArrow4(274, 266, 152, 342, 3) + coinArrow4(312, 274, 312, 338, 1) + coinArrow4(350, 266, 472, 342, 3);
-  const shop = (x, inner, t) => circ(x, 396, 45, '#fffaf0', 2.4, SEPIA) + g(`translate(${x},396)`, inner) + note(x, 466, t, 25, 'middle');
-  s += shop(112, g('translate(0,20) scale(1.25)', loaf4()), 'the baker') + shop(312, g('translate(0,5) scale(.92)', horseshoe4()), 'the smith');
-  s += shop(508, g('translate(0,31) scale(.33)', stall(0, 0, 130, '#b5342a', '#f7efdb', basket(-34, -64, 56, 30, 'apples', 4) + basket(32, -64, 50, 30, 'apples', 9))), 'the market');
-  return s;
-}

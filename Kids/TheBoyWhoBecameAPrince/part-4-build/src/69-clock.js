@@ -340,25 +340,3 @@ const NOTE_Clock4 = 'Another corner of the ogre’s long room, with rain at the 
    takes one second to go there and back, and a metre takes two. Four times as
    long is half as fast. (Time = 2 pi times the root of length over gravity:
    1.00 seconds and 2.01 seconds.) */
-function vClock4() {
-  let s = vigSheet('A Long Swing Is a Slow Swing', 427, 34);
-  const top = 108, L = 276, A = 13 * Math.PI / 180;
-  s += timber(70, top - 14, 460, 16);
-  const one = (px, len, r) => {
-    const at = a => [px + Math.sin(a) * len, top + Math.cos(a) * len], [ax, ay] = at(-A), [bx, by] = at(A), R = len + r + 13;
-    let d = '';
-    // where it swings from and to, faint, and the path of it
-    for (const [x, y] of [[ax, ay]]) d += ln(px, top, x, y, SEPIA, 2, { opacity: .5, 'stroke-dasharray': '6 6' }) + circ(x, y, r, '#f0dca8', 2, SEPIA, { opacity: .75 });
-    d += ln(px, top, bx, by, INK, 7) + ln(px, top, bx, by, '#d9b25a', 3.4) + circ(bx, by, r, GOLD, 2.6) + hatchFill(halfDisc(bx, by, r), 'hatch', .4) + circ(px, top, 6, '#6d777e', 2);
-    const p = a => [px + Math.sin(a) * R, top + Math.cos(a) * R], [cx, cy] = p(-A), [ex, ey] = p(A);
-    return d + pth(`M${f(cx)} ${f(cy)} A${R} ${R} 0 0 0 ${f(ex)} ${f(ey)}`, 'none', 3, SEPIA) + arrowHead(cx, cy, Math.PI + A * .4, 13, 3) + arrowHead(ex, ey, -A * .4, 13, 3);
-  };
-  s += one(170, L / 4, 17) + one(380, L, 24);
-  s += note(170, 254, '1 second', 34, 'middle') + note(170, 284, 'there and back', 25, 'middle');
-  s += note(190, 366, '2 seconds', 34, 'middle') + note(190, 396, 'there and back', 25, 'middle');
-  // how long each one is, from its peg to the middle of its weight
-  const long = (x, len, t, tx) => pth(`M${x - 8} ${top} h16 M${x} ${top} V${top + len} M${x - 8} ${top + len} h16`, 'none', 2, SEPIA) + note(tx, top + len / 2 + 9, t, 26, 'start');
-  s += long(226, L / 4, '25 cm', 236) + long(476, L, '1 metre', 486);
-  s += note(300, 462, 'Clock too slow? Slide its weight up a little.', 26, 'middle');
-  return s;
-}

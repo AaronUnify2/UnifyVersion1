@@ -193,7 +193,6 @@ function setFarmerN02(part, o) {
   moveN02(part, 'dogN02', `skewX(${f(-(o.push || 0))}) scale(${f3N02(1 + q * .12)},${f3N02(1 - q * .16)})`);
   moveN02(part, 'dogheadN02', `translate(${f(o.dogX || 0)},${f(o.dogY || 0)}) rotate(${f(-17 + (o.dogNod || 0))})`);
 }
-const DOZE_N02 = { lean: MAN_N02.lean, wide: 1.25, nod: 6 };
 
 /* ---------- the footprint ---------- */
 // One print of an enormous bare foot, four round toes and as big as a bath, in

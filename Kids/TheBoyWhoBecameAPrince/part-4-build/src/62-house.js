@@ -4,26 +4,6 @@
    changes. o.third: draws whoever is there, at (x, y, r); o.name: what he is
    called; o.broken: his step has fallen away, and everyone below is grey;
    o.extra: anything to go on top. */
-function p4Staircase(title, seed, o) {
-  let s = vigSheet(title, seed, 32);
-  if (!o.broken) s += pth('M64 456 L64 410 L184 410 L184 340 L304 340 L304 270 L424 270 L424 200 L544 200 L544 456Z', '#eadcb8', 2, SEPIA);
-  else {
-    s += pth('M64 456 L64 410 L184 410 L184 340 L296 340 L304 358 L294 372 L308 392 L298 410 L312 428 L304 456Z', '#cfcac0', 2, SEPIA) + pth('M424 200 L544 200 L544 456 L420 456 L430 432 L416 412 L428 388 L414 366 L430 342 L418 318 L432 290 L420 262 L424 240Z', '#eadcb8', 2, SEPIA);
-  }
-  const who = [[FARMWIFE, 'the farmer'], [MILLER, 'the miller'], null, [KING, 'the king']];
-  who.forEach((w, i) => {
-    const x = 124 + i * 120, top = 410 - i * 70;
-    let q = w ? head(w[0], x, top - 40, 26, i === 3 ? { eyes: 'open', mouth: 'grin' } : { eyes: 'open', brows: o.broken ? 'worried' : 'puzzled', mouth: 'small' }) : o.third(x, top - 40, 26);
-    if (w || !o.broken) q += note(x, top + 32, w ? w[1] : o.name, 24, 'middle');
-    // each of them asks the next one up; the third asks nobody
-    if (i < 2) {
-      const ax = x + 30, ay = top - 76, bx = x + 86, by = top - 118;
-      q += pth(`M${ax} ${ay} Q${ax + 20} ${by - 14} ${bx} ${by}`, 'none', 2, SEPIA, { 'stroke-dasharray': '4 5' }) + pth(`M${bx - 10} ${by - 7} L${bx} ${by} L${bx - 11} ${by + 5}`, 'none', 2, SEPIA) + bigMark(ax + 14, ay - 18, '?', 28);
-    }
-    s += o.broken && i < 2 ? g('', q).replace('<g', '<g opacity=".5"') : q;
-  });
-  return s + bigMark(540, 150, '!', 52) + (o.extra || '');
-}
 // A golden chain, link by link, along a list of points.
 function goldChain4(pts, k = 1) {
   let s = '', i = 0;
@@ -68,25 +48,6 @@ function hayHeap4() {
   return s + pth('M-150 -28 l-22 8 M-146 -70 l-24 -2 M-120 -170 l-20 -10 M-40 -246 l-10 -18 M24 -250 l12 -18 M132 -140 l22 -10 M154 -40 l24 4', 'none', 2.4, C) + pth('M-152 -26 l-20 7 M-148 -71 l-20 -2 M152 -40 l22 4', 'none', 1, D);
 }
 OGRE_ARMS.at423 = [[236, -240], [214, -146], 'point'];
-// Page 25: “And he was far too embarrassed to ask the king for help,”
-// chuckled the ogre. The ogre looms over Boots, very pleased with his story,
-// and Boots's ears go flat back. Most of the picture is what the ogre is
-// telling: in a great round gold frame, the old lord hiding behind a haycock,
-// red to the ears, hugging a letter to the king that he never sent. Far, far
-// away down the road is the king's palace. Tap the old lord and he ducks;
-// tap Boots and his ears twitch; tap the ogre and he chuckles.
-function p4Page23() {
-  let s = g('translate(-60,-60) scale(1.5)', fineLines(longRoom({ light: 'rain', noTable: true, noBooks: true, noPortrait: true }), .8));
-  const O = 'translate(226,905) scale(1.48)';
-  s += `<g data-tap="heh423" data-px="230" data-py="140">${g(O, `<g class="heh423">${fineLines(ogre({ arms: { L: 'hip', R: 'at423' }, eyes: 'side', look: 1, down: 2, mouth: 'boast', tilt: 5, noLegs: true }), .85)}</g>`)}</g>`;
-  // what he is telling Boots about
-  s += `<g data-tap="duck423" data-px="760" data-py="330">${shyLord423(786, 376, 334)}</g>`;
-  // his finger, pointing the poor old man out
-  s += `<g class="jab423" pointer-events="none">${g(O, fineLines(ogreArm(1, 'at423'), .85))}</g>`;
-  // Boots
-  s += `<g data-tap="flat423" data-px="150" data-py="560">${g('translate(150,956) scale(3.1)', fineLines(bootsEarsBack4('upRight'), .62))}</g>`;
-  return s;
-}
 function shyLord423(cx, cy, R) {
   let s = rct(-R, -R, R * 2, R * 2, 'url(#skyDay)', 0, 'none') + cloud(-210, -190, 120) + cloud(120, -262, 100);
   // far hills, and the palace on the furthest
@@ -109,26 +70,9 @@ function shyLord423(cx, cy, R) {
   s += g('translate(96,346) scale(1.34)', fineLines(hayHeap4(), .85));
   return g(`translate(${cx},${cy})`, `<clipPath id="shy423"><circle cx="0" cy="0" r="${R}"/></clipPath><g clip-path="url(#shy423)">${s}</g>` + circ(0, 0, R + 7, 'none', 16, GOLD) + circ(0, 0, R + 15, 'none', 2.6, INK) + circ(0, 0, R - 1, 'none', 2.6, INK));
 }
-function tapDuck423(c) {
-  c.once(c.el, 'ducking423', 2600);
-  c.pop(760, 150, 'oh dear…', 38, 1500);
-}
 function tapFlat423(c) {
   c.once(c.el, 'twitching423', 1300);
   c.pop(150, 470, 'hmm.', 38);
-}
-function tapHeh423(c) {
-  c.once(c.pg, 'chuckling423', 1500);
-  c.pop(330, 440, 'heh, heh, heh', 38);
-}
-// Page 25, beside the words: who do you ask? The old lord has the question,
-// and the king would have had the answer; but there is no arrow between them.
-function p4Vig23() {
-  const third = (x, y, r) => {
-    const spec = Object.assign({}, OLD_LORD, { skin: '#f2b9a2' }), e = { eyes: 'down', brows: 'worried', mouth: 'small', specs: true, old: true, red: true };
-    return head(spec, x, y, r, e) + spec.more(x, y, r, e) + bigMark(x, y - 52, '?', 34);
-  };
-  return p4Staircase('Who Do You Ask?', 423, { third, name: 'the lord', extra: pth('M398 182 Q410 138 452 128', 'none', 2.4, '#b9a98a', { 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }) });
 }
 
 // Page 25, beside the words, redrawn: a letter never gets tired. A horse can

@@ -2,29 +2,24 @@
    THE PAGES OF PART FOUR
    kind:   cover | chapter | end (story pages have none)
    theme:  the border and paper (see THEMES)
-   margin: what Boots is doing in the margin ('away' until page 19)
+   margin: whose turn it is in the corner (CORNER_LIFE): r… on the road,
+           h… at the ogre's house
    art:    the scene function for the big picture
-   vig:    the second picture beside the words (600 × 500), never tapped
+   vig:    the second picture beside the words (600 × 500)
    robin:  where the little crowned robin is standing [x, y, size, facing left]
    taps:   what happens when something in the picture is tapped
    shout:  a word in the sentence set large, in red
-   Pages without a scene yet show the picture note as a sketch.
-   The pages follow the script in the Google Doc one for one. Aaron changed
-   some sentences on 15 December 2026 (pages 5, 10, 11, 12, 14 and 15); the
-   Doc has the final words.
-   One day, told twice: the turnip farm in the morning (1–7; page 7 looks
-   ahead to that night), the windmill at midday (8–12), the muddy field in
-   the afternoon, with a shower of rain (13–18), and, that same afternoon,
-   Boots at the ogre's house (19–31).
+   note:   what the picture shows, for the Google Doc
+   The words are Aaron's, as approved on 1 January 2027 (26b was written for
+   him from his own idea). The number in each
+   "page" comment is the working number, which the file names use too
+   (80-p26b.js); ../DIRECTION.md says how they match the printed ones.
+   One day, told twice: the turnip farm in the morning (1-7; page 7 is that
+   night), the windmill at midday (8-11), the muddy field in the afternoon
+   (12-15b), and, that same afternoon, Boots at the ogre's house (16-34).
    ===================================================================== */
 
 THEMES.manor = { paper: '#eeddbf', back: '#211526', orn: 'hearth', boss: 'candle' };
-
-// A second picture still to be drawn: its title on its sheet, so the page
-// can be laid out around it.
-function vigSketch(title, seed) {
-  return vigSheet(title, seed, 30) + note(300, 290, 'picture to come', 30, 'middle');
-}
 
 const PAGES = [
   { kind: 'cover', theme: 'royal', margin: 'rCover', art: p4Cover, robin: [884, 252, 1.4, false],
@@ -141,7 +136,7 @@ const PAGES = [
   { text: '“Don’t you ask the king for help either?” asked Boots. “Me? I know best!” boomed the ogre.', theme: 'manor', margin: 'h23', art: p4Page24, vig: dv4BrokenStep, robin: [1060, 333, 1, true],
     taps: { books424: tapBooks424, toes424: tapToes424, best424: tapBest424, read424: tapRead424 },
     note: 'From floor level: the soles of the ogre’s enormous feet, up on a stack of unopened books with an unsent letter on top, and Boots beside the stack, reading the spines.' },
-  // page 24 (stand-in picture, from old page 29)
+  // page 24
   { text: 'The ogre was hungry, so he ate a chair. Then he ate all the other chairs. “Where will you sit now?” asked Boots. The ogre hadn’t thought of that.', theme: 'manor', margin: 'h24', art: p24_N24, vig: vMade_N24, robin: ROBIN_N24,
     taps: { eatN24: tapEat_N24, askN24: tapAsk_N24, madeN24: tapMade_N24 },
     note: NOTE_N24 },

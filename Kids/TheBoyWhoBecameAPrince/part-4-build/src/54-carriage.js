@@ -55,38 +55,6 @@ function princeWhiteShins4(fig) {
   const cut = fig.indexOf('<clipPath');
   return fig.slice(0, cut).split(`stroke="${PRINCE.pants}"`).join(`stroke="${PRINCE.socks}"`) + fig.slice(cut);
 }
-// Page 18: “This young man,” said the king to the princess, “is very wise
-// indeed.” And the princess quite agreed. Inside the carriage as it rolls on,
-// with the washed evening light coming in. The king leans across with a hand
-// beside his mouth. The princess has gone pink, and is trying not to smile too
-// much. And the prince hasn't heard a word: he is looking out of the far
-// window at the mountain, thinking. Tap the princess and her cheeks glow; tap
-// the king and he strokes his beard; tap the lamp and the carriage sways.
-function p4Page18() {
-  // (drawn smaller than it is shown: the whole carriage is brought closer)
-  let s = coachInside4();
-  // through the middle window, the farmer's field going by, all in rows
-  const hills = rct(360, 190, 170, 230, 'url(#skyDay)', 0, 'none') + circ(500, 230, 90, 'url(#sunGlow)', 0, 'none') + pth('M360 300 C410 284 470 292 530 278 L530 430 L360 430Z', '#c9ab78', 2, '#8a6a3c') + [[384, 303, 6], [420, 300, 6], [462, 300, 6], [500, 296, 6]].map(([x, y, w]) => stump(x, y + 6, w)).join('') + pth('M360 322 C410 310 470 314 530 304 L530 430 L360 430Z', '#8a6339', 2, MUD4.edge) + [[336, 8], [362, 11]].map(([y, w]) => pth(`M356 ${y} C410 ${y - 10} 470 ${y - 8} 534 ${y - 14}`, 'none', w + 4, MUD4.edge) + pth(`M356 ${y} C410 ${y - 10} 470 ${y - 8} 534 ${y - 14}`, 'none', w, '#b9d8ea')).join('') + `<g class="passing418">${Array.from({ length: 10 }, (_, i) => g(`translate(${350 + i * 40},${408 - i * 1.6}) scale(.36)`, bankBush4({ seed: 5 + (i % 2) }))).join('')}</g>`;
-  s += `<g data-tap="sway418" data-px="444" data-py="214">${coachWindow4(372, 206, 142, 204, hills, .7)}</g>`;
-  // through the far one, the mountain
-  const mount = rct(930, 190, 190, 230, 'url(#skyDay)', 0, 'none') + northMountain(1024, 426, 300, 196, CUTTING.later, { wash: true }).replace(/<g transform="translate\([^"]*\) rotate\([^"]*\) scale\([^"]*\)"[^>]*><rect x="-20" y="-3"[^>]*\/><circle[^>]*\/><line[^>]*\/><\/g>/g, '') + cloud(972, 226, 42);
-  s += coachWindow4(946, 206, 156, 204, mount, .5);
-  // the seats
-  s += velvetSeat4(84, 372, 560, 424, 724) + velvetSeat4(486, 1130, 560, 424, 724);
-  // the prince, at the far end, his mind on the mountain
-  const k = 1.84, fy = 762;
-  s += ell(872, fy + 2, 92, 10, 'rgba(20,8,24,.4)', 0, 'none') + g(`translate(872,${fy}) scale(${k})`, fineLines(princeCapeSeated4() + princeWhiteShins4(princeTurned4(98, { L: 'lap4', R: 'muse4' })), .74));
-  // the princess
-  s += `<g data-tap="glow418" data-px="636" data-py="290">` + ell(640, fy + 2, 130, 11, 'rgba(20,8,24,.4)', 0, 'none');
-  const pr = royalSeated(PRINCESS, { arms: 'lap', face: { eyes: 'open', look: -1, brows: 'normal', mouth: 'smile' }, alt: { eyes: 'down', brows: 'normal', mouth: 'grin' } });
-  s += g(`translate(640,${fy}) scale(${k})`, fineLines(longHair4(PRINCESS, -202) + pr, .74) + `<g class="cheeks418">${[-1, 1].map(q => circ(q * 12.6, -194.8, 6.6, '#e2574c', 0, 'none', { opacity: .4 })).join('')}</g><g class="glow418">${[-1, 1].map(q => circ(q * 12.6, -194.8, 10, '#e2483e', 0, 'none', { opacity: .55 })).join('')}</g>`) + '</g>';
-  // the king, leaning across
-  s += `<g data-tap="beard418" data-px="250" data-py="250">` + ell(246, fy + 4, 140, 12, 'rgba(20,8,24,.4)', 0, 'none');
-  s += `<g class="lean418">${g(`translate(246,${fy + 2}) rotate(4) scale(1.94)`, fineLines(kingSeated({ arms: 'eat', face: { specs: false, eyes: 'open', look: 1, brows: 'normal', mouth: 'small' } }), .74))}</g></g>`;
-  // the lamp, on its chain
-  s += `<g class="lamp418">${circ(764, 262, 90, 'url(#glowWarm)', 0, 'none', { opacity: .7 })}${ln(764, 168, 764, 226, '#d9a844', 4)}${pth('M744 238 L764 222 L784 238Z', '#d9a844', 2.4)}${rct(747, 238, 34, 42, 'rgba(255,220,130,.95)', 2.4, INK, { rx: 4 })}${pth('M764 273 C756 265 761 256 764 248 C767 256 772 265 764 273Z', '#ff9d2e', 1.4, '#d9681a')}${rct(743, 280, 42, 8, '#d9a844', 2.2)}</g>`;
-  return `<g class="room418">${g('translate(606,800) scale(1.17) translate(-606,-790)', s)}</g>`;
-}
 EXTRA_POSES.lap4 = ({ sx, sy, side, H }) => [[sx + side * H * .05, sy + H * .15], [side * H * .06, sy + H * .25]];
 // his chin on his hand
 EXTRA_POSES.muse4 = ({ sx, sy, side, H, r, headCY }) => [[sx + side * H * .1, sy + H * .14], [side * r * .62, headCY + r * 1.16]];
@@ -99,19 +67,6 @@ function longHair4(sp, cy) {
 // His cape, spread on the seat behind him.
 function princeCapeSeated4() {
   return pth('M-34 -186 C-58 -160 -64 -120 -66 -92 L66 -92 C64 -120 58 -160 34 -186Z', '#a3243a', 2.5) + pth('M-64 -96 Q0 -86 64 -96', 'none', 4, GOLD);
-}
-function tapGlow418(c) {
-  c.once(c.el, 'glowing418', 2400);
-  c.once(c.el, 'cheer', 2400);
-  c.pop(640, 196, '♥', 50, 300);
-}
-function tapBeard418(c) {
-  c.once(c.el, 'leaning418', 2000);
-  c.pop(220, 130, 'very wise…', 38);
-}
-function tapSway418(c) {
-  c.once(c.pg, 'swaying418', 3200);
-  c.pop(600, 110, 'rumble, rumble…', 36);
 }
 
 // Page 18, beside the words: why cheeks go pink. The princess twice, calm

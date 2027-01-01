@@ -189,10 +189,6 @@ function bootsBehind4() {
   h += pth('M24 -97 l16 -4 M24 -94 l17 1 M23 -91 l15 6 M-23 -95 l-13 -3 M-23 -92 l-13 3', 'none', 1.2, '#fbf6ea') + pth('M18 -102 C27 -102 31 -95 26 -90 Q22 -86 14 -88Z', '#fbf6ea', 2) + ell(0, -103, 24, 21, F, 2.4) + pth('M-9 -120 Q0 -113 9 -120 M-13 -110 Q0 -101 13 -110 M-11 -99 Q0 -91 11 -99', 'none', 2.6, D);
   return s + h;
 }
-function tapClink420(c) {
-  c.once(c.el, 'clinking420', 1300);
-  c.pop(606, 396, 'clink, clink!', 32);
-}
 function tapTwirl420(c) {
   c.once(c.el, 'cheer', 2200);
   c.pop(838, 216, 'all mine…', 32);
@@ -205,15 +201,6 @@ function tapEars420(c) {
   c.once(c.el, 'pricking420', 1500);
   c.pop(300, 400, 'prrp?', 38);
 }
-
-// The places he has been seen in, each about 170 wide round 0,0, with his hat
-// ringed in red.
-const hatHim4 = (k, x, y, o) => g(`translate(${x},${y}) scale(${k})`, person(SELLER, o));
-const hatRing4 = (x, y) => ell(x, y, 30, 25, 'none', 4.4, '#c0302a');
-// the market, where he sold a whole pile for one coin
-const hatMarket4 = () => rct(-90, -90, 180, 160, '#bfe0ee', 0, 'none') + rct(-90, 30, 180, 60, '#d9c79a', 1.6, SEPIA) + boardHeap(6, 54, 74, 6, 10, 2001) + hatHim4(.37, -36, 64, { arms: { L: 'down', R: 'gesture' }, face: SELLER_FACE }) + hatRing4(-36, -46);
-// the mountain, where he pointed at the next tree
-const hatMountain4 = () => rct(-90, -90, 180, 160, '#cfe6f2', 0, 'none') + pth('M-90 70 L-90 0 L-30 -50 L20 -20 L90 -70 L90 70Z', '#a796ab', 1.8, '#5a5270') + pth('M-90 70 L-90 30 Q0 -6 90 14 L90 70Z', '#c9ab78', 1.8, '#8a6a3c') + fir(-52, 40, 92) + stump(66, 58, 10) + stump(-14, 64, 9) + hatHim4(.37, 34, 64, { arms: { L: 'point', R: 'down' }, face: SELLER_FACE }) + hatRing4(34, -46);
 
 // Page 21, beside the words: a true coin rings. Traders tested a coin by
 // dropping it on stone. Real silver rings, a long clear "ting"; a fake, made

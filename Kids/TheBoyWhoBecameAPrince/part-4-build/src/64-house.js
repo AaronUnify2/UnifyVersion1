@@ -43,33 +43,9 @@ function bootsSitSide4(eyes, altEyes, talk) {
 }
 // Where things are in the long room from here to the end.
 const PLACE427 = { ogre: [938, 776, 1.24], boots: [296, 772, 1.7], clothes: [846, 780] };
-function ogreHere427() {
-  const [x, y, k] = PLACE427.ogre;
-  return g(`translate(${x},${y}) scale(${k})`, fineLines(ogreSide4(), .95));
-}
 function bootsHere427(talk) {
   const [x, y, k] = PLACE427.boots;
   return ell(x - 4, y + 12, 78, 9, 'rgba(30,20,10,.3)', 0, 'none') + g(`translate(${x},${y}) scale(${k})`, fineLines(bootsSitSide4('upRight', 'smug', talk), .85));
-}
-// Page 30: Boots decided it was time to deal with this ogre. “I hear you can
-// turn into anything you like,” he said. “Even a lion?” The two of them, face
-// to face across the long room: on one side, very small and very polite,
-// Boots; on the other, as big as the room, the ogre, puffing out his chest.
-// The old lord's crooked portrait looks on. Tap the ogre and his chest swells;
-// tap Boots and his tail tip flicks; tap the portrait and it tips.
-function p4Page27() {
-  let s = longRoom({ light: 'clear', noTable: true }).replace('<g class="portrait">', '<g class="portrait" data-tap="tip427" data-px="640" data-py="90">');
-  s += `<g data-tap="puff427" data-px="800" data-py="120">${ogreHere427()}</g>`;
-  return s + `<g data-tap="polite427" data-px="296" data-py="540">${rct(200, 560, 190, 226, 'transparent', 0, 'none')}${bootsHere427(true)}</g>`;
-}
-function tapPuff427(c) {
-  c.once(c.el, 'swelling427', 2200);
-  c.pop(760, 590, 'hrrrumph!', 44);
-}
-function tapPolite427(c) {
-  c.once(c.el, 'flicking427', 1600);
-  c.once(c.el, 'winking', 900);
-  c.pop(296, 528, 'even a lion?', 38);
 }
 function tapTip427(c) {
   c.once(c.pg, 'tipping419', 2200);
@@ -149,45 +125,6 @@ function railBend428(a) {
   let d = `M48 ${y(48)}`;
   for (let x = 78; x <= 486; x += 34) d += ` L${x} ${y(x)}`;
   return pth(d, 'none', 13, INK, { 'stroke-linecap': 'butt' }) + pth(d, 'none', 8.6, '#8a6038', { 'stroke-linecap': 'butt' }) + circ(44, y(44), 10, GOLD, 2.4) + circ(490, ROOM.rail, 10, GOLD, 2.4);
-}
-// Page 31: ROAR! In a puff of smoke, the ogre became an enormous lion, and
-// Boots shot straight up the curtains. The page opens just as page 30 left
-// them; then a great puff, and there is the lion, as big as the room, with
-// the same thin moustache; the coat, the belt and the tiny hat lie on the
-// floor where the ogre stood; and Boots is at the very top of the curtains
-// with all his fur on end. Tap the lion and he roars; tap the curtain and it
-// sways; tap the smoke and it drifts; tap the empty coat and it all happens
-// again.
-function p4Page28() {
-  let s = longRoom({ light: 'clear', noTable: true }).replace('<g class="curtains">', '<g class="curtains" data-tap="sway428" data-px="150" data-py="330">')
-    .replace('<g class="rail4">', `<g class="bend428">${railBend428(0)}</g><g class="rail4">`);
-  // before
-  s += `<g class="before428">${ogreHere427()}${bootsHere427()}</g>`;
-  // after
-  s += `<g class="after428">`;
-  s += `<g data-tap="smoke428" data-px="1090" data-py="600"><g class="smoke428">${floorSmoke4([[1086, 700, 1.25, .95], [700, 742, .9, .5], [960, 742, 1, .52], [350, 752, .8, .42]])}</g></g>`;
-  s += `<g data-tap="roar428" data-px="520" data-py="560"><g class="lion428">${g('translate(806,770) scale(-1.5,1.5)', fineLines(lion({ mouth: 'roar', eyes: 'cross', tilt: 5 }), .85))}</g></g>`;
-  s += floorSmoke4([[1150, 776, .72, .42], [420, 790, .6, .28]]);
-  s += `<g data-tap="coat428" data-px="830" data-py="690">${rct(690, 650, 290, 148, 'transparent', 0, 'none')}${g(`translate(${PLACE427.clothes})`, ogreClothes4())}</g>`;
-  s += `<g class="marks428" style="pointer-events:none">${clawMarks4(78, 566, 250, 4283)}</g><g data-tap="sway428" data-hint="no" data-px="150" data-py="330"><g class="up428"><g class="hang428">${g('translate(98,74) scale(1.16)', fineLines(bootsCling4(), .95) + `<g class="shut428">${fineLines(bootsCling4('closed'), .95)}</g>`)}</g></g></g>`;
-  s += '</g>';
-  return s + `<g class="puffs421">${g('translate(800,430) scale(5.2,4.5)', `<g class="puff421 p428">${fineLines(bigPuff4(), .34)}</g>`)}</g>`;
-}
-function change428(c) {
-  c.pg.classList.add('pre428');
-  c.later(() => { const e = c.pg.querySelector('.p428'); if (e) c.once(e, 'go', 900); }, 900);
-  c.later(() => { c.pg.classList.remove('pre428'); c.once(c.pg, 'bursting428', 1500); }, 1180);
-}
-function start428(c) {
-  if (reduceMotion.matches) { c.pg.classList.remove('pre428'); return; }
-  change428(c);
-}
-function tapCoat428(c) {
-  if (!reduceMotion.matches && !c.pg.classList.contains('pre428') && !c.pg.classList.contains('gag428')) change428(c);
-}
-function tapRoar428(c) {
-  c.once(c.pg, 'roaring428', 1500);
-  c.pop(560, 640, 'ROOOAR!', 92);
 }
 // The fourth joke. The rail sags under Boots, "creeeak…"; he swings to and fro
 // on the end of it; and then it springs straight, BOING! He clings on tighter.

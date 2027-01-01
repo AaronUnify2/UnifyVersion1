@@ -114,7 +114,6 @@ const TURNIP_FARMER = {
   }
 };
 let EYE_USES = 0;
-const DOG_TIRED = { eyes: 'open', brows: 'worried', mouth: 'flat' };
 
 // His dog: a big shaggy hound, fast asleep, whatever happens. Lying along
 // the ground, chin at the left; the middle of him at 0,0. About 190 long.

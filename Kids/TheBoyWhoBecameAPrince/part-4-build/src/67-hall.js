@@ -262,25 +262,4 @@ function duckHall4() {
   s += pth('M10 -30 C12 -40 10 -46 12 -52 C16 -62 32 -60 32 -49 C32 -42 26 -40 25 -26 C20 -18 10 -22 10 -30Z', '#3f6b4a', 2.2) + pth('M10 -31 Q18 -26 26 -31', 'none', 3, '#f4ecd6');
   return s + pth('M31 -52 L45 -48 Q44 -43 30 -45Z', '#e0b03a', 1.8) + circ(24, -51, 2, INK, 0, 'none');
 }
-function vHall4() {
-  let s = vigSheet('A Heavy Foot Sinks Deep', 6720, 31);
-  const G = 300, B = 398, M = MUD_Hall4;
-  // the mud, with three dents in its top: duck, man, and the big one with the
-  // four toes along the right of it
-  const top = `M34 ${G} L74 ${G} q2 3 6 3 q5 0 7 -3 L96 ${G} q2 3 6 3 q5 0 7 -3 L192 ${G} C193 ${G + 14} 196 ${G + 13} 206 ${G + 12} L215 ${G + 12} C219 ${G + 12} 219 ${G + 6} 219 ${G} L228 ${G} C229 ${G + 14} 232 ${G + 13} 242 ${G + 12} L251 ${G + 12} C255 ${G + 12} 255 ${G + 6} 255 ${G}`;
-  const big = `L352 ${G} C358 ${G - 14} 372 ${G - 14} 378 ${G} C378 ${G + 60} 392 ${G + 72} 420 ${G + 68} C448 ${G + 62} 456 ${G + 66} 478 ${G + 70} C500 ${G + 72} 506 ${G + 60} 510 ${G + 58} C524 ${G + 74} 540 ${G + 56} 538 ${G} C542 ${G - 12} 552 ${G - 12} 566 ${G}`;
-  s += `<clipPath id="cutHall4"><path d="${top} ${big} L566 ${B} L34 ${B}Z"/></clipPath><g clip-path="url(#cutHall4)">${rct(30, 270, 540, 140, '#8a6238', 0, 'none')}`;
-  const q = rng(6721);
-  for (let i = 0; i < 70; i++) s += ell(36 + q() * 528, 290 + q() * 104, 2 + q() * 4, 1.6 + q() * 2, i % 3 ? '#6b4a28' : '#b08a58', 0, 'none');
-  s += '</g>' + pth(`${top} ${big} L566 ${B} L34 ${B}Z`, 'none', 2.8, SEPIA) + pth(`${top} ${big}`, 'none', 4.4, M.dark);
-  // the duck, the man, and Boots looking in
-  s += g(`translate(92,${G + 3})`, duckHall4());
-  s += g(`translate(224,${G + 9}) scale(.74)`, person(TOWNMAN, { arms: { L: 'hip', R: 'down' }, face: { eyes: 'open', look: 1, mouth: 'puzzled' } }));
-  s += g(`translate(330,${G}) scale(.5)`, fineLines(bootsUp('bowHalf', { eyes: 'wide' }), 1.5));
-  // the big print: how deep it is, and nobody in it
-  s += pth(`M384 ${G} H532`, 'none', 2, SEPIA, { 'stroke-dasharray': '7 6' }) + arrow(456, G + 4, 456, G + 58, 3);
-  s += note(458, 252, '?', 150, 'middle');
-  s += note(96, 430, 'a duck', 26, 'middle') + note(224, 430, 'a man', 26, 'middle') + note(458, 430, 'who?', 26, 'middle');
-  return s + note(300, 468, 'More weight on each bit of foot: a deeper print.', 24, 'middle');
-}
 const NOTE_Hall4 = 'The front hall of the old lord’s house, on a wet afternoon. It was grand once: a chequered floor, a red-carpeted staircase with brass owls, a chandelier. Now the front door stands open to the rain, and over it, right through the wall, is a hole the shape of a big head with two long ears. The chandelier hangs crooked, the coat-stand is bent double, and the top of the far door is chipped. Five huge muddy prints, each with four round toes, cross the clean floor to that door, where there is candlelight. By the front door lies a tiny doormat that says WIPE!, perfectly clean. Boots, in his boots, holds out a paw at the mess with one eyebrow up. Tap Boots and he hops from print to print, sinks up to his ears in the biggest, pops out brown all over and shakes himself clean; tap the prints and they squelch one by one to the door; tap the door and it creaks open on a great shadow and a clink of coins; tap the doormat and it gleams. Beside it, the same soft mud cut in half: a duck hardly marks it, a man leaves a small dent, and the big print goes down much further, because there was more weight on each bit of that foot. Boots peers in, wondering whose it is. Tap it and the mud closes up and a duck hops down, plip; tap again and the man steps down, stomp; and again, THUD, an enormous four-toed foot comes down, and squelches out to leave its print.';

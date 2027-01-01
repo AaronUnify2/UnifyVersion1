@@ -3,15 +3,6 @@
    ===================================================================== */
 
 /* ---------- the cover ---------- */
-// A thin man's head and shoulders, black against the light, in his tall hat:
-// you can see his hat, his long nose and one end of his moustache. The sill
-// at y = 0; about 50 tall.
-function hatShadow4() {
-  const K = '#2a1c2e';
-  return pth('M-25 0 C-24 -13 -13 -17 -7 -18 L-7 -23 C-12 -26 -13 -30 -12 -34 L-19 -30 L-13 -37 L12 -37 C14 -27 11 -24 6 -22 L6 -18 C14 -17 24 -13 25 0Z', K, 0, 'none') +
-    pth('M-20 -37 Q-2 -33 19 -37 Q20 -41 12 -41 L10 -55 Q-1 -59 -11 -55 L-13 -41 Q-21 -41 -20 -37Z', K, 0, 'none') +
-    `<g class="curlC4">${pth('M-9 -27 C-15 -24 -21 -25 -23 -30 C-24 -34 -20 -35 -19 -32', 'none', 2.6, K, { 'stroke-linecap': 'round' })}</g>`;
-}
 // The cover: the gold medallion with its crown, the same as on the other
 // parts. In it, the golden carriage rolls up the north road in the sun, with
 // Boots racing far ahead; and at the end of the road, under a dark cloud, at
@@ -60,10 +51,6 @@ function p4Cover() {
     s += circ(cx + Math.cos(a) * (R + 12), cy + Math.sin(a) * (R + 12), 4.5, i % 2 ? '#9e2b2f' : '#2b4a8b', 1.2);
   }
   return s + crown(cx, cy - R - 30, 1.15);
-}
-function tapWindowC4(c) {
-  c.once(c.el, 'twirlingC4', 1900);
-  c.pop(704, 330, 'heh, heh…', 32);
 }
 function tapCoachC4(c) {
   c.once(c.el, 'rolling', 2200);
@@ -132,10 +119,6 @@ function tapGeese4(c) {
   c.once(c.el, 'honking4', 2400);
   c.pop(330, 130, 'honk!', 38);
   c.pop(560, 230, 'honk!', 32, 450);
-}
-function tapCartA4(c) {
-  c.once(c.el, 'rollingA4', 2800);
-  c.pop(640, 480, 'creeeak…', 36);
 }
 function tapLeavesA4(c) {
   c.once(c.el, 'flurrying', 3600);

@@ -62,71 +62,8 @@ function stumpRows4(top, keep, seed) {
 }
 
 /* ---------- page 10 ---------- */
-// How high the bare ground goes, page 10.
-const bareTop410 = x => 300 - 44 * Math.sin(Math.max(0, Math.min(1, (x - 60) / 1080)) * Math.PI) + 10 * Math.sin(x / 92) + 6 * Math.sin(x / 37);
 // Both hands clasped low in front, for someone who is sorry.
 EXTRA_POSES.clasp4 = ({ sx, sy, side, H }) => [[sx + side * H * .05, sy + H * .16], [side * H * .022, sy + H * .235]];
-const ASHAMED4 = { eyes: 'down', brows: 'worried', mouth: 'frown' };
-// The youngest one's cap, held in both hands.
-function capInHands4() {
-  return pth('M-25 -6 C-25 -26 22 -28 25 -8 Q38 -5 37 2 L12 2 Q-6 -3 -25 -6Z', CUTTER_YOUNG.hatCol, 2.2) + pth('M-18 -8 Q0 -14 18 -9', 'none', 1.3, 'rgba(30,20,10,.5)');
-}
-// Page 10: “Where did all the money go?” asked the prince. “The foreman sold
-// it for next to nothing,” they mumbled. We are standing behind the prince,
-// looking up the mountain. Where there used to be a forest there is nothing
-// but rows and rows of stumps, hundreds of them, right up to the last dark
-// edge of the woods. His arm sweeps across it all as he turns to the
-// woodcutters, and not one of them can look him in the eye. Beside him the
-// seller's old sign leans on a post: a whole pile, one coin. Tap the sign and
-// it rocks; tap the woodcutters and they shuffle and mumble; tap the one tree
-// left standing and it falls.
-function p4Page10() {
-  let s = middaySky('skyP4p10', 420);
-  s += cloud(196, 78, 120) + cloud(1010, 64, 104);
-  s += northMountain(640, 476, 1560, 436);
-  // the bare ground, from the edge of the woods down to our feet
-  let edge = `M-10 ${f(bareTop410(-10))}`;
-  for (let x = 20; x <= 1220; x += 24) edge += ` L${x} ${f(bareTop410(x))}`;
-  s += pth(edge + ' L1220 810 L-10 810Z', '#cdb07c', 2.2, '#8a6a3c');
-  s += pth('M-10 470 C260 424 520 444 760 430 C960 420 1100 446 1210 434 L1210 810 L-10 810Z', '#d6bc8a', 0, 'none') + pth('M-10 640 C240 606 520 632 760 618 C960 608 1100 626 1210 616 L1210 810 L-10 810Z', '#dfc998', 0, 'none');
-  // gullies, where the rain has begun to wash the soil away
-  for (const [x, y, k] of [[270, 300, 1], [470, 286, 1.2], [700, 280, 1.1], [930, 300, 1], [1120, 320, .9]]) s += pth(`M${x} ${y} q${f(16 * k)} ${f(50 * k)} ${f(-8 * k)} ${f(96 * k)} t${f(20 * k)} ${f(120 * k)}`, 'none', 3 * k, '#a9793f', { opacity: .55 });
-  const clear = (x, y) => !(y > 640 && (x < 285 || (x > 300 && x < 530) || (x > 610 && x < 1180))) && !(x > 330 && x < 480 && y > 420) && !(x > 640 && x < 1150 && y > 400) && y < 786 && !(x < 262 && y > 540);
-  s += stumpRows4(bareTop410, clear, 4110);
-  // the one tree they left
-  s += `<g data-tap="tree410" data-px="560" data-py="190">${rct(470, 214, 180, 140, 'transparent', 0, 'none')}<g class="tree410">${fir(560, 330, 74)}</g><g class="dust410">${[[604, 330, 12], [628, 326, 9], [584, 334, 8]].map(([x, y, q]) => circ(x, y, q, '#eadcb6', 1.2, '#b39a64')).join('')}</g></g>`;
-  // the seller's sign, leaning on a post
-  s += ell(150, 742, 116, 12, 'rgba(70,50,20,.24)', 0, 'none') + timber(186, 566, 20, 176, '#8f7a5e') + pth('M186 566 l10 -10 l10 10', '#a59072', 2.2);
-  s += `<g data-tap="sign410" data-px="150" data-py="570">${rct(8, 592, 262, 172, 'transparent', 0, 'none')}<g class="sign410">${priceBoard(138, 674, 236, ['a whole pile,', 'one coin!'], 722, 7, 27)}</g></g>`;
-  s += longGrass(58, 744, 40, 26, 4101, '#b3a55e') + longGrass(238, 746, 30, 22, 4102, '#b3a55e');
-  // the woodcutters, looking at their boots
-  const K = 1.42, men = [[WOODCUTTER, 838, 738, { L: 'down', R: 'down' }], [CUTTER_THIN, 976, 748, { L: 'elbow4', R: 'down' }], [CUTTER_YOUNG, 1106, 760, { L: 'hold', R: 'hold' }], [CUTTER_BIG, 696, 756, { L: 'clasp4', R: 'clasp4' }]];
-  s += '<g data-tap="mumble410" data-px="880" data-py="330">';
-  men.forEach(([sp, x, y, arms], i) => {
-    const young = sp === CUTTER_YOUNG, wide = sp === CUTTER_BIG ? 1.12 : 1, who = young ? Object.assign({}, sp, { hat: null }) : sp;
-    const [hx, hy] = [0, -sp.H + sp.headR * 2.07 + sp.H * .06 + sp.H * .2];
-    s += ell(x, y + 2, 78 * wide, 10, 'rgba(70,50,20,.24)', 0, 'none') + `<g class="mumble410" style="animation-delay:${i * 130}ms">` + g(`translate(${x},${y}) scale(${f(K * wide * 100) / 100},${K})`, fineLines(person(who, { arms, face: ASHAMED4, tilt: [4, -5, -4, 3][i] }) + (young ? g(`translate(${hx},${f(hy + 8)})`, capInHands4()) : ''), .78)) + '</g>';
-  });
-  s += '</g>';
-  // the prince, from behind
-  s += ell(420, 782, 120, 10, 'rgba(70,50,20,.26)', 0, 'none');
-  s += g('translate(420,782) scale(1.72)', fineLines(princeBack4({ L: [[-62, -176], [-104, -212]], R: [[56, -150], [86, -172]] }, true), .74));
-  return s;
-}
-function tapSign410(c) {
-  c.once(c.el, 'rocking410', 1700);
-  c.pop(150, 560, 'creak, creak', 32);
-}
-function tapMumble410(c) {
-  c.once(c.el, 'mumbling410', 2100);
-  c.pop(770, 320, 'mumble…', 34);
-  c.pop(990, 316, 'mumble…', 30, 520);
-}
-function tapTree410(c) {
-  c.once(c.el, 'falling410', 3800);
-  c.pop(540, 220, 'crack…', 32);
-  c.pop(650, 280, 'thud.', 34, 1000);
-}
 
 // Page 10, beside the words: what comes in, and what they need. A whole pile
 // of boards brings in one coin; one new cog costs twelve. The two lots of

@@ -15,45 +15,6 @@ function bootsHic431() {
     `<g class="wide431">${leg}${head('wide')}</g><g class="vain431">${leg}${head('smug')}</g><g class="polite431">${leg}<g class="nod431">${head('closed')}</g></g><g class="wipe431">${head('down')}</g>` +
     `<g class="lip431"><g class="tache431">${thinMoustache(0, -65, 40, 2.9)}</g></g><g class="wipe431"><g class="sweep431">${paw}</g></g>`;
 }
-// Page 35: …and GULP! That was the end of the ogre. The long room again, as we
-// saw it from the doorway on page 21; but the rain has gone, and the low sun
-// is pouring in across the floor. There is nobody in it but Boots, who is
-// sitting on the ogre's coat, licking a paw, with that little hat squashed
-// beside him. The old lord's portrait still hangs crooked: the king will look
-// up at it in Part Five. Tap Boots, or the hat; tap the sunbeam and the dust
-// twinkles in it.
-function p4Page31() {
-  let s = longRoom({ light: 'gold', noTable: true });
-  s += clawMarks4(78, 566, 120, 4283, '#3c6a72');
-  // dust, turning over in the sunlight
-  const q = rng(431);
-  let dust = '';
-  for (let i = 0; i < 34; i++) {
-    const t = q(), x = 250 + t * 520 + (q() - .5) * 190, y = 190 + t * 400 + (q() - .5) * 210;
-    dust += `<g class="mote431" style="animation-delay:${f(-q() * 6)}s">${i % 4 ? circ(x, y, 1.8 + q() * 2, '#fff6cf', 0, 'none') : star4(x, y, 5 + q() * 4, '#fff6cf')}</g>`;
-  }
-  s += `<g data-tap="dust431" data-px="440" data-py="300">${pth('M140 110 L410 110 L900 600 L470 600Z', 'transparent', 0, 'none')}${dust}</g>`;
-  // the coat, and Boots on it
-  const [x, y] = PLACE427.clothes;
-  s += g(`translate(${x - 106},${y - 18}) scale(1.22)`, ogreClothes4({ noHat: true }));
-  s += `<g data-tap="lick431" data-px="${x - 110}" data-py="500">${rct(x - 196, 520, 150, 210, 'transparent', 0, 'none')}${g(`translate(${x - 118},${y - 72}) scale(1.82)`, fineLines(`<g class="hic431"><g class="lick431">${bootsHic431()}</g></g>`, .8))}</g>`;
-  s += `<g data-tap="hat431" data-px="${x - 6}" data-py="650">${rct(x - 44, 640, 150, 150, 'transparent', 0, 'none')}${g(`translate(${x - 2},${y - 60})`, `<g class="hat431">${g('translate(0,8) rotate(17) scale(1.2,.92)', sellerHatOnly(21))}</g>`)}</g>`;
-  // the last there ever was of the ogre: a squeak in a bubble
-  s += g(`translate(${x - 118},${y - 72})`, `<g class="bubble431" style="pointer-events:none">${circ(0, 0, 54, 'rgba(255,252,240,.82)', 2.6, '#7fa3ae') + pth('M-40 -18 C-34 -34 -22 -42 -8 -44', 'none', 4, '#ffffff', { 'stroke-linecap': 'round' }) + pth('M36 24 C30 32 24 36 16 39', 'none', 2.6, '#ffffff', { 'stroke-linecap': 'round' })}<text y="9" text-anchor="middle" font-family="${HAND}" font-style="italic" font-size="29" fill="${SEPIA}">squeak!</text></g>`);
-  return s;
-}
-// The fifth joke. Lick, lick… HIC! Out comes one tiny squeak, and the hat
-// jumps; and there on Boots's lip is the ogre's moustache. He rather likes it;
-// then he wipes it off. "Pardon me." The times are in gags.py.
-function tapLick431(c) {
-  if (c.pg.classList.contains('gag431')) return;
-  c.pop(736, 500, 'lick, lick…', 40);
-  if (reduceMotion.matches) return;
-  c.once(c.pg, 'gag431', 6350);
-  c.pop(540, 500, 'HIC!', 88, 1500);
-  c.pop(736, 500, 'pardon me.', 44, 4800);
-}
-const tapHat431 = tapLick431;
 function tapDust431(c) {
   c.once(c.el, 'twinkling431', 2400);
   c.sparks(480, 360, 16, ['#fff6cf', '#ffe9a0', '#ffffff'], 190, true);
@@ -160,11 +121,6 @@ function tapCoachE4(c) {
 function tapSailsE4(c) {
   c.once(c.el, 'turningE4', 3600);
   c.pop(612, 372, 'creak, whoosh…', 28);
-}
-function tapPurrE4(c) {
-  c.once(c.el, 'purringE4', 2200);
-  c.once(c.el, 'winking', 900);
-  c.pop(420, 400, 'prrrrr…', 40);
 }
 // The end, beside the words: red sky at night. The end picture is a glowing
 // sunset. Here is why it glows. A shepherd on a hill, under the thin skin of

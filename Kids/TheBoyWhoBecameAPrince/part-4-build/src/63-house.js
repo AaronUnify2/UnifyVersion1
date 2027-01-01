@@ -23,66 +23,6 @@ function ogreBack4(o = {}) {
 }
 // The edge of the trees that are left, page 28.
 const cutTop425 = x => 292 - 34 * Math.sin(Math.max(0, Math.min(1, (x - 80) / 1000)) * Math.PI) + 8 * Math.sin(x / 70) + 4 * Math.sin(x / 31);
-// What he is so proud of: the woodlot in front, cut to the ground and not one
-// young tree in it, and the mountain behind, cut more than halfway up. Over
-// in the west the rain is clearing.
-function cutView425() {
-  let s = greySky4('skyP4p25', .5, 330);
-  s += `<linearGradient id="clear425" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#fff0bd"/><stop offset=".42" stop-color="#fbe6b4" stop-opacity=".55"/><stop offset=".7" stop-color="#fbe6b4" stop-opacity="0"/></linearGradient>` + rct(0, 40, 1200, 330, 'url(#clear425)', 0, 'none');
-  s += northMountain(520, 362, 1180, 282);
-  s += rainCloud4(1070, 150, 380, .3) + rainCloud4(862, 92, 380, 0);
-  // the last of the trees, along the edge of the cutting
-  const r = rng(4251);
-  for (let x = 70; x < 1180; x += 25 + r() * 15) if (Math.abs(x - 330) > 40) s += fir(x, cutTop425(x) + 6, 58 + r() * 26);
-  s += bareSlope4(cutTop425, 470, 4252);
-  // the woodcutters, either side of the next one
-  const tx = 330, ty = cutTop425(330) + 22;
-  s += `<g data-tap="chop425" data-px="${tx}" data-py="200">${rct(220, 170, 220, 150, 'transparent', 0, 'none')}<g class="tipper">${fir(tx, ty, 124)}</g>${g(`translate(${tx - 44},${f(ty + 18)}) scale(.27)`, fineLines(axeman(WOODCUTTER), 1.4)) + g(`translate(${tx + 44},${f(ty + 22)}) scale(-.27,.27)`, fineLines(axeman(WOODCUTTER2), 1.4))}</g>`;
-  // the woodlot: a fence round nothing but stumps
-  s += pth('M-10 470 C240 452 620 462 1210 450 L1210 810 L-10 810Z', '#a79f63', 2.4, '#6f6c40');
-  for (let x = 20; x < 1200; x += 74) s += timber(x, 436 - x * .008, 8, 34, '#8a7a63');
-  for (const y of [446, 458]) s += ln(10, y, 1200, y - 10, INK, 6) + ln(10, y, 1200, y - 10, '#a39277', 3.4);
-  for (const [x, y, a, b] of [[170, 640, 90, 12], [470, 560, 70, 8], [560, 676, 110, 13]]) s += ell(x, y, a, b, '#8a7546', 2, '#6b5a34') + ell(x - 4, y - 1, a * .86, b * .7, '#c3cdd0', 0, 'none') + pth(`M${x - a * .5} ${y - 2} h${a * .5}`, 'none', 2, 'rgba(255,255,255,.8)');
-  const q = rng(4253);
-  [[494, 11, 62], [526, 15, 84], [568, 20, 110], [622, 27, 144], [690, 35, 182]].forEach(([y, w, gap], j) => {
-    for (let x = 40 + (j % 2) * gap * .5; x < 1180; x += gap) { const X = x + (q() - .5) * gap * .22, Y = y + (q() - .5) * w * .7; s += ell(X + 4, Y + 1, w * 1.5, w * .3, 'rgba(60,50,20,.25)', 0, 'none') + fineLines(stump(X, Y, w), Math.min(1, .5 + w / 50)); }
-  });
-  return s;
-}
-// Page 28: “I had my woodcutters cut down every tree in the woodlot, and
-// plant none. And when those were gone, I sent them up the mountain!” We are
-// behind the ogre, at the big window, thrown wide open. With one great arm he
-// shows off what he has done. Boots has jumped up on to the sill to look.
-// Tap the woodcutters and another tree comes down; tap the ogre and he points
-// harder; tap Boots and his ears twitch.
-function p4Page25() {
-  const W = { x: 92, y: 52, w: 1016, h: 632 };
-  let s = rct(-10, -10, 1220, 820, '#8a7d6c', 0, 'none') + `<clipPath id="win425"><rect x="${W.x}" y="${W.y}" width="${W.w}" height="${W.h}"/></clipPath><g clip-path="url(#win425)">${cutView425()}</g>`;
-  // the window frame, the two halves of the window folded back, and the sill
-  s += pth(`M${W.x - 26} ${W.y - 26} H${W.x + W.w + 26} V${W.y + W.h} H${W.x + W.w} V${W.y} H${W.x} V${W.y + W.h} H${W.x - 26}Z`, MANOR.trim, 3.2);
-  s += pth(`M${W.x} ${W.y} L${W.x + 74} ${W.y + 34} L${W.x + 74} ${W.y + W.h - 40} L${W.x} ${W.y + W.h}Z`, 'rgba(214,228,232,.42)', 3) + pth(`M${W.x + 8} ${W.y + 16} L${W.x + 66} ${W.y + 42} L${W.x + 66} ${W.y + W.h - 50} L${W.x + 8} ${W.y + W.h - 14}Z`, 'none', 9, MANOR.trim) + pth(`M${W.x + 4} ${W.y + 8} L${W.x + 70} ${W.y + 38} L${W.x + 70} ${W.y + W.h - 44} L${W.x + 4} ${W.y + W.h - 6}Z`, 'none', 1.6) + ln(W.x + 10, W.y + 226, W.x + 64, W.y + 232, MANOR.trim, 9);
-  // the curtains
-  for (const k of [-1, 1]) {
-    const e = k < 0 ? -10 : 1210, m = k < 0 ? 78 : 1122;
-    s += pth(`M${e} -10 L${m} -10 C${m + k * 4} 200 ${m - k * -20} 420 ${m + k * 24} 560 C${m + k * 10} 660 ${m} 740 ${m - k * 4} 810 L${e} 810Z`, '#4f7c86', 3.2) + pth(`M${m + k * 22} -10 C${m + k * 24} 240 ${m + k * 40} 460 ${m + k * 40} 560 C${m + k * 34} 680 ${m + k * 26} 740 ${m + k * 24} 810 M${m + k * 52} -10 C${m + k * 54} 300 ${m + k * 58} 520 ${m + k * 58} 810`, 'none', 2.6, '#386069');
-  }
-  s += rct(40, W.y + W.h, 1120, 26, MANOR.trim, 3.2) + rct(52, W.y + W.h + 26, 1096, 12, '#b8ad96', 2.6) + rct(-10, W.y + W.h + 38, 1220, 100, '#7a5a3d', 3);
-  for (let x = 20; x < 1200; x += 150) s += rct(x, W.y + W.h + 54, 116, 90, 'none', 2.6, '#5a412c');
-  // Boots, up on the sill
-  s += ell(236, 692, 64, 8, 'rgba(30,20,10,.35)', 0, 'none') + `<g data-tap="sill425" data-px="236" data-py="480">${rct(160, 484, 160, 206, 'transparent', 0, 'none')}${g('translate(236,692) scale(1.5)', bootsBehind4())}</g>`;
-  // the ogre, showing it all off
-  const K = 1.72, oy = 1128, ox = 944, L = (x, y) => [(x - ox) / K, (y - oy) / K];
-  s += `<g data-tap="proud425" data-px="900" data-py="130">${g(`translate(${ox},${oy}) scale(${K})`, fineLines(`<g class="jab425">${ogreArmAt(-1, 'point', L(712, 462), L(604, 470), L(528, 318))}</g>` + ogreBack4(), .74))}</g>`;
-  return s;
-}
-function tapChop425(c) {
-  c.once(c.el, 'chopping', 3600);
-  c.pop(330, 150, 'chop, chop…', 34);
-}
-function tapProud425(c) {
-  c.once(c.el, 'proud425', 1500);
-  c.pop(470, 590, 'all of them!', 48);
-}
 function tapSill425(c) {
   c.once(c.el, 'pricking420', 1500);
   c.pop(236, 476, 'oh.', 38);
@@ -95,92 +35,8 @@ function logHeap4(x, y, n, r) {
   rows.forEach((m, j) => { for (let i = 0; i < m; i++) { const X = x + (i - (m - 1) / 2) * r * 2.06 + (m < w - j ? -(w - j - m) * r * 1.03 : 0), Y = y - r - j * r * 1.78; s += circ(X, Y, r, '#e3c08a', 1.8, SEPIA) + circ(X, Y, r * .5, 'none', 1.2, '#a87a42'); } });
   return s;
 }
-// Page 28, beside the words, polished: Part Three's two ways, as a chart of
-// the wood each year brings. Cut them all, and year one brings one big pile,
-// and after that nothing at all, only stumps. Cut one and plant one, and the
-// wood stays standing and brings a smaller pile every year, for ever. (No
-// counting of when the slow way catches up: real trees take many years to
-// grow back, so that would not be true.)
-function dv4TwoWays() {
-  let s = vigSheet('Two Ways to Harvest a Forest', 425, 30);
-  const xs = [114, 200, 286, 372, 458], A = 236, Bg = 404;
-  // the years along the top
-  s += note(54, 112, 'year', 24, 'middle');
-  xs.forEach((x, i) => { s += stepTag(x, 104, i + 1); });
-  s += note(532, 112, 'and on', 24, 'middle');
-  for (const x of [157, 243, 329, 415, 501]) s += ln(x, 128, x, Bg + 6, SEPIA, 1.2, { 'stroke-dasharray': '3 6', opacity: .6 });
-  // cut them all: one big pile, then nothing but stumps
-  s += note(40, 152, 'cut them all', 26);
-  s += ln(76, A, 566, A, SEPIA, 2.4) + hatchFill(`M76 ${A} h490 v8 h-490Z`, 'hatch', .5);
-  xs.forEach((x, i) => { s += stump(x - 26, A, 14) + stump(x + 28, A, 13); if (i) s += stump(x, A, 12); });
-  s += stump(520, A, 13) + stump(548, A, 12);
-  s += logHeap4(xs[0], A - 1, 10, 9.4);
-  s += note(330, 206, 'then none for a lifetime', 26, 'middle');
-  // cut one, plant one: the wood stays, and a pile every year
-  s += note(40, 286, 'cut one, plant one', 26);
-  s += ln(76, Bg, 566, Bg, SEPIA, 2.4) + hatchFill(`M76 ${Bg} h490 v8 h-490Z`, 'hatch', .5);
-  xs.forEach((x, i) => {
-    // two grown trees, this year's stump, and the little one planted by it
-    s += fir(x - 28, Bg, 92 - (i % 2) * 8) + fir(x + 4, Bg, 84 + (i % 2) * 8) + stump(x + 24, Bg, 12) + youngTree(x + 37, Bg, 36, 4260 + i, 'summer');
-    s += logHeap4(x - 8, Bg - 1, 3, 9.4);
-  });
-  s += fir(518, Bg, 88) + fir(546, Bg, 76);
-  return s + note(300, 462, 'Cut one, plant one: wood every year, for ever.', 24, 'middle');
-}
 
 /* ---------- page 29 ---------- */
-// Page 29: “And when all the trees are gone?” asked Boots. The ogre just
-// shrugged. Everything in one line, down the middle: the bare mountain in the
-// window, the ogre in front of it with his hands turned up, and little Boots
-// in front of him, looking up and waiting for an answer. Tap the ogre and he
-// shrugs again; tap the coins and one rolls off the edge, and nobody picks it
-// up; tap Boots.
-function p4Page26() {
-  const W = { x: 300, y: 64, w: 600, h: 470 };
-  let s = rct(-10, -10, 1220, 600, '#b3a286', 0, 'none');
-  for (let y = 40; y < 420; y += 72) for (let x = 24 + (y % 144 ? 0 : 54); x < 1200; x += 108) s += g(`translate(${x},${y}) scale(1.05)`, pth('M-9 -10 L-6 -5 L0 -7 L6 -5 L9 -10 C12 0 10 12 0 14 C-10 12 -12 0 -9 -10Z', 'none', 1.8, '#9b8b68', { opacity: .6 }));
-  s += rct(-10, 440, 1220, 400, '#735539', 3) + rct(-10, 430, 1220, 14, '#553c29', 2.6);
-  for (let x = 14; x < 1200; x += 120) s += rct(x, 466, 92, 240, 'none', 2.6, '#553c29');
-  // the window and what is left of the mountain
-  let v = `<linearGradient id="dull426" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bccacd"/><stop offset=".7" stop-color="#ebe5cc"/></linearGradient>` + rct(W.x, W.y, W.w, W.h, 'url(#dull426)', 0, 'none');
-  for (const [x, y, w] of [[390, 130, 170], [820, 120, 200]]) v += cloud(x, y, w).replace(/#fdfdfb/g, '#d9dcd8').replace(/#8fa6c4/g, '#9aa5a8').replace(/#b8c8dc/g, '#b4bdbf');
-  v += northMountain(600, 470, 690, 372, CUTTING.later, { wash: true });
-  v += pth('M290 466 C420 452 760 452 910 464 L910 560 L290 560Z', '#8d6b45', 2.4, '#5f4527') + channels4([[[[420, 456], [440, 490], [410, 540]], 3, 9], [[[760, 456], [748, 486], [790, 540]], 3, 9]], {});
-  s += rct(W.x - 24, W.y - 24, W.w + 48, W.h + 48, MANOR.trim, 3.2) + `<clipPath id="win426"><rect x="${W.x}" y="${W.y}" width="${W.w}" height="${W.h}"/></clipPath><g clip-path="url(#win426)">${v}</g>` + rct(W.x, W.y, W.w, W.h, 'none', 3);
-  for (const x of [W.x + 150, W.x + 450]) s += rct(x - 6, W.y, 12, W.h, MANOR.trim, 2.4);
-  // the curtains, hanging straight down on either side
-  s += ln(150, 26, 1050, 26, INK, 15) + ln(150, 26, 1050, 26, '#8a6038', 10) + circ(144, 26, 12, GOLD, 2.6) + circ(1056, 26, 12, GOLD, 2.6);
-  for (const k of [-1, 1]) {
-    const a = 600 + k * 430, b = 600 + k * 300;
-    s += pth(`M${a} 36 L${b} 36 C${b + k * 4} 200 ${b + k * 40} 340 ${b + k * 64} 420 C${b + k * 50} 520 ${b + k * 40} 600 ${b + k * 40} 680 L${a} 680Z`, '#4f7c86', 3.2);
-    for (const t of [.25, .5, .75]) s += pth(`M${f(a + (b - a) * t)} 38 C${f(a + (b - a) * t)} 240 ${f(a - k * 60 * t)} 360 ${f(a - k * 62 * t)} 430 C${f(a - k * 66 * t)} 520 ${f(a - k * 80 * t)} 600 ${f(a - k * 84 * t)} 680`, 'none', 2.4, '#386069');
-    s += pth(`M${a + k * 4} 408 Q${a - k * 34} 436 ${b + k * 58} 410 L${b + k * 58} 430 Q${a - k * 34} 456 ${a + k * 4} 430Z`, GOLD, 2.4);
-    for (let i = 0; i < 4; i++) s += circ(a - k * (12 + i * 34), 26, 11, 'none', 5.6, INK) + circ(a - k * (12 + i * 34), 26, 11, 'none', 3, '#d9b25a');
-  }
-  // the ogre
-  s += `<g data-tap="shrug426" data-px="600" data-py="230">${g('translate(600,934) scale(1.24)', fineLines(ogre({ arms: { L: 'shrug', R: 'shrug' }, eyes: 'smug', mouth: 'flat', noLegs: true }), .9))}</g>`;
-  // the table, end to end, and his heaps of coins
-  s += rct(-10, 700, 1220, 120, '#56331c', 3) + pth('M-10 664 L1210 664 L1210 704 L-10 704Z', '#95603a', 3.2) + ln(-10, 672, 1210, 672, 'rgba(255,230,180,.45)', 4);
-  const q = rng(426), T = 676;
-  let heap = '';
-  for (const k of [-1, 1]) {
-    for (const [dx, n, sil] of [[560, 13, 1], [522, 19, 0], [484, 24, 0], [446, 16, 1], [408, 20, 0], [370, 11, 0], [332, 6, 1]]) heap += coinStack(600 + k * dx, T, n + Math.round(q() * 2), 19, !!sil);
-    for (let i = 0; i < 26; i++) { const t = i / 26; heap += coinTilt(600 + k * 262 + (q() - .5) * 120 * (1 - t), T - 3 - t * 40 - q() * 4, 14, (q() - .5) * 56); }
-  }
-  s += `<g data-tap="roll426" data-px="880" data-py="540">${rct(770, 560, 430, 120, 'transparent', 0, 'none')}${rct(0, 560, 430, 120, 'transparent', 0, 'none')}${heap}<g class="roll426">${g('translate(800,652)', circ(0, 0, 15, '#f0c94e', 2.4) + circ(0, 0, 10, 'none', 1.6, '#b8902e') + pth('M-5 -8 q6 -5 11 0', 'none', 2, '#fff3c0'))}</g></g>`;
-  // Boots, waiting
-  s += `<g data-tap="wait426" data-px="600" data-py="530">${g('translate(600,836) scale(2)', fineLines(bootsBehind4(), .8))}</g>`;
-  return s;
-}
-function tapShrug426(c) {
-  c.once(c.el, 'shrugging426', 1900);
-  c.pop(600, 230, '…', 64);
-}
-function tapRoll426(c) {
-  c.once(c.el, 'rolling426', 4200);
-  c.pop(790, 560, 'tink…', 34, 700);
-  c.pop(850, 620, 'tink…', 28, 1300);
-}
 function tapWait426(c) {
   c.once(c.el, 'pricking420', 1500);
   c.pop(600, 540, 'well?', 38);

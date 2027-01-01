@@ -90,27 +90,6 @@ function p4Page21() {
   s += `<g class="fly421" style="pointer-events:none"><g class="flyx421"><g class="flyy421"><g class="spin421">${coatButton4()}</g></g></g></g>`;
   return s;
 }
-// Small, bigger, bigger still, and then the ogre.
-function grow421(c) {
-  const p = c.pg.classList;
-  p.remove('mid421a', 'mid421b'); p.add('pre421');
-  const puff = n => { const e = c.pg.querySelector(`.puff421.p${n}`); if (e) c.once(e, 'go', 900); };
-  c.later(() => { puff(1); c.pop(330, 480, 'he grew…', 40); }, 700);
-  c.later(() => p.add('mid421a'), 950);
-  c.later(() => { puff(2); c.pop(330, 372, 'and grew…', 52); }, 1900);
-  c.later(() => p.add('mid421b'), 2150);
-  c.later(() => { puff(3); c.pop(300, 250, 'and GREW!', 66); }, 3100);
-  c.later(() => { p.remove('pre421', 'mid421a', 'mid421b'); }, 3400);
-}
-function start421(c) {
-  if (reduceMotion.matches) { c.pg.classList.remove('pre421'); return; }
-  grow421(c);
-}
-function tapFeet421(c) {
-  if (c.pg.classList.contains('pre421') || c.pg.classList.contains('gag421')) return;
-  if (reduceMotion.matches) return;
-  grow421(c);
-}
 // The second joke. He roars so hard that a button flies off his coat. It
 // bounces over to Boots, who is in the middle of a yawn, and as he stretches
 // he bats it straight back where it came from. The times are in gags.py.
@@ -142,7 +121,6 @@ function tapJump421(c) {
   c.once(c.el, 'jumping421', 1000);
   c.pop(1010, 476, 'jingle!', 34);
 }
-const tapHuh421 = tapRoar421;
 
 // Page 22, beside the words: looking bigger. The ogre grows to frighten; and
 // so do many animals, to scare off an enemy. Above, each one as it usually
@@ -229,17 +207,6 @@ function dv4Owl(o = {}) {
   // its toes round the branch
   for (const k of [-1, 1]) s += pth(`M${k * 10} -6 l${k * -3} 7 M${k * 10} -6 l0 8 M${k * 10} -6 l${k * 3} 7`, 'none', 2.6, '#8a7a62');
   return s;
-}
-function dv4LookBigger() {
-  let s = vigSheet('Looking Bigger', 421, 32);
-  const top = 200, low = 394, k = .78, xs = [112, 300, 490];
-  s += ln(40, top, 560, top, SEPIA, 2) + ln(40, low, 560, low, SEPIA, 2.4);
-  s += g(`translate(${xs[0] - 4},${top}) scale(${k})`, fineLines(bootsCat('walk'), 1.2)) + g(`translate(${xs[0] - 6},${low}) scale(${k})`, fineLines(dv4CatPuffed(), 1.2));
-  s += g(`translate(${xs[1]},${top}) scale(${k * 1.1})`, dv4Toad()) + g(`translate(${xs[1]},${low}) scale(${k * 1.1})`, dv4Toad({ puffed: true }));
-  s += g(`translate(${xs[2]},${top - 3}) scale(${k})`, dv4Owl()) + g(`translate(${xs[2]},${low - 3}) scale(${k})`, dv4Owl({ spread: true }));
-  for (const x of xs) s += arrow(x, top + 14, x, top + 54, 2.6);
-  s += note(xs[0], low + 34, 'fur on end', 24, 'middle') + note(xs[1], low + 34, 'puffed up', 24, 'middle') + note(xs[2], low + 34, 'wings wide', 24, 'middle');
-  return s + note(300, 470, 'Many animals puff up to scare off an enemy.', 24, 'middle');
 }
 
 /* ---------- page 24 ---------- */

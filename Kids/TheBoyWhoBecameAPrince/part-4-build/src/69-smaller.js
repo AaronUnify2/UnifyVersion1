@@ -327,34 +327,6 @@ function tapNextSmaller4(c) {
   c.pop(930, 330, 'smaaaller…', 36, 700);
 }
 
-// Beside the words: how many times must you fold a ribbon as long as a cow
-// before it is as short as a mouse? Only five. A big cow is about 2.4 metres
-// long. Folded in half: 1.2 metres; 60 centimetres; 30, a good pumpkin; 15;
-// and 7.5, which is a house mouse without its tail. Everything is to scale.
-function vSmaller4() {
-  let s = vigSheet('From a Cow to a Mouse in Five Folds', 433, 29);
-  const x0 = 62, W = 330, gy = 302, m = W / 2.4, k = W / 173, y = i => 326 + i * 25;
-  s += ln(44, gy, 556, gy, SEPIA, 2.2);
-  s += fineLines(cow(x0 + 95 * k, gy, k), .8);
-  s += note(492, 150, 'one cow:', 26, 'middle') + note(492, 180, '2.4 metres', 26, 'middle');
-  s += g(`translate(494,${gy}) scale(.72)`, fineLines(bootsCat('sit', { eyes: 'smug' }), 1.1));
-  // the ribbon, folded in half, and in half again
-  for (let i = 0; i <= 5; i++) {
-    const w = W / 2 ** i, yy = y(i);
-    s += rct(x0, yy - 7, w, 14, '#c0453a', 1.8, SEPIA, i > 3 ? {} : { rx: 2 });
-    if (i < 5) s += ln(x0 + w / 2, yy - 6, x0 + w / 2, yy + 6, '#f6d9c8', 2, { 'stroke-dasharray': '3 3' });
-    // the half that has been folded over, and the number of folds so far
-    if (i) s += rct(x0 + w, yy - 7, w, 14, 'rgba(192,69,58,.1)', 1.4, SEPIA, { 'stroke-dasharray': '4 4' }) + note(50, yy + 8, String(i), 24, 'end');
-  }
-  s += g(`translate(${x0 + W / 4 + 30},${y(3) + 8})`, pumpkinSmaller4(.3 * m, 1.6));
-  s += note(204, y(3) + 6, '3 folds: a pumpkin', 26);
-  s += note(204, y(5) + 6, '5 folds: a mouse', 26);
-  // the mouse, too small to see, and a glass to see it with
-  const mx = x0 + W / 16 + 12, my = y(5) + 8, gx = 482, gz = 392, R = 52;
-  s += g(`translate(${f(mx)},${my}) scale(.115)`, mouse());
-  s += pth(`M${gx + 36} ${gz + 38} L${gx + 58} ${gz + 60}`, "none", 13, SEPIA) + pth(`M${gx + 36} ${gz + 38} L${gx + 58} ${gz + 60}`, "none", 8, "#8a6038") + circ(gx, gz, R, "#fdf8ea", 9, SEPIA) + circ(gx, gz, R, "none", 5, "#c9a04b") + g(`translate(${gx - 6},${gz + 37}) scale(.64)`, fineLines(mouse(), .9));
-  return s;
-}
 const ROBIN_Smaller4 = [322, 504, .9, true];
 const TAPS_Smaller4 = { mouseSmaller4: tapMouseSmaller4, bootsSmaller4: tapBootsSmaller4, tailSmaller4: tapTailSmaller4, boardSmaller4: tapBoardSmaller4, cowSmaller4: tapCowSmaller4, nextSmaller4: tapNextSmaller4 };
 const NOTE_Smaller4 = 'The long room again, and in the middle of it a colossal grey mouse, paws on hips, ears brushing the beam, with the same thin moustache and a very satisfied smile. A floorboard is giving way under his feet, the ogre’s coat lies on his tail, and a cow has looked in at the window to find a mouse bigger than she is. Boots stands in front, looking at his claws. In a round gold picture is the next POOF!: the mouse, arms flung wide, no bigger than the pumpkin beside him, and Boots yawning. Tap the mouse and he goes POOF! smaller, and smaller again, with a new pose and a higher ta-da each time, while Boots says “smaller” with a bigger yawn; then he puffs himself back up. Tap Boots for an enormous yawn, and the mouse catches it; tap the tail, the floorboard or the mouse’s toes, the cow, or the round picture. Beside it, a ribbon as long as a cow, folded in half: after three folds it is as long as a pumpkin, and after five, a mouse.';
