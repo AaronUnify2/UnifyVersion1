@@ -333,7 +333,7 @@ numbers here are the ones printed in the book.
 ## "But the king said…" (1 January 2027)
 
 Aaron's own idea, and the thread that ties Part Four together. Part Four now has
-43 pages and Part Five 53.
+43 pages and Part Five 53 (57 since the three generations, below).
 
 - **The refrain.** At each of the three troubles somebody says "but the king said
   so", and the king says **"I never said that!"** You may steal if you're hungry
@@ -348,10 +348,10 @@ Aaron's own idea, and the thread that ties Part Four together. Part Four now has
   is `part-5-build/src/56-orders.js`.
 - **The ogre owns up (30, 31).** "Nobody does what an ogre says. But everybody
   does what the king says." And nobody ever asked the king if he really said it.
-- **The payoff, in Part Five.** Boots tells the king (47). "If you ever hear that
-  the king said something silly, come and ask me if I really did" (49). That is
-  also why the young man owns up on 50 that he isn't a prince: he has just heard
-  about somebody pretending. And on 53, "this time, the king really did say so."
+- **The payoff, in Part Five.** Boots tells the king (51). "If you ever hear that
+  the king said something silly, come and ask me if I really did" (53). That is
+  also why the young man owns up on 54 that he isn't a prince: he has just heard
+  about somebody pretending. And on 57, "this time, the king really did say so."
 - **What it teaches.** Even if "the king said", what is wrong still has to be put
   right. People trust a good king's word, and a trick spends that trust. When
   something sounds silly, go and ask the one who is meant to have said it.
@@ -361,6 +361,37 @@ Aaron's own idea, and the thread that ties Part Four together. Part Four now has
   14 and 15 are 18 and 19, 15b is 20, 15c is 21, 16 to 23 are six later, 23b is
   30, 23c is 31, 24 to 26 are eight later, 26b is 35, and 27 to 34 are nine later.
 - The page numbers in the sections above are the ones from before this.
+
+## Three kings, three generations (2 January 2027)
+
+Aaron read Part Five and saw that the three kings seemed to be reigning all at
+once. They are **grandfather, father and son**. Part Five now has 57 pages.
+
+- **The rhythm, three times over:** a problem; the king of the day solves it;
+  the years go by; he grows old and passes the crown to his son; and in time a new
+  problem comes. Hungry winters, so the store. A full store, so raiders, so the walls,
+  the deal and the coins. A big, busy kingdom with questions nobody can answer, so
+  the library.
+- **Two pages where the crown changes hands** (6 and 29), drawn alike on purpose.
+- **There is one crown,** gold with points, and all three wear it. It is on the
+  silver coins too. (It used to be an iron band, little towers, and gold.)
+- **The animals are each king's own, and never overlap.** They are to the old kings
+  what Boots is to the young man: the spirit of their time. The squirrel belongs to the
+  first king, the lion to the second, the owl to the third. The one exception is page 26,
+  where the words say the squirrel buried a coin or two: there he is very old and grey.
+- **The lion grows up** during the second king's reign: a cub on 7, 8 and 11, half
+  grown on 10, full grown from 13 ("fully grown now"). The kings age as well:
+  `TP_KING1_OLD`, `TP_KING2_BOY`, `_NEW`, `_GREY`, `_OLD`, `TP_KING3_OLD`.
+- **Why the third king sails.** A wise, well-read king from across the sea visits and
+  solves everybody's troubles (32), so the third king wants a library of his own.
+  Later he sails to his friend's own city, the round one (39), and the friend is first
+  in the golden chain (46). He is `TP_FRIEND`. The mill still stops years later,
+  and shows what the library is for.
+- **The comedy waits.** Aaron said no slapstick, and that he will look at what would be
+  funny in Part Five on another pass. Nothing new here is a joke.
+- In Part Five, printed = working number up to 5; 5b is 6, 6 to 27 are one later, 27b
+  is 29, 28 is 30, 28b and 28c are 31 and 32, 29 to 48 are four later, 48b is 53, and 49
+  to 52 are five later.
 
 ## 5. Real farm jobs, in old-world versions
 
