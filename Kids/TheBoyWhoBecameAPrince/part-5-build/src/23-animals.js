@@ -32,17 +32,19 @@ function tpNut() {
 
 // The squirrel, as tall as the first king (214), his tail taller (260).
 // o.pose: 'stand' | 'bury' | 'offer' | 'point'; o.cheeks: 0 to 1, how full;
-// o.eyes: 'open' | 'shut' | 'big' | 'side'; o.hold: drawn at his front paws.
+// o.eyes: 'open' | 'shut' | 'big' | 'side'; o.hold: drawn at his front paws;
+// o.old: gone grey, with great white eyebrows.
 function tpSquirrel(o = {}) {
+  const coat = o.old ? 'slate1' : 'tawny', pale = o.old ? 'snow1' : 'tawny1', bare = coat === 'tawny' ? TP.tawny[0] : TP.slate[1];
   const pose = o.pose || 'stand', bury = pose === 'bury';
   // the tail first, behind him: up from his back, over in a great curl
-  const tail = tpShape('M-14 -12 C-52 6 -104 -10 -120 -62 C-136 -116 -132 -190 -104 -232 C-84 -262 -44 -268 -26 -242 C-10 -218 -22 -190 -46 -190 C-38 -160 -30 -128 -38 -96 C-42 -72 -30 -58 -10 -50Z', 'tawny', 'b', 3.8) +
+  const tail = tpShape('M-14 -12 C-52 6 -104 -10 -120 -62 C-136 -116 -132 -190 -104 -232 C-84 -262 -44 -268 -26 -242 C-10 -218 -22 -190 -46 -190 C-38 -160 -30 -128 -38 -96 C-42 -72 -30 -58 -10 -50Z', coat, 'b', 3.8) +
     // the paler fur down the middle of it, and the long hairs
-    tpShape('M-34 -26 C-70 -24 -96 -56 -100 -104 C-104 -160 -96 -206 -74 -230 C-62 -242 -44 -240 -42 -226 C-42 -214 -56 -212 -64 -202 C-72 -164 -58 -130 -64 -92 C-66 -62 -54 -42 -34 -26Z', 'tawny1', 'c', 0.01) +
+    tpShape('M-34 -26 C-70 -24 -96 -56 -100 -104 C-104 -160 -96 -206 -74 -230 C-62 -242 -44 -240 -42 -226 C-42 -214 -56 -212 -64 -202 C-72 -164 -58 -130 -64 -92 C-66 -62 -54 -42 -34 -26Z', pale, 'c', 0.01) +
     pth('M-112 -84 l14 -8 M-118 -122 l15 -6 M-116 -160 l15 -2 M-108 -196 l14 4 M-94 -44 l12 -12 M-44 -100 l-13 -8 M-42 -134 l-13 -6 M-50 -166 l-12 -4 M-72 -248 l8 13', 'none', 2.6, TP.walnut[0]);
   let s = `<g class="beasttail">${tail}</g>`;
   // the far back foot
-  s += tpShape('M-4 -2 C-2 -16 20 -20 40 -10 C48 -6 46 0 38 0 L0 0Z', 'tawny', 'c', 3);
+  s += tpShape('M-4 -2 C-2 -16 20 -20 40 -10 C48 -6 46 0 38 0 L0 0Z', coat, 'c', 3);
 
   // the paws, for each pose: the elbow and the paw, far arm then near arm
   const ARM = {
@@ -51,24 +53,24 @@ function tpSquirrel(o = {}) {
     point: [[32, -84, 44, -92], [44, -112, 80, -136]],
     bury: [[34, -104, 74, -110], [22, -90, 64, -96]]
   }[pose];
-  const arm = ([ex, ey, hx, hy]) => tpLimb(`M14 -112 L${ex} ${ey} L${hx} ${hy}`, 12, 'tawny') + ell(hx, hy, 9, 8, TP.tawny[0], 2.8, TP.ink) +
+  const arm = ([ex, ey, hx, hy]) => tpLimb(`M14 -112 L${ex} ${ey} L${hx} ${hy}`, 12, coat) + ell(hx, hy, 9, 8, bare, 2.8, TP.ink) +
     pth(`M${hx + 3} ${hy - 5} l6 -1 M${hx + 4} ${hy} l6 1`, 'none', 2, TP.ink);
 
   let up = arm(ARM[0]);
   // the body, a pear, with a cream front
-  up += tpShape('M-8 -134 C-34 -112 -46 -62 -40 -26 C-34 -6 10 -2 28 -14 C44 -42 44 -96 30 -132Z', 'tawny', 'a', 3.6);
+  up += tpShape('M-8 -134 C-34 -112 -46 -62 -40 -26 C-34 -6 10 -2 28 -14 C44 -42 44 -96 30 -132Z', coat, 'a', 3.6);
   up += tpShape('M20 -130 C10 -98 6 -50 18 -16 C24 -14 28 -14 30 -18 C44 -48 42 -98 30 -132Z', 'lime', 'c', 2.4);
 
   // the head: a round skull, a blunt little nose, and those cheeks
   const c = Math.max(0, Math.min(1, o.cheeks || 0));
   let h = '';
   // the far ear, tufted
-  h += tpShape('M30 -186 C28 -200 34 -210 44 -216 C46 -204 48 -192 42 -182Z', 'tawny', 'b', 2.8);
-  h += tpShape('M-20 -160 C-22 -186 0 -200 24 -196 C42 -193 52 -180 60 -166 C70 -160 72 -150 64 -144 C56 -132 40 -122 20 -122 C-4 -122 -18 -138 -20 -160Z', 'tawny', 'a', 3.6);
+  h += tpShape('M30 -186 C28 -200 34 -210 44 -216 C46 -204 48 -192 42 -182Z', coat, 'b', 2.8);
+  h += tpShape('M-20 -160 C-22 -186 0 -200 24 -196 C42 -193 52 -180 60 -166 C70 -160 72 -150 64 -144 C56 -132 40 -122 20 -122 C-4 -122 -18 -138 -20 -160Z', coat, 'a', 3.6);
   // the pale muzzle and chin
   h += tpShape('M36 -146 C44 -154 56 -156 66 -152 C70 -148 66 -142 62 -140 C54 -130 42 -124 28 -124 C26 -134 28 -140 36 -146Z', 'lime', 'c', 0.01);
   // the near ear, with its long tuft
-  h += tpShape('M-4 -184 C-14 -200 -10 -212 -2 -222 C2 -214 6 -210 12 -206 C18 -198 18 -190 14 -182Z', 'tawny', 'b', 3) + pth('M0 -190 C-2 -198 0 -204 2 -208', 'none', 2.4, TP.walnut[0]);
+  h += tpShape('M-4 -184 C-14 -200 -10 -212 -2 -222 C2 -214 6 -210 12 -206 C18 -198 18 -190 14 -182Z', coat, 'b', 3) + pth('M0 -190 C-2 -198 0 -204 2 -208', 'none', 2.4, TP.walnut[0]);
   // the nose, and the mouth with its two front teeth (none show when his
   // cheeks are full: he can't open it)
   h += ell(66, -154, 6, 5, TP.ink, 0, 'none');
@@ -76,7 +78,7 @@ function tpSquirrel(o = {}) {
   // the near cheek, blown up like a bag, the shape of a nut or two inside
   if (c > 0) {
     const r = 11 + 24 * c, cx = 28 + 6 * c, cy = -140 + 6 * c;
-    h += `<g class="beastcheek">${tpShape(`M${f(cx - r)} ${f(cy)} C${f(cx - r)} ${f(cy - r * 1.25)} ${f(cx + r)} ${f(cy - r * 1.25)} ${f(cx + r)} ${f(cy)} C${f(cx + r)} ${f(cy + r * 1.2)} ${f(cx - r)} ${f(cy + r * 1.2)} ${f(cx - r)} ${f(cy)}Z`, 'tawny1', 'c', 3.2)}` +
+    h += `<g class="beastcheek">${tpShape(`M${f(cx - r)} ${f(cy)} C${f(cx - r)} ${f(cy - r * 1.25)} ${f(cx + r)} ${f(cy - r * 1.25)} ${f(cx + r)} ${f(cy)} C${f(cx + r)} ${f(cy + r * 1.2)} ${f(cx - r)} ${f(cy + r * 1.2)} ${f(cx - r)} ${f(cy)}Z`, pale, 'c', 3.2)}` +
       pth(`M${f(cx - r * .5)} ${f(cy - r * .2)} q${f(r * .3)} ${f(-r * .42)} ${f(r * .62)} ${f(-r * .1)} M${f(cx)} ${f(cy + r * .42)} q${f(r * .3)} ${f(-r * .34)} ${f(r * .56)} 0`, 'none', 2.4, TP.walnut[0]) + '</g>';
     if (c >= .5) h += pth('M66 -146 q-3 5 -7 5', 'none', 2.6, TP.ink);
   }
@@ -89,6 +91,8 @@ function tpSquirrel(o = {}) {
     h += circ(ex + (side ? -5 : 2.5), ey + 1, big ? 5 : 6.6, TP.ink, 0, 'none') + circ(ex + (side ? -3 : 5), ey - 2, 2, TP.snow[0], 0, 'none');
     if (big) h += pth(`M${ex - 10} ${ey - 20} q10 -7 20 0`, 'none', 2.6, TP.ink);
   }
+  // very old, he has great white eyebrows
+  if (o.old) h += tpShape('M20 -186 C24 -196 42 -196 50 -184 C54 -178 52 -172 48 -174 C42 -182 30 -182 22 -178Z', 'snow', 'c', 2.4);
   // whiskers
   h += pth('M60 -148 l20 -5 M60 -145 l20 3', 'none', 1.6, TP.ink);
   // (burying, his head is held up a little, to see what he is doing)
@@ -99,8 +103,8 @@ function tpSquirrel(o = {}) {
   // bent right over at the hips to bury: his paws reach the ground
   s += bury ? g('rotate(62 -8 -44)', up) : up;
   // the near back leg, folded, and the long foot
-  s += tpShape('M-34 -20 C-42 -58 -6 -78 14 -54 C26 -38 22 -18 10 -10Z', 'tawny', 'b', 3.4) +
-    tpShape('M-22 -2 C-20 -16 4 -22 28 -12 C38 -8 36 0 28 0 L-18 0Z', 'tawny1', 'c', 3.2) + pth('M20 -8 l6 2 M14 -6 l6 3', 'none', 2, TP.ink);
+  s += tpShape('M-34 -20 C-42 -58 -6 -78 14 -54 C26 -38 22 -18 10 -10Z', coat, 'b', 3.4) +
+    tpShape('M-22 -2 C-20 -16 4 -22 28 -12 C38 -8 36 0 28 0 L-18 0Z', pale, 'c', 3.2) + pth('M20 -8 l6 2 M14 -6 l6 3', 'none', 2, TP.ink);
   return s;
 }
 
@@ -130,8 +134,16 @@ function tpManeRing(n, r0, r1, dye, k, sw, off = 0) {
 // o.eyes: 'open' | 'shut' | 'one'; o.mouth: 'calm' | 'roar' | 'yawn'.
 // (The mane and the face are drawn apart, so that a page can change his
 // face without drawing his mane again.)
+// o.mane: 'young' (a short, scruffy mane, just coming in, for the years before
+// he was massive) | nothing: the whole sunburst.
 function tpLionHead(o = {}) {
-  return `<g class="beasthead"><g class="beastmane">${tpLionMane()}</g>${tpLionFace(o)}</g>`;
+  return `<g class="beasthead"><g class="beastmane">${o.mane === 'young' ? tpYoungMane() : tpLionMane()}</g>${tpLionFace(o)}</g>`;
+}
+function tpCubFluff() {
+  return circ(0, 0, 92, TP.weld[1], 0, 'none') + tpManeRing(24, 78, 122, 'weld1', 'b', 3.2);
+}
+function tpYoungMane() {
+  return circ(0, 0, 104, TP.walnut[0], 0, 'none') + tpManeRing(22, 92, 156, 'tawny1', 'a', 3.4) + tpManeRing(20, 78, 128, 'weld', 'b', 3.2, .5);
 }
 function tpLionMane() {
   return circ(0, 0, 140, TP.walnut[0], 0, 'none') +
@@ -258,6 +270,57 @@ function tpLion(o = {}) {
   s += tpShape('M-118 -320 L-96 -262 L-70 -286 L-46 -226 L-20 -262 L0 -204 L20 -262 L46 -226 L70 -286 L96 -262 L118 -320Z', 'tawny1', 'a', 3.4);
   if (!o.headless) s += g('translate(0,-420)', tpLionHead(o));
   return s;
+}
+
+/* ---------- the lion, before he was massive ---------- */
+
+// The second king's lion as a cub, sitting front on, feet at (0,0): about 190
+// tall, so as high as a man's shoulder and as big as the squirrel was. He has
+// enormous paws and a very large head, and has not grown into either. o.eyes,
+// o.look and o.mouth: see tpCubHead. o.paw: one front paw lifted, to [x, y] (from
+// his own feet, to our right). o.headless: leave out the head, for a page that moves it.
+// Classes: beasttail, beasthead, beastarm (the front leg on our right).
+function tpLionCub(o = {}) {
+  let s = `<g class="beasttail">${tpLimb('M44 -12 C88 -4 108 -34 96 -66 C92 -78 86 -84 88 -94', 9, 'weld1')}${g('translate(88,-88) scale(.55)', tpLionTuft(0, 0, -4))}</g>`;
+  // haunches, and the back paws sticking out in front
+  for (const d of [-1, 1]) s += tpShape(`M${d * 20} -4 C${d * 20} -50 ${d * 42} -76 ${d * 62} -56 C${d * 78} -36 ${d * 78} -12 ${d * 68} -4Z`, 'weld1', d > 0 ? 'a' : 'b', 3.6) + g(`translate(${d * 58},0)`, tpLionPaw(0, 44, d > 0 ? 'b' : 'a'));
+  // a round little body, paler down the front
+  s += tpShape('M-36 -118 C-52 -80 -50 -30 -40 -1 L40 -1 C50 -30 52 -80 36 -118Z', 'weld1', 'c', 3.6) + tpShape('M-14 -24 C-22 -58 -18 -84 0 -100 C18 -84 22 -58 14 -24Z', 'lime', 'a', .01);
+  // the front legs, short and thick, on paws two sizes too big
+  for (const d of [-1, 1]) {
+    const up = d > 0 && o.paw;
+    s += `<g${d > 0 ? ' class="beastarm"' : ''}>` + (up ? tpLimb(`M26 -74 Q${f(26 + (up[0] - 26) * .5)} ${f(-60)} ${f(up[0])} ${f(up[1])}`, 24, 'weld1') + g(`translate(${f(up[0])},${f(up[1] + 12)})`, tpLionPaw(0, 42))
+      : tpShape(`M${d * 40} -92 C${d * 44} -56 ${d * 38} -28 ${d * 38} -8 L${d * 12} -8 C${d * 14} -34 ${d * 14} -52 ${d * 8} -70Z`, 'weld1', d > 0 ? 'b' : 'a', 3.4) + tpLionPaw(d * 25, 42)) + '</g>';
+  }
+  if (!o.headless) s += g('translate(0,-134) scale(.6)', tpCubHead(o));
+  return s;
+}
+// His head, centred on (0,0), about 230 across: round, all ears and eyes, with
+// a small blunt nose. o.eyes: 'open' | 'shut' | 'big'; o.look: [x, y], where his
+// eyes turn; o.mouth: 'calm' | 'o' | 'roar' (a very little one) | 'sad'.
+function tpCubHead(o = {}) {
+  const eyes = o.eyes || 'open', mouth = o.mouth || 'calm', [lx, ly] = o.look || [0, 0];
+  let s = `<g class="beastmane">${tpCubFluff()}</g>`;
+  for (const d of [-1, 1]) s += circ(d * 76, -72, 36, tpFill('weld1', 'c'), 5, TP.ink) + circ(d * 76, -70, 20, tpFill('walnut1', 'b'), 3, TP.ink);
+  s += tpShape('M0 -94 C58 -96 98 -58 98 -4 C98 50 58 88 0 88 C-58 88 -98 50 -98 -4 C-98 -58 -58 -96 0 -94Z', 'weld1', 'c', 5);
+  // a tuft over his brow: the mane, such as it is so far
+  s += tpShape('M-26 -86 C-26 -110 -14 -120 -8 -128 C-4 -118 0 -118 6 -132 C12 -118 26 -108 26 -86 C20 -66 10 -64 4 -56 C0 -66 -18 -66 -26 -86Z', 'tawny1', 'b', 4);
+  if (mouth !== 'calm' && mouth !== 'sad') s += ell(0, 62, mouth === 'roar' ? 26 : 13, mouth === 'roar' ? 25 : 14, '#8c2f2a', 4.5, TP.ink) + (mouth === 'roar' ? pth('M-15 46 l4 11 l5 -10 M15 46 l-4 11 l-5 -10', TP.snow[0], 2.6, TP.ink) : '');
+  for (const d of [-1, 1]) {
+    s += tpShape(`M0 26 C${d * 8} 16 ${d * 42} 16 ${d * 46} 36 C${d * 46} 56 ${d * 16} 62 0 46Z`, 'lime', d > 0 ? 'a' : 'b', 4);
+    for (const [x, y] of [[22, 34], [32, 40]]) s += circ(d * x, y, 2.8, TP.walnut[0], 0, 'none');
+    s += pth(`M${d * 40} 36 L${d * 84} 28 M${d * 40} 44 L${d * 80} 48`, 'none', 2.8, TP.ink);
+  }
+  s += tpShape('M-17 16 C-8 10 8 10 17 16 C15 26 6 30 0 34 C-6 30 -15 26 -17 16Z', 'walnut', 'c', 4);
+  if (mouth === 'calm') s += tpLine('M0 34 L0 46 C-6 56 -22 57 -30 50 M0 46 C6 56 22 57 30 50', 4);
+  if (mouth === 'sad') s += tpLine('M0 34 L0 50 M-20 66 Q0 52 20 66', 4);
+  for (const d of [-1, 1]) {
+    const x = d * 44, y = -16, r = eyes === 'big' ? 27 : 23;
+    if (eyes === 'shut') s += tpLine(`M${x - 20} ${y - 2} Q${x} ${y + 18} ${x + 20} ${y - 2}`, 5.5);
+    else s += circ(x, y, r, TP.snow[0], 4.5, TP.ink) + circ(x + lx, y + ly, r * .66, TP.weld[0], 3, TP.ink) + circ(x + lx, y + ly, r * .42, TP.ink, 0, 'none') + circ(x + lx + 5, y + ly - 7, 4.6, TP.snow[0], 0, 'none');
+    s += pth(`M${x - 17} ${y - r - 12 + (mouth === 'sad' ? d * 5 : 0)} Q${x} ${y - r - 21} ${x + 17} ${y - r - 12 - (mouth === 'sad' ? d * 5 : 0)}`, 'none', 6, TP.walnut[0]);
+  }
+  return `<g class="beasthead">${s}</g>`;
 }
 
 /* ---------- the owl ---------- */

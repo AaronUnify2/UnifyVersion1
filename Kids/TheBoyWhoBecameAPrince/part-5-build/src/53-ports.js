@@ -50,6 +50,11 @@ const HATS_Ports5 = {
   turban: (r, t = 'snow') => tpShape(`M${f(-r * .8)} ${f(-r * .5)} C${f(-r * 1.2)} ${f(r * .3)} ${f(-r * 1.3)} ${f(r * .9)} ${f(-r * 1.16)} ${f(r * 1.3)} L${f(-r * .74)} ${f(r * 1.2)} C${f(-r * .8)} ${f(r * .6)} ${f(-r * .7)} ${f(r * .2)} ${f(-r * .5)} ${f(-r * .2)}Z`, t, 'c', 2.6) +
     tpShape(`M${f(r * .98)} ${f(-r * .42)} C${f(r * 1.2)} ${f(-r * 1.06)} ${f(r * .7)} ${f(-r * 1.62)} ${f(-r * .1)} ${f(-r * 1.6)} C${f(-r * 1)} ${f(-r * 1.6)} ${f(-r * 1.5)} ${f(-r * .9)} ${f(-r * 1.16)} ${f(-r * .16)} C${f(-r * .5)} ${f(-r * .5)} ${f(r * .3)} ${f(-r * .56)} ${f(r * .98)} ${f(-r * .42)}Z`, t, 'a', 3) +
     pth(`M${f(-r * 1.2)} ${f(-r * .5)} C${f(-r * .5)} ${f(-r * 1.1)} ${f(r * .3)} ${f(-r * 1.1)} ${f(r * 1.02)} ${f(-r * .74)} M${f(-r * 1.0)} ${f(-r * 1.06)} C${f(-r * .3)} ${f(-r * 1.4)} ${f(r * .4)} ${f(-r * 1.36)} ${f(r * .84)} ${f(-r * 1.14)}`, 'none', 2, TP.inkLight),
+  // Baghdad: a king's turban, with a gold band round it and a blue stone in
+  // front, under a little gold crescent of a plume
+  kingturban: (r, t = 'snow') => tpLimb(`M${f(r * .5)} ${f(-r * 1.2)} C${f(r * .42)} ${f(-r * 1.9)} ${f(r * .7)} ${f(-r * 2.2)} ${f(r * 1.06)} ${f(-r * 2.2)}`, 4.4, 'weld') + HATS_Ports5.turban(r, t) +
+    tpShape(`M${f(-r * 1.18)} ${f(-r * .2)} C${f(-r * .5)} ${f(-r * .54)} ${f(r * .3)} ${f(-r * .6)} ${f(r * 1)} ${f(-r * .44)} L${f(r * 1.06)} ${f(-r * .8)} C${f(r * .3)} ${f(-r * .98)} ${f(-r * .5)} ${f(-r * .92)} ${f(-r * 1.28)} ${f(-r * .56)}Z`, 'weld', 'c', 2.8) +
+    circ(r * .56, -r * 1.02, r * .24, TP.woad[0], 2.6, TP.ink) + circ(r * .5, -r * 1.08, r * .07, TP.snow[0], 0, 'none'),
   // Baghdad: a tall felt cap, as many scholars wore
   tall: (r, t = 'madder') => tpShape(`M${f(r * .9)} ${f(-r * .5)} L${f(r * .44)} ${f(-r * 1.9)} Q${f(-r * .06)} ${f(-r * 2.16)} ${f(-r * .5)} ${f(-r * 1.86)} L${f(-r * 1.06)} ${f(-r * .3)} C${f(-r * .5)} ${f(-r * .54)} ${f(r * .3)} ${f(-r * .58)} ${f(r * .9)} ${f(-r * .5)}Z`, t, 'c', 2.8) + pth(`M${f(-r * .96)} ${f(-r * .6)} C${f(-r * .4)} ${f(-r * .84)} ${f(r * .3)} ${f(-r * .88)} ${f(r * .82)} ${f(-r * .78)}`, 'none', 2.6, TP.weld[1])
 };

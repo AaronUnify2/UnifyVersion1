@@ -147,13 +147,7 @@ function frontHeadV17(sp, cx, cy, r, o) {
   return s;
 }
 function frontCrownV17(sp, cx, cy, r) {
-  if (sp.crown !== 'towers') return '';
-  let s = tpShape(`M${f(cx - r * .94)} ${f(cy - r * .54)} L${f(cx - r * .92)} ${f(cy - r * .96)} L${f(cx + r * .92)} ${f(cy - r * .96)} L${f(cx + r * .94)} ${f(cy - r * .54)}Z`, 'snow1', 'c', 3);
-  for (const px of [-.66, 0, .66]) {
-    const x = cx + r * px, y = cy - r * .94, w = r * .21, h = r * .5, n = r * .07;
-    s += tpShape(`M${f(x - w)} ${f(y)} L${f(x - w)} ${f(y - h)} L${f(x - n)} ${f(y - h)} L${f(x - n)} ${f(y - h + 3)} L${f(x + n)} ${f(y - h + 3)} L${f(x + n)} ${f(y - h)} L${f(x + w)} ${f(y - h)} L${f(x + w)} ${f(y)}Z`, 'snow1', 'c', 2.4);
-  }
-  return s;
+  return sp.crown ? tpCrownFront(cx, cy, r) : '';
 }
 
 /* ---------- a whole person ---------- */

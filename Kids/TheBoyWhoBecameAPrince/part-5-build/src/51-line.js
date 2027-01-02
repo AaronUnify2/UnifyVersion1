@@ -91,14 +91,7 @@ function tpFaceTrain5(sp, r, o = {}) {
   if (sp.hat === 'cloth') s += tpShape(`M${f(-r * 1.1)} ${f(r * .2)} C${f(-r * 1.3)} ${f(-r * 1.54)} ${f(r * 1.3)} ${f(-r * 1.54)} ${f(r * 1.1)} ${f(r * .2)} C${f(r * .86)} ${f(-r * .6)} ${f(-r * .86)} ${f(-r * .6)} ${f(-r * 1.1)} ${f(r * .2)}Z`, sp.hatDye, 'c', 3);
   if (sp.hat === 'straw') s += tpShape(`M${f(-r * .8)} ${f(-r * .5)} C${f(-r * .8)} ${f(-r * 1.5)} ${f(r * .8)} ${f(-r * 1.5)} ${f(r * .8)} ${f(-r * .5)}Z`, 'weld1', 'a', 3) + tpShape(`M${f(-r * 1.6)} ${f(-r * .4)} Q0 ${f(-r * .84)} ${f(r * 1.6)} ${f(-r * .4)} Q0 ${f(-r * .16)} ${f(-r * 1.6)} ${f(-r * .4)}Z`, 'weld1', 'c', 3);
   if (sp.hat === 'pot') s += pth(`M${f(r)} ${f(-r * .8)} C${f(r * 1.7)} ${f(-r * .9)} ${f(r * 1.7)} ${f(-r * .3)} ${f(r)} ${f(-r * .44)}`, 'none', 4, TP.ink) + tpShape(`M${f(-r * 1.04)} ${f(-r * .36)} L${f(-r * .96)} ${f(-r * 1.4)} Q0 ${f(-r * 1.6)} ${f(r * .96)} ${f(-r * 1.4)} L${f(r * 1.04)} ${f(-r * .36)}Z`, 'slate', 'c', 3) + tpShape(`M${f(-r * 1.16)} ${f(-r * .28)} L${f(-r * 1.16)} ${f(-r * .5)} L${f(r * 1.16)} ${f(-r * .5)} L${f(r * 1.16)} ${f(-r * .28)}Z`, 'slate1', 'a', 2.4);
-  if (sp.crown === 'towers') {
-    // the second king's crown of little towers, from the front
-    s += tpShape(`M${f(-r * .96)} ${f(-r * .5)} L${f(-r * .92)} ${f(-r * .96)} L${f(r * .92)} ${f(-r * .96)} L${f(r * .96)} ${f(-r * .5)}Z`, 'snow1', 'c', 3);
-    for (const px of [-.68, 0, .68]) {
-      const x = r * px, y = -r * .94, w = r * .22, h = r * .52, n = r * .07;
-      s += tpShape(`M${f(x - w)} ${f(y)} L${f(x - w)} ${f(y - h)} L${f(x - n)} ${f(y - h)} L${f(x - n)} ${f(y - h + 3)} L${f(x + n)} ${f(y - h + 3)} L${f(x + n)} ${f(y - h)} L${f(x + w)} ${f(y - h)} L${f(x + w)} ${f(y)}Z`, 'snow1', 'c', 2.4);
-    }
-  }
+  if (sp.crown) s += tpCrownFront(0, 0, r);
   // snow that has settled, because nobody has moved
   if (o.snow) {
     const y = sp.crown ? -r * 1.44 : sp.hat === 'pot' ? -r * 1.42 : -r * 1.12, w = sp.crown ? .24 : .62;

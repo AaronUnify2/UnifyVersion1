@@ -7,7 +7,7 @@
 // sp: H (height), skin, hair (a dye), tunic and hose (dyes), k (the angle
 //     of the tunic's stitches), trim (a dye for the hem), beard
 //     ('short' | 'long' | 'square' | null, in the hair's dye unless
-//     beardDye), crown ('iron' | 'gold' | 'towers' | null; 'towers' is a
+//     beardDye), crown ('gold' | null: see tpCrownSide;
 //     band of little castle towers, in crownDye), sleeves ('rolled' to show the
 //     forearms), cap (a dye, for a little round cap), apron (a dye, for
 //     a smith's leather apron), kerchief (a dye, for a cloth over the
@@ -268,22 +268,28 @@ function tpHead(sp, cx, cy, r, o = {}) {
     s += tpShape(`M${f(cx + r * .82)} ${f(cy - r * .6)} C${f(cx + r * .3)} ${f(cy - r * 1.36)} ${f(cx - r * 1.24)} ${f(cy - r * 1.2)} ${f(cx - r * 1.16)} ${f(cy + r * .2)} L${f(cx - r * 1.34)} ${f(cy + r * 1.34)} L${f(cx - r * .52)} ${f(cy + r * 1.12)} L${f(cx - r * .46)} ${f(cy + r * .3)} C${f(cx - r * .32)} ${f(cy - r * .3)} ${f(cx + r * .2)} ${f(cy - r * .56)} ${f(cx + r * .82)} ${f(cy - r * .6)}Z`, sp.kerchief, 'c', 3);
   }
   if (sp.cap) s += tpShape(`M${f(cx - r * 1.02)} ${f(cy - r * .4)} C${f(cx - r * .9)} ${f(cy - r * 1.4)} ${f(cx + r * .8)} ${f(cy - r * 1.36)} ${f(cx + r * .84)} ${f(cy - r * .56)}Z`, sp.cap, 'c', 3);
-  if (sp.crown === 'towers') {
-    // a band with three little castle towers on it, like the walls
-    const dye = sp.crownDye || 'snow1';
-    s += tpShape(`M${f(cx - r * .96)} ${f(cy - r * .56)} L${f(cx + r * .8)} ${f(cy - r * .66)} L${f(cx + r * .76)} ${f(cy - r * 1.0)} L${f(cx - r * .92)} ${f(cy - r * .92)}Z`, dye, 'c', 3);
-    for (const px of [-.6, .06, .62]) {
-      const bx = cx + r * px, by = cy - r * (.94 + px * -.05), w2 = r * .2, th = r * .5, nk = r * .07;
-      s += tpShape(`M${f(bx - w2)} ${f(by)} L${f(bx - w2)} ${f(by - th)} L${f(bx - nk)} ${f(by - th)} L${f(bx - nk)} ${f(by - th + r * .14)} L${f(bx + nk)} ${f(by - th + r * .14)} L${f(bx + nk)} ${f(by - th)} L${f(bx + w2)} ${f(by - th)} L${f(bx + w2)} ${f(by)}Z`, dye, 'c', 2.4);
-    }
-  } else if (sp.crown) {
-    const band = sp.crown === 'gold' ? 'weld' : 'walnut', pts = sp.crown === 'gold' ? 'weld' : 'weld1';
-    s += tpShape(`M${f(cx - r * .96)} ${f(cy - r * .56)} L${f(cx + r * .8)} ${f(cy - r * .66)} L${f(cx + r * .76)} ${f(cy - r * 1.02)} L${f(cx - r * .92)} ${f(cy - r * .94)}Z`, band, 'c', 3);
-    for (const px of [-.62, .06, .64]) {
-      const bx = cx + r * px, by = cy - r * (.96 + px * -.05);
-      s += tpShape(`M${f(bx - r * .2)} ${f(by)} L${f(bx)} ${f(by - r * .46)} L${f(bx + r * .2)} ${f(by)}Z`, pts, 'c', 2.6);
-    }
-    if (sp.crown === 'iron') for (const px of [-.5, .1, .6]) s += circ(cx + r * px, cy - r * (.8 + px * -.05), 2.4, TP.oat[0], 1.2, TP.ink);
+  if (sp.crown) s += tpCrownSide(sp, cx, cy, r);
+  return s;
+}
+// THE CROWN. There is only one: the first king's, handed down to his son and
+// then to his son's son, so all three wear the same one: a gold band with
+// points. cx, cy, r: the head it sits on. sp.crownDye: the band and the points,
+// where it has to be something else, as on a silver coin.
+function tpCrownSide(sp, cx, cy, r) {
+  const dye = sp.crownDye || 'weld';
+  let s = tpShape(`M${f(cx - r * .96)} ${f(cy - r * .56)} L${f(cx + r * .8)} ${f(cy - r * .66)} L${f(cx + r * .76)} ${f(cy - r * 1.02)} L${f(cx - r * .92)} ${f(cy - r * .94)}Z`, dye, 'c', 3);
+  for (const px of [-.62, .06, .64]) {
+    const bx = cx + r * px, by = cy - r * (.96 + px * -.05);
+    s += tpShape(`M${f(bx - r * .2)} ${f(by)} L${f(bx)} ${f(by - r * .46)} L${f(bx + r * .2)} ${f(by)}Z`, dye, 'c', 2.6);
+  }
+  return s;
+}
+// The same crown from the front, or from behind.
+function tpCrownFront(cx, cy, r) {
+  let s = tpShape(`M${f(cx - r * .96)} ${f(cy - r * .52)} L${f(cx - r * .94)} ${f(cy - r * .94)} L${f(cx + r * .94)} ${f(cy - r * .94)} L${f(cx + r * .96)} ${f(cy - r * .52)}Z`, 'weld', 'c', 3);
+  for (const px of [-.66, 0, .66]) {
+    const x = cx + r * px, y = cy - r * .93;
+    s += tpShape(`M${f(x - r * .22)} ${f(y)} L${f(x)} ${f(y - r * .5)} L${f(x + r * .22)} ${f(y)}Z`, 'weld', 'c', 2.6);
   }
   return s;
 }
@@ -295,6 +301,9 @@ function tpAt(x, y, inner, face = 1, k = 1) {
 
 /* ---------- the three kings ---------- */
 
-// The first king built the grain store: stout and strong, sleeves rolled
-// up, a short brown beard, and a plain iron band for a crown.
-const TP_KING1 = { H: 214, skin: TP_SKIN[0], hair: 'walnut', beard: 'short', crown: 'iron', tunic: 'walnut', k: 'b', trim: 'weld', hose: 'madder', sleeves: 'rolled' };
+// Grandfather, father and son. Each is drawn at more than one age, so that
+// the years can be seen passing: a plain name is the king in his prime.
+// The first king built the grain store: stout and strong, his sleeves rolled
+// up, with a short brown beard; brown.
+const TP_KING1 = { H: 214, skin: TP_SKIN[1], hair: 'walnut', beard: 'short', crown: 'gold', tunic: 'walnut', k: 'b', trim: 'weld', hose: 'madder', sleeves: 'rolled' };
+const TP_KING1_OLD = Object.assign({}, TP_KING1, { hair: 'snow1', beard: 'long' });

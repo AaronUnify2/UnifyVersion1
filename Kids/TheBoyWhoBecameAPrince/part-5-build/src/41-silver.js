@@ -38,7 +38,7 @@ function tpOre(w = 44) {
 /* ---------- page 19 ---------- */
 
 // A silver coin with the second king's head on it, in profile, crowned
-// with his little towers. Centre (0,0), radius r.
+// with the family's crown. Centre (0,0), radius r.
 const TP_KING2_SILVER = Object.assign({}, TP_KING2, { skin: TP.snow[1], hair: 'woad1', crownDye: 'snow' });
 function tpCoin(r) {
   let s = circ(0, 0, r, tpFill('snow', 'c'), 3, TP.ink) + circ(0, 0, r * .84, 'none', 1.8, TP.inkLight, { 'stroke-dasharray': '2 4' });
@@ -61,14 +61,14 @@ const P5_SILVER = '#e6ebee';
 // A little glint of silver: a white four-pointed star.
 function p5Glint(x, y, r) { return star4(x, y, r, '#ffffff', { stroke: SEPIA, 'stroke-width': 1.2 }); }
 
-// A coin in ink, with the second king's head on it: crowned with little
-// towers, and his square beard. Centre (x, y), radius r.
+// A coin in ink, with the second king's head on it: his crown, and his
+// square beard. Centre (x, y), radius r.
 function p5InkCoin(x, y, r) {
   const k = r / 24;
   let s = circ(0, 0, 24, P5_SILVER, 1.8, SEPIA) + circ(0, 0, 19.5, 'none', 1, SEPIA, { 'stroke-dasharray': '2 3', opacity: .7 });
   s += pth('M-12 18 C-12 10 -6 7 0 7 C6 7 12 10 12 18', '#c9d2d8', 1.2, SEPIA);
   s += circ(0, -1, 8, '#f3efe6', 1.4, SEPIA) + pth('M7.6 -3 L10.6 0 L7.8 1', '#f3efe6', 1.2, SEPIA) + circ(3.4, -2.6, 1, SEPIA, 0, 'none');
   s += pth('M-2 2 L-2 9 L6 9 L7 3 C4 5 1 5 -2 2Z', '#b8c2c9', 1.1, SEPIA);
-  s += pth('M-8 -6 L8 -7 L8 -9 L-8 -8Z M-7 -8 L-7 -13 L-4 -13 L-4 -8 M-1.5 -8.5 L-1.5 -14 L1.5 -14 L1.5 -8.5 M4 -9 L4 -13.5 L7 -13.5 L7 -9', '#ffffff', 1.1, SEPIA);
+  s += pth('M-8 -6 L8 -7 L8 -10 L-8 -9Z M-7.6 -9 L-5.4 -14 L-3 -9.400 M-2.2 -9.400 L0 -14.6 L2.2 -9.600 M3 -9.600 L5.4 -14.4 L7.6 -10', '#ffffff', 1.1, SEPIA);
   return g(`translate(${f(x)},${f(y)}) scale(${f(k)})`, s);
 }

@@ -41,7 +41,7 @@ function reachToV21(pg, who, name, keys) {
 /* ---------- the coin ---------- */
 
 // The king's head in profile, facing right, about 80 tall, centred on (0,0),
-// with his square beard, his crown of towers, and (there is no kind way to
+// with his square beard, his crown, and (there is no kind way to
 // put this) his nose. c: the colours { line, face, hair, crown }, sw: lines.
 function kingHeadV21(c, sw) {
   const P = (d, fill) => pth(d, fill, sw, c.line);
@@ -49,7 +49,7 @@ function kingHeadV21(c, sw) {
     P('M-16 -14 L17 -15 L18 -8 C20 -6 33 1 32 6 C31 10 22 9 19 9 L19 16 L14 24 L-10 24 C-18 14 -20 0 -16 -14Z', c.face) +
     P('M-18 -14 L-5 -14 C-7 -4 -3 2 -3 10 L8 15 L20 14 L19 34 L-9 34 C-18 24 -24 4 -18 -14Z', c.hair) +
     P('M-20 -13 L20 -15 L19 -24 L-19 -22Z', c.crown) +
-    P('M-19 -22 L-19 -35 L-9 -35.5 L-9 -23Z M-4 -23 L-4 -37 L6 -37 L6 -23.500Z M10 -23.5 L10 -36 L19 -36.5 L19 -24Z', c.crown) +
+    P('M-19 -22 L-13.5 -37 L-7 -22.5Z M-6 -22.6 L0 -39 L6 -23.2Z M7 -23.3 L13.500 -38 L19 -24Z', c.crown) +
     circ(10, -5, 2.6, c.line, 0, 'none') + pth('M4 -11 L15 -12', 'none', sw, c.line) + pth('M11 19 L18 18.5', 'none', sw, c.line);
 }
 const SILVERS_V21 = { line: TP.ink, face: TP.snow[1], hair: '#7f93a6', crown: TP.snow[0] }, HOTS_V21 = { line: '#7c2f16', face: '#ffe9a0', hair: '#ee9a3c', crown: '#fff6cf' };

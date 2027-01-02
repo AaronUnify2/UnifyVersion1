@@ -121,11 +121,11 @@ function kingBackV11(q) {
   let s = shapeV16('M-150 330 C-146 130 -128 70 -58 52 L58 52 C128 70 146 130 150 330Z', 'madder', 'a', 4);
   s += inkV16('M-64 120 C-74 190 -78 260 -78 330 M4 110 C2 190 4 260 6 330 M70 130 C78 190 84 260 86 330', 2.6, tpDarker(TP.madder[0], .35));
   s += shapeV16('M-76 58 Q0 26 76 58 L84 82 Q0 50 -84 82Z', 'weld', 'c', 3.4);
-  // head from behind, ears and all, and the crown of little towers
+  // head from behind, ears and all, and the crown
   for (const m of [-1, 1]) s += ell(m * 62, -18, 12, 18, TP_KING2.skin, 3.2, TP.ink);
   s += shapeV16('M-60 -40 C-64 20 -52 56 0 60 C52 56 64 20 60 -40 C50 -80 -50 -80 -60 -40Z', 'madder1', 'b', 3.8);
   s += inkV16('M-40 0 Q-36 30 -28 48 M-16 4 Q-14 36 -10 54 M12 4 Q12 36 10 54 M38 0 Q36 30 28 46', 2.6, TP.madder[0]);
-  s += g(`rotate(${f(q.nod)} 0 40)`, shapeV16('M-64 -30 Q0 -8 64 -30 L62 -66 Q0 -48 -62 -66Z', 'snow1', 'c', 3.6) + [-46, 0, 46].map(x => { const y = -62 + (x ? 0 : 7); return shapeV16(`M${x - 17} ${y + 4} V${y - 36} H${x - 6} V${y - 26} H${x + 6} V${y - 36} H${x + 17} V${y + 4}Z`, 'snow1', 'c', 3.2) + pth(`M${x - 3} ${y - 4} V${y - 14} Q${x} ${y - 19} ${x + 3} ${y - 14} V${y - 4}Z`, TP.walnut[0], 0, 'none'); }).join(''));
+  s += g(`rotate(${f(q.nod)} 0 40)`, shapeV16('M-64 -30 Q0 -8 64 -30 L62 -66 Q0 -48 -62 -66Z', 'weld', 'c', 3.6) + [-43, 0, 43].map(x => { const y = -62 + (x ? 0 : 7); return shapeV16(`M${x - 16} ${y} L${x} ${y - 36} L${x + 16} ${y}Z`, 'weld', 'c', 3.2); }).join(''));
   // the arm
   const [ex, ey, hx, hy] = jointV16([104, 96], [104 + q.hand[0], 96 + q.hand[1]], 92, 92, -1);
   s += pth(`M104 96 L${f(ex)} ${f(ey)} L${f(hx)} ${f(hy)}`, 'none', 52, TP.ink) + pth(`M104 96 L${f(ex)} ${f(ey)} L${f(hx)} ${f(hy)}`, 'none', 44, fillV16('madder', 'b'));

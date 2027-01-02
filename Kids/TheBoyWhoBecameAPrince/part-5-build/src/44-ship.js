@@ -5,7 +5,7 @@
    ===================================================================== */
 
 // The third king, young: slim, no beard, quick and curious, in woad blue
-// with the same crown in gold.
+// with the same crown as his father and his grandfather.
 const TP_KING3 = { H: 206, skin: TP_SKIN[1], hair: 'walnut', crown: 'gold', tunic: 'woad', k: 'b', trim: 'weld', hose: 'walnut1', thin: true };
 // His sailors, in striped tops and woollen caps; the last is the old one
 // who steers.

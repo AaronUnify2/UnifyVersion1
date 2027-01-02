@@ -1,10 +1,17 @@
 /* =====================================================================
    PART FIVE: THE SECOND KING (pages 9 to 25, drawn two at a time)
    He builds the walls, then makes the deal. Tall, with a square red beard
-   and a crown of little towers, like the walls; madder red.
+   and his father's gold crown; madder red.
    ===================================================================== */
 
-const TP_KING2 = { H: 226, skin: TP_SKIN[1], hair: 'madder1', beard: 'square', crown: 'towers', crownDye: 'snow1', tunic: 'madder', k: 'a', trim: 'weld', hose: 'walnut' };
+const TP_KING2 = { H: 226, skin: TP_SKIN[1], hair: 'madder1', beard: 'square', crown: 'gold', tunic: 'madder', k: 'a', trim: 'weld', hose: 'walnut' };
+// The same king at other ages: when his father hands him the crown, with no
+// beard at all; newly king, with the start of one; going grey; and old, when
+// he hands the crown on in his turn.
+const TP_KING2_BOY = Object.assign({}, TP_KING2, { H: 206, beard: null, thin: true });
+const TP_KING2_NEW = Object.assign({}, TP_KING2, { H: 218, beard: 'short' });
+const TP_KING2_GREY = Object.assign({}, TP_KING2, { hair: 'slate1' });
+const TP_KING2_OLD = Object.assign({}, TP_KING2, { hair: 'snow1' });
 
 /* ---------- walls, towers and the gate ---------- */
 
