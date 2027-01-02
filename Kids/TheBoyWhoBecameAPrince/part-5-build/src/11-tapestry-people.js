@@ -8,7 +8,7 @@
 //     of the tunic's stitches), trim (a dye for the hem), beard
 //     ('short' | 'long' | 'square' | null, in the hair's dye unless
 //     beardDye), crown ('gold' | null: see tpCrownSide;
-//     band of little castle towers, in crownDye), sleeves ('rolled' to show the
+//     sleeves ('rolled' to show the
 //     forearms), cap (a dye, for a little round cap), apron (a dye, for
 //     a smith's leather apron), kerchief (a dye, for a cloth over the
 //     head, tied at the back), gown (a long tunic, down to the ankles),
