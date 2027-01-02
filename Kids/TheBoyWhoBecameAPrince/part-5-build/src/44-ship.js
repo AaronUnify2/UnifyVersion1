@@ -177,17 +177,27 @@ function p5Ripples(x0, x1, y0, y1, seed, dye = 'woad1', gap = 46) {
 
 // The great wooden ship sails out of the river mouth to sea, its striped
 // sail full of wind. The young third king waves from the forecastle at the
-// bow; the people wave back from the quay, by the beacon tower, and the
-// cottages and the river stand behind. Tap the sail: the wind fills it and
+// bow. On the quay by the beacon tower his old father, white-haired now and
+// with no crown, waves him off among the people; the cottages, the river and
+// the town on its hill stand behind. Tap the sail: the wind fills it and
 // the ship surges forward. Tap the people waving: they wave goodbye, and
 // the king waves back.
+// Somebody on the quay, waving with the arm that is further from us, so that
+// it goes up behind his face and never in front of it. tip: 0, the hand tipped
+// back, or 1, forward.
+function waver14(sp, tip) {
+  const sy = -sp.H * .78 + 3, u = sp.H / 200, e = tip ? [36, sy - 2] : [32, sy - 6], h = tip ? [62, sy - 40 * u] : [46, sy - 50 * u];
+  const arm = tpLimb(`M4 ${f(sy + 9)} L${f(e[0] * u)} ${f(e[1])} L${f(h[0] * u)} ${f(h[1])}`, sp.thin ? 9 : 11, sp.tunic);
+  return arm + g(`translate(${f(h[0] * u)},${f(h[1] - 5)}) rotate(${tip ? -52 : -78}) scale(${f(.95 * u)})`, handV17('open', sp.skin)) + tpPerson(sp, { arms: 'down', mouth: 'smile', stride: .3 });
+}
 function p5Page14() {
   let s = tpGround();
-  s += tpCloud(250, 128, 160, 'snow') + tpCloud(640, 106, 120, 'snow') + tpCloud(1060, 150, 130, 'snow');
+  s += tpCloud(300, 122, 150, 'snow') + tpCloud(640, 106, 120, 'snow') + tpCloud(1060, 150, 130, 'snow');
   for (const [x, y, w] of [[420, 156, 22], [462, 182, 16], [1150, 250, 16]]) s += tpLine(`M${x - w} ${y} Q${x - w / 2} ${y - w * .7} ${x} ${y} Q${x + w / 2} ${y - w * .7} ${x + w} ${y}`, 2.6);
   // far hills, sloping down to the sea
-  s += tpAt(170, 222, tpLion({ pose: 'head' }), 1, .68);
-  s += tpHills([[-20, 300], [150, 262], [330, 296], [480, 326], [620, 352]], 'sage1', 'a', 6, 141);
+  // the town on its hill, with its walls
+  s += tpTownFar(142, 238, .235);
+  s += tpHills([[-20, 236], [70, 228], [180, 226], [280, 234], [360, 284], [480, 324], [620, 352]], 'sage1', 'a', 6, 141);
   // the sea, out to the edge of the world, with a little sail far off
   const sea = 'M560 350 L1200 350 L1200 742 L430 742 L430 640 C470 560 520 430 560 350Z';
   s += pth(sea, tpFill('woad', 'c'), 0, 'none') + `<clipPath id="p5c14sea"><path d="${sea}"/></clipPath>` + g('', p5Ripples(420, 1200, 360, 600, 1401), { 'clip-path': 'url(#p5c14sea)' });
@@ -197,8 +207,8 @@ function p5Page14() {
   s += tpShape('M-20 742 L-20 420 C60 400 160 398 250 412 C320 424 380 460 420 540 L440 742Z', 'sage', 'b', 3.6);
   // the river, winding down from the hills to the sea
   // (it opens into the sea at its mouth, so only its banks are outlined)
-  const bankR = 'M232 302 C244 334 300 360 338 390 C384 426 450 480 484 520', bankL = 'M214 302 C196 346 238 392 282 422 C330 456 380 530 414 612';
-  const river = `${bankR} C470 560 455 590 446 612 L414 612 C380 530 330 456 282 422 C238 392 196 346 214 302Z`;
+  const bankR = 'M262 234 C242 260 226 276 232 302 C244 334 300 360 338 390 C384 426 450 480 484 520', bankL = 'M246 234 C222 260 208 278 214 302 C196 346 238 392 282 422 C330 456 380 530 414 612';
+  const river = `${bankR} C470 560 455 590 446 612 L414 612 C380 530 330 456 282 422 C238 392 196 346 214 302 C208 278 222 260 246 234Z`;
   s += pth(river, tpFill('woad', 'c'), 0, 'none') + `<clipPath id="p5c14riv"><path d="${river}"/></clipPath>` + g('', p5Ripples(200, 480, 300, 620, 1402, 'woad1', 34), { 'clip-path': 'url(#p5c14riv)' }) + tpLine(bankR, 3) + tpLine(bankL, 3);
   s += tpCottage(60, 476, { k: .46, smoke: true }) + tpCottage(170, 462, { k: .4, flip: true });
   s += tpTree(290, 470, 90, 'sage1', 'b');
@@ -249,22 +259,23 @@ function p5Page14() {
   s += tpShape('M396 476 L446 476 L440 456 L402 456Z', 'walnut', 'c', 2.6);
   s += tpShape('M404 458 C398 440 412 432 414 420 C420 430 426 424 428 412 C434 424 444 430 438 458Z', 'madder', 'c', 2.4) + tpShape('M412 458 C410 448 418 444 420 436 C424 444 430 446 428 458Z', 'weld', 'c', 1.8);
   s += tpStones(-20, 470, 646, 742, 32) + tpShape('M-20 626 L470 626 L470 646 L-20 646Z', 'oat1', 'c', 3) + tpLine('M470 646 L470 742', 3.4);
-  // barrels and a coil of rope; a mooring post, with the robin on it
-  for (const [x, dye] of [[284, 'walnut1'], [318, 'walnut']]) s += tpShape(`M${x - 16} 640 C${x - 20} 620 ${x - 20} 604 ${x - 16} 590 L${x + 16} 590 C${x + 20} 604 ${x + 20} 620 ${x + 16} 640Z`, dye, 'c', 2.8) + tpLimb(`M${x - 18} 602 L${x + 18} 602 M${x - 18} 628 L${x + 18} 628`, 2.4, 'slate');
-  s += tpShape('M300 590 C296 574 296 562 300 550 L328 550 C332 562 332 574 328 590Z', 'walnut1', 'c', 2.6);
-  s += ell(240, 634, 22, 8, tpFill('oat', 'c'), 2.6, TP.ink) + ell(240, 628, 14, 5, 'none', 2, TP.inkLight);
+  // barrels; a mooring post, with the robin on it
+  for (const [x, dye] of [[290, 'walnut1'], [326, 'walnut']]) s += tpShape(`M${x - 16} 640 C${x - 20} 620 ${x - 20} 604 ${x - 16} 590 L${x + 16} 590 C${x + 20} 604 ${x + 20} 620 ${x + 16} 640Z`, dye, 'c', 2.8) + tpLimb(`M${x - 18} 602 L${x + 18} 602 M${x - 18} 628 L${x + 18} 628`, 2.4, 'slate');
   s += tpShape('M352 640 L352 604 C352 594 372 594 372 604 L372 640Z', 'walnut', 'c', 2.8);
   s += tpAt(1078, 330, tpOwl({ pose: 'wings', eyes: 'big' }), 1, .36);
   s += tpRobin(362, 574, .62, false);
   // the people on the quay, waving: two drawings each, for a wave that
-  // moves (the child jumps with both arms up, then waves)
-  const folk = [[64, TP_WOMAN, 'wave', 'wave2'], [140, TP_CHILD, 'lift', 'wave'], [206, TP_FOLK[1], 'wave2', 'wave']];
+  // moves (the child, up on a barrel, jumps). The
+  // biggest is the old king, the young one's father: the crown has gone to
+  // his son, out there at the bow
+  const father = Object.assign({}, TP_KING2_OLD, { crown: null });
+  const folk = [[42, 640, TP_WOMAN, 0, .86], [122, 640, TP_FOLK[1], 1, .84], [304, 590, TP_CHILD, 1, .78], [206, 642, father, 0, 1.22]];
   let wa = '', wb = '';
-  for (const [x, sp, a, b] of folk) {
-    wa += tpAt(x, 640, tpPerson(sp, { arms: a, mouth: 'smile', stride: .3 }), 1, .72);
-    wb += tpAt(x, 640, tpPerson(sp, { arms: b, mouth: 'smile', stride: .3 }), 1, .72);
+  for (const [x, y, sp, tip, k] of folk) {
+    wa += tpAt(x, y, waver14(sp, tip), 1, k);
+    wb += tpAt(x, y - (sp === TP_CHILD ? 12 : 0), waver14(sp, 1 - tip), 1, k);
   }
-  s += `<g data-tap="wave14" data-px="150" data-py="470">${rct(20, 470, 230, 170, 'transparent', 0, 'none')}<g class="wa14">${wa}</g><g class="wb14">${wb}</g></g>`;
+  s += `<g data-tap="wave14" data-px="150" data-py="470">${rct(6, 360, 330, 284, 'transparent', 0, 'none')}<g class="wa14">${wa}</g><g class="wb14">${wb}</g></g>`;
   return s + tpBorder('waves', tpSunAt(14));
 }
 function tapSails14(c) {
@@ -273,8 +284,9 @@ function tapSails14(c) {
 }
 function tapWave14(c) {
   c.once(c.el.closest('svg'), 'waving14', 2000);
-  c.pop(150, 440, 'goodbye!', 30);
-  c.pop(990, 300, 'off to learn everything!', 26, 700);
+  c.pop(96, 430, 'goodbye!', 30);
+  c.pop(210, 330, 'safe journey, my son!', 32, 350);
+  c.pop(1040, 192, 'I’ll bring back books!', 28, 1100);
 }
 
 // Beside page 26: how a sailing ship works, cut through along the water

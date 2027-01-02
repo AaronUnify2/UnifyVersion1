@@ -10,7 +10,7 @@
 function coinV22(r = 33) {
   const k = r / 24;
   return g(`scale(${k})`, nearV17(circ(0, 0, 24, tpFill('snow', 'a'), 4, TP.ink) + circ(0, 0, 18, 'none', 1.8, TP.inkLight, { 'stroke-dasharray': '3 3' }) +
-    tpShape('M-12 9 L-12 -2 L-13 -2 L-13 -10 L-6 -10 L-6 -5 L-3 -5 L-3 -10 L3 -10 L3 -5 L6 -5 L6 -10 L13 -10 L13 -2 L12 -2 L12 9Z', 'slate1', 'c', 2.6), .9));
+    tpShape('M-12 9 L-14 -8 L-6.500 0 L0 -12 L6.500 0 L14 -8 L12 9Z', 'slate1', 'c', 2.6) + pth('M-11 4.500 H11', 'none', 1.8, TP.ink), .9));
 }
 const KING_V22 = { x: 196, y: 908, k: 3.1, mouth: 'smile', look: [.7, .2], brow: 'up', lean: 5 };
 const MAN_V22 = TP_DIGGERS[0], MANAT_V22 = { x: 606, y: 890, k: 3.5 };

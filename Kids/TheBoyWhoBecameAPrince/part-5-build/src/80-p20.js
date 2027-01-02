@@ -257,6 +257,9 @@ function pageV20() {
   for (let i = 0; i < 34; i++) { const x = r() * 540, y = 240 + r() * 400; marks += `M${f(x)} ${f(y)} l9 -13 M${f(x + 10)} ${f(y + 3)} l9 -13 `; }
   for (let i = 0; i < 14; i++) { const x = 1050 + r() * 130, y = 200 + r() * 460; marks += `M${f(x)} ${f(y)} l9 -13 M${f(x + 10)} ${f(y + 3)} l9 -13 `; }
   s += pth(marks, 'none', 2.6, TP.inkLight);
+  // the miner's shadow on the wall behind him, thrown there by the lantern:
+  // it does everything he does
+  s += `<g class="shadeSwingV20">${g('translate(168,712) scale(1.06)', `<g class="shadeV20">${shadowV20(minerPartsV20(G, D, { eyes: 'shut' }))}</g>`)}</g>`;
   // the way out, high up: and somebody filling it
   const hole = 'M34 58 L46 118 L30 164 L92 206 L196 196 L282 216 L376 194 L438 158 L424 104 L444 58Z';
   s += `<clipPath id="holeV20"><path d="${hole}"/></clipPath><g data-tap="lionV20" data-hint="no" clip-path="url(#holeV20)">${g('translate(236,122) scale(.98)', lionEyeV20())}</g>` + tpLine(hole.replace('Z', ''), 6);
@@ -268,10 +271,10 @@ function pageV20() {
   s += tpLimb('M468 70 L1230 70', 24, 'walnut') + tpLimb('M1168 742 L1168 84', 26, 'walnut') + tpLimb('M1044 150 L1220 150', 17, 'walnut') + pth('M1160 200 L1162 300 M1174 360 L1172 480 M1162 540 L1164 640', 'none', 2.6, TP.inkLight);
 
   // the silver, with everybody in it; then the slab that hides it
-  const me = closeV20(D, 2.5, {}), sq = tpSquirrel({ eyes: 'big' });
+  const me = closeV20(D, 2.5, {}), mirrorMole = moleV20('c');
   const big = 'M606 452 L622 262 L704 214 L800 246 L822 372 L792 486 L690 506Z', low = 'M856 636 L850 520 L916 470 L994 500 L1004 610 L940 656Z', top = 'M826 196 L846 130 L932 112 L1000 138 L988 212 L900 232Z';
   const faces = glassV20('g1V20', big, g(`translate(736,${f(-me.c[1] + 352)}) scale(-1,1)`, `<g class="mirrorV20"><g class="seenV20">${me.body}${me.head({ eyes: 'big', mouth: 'smile' })}</g></g>`)) +
-    glassV20('g2V20', low, g('translate(936,752) scale(-1.08,1.08)', `<g class="seenV20">${sq}</g>`)) + glassV20('g3V20', top, g('translate(914,172) scale(-.52,.52)', `<g class="seenV20">${lionEyeV20().replace(/eyeV20/g, 'eye2V20').replace(/lion(look|pupil|lid)V20/g, 'lion2$1V20')}</g>`));
+    glassV20('g2V20', low, g('translate(926,650) scale(-1.3,1.3)', `<g class="seenV20">${mirrorMole}</g>`)) + glassV20('g3V20', top, g('translate(914,172) scale(-.52,.52)', `<g class="seenV20">${lionEyeV20().replace(/eyeV20/g, 'eye2V20').replace(/lion(look|pupil|lid)V20/g, 'lion2$1V20')}</g>`));
   s += `<g data-tap="pickV20">${silverWallV20(faces)}`;
   // the blaze of light that comes out of it
   let rays = '';
@@ -295,31 +298,26 @@ function pageV20() {
   s += g(`translate(0,${SLABFOOT_V20})`, `<g class="slabV20">${g(`translate(0,${-SLABFOOT_V20})`, slab)}</g>`);
   s += '</g>';
 
-  // everybody, from the back to the front. First the squirrel, three ways:
-  // watching, a paw over his eyes, and amazed
-  const paw = tpLimb('M14 -112 L52 -134 L40 -166', 12, 'tawny') + ell(38, -170, 15, 11, TP.tawny[0], 2.8, TP.ink) + pth('M44 -176 l8 -2 M46 -170 l8 1', 'none', 2.2, TP.ink);
-  const shade = tpSquirrel({ eyes: 'shut' }).replace(/<g class="beastarm">.*?<\/g>/, `<g class="beastarm">${paw}</g>`);
-  let a = `<g class="hopV20">${g('translate(172,722) scale(1.28)', `<g class="sq1V20">${tpSquirrel({ eyes: 'side' })}</g><g class="sq2V20" style="opacity:0">${shade}</g><g class="sq3V20" style="opacity:0">${tpSquirrel({ eyes: 'big' })}</g>`)}</g>`;
+  // everybody, from the back to the front. First the barrow for the stone
+  // they have cut
+  let a = `<g class="hopV20">${g('translate(126,728)', `<g class="barrowV20">${barrowV20()}</g>`)}</g>`;
   // the one on the right, leaning on her spade
   const QA = { l1: 92, l2: 92, w: 27 }, grip = reachV20(70 - Q.S[0], -250 - Q.S[1], 92, 92), low2 = reachV20(74 - Q.S[0], -196 - Q.S[1], 92, 92);
   const spade = tpLimb('M0 -296 L0 -60', 11, 'walnut1') + tpLimb('M-22 -298 L22 -298', 9, 'walnut1') + tpShape('M-26 -74 L26 -74 L24 -16 Q0 16 -24 -16Z', 'slate1', 'c', 4);
   a += `<g class="hopV20">${g('translate(1108,728) scale(-1,1)', Q.legs + g(`translate(${f(Q.S[0])},${f(Q.S[1])})`, armV20(W, 'qf', Object.assign({ pose: low2 }, QA))) + Q.body +
     headsV20(Q, 'q', { eyes: 'open', mouth: 'line' }) + g('translate(72,-4)', spade) + g(`translate(${f(Q.S[0])},${f(Q.S[1])})`, armV20(W, 'qn', Object.assign({ pose: grip }, QA))))}</g>`;
   // the miner
-  const A = { l1: M.l1, l2: M.l2, w: 27 }, n = reachV20(REST_V20[0] - G.S[0], REST_V20[1] - G.S[1], A.l1, A.l2), fp = farOnV20(...REST_V20), fr = reachV20(fp[0] - G.S[0], fp[1] - G.S[1], A.l1, A.l2);
-  a += `<g class="hopV20">${g(`translate(${M.x},${M.y})`, G.legs + g(`translate(${f(G.hip[0])},${f(G.hip[1])})`, `<g class="leanV20">${g(`translate(${f(-G.hip[0])},${f(-G.hip[1])})`,
-    `<g class="toolV20" style="transform:${pickAtV20(REST_V20)}">${pickV20()}</g>` + g(`translate(${f(G.S[0])},${f(G.S[1])})`, armV20(D, 'mf', Object.assign({ pose: fr }, A))) + G.body + headsV20(G, 'm', { eyes: 'open', mouth: 'line' }) +
-    g(`translate(${f(G.S[0])},${f(G.S[1])})`, armV20(D, 'mn', Object.assign({ pose: n }, A))))}</g>`))}</g>`;
+  a += `<g class="hopV20">${g(`translate(${M.x},${M.y})`, minerPartsV20(G, D))}</g>`;
   // the mole, up to see what all the tapping is
   a += g('translate(474,724)', molehillV20(false) + `<clipPath id="moleV20"><path d="M-90 -190 H90 V2 H-90Z"/></clipPath><g clip-path="url(#moleV20)"><g class="moleAV20">${moleV20('a')}</g></g>` + molehillV20(true));
   s += `<g data-tap="pickV20" data-hint="no">${a}</g>`;
   // the lantern, on its hook
   const lan = tpLimb('M0 0 L0 26', 4, 'walnut') + tpShape('M-26 50 L0 22 L26 50Z', 'walnut', 'c', 4) + tpShape('M-22 50 L22 50 L28 112 L-28 112Z', 'weld1', 'c', 4) + tpShape('M0 62 C12 78 16 90 8 102 C4 106 -4 106 -8 102 C-16 90 -8 80 0 62Z', 'madder', 'a', 3) + tpShape('M0 82 C6 90 6 98 0 103 C-6 98 -6 90 0 82Z', 'weld', 'c', .01) +
     pth('M-9 50 L-12 112 M9 50 L12 112', 'none', 2.6, TP.ink) + tpShape('M-34 112 L34 112 L32 124 L-32 124Z', 'walnut', 'c', 4);
-  s += g('translate(508,80)', `<g class="lampV20">${lan}</g>`);
+  s += g('translate(508,80)', `<g class="lampSwingV20" data-tap="lampV20" data-hint="no"><g class="lampV20">${rct(-44, -6, 88, 140, 'transparent', 0, 'none')}${lan}</g></g>`);
   // the dark, in two steps, with the lantern's light cut out of it
-  const ringed = R => `M0 58 H1200 V742 H0Z M${508 - R} 250 A${R} ${R} 0 1 0 ${508 + R} 250 A${R} ${R} 0 1 0 ${508 - R} 250Z`;
-  s += `<g class="darkV20" style="pointer-events:none">${pth(ringed(330), '#2a1c2e', 0, 'none', { opacity: .3, 'fill-rule': 'evenodd' }) + pth(ringed(540), '#2a1c2e', 0, 'none', { opacity: .28, 'fill-rule': 'evenodd' })}</g>`;
+  const ringed = R => `M-90 58 H1290 V742 H-90Z M${508 - R} 250 A${R} ${R} 0 1 0 ${508 + R} 250 A${R} ${R} 0 1 0 ${508 - R} 250Z`;
+  s += `<g class="darkV20" style="pointer-events:none"><g class="poolSwingV20">${pth(ringed(330), '#2a1c2e', 0, 'none', { opacity: .3, 'fill-rule': 'evenodd' }) + pth(ringed(540), '#2a1c2e', 0, 'none', { opacity: .28, 'fill-rule': 'evenodd' })}</g></g>`;
   // the mole again, in front of the slab, for when he puts it back; the
   // dust, the chips; and the robin, who has a wing for her eyes
   s += `<clipPath id="mole2V20"><path d="M600 400 H1000 V742 H600Z"/></clipPath><g clip-path="url(#mole2V20)">${g('translate(800,742)', `<g class="moleBV20" style="transform:translate(0px,150px)">${moleV20('b')}</g>`)}</g>`;
@@ -327,6 +325,25 @@ function pageV20() {
   for (const i of [0, 1, 2, 3]) s += g('translate(606,372)', `<g class="chip${i}V20" style="opacity:0;pointer-events:none">${tpRock(0, 0, [26, 18, 22, 15][i], i % 2 ? 'oat1' : 'oat')}</g>`);
   s += `<g class="hopV20">${tpRobin(1094, 116, 1.1, true)}${g('translate(1094,116) scale(-1.1,1.1)', `<g class="wingV20" style="opacity:0;pointer-events:none">${tpShape('M-8 2 C-4 -12 4 -22 18 -22 C22 -16 18 -8 10 -2 C4 4 -4 8 -8 2Z', 'walnut', 'a', 2.4) + pth('M0 -4 l12 -10 M3 0 l12 -9', 'none', 1.8, TP.ink)}</g>`)}</g>`;
   return s + tpBorder('coins', tpSunAt(8));
+}
+// The miner: his legs, and then, leaning from the hips, his pick, his two arms,
+// his body and his head.
+function minerPartsV20(G, D, plain) {
+  const M = MINER_V20, A = { l1: M.l1, l2: M.l2, w: 27 }, n = reachV20(REST_V20[0] - G.S[0], REST_V20[1] - G.S[1], A.l1, A.l2), fp = farOnV20(...REST_V20), fr = reachV20(fp[0] - G.S[0], fp[1] - G.S[1], A.l1, A.l2);
+  return G.legs + g(`translate(${f(G.hip[0])},${f(G.hip[1])})`, `<g class="leanV20">${g(`translate(${f(-G.hip[0])},${f(-G.hip[1])})`,
+    `<g class="toolV20" style="transform:${pickAtV20(REST_V20)}">${pickV20()}</g>` + g(`translate(${f(G.S[0])},${f(G.S[1])})`, armV20(D, 'mf', Object.assign({ pose: fr }, A))) + G.body + (plain ? G.head(plain) : headsV20(G, 'm', { eyes: 'open', mouth: 'line' })) +
+    g(`translate(${f(G.S[0])},${f(G.S[1])})`, armV20(D, 'mn', Object.assign({ pose: n }, A))))}</g>`);
+}
+// Somebody's shadow: the same drawing, all in one dark colour.
+function shadowV20(s) { return s.replace(/(fill|stroke)="(?!none)[^"]*"/g, '$1="#2a1c2e"'); }
+// A wheelbarrow heaped with stone, its wheel to the left, standing on its legs.
+// Foot at (0,0), about 230 long.
+function barrowV20() {
+  let s = tpLimb('M44 -40 L62 -4 M62 -4 L78 -4', 9, 'walnut') + tpLimb('M-70 -34 L124 -78', 10, 'walnut1');
+  // the stones, in the barrow
+  s += `<g class="stonesV20">${tpShape('M-66 -92 L-56 -128 L-22 -140 L-4 -112 L-8 -88Z', 'oat1', 'b', 4) + tpShape('M-18 -92 L-10 -134 L26 -150 L52 -126 L52 -90Z', 'oat', 'a', 4) + tpShape('M38 -90 L46 -118 L72 -122 L84 -92Z', 'walnut1', 'c', 4) + pth('M-44 -116 l10 -8 M8 -126 l12 -8 M14 -112 l12 -6 M60 -108 l8 -4', 'none', 2.8, TP.inkLight)}</g>`;
+  s += tpShape('M-92 -98 L100 -98 L72 -34 L-56 -34Z', 'walnut1', 'a', 4.4) + tpLine('M-82 -76 L90 -76 M-70 -55 L82 -55', 2.6) + pth('M-60 -90 v46 M62 -90 v46', 'none', 7, TP.walnut[0]);
+  return s + circ(-76, -28, 28, tpFill('walnut', 'c'), 5, TP.ink) + circ(-76, -28, 17, tpFill('walnut1', 'a'), 3, TP.ink) + pth('M-76 -46 V-10 M-94 -28 H-58', 'none', 4, TP.ink) + circ(-76, -28, 5, TP.slate[1], 3, TP.ink);
 }
 // Three faces for one head, one showing at a time: as usual, eyes shut, and
 // amazed. The head turns about the neck (class name + 'HeadV20').
@@ -343,12 +360,13 @@ function facesV20(pg, name, list) {
 // over his head, on the rock, and lowered out of the way.
 const REST_V20 = [104, -292, 14], BACK_V20 = [-10, -478, -66], HIT_V20 = [112, -318, 42], DOWN_V20 = [46, -196, 158];
 function pickAtV20([x, y, a]) { return `translate(${f(x)}px,${f(y)}px) rotate(${f(a)}deg)`; }
-// Moves the pick and both the miner's hands along a list of places. near:
+// Moves the pick and both the miner's hands along a list of places (and his
+// shadow's with them). near:
 // where the near hand goes when it lets go of the pick (the same list of
 // milliseconds), or nothing if it keeps hold.
 function minerV20(pg, keys, near) {
-  const M = MINER_V20, S = closeV20(TP_DIGGERS[0], M.k).S, q = k => pg.querySelector(k), path = betweenV20(keys);
-  playV20(pg, q('.toolV20'), 'transform', path.map(([t, p]) => [t, pickAtV20(p)]));
+  const M = MINER_V20, S = closeV20(TP_DIGGERS[0], M.k).S, both = (k, list) => pg.querySelectorAll(k).forEach(e => playV20(pg, e, 'transform', list)), path = betweenV20(keys);
+  both('.toolV20', path.map(([t, p]) => [t, pickAtV20(p)]));
   const arm = (name, pts) => {
     let last = null;
     const list = pts.map(([t, [x, y]]) => {
@@ -359,34 +377,44 @@ function minerV20(pg, keys, near) {
       last = a[0];
       return [t, a];
     });
-    playV20(pg, q(`.${name}A`), 'transform', list.map(([t, a]) => [t, `rotate(${f(a[0])}deg)`]));
-    playV20(pg, q(`.${name}B`), 'transform', list.map(([t, a]) => [t, `rotate(${f(a[1])}deg)`]));
+    both(`.${name}A`, list.map(([t, a]) => [t, `rotate(${f(a[0])}deg)`]));
+    both(`.${name}B`, list.map(([t, a]) => [t, `rotate(${f(a[1])}deg)`]));
   };
   arm('mf', path.map(([t, p]) => [t, farOnV20(...p)]));
   arm('mn', near ? betweenV20(near) : path);
 }
+// He leans from the hips, and so does his shadow.
+function leanV20(pg, list) { pg.querySelectorAll('.leanV20').forEach(e => playV20(pg, e, 'transform', list)); }
 const swingV20 = [[0, REST_V20], [190, BACK_V20, 'out'], [310, HIT_V20, 'in'], [390, HIT_V20], [700, REST_V20]];
 
 // tink: a chip flies off and the crack runs a bit further
 function tinkV20(c, which) {
   const pg = c.pg, q = k => pg.querySelector(k);
   minerV20(pg, swingV20);
-  playV20(pg, q('.leanV20'), 'transform', [[0, 'rotate(0deg)', 'ease-out'], [190, 'rotate(-7deg)', 'ease-in'], [310, 'rotate(7deg)'], [390, 'rotate(7deg)', 'ease-in-out'], [700, 'rotate(0deg)']]);
+  leanV20(pg, [[0, 'rotate(0deg)', 'ease-out'], [190, 'rotate(-7deg)', 'ease-in'], [310, 'rotate(7deg)'], [390, 'rotate(7deg)', 'ease-in-out'], [700, 'rotate(0deg)']]);
   facesV20(pg, 'm', [[0, 0], [290, 1], [460, 0], [470, 0]]);
   pg.querySelectorAll(which === 1 ? '.crack1V20' : '.crack2V20').forEach(e => playV20(pg, e, 'strokeDashoffset', [[310, '1', 'ease-out'], [620, '0']]));
-  chipsV20(pg, which === 1 ? [[0, -190, 300], [1, -110, 340]] : [[2, -240, 260], [3, -60, 350], [0, -150, 320]]);
+  // one chip goes over his head, and into the barrow
+  chipsV20(pg, which === 1 ? [[0, -480, 130, 222], [1, -110, 340]] : [[2, -500, 100, 222], [3, -60, 350], [0, -150, 320]]);
+  rattleV20(pg, which === 1 ? 820 : 760, which);
   playV20(pg, q('.lampV20'), 'transform', [[310, 'rotate(0deg)', 'ease-out'], [450, 'rotate(9deg)', 'ease-in-out'], [700, 'rotate(-7deg)', 'ease-in-out'], [950, 'rotate(4deg)', 'ease-in-out'], [1200, 'rotate(0deg)']]);
   playV20(pg, q('.moleAV20'), 'transform', [[310, 'translate(0px,0px)', 'ease-out'], [380, 'translate(0px,-16px)', 'ease-in'], [470, 'translate(0px,0px)']]);
   playV20(pg, q('.glintV20'), 'transform', [[310, 'scale(1)', 'ease-out'], [420, `scale(${which + 1.4})`, 'ease-in-out'], [800, `scale(${1 + which * .35})`]]);
   c.soon(() => { c.pop(which === 1 ? 650 : 690, which === 1 ? 300 : 250, 'tink!', which === 1 ? 50 : 62); c.sparks(606, 372, 9, ['#fff4c0', '#ffffff', '#eed27e'], 90, 3); }, 300);
 }
-// Chips of rock: [which, how far across, how high].
+// Chips of rock: [which, how far across, how high, how far down it lands].
 function chipsV20(pg, list) {
-  for (const [i, dx, up] of list) {
+  for (const [i, dx, up, down = 350] of list) {
     const e = pg.querySelector(`.chip${i}V20`);
-    playV20(pg, e, 'transform', [[310, 'translate(0px,0px) rotate(0deg)', 'cubic-bezier(.1,.6,.5,1)'], [560, `translate(${dx * .5}px,${up - 440}px) rotate(200deg)`, 'cubic-bezier(.5,0,.9,.5)'], [900, `translate(${dx}px,350px) rotate(430deg)`]]);
-    playV20(pg, e, 'opacity', [[300, 0, 'step-end'], [310, 1], [900, 1, 'step-end'], [1100, 0]]);
+    playV20(pg, e, 'transform', [[310, 'translate(0px,0px) rotate(0deg)', 'cubic-bezier(.1,.6,.5,1)'], [560, `translate(${dx * .5}px,${up - 440}px) rotate(200deg)`, 'cubic-bezier(.5,0,.9,.5)'], [down < 350 ? 760 : 900, `translate(${dx}px,${down}px) rotate(430deg)`]]);
+    playV20(pg, e, 'opacity', [[300, 0, 'step-end'], [310, 1], [down < 350 ? 760 : 900, 1, 'step-end'], [down < 350 ? 765 : 1100, 0]]);
   }
+}
+// The stones in the barrow rattle, and settle: how hard, 1 to 3.
+function rattleV20(pg, t, hard) {
+  const y = n => `translate(0px,${f(-n * (4 + hard * 2))}px)`;
+  playV20(pg, pg.querySelector('.stonesV20'), 'transform', [[t, y(0), 'ease-out'], [t + 60, y(1), 'ease-in'], [t + 130, y(0), 'ease-out'], [t + 180, y(.5), 'ease-in'], [t + 240, y(0)]]);
+  playV20(pg, pg.querySelector('.barrowV20'), 'transform', [[t, 'rotate(0deg)'], [t + 60, `rotate(${-hard * .7}deg)`], [t + 150, `rotate(${hard * .4}deg)`], [t + 240, 'rotate(0deg)']]);
 }
 // CRACK: the slab falls flat, and there is the silver
 function crackTapV20(c) {
@@ -395,7 +423,7 @@ function crackTapV20(c) {
   // his eyes; then he has a look at himself
   minerV20(pg, [[0, REST_V20], [190, BACK_V20, 'out'], [310, HIT_V20, 'in'], [460, HIT_V20], [760, REST_V20], [1120, REST_V20], [1420, DOWN_V20], [1430, DOWN_V20]],
     [[0, REST_V20], [190, BACK_V20, 'out'], [310, HIT_V20, 'in'], [460, HIT_V20], [760, REST_V20], [1180, REST_V20], [1380, eye, 'out'], [2900, eye], [3200, [92, -330]], [3450, [60, -372]], [3650, [68, -352]], [3850, [60, -374]], [4050, [68, -352]], [4250, [60, -370]]]);
-  playV20(pg, q('.leanV20'), 'transform', [[0, 'rotate(0deg)', 'ease-out'], [190, 'rotate(-8deg)', 'ease-in'], [310, 'rotate(8deg)'], [460, 'rotate(8deg)', 'ease-in-out'], [760, 'rotate(0deg)'], [1180, 'rotate(0deg)', 'ease-out'], [1400, 'rotate(-10deg)'], [2900, 'rotate(-8deg)', 'ease-in-out'], [3250, 'rotate(6deg)']]);
+  leanV20(pg, [[0, 'rotate(0deg)', 'ease-out'], [190, 'rotate(-8deg)', 'ease-in'], [310, 'rotate(8deg)'], [460, 'rotate(8deg)', 'ease-in-out'], [760, 'rotate(0deg)'], [1180, 'rotate(0deg)', 'ease-out'], [1400, 'rotate(-10deg)'], [2900, 'rotate(-8deg)', 'ease-in-out'], [3250, 'rotate(6deg)']]);
   facesV20(pg, 'm', [[0, 0], [290, 1], [460, 0], [800, 2], [1260, 1], [2950, 2], [2960, 2]]);
   facesV20(pg, 'q', [[0, 0], [700, 2], [1260, 1], [3050, 2], [3060, 2]]);
   const Q = closeV20(TP_DIGGERS[1], 2.3), up = reachV20(Q.c[0] + Q.r * .6 - Q.S[0], Q.c[1] - Q.S[1], 92, 92), was = reachV20(70 - Q.S[0], -250 - Q.S[1], 92, 92);
@@ -415,8 +443,10 @@ function crackTapV20(c) {
   // everybody jumps when it lands
   pg.querySelectorAll('.hopV20').forEach((e, i) => playV20(pg, e, 'transform', [[1340, 'translate(0px,0px)', 'ease-out'], [1440 + i * 15, `translate(0px,${-26 - i * 5}px)`, 'ease-in'], [1580 + i * 25, 'translate(0px,0px)']]));
   playV20(pg, q('.lampV20'), 'transform', [[1340, 'rotate(0deg)', 'ease-out'], [1500, 'rotate(20deg)', 'ease-in-out'], [1800, 'rotate(-15deg)', 'ease-in-out'], [2100, 'rotate(9deg)', 'ease-in-out'], [2400, 'rotate(-4deg)', 'ease-in-out'], [2700, 'rotate(0deg)']]);
-  // a paw over the eyes, a wing over the eyes, an enormous eyelid
-  [[1, 1], [2, 0], [3, 0]].forEach(([i]) => playV20(pg, q(`.sq${i}V20`), 'opacity', [[0, 1], [1230, 2], [3100, 3], [3110, 3]].map(([t, w]) => [t, w === i ? 1 : 0, 'step-end'])));
+  // in the light from the silver his shadow leaps up the wall, and stays there
+  playV20(pg, q('.shadeV20'), 'transform', [[880, 'scale(1)', 'ease-in'], [1300, 'scale(1.16)'], [2500, 'scale(1.16)', 'ease-in-out'], [3300, 'scale(1.1)']]);
+  rattleV20(pg, 1340, 3);
+  // a wing over the eyes, two pink hands, an enormous eyelid
   playV20(pg, q('.wingV20'), 'opacity', [[1230, 0, 'step-end'], [1240, 1], [3000, 1, 'step-end'], [3010, 0]]);
   playV20(pg, q('.moleAV20'), 'transform', [[310, 'translate(0px,0px)', 'ease-out'], [380, 'translate(0px,-16px)', 'ease-in'], [470, 'translate(0px,0px)'], [1340, 'translate(0px,0px)', 'ease-out'], [1450, 'translate(0px,-44px)', 'ease-in'], [1580, 'translate(0px,0px)']]);
   for (const [k, d] of [['L', 1], ['R', -1]]) playV20(pg, q(`.ahand${k}V20`), 'transform', [[1230, 'translate(0px,0px)', 'ease-out'], [1360, `translate(${d * 34}px,-32px)`], [3000, `translate(${d * 34}px,-32px)`, 'ease-in-out'], [3250, 'translate(0px,0px)']]);
@@ -442,10 +472,10 @@ function backV20(c) {
   pg.querySelectorAll('.crack1V20, .crack2V20, .crack3V20').forEach(e => { playV20(pg, e, 'strokeDashoffset', [[1500, '0', 'step-end'], [1510, '1']]); playV20(pg, e, 'opacity', [[1180, 1], [1480, 0], [1520, 0, 'step-end'], [1530, 1]]); });
   playV20(pg, q('.glintV20'), 'transform', [[1180, 'scale(.2)', 'ease-out'], [1500, 'scale(1)']]);
   minerV20(pg, [[700, DOWN_V20], [1200, REST_V20]], [[700, [60, -370]], [950, [80, -300]], [1200, REST_V20]]);
-  playV20(pg, q('.leanV20'), 'transform', [[700, 'rotate(6deg)', 'ease-in-out'], [1200, 'rotate(0deg)']]);
+  leanV20(pg, [[700, 'rotate(6deg)', 'ease-in-out'], [1200, 'rotate(0deg)']]);
   facesV20(pg, 'm', [[0, 2], [1300, 0], [1310, 0]]);
   facesV20(pg, 'q', [[0, 2], [1350, 0], [1360, 0]]);
-  [1, 2, 3].forEach(i => playV20(pg, q(`.sq${i}V20`), 'opacity', [[0, 3], [1400, 1], [1410, 1]].map(([t, w]) => [t, w === i ? 1 : 0, 'step-end'])));
+  playV20(pg, q('.shadeV20'), 'transform', [[760, 'scale(1.1)', 'ease-in-out'], [1180, 'scale(1)']]);
   playV20(pg, q('.lionpupilV20'), 'transform', [[900, 'scale(.7)', 'ease-in-out'], [1300, 'scale(1)']]);
   c.soon(() => c.pop(800, 560, 'hup!', 54), 480);
   c.soon(() => c.pop(1010, 620, 'there.', 44), 1420);
@@ -456,6 +486,13 @@ const STEPS_V20 = [
   { ms: 1700, go: crackTapV20 },
   { ms: 1400, go: backV20 }
 ];
+// The lantern swings on its hook, its pool of light goes with it, and the
+// miner's shadow sways along the wall the other way, near and far. The mole
+// looks up, and follows it.
+function lampTapV20(c) {
+  c.once(c.svg, 'swingingV20', 4200);
+  c.pop(508, 250, 'creeeak…', 40, 150);
+}
 // A slow, enormous wink.
 function lionTapV20(c) {
   c.once(c.el.querySelector('.lionlookV20'), 'rollV20', 1500);

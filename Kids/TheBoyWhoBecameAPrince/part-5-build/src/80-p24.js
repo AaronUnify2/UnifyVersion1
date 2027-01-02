@@ -3,8 +3,8 @@
    One man twice over, in one room with a post up the middle: young on the
    left with his first coin, old on the right with bread and a fire. Every
    tap drops one more coin in the young man's pot, and the years go by: the
-   coins rise, the tree outside grows, flowers and has apples (and a
-   squirrel), and his beard grows long and then white. When the pot is full
+   coins rise, the tree outside grows, flowers and has apples, his beard
+   grows long and then white, and one day a grandchild comes for an apple. When the pot is full
    the old man wiggles his toes. Then it all runs back to the beginning.
    ===================================================================== */
 
@@ -53,6 +53,13 @@ function appleV24(bitten) {
   return s + pth('M0 -13 q1 -8 6 -11', 'none', 3, TP.ink);
 }
 
+// The old man's grandchild: on his knee on the right, and on the left coming
+// to the door for an apple.
+const KID_V24 = Object.assign({}, TP_CHILD, { hair: 'madder', skin: TP_SKIN[1], tunic: 'weld1', hose: 'sage' });
+const KIDAT_V24 = { x: 466, y: 654, k: 1.12 };
+// Where the grandchild's hand is, in the picture, for a pose.
+function kidHandV24(arms) { const h = tpArms(KID_V24, arms).near; return [KIDAT_V24.x + h[2] * KIDAT_V24.k, KIDAT_V24.y + h[3] * KIDAT_V24.k]; }
+
 function pageV24() {
   const W = MAN_V24, G = closeV20(W.sp, W.k, { stride: .3 });
   let s = tpGround() + tpRoomDamp5();
@@ -98,14 +105,15 @@ function pageV24() {
   let old = tpLimb(`M${SX - 40} 716 L${SX - 46} 506 M${SX + 34} 716 L${SX + 32} 650`, 9, 'walnut') + tpShape(`M${SX - 52} 516 L${SX - 36} 516 L${SX - 32} 640 L${SX - 48} 640Z`, 'madder', 'c', 3) + tpShape(`M${SX - 48} 640 L${SX + 46} 640 L${SX + 46} 654 L${SX - 48} 654Z`, 'walnut1', 'a', 3);
   old += tpLimb('M1032 716 L1038 660 M1074 716 L1068 660', 6, 'walnut') + tpShape('M1020 648 L1084 648 L1084 662 L1020 662Z', 'madder1', 'a', 3);
   old += g(`translate(${SX},${SY})`, tpSitOldRaider5(TP_OLD_OldRaider5, { arms: 'give', mouth: 'smile', eyes: 'shut', lean: -4 }, 'sitV24a'));
-  old += g(`translate(${SX + 48},${SY - 24}) scale(.82)`, tpSitOldRaider5(Object.assign({}, TP_CHILD, { hair: 'madder', skin: TP_SKIN[1], tunic: 'weld1', hose: 'sage' }), { arms: 'point', mouth: 'smile', eyes: 'big', dangle: true }, 'sitV24b'));
+  old += g(`translate(${SX + 48},${SY - 24}) scale(.82)`, tpSitOldRaider5(KID_V24, { arms: 'point', mouth: 'smile', eyes: 'big', dangle: true }, 'sitV24b'));
   s += g('translate(880,616) scale(1.48) translate(-926,-634)', old);
   // the very same pot, beside his chair, full
   s += g('translate(776,738) scale(.74)', potV24([1, 2, 3, 4, 5, 6, 7, 8].map(layerV24).join('')));
 
-  // the squirrel, who comes to the doorstep when there are apples
-  const sq = (o, held) => g('scale(.66)', tpSquirrel(o)) + g('translate(32,-76)', held);
-  s += `<g class="sqV24" style="opacity:0;pointer-events:none">${g('translate(482,656)', `<g class="sqHopV24"><g class="sq0V24">${sq({ eyes: 'big' }, '')}</g><g class="sq1V24" style="opacity:0">${sq({ eyes: 'shut', cheeks: 1 }, appleV24(true))}</g></g>`)}</g>`;
+  // his grandchild, who comes to the doorstep when there are apples: one hand
+  // out to catch it, and then a good big bite
+  const kid = (o, held) => g(`translate(${KIDAT_V24.x},${KIDAT_V24.y}) scale(${KIDAT_V24.k})`, tpPerson(KID_V24, Object.assign({ stride: .3 }, o))) + held, bite = kidHandV24('bite');
+  s += `<g clip-path="url(#doorV24)"><g class="kidV24" style="opacity:0;pointer-events:none"><g class="kidHopV24"><g class="kid0V24">${kid({ arms: 'show', eyes: 'big', mouth: 'smile' }, '')}</g><g class="kid1V24" style="opacity:0">${kid({ arms: 'bite', eyes: 'shut', mouth: 'smile' }, g(`translate(${f(bite[0] + 8)},${f(bite[1] - 8)}) scale(.8)`, appleV24(true)))}</g></g></g></g>`;
   s += `<g class="appleV24" style="opacity:0;transform:translate(460px,474px)">${appleV24(false)}</g>`;
   return `<g data-tap="potV24" data-hint="no">${s}</g>` + readyV24() + tpBorder('coins', tpSunAt(11));
 }
@@ -131,11 +139,11 @@ function coinTapV24(c, n) {
   treeStepV24(pg, n - 1, n, 360);
   c.soon(() => { c.pop(316, 346, 'clink!', 56); c.sparks(POT_V24.x, POT_V24.y + top, 8, ['#f8f5ec', '#d9dfe2', '#ffffff'], 70, 3); }, 280);
   if (n === 4) c.soon(() => c.sparks(490, 420, 14, ['#f4d3cd', '#ffffff', '#f4d3cd'], 110, 4), 500);
-  if (n === 7) squirrelV24(c);
+  if (n === 7) kidV24(c);
   if (n === 8) {
     // full up! and a long warm wiggle by the fire
-    pickV23(pg, ['sq0V24', 'sq1V24'], [[0, 0], [500, 1], [501, 1]]);
-    playV20(pg, q('.sqHopV24'), 'transform', [[500, 'translate(0px,0px)', 'ease-out'], [600, 'translate(0px,-12px)', 'ease-in'], [700, 'translate(0px,0px)']]);
+    pickV23(pg, ['kid0V24', 'kid1V24'], [[0, 0], [500, 1], [501, 1]]);
+    playV20(pg, q('.kidHopV24'), 'transform', [[500, 'translate(0px,0px)', 'ease-out'], [600, 'translate(0px,-12px)', 'ease-in'], [700, 'translate(0px,0px)']]);
     playV20(pg, q('.appleV24'), 'opacity', [[0, 1, 'step-end'], [500, 0], [501, 0]]);
     c.soon(() => c.pop(474, 470, 'crunch!', 46), 500);
     c.soon(() => c.once(c.svg, 'oldraider5-wiggle', 2600), 900);
@@ -150,14 +158,15 @@ function treeStepV24(pg, from, to, t) {
   playV20(pg, b, 'opacity', [[t - 1, 0, 'step-end'], [t, 1], [t + 1, 1]]);
   playV20(pg, b, 'transform', [[t, 'scale(.86,.78)', 'ease-out'], [t + 200, 'scale(1.03,1.07)', 'ease-in-out'], [t + 340, 'scale(1,1)']]);
 }
-// An apple comes off the tree, and there he is underneath it.
-function squirrelV24(c) {
-  const pg = c.pg, q = k => pg.querySelector(k);
-  playV20(pg, q('.sqV24'), 'opacity', [[380, 0, 'step-end'], [400, 1], [401, 1]]);
-  playV20(pg, q('.sqHopV24'), 'transform', [[400, 'translate(-90px,40px)', 'ease-out'], [560, 'translate(-36px,-50px)', 'ease-in'], [720, 'translate(0px,0px)', 'ease-out'], [860, 'translate(0px,-16px)', 'ease-in'], [980, 'translate(0px,0px)']]);
+// The grandchild runs up to the door, an apple comes off the tree, and there is
+// a hand under it.
+function kidV24(c) {
+  const pg = c.pg, q = k => pg.querySelector(k), [hx, hy] = kidHandV24('show'), at = y => `translate(${f(hx)}px,${f(hy - 13 + y)}px)`;
+  playV20(pg, q('.kidV24'), 'opacity', [[380, 0, 'step-end'], [400, 1], [401, 1]]);
+  playV20(pg, q('.kidHopV24'), 'transform', [[400, 'translate(-96px,0px)', 'ease-out'], [500, 'translate(-64px,-16px)', 'ease-in'], [600, 'translate(-32px,0px)', 'ease-out'], [700, 'translate(-12px,-12px)', 'ease-in'], [790, 'translate(0px,0px)'], [960, 'translate(0px,0px)', 'ease-out'], [1040, 'translate(0px,5px)', 'ease-in-out'], [1100, 'translate(0px,0px)']]);
   playV20(pg, q('.appleV24'), 'opacity', [[360, 0, 'step-end'], [370, 1], [371, 1]]);
-  playV20(pg, q('.appleV24'), 'transform', [[370, 'translate(460px,474px)', 'ease-in'], [860, 'translate(514px,566px)', 'ease-out'], [940, 'translate(514px,584px)'], [980, 'translate(514px,580px)']]);
-  c.soon(() => c.pop(480, 470, 'mine!', 50), 900);
+  playV20(pg, q('.appleV24'), 'transform', [[370, 'translate(460px,474px)'], [560, `translate(${f(hx)}px,430px)`, 'ease-in'], [960, at(0), 'ease-out'], [1040, at(6)], [1100, at(0)]]);
+  c.soon(() => c.pop(486, 424, 'got it!', 46), 980);
 }
 // Everything runs backwards, much too fast, to the very first coin.
 function againV24(c) {
@@ -170,12 +179,12 @@ function againV24(c) {
   for (let n = 8; n >= 0; n--) { trees.push([(8 - n) * 110, n]); ages.push([(8 - n) * 110, [0, 0, 0, 1, 1, 2, 2, 3, 3][n]]); }
   pickV23(pg, [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `tree${i}V24`), trees);
   pickV23(pg, [0, 1, 2, 3].map(i => `ageF${i}V23`), ages);
-  playV20(pg, q('.sqHopV24'), 'transform', [[0, 'translate(0px,0px)', 'ease-out'], [150, 'translate(-40px,-50px)', 'ease-in'], [320, 'translate(-100px,50px)', 'step-end'], [330, 'translate(0px,0px)']]);
-  playV20(pg, q('.sqV24'), 'opacity', [[0, 1, 'step-end'], [320, 0], [321, 0]]);
-  pickV23(pg, ['sq0V24', 'sq1V24'], [[0, 1], [330, 0], [331, 0]]);
+  playV20(pg, q('.kidHopV24'), 'transform', [[0, 'translate(0px,0px)', 'ease-out'], [150, 'translate(-50px,-16px)', 'ease-in'], [320, 'translate(-110px,0px)', 'step-end'], [330, 'translate(0px,0px)']]);
+  playV20(pg, q('.kidV24'), 'opacity', [[0, 1, 'step-end'], [320, 0], [321, 0]]);
+  pickV23(pg, ['kid0V24', 'kid1V24'], [[0, 1], [330, 0], [331, 0]]);
   q('.appleV24').style.transform = 'translate(460px,474px)';
   moveV23(pg, MAN_V24, 'mn', [[0, [120, -290, 0]], [500, PURSE_V24.concat([0])], [700, PURSE_V24.concat([0])], [1000, DROP_V24.concat([0])]]);
   playV20(pg, q('.heldV24'), 'opacity', [[0, 0, 'step-end'], [600, 1], [601, 1]]);
   c.soon(() => c.pop(316, 346, 'again!', 58), 700);
 }
-const STEPS_V24 = [1, 2, 3, 4, 5, 6, 7].map(n => ({ ms: n === 7 ? 1100 : 760, go: c => coinTapV24(c, n) })).concat([{ ms: 2600, go: c => coinTapV24(c, 8) }, { ms: 1050, go: againV24 }]);
+const STEPS_V24 = [1, 2, 3, 4, 5, 6, 7].map(n => ({ ms: n === 7 ? 1250 : 760, go: c => coinTapV24(c, n) })).concat([{ ms: 2600, go: c => coinTapV24(c, 8) }, { ms: 1050, go: againV24 }]);
