@@ -3,6 +3,8 @@
    From the lion's back, looking out over a wide new valley. The king throws
    a flag, and where it lands a house grows, and a garden, and children run
    out. The last flag is for the shaggiest raider of all.
+   The king has been a king for many years by now, and his hair and his beard
+   are going grey.
    (The people who can move are from 80-p17.js.)
    ===================================================================== */
 
@@ -50,7 +52,7 @@ const RESTHAND_V26 = [494, 512];
 // hand: where his right hand is; item: what is in it; turn: 0 looks out over
 // the valley, 1 looks round to the right; left: how many flags are still in his quiver.
 function kingBackV26(hand, item, turn, left, o = {}) {
-  const sp = TP_KING2, H = sp.H, r = H * .11, cy = -H + r, sy = -H + 2 * r + 3, wy = -H * .5, hy = -H * .27, k = KINGAT_V26.k;
+  const sp = TP_KING2_GREY, H = sp.H, r = H * .11, cy = -H + r, sy = -H + 2 * r + 3, wy = -H * .5, hy = -H * .27, k = KINGAT_V26.k;
   const loc = ([X, Y]) => [(X - KINGAT_V26.x) / k, (Y - KINGAT_V26.y) / k], u = H / 190;
   // his legs, one down each side of the lion
   let s = '';

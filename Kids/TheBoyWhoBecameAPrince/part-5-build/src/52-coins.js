@@ -41,17 +41,10 @@ function tpRoomDamp5(FL = 646) {
 function pDamp5() {
   const GY = 706;
   let s = tpGround() + tpRoomDamp5();
-  // the open door, and spring outside: green hills, a lamb and a tree in
-  // blossom
-  const door = 'M58 646 L58 296 Q148 250 238 296 L238 646Z';
-  let out = rct(50, 240, 200, 420, 'url(#tp-linen)', 0, 'none') + tpSun(196, 336, 18);
-  out += tpHills([[40, 500], [120, 470], [250, 492]], 'sage1', 'a', 0, 1701) + tpHills([[40, 580], [150, 566], [250, 580]], 'sage', 'b', 4, 1702);
-  out += tpTree(104, 600, 190, 'madder1', 'a');
-  for (const [x, y] of [[74, 444], [100, 426], [128, 442], [92, 466], [122, 474], [146, 462]]) out += circ(x, y, 5, TP.snow[0], 1.6, TP.ink);
-  out += tpSheep(200, 628, .62, true);
-  s += `<clipPath id="damp5dr"><path d="${door}"/></clipPath>` + g('', out, { 'clip-path': 'url(#damp5dr)' }) + pth(door, 'none', 15, TP.ink) + pth(door, 'none', 9, TP.walnut[1]);
-  // a shelf with a cup and a bowl, and his fur cape on its peg
-  s += tpShape('M300 300 L444 300 L444 312 L300 312Z', 'walnut1', 'a', 2.8) + g('translate(332,300) scale(.7)', tpPot()) + tpShape('M382 300 C376 290 374 280 374 276 L422 276 C422 280 420 290 414 300Z', 'woad', 'c', 2.6);
+  // the open door, spring outside, and the king's lion (in 80-p19.js)
+  s += doorwayDamp5();
+  // a shelf with a cup and a bowl
+  s += tpShape('M536 300 L680 300 L680 312 L536 312Z', 'walnut1', 'a', 2.8) + g('translate(568,300) scale(.7)', tpPot()) + tpShape('M618 300 C612 290 610 280 610 276 L658 276 C658 280 656 290 650 300Z', 'woad', 'c', 2.6);
 
   // the winter's pay: sacks heaped up to the rafters
   const sack = (x, y, dye, k = 1) => tpAt(x, y, tpSack(92, 100, dye), 1, k);
@@ -61,11 +54,13 @@ function pDamp5() {
   // sacks have gone damp
   for (const [x, y] of [[884, 150], [884, 206], [890, 262]]) s += tpShape(`M${x} ${y - 12} C${x - 9} ${y + 2} ${x - 7} ${y + 10} ${x} ${y + 10} C${x + 7} ${y + 10} ${x + 9} ${y + 2} ${x} ${y - 12}Z`, 'woad1', 'c', 2.4);
   for (const [x, y, w] of [[906, 366, 24], [872, 452, 26], [842, 530, 28], [1150, 610, 24], [960, 612, 20]]) s += ell(x, y, w, w * .7, tpFill('sage1', 'b'), 0, 'none') + ell(x, y, w, w * .7, 'none', 2, TP.sage[0], { 'stroke-dasharray': '4 5' });
-  for (const [x, y, h, l] of [[1000, 134, 0, 0], [908, 312, 20, -6], [836, 476, 24, -8], [956, 312, 16, 5]]) if (h) s += g(`translate(${x},${y})`, tpSproutDamp5(h, l));
+  for (const [x, y, h, l] of [[1000, 134, 0, 0], [908, 312, 20, -6], [836, 476, 24, -8], [956, 312, 16, 5]]) if (h) s += g(`translate(${x},${y})`, `<g class="sproutDamp5">${tpSproutDamp5(h, l)}</g>`);
+  // the next drip, and its splash, for when he has done all he can
+  s += `<g class="dropDamp5" opacity="0" transform="translate(884,138)">${tpShape('M0 -12 C-9 2 -7 10 0 10 C7 10 9 2 0 -12Z', 'woad1', 'c', 2.4)}</g><g class="splashDamp5" opacity="0">${pth('M868 304 q-8 -12 -18 -12 M884 300 v-16 M900 304 q8 -12 18 -12', 'none', 4, TP.woad[1])}</g>`;
 
   // the damp sack, right at the front: green, soggy and sprouting (tap it)
   let damp = ell(1052, 722, 96, 12, tpFill('woad1', 'c'), 2.4, TP.ink);
-  const shoots = [[-46, -108, 40, -16], [-24, -128, 52, -8], [6, -134, 62, 6], [34, -122, 46, 14], [58, -92, 36, 20], [-66, -70, 30, -20]].map(([x, y, h, l]) => g(`translate(${x},${y + 12})`, tpSproutDamp5(h, l))).join('');
+  const shoots = [[-46, -108, 40, -16], [-24, -128, 52, -8], [6, -134, 62, 6], [34, -122, 46, 14], [58, -92, 36, 20], [-66, -70, 30, -20]].map(([x, y, h, l]) => g(`translate(${x},${y + 12})`, `<g class="sproutDamp5">${tpSproutDamp5(h, l)}</g>`)).join('');
   damp += g('translate(1052,722)', `<g class="damp5-sack">${shoots}${tpSack(146, 152, 'sage1')}${ell(-26, -56, 24, 18, tpFill('sage', 'a'), 0, 'none')}${ell(28, -34, 28, 16, tpFill('sage', 'a'), 0, 'none')}${ell(30, -88, 14, 11, tpFill('sage', 'a'), 0, 'none')}</g>`);
   let puff = '';
   for (const [x, y, r] of [[-60, -200, 34], [-16, -232, 44], [40, -222, 38], [76, -186, 28], [6, -186, 40]]) puff += circ(1052 + x, 722 + y, r, tpFill('sage1', 'c'), 3, TP.ink);
@@ -76,11 +71,11 @@ function pDamp5() {
   s += tpAt(850, 716, tpSack(112, 122, 'oat'), 1, 1) + tpShape('M800 672 L812 660 L826 668 L824 684 L808 690Z', 'walnut', 'c', 2.8);
   s += tpShape('M806 684 C792 696 776 708 752 718 L842 720 C834 706 826 694 822 682Z', 'weld', 'b', 2.8);
 
-  // the raider and his wife, hands on their heads
-  s += tpAt(590, GY - 6, tpPerson(TP_DIGGERS[0], { arms: 'windup', mouth: 'o', eyes: 'big', stride: .6, lean: -4 }), 1, 1.24);
-  s += tpAt(708, GY - 6, tpPerson(TP_WIFE_Damp5, { arms: 'windup', mouth: 'o', eyes: 'big', stride: .3 }), 1, 1.24);
-  // the squirrel, who has come to visit, and can't believe his eyes
-  s += tpAt(396, GY - 8, tpSquirrel({ pose: 'stand', eyes: 'big' }) + ell(48, -138, 13, 9, tpFill('lime', 'c'), 0, 'none') + ell(50, -135, 6.5, 8.5, TP.ink, 0, 'none'), 1, 1.2);
+  // the lion's breath, when he blows; then the raider and his wife, hands on
+  // their heads
+  s += '<g class="breathDamp5" style="pointer-events:none"></g>';
+  s += tpAt(600, GY - 6, `<g class="folkDamp5">${tpPerson(TP_DIGGERS[0], { arms: 'windup', mouth: 'o', eyes: 'big', stride: .6, lean: -4 })}</g>`, 1, 1.24);
+  s += tpAt(712, GY - 6, `<g class="folkDamp5">${tpPerson(TP_WIFE_Damp5, { arms: 'windup', mouth: 'o', eyes: 'big', stride: .3 })}</g>`, 1, 1.24);
 
   // a string of mice, off out of the door with the grain (tap them)
   let mice = rct(80, 624, 700, 118, 'transparent', 0, 'none');
@@ -88,23 +83,12 @@ function pDamp5() {
   s += `<clipPath id="damp5fl"><rect x="0" y="600" width="1200" height="142"/></clipPath>`;
   s += `<g data-tap="damp5mice" data-px="440" data-py="660"><g clip-path="url(#damp5fl)"><g class="damp5-mice">${mice}</g></g></g>`;
   // the robin, on the shelf
-  s += tpRobin(424, 262, .62, true);
+  s += tpRobin(660, 262, .62, true);
   return s + tpBorder('coins', tpSunAt(8));
 }
 const ROBIN_Damp5 = null;
-const TAPS_Damp5 = {
-  // they freeze; then off they scamper out of the door, and creep back in
-  damp5mice(c) {
-    c.once(c.svg, 'damp5-scamper', 4600);
-    c.pop(440, 650, '…!', 46, 60);
-    c.pop(300, 640, 'squeak, squeak, squeak!', 32, 1000);
-  },
-  damp5sack(c) {
-    c.once(c.svg, 'damp5-puffing', 1900);
-    c.pop(1040, 470, 'pfffff!', 44, 250);
-  }
-};
-const NOTE_Damp5 = 'Tapestry: inside a raider’s cottage in spring, with a lamb and a tree in blossom outside the door. All the sacks of grain he was paid are heaped up to the rafters, but rain has dripped in through the thatch, and green patches and little shoots are spreading over them. The biggest sack, at the front, is green, soggy and sprouting. The one beside it has a hole in it, and a long string of mice carries the grain away, right across the floor and out of the door. The raider and his wife have their hands on their heads, and the first king’s squirrel, who has come to visit, can’t believe his eyes. The crowned robin sits on the shelf. Tap the mice: they freeze, “…!”, then scamper out of the door, “squeak, squeak, squeak!”, and creep back in. Tap the green sack: “pfffff!”, a green puff. Beside it, a sack of grain and a silver coin, left in the same damp place: the sack is sprouting and mouldy after a year and only dust after ten, while the coin is still a coin, and still buys a loaf.';
+const TAPS_Damp5 = { damp5mice: miceDamp5, damp5sack: blowDamp5, damp5lion: blowDamp5 };
+const NOTE_Damp5 = 'Tapestry: inside a raider’s cottage in spring, with a lamb and a tree in blossom outside the door. Most of the big doorway is full of the second king’s lion: he is far too big to come in, so he has put in only his enormous head and his two front paws, and he looks at it all with kind gold eyes. All the sacks of grain he was paid are heaped up to the rafters, but rain has dripped in through the thatch, and green patches and little shoots are spreading over them. The biggest sack, at the front, is green, soggy and sprouting. The one beside it has a hole in it, and a long string of mice carries the grain away, right across the floor. The raider and his wife have their hands on their heads. The crowned robin sits on the shelf. Tap the mice: they freeze, “…!”, then scamper away under the lion’s nose, “squeak, squeak, squeak!”, and creep back again; he lifts his paws to let them by, and his eyes follow the whole line of them, out and back. Tap the lion, or the green sack: he tries to blow the grain dry. He takes a deep breath and blows, long and soft, “whoooosh…”; blossom from the tree sails across the room, and all the little shoots lie over. But only a green puff comes out of the sack, “pfffff!”, the shoots stand up again, as damp as ever, and another drop falls from the roof, “drip…”. Beside it, a sack of grain and a silver coin, left in the same damp place: the sack is sprouting and mouldy after a year and only dust after ten, while the coin is still a coin, and still buys a loaf.';
 
 // Beside page 17: why a coin is a better way to keep your work than a sack
 // of grain. (Grain kept bone dry lasts for years, so the sack here is
@@ -240,13 +224,14 @@ function pSafe5() {
   s += `<g data-tap="safe5lion" data-px="590" data-py="400">${lion}</g>`;
   s += tpRobin(150, GY - 226 * LK - 6, .72, false);
 
-  // the squirrel's mounds, and what's in them; he pats the last one down,
-  // looking about
+  // the first king's squirrel, very old now and quite grey: his mounds, and
+  // what's in them. He pats the last one down, slowly, and now and then he shuts
+  // his eyes for a moment
   const mound = (x, y, w) => tpShape(`M${x - w} ${y} C${x - w * .7} ${y - w * .75} ${x + w * .7} ${y - w * .8} ${x + w} ${y}Z`, 'walnut1', 'b', 3.2) + pth(`M${x - w * .4} ${y - w * .28} l6 5 M${x + w * .1} ${y - w * .4} l7 4 M${x + w * .4} ${y - w * .2} l5 4`, 'none', 2.4, TP.walnut[0]);
   let digs = rct(746, 600, 454, 140, 'transparent', 0, 'none');
   digs += `<g clip-path="url(#safe5gr)"><g class="safe5-up safe5-u1">${tpCoinHeld(772, 656, 30)}${tpSpark(800, 628, 13)}</g></g>` + mound(772, 730, 38) + mound(930, 724, 36);
-  const sq = o => tpAt(1016, 712, tpSquirrel(Object.assign({ pose: 'bury' }, o)), -1, .98);
-  digs += `<g class="safe5-sa"><g class="safe5-pat">${sq({ eyes: 'side' })}</g></g><g class="safe5-sb">${sq({ eyes: 'big' })}</g>`;
+  const sq = o => tpAt(1016, 712, tpSquirrel(Object.assign({ pose: 'bury', old: true }, o)), -1, .98);
+  digs += `<g class="safe5-sa"><g class="safe5-pat"><g class="safe5-awake">${sq({ eyes: 'side' })}</g><g class="safe5-rest">${sq({ eyes: 'shut' })}</g></g></g><g class="safe5-sb">${sq({ eyes: 'open' })}</g>`;
   s += '<clipPath id="safe5gr"><rect x="700" y="400" width="500" height="328"/></clipPath>';
   // (the nut and the teapot come up in front of him)
   digs += `<g clip-path="url(#safe5gr)"><g class="safe5-up safe5-u2">${g('translate(858,660) scale(2.1)', tpNut())}</g></g>` + mound(858, 734, 38);
@@ -257,10 +242,10 @@ function pSafe5() {
 const ROBIN_Safe5 = null;
 const TAPS_Safe5 = {
   safe5digs(c) {
-    c.once(c.svg, 'safe5-digging', 4400);
+    c.once(c.svg, 'safe5-digging', 6000);
     c.pop(790, 590, 'a coin!', 36, 300);
-    c.pop(870, 570, 'a nut!', 36, 1450);
-    c.pop(1070, 570, 'a teapot?!', 40, 2650);
+    c.pop(870, 570, 'a nut!', 36, 1950);
+    c.pop(1070, 570, 'a teapot?!', 40, 3650);
   },
   safe5lion(c) {
     c.once(c.svg, 'safe5-winking', 3400);
@@ -268,5 +253,5 @@ const TAPS_Safe5 = {
     c.pop(700, 400, 'hmm?', 36, 1500);
   }
 };
-const NOTE_Safe5 = 'Tapestry: the market square inside the walls, at sunset. The stalls are shut for the night. High on the wall, farmers stand guard with their spears and round shields, two looking each way. Below them the second king’s enormous lion lies asleep, with one eye open, and the crowned robin sits on his back. At the front, the squirrel pats down the earth over something he has buried, and looks about to see if anyone noticed. Tap his little mounds: up pops a coin, “a coin!”, then a nut, “a nut!”, and then, to his surprise, “a teapot?!”. Tap the lion: “zzz…”, his open eye closes, and the other one opens, “hmm?”. Beside it, how a town kept its savings long ago: a heavy chest with three different locks, and three people with one key each, so the lid only lifts when all three of them are there.';
+const NOTE_Safe5 = 'Tapestry: the market square inside the walls, at sunset. The stalls are shut for the night. High on the wall, farmers stand guard with their spears and round shields, two looking each way. Below them the second king’s enormous lion lies asleep, with one eye open, and the crowned robin sits on his back. Beside him is the first king’s squirrel, who is very old now, quite grey, with great white eyebrows. He slowly pats down the earth over something he has buried, and now and then he shuts his eyes for a moment, perfectly contented. Tap his little mounds: one after another, and in no hurry, up come a coin, “a coin!”, a nut, “a nut!”, and then something he had forgotten, “a teapot?!”. Tap the lion: “zzz…”, his open eye closes, and the other one opens, “hmm?”. Beside it, how a town kept its savings long ago: a heavy chest with three different locks, and three people with one key each, so the lid only lifts when all three of them are there.';
 
