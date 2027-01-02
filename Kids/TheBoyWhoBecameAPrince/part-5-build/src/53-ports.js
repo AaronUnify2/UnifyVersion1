@@ -681,8 +681,7 @@ const NOTE_India5 = 'Tapestry: a warm port in the south of India about a thousan
 // The scholars of Baghdad came from many lands, and dressed as they did at
 // home: turbans, tall felt caps, long robes with a woven band on the sleeve.
 const FOLK_Baghdad5 = {
-  reader: { H: 200, skin: TP_SKIN[2], hair: 'snow1', beard: 'long', tunic: 'tileports', k: 'a', hose: 'walnut', gown: true, trim: 'weld', hat: 'turban', hatDye: 'snow' },
-  s1: { H: 190, skin: TP_SKIN[1], hair: 'sootports', beard: 'short', tunic: 'weld', k: 'b', hose: 'walnut', lap: 'weld', hat: 'turban', hatDye: 'madder1' },
+  reader: { H: 200, skin: TP_SKIN[2], hair: 'snow1', beard: 'long', tunic: 'weld', k: 'b', hose: 'walnut', gown: true, trim: 'madder', hat: 'turban', hatDye: 'madder1' },
   s2: { H: 194, skin: TP_SKIN[0], hair: 'walnut', beard: 'long', tunic: 'madder', k: 'a', hose: 'walnut', lap: 'madder', hat: 'tall', hatDye: 'woad' },
   s3: { H: 184, skin: TP.skinports[0], hair: 'sootports', tunic: 'oat', k: 'c', hose: 'walnut', lap: 'oat', hat: 'turban', hatDye: 'tileports1' },
   tugger: { H: 194, skin: TP_SKIN[1], hair: 'sootports', beard: 'short', tunic: 'woad1', k: 'c', hose: 'walnut', gown: true, trim: 'madder', hat: 'turban', hatDye: 'weld1' },
@@ -807,14 +806,9 @@ function pBaghdad5() {
   s += astrolabeBaghdad5(893, 336, 32);
   for (const [i, x, l] of [[1, 488, 40], [2, 623, 126], [3, 893, 66], [4, 1028, 40]]) s += lampBaghdad5(x, 158, l, i);
 
-  // the king, his arms full of books up to his chin
-  const K = TP_KING3, oK = { arms: 'push', mouth: 'smile', eyes: 'big', stride: .6 };
-  const kh = tpHandAt(384, GY, k, K, oK), kf = tpHandAt(384, GY, k, K, oK, 1, 'far');
-  s += tpAt(384, GY, tpPerson(K, oK), 1, k) + tpBookPile((kh[0] + kf[0]) / 2 + 10, kh[1] - 3, 5, 334, 46);
-  s += circ(kh[0], kh[1], 6.5 * k, K.skin, 2.6 * k, TP.ink);
   // the scribes, each with his desk and his own writing, pen in hand
   const pen = g('rotate(24)', tpLimb('M0 12 L0 -24', 2.6, 'weld1') + tpShape('M-2 12 L2 12 L0 20Z', 'sootports', 'c', 1.2));
-  [[480, 's1', 0], [594, 's2', 1], [708, 's3', 2]].forEach(([x, who, kind], i) => {
+  [[630, 's2', 1], [728, 's3', 2]].forEach(([x, who, kind], i) => {
     s += tpAt(x, GY + 10, seatPorts5('p5cBaghdad5s' + i, P[who], { arms: 'give', mouth: 'line', hold: pen }), 1, k);
     s += deskBaghdad5(x + 46, GY + 24, kind);
   });
@@ -833,6 +827,13 @@ function pBaghdad5() {
   pull += `<g class="tugBaghdad5">${circ(th[0], th[1], 6.5 * k, P.tugger.skin, 2.6 * k, TP.ink)}</g>`;
   pull += `<g class="snoreBaghdad5">${tpAt(OX, SY - 8, tpOwl({ pose: 'sleep' }), 1, k)}</g>` + p5Zzz(1128, 420, 1);
   s += `<g data-tap="owlBaghdad5" data-px="1010" data-py="450">${pull}</g>`;
+
+  // nearest to us, just inside: the king, his arms full of books already, and
+  // his friend, the king from across the sea, who has come to welcome him in
+  // (drawn with the big hands of page 17's people, as on the pages before)
+  const KY = 737, kk = 1.42;
+  s += manV42({ id: 'kingBaghdad5', sp: TP_KING3 }, { x: 382, y: KY, k: kk, face: 1, lean: -2, head: 2, eyes: 'wide', mouth: 'grin', look: [.9, -.1], far: { at: [456, 618], hand: 'flat' }, near: { at: [424, 622], hand: 'flat', turn: 0, item: g(`scale(${f(1 / kk)}) translate(20,-6)`, tpBookPile(0, 0, 4, 334, 66)) } });
+  s += manV42({ id: 'friendBaghdad5', sp: TP_FRIEND }, { x: 562, y: KY, k: 1.5, face: -1, lean: 2, head: 2, eyes: 'open', mouth: 'grin', look: [.9, .2], near: { at: [512, 584], hand: 'open', turn: 20 }, far: { at: [478, 468], hand: 'open', turn: -56 } });
   return s + tpRobin(358, 92, .62, true) + tpBorder('books', tpSunAt(17.75));
 }
 function tapOwl_Baghdad5(c) {
@@ -848,4 +849,4 @@ function tapLamp_Baghdad5(c) {
 
 const ROBIN_Baghdad5 = null;
 const TAPS_Baghdad5 = { owlBaghdad5: tapOwl_Baghdad5, lampBaghdad5: tapLamp_Baghdad5 };
-const NOTE_Baghdad5 = 'Tapestry: Baghdad at night, about twelve hundred years ago. Across the river is the round city, with its ring of walls, and in the very middle a great green dome with a golden horseman on top. A boatman crosses in a round boat like a basket, with books on board. On the right the House of Wisdom is cut open to show arches full of books lying flat on their shelves, lamps on chains, and an astrolabe on the wall. A scholar reads aloud while three others, each dressed as they do in his own land, write it down, each in his own kind of writing. The king carries a pile of books. The owl has fallen asleep on a scroll that another scholar needs. The robin sits on the roof. Tap the owl: the scholar tugs and tuuugs, but she doesn’t budge, “zzz…”. Tap a lamp: “fwoosh!”, it flares up. Beside it, how one book becomes many: four people copy it, then each of those is copied four times, and there are sixteen, enough to send off to other cities.';
+const NOTE_Baghdad5 = 'Tapestry: Baghdad at night, about twelve hundred years ago. Across the river is the round city, with its ring of walls, and in the very middle a great green dome with a golden horseman on top. A boatman crosses in a round boat like a basket, with books on board. On the right the House of Wisdom is cut open to show arches full of books lying flat on their shelves, lamps on chains, and an astrolabe on the wall. Just inside, big and near us, the young third king has come in with his arms full of books, and his friend is there to welcome him: the king from across the sea, in his long green robe and his white turban with the gold band and blue stone. Behind them a scholar reads aloud while two others, each dressed as they do in his own land, write it down, each in his own kind of writing. The owl has fallen asleep on a scroll that another scholar needs. The robin sits on the roof. Tap the owl: the scholar tugs and tuuugs, but she doesn’t budge, “zzz…”. Tap a lamp: “fwoosh!”, it flares up. Beside it, how one book becomes many: four people copy it, then each of those is copied four times, and there are sixteen, enough to send off to other cities.';
