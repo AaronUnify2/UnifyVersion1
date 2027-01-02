@@ -1,11 +1,11 @@
 /* =====================================================================
    PAGE 6: the hungry raiders tiptoe along behind a hedge, to the store
-   Each has a bushy branch in his hand. When the squirrel on guard looks
+   Each has a bushy branch in his hand. When the lion cub on guard looks
    round, up go the branches, and there is nobody there: only bushes.
    (the jointed people, dollV3 and the rest, are in 80-p03-dolls.js)
    ===================================================================== */
 
-const K_V6 = 2.35, FEET_V6 = 754, STEP_V6 = 40, GUARD_V6 = [972, 700, 1.36];
+const K_V6 = 2.35, FEET_V6 = 754, STEP_V6 = 36, GUARD_V6 = [944, 716, 1.76];
 // From the back of the line to the front: who, where he starts, and how he
 // creeps. The branch is in his near hand, low down, half behind the hedge.
 const LINE_V6 = [
@@ -16,6 +16,42 @@ const LINE_V6 = [
   { sp: TP_RAIDERS[3], x: 608, rest: { drop: 0, bend: 8, head: -6, eyes: 'big', look: [1, .1], mouth: 'o', f: [42, -122] } }
 ];
 const LOW_V6 = [26, -76], LATE_V6 = 2;
+
+/* ---------- the lion cub, who can turn his head ---------- */
+// (pages 7, 8 and 11 all use him, three quarters of the scale of the people
+// beside him, so that he is the same size on each)
+
+// tpCubHead, turned: o.turn is -1 (looking to our left) to 1 (to our right).
+// His eyes, nose and tuft are carried round the front of his head, and his
+// ears a little way the other way. The tuft is the first thing drawn on his face.
+function cubHeadV6(o) {
+  const all = tpCubHead(o).replace(/^<g class="beasthead">|<\/g>$/g, ''), cut = d => all.lastIndexOf('<', all.indexOf(d)), t = o.turn || 0;
+  const ears = cut(`cx="-76"`), skull = cut('M0 -94 C58'), face = cut('M-26 -86');
+  return all.slice(0, ears) + g(`translate(${f(-11 * t)},0)`, all.slice(ears, skull)) + all.slice(skull, face) + g(`translate(${f(25 * t)},0) scale(${f(100 - 7 * Math.abs(t)) / 100},1)`, all.slice(face));
+}
+// His body, without his head or tail. o.paw: see tpLionCub.
+function cubBodyV6(o) {
+  const all = tpLionCub(Object.assign({}, o, { headless: true }));
+  return all.slice(all.lastIndexOf('<', all.indexOf('M-20 -4')));
+}
+const cubKeyV6 = P => [Math.round((P.turn || 0) * 10), P.eyes, P.mouth, (P.look || [0, 0]).map(Math.round)].join();
+const pawKeyV6 = P => P.paw ? P.paw.map(Math.round).join() : '';
+const cubAtV6 = P => `translate(${f(P.dx || 0)},${f(-134 + (P.dy || 0))}) rotate(${f(P.tilt || 0)}) scale(${f((P.size || 1) * 600) / 1000})`;
+// All of him but his tail, feet at (0,0), to be shown k times this size.
+function cubV6(P, k) {
+  return `<g class="cubbodyV6" data-k="${pawKeyV6(P)}">${closeV3(cubBodyV6(P), k)}</g><g class="cubheadV6" data-k="${cubKeyV6(P)}" transform="${cubAtV6(P)}">${closeV3(cubHeadV6(P), k * .6)}</g>`;
+}
+// Moves his head, and his paw. el holds his cubV6 drawing. P: turn, eyes, look,
+// mouth, tilt (degrees), dx, dy, size (1 as he is), and paw (see tpLionCub).
+function poseCubV6(el, k, P) {
+  const h = el.querySelector('.cubheadV6'), b = el.querySelector('.cubbodyV6'), key = cubKeyV6(P), paw = pawKeyV6(P);
+  if (b.dataset.k !== paw) { b.dataset.k = paw; b.innerHTML = closeV3(cubBodyV6(P), k); }
+  h.setAttribute('transform', cubAtV6(P));
+  if (h.dataset.k !== key) { h.dataset.k = key; h.innerHTML = closeV3(cubHeadV6(P), k * .6); }
+}
+// His tail, lying along the ground beside him.
+const cubTailV6 = () => `<g class="beasttail">${tpLimb('M44 -14 C70 2 96 0 114 -12', 9, 'weld1')}${g('translate(110,-11) scale(.55)', tpLionTuft(0, 0, 62))}</g>`;
+const CUB_V6 = { turn: 1, look: [7, -1], eyes: 'open', mouth: 'calm' };   // looking the wrong way
 
 // A bushy branch with snow on it, held by its middle at (0,0); and, for
 // when it is a bush, two eyes looking out of it.
@@ -51,7 +87,7 @@ function pV6() {
   s += tpHills([[-20, 400], [240, 372], [520, 412], [800, 452], [1220, 440]], 'snow', 'b', 0, 603) + tpBareBush(700, 444, .9);
   s += tpFootprints(150, 232, 210, 378) + tpFootprints(286, 250, 330, 386);
   // the one full store, its doorway glowing
-  s += g('translate(912,664) scale(1.24)', tpStore(0, 0, 300, { snow: true, glow: true, hoist: false, beam: false }));
+  s += g('translate(967,664) scale(1.24)', tpStore(0, 0, 300, { snow: true, glow: true, hoist: false, beam: false }));
   s += tpHills([[-20, 640], [400, 650], [800, 656], [1220, 660]], 'snow', 'a', 0, 604);
   // the raiders, all in a line
   s += `<g data-tap="stepV6" data-px="330" data-py="290" data-n="0" class="lineV6">` + rct(0, 300, 800, 410, 'transparent', 0, 'none');
@@ -60,10 +96,10 @@ function pV6() {
   s += hedgeV6(-24, 812, 622, 722, 605) + '</g>';
   // the snow in front of it
   s += pth(`M-20 712 Q300 698 620 714 T1220 704 L1220 ${TP_BOTTOM} L-20 ${TP_BOTTOM}Z`, tpFill('snow', 'b'), 0, 'none') + tpLine('M-20 712 Q300 698 620 714 T1220 704', 3.2);
-  // the squirrel on guard, with a nut, looking the wrong way
-  const [gx, gy, gk] = GUARD_V6, sq = (cls, o, off) => `<g class="${cls}" ${off ? 'opacity="0"' : ''}>${closeV3(tpSquirrel(Object.assign({ cheeks: .5, hold: tpNut() }, o)), gk)}</g>`;
-  s += `<g data-tap="stepV6" data-px="930" data-py="350"><g class="guardV6" transform="translate(${gx},${gy})"><g class="turnV6" transform="scale(${gk},${gk})">${sq('calmV6', {}, false)}${sq('fierceV6', { eyes: 'big' }, true)}</g></g></g>`;
-  s += tpRobin(1128, 714, .95, true);
+  // the lion cub on guard, very upright, looking the wrong way
+  const [gx, gy, gk] = GUARD_V6;
+  s += `<g data-tap="stepV6" data-px="930" data-py="350"><g class="guardV6" transform="translate(${gx},${gy}) scale(${gk})">${g('scale(.88)', closeV3(cubTailV6(), gk))}${cubV6(CUB_V6, gk)}</g></g>`;
+  s += tpRobin(1108, 214, .95, true);
   return s + tpBorder('sheaf', tpSunAt(5));
 }
 
@@ -73,8 +109,8 @@ const RUMBLES_V6 = ['grrr…', 'gurgle…'];
 function tapStepV6(c) {
   const line = c.svg.querySelector('.lineV6'), n = +line.dataset.n, last = n === 2, long = last ? 5100 : 4700;
   const at = LINE_V6.map((R, i) => line.querySelector(`.raider${i}V6`)), dolls = at.map(e => e.querySelector('.dollV6')), eyes = at.map(e => e.querySelector('.eyesV6')), looks = [...line.querySelectorAll('.lookV6')];
-  const guard = c.svg.querySelector('.guardV6'), turn = c.svg.querySelector('.turnV6'), calm = c.svg.querySelector('.calmV6'), fierce = c.svg.querySelector('.fierceV6');
-  const [gx, gy, gk] = GUARD_V6, from = n * STEP_V6, still = reduceMotion.matches;
+  const guard = c.svg.querySelector('.guardV6');
+  const from = n * STEP_V6, still = reduceMotion.matches;
   const UP = [14, -190];   // the branch clapped on his head
   const ran = sceneV3(c, long, t => {
     const over = t >= long;
@@ -108,22 +144,25 @@ function tapStepV6(c) {
       at[i].setAttribute('transform', `translate(${f(x)},${f(y)}) scale(${face},1)`);
       poseV3(dolls[i], R.sp, K_V6, P);
     });
-    // the squirrel looks round, has a good stare, and looks away again
-    let side = 1, dx = 0, dy = 0, sq = 1, cross = false;
+    // the cub looks round, leans over for a good stare, and looks away again
+    const C = Object.assign({}, CUB_V6);
+    const to = (a, b) => { C.turn = 1 - 2 * easeV3(goV3(t, a, a + 180)) + 2 * easeV3(goV3(t, b, b + 200)); };
     if (!last) {
-      side = 1 - 2 * easeV3(goV3(t, 1600, 1760)) + 2 * easeV3(goV3(t, 3300, 3460));
-      const lean = easeV3(goV3(t, 2480, 2700)) * (1 - easeV3(goV3(t, 3060, 3280)));
-      dx = -46 * lean; cross = side < 0;
+      to(1600, 3300);
+      const lean = easeV3(goV3(t, 2380, 2640)) * (1 - easeV3(goV3(t, 3040, 3280)));
+      if (C.turn < 0) { C.eyes = 'big'; C.look = [-7, 3]; C.mouth = lean > .5 ? 'o' : 'calm'; }
+      C.dx = -16 * lean; C.dy = 7 * lean; C.tilt = -13 * lean;
       looks.forEach(l => l.setAttribute('transform', `translate(${f(lean * 1.6)},${f(Math.sin(t / 90) * .6)})`));
     } else {
-      const j = goV3(t, 1640, 2240);
-      dy = -230 * Math.sin(j * Math.PI); cross = t > 1640 && t < 3600; sq = j > 0 && j < 1 ? 1.1 : 1 - .16 * Math.sin(goV3(t, 2240, 2460) * Math.PI);
-      side = 1 - 2 * easeV3(goV3(t, 2480, 2640)) + 2 * easeV3(goV3(t, 3600, 3760));
+      // he hears that; he takes a breath, and roars, the first roar he has
+      // ever done, and it works; and he is very pleased
+      to(1620, 4300);
+      const breath = easeV3(goV3(t, 1800, 1960)) * (1 - goV3(t, 1960, 2040)), roar = goV3(t, 1960, 2060) * (1 - easeV3(goV3(t, 2700, 2860))), glad = easeV3(goV3(t, 3000, 3200)) * (1 - easeV3(goV3(t, 4000, 4200)));
+      if (C.turn < 0) { C.eyes = 'big'; C.look = [-7, 3]; C.mouth = roar > .4 ? 'roar' : 'calm'; }
+      if (glad > .5) { C.eyes = 'shut'; C.turn = -.4; }
+      C.dx = 6 * breath - 14 * roar; C.dy = -8 * breath + 2 * roar - 6 * glad; C.tilt = 4 * breath - 6 * roar + (roar > .9 ? Math.sin(t / 22) * 1.5 : 0); C.size = 1 + .1 * roar;
     }
-    if (Math.abs(side) < .08) side = .08;
-    guard.setAttribute('transform', `translate(${f(gx + dx)},${f(gy + dy)})`);
-    turn.setAttribute('transform', `scale(${f(side * gk * 100) / 100},${f(gk * sq * 100) / 100})`);
-    fierce.setAttribute('opacity', cross ? 1 : 0); calm.setAttribute('opacity', cross ? 0 : 1);
+    poseCubV6(guard, GUARD_V6[2], over ? CUB_V6 : C);
   }, () => { line.dataset.n = last ? 0 : n + 1; });
   if (!ran || still) return;
   const x4 = LINE_V6[4].x + from + STEP_V6;
@@ -134,8 +173,7 @@ function tapStepV6(c) {
     c.pop(330 + from, 220, 'phew!', 40, 3760);
   } else {
     c.pop(x4 - 190, 200, 'GRRRRUMBLE!', 76, 1440);
-    c.pop(770, 320, 'eek!', 54, 1700);
-    c.later(() => c.sparks(930, 440, 9, [TP.weld[0], TP.walnut[1]], 200), 1680);
+    c.pop(900, 330, 'rrraow!', 62, 1980);
     c.pop(260, 290, 'run!', 52, 2380);
   }
 }
@@ -171,4 +209,4 @@ function vV6() {
   return s + pth('M84 442 C66 380 50 280 62 206', 'none', 1.4, SEPIA) + ln(430, 440, 430, 398, SEPIA, 1.4);
 }
 const TAPS_V6 = { stepV6: tapStepV6 };
-const NOTE_V6 = 'Tapestry, close up: a snowy day, and five thin raiders in furs creeping in a line behind a snowy hedge, their eyes enormous and their sacks empty, each with a bushy branch in his hand. They have come down from the cold, patched cottages on the hill behind. On the right, the one full store, its doorway golden and heaped with sacks, and the first king’s giant squirrel on guard in front of it with a nut, looking the wrong way. The robin stands in the snow. Tap the raiders or the squirrel: they tiptoe one step nearer, tip, toe, tip; a tummy rumbles; the squirrel looks round, and they all turn into bushes with eyes, except for one, who is a beat late; the squirrel has a long stare, hmm…?, and looks away: phew! The second tap does it again, nearer. At the third, the smallest raider’s tummy goes GRRRRUMBLE so loudly that the squirrel jumps into the air, and they all scuttle back to where they started and pop up again, one head at a time. Beside it, where the good soil goes: the land cut through from a hilltop to the river, with rain washing the soil down the slope, so that it lies thin on the hill, where hardly anything grows, and deep by the river, where the wheat is tall. That is why the people in the hills are hungry.';
+const NOTE_V6 = 'Tapestry, close up: a snowy day, and five thin raiders in furs creeping in a line behind a snowy hedge, their eyes enormous and their sacks empty, each with a bushy branch in his hand. They have come down from the cold, patched cottages on the hill behind. On the right, the one full store, its doorway golden and heaped with sacks, and the new king’s lion on guard in front of it: he is only a cub, with very big paws, sitting up very straight and looking the wrong way. The robin stands on the snowy roof. Tap the raiders or the cub: they tiptoe one step nearer, tip, toe, tip; a tummy rumbles; the cub looks round, and they all turn into bushes with eyes, except for one, who is a beat late; the cub puts his head on one side and has a long stare, hmm…?, and looks away: phew! The second tap does it again, nearer. At the third, the smallest raider’s tummy goes GRRRRUMBLE; the cub spins round, takes a breath and does the first roar of his life, rrraow!, and they all scuttle back to where they started and pop up again, one head at a time, while he sits there very pleased with himself. Beside it, where the good soil goes: the land cut through from a hilltop to the river, with rain washing the soil down the slope, so that it lies thin on the hill, where hardly anything grows, and deep by the river, where the wheat is tall. That is why the people in the hills are hungry.';
