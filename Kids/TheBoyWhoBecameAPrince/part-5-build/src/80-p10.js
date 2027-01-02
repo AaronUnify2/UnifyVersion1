@@ -56,16 +56,20 @@ function pV10() {
   const r = rng(1001);
   for (let i = 0; i < 26; i++) s += circ(20 + i * 46 + r() * 20, 72 + r() * 60, 1.6 + r() * 1.8, TP.snow[0], 0, 'none');
   s += tpShape('M708 72 C668 74 660 124 700 132 C714 134 722 128 726 124 C694 122 686 92 708 72Z', 'weld1', 'c', 2.8);
-  // who is at home: the squirrel, leaning out over the top of the wall, and
-  // a farmer with his lantern
-  s += `<g data-tap="upV10" data-px="250" data-py="120"><g class="squirrelV10" transform="translate(${SQUIRREL_V10}) rotate(8)"><g class="peerV10">${g('scale(.8)', tpSquirrel({ eyes: 'big', cheeks: .45 }))}</g></g></g>`;
+  // who is at home: the lion cub, peering over between the teeth of the wall
+  // (his paws are on the edge, in front of it: they are drawn after the wall),
+  // and a farmer with his lantern
+  s += `<g data-tap="upV10" data-px="210" data-py="120"><g class="cubV10" transform="${cubPlaceV10(0, 0)}">${cubV6(CUB_V10, CUBK_V10)}</g></g>`;
   const farmer = TP_FOLK[4];
   s += `<g data-tap="lampV10" data-px="900" data-py="110"><g class="farmerV10" transform="translate(936,368) scale(1.5)">${dollV3(farmer, FARMER_V10, { k: 1.5 })}</g><g class="lampV10">${circ(906, 88, 40, TP.weld[1], 0, 'none', { opacity: .45 })}${g('translate(906,122) scale(.74)', closeV3(tpShape('M-15 -22 L-15 -54 L15 -54 L15 -22Z', 'weld1', 'c', 3) + tpShape('M-19 -54 L0 -70 L19 -54Z', 'walnut', 'c', 3) + tpShape('M-19 -8 L-19 -22 L19 -22 L19 -8Z', 'walnut', 'c', 2.6), 1))}</g></g>`;
   // the wall: teeth along the top, and the great face of it
+  // (the first two are one, so that there is room for the cub)
   let teeth = '';
-  for (let x = -52; x < 1200; x += 156) teeth += stonesV10(Math.max(0, x), Math.min(1200, x + 92), TOP_V10 - 42, TOP_V10, ['slate1'], { ch: 42, bw: 92 }) + tpLine(`M${Math.max(0, x)} ${TOP_V10} L${Math.max(0, x)} ${TOP_V10 - 42} L${Math.min(1200, x + 92)} ${TOP_V10 - 42} L${Math.min(1200, x + 92)} ${TOP_V10}`, 3.6);
+  for (const x of TEETH_V10) teeth += stonesV10(Math.max(0, x), Math.min(1200, x + 92), TOP_V10 - 42, TOP_V10, ['slate1'], { ch: 42, bw: 92 }) + tpLine(`M${Math.max(0, x)} ${TOP_V10} L${Math.max(0, x)} ${TOP_V10 - 42} L${Math.min(1200, x + 92)} ${TOP_V10 - 42} L${Math.min(1200, x + 92)} ${TOP_V10}`, 3.6);
   s += teeth + stonesV10(0, 1200, TOP_V10, GROUND_V10, ['slate1', 'slate1', 'slate', 'slate1', 'slate1']) + tpLine(`M0 ${TOP_V10} H1200`, 3.8);
-  for (let x = -52; x < 1200; x += 156) s += tpAt(x + 46, TOP_V10 - 42, lumpV10(100, 17));
+  for (const x of TEETH_V10) s += tpAt(x + 46, TOP_V10 - 42, lumpV10(100, 17));
+  // the cub's two front paws, hooked over the edge
+  s += `<g data-tap="upV10"><g class="pawsV10">${[-50, 24].map(d => `<g transform="translate(${CUBX_V10 + d},${TOP_V10 + 16}) scale(${CUBK_V10})">${tpLionPaw(0, 42, d > 0 ? 'b' : 'a')}</g>`).join('')}</g></g>`;
   // the ribs, lighter, standing out from it, each with a sloping top
   for (const x of RIBS_V10) {
     const w = x > 1100 ? 90 : 52;
@@ -89,12 +93,18 @@ function pV10() {
   s += g(`translate(${RIBS_V10[1] - 2},276)`, stars(1)) + g(`translate(${RIBS_V10[2] - 22},330)`, stars(2)) + g(`translate(${RIBS_V10[3] - 2},300)`, stars(3));
   s += '</g>';
   // the lump of snow that comes down on the careful one
-  s += `<g class="lumpV10" transform="translate(${LUMP_V10})">${lumpV10(66, 24)}</g>`;
+  s += `<g class="lumpV10" transform="translate(${LUMP_V10})">${lumpV10(46, 18)}</g>`;
   s += tpRobin(1166, 196, .9, true);
   return s + tpBorder('stones', tpSunAt(6));
 }
 // Where the smallest one sits, measured from the eldest one's feet.
-const SADDLE_V10 = [-16, -182], SQUIRREL_V10 = [186, 262], LUMP_V10 = [232, 166];
+const SADDLE_V10 = [-16, -182], LUMP_V10 = [238, 166];
+// The teeth along the top of the wall: the left edge of each.
+const TEETH_V10 = [14, 260, 416, 572, 728, 884, 1040, 1196];
+// The cub, on the walkway behind the wall: three quarters of the size of the
+// farmer beside him, as he is on the other pages. Up and along: how far he has moved.
+const CUBX_V10 = 174, CUBK_V10 = 1.13, CUB_V10 = { turn: .25, look: [3, 8], eyes: 'big', mouth: 'calm' };
+const cubPlaceV10 = (along, up) => `translate(${f(CUBX_V10 + along)},${f(300 - up)}) scale(${CUBK_V10})`;
 const FARMER_V10 = { bend: 20, head: 22, eyes: 'big', look: [.8, 1], mouth: 'smile', n: [40, -128], f: [20, -124] };
 
 /* ---------- bonk, bink, bunk ---------- */
@@ -124,7 +134,7 @@ const DOES_V10 = {
 const LONG_V10 = 6300, HITS_V10 = [900, 1440, 2100];
 function tapBonkV10(c) {
   const q = cls => c.svg.querySelector(cls), dolls = Object.keys(DOES_V10).map(who => [who, q(`.doll-${who}V10`), who === 'over' ? null : q(`.${who}V10`)]);
-  const stars = [1, 2, 3].map(i => q(`.stars${i}V10`)), caps = c.svg.querySelectorAll('.capV10'), lump = q('.lumpV10'), sway = q('.swayV10'), sq = q('.squirrelV10');
+  const stars = [1, 2, 3].map(i => q(`.stars${i}V10`)), caps = c.svg.querySelectorAll('.capV10'), lump = q('.lumpV10'), sway = q('.swayV10'), cub = q('.cubV10'), paws = q('.pawsV10');
   const ran = sceneV3(c, LONG_V10, t => {
     for (const [who, el, at] of dolls) {
       const R = RAIDERS_V10[who], P = keyedV3(Object.assign({ X: 0 }, R.rest), DOES_V10[who], t);
@@ -146,11 +156,16 @@ function tapBonkV10(c) {
     // the two of them sway about before they are steady again
     const w = goV3(t, 2360, 3500);
     sway.setAttribute('transform', w > 0 && w < 1 ? `rotate(${f(-7 * Math.sin(w * Math.PI * 4) * (1 - w))} 0 0)` : '');
-    // the squirrel leans out to see, and the snow under his chin lets go
-    const l = goV3(t, 4300, 4640) * (1 - goV3(t, 5300, 5800));
-    sq.setAttribute('transform', `translate(${f(SQUIRREL_V10[0] - 22 * l)},${SQUIRREL_V10[1]}) rotate(${f(8 + 9 * l)})`);
+    // the cub watches them come, one after another, and then leans out to see
+    // the careful one, and his paw pushes the snow off the edge
+    const l = easeV3(goV3(t, 4300, 4640)) * (1 - easeV3(goV3(t, 5300, 5800))), C = Object.assign({}, CUB_V10);
+    if (t > 700 && t < 4000) { C.turn = .8; C.look = [7, 6]; if (t > 900 && t < 2700) C.mouth = 'o'; }
+    if (t >= 4000 && t < 5900) { C.turn = -.1; C.look = [0, 9]; C.tilt = 8 * l; }
+    poseCubV6(cub, CUBK_V10, C);
+    cub.setAttribute('transform', cubPlaceV10(8 * l, 6 * l));
+    paws.lastElementChild.setAttribute('transform', `translate(${f(CUBX_V10 + 24 + 16 * l)},${f(TOP_V10 + 16 + 3 * l)}) scale(${CUBK_V10})`);
     const fall = goV3(t, 4700, 5040), slide = goV3(t, 4560, 4740), back = goV3(t, 5900, 6300);
-    lump.setAttribute('transform', `translate(${f(LUMP_V10[0] - 12 * slide * (t < 5040 ? 1 : 0))},${f(t < 5040 ? LUMP_V10[1] + 8 * slide + 176 * fall * fall : LUMP_V10[1])}) scale(1,${t < 5040 ? 1 : Math.max(.01, back)})`);
+    lump.setAttribute('transform', `translate(${f(LUMP_V10[0] - 16 * slide * (t < 5040 ? 1 : 0))},${f(t < 5040 ? LUMP_V10[1] + 8 * slide + 176 * fall * fall : LUMP_V10[1])}) scale(${t < 5040 ? `${f(1 + .6 * fall)}` : `1,${Math.max(.01, back)}`})`);
     lump.setAttribute('opacity', t < 5040 || back > 0 ? 1 : 0);
   });
   if (!ran) return;
@@ -161,10 +176,21 @@ function tapBonkV10(c) {
   c.pop(392, 410, 'pat, pat', 32, 4180); c.pop(84, 330, 'aha!', 40, 4560); c.pop(226, 262, 'plop!', 48, at[4]);
   c.later(() => c.sparks(200, 350, 16, [TP.snow[0], TP.snow[1]], 100), at[4]); c.later(() => c.sparks(140, 340, 12, [TP.snow[0], TP.snow[1]], 80), 6000);
 }
-// The squirrel ducks, and the farmer lifts his eyes from it all.
+// The cub ducks down behind the wall, and comes up again a bit at a time:
+// his ears, and then his eyes, which look both ways.
 function tapUpV10(c) {
-  c.once(c.svg.querySelector('.peerV10'), 'duckV10', 1700);
-  c.pop(300, 110, 'who’s there?', 30, 900);
+  const cub = c.svg.querySelector('.cubV10'), paws = c.svg.querySelector('.pawsV10');
+  const ran = sceneV3(c, 3000, t => {
+    const down = easeV3(goV3(t, 0, 260)), ears = easeV3(goV3(t, 760, 1060)), eyes = easeV3(goV3(t, 1300, 1600)), up = easeV3(goV3(t, 2500, 2800));
+    const C = Object.assign({}, CUB_V10), hid = -150 * down + 74 * ears + 64 * eyes + 12 * up, a = goV3(t, 1650, 1850), b = goV3(t, 2050, 2300);
+    if (t > 1300 && t < 2700) { C.turn = -.8 * a + 1.6 * b; C.look = [f(-7 * a + 14 * b) / 1, 2]; }
+    poseCubV6(cub, CUBK_V10, C);
+    cub.setAttribute('transform', cubPlaceV10(0, hid));
+    const grip = Math.min(1, down * 1.4) * (1 - eyes);   // his paws go too
+    paws.setAttribute('opacity', grip > .5 ? 0 : 1);
+  });
+  if (!ran) return;
+  c.pop(330, 104, 'who’s there?', 32, 1500);
 }
 function tapLampV10(c) {
   c.once(c.svg.querySelector('.lampV10'), 'swingV10', 1700);
@@ -199,4 +225,4 @@ function vV10() {
   return s + ln(384, gl + 66, 398, gl + 66, SEPIA, 1.4) + note(404, gl + 74, 'deep footing', 26);
 }
 const TAPS_V10 = { bonkV10: tapBonkV10, upV10: tapUpV10, lampV10: tapLampV10 };
-const NOTE_V10 = 'Tapestry, close up, at the foot of the second king’s great wall on a winter night, with a thin moon and stars over the top of it. The wall has tall ribs of stone standing out from it, and the raiders have walked into them in the dark: the tall one has his nose squashed flat; the red-haired one has sat down in the snow to rub his; the eldest has the smallest on his shoulders, reaching for the top and not quite getting there; and the careful one, on the left, comes last, with his hand held out in front. The squirrel leans out over the top with his chin in the snow, and a farmer with a lantern looks down. The robin is on the last rib. Tap the raiders: BONK, bink, bunk, one after another like a tune, each in his own way, and the snow hops on top of each rib; then the careful one tiptoes up, pat, pat, aha!, and the squirrel leans out to see, and a lump of snow comes down on his head, plop. Tap the squirrel: he ducks. Tap the lantern: “mind the wall!”. Beside it, the wall cut in half: a deep stone footing so that nobody can dig under it, a thick wall with every stone sitting across two others, and a walkway along the top for the people who keep watch.';
+const NOTE_V10 = 'Tapestry, close up, at the foot of the second king’s great wall on a winter night, with a thin moon and stars over the top of it. The wall has tall ribs of stone standing out from it, and the raiders have walked into them in the dark: the tall one has his nose squashed flat; the red-haired one has sat down in the snow to rub his; the eldest has the smallest on his shoulders, reaching for the top and not quite getting there; and the careful one, on the left, comes last, with his hand held out in front. The lion cub peers over the top, between two teeth of the wall, all eyes, with his big front paws hooked over the edge, and a farmer with a lantern looks down. The robin is on the last rib. Tap the raiders: BONK, bink, bunk, one after another like a tune, each in his own way, and the snow hops on top of each rib; then the careful one tiptoes up, pat, pat, aha!, and the cub, who has watched it all, leans out to see, and his paw pushes a lump of snow off the edge, which comes down on the careful one’s head, plop. Tap the cub: he ducks down behind the wall, and then up come his ears, and then his eyes, looking both ways: who’s there? Tap the lantern: “mind the wall!”. Beside it, the wall cut in half: a deep stone footing so that nobody can dig under it, a thick wall with every stone sitting across two others, and a walkway along the top for the people who keep watch.';

@@ -182,6 +182,15 @@ const FAMILY_Sacks5 = {
 function bowlSacks5() {
   return tpShape('M-22 -2 C-20 20 20 20 22 -2Z', 'walnut1', 'c', 2.8) + ell(0, -2, 22, 7, TP.walnut[0], 2.8, TP.ink);
 }
+// The lion cub's own bowl, a good big one, full of warm milk. Foot at (0,0).
+function cubBowlSacks5() {
+  return tpLimb('M-9 -38 C-16 -48 -2 -54 -9 -66 M9 -39 C3 -48 16 -55 9 -65', 1.4, 'snow1') +
+    tpShape('M-34 -26 C-32 -8 -20 0 -14 0 L14 0 C20 0 32 -8 34 -26Z', 'woad1', 'b', 3) + tpShape('M-31 -17 Q0 -8 31 -17 L28 -10 Q0 -1 -28 -10Z', 'weld', 'c', 2) + ell(0, -26, 34, 9, TP.woad[0], 3, TP.ink) + ell(0, -25, 28, 6, TP.snow[0], 1.6, TP.ink);
+}
+// Where the cub sits and where his bowl stands, how he looks; and the smallest
+// child, how big he is drawn and how he stands.
+const CUB_Sacks5 = { x: 966, y: 720, k: 1.35, rest: { turn: .8, look: [6, 3], eyes: 'open', mouth: 'calm', paw: [46, -26] } }, DISH_Sacks5 = [862, 734];
+const SMALL_Sacks5 = { x: 716, y: 728, k: 1.38, rest: { eyes: 'big', look: [.8, .6], mouth: 'sad', n: [44, -72], f: [34, -68], N: [10, 0, 0], F: [-8, 0, 0] } };
 function pSacks5() {
   let s = tpGround();
   s += tpCloud(560, 118, 200) + tpCloud(840, 96, 150) + tpCloud(1060, 160, 170) + tpSnowKnots(701, 380, 1200, 64, 330, 34);
@@ -193,8 +202,8 @@ function pSacks5() {
   s += tpHills([[-20, 470], [240, 452], [520, 474], [780, 446], [1000, 420], [1220, 440]], 'snow1', 'b', 0, 703);
   s += tpHills([[-20, 566], [320, 552], [700, 570], [1220, 548]], 'snow', 'b', 0, 704);
   // the tracks, up and over, and a dropped trail of grain beside them
-  s += tpFootprints(1026, 720, 1080, 596) + tpFootprints(1080, 596, 1020, 470) + tpFootprints(1020, 470, 1062, 352) + tpFootprints(1062, 352, 1088, 238);
-  const way = [[1052, 724], [1106, 600], [1044, 474], [1084, 356], [1102, 250]], r = rng(705);
+  s += tpFootprints(1142, 720, 1084, 596) + tpFootprints(1084, 596, 1020, 470) + tpFootprints(1020, 470, 1062, 352) + tpFootprints(1062, 352, 1088, 238);
+  const way = [[1172, 724], [1112, 600], [1044, 474], [1084, 356], [1102, 250]], r = rng(705);
   for (let i = 1; i < way.length; i++) for (let t = 0; t < 1; t += .085) {
     const k = 1 - (i - 1 + t) * .16, x = way[i - 1][0] + (way[i][0] - way[i - 1][0]) * t + (r() - .5) * 12, y = way[i - 1][1] + (way[i][1] - way[i - 1][1]) * t;
     s += ell(x, y, 6.4 * k, 4 * k, TP.weld[0], 1.5 * k, TP.ink, { transform: `rotate(${f(r() * 180)} ${f(x)} ${f(y)})` });
@@ -205,18 +214,21 @@ function pSacks5() {
   s += tpSnowKnots(706, 0, 1200, 330, 730, 16);
   // the mother and the father at the door, looking after the tracks
   const F = FAMILY_Sacks5;
-  s += tpAt(388, 662, tpPerson(F.mother, { arms: 'clutch', mouth: 'sad', stride: .1 }), 1, 1.16);
-  s += tpAt(480, 684, tpPerson(F.father, { arms: 'down', mouth: 'sad', stride: .3 }), 1, 1.2);
-  // the big sister, holding out her bowl
-  s += `<g data-tap="bowlSacks5" data-px="640" data-py="480">${tpAt(566, 702, tpPerson(F.sister, { arms: 'give', mouth: 'sad', stride: .2 }), 1, 1.2)}<g class="Sacks5-bowl">${tpAt(620, 616, bowlSacks5(), 1, 1.1)}</g>` +
-    `<g class="Sacks5-grain">${ell(622, 632, 6, 4, TP.weld[0], 1.6, TP.ink)}</g></g>`;
-  // the smallest, with his own empty bowl; sad, and then not
-  const small = mouth => tpAt(668, 716, tpPerson(F.small, { arms: 'read', mouth, eyes: 'big', stride: .2, hold: g('translate(8,-4) scale(1.05)', bowlSacks5()) }), 1, .92);
-  s += `<g data-tap="nutSacks5" data-px="740" data-py="470"><g class="Sacks5-sad">${small('sad')}</g><g class="Sacks5-glad">${small('smile')}</g>`;
-  // and the squirrel, who has a nut left
-  s += `<g class="Sacks5-squirrel">${tpAt(854, 712, tpSquirrel({ pose: 'offer', hold: tpNut() }), -1, 1.24)}</g></g>`;
+  s += tpAt(350, 684, tpPerson(F.mother, { arms: 'clutch', mouth: 'sad', stride: .1 }), 1, 1.75);
+  s += tpAt(458, 704, tpPerson(F.father, { arms: 'down', mouth: 'sad', stride: .3 }), 1, 1.8);
+  // the big sister, holding out her bowl; sad, and then not
+  const sister = mouth => tpAt(566, 718, tpPerson(F.sister, { arms: 'give', mouth, stride: .2 }), 1, 1.78);
+  s += `<g data-tap="bowlSacks5" data-px="600" data-py="400"><g class="Sacks5-sad">${sister('sad')}</g><g class="Sacks5-glad" opacity="0">${sister('smile')}</g><g class="Sacks5-bowl">${tpAt(646, 589, bowlSacks5(), 1, 1.48)}</g>` +
+    `<g class="Sacks5-grain">${ell(648, 616, 7, 4.6, TP.weld[0], 1.6, TP.ink)}</g></g>`;
+  // the smallest, with his own empty bowl
+  const C = CUB_Sacks5, B = SMALL_Sacks5, milk = `<g class="Sacks5-milk" opacity="0">${ell(0, -2, 19, 5.4, TP.snow[0], 1.6, TP.ink)}</g>`;
+  s += `<g data-tap="milkSacks5" data-px="800" data-py="440">` + rct(690, 470, 400, 260, 'transparent', 0, 'none');
+  s += tpAt(B.x, B.y, `<g class="Sacks5-small">${dollV3(F.small, B.rest, { k: B.k, hold: `<g class="Sacks5-sip">${g('translate(6,-4) scale(1.05)', bowlSacks5() + milk)}</g>` })}</g>`, 1, B.k);
+  // and the king's lion cub, who has brought his own bowl
+  s += tpAt(C.x, C.y, `<g class="Sacks5-cub">${g('scale(-.82,.82)', cubTailV6())}${cubV6(C.rest, C.k)}</g>`, -1, C.k);
+  s += `<g class="Sacks5-dish" transform="translate(${DISH_Sacks5})">${g('scale(1.24)', cubBowlSacks5())}</g></g>`;
   // the robin, on the snowy ground by the grain that was dropped
-  s += tpRobin(1140, 690, .95, true);
+  s += tpRobin(1160, 612, .95, true);
   return s + tpBorder('sheaf', tpSunAt(5.3));
 }
 // Four sacks from one harvest, three to eat and one to sow; and next year's
@@ -248,17 +260,41 @@ function vSacks5() {
   return s;
 }
 const ROBIN_Sacks5 = null;
-function tapNutSacks5(c) {
-  c.once(c.el, 'Sacks5-giving', 2800);
-  c.pop(712, 470, 'for you', 34, 300);
-  c.pop(690, 572, 'oh!', 36, 1300);
+// The cub pushes his bowl across to the smallest child, who dips his own bowl
+// in it, drinks it all up, and is happy; then the cub pulls his bowl back.
+const LONG_Sacks5 = 5800, DRINKS_Sacks5 = [[0, {}], [700, {}], [1050, { mouth: 'o', look: [.8, 1] }], [1300, { mouth: 'o', look: [.8, 1] }], [1700, { drop: 12, bend: 40, head: -12, n: [72, -40, 1], f: [60, -40, 1], mouth: 'smile', look: [.8, 1], N: [20, 0, 0] }],
+  [1950, { drop: 12, bend: 40, head: -12, n: [72, -34, 1], f: [60, -34, 1], mouth: 'smile', look: [.8, 1], N: [20, 0, 0] }], [2350, { n: [42, -84], f: [32, -80], mouth: 'smile', look: [.6, 1] }], [2650, { n: [27, -105], f: [17, -102], head: -8, eyes: 'shut', mouth: 'line' }],
+  [3350, { n: [27, -106], f: [17, -103], head: -16, eyes: 'shut', mouth: 'line' }], [3750, { eyes: 'glad', mouth: 'smile', n: [44, -74], f: [34, -70] }], [5000, { eyes: 'glad', mouth: 'smile' }], [5400, { eyes: 'big', mouth: 'line' }], [5800, {}]];
+function tapMilkSacks5(c) {
+  const q = cls => c.svg.querySelector('.Sacks5-' + cls), C = CUB_Sacks5, B = SMALL_Sacks5, [dx, dy] = DISH_Sacks5;
+  const ran = sceneV3(c, LONG_Sacks5, t => {
+    // the child, his bowl, and the milk in it
+    poseV3(q('small'), FAMILY_Sacks5.small, B.k, keyedV3(B.rest, DRINKS_Sacks5, t));
+    const tip = easeV3(goV3(t, 2500, 2800)) * (1 - easeV3(goV3(t, 3350, 3600)));
+    q('sip').setAttribute('transform', `rotate(${f(-38 * tip)})`);
+    q('milk').setAttribute('opacity', t > 1800 && t < 3000 ? 1 : 0);
+    // his sister is glad too
+    const glad = t > 2400 && t < 5300;
+    q('sad').setAttribute('opacity', glad ? 0 : 1); q('glad').setAttribute('opacity', glad ? 1 : 0);
+    // the cub's bowl, over and back, and his paw on it
+    const over = easeV3(goV3(t, 350, 1000)) * (1 - easeV3(goV3(t, 4500, 5150)));
+    q('dish').setAttribute('transform', `translate(${f(dx - 52 * over)},${dy})`);
+    const P = Object.assign({}, C.rest), off = easeV3(goV3(t, 1050, 1350)) * (1 - easeV3(goV3(t, 4100, 4450)));
+    P.paw = off > .96 ? null : [46 + 38 * over - 50 * off, -26 + 10 * off];
+    P.dx = 9 * over * (1 - off); P.tilt = 7 * over * (1 - off) + 9 * easeV3(goV3(t, 1400, 1800)) * (1 - easeV3(goV3(t, 3900, 4200)));
+    if (t > 3000 && t < 4100) P.eyes = 'shut';
+    poseCubV6(q('cub'), C.k, P);
+  });
+  if (!ran) return;
+  c.pop(880, 430, 'for you', 36, 400);
+  c.pop(716, 500, 'mmm!', 38, 3400);
 }
 function tapBowlSacks5(c) {
   c.once(c.el, 'Sacks5-tipping', 2400);
-  c.pop(640, 560, '…tink', 32, 900);
+  c.pop(690, 560, '…tink', 32, 900);
 }
-const TAPS_Sacks5 = { nutSacks5: tapNutSacks5, bowlSacks5: tapBowlSacks5 };
-const NOTE_Sacks5 = 'Tapestry winter: a farming family outside their snowed-in cottage, with no smoke from the chimney and their pots empty. The mother and father look after a raider’s tracks, which wind away over the snowy hills with a dropped trail of grain beside them; far off, a tiny raider goes over the top with a sack on his back. The big sister holds out an empty bowl, and the squirrel, bigger than any of them, offers the smallest child a nut. The robin has found the dropped grain. Tap the squirrel: he leans in and holds the nut out, and the child smiles. Tap the sister’s bowl: she tips it up, and one grain falls out, “tink”. Beside it, next year’s seed: four sacks from the harvest, three to eat and one to sow. When the seed is sown, next year’s field is full of wheat; when it is stolen, the field is bare.';
+const TAPS_Sacks5 = { milkSacks5: tapMilkSacks5, bowlSacks5: tapBowlSacks5 };
+const NOTE_Sacks5 = 'Tapestry winter: a farming family outside their snowed-in cottage, with no smoke from the chimney and their pots empty. The mother and father look after a raider’s tracks, which wind away over the snowy hills with a dropped trail of grain beside them; far off, a tiny raider goes over the top with a sack on his back. The big sister holds out an empty bowl, and so does the smallest child; and the new king’s lion cub has come and sat down in the snow beside them, with one big paw on his own bowl of warm milk. The robin has found the dropped grain. Tap the cub or the child: the cub pushes his bowl across, “for you”; the child dips his own bowl in it and drinks it all up, mmm!, and he and his sister smile; then the cub pulls his bowl back. Tap the sister’s bowl: she tips it up, and one grain falls out, “tink”. Beside it, next year’s seed: four sacks from the harvest, three to eat and one to sow. When the seed is sown, next year’s field is full of wheat; when it is stolen, the field is bare.';
 
 /* ---------- page 8: NotYours5 ---------- */
 // “‘Being hungry does not make it yours,’ said the second king. ‘If we cannot keep what we grow, soon nobody will grow anything at all.’”
@@ -288,34 +324,42 @@ function toolNotYours5(kind) {
 function pNotYours5() {
   let s = tpGround();
   s += tpCloud(880, 108, 170, 'snow') + tpCloud(1100, 128, 120, 'snow');
-  // the farms behind: hills, a cottage with its fire lit, a ripe field
-  const far = [[-20, 340], [300, 336], [620, 344], [900, 320], [1080, 318], [1220, 330]];
-  s += tpHills(far, 'sage1', 'a', 12, 801) + tpTree(1080, 326, 70, 'sage', 'a');
-  s += tpCottage(1156, 372, { smoke: true, k: .66, flip: true });
-  s += tpHills([[1000, 420], [1100, 400], [1220, 408]], 'weld', 'c', 0, 803);
-  // the lion, lying down behind them all, so big that only some of him fits:
-  // half his face at the edge of the picture, one gold eye on the farmers,
-  // and his back as high as a hill
-  const LK = 1.9, lx = 452, ly = 668;
-  // (his tail goes off the edge, right round, and comes back at the front)
-  s += tpLimb('M1070 590 C1150 600 1210 630 1260 700', 25, 'weld1');
-  s += `<g class="NotYours5-lion">${tpAt(lx, ly, tpLion({ pose: 'lie', tail: false }), -1, LK)}</g>`;
+  // the farms behind: far hills, a ripe field and a ploughed one, cottages with
+  // their fires lit, and up on the rise the store, where it all goes
+  s += tpHills([[-20, 262], [200, 236], [460, 268], [700, 246], [960, 222], [1220, 250]], 'sage1', 'a', 0, 801);
+  s += tpTree(66, 252, 56, 'sage', 'a') + tpTree(122, 246, 44, 'sage', 'b') + tpTree(1010, 232, 52, 'sage', 'a');
+  const rise = [[-20, 356], [140, 330], [330, 352], [560, 330], [760, 300], [980, 306], [1220, 344]];
+  s += tpHills(rise, 'sage1', 'b', 12, 804);
+  s += g('translate(560,318) scale(.56)', tpStore(0, 0, 330, { hoist: false, beam: false }));
+  s += tpCottage(112, 346, { smoke: true, k: .72 }) + tpCottage(1092, 340, { smoke: true, k: .8, flip: true }) + tpTree(1180, 346, 88, 'sage', 'b') + tpTree(900, 308, 72, 'sage', 'b');
+  s += fieldNotYours5([[-20, 420], [160, 396], [380, 420], [600, 452]], 'weld', -1) + fieldNotYours5([[480, 440], [720, 396], [960, 388], [1220, 420]], 'walnut1', 1);
+  s += tpHills([[-20, 520], [300, 500], [700, 512], [1220, 484]], 'weld1', 'c', 0, 803);
+  for (const [x, y, k] of [[322, 424, .72], [376, 438, .78]]) s += tpStook(x, y, k);
+  // the lion, lying down behind the king's cart: half grown, with a short scruffy
+  // mane, bigger than any man already, and nothing like as big as he will be
+  const L = LION_NotYours5;
+  s += `<g data-tap="tailNotYours5" data-px="190" data-py="380"><g class="NotYours5-tail" style="transform-origin:${L.x + 340 * L.k}px ${L.y - 70 * L.k}px">${tpAt(L.x, L.y, closeV3(tpLimb('M-329 -58 C-383 -125 -388 -262 -317 -272 C-278 -277 -256 -268 -253 -244', 14, 'weld1') + tpLionTuft(-253, -248, 172, .8), L.k), -1, L.k)}</g>` +
+    tpAt(L.x, L.y, closeV3(tpLion({ pose: 'lie', tail: false, mane: 'young' }) + `<g class="NotYours5-shut">${g('translate(220,-168) scale(.8)', tpLionFace({ eyes: 'shut' }))}</g>`, L.k), -1, L.k) + '</g>';
   // the ground in front of him
-  s += tpHills([[-20, 656], [300, 664], [640, 652], [900, 662], [1220, 650]], 'sage', 'b', 14, 802);
+  s += tpHills([[-20, 676], [300, 682], [640, 674], [900, 680], [1220, 672]], 'sage', 'b', 14, 802);
   // the farmers, listening, their tools in their hands
-  const folk = [[TP_FOLK[4], 712, 'fork', 1.02, {}], [FAMILY_Sacks5.mother, 806, 'sickle', 1.04, {}], [TP_FOLK[2], 900, 'spade', 1.06, {}], [TP_FOLK[1], 996, 'hoe', 1, {}], [FAMILY_Sacks5.father, 1092, 'rake', 1.02, {}]];
-  s += `<g class="NotYours5-folk">` + folk.map(([sp, x, tool, k, o], i) => `<g class="NotYours5-nod" style="animation-delay:${900 + (i % 2) * 90}ms">${tpAt(x, 700 - (i % 2) * 10, tpPerson(sp, Object.assign({ arms: tool === 'sickle' ? 'down' : 'give', stride: .2, hold: toolNotYours5(tool) }, o)), -1, k)}</g>`).join('');
-  s += `<g class="NotYours5-nod" style="animation-delay:1000ms">${tpAt(622, 706, tpPerson(FAMILY_Sacks5.small, { arms: 'clutch', eyes: 'big', stride: .2 }), -1, .86)}</g></g>`;
-  // the king, up on a cart, young and grave, one hand held out to them
-  const K = Object.assign({}, TP_KING2);
-  s += `<g data-tap="kingNotYours5" data-px="470" data-py="330">${tpAt(432, 716, cartNotYours5())}<g class="NotYours5-king">${tpAt(420, 614, tpPerson(K, { arms: 'give', mouth: 'o', stride: .3 }), 1, 1.12)}</g></g>`;
-  // the tail, which comes all the way round the back and along the bottom
-  s += `<g data-tap="tailNotYours5" data-px="760" data-py="650"><g class="NotYours5-tail">` +
-    tpLimb('M1260 700 C1180 740 1040 728 960 720 C900 714 860 716 812 722', 25, 'weld1') + tpLionTuft(806, 722, -92, 1.35) +
-    pth('M680 724 H1180', 'none', 60, 'transparent', { 'pointer-events': 'stroke' }) + '</g></g>';
-  // the robin, on the lion's back, thinking it is a hill
-  s += tpRobin(858, 226, .95, true);
+  const folk = [[TP_FOLK[4], 742, 'fork', 1.36, {}], [FAMILY_Sacks5.mother, 842, 'sickle', 1.38, {}], [TP_FOLK[2], 944, 'spade', 1.4, {}], [TP_FOLK[1], 1046, 'hoe', 1.34, {}], [FAMILY_Sacks5.father, 1144, 'rake', 1.36, {}]];
+  s += `<g class="NotYours5-folk">` + folk.map(([sp, x, tool, k, o], i) => `<g class="NotYours5-nod" style="animation-delay:${900 + (i % 2) * 90}ms">${tpAt(x, 718 - (i % 2) * 12, tpPerson(sp, Object.assign({ arms: tool === 'sickle' ? 'down' : 'give', stride: .2, hold: toolNotYours5(tool) }, o)), -1, k)}</g>`).join('');
+  s += `<g class="NotYours5-nod" style="animation-delay:1000ms">${tpAt(646, 722, tpPerson(FAMILY_Sacks5.small, { arms: 'clutch', eyes: 'big', stride: .2 }), -1, 1.1)}</g></g>`;
+  // the king, newly king, up on a cart, grave, one hand held out to them
+  s += `<g data-tap="kingNotYours5" data-px="470" data-py="330">${tpAt(456, 726, cartNotYours5(), 1, 1.1)}<g class="NotYours5-king">${tpAt(446, 614, tpPerson(TP_KING2_NEW, { arms: 'give', mouth: 'o', stride: .3 }), 1, 1.44)}</g></g>`;
+  // the robin, on the lion's back
+  s += tpRobin(604, 424, .95, true);
   return s + tpBorder('stones', tpSunAt(5.6));
+}
+// Where the lion lies, and how big he is drawn.
+const LION_NotYours5 = { x: 420, y: 690, k: 1.2 };
+// A field on the side of a hill, its furrows all leaning one way. pts: its top edge.
+function fieldNotYours5(pts, dye, way) {
+  const x0 = pts[0][0], x1 = pts[pts.length - 1][0];
+  let s = pth(smooth(pts) + ` L${x1} 560 L${x0} 560Z`, tpFill(dye, 'c'), 0, 'none') + tpLine(smooth(pts), 3.4);
+  for (let x = x0 + 30; x < x1 - 10; x += 46) s += pth(`M${f(x)} ${f(yOn(pts, x) + 5)} Q${f(x + way * 10)} ${f(yOn(pts, x) + 60)} ${f(x + way * 46)} 560`, 'none', 2.4, tpDarker(TP[dye.replace(/\d$/, '')][+(dye.slice(-1) === '1')], .3));
+  return s;
 }
 // A year in one loaf: seven jobs in a ring round it.
 function vNotYours5() {
@@ -354,15 +398,15 @@ function vNotYours5() {
 const ROBIN_NotYours5 = null;
 function tapKingNotYours5(c) {
   c.once(c.svg, 'NotYours5-hearing', 3000);
-  c.pop(900, 440, 'quite right!', 40, 1000);
-  c.pop(1040, 400, 'hear, hear!', 34, 1350);
+  c.pop(850, 350, 'quite right!', 42, 1000);
+  c.pop(1050, 420, 'hear, hear!', 36, 1350);
 }
 function tapTailNotYours5(c) {
   c.once(c.el, 'NotYours5-flicking', 1900);
-  c.pop(760, 640, 'swish!', 40, 150);
+  c.pop(790, 330, 'swish!', 42, 150);
 }
 const TAPS_NotYours5 = { kingNotYours5: tapKingNotYours5, tailNotYours5: tapTailNotYours5 };
-const NOTE_NotYours5 = 'Tapestry: the second king, young and grave, stands up on a farm cart, one hand held out, speaking to the farmers, who listen with a fork, a sickle, a spade, a hoe and a rake in their hands. Behind them all lies his lion, so enormous that he doesn’t fit: only half his face is in the picture, at the left-hand edge, with one gold eye on the farmers, and his back is as high as a hill, with the robin standing on it. His tail comes all the way round and lies along the bottom. Behind, a cottage and a ripe field. Tap the king: the farmers nod together, “quite right!”. Tap the tail: it flicks, “swish!”. Beside it, a year in one loaf: a big loaf with the work behind it in a ring: plough, sow, weed, reap, thresh, grind, bake.';
+const NOTE_NotYours5 = 'Tapestry: the second king, newly king, with a short red beard, stands up on a farm cart, grave, one hand held out, speaking to the farmers, who listen with a fork, a sickle, a spade, a hoe and a rake in their hands and the smallest child in front. Behind the cart lies his lion, half grown now: bigger than any man, with a short scruffy mane just coming in, looking straight at us, and his tail curling over above the farmers’ heads. The robin stands on his back. Behind them is everything they are talking about: a ripe field and a ploughed one, cottages with their fires lit, and the grain store up on the rise. Tap the king: the farmers nod together, “quite right!”. Tap the lion: his tail flicks, “swish!”, and he shuts his eyes, slowly, and opens them again. Beside it, a year in one loaf: a big loaf with the work behind it in a ring: plough, sow, weed, reap, thresh, grind, bake.';
 
 /* ---------- page 11: Lion5 ---------- */
 // “And behind the king stood his lion, the biggest and fiercest in all the world. But the lion never took a step unless the king said so.”
